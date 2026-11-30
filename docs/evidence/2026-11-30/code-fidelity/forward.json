@@ -1,0 +1,2203 @@
+{
+  "chrome": [
+    {
+      "engine": "chromium",
+      "id": "mkt-desktop",
+      "previewProjectPixels": {
+        "width": 1440,
+        "height": 2120,
+        "differentPixels": 187766,
+        "over16": 0,
+        "over16Pct": 0,
+        "maxChannelDelta": 11
+      },
+      "canvasToPreview": {
+        "layers": 107,
+        "extra": [],
+        "maximumCssPx": 0,
+        "missing": [],
+        "boxes": [],
+        "lines": []
+      },
+      "previewToProject": {
+        "layers": 107,
+        "extra": [],
+        "maximumCssPx": 0,
+        "missing": [],
+        "boxes": [],
+        "lines": []
+      }
+    },
+    {
+      "engine": "chromium",
+      "id": "mkt-mobile",
+      "previewProjectPixels": {
+        "width": 390,
+        "height": 980,
+        "differentPixels": 7039,
+        "over16": 0,
+        "over16Pct": 0,
+        "maxChannelDelta": 1
+      },
+      "canvasToPreview": {
+        "layers": 18,
+        "extra": [],
+        "maximumCssPx": 0,
+        "missing": [],
+        "boxes": [],
+        "lines": []
+      },
+      "previewToProject": {
+        "layers": 18,
+        "extra": [],
+        "maximumCssPx": 0,
+        "missing": [],
+        "boxes": [],
+        "lines": []
+      }
+    },
+    {
+      "engine": "chromium",
+      "id": "ws-desktop",
+      "previewProjectPixels": {
+        "width": 1440,
+        "height": 900,
+        "differentPixels": 436,
+        "over16": 0,
+        "over16Pct": 0,
+        "maxChannelDelta": 12
+      },
+      "canvasToPreview": {
+        "layers": 116,
+        "extra": [],
+        "maximumCssPx": 0,
+        "missing": [],
+        "boxes": [],
+        "lines": []
+      },
+      "previewToProject": {
+        "layers": 116,
+        "extra": [],
+        "maximumCssPx": 0,
+        "missing": [],
+        "boxes": [],
+        "lines": []
+      }
+    },
+    {
+      "engine": "chromium",
+      "id": "ws-deploy-modal",
+      "previewProjectPixels": {
+        "width": 440,
+        "height": 410,
+        "differentPixels": 4661,
+        "over16": 0,
+        "over16Pct": 0,
+        "maxChannelDelta": 9
+      },
+      "canvasToPreview": {
+        "layers": 12,
+        "extra": [],
+        "maximumCssPx": 0,
+        "missing": [],
+        "boxes": [],
+        "lines": []
+      },
+      "previewToProject": {
+        "layers": 12,
+        "extra": [],
+        "maximumCssPx": 0,
+        "missing": [],
+        "boxes": [],
+        "lines": []
+      }
+    },
+    {
+      "engine": "chromium",
+      "id": "2af89d1d-c8f4-44d3-81e4-76cfd259bd44",
+      "previewProjectPixels": {
+        "width": 1210,
+        "height": 834,
+        "differentPixels": 189797,
+        "over16": 9,
+        "over16Pct": 0.001,
+        "maxChannelDelta": 42
+      },
+      "canvasToPreview": {
+        "layers": 136,
+        "extra": [],
+        "maximumCssPx": 0,
+        "missing": [],
+        "boxes": [],
+        "lines": []
+      },
+      "previewToProject": {
+        "layers": 136,
+        "extra": [],
+        "maximumCssPx": 0,
+        "missing": [],
+        "boxes": [],
+        "lines": []
+      }
+    },
+    {
+      "engine": "chromium",
+      "id": "e863a26f-7063-424d-8ca5-a2de05846262",
+      "previewProjectPixels": {
+        "width": 1210,
+        "height": 834,
+        "differentPixels": 226,
+        "over16": 22,
+        "over16Pct": 0.002,
+        "maxChannelDelta": 24
+      },
+      "canvasToPreview": {
+        "layers": 74,
+        "extra": [],
+        "maximumCssPx": 0,
+        "missing": [],
+        "boxes": [],
+        "lines": []
+      },
+      "previewToProject": {
+        "layers": 74,
+        "extra": [],
+        "maximumCssPx": 0,
+        "missing": [],
+        "boxes": [],
+        "lines": []
+      }
+    },
+    {
+      "engine": "chromium",
+      "id": "5e8b5438-0587-463c-a0d6-cd0599bacde8",
+      "previewProjectPixels": {
+        "width": 1210,
+        "height": 834,
+        "differentPixels": 135,
+        "over16": 0,
+        "over16Pct": 0,
+        "maxChannelDelta": 7
+      },
+      "canvasToPreview": {
+        "layers": 68,
+        "extra": [],
+        "maximumCssPx": 0,
+        "missing": [],
+        "boxes": [],
+        "lines": []
+      },
+      "previewToProject": {
+        "layers": 68,
+        "extra": [],
+        "maximumCssPx": 0,
+        "missing": [],
+        "boxes": [],
+        "lines": []
+      }
+    },
+    {
+      "engine": "chromium",
+      "id": "3043708f-e647-48a1-b52d-0bd7daf226ab",
+      "previewProjectPixels": {
+        "width": 1210,
+        "height": 834,
+        "differentPixels": 223,
+        "over16": 13,
+        "over16Pct": 0.001,
+        "maxChannelDelta": 20
+      },
+      "canvasToPreview": {
+        "layers": 74,
+        "extra": [],
+        "maximumCssPx": 0,
+        "missing": [],
+        "boxes": [],
+        "lines": []
+      },
+      "previewToProject": {
+        "layers": 74,
+        "extra": [],
+        "maximumCssPx": 0,
+        "missing": [],
+        "boxes": [],
+        "lines": []
+      }
+    },
+    {
+      "engine": "chromium",
+      "id": "fb60e9db-72ea-4d32-8215-4f8a7269b9bd",
+      "previewProjectPixels": {
+        "width": 1210,
+        "height": 834,
+        "differentPixels": 26,
+        "over16": 0,
+        "over16Pct": 0,
+        "maxChannelDelta": 11
+      },
+      "canvasToPreview": {
+        "layers": 38,
+        "extra": [],
+        "maximumCssPx": 0,
+        "missing": [],
+        "boxes": [],
+        "lines": []
+      },
+      "previewToProject": {
+        "layers": 38,
+        "extra": [],
+        "maximumCssPx": 0,
+        "missing": [],
+        "boxes": [],
+        "lines": []
+      }
+    },
+    {
+      "engine": "chromium",
+      "id": "sheet-c03ed0aa-dbee-40a5-8e55-1fd61bc77854",
+      "previewProjectPixels": {
+        "width": 402,
+        "height": 730,
+        "differentPixels": 210,
+        "over16": 13,
+        "over16Pct": 0.004,
+        "maxChannelDelta": 23
+      },
+      "canvasToPreview": {
+        "layers": 62,
+        "extra": [],
+        "maximumCssPx": 0,
+        "missing": [],
+        "boxes": [],
+        "lines": []
+      },
+      "previewToProject": {
+        "layers": 62,
+        "extra": [],
+        "maximumCssPx": 0,
+        "missing": [],
+        "boxes": [],
+        "lines": []
+      }
+    },
+    {
+      "engine": "chromium",
+      "id": "17b1d254-3d68-4f41-8bff-8752401574f7",
+      "previewProjectPixels": {
+        "width": 390,
+        "height": 844,
+        "differentPixels": 15,
+        "over16": 3,
+        "over16Pct": 0.001,
+        "maxChannelDelta": 45
+      },
+      "canvasToPreview": {
+        "layers": 59,
+        "extra": [],
+        "maximumCssPx": 0,
+        "missing": [],
+        "boxes": [],
+        "lines": []
+      },
+      "previewToProject": {
+        "layers": 59,
+        "extra": [],
+        "maximumCssPx": 0,
+        "missing": [],
+        "boxes": [],
+        "lines": []
+      }
+    },
+    {
+      "engine": "chromium",
+      "id": "e3d36fb4-dda1-4ead-b985-f21f0521b013",
+      "previewProjectPixels": {
+        "width": 390,
+        "height": 844,
+        "differentPixels": 20,
+        "over16": 0,
+        "over16Pct": 0,
+        "maxChannelDelta": 1
+      },
+      "canvasToPreview": {
+        "layers": 70,
+        "extra": [],
+        "maximumCssPx": 0,
+        "missing": [],
+        "boxes": [],
+        "lines": []
+      },
+      "previewToProject": {
+        "layers": 70,
+        "extra": [],
+        "maximumCssPx": 0,
+        "missing": [],
+        "boxes": [],
+        "lines": []
+      }
+    },
+    {
+      "engine": "chromium",
+      "id": "656bd4d2-13d7-4a00-bab0-81c16c5f8acb",
+      "previewProjectPixels": {
+        "width": 390,
+        "height": 844,
+        "differentPixels": 811,
+        "over16": 0,
+        "over16Pct": 0,
+        "maxChannelDelta": 6
+      },
+      "canvasToPreview": {
+        "layers": 47,
+        "extra": [],
+        "maximumCssPx": 0,
+        "missing": [],
+        "boxes": [],
+        "lines": []
+      },
+      "previewToProject": {
+        "layers": 47,
+        "extra": [],
+        "maximumCssPx": 0,
+        "missing": [],
+        "boxes": [],
+        "lines": []
+      }
+    },
+    {
+      "engine": "chromium",
+      "id": "95a3e457-95f8-4b1f-ae35-1447db6c4215",
+      "previewProjectPixels": {
+        "width": 390,
+        "height": 844,
+        "differentPixels": 274,
+        "over16": 0,
+        "over16Pct": 0,
+        "maxChannelDelta": 6
+      },
+      "canvasToPreview": {
+        "layers": 66,
+        "extra": [],
+        "maximumCssPx": 0,
+        "missing": [],
+        "boxes": [],
+        "lines": []
+      },
+      "previewToProject": {
+        "layers": 66,
+        "extra": [],
+        "maximumCssPx": 0,
+        "missing": [],
+        "boxes": [],
+        "lines": []
+      }
+    },
+    {
+      "engine": "chromium",
+      "id": "77f272c8-b198-4143-922d-44014c89e546",
+      "previewProjectPixels": {
+        "width": 1440,
+        "height": 1024,
+        "differentPixels": 118869,
+        "over16": 1,
+        "over16Pct": 0,
+        "maxChannelDelta": 17
+      },
+      "canvasToPreview": {
+        "layers": 311,
+        "extra": [],
+        "maximumCssPx": 0,
+        "missing": [],
+        "boxes": [],
+        "lines": []
+      },
+      "previewToProject": {
+        "layers": 311,
+        "extra": [],
+        "maximumCssPx": 0,
+        "missing": [],
+        "boxes": [],
+        "lines": []
+      }
+    },
+    {
+      "engine": "chromium",
+      "id": "6d8bd64c-b80b-41a2-9663-f9cd6414fc68",
+      "previewProjectPixels": {
+        "width": 1440,
+        "height": 1024,
+        "differentPixels": 119945,
+        "over16": 1,
+        "over16Pct": 0,
+        "maxChannelDelta": 17
+      },
+      "canvasToPreview": {
+        "layers": 311,
+        "extra": [],
+        "maximumCssPx": 0,
+        "missing": [],
+        "boxes": [],
+        "lines": []
+      },
+      "previewToProject": {
+        "layers": 311,
+        "extra": [],
+        "maximumCssPx": 0,
+        "missing": [],
+        "boxes": [],
+        "lines": []
+      }
+    },
+    {
+      "engine": "chromium",
+      "id": "atlas-tablet-root",
+      "previewProjectPixels": {
+        "width": 1180,
+        "height": 820,
+        "differentPixels": 18,
+        "over16": 1,
+        "over16Pct": 0,
+        "maxChannelDelta": 57
+      },
+      "canvasToPreview": {
+        "layers": 100,
+        "extra": [],
+        "maximumCssPx": 0,
+        "missing": [],
+        "boxes": [],
+        "lines": []
+      },
+      "previewToProject": {
+        "layers": 100,
+        "extra": [],
+        "maximumCssPx": 0,
+        "missing": [],
+        "boxes": [],
+        "lines": []
+      }
+    },
+    {
+      "engine": "chromium",
+      "id": "atlas-phone-root",
+      "previewProjectPixels": {
+        "width": 390,
+        "height": 844,
+        "differentPixels": 12,
+        "over16": 0,
+        "over16Pct": 0,
+        "maxChannelDelta": 3
+      },
+      "canvasToPreview": {
+        "layers": 85,
+        "extra": [],
+        "maximumCssPx": 0,
+        "missing": [],
+        "boxes": [],
+        "lines": []
+      },
+      "previewToProject": {
+        "layers": 85,
+        "extra": [],
+        "maximumCssPx": 0,
+        "missing": [],
+        "boxes": [],
+        "lines": []
+      }
+    },
+    {
+      "engine": "chromium",
+      "id": "atlas-note-root",
+      "previewProjectPixels": {
+        "width": 390,
+        "height": 844,
+        "differentPixels": 1,
+        "over16": 0,
+        "over16Pct": 0,
+        "maxChannelDelta": 10
+      },
+      "canvasToPreview": {
+        "layers": 60,
+        "extra": [],
+        "maximumCssPx": 0,
+        "missing": [],
+        "boxes": [],
+        "lines": []
+      },
+      "previewToProject": {
+        "layers": 60,
+        "extra": [],
+        "maximumCssPx": 0,
+        "missing": [],
+        "boxes": [],
+        "lines": []
+      }
+    },
+    {
+      "engine": "chromium",
+      "id": "atlas-sheet-root",
+      "previewProjectPixels": {
+        "width": 348,
+        "height": 246,
+        "differentPixels": 0,
+        "over16": 0,
+        "over16Pct": 0,
+        "maxChannelDelta": 0
+      },
+      "canvasToPreview": {
+        "layers": 14,
+        "extra": [],
+        "maximumCssPx": 0,
+        "missing": [],
+        "boxes": [],
+        "lines": []
+      },
+      "previewToProject": {
+        "layers": 14,
+        "extra": [],
+        "maximumCssPx": 0,
+        "missing": [],
+        "boxes": [],
+        "lines": []
+      }
+    }
+  ],
+  "webkit": [
+    {
+      "engine": "webkit",
+      "id": "mkt-desktop",
+      "previewProjectPixels": {
+        "width": 1440,
+        "height": 2120,
+        "differentPixels": 0,
+        "over16": 0,
+        "over16Pct": 0,
+        "maxChannelDelta": 0
+      },
+      "canvasToPreview": {
+        "layers": 107,
+        "extra": [],
+        "maximumCssPx": 0,
+        "missing": [],
+        "boxes": [],
+        "lines": []
+      },
+      "previewToProject": {
+        "layers": 107,
+        "extra": [],
+        "maximumCssPx": 0,
+        "missing": [],
+        "boxes": [],
+        "lines": []
+      }
+    },
+    {
+      "engine": "webkit",
+      "id": "mkt-mobile",
+      "previewProjectPixels": {
+        "width": 390,
+        "height": 980,
+        "differentPixels": 0,
+        "over16": 0,
+        "over16Pct": 0,
+        "maxChannelDelta": 0
+      },
+      "canvasToPreview": {
+        "layers": 18,
+        "extra": [],
+        "maximumCssPx": 0,
+        "missing": [],
+        "boxes": [],
+        "lines": []
+      },
+      "previewToProject": {
+        "layers": 18,
+        "extra": [],
+        "maximumCssPx": 0,
+        "missing": [],
+        "boxes": [],
+        "lines": []
+      }
+    },
+    {
+      "engine": "webkit",
+      "id": "ws-desktop",
+      "previewProjectPixels": {
+        "width": 1440,
+        "height": 900,
+        "differentPixels": 0,
+        "over16": 0,
+        "over16Pct": 0,
+        "maxChannelDelta": 0
+      },
+      "canvasToPreview": {
+        "layers": 116,
+        "extra": [],
+        "maximumCssPx": 0,
+        "missing": [],
+        "boxes": [],
+        "lines": []
+      },
+      "previewToProject": {
+        "layers": 116,
+        "extra": [],
+        "maximumCssPx": 0,
+        "missing": [],
+        "boxes": [],
+        "lines": []
+      }
+    },
+    {
+      "engine": "webkit",
+      "id": "ws-deploy-modal",
+      "previewProjectPixels": {
+        "width": 440,
+        "height": 410,
+        "differentPixels": 730,
+        "over16": 0,
+        "over16Pct": 0,
+        "maxChannelDelta": 9
+      },
+      "canvasToPreview": {
+        "layers": 12,
+        "extra": [],
+        "maximumCssPx": 0,
+        "missing": [],
+        "boxes": [],
+        "lines": []
+      },
+      "previewToProject": {
+        "layers": 12,
+        "extra": [],
+        "maximumCssPx": 0,
+        "missing": [],
+        "boxes": [],
+        "lines": []
+      }
+    },
+    {
+      "engine": "webkit",
+      "id": "2af89d1d-c8f4-44d3-81e4-76cfd259bd44",
+      "previewProjectPixels": {
+        "width": 1210,
+        "height": 834,
+        "differentPixels": 0,
+        "over16": 0,
+        "over16Pct": 0,
+        "maxChannelDelta": 0
+      },
+      "canvasToPreview": {
+        "layers": 136,
+        "extra": [],
+        "maximumCssPx": 0,
+        "missing": [],
+        "boxes": [],
+        "lines": []
+      },
+      "previewToProject": {
+        "layers": 136,
+        "extra": [],
+        "maximumCssPx": 0,
+        "missing": [],
+        "boxes": [],
+        "lines": []
+      }
+    },
+    {
+      "engine": "webkit",
+      "id": "e863a26f-7063-424d-8ca5-a2de05846262",
+      "previewProjectPixels": {
+        "width": 1210,
+        "height": 834,
+        "differentPixels": 0,
+        "over16": 0,
+        "over16Pct": 0,
+        "maxChannelDelta": 0
+      },
+      "canvasToPreview": {
+        "layers": 74,
+        "extra": [],
+        "maximumCssPx": 0,
+        "missing": [],
+        "boxes": [],
+        "lines": []
+      },
+      "previewToProject": {
+        "layers": 74,
+        "extra": [],
+        "maximumCssPx": 0,
+        "missing": [],
+        "boxes": [],
+        "lines": []
+      }
+    },
+    {
+      "engine": "webkit",
+      "id": "5e8b5438-0587-463c-a0d6-cd0599bacde8",
+      "previewProjectPixels": {
+        "width": 1210,
+        "height": 834,
+        "differentPixels": 0,
+        "over16": 0,
+        "over16Pct": 0,
+        "maxChannelDelta": 0
+      },
+      "canvasToPreview": {
+        "layers": 68,
+        "extra": [],
+        "maximumCssPx": 0,
+        "missing": [],
+        "boxes": [],
+        "lines": []
+      },
+      "previewToProject": {
+        "layers": 68,
+        "extra": [],
+        "maximumCssPx": 0,
+        "missing": [],
+        "boxes": [],
+        "lines": []
+      }
+    },
+    {
+      "engine": "webkit",
+      "id": "3043708f-e647-48a1-b52d-0bd7daf226ab",
+      "previewProjectPixels": {
+        "width": 1210,
+        "height": 834,
+        "differentPixels": 0,
+        "over16": 0,
+        "over16Pct": 0,
+        "maxChannelDelta": 0
+      },
+      "canvasToPreview": {
+        "layers": 74,
+        "extra": [],
+        "maximumCssPx": 0,
+        "missing": [],
+        "boxes": [],
+        "lines": []
+      },
+      "previewToProject": {
+        "layers": 74,
+        "extra": [],
+        "maximumCssPx": 0,
+        "missing": [],
+        "boxes": [],
+        "lines": []
+      }
+    },
+    {
+      "engine": "webkit",
+      "id": "fb60e9db-72ea-4d32-8215-4f8a7269b9bd",
+      "previewProjectPixels": {
+        "width": 1210,
+        "height": 834,
+        "differentPixels": 0,
+        "over16": 0,
+        "over16Pct": 0,
+        "maxChannelDelta": 0
+      },
+      "canvasToPreview": {
+        "layers": 38,
+        "extra": [],
+        "maximumCssPx": 0,
+        "missing": [],
+        "boxes": [],
+        "lines": []
+      },
+      "previewToProject": {
+        "layers": 38,
+        "extra": [],
+        "maximumCssPx": 0,
+        "missing": [],
+        "boxes": [],
+        "lines": []
+      }
+    },
+    {
+      "engine": "webkit",
+      "id": "sheet-c03ed0aa-dbee-40a5-8e55-1fd61bc77854",
+      "previewProjectPixels": {
+        "width": 402,
+        "height": 730,
+        "differentPixels": 0,
+        "over16": 0,
+        "over16Pct": 0,
+        "maxChannelDelta": 0
+      },
+      "canvasToPreview": {
+        "layers": 62,
+        "extra": [],
+        "maximumCssPx": 0,
+        "missing": [],
+        "boxes": [],
+        "lines": []
+      },
+      "previewToProject": {
+        "layers": 62,
+        "extra": [],
+        "maximumCssPx": 0,
+        "missing": [],
+        "boxes": [],
+        "lines": []
+      }
+    },
+    {
+      "engine": "webkit",
+      "id": "17b1d254-3d68-4f41-8bff-8752401574f7",
+      "previewProjectPixels": {
+        "width": 390,
+        "height": 844,
+        "differentPixels": 0,
+        "over16": 0,
+        "over16Pct": 0,
+        "maxChannelDelta": 0
+      },
+      "canvasToPreview": {
+        "layers": 59,
+        "extra": [],
+        "maximumCssPx": 0,
+        "missing": [],
+        "boxes": [],
+        "lines": []
+      },
+      "previewToProject": {
+        "layers": 59,
+        "extra": [],
+        "maximumCssPx": 0,
+        "missing": [],
+        "boxes": [],
+        "lines": []
+      }
+    },
+    {
+      "engine": "webkit",
+      "id": "e3d36fb4-dda1-4ead-b985-f21f0521b013",
+      "previewProjectPixels": {
+        "width": 390,
+        "height": 844,
+        "differentPixels": 0,
+        "over16": 0,
+        "over16Pct": 0,
+        "maxChannelDelta": 0
+      },
+      "canvasToPreview": {
+        "layers": 70,
+        "extra": [],
+        "maximumCssPx": 0,
+        "missing": [],
+        "boxes": [],
+        "lines": []
+      },
+      "previewToProject": {
+        "layers": 70,
+        "extra": [],
+        "maximumCssPx": 0,
+        "missing": [],
+        "boxes": [],
+        "lines": []
+      }
+    },
+    {
+      "engine": "webkit",
+      "id": "656bd4d2-13d7-4a00-bab0-81c16c5f8acb",
+      "previewProjectPixels": {
+        "width": 390,
+        "height": 844,
+        "differentPixels": 0,
+        "over16": 0,
+        "over16Pct": 0,
+        "maxChannelDelta": 0
+      },
+      "canvasToPreview": {
+        "layers": 47,
+        "extra": [],
+        "maximumCssPx": 0,
+        "missing": [],
+        "boxes": [],
+        "lines": []
+      },
+      "previewToProject": {
+        "layers": 47,
+        "extra": [],
+        "maximumCssPx": 0,
+        "missing": [],
+        "boxes": [],
+        "lines": []
+      }
+    },
+    {
+      "engine": "webkit",
+      "id": "95a3e457-95f8-4b1f-ae35-1447db6c4215",
+      "previewProjectPixels": {
+        "width": 390,
+        "height": 844,
+        "differentPixels": 0,
+        "over16": 0,
+        "over16Pct": 0,
+        "maxChannelDelta": 0
+      },
+      "canvasToPreview": {
+        "layers": 66,
+        "extra": [],
+        "maximumCssPx": 0,
+        "missing": [],
+        "boxes": [],
+        "lines": []
+      },
+      "previewToProject": {
+        "layers": 66,
+        "extra": [],
+        "maximumCssPx": 0,
+        "missing": [],
+        "boxes": [],
+        "lines": []
+      }
+    },
+    {
+      "engine": "webkit",
+      "id": "77f272c8-b198-4143-922d-44014c89e546",
+      "previewProjectPixels": {
+        "width": 1440,
+        "height": 1024,
+        "differentPixels": 7377,
+        "over16": 0,
+        "over16Pct": 0,
+        "maxChannelDelta": 1
+      },
+      "canvasToPreview": {
+        "layers": 311,
+        "extra": [],
+        "maximumCssPx": 0,
+        "missing": [],
+        "boxes": [],
+        "lines": []
+      },
+      "previewToProject": {
+        "layers": 311,
+        "extra": [],
+        "maximumCssPx": 0,
+        "missing": [],
+        "boxes": [],
+        "lines": []
+      }
+    },
+    {
+      "engine": "webkit",
+      "id": "6d8bd64c-b80b-41a2-9663-f9cd6414fc68",
+      "previewProjectPixels": {
+        "width": 1440,
+        "height": 1024,
+        "differentPixels": 0,
+        "over16": 0,
+        "over16Pct": 0,
+        "maxChannelDelta": 0
+      },
+      "canvasToPreview": {
+        "layers": 311,
+        "extra": [],
+        "maximumCssPx": 0,
+        "missing": [],
+        "boxes": [],
+        "lines": []
+      },
+      "previewToProject": {
+        "layers": 311,
+        "extra": [],
+        "maximumCssPx": 0,
+        "missing": [],
+        "boxes": [],
+        "lines": []
+      }
+    },
+    {
+      "engine": "webkit",
+      "id": "atlas-tablet-root",
+      "previewProjectPixels": {
+        "width": 1180,
+        "height": 820,
+        "differentPixels": 0,
+        "over16": 0,
+        "over16Pct": 0,
+        "maxChannelDelta": 0
+      },
+      "canvasToPreview": {
+        "layers": 100,
+        "extra": [],
+        "maximumCssPx": 0,
+        "missing": [],
+        "boxes": [],
+        "lines": []
+      },
+      "previewToProject": {
+        "layers": 100,
+        "extra": [],
+        "maximumCssPx": 0,
+        "missing": [],
+        "boxes": [],
+        "lines": []
+      }
+    },
+    {
+      "engine": "webkit",
+      "id": "atlas-phone-root",
+      "previewProjectPixels": {
+        "width": 390,
+        "height": 844,
+        "differentPixels": 0,
+        "over16": 0,
+        "over16Pct": 0,
+        "maxChannelDelta": 0
+      },
+      "canvasToPreview": {
+        "layers": 85,
+        "extra": [],
+        "maximumCssPx": 0,
+        "missing": [],
+        "boxes": [],
+        "lines": []
+      },
+      "previewToProject": {
+        "layers": 85,
+        "extra": [],
+        "maximumCssPx": 0,
+        "missing": [],
+        "boxes": [],
+        "lines": []
+      }
+    },
+    {
+      "engine": "webkit",
+      "id": "atlas-note-root",
+      "previewProjectPixels": {
+        "width": 390,
+        "height": 844,
+        "differentPixels": 0,
+        "over16": 0,
+        "over16Pct": 0,
+        "maxChannelDelta": 0
+      },
+      "canvasToPreview": {
+        "layers": 60,
+        "extra": [],
+        "maximumCssPx": 0,
+        "missing": [],
+        "boxes": [],
+        "lines": []
+      },
+      "previewToProject": {
+        "layers": 60,
+        "extra": [],
+        "maximumCssPx": 0,
+        "missing": [],
+        "boxes": [],
+        "lines": []
+      }
+    },
+    {
+      "engine": "webkit",
+      "id": "atlas-sheet-root",
+      "previewProjectPixels": {
+        "width": 348,
+        "height": 246,
+        "differentPixels": 0,
+        "over16": 0,
+        "over16Pct": 0,
+        "maxChannelDelta": 0
+      },
+      "canvasToPreview": {
+        "layers": 14,
+        "extra": [],
+        "maximumCssPx": 0,
+        "missing": [],
+        "boxes": [],
+        "lines": []
+      },
+      "previewToProject": {
+        "layers": 14,
+        "extra": [],
+        "maximumCssPx": 0,
+        "missing": [],
+        "boxes": [],
+        "lines": []
+      }
+    }
+  ],
+  "firefox": [
+    {
+      "engine": "firefox",
+      "id": "mkt-desktop",
+      "previewProjectPixels": {
+        "width": 1440,
+        "height": 2120,
+        "differentPixels": 0,
+        "over16": 0,
+        "over16Pct": 0,
+        "maxChannelDelta": 0
+      },
+      "canvasToPreview": {
+        "layers": 107,
+        "extra": [],
+        "maximumCssPx": 0,
+        "missing": [],
+        "boxes": [],
+        "lines": []
+      },
+      "previewToProject": {
+        "layers": 107,
+        "extra": [],
+        "maximumCssPx": 0,
+        "missing": [],
+        "boxes": [],
+        "lines": []
+      }
+    },
+    {
+      "engine": "firefox",
+      "id": "mkt-mobile",
+      "previewProjectPixels": {
+        "width": 390,
+        "height": 980,
+        "differentPixels": 0,
+        "over16": 0,
+        "over16Pct": 0,
+        "maxChannelDelta": 0
+      },
+      "canvasToPreview": {
+        "layers": 18,
+        "extra": [],
+        "maximumCssPx": 0,
+        "missing": [],
+        "boxes": [],
+        "lines": []
+      },
+      "previewToProject": {
+        "layers": 18,
+        "extra": [],
+        "maximumCssPx": 0,
+        "missing": [],
+        "boxes": [],
+        "lines": []
+      }
+    },
+    {
+      "engine": "firefox",
+      "id": "ws-desktop",
+      "previewProjectPixels": {
+        "width": 1440,
+        "height": 900,
+        "differentPixels": 0,
+        "over16": 0,
+        "over16Pct": 0,
+        "maxChannelDelta": 0
+      },
+      "canvasToPreview": {
+        "layers": 116,
+        "extra": [],
+        "maximumCssPx": 0,
+        "missing": [],
+        "boxes": [],
+        "lines": []
+      },
+      "previewToProject": {
+        "layers": 116,
+        "extra": [],
+        "maximumCssPx": 0,
+        "missing": [],
+        "boxes": [],
+        "lines": []
+      }
+    },
+    {
+      "engine": "firefox",
+      "id": "ws-deploy-modal",
+      "previewProjectPixels": {
+        "width": 440,
+        "height": 410,
+        "differentPixels": 906,
+        "over16": 0,
+        "over16Pct": 0,
+        "maxChannelDelta": 10
+      },
+      "canvasToPreview": {
+        "layers": 12,
+        "extra": [],
+        "maximumCssPx": 0,
+        "missing": [],
+        "boxes": [],
+        "lines": []
+      },
+      "previewToProject": {
+        "layers": 12,
+        "extra": [],
+        "maximumCssPx": 0,
+        "missing": [],
+        "boxes": [],
+        "lines": []
+      }
+    },
+    {
+      "engine": "firefox",
+      "id": "2af89d1d-c8f4-44d3-81e4-76cfd259bd44",
+      "previewProjectPixels": {
+        "width": 1210,
+        "height": 834,
+        "differentPixels": 0,
+        "over16": 0,
+        "over16Pct": 0,
+        "maxChannelDelta": 0
+      },
+      "canvasToPreview": {
+        "layers": 136,
+        "extra": [],
+        "maximumCssPx": 0,
+        "missing": [],
+        "boxes": [],
+        "lines": []
+      },
+      "previewToProject": {
+        "layers": 136,
+        "extra": [],
+        "maximumCssPx": 0,
+        "missing": [],
+        "boxes": [],
+        "lines": []
+      }
+    },
+    {
+      "engine": "firefox",
+      "id": "e863a26f-7063-424d-8ca5-a2de05846262",
+      "previewProjectPixels": {
+        "width": 1210,
+        "height": 834,
+        "differentPixels": 0,
+        "over16": 0,
+        "over16Pct": 0,
+        "maxChannelDelta": 0
+      },
+      "canvasToPreview": {
+        "layers": 74,
+        "extra": [],
+        "maximumCssPx": 0,
+        "missing": [],
+        "boxes": [],
+        "lines": []
+      },
+      "previewToProject": {
+        "layers": 74,
+        "extra": [],
+        "maximumCssPx": 0,
+        "missing": [],
+        "boxes": [],
+        "lines": []
+      }
+    },
+    {
+      "engine": "firefox",
+      "id": "5e8b5438-0587-463c-a0d6-cd0599bacde8",
+      "previewProjectPixels": {
+        "width": 1210,
+        "height": 834,
+        "differentPixels": 0,
+        "over16": 0,
+        "over16Pct": 0,
+        "maxChannelDelta": 0
+      },
+      "canvasToPreview": {
+        "layers": 68,
+        "extra": [],
+        "maximumCssPx": 0,
+        "missing": [],
+        "boxes": [],
+        "lines": []
+      },
+      "previewToProject": {
+        "layers": 68,
+        "extra": [],
+        "maximumCssPx": 0,
+        "missing": [],
+        "boxes": [],
+        "lines": []
+      }
+    },
+    {
+      "engine": "firefox",
+      "id": "3043708f-e647-48a1-b52d-0bd7daf226ab",
+      "previewProjectPixels": {
+        "width": 1210,
+        "height": 834,
+        "differentPixels": 0,
+        "over16": 0,
+        "over16Pct": 0,
+        "maxChannelDelta": 0
+      },
+      "canvasToPreview": {
+        "layers": 74,
+        "extra": [],
+        "maximumCssPx": 0,
+        "missing": [],
+        "boxes": [],
+        "lines": []
+      },
+      "previewToProject": {
+        "layers": 74,
+        "extra": [],
+        "maximumCssPx": 0,
+        "missing": [],
+        "boxes": [],
+        "lines": []
+      }
+    },
+    {
+      "engine": "firefox",
+      "id": "fb60e9db-72ea-4d32-8215-4f8a7269b9bd",
+      "previewProjectPixels": {
+        "width": 1210,
+        "height": 834,
+        "differentPixels": 0,
+        "over16": 0,
+        "over16Pct": 0,
+        "maxChannelDelta": 0
+      },
+      "canvasToPreview": {
+        "layers": 38,
+        "extra": [],
+        "maximumCssPx": 0,
+        "missing": [],
+        "boxes": [],
+        "lines": []
+      },
+      "previewToProject": {
+        "layers": 38,
+        "extra": [],
+        "maximumCssPx": 0,
+        "missing": [],
+        "boxes": [],
+        "lines": []
+      }
+    },
+    {
+      "engine": "firefox",
+      "id": "sheet-c03ed0aa-dbee-40a5-8e55-1fd61bc77854",
+      "previewProjectPixels": {
+        "width": 402,
+        "height": 730,
+        "differentPixels": 0,
+        "over16": 0,
+        "over16Pct": 0,
+        "maxChannelDelta": 0
+      },
+      "canvasToPreview": {
+        "layers": 62,
+        "extra": [],
+        "maximumCssPx": 0,
+        "missing": [],
+        "boxes": [],
+        "lines": []
+      },
+      "previewToProject": {
+        "layers": 62,
+        "extra": [],
+        "maximumCssPx": 0,
+        "missing": [],
+        "boxes": [],
+        "lines": []
+      }
+    },
+    {
+      "engine": "firefox",
+      "id": "17b1d254-3d68-4f41-8bff-8752401574f7",
+      "previewProjectPixels": {
+        "width": 390,
+        "height": 844,
+        "differentPixels": 0,
+        "over16": 0,
+        "over16Pct": 0,
+        "maxChannelDelta": 0
+      },
+      "canvasToPreview": {
+        "layers": 59,
+        "extra": [],
+        "maximumCssPx": 0,
+        "missing": [],
+        "boxes": [],
+        "lines": []
+      },
+      "previewToProject": {
+        "layers": 59,
+        "extra": [],
+        "maximumCssPx": 0,
+        "missing": [],
+        "boxes": [],
+        "lines": []
+      }
+    },
+    {
+      "engine": "firefox",
+      "id": "e3d36fb4-dda1-4ead-b985-f21f0521b013",
+      "previewProjectPixels": {
+        "width": 390,
+        "height": 844,
+        "differentPixels": 0,
+        "over16": 0,
+        "over16Pct": 0,
+        "maxChannelDelta": 0
+      },
+      "canvasToPreview": {
+        "layers": 70,
+        "extra": [],
+        "maximumCssPx": 0,
+        "missing": [],
+        "boxes": [],
+        "lines": []
+      },
+      "previewToProject": {
+        "layers": 70,
+        "extra": [],
+        "maximumCssPx": 0,
+        "missing": [],
+        "boxes": [],
+        "lines": []
+      }
+    },
+    {
+      "engine": "firefox",
+      "id": "656bd4d2-13d7-4a00-bab0-81c16c5f8acb",
+      "previewProjectPixels": {
+        "width": 390,
+        "height": 844,
+        "differentPixels": 0,
+        "over16": 0,
+        "over16Pct": 0,
+        "maxChannelDelta": 0
+      },
+      "canvasToPreview": {
+        "layers": 47,
+        "extra": [],
+        "maximumCssPx": 0,
+        "missing": [],
+        "boxes": [],
+        "lines": []
+      },
+      "previewToProject": {
+        "layers": 47,
+        "extra": [],
+        "maximumCssPx": 0,
+        "missing": [],
+        "boxes": [],
+        "lines": []
+      }
+    },
+    {
+      "engine": "firefox",
+      "id": "95a3e457-95f8-4b1f-ae35-1447db6c4215",
+      "previewProjectPixels": {
+        "width": 390,
+        "height": 844,
+        "differentPixels": 0,
+        "over16": 0,
+        "over16Pct": 0,
+        "maxChannelDelta": 0
+      },
+      "canvasToPreview": {
+        "layers": 66,
+        "extra": [],
+        "maximumCssPx": 0,
+        "missing": [],
+        "boxes": [],
+        "lines": []
+      },
+      "previewToProject": {
+        "layers": 66,
+        "extra": [],
+        "maximumCssPx": 0,
+        "missing": [],
+        "boxes": [],
+        "lines": []
+      }
+    },
+    {
+      "engine": "firefox",
+      "id": "77f272c8-b198-4143-922d-44014c89e546",
+      "previewProjectPixels": {
+        "width": 1440,
+        "height": 1024,
+        "differentPixels": 0,
+        "over16": 0,
+        "over16Pct": 0,
+        "maxChannelDelta": 0
+      },
+      "canvasToPreview": {
+        "layers": 311,
+        "extra": [],
+        "maximumCssPx": 0,
+        "missing": [],
+        "boxes": [],
+        "lines": []
+      },
+      "previewToProject": {
+        "layers": 311,
+        "extra": [],
+        "maximumCssPx": 0,
+        "missing": [],
+        "boxes": [],
+        "lines": []
+      }
+    },
+    {
+      "engine": "firefox",
+      "id": "6d8bd64c-b80b-41a2-9663-f9cd6414fc68",
+      "previewProjectPixels": {
+        "width": 1440,
+        "height": 1024,
+        "differentPixels": 0,
+        "over16": 0,
+        "over16Pct": 0,
+        "maxChannelDelta": 0
+      },
+      "canvasToPreview": {
+        "layers": 311,
+        "extra": [],
+        "maximumCssPx": 0,
+        "missing": [],
+        "boxes": [],
+        "lines": []
+      },
+      "previewToProject": {
+        "layers": 311,
+        "extra": [],
+        "maximumCssPx": 0,
+        "missing": [],
+        "boxes": [],
+        "lines": []
+      }
+    },
+    {
+      "engine": "firefox",
+      "id": "atlas-tablet-root",
+      "previewProjectPixels": {
+        "width": 1180,
+        "height": 820,
+        "differentPixels": 0,
+        "over16": 0,
+        "over16Pct": 0,
+        "maxChannelDelta": 0
+      },
+      "canvasToPreview": {
+        "layers": 100,
+        "extra": [],
+        "maximumCssPx": 0,
+        "missing": [],
+        "boxes": [],
+        "lines": []
+      },
+      "previewToProject": {
+        "layers": 100,
+        "extra": [],
+        "maximumCssPx": 0,
+        "missing": [],
+        "boxes": [],
+        "lines": []
+      }
+    },
+    {
+      "engine": "firefox",
+      "id": "atlas-phone-root",
+      "previewProjectPixels": {
+        "width": 390,
+        "height": 844,
+        "differentPixels": 0,
+        "over16": 0,
+        "over16Pct": 0,
+        "maxChannelDelta": 0
+      },
+      "canvasToPreview": {
+        "layers": 85,
+        "extra": [],
+        "maximumCssPx": 0,
+        "missing": [],
+        "boxes": [],
+        "lines": []
+      },
+      "previewToProject": {
+        "layers": 85,
+        "extra": [],
+        "maximumCssPx": 0,
+        "missing": [],
+        "boxes": [],
+        "lines": []
+      }
+    },
+    {
+      "engine": "firefox",
+      "id": "atlas-note-root",
+      "previewProjectPixels": {
+        "width": 390,
+        "height": 844,
+        "differentPixels": 0,
+        "over16": 0,
+        "over16Pct": 0,
+        "maxChannelDelta": 0
+      },
+      "canvasToPreview": {
+        "layers": 60,
+        "extra": [],
+        "maximumCssPx": 0,
+        "missing": [],
+        "boxes": [],
+        "lines": []
+      },
+      "previewToProject": {
+        "layers": 60,
+        "extra": [],
+        "maximumCssPx": 0,
+        "missing": [],
+        "boxes": [],
+        "lines": []
+      }
+    },
+    {
+      "engine": "firefox",
+      "id": "atlas-sheet-root",
+      "previewProjectPixels": {
+        "width": 348,
+        "height": 246,
+        "differentPixels": 0,
+        "over16": 0,
+        "over16Pct": 0,
+        "maxChannelDelta": 0
+      },
+      "canvasToPreview": {
+        "layers": 14,
+        "extra": [],
+        "maximumCssPx": 0,
+        "missing": [],
+        "boxes": [],
+        "lines": []
+      },
+      "previewToProject": {
+        "layers": 14,
+        "extra": [],
+        "maximumCssPx": 0,
+        "missing": [],
+        "boxes": [],
+        "lines": []
+      }
+    }
+  ],
+  "chromeCanvas": [
+    {
+      "id": "mkt-desktop",
+      "canvasToReactPixels": {
+        "width": 1440,
+        "height": 2120,
+        "differentPixels": 121316,
+        "over16": 0,
+        "over16Pct": 0,
+        "maxChannelDelta": 15
+      },
+      "canvasToReactTree": {
+        "layers": 107,
+        "movedParents": [],
+        "zChanges": [],
+        "siblingSequenceChanges": [],
+        "extra": [],
+        "maximumCssPx": 0,
+        "missing": [],
+        "boxes": [],
+        "lines": []
+      }
+    },
+    {
+      "id": "mkt-mobile",
+      "canvasToReactPixels": {
+        "width": 390,
+        "height": 980,
+        "differentPixels": 1196,
+        "over16": 0,
+        "over16Pct": 0,
+        "maxChannelDelta": 4
+      },
+      "canvasToReactTree": {
+        "layers": 18,
+        "movedParents": [],
+        "zChanges": [],
+        "siblingSequenceChanges": [],
+        "extra": [],
+        "maximumCssPx": 0,
+        "missing": [],
+        "boxes": [],
+        "lines": []
+      }
+    },
+    {
+      "id": "ws-desktop",
+      "canvasToReactPixels": {
+        "width": 1440,
+        "height": 900,
+        "differentPixels": 1898,
+        "over16": 0,
+        "over16Pct": 0,
+        "maxChannelDelta": 15
+      },
+      "canvasToReactTree": {
+        "layers": 116,
+        "movedParents": [],
+        "zChanges": [],
+        "siblingSequenceChanges": [],
+        "extra": [],
+        "maximumCssPx": 0,
+        "missing": [],
+        "boxes": [],
+        "lines": []
+      }
+    },
+    {
+      "id": "ws-deploy-modal",
+      "canvasToReactPixels": {
+        "width": 440,
+        "height": 410,
+        "differentPixels": 1253,
+        "over16": 0,
+        "over16Pct": 0,
+        "maxChannelDelta": 10
+      },
+      "canvasToReactTree": {
+        "layers": 12,
+        "movedParents": [],
+        "zChanges": [],
+        "siblingSequenceChanges": [],
+        "extra": [],
+        "maximumCssPx": 0,
+        "missing": [],
+        "boxes": [],
+        "lines": []
+      }
+    },
+    {
+      "id": "2af89d1d-c8f4-44d3-81e4-76cfd259bd44",
+      "canvasToReactPixels": {
+        "width": 1210,
+        "height": 834,
+        "differentPixels": 34700,
+        "over16": 9,
+        "over16Pct": 0.001,
+        "maxChannelDelta": 42
+      },
+      "canvasToReactTree": {
+        "layers": 136,
+        "movedParents": [],
+        "zChanges": [],
+        "siblingSequenceChanges": [],
+        "extra": [],
+        "maximumCssPx": 0,
+        "missing": [],
+        "boxes": [],
+        "lines": []
+      }
+    },
+    {
+      "id": "e863a26f-7063-424d-8ca5-a2de05846262",
+      "canvasToReactPixels": {
+        "width": 1210,
+        "height": 834,
+        "differentPixels": 89,
+        "over16": 4,
+        "over16Pct": 0,
+        "maxChannelDelta": 23
+      },
+      "canvasToReactTree": {
+        "layers": 74,
+        "movedParents": [],
+        "zChanges": [],
+        "siblingSequenceChanges": [],
+        "extra": [],
+        "maximumCssPx": 0,
+        "missing": [],
+        "boxes": [],
+        "lines": []
+      }
+    },
+    {
+      "id": "5e8b5438-0587-463c-a0d6-cd0599bacde8",
+      "canvasToReactPixels": {
+        "width": 1210,
+        "height": 834,
+        "differentPixels": 80,
+        "over16": 0,
+        "over16Pct": 0,
+        "maxChannelDelta": 5
+      },
+      "canvasToReactTree": {
+        "layers": 68,
+        "movedParents": [],
+        "zChanges": [],
+        "siblingSequenceChanges": [],
+        "extra": [],
+        "maximumCssPx": 0,
+        "missing": [],
+        "boxes": [],
+        "lines": []
+      }
+    },
+    {
+      "id": "3043708f-e647-48a1-b52d-0bd7daf226ab",
+      "canvasToReactPixels": {
+        "width": 1210,
+        "height": 834,
+        "differentPixels": 107,
+        "over16": 4,
+        "over16Pct": 0,
+        "maxChannelDelta": 19
+      },
+      "canvasToReactTree": {
+        "layers": 74,
+        "movedParents": [],
+        "zChanges": [],
+        "siblingSequenceChanges": [],
+        "extra": [],
+        "maximumCssPx": 0,
+        "missing": [],
+        "boxes": [],
+        "lines": []
+      }
+    },
+    {
+      "id": "fb60e9db-72ea-4d32-8215-4f8a7269b9bd",
+      "canvasToReactPixels": {
+        "width": 1210,
+        "height": 834,
+        "differentPixels": 176,
+        "over16": 0,
+        "over16Pct": 0,
+        "maxChannelDelta": 4
+      },
+      "canvasToReactTree": {
+        "layers": 38,
+        "movedParents": [],
+        "zChanges": [],
+        "siblingSequenceChanges": [],
+        "extra": [],
+        "maximumCssPx": 0,
+        "missing": [],
+        "boxes": [],
+        "lines": []
+      }
+    },
+    {
+      "id": "sheet-c03ed0aa-dbee-40a5-8e55-1fd61bc77854",
+      "canvasToReactPixels": {
+        "width": 402,
+        "height": 730,
+        "differentPixels": 184,
+        "over16": 13,
+        "over16Pct": 0.004,
+        "maxChannelDelta": 31
+      },
+      "canvasToReactTree": {
+        "layers": 62,
+        "movedParents": [],
+        "zChanges": [],
+        "siblingSequenceChanges": [],
+        "extra": [],
+        "maximumCssPx": 0,
+        "missing": [],
+        "boxes": [],
+        "lines": []
+      }
+    },
+    {
+      "id": "17b1d254-3d68-4f41-8bff-8752401574f7",
+      "canvasToReactPixels": {
+        "width": 390,
+        "height": 844,
+        "differentPixels": 22,
+        "over16": 18,
+        "over16Pct": 0.005,
+        "maxChannelDelta": 19
+      },
+      "canvasToReactTree": {
+        "layers": 59,
+        "movedParents": [],
+        "zChanges": [],
+        "siblingSequenceChanges": [],
+        "extra": [],
+        "maximumCssPx": 0,
+        "missing": [],
+        "boxes": [],
+        "lines": []
+      }
+    },
+    {
+      "id": "e3d36fb4-dda1-4ead-b985-f21f0521b013",
+      "canvasToReactPixels": {
+        "width": 390,
+        "height": 844,
+        "differentPixels": 24,
+        "over16": 18,
+        "over16Pct": 0.005,
+        "maxChannelDelta": 19
+      },
+      "canvasToReactTree": {
+        "layers": 70,
+        "movedParents": [],
+        "zChanges": [],
+        "siblingSequenceChanges": [],
+        "extra": [],
+        "maximumCssPx": 0,
+        "missing": [],
+        "boxes": [],
+        "lines": []
+      }
+    },
+    {
+      "id": "656bd4d2-13d7-4a00-bab0-81c16c5f8acb",
+      "canvasToReactPixels": {
+        "width": 390,
+        "height": 844,
+        "differentPixels": 848,
+        "over16": 18,
+        "over16Pct": 0.005,
+        "maxChannelDelta": 20
+      },
+      "canvasToReactTree": {
+        "layers": 47,
+        "movedParents": [],
+        "zChanges": [],
+        "siblingSequenceChanges": [],
+        "extra": [],
+        "maximumCssPx": 0,
+        "missing": [],
+        "boxes": [],
+        "lines": []
+      }
+    },
+    {
+      "id": "95a3e457-95f8-4b1f-ae35-1447db6c4215",
+      "canvasToReactPixels": {
+        "width": 390,
+        "height": 844,
+        "differentPixels": 233,
+        "over16": 18,
+        "over16Pct": 0.005,
+        "maxChannelDelta": 20
+      },
+      "canvasToReactTree": {
+        "layers": 66,
+        "movedParents": [],
+        "zChanges": [],
+        "siblingSequenceChanges": [],
+        "extra": [],
+        "maximumCssPx": 0,
+        "missing": [],
+        "boxes": [],
+        "lines": []
+      }
+    },
+    {
+      "id": "77f272c8-b198-4143-922d-44014c89e546",
+      "canvasToReactPixels": {
+        "width": 1440,
+        "height": 1024,
+        "differentPixels": 81328,
+        "over16": 1,
+        "over16Pct": 0,
+        "maxChannelDelta": 17
+      },
+      "canvasToReactTree": {
+        "layers": 311,
+        "movedParents": [],
+        "zChanges": [],
+        "siblingSequenceChanges": [],
+        "extra": [],
+        "maximumCssPx": 0,
+        "missing": [],
+        "boxes": [],
+        "lines": []
+      }
+    },
+    {
+      "id": "6d8bd64c-b80b-41a2-9663-f9cd6414fc68",
+      "canvasToReactPixels": {
+        "width": 1440,
+        "height": 1024,
+        "differentPixels": 82569,
+        "over16": 1,
+        "over16Pct": 0,
+        "maxChannelDelta": 17
+      },
+      "canvasToReactTree": {
+        "layers": 311,
+        "movedParents": [],
+        "zChanges": [],
+        "siblingSequenceChanges": [],
+        "extra": [],
+        "maximumCssPx": 0,
+        "missing": [],
+        "boxes": [],
+        "lines": []
+      }
+    },
+    {
+      "id": "atlas-tablet-root",
+      "canvasToReactPixels": {
+        "width": 1180,
+        "height": 820,
+        "differentPixels": 102,
+        "over16": 1,
+        "over16Pct": 0,
+        "maxChannelDelta": 57
+      },
+      "canvasToReactTree": {
+        "layers": 100,
+        "movedParents": [],
+        "zChanges": [],
+        "siblingSequenceChanges": [],
+        "extra": [],
+        "maximumCssPx": 0,
+        "missing": [],
+        "boxes": [],
+        "lines": []
+      }
+    },
+    {
+      "id": "atlas-phone-root",
+      "canvasToReactPixels": {
+        "width": 390,
+        "height": 844,
+        "differentPixels": 233,
+        "over16": 0,
+        "over16Pct": 0,
+        "maxChannelDelta": 9
+      },
+      "canvasToReactTree": {
+        "layers": 85,
+        "movedParents": [],
+        "zChanges": [],
+        "siblingSequenceChanges": [],
+        "extra": [],
+        "maximumCssPx": 0,
+        "missing": [],
+        "boxes": [],
+        "lines": []
+      }
+    },
+    {
+      "id": "atlas-note-root",
+      "canvasToReactPixels": {
+        "width": 390,
+        "height": 844,
+        "differentPixels": 0,
+        "over16": 0,
+        "over16Pct": 0,
+        "maxChannelDelta": 0
+      },
+      "canvasToReactTree": {
+        "layers": 60,
+        "movedParents": [],
+        "zChanges": [],
+        "siblingSequenceChanges": [],
+        "extra": [],
+        "maximumCssPx": 0,
+        "missing": [],
+        "boxes": [],
+        "lines": []
+      }
+    },
+    {
+      "id": "atlas-sheet-root",
+      "canvasToReactPixels": {
+        "width": 348,
+        "height": 246,
+        "differentPixels": 0,
+        "over16": 0,
+        "over16Pct": 0,
+        "maxChannelDelta": 0
+      },
+      "canvasToReactTree": {
+        "layers": 14,
+        "movedParents": [],
+        "zChanges": [],
+        "siblingSequenceChanges": [],
+        "extra": [],
+        "maximumCssPx": 0,
+        "missing": [],
+        "boxes": [],
+        "lines": []
+      }
+    }
+  ],
+  "targetedEditor": [
+    {
+      "check": "responsive-player",
+      "result": {
+        "fluidWidths": [
+          375,
+          390,
+          768,
+          1024,
+          1440
+        ],
+        "anchored": true,
+        "fixedTarget": 300
+      }
+    },
+    {
+      "check": "rich-text",
+      "result": {
+        "text": "设计工具 Studio",
+        "width": 152,
+        "height": 42,
+        "parts": [
+          [
+            "设计",
+            "700",
+            "30px",
+            "underline"
+          ],
+          [
+            "工具 Studio",
+            "400",
+            "18px",
+            "none"
+          ]
+        ],
+        "localFont": [
+          "设",
+          "serif",
+          "600"
+        ]
+      }
+    },
+    {
+      "check": "mask",
+      "result": {
+        "hit": [
+          true,
+          false
+        ],
+        "curve": "path(\"M 20 70 C 20 42.3858 36.7893 20 57.5 20 C 78.2107 20 95 42.3858 95 70 C 95 97.6142 78.2107 120 57.5 120 C 36.7893 120 20 97.6142 20 70 Z\")",
+        "released": true,
+        "selectedCoveredLayer": true
+      }
+    },
+    {
+      "check": "nested-instances",
+      "result": {
+        "exposedNestedSwap": true,
+        "forwardedLevels": 3,
+        "retainedTitle": true,
+        "updatedFromNestedMaster": true,
+        "undoRedo": true,
+        "reopened": true
+      }
+    }
+  ],
+  "targetedProjects": [
+    "responsive-player · install, build and browser passed",
+    "rich · install, build and browser passed",
+    "mask · install, build and browser passed",
+    "nested-instances · install, build and browser passed",
+    "forwarded-instances · install, build and browser passed"
+  ]
+}

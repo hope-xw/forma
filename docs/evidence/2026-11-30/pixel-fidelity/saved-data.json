@@ -1,0 +1,36 @@
+{
+  "aura-showcase": {
+    ".forma": {
+      "originalMember": "document.json",
+      "equalBytes": true,
+      "sha256": "ed407dbaabb4dffb83a177fdfc6bad96d4cc9eb3ec00058af4dc79f7d5931c40"
+    },
+    "-edited.zip": {
+      "originalMember": "design.forma.json",
+      "equalBytes": true,
+      "sha256": "c3a0e6a619edb26ddc8b98e713203d828ddf1a51e6d0058675862da19bd03970"
+    },
+    "-roundtrip.zip": {
+      "originalMember": "design.forma.json",
+      "equalBytes": true,
+      "sha256": "71308eb02940f1be47bfd6b434e024e01e59575d1332ba72419f74d85a6e0958"
+    }
+  },
+  "mobile-studio": {
+    ".forma": {
+      "originalMember": "document.json",
+      "equalBytes": true,
+      "sha256": "e9d3e43dcfe53f35b26b5c9e0a5e66d54dbc3da8adba63bbdad6c65390178e1c"
+    },
+    "-edited.zip": {
+      "originalMember": "design.forma.json",
+      "equalBytes": true,
+      "sha256": "f35dc3fd8093d1e20c1befe5663c9fd4f33ccbe5aa157f2903c86d8fd222a287"
+    },
+    "-roundtrip.zip": {
+      "originalMember": "design.forma.json",
+      "equalBytes": true,
+      "sha256": "9a617c8611eded41573a8494fa8ff68000c76a6cb3b04ab9cf436802ab652933"
+    }
+  }
+}

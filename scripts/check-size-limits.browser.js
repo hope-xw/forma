@@ -79,6 +79,7 @@ async (page) => {
   const wide = await measure("data-node-id");
   if (wide.join(",") !== "100,320,300") throw Error(JSON.stringify(wide));
   await b("预览").click();
+  await page.locator("[data-design-id]").first().waitFor();
   if ((await measure("data-design-id")).join(",") !== wide.join(","))
     throw Error("Preview differs");
   await b("关闭预览").click();

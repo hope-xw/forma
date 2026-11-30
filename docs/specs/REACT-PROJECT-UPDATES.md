@@ -1,6 +1,6 @@
 # React 工程与改版更新
 
-最近更新日期 2026-11-23 · 状态 **已实施并验收**
+最近更新日期 2026-11-30 · 状态 **已实施并验收**
 
 关联源码 [工程生成器](../../src/compiler/runtime.ts)、[独立组件](../../src/compiler/component-project.ts)、[ZIP 与入口](../../src/infrastructure/export-project.ts)、[版本清单和冲突判断](../../src/infrastructure/project-revision.ts)。
 
@@ -13,3 +13,20 @@
 5. 当前版本以前没有清单的工程需先重新导出，再把手写业务接入新工程。选择其他设计文件的 ZIP、缺少原选区或非法 ZIP 时，编辑器提示原因。
 
 验收使用 `designer-delivery` 浏览器场景和同名独立工程用例。实际操作包括接入邮箱和提交回调、改卡片跨度、检查冲突、合并、重新安装构建，并从独立工程输入和提交。非法邮箱在浏览器内被拦截；合法邮箱由本机测试 API 返回 422，修正后回传 201，界面显示成功。实际更新保留开发者的 `src/business.ts` 和 `src/feedback-client.ts`。[可运行的二次导出工程](../evidence/2026-11-20/v0.4.0/feedback-react.zip)。
+
+## 从 React 工程回写设计稿
+
+在原设计文件打开「文件菜单 → 从 React 工程回写设计稿…」。选择完整源码 ZIP，保留导出时的清单及附稿。选区工程和整文件工程共用入口。工程保留根目录或单层外目录均可。输入仍使用 512 MiB 压缩、1 GiB 展开的限制。
+
+- 小页面读取生成 TSX 中的静态 JSON 节点数组，大页面读取对应的 `*.nodes.json`。按稳定 ID 对比文字、控件、矢量、支持的 CSS 属性、变量绑定、同父图层顺序以及 `gridBreakpoint.rules`。实例文字和外观修改登记为覆盖，组件结构保护照常生效。
+- `program.rules` / `multiRules` 记录原型动作。`design-system.json` 和 `src/tokens.css` 记录变量模式值。静态局部样式支持精确的 `data-design-id` 或 `data-component` 属性选择器，可从入口导入 CSS、链接本地样式表或在 `index.html` 写入样式。节点已有内联样式时遵守其优先级。普通 CSS 媒体规则支持跟随视口画板上的单一 `max-width` 像素条件及可映射的原生断点属性。
+- 打开审阅时显示文件、图层、字段及新值。原稿和工程同时修改同一字段时阻止整批应用，已锁定图层和实例内部的受保护编辑同样要处理。超出映射范围的代码列入审阅，设计师可以明确选择仅应用已识别改动。
+- `.forma` 快照摘要和文档 ID 必须匹配；页面生成基线无法重建时提示对应模块。编辑器只解析源码数据。原稿、标签页或预览状态在审阅后变化时须重新选取 ZIP。应用一次进入撤销历史，同一工程重复回写产生零项改动。
+
+已验的工程修改及两份整稿的回转文件见[本次验收](../evidence/2026-11-30/react-writeback/REPORT.md)。手写 JSX 组件、业务事件函数、任意选择器、新建或跨父重挂的图层仍需人工处理。独立 HTML 转稿通过现有的 Agent 草稿入口，生成新的可编辑画板。
+
+### 原生尺寸逐像素复核
+
+在 Chrome 以 1 倍设备像素比打开回写保存的原稿，逐板对照 100% 画布、预览与独立运行的开发工程。坐标以画板左上角为原点，按 RGB 三通道的最大绝对差统计。保留非零差的像素数、最大通道差和通道差大于 16 的像素数。单点也应保留两侧截图与坐标，重叠图层需逐层隐藏核实来源。
+
+先用 `scripts/check-project-writeback.mjs` 从文件菜单生成往返产物，再运行 `FORMA_WRITEBACK_DIR=output/playwright/project-writeback FORMA_PIXEL_LIMIT=0 node scripts/check-render-parity.mjs`。指定 `FORMA_URL` 可选择待测编辑器，指定 `FORMA_VISUAL_DIR` 会在超差时保存画布、预览和开发工程截图。

@@ -1,0 +1,37 @@
+{
+  "html": "<section data-forma-name=\"Toolbar\"><span class=\"wide\">Desktop actions</span><span class=\"narrow\">Mobile menu</span></section>",
+  "css": ".narrow{display:none}@media(max-width:480px){.wide{display:none}.narrow{display:block}}",
+  "states": {
+    "375": {
+      "texts": [
+        "Desktop actions",
+        "Mobile menu"
+      ],
+      "breakpoints": 0
+    },
+    "768": {
+      "texts": [
+        "Desktop actions",
+        "Mobile menu"
+      ],
+      "breakpoints": 0
+    }
+  },
+  "images": {
+    "unregistered": {
+      "bitmapLayers": 1,
+      "warnings": []
+    },
+    "registered": {
+      "bitmapLayers": 1,
+      "warnings": []
+    }
+  },
+  "viewportPickerCount": 1,
+  "wideDesignIn375Preview": {
+    "layoutWidth": 375,
+    "visualWidth": 277,
+    "viewport": 375,
+    "text": "Mobile menu"
+  }
+}

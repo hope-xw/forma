@@ -436,13 +436,12 @@ export function VectorEditor({
     if (node) e.attempt(() => commit(next));
     else setWorking(next.length ? next : newPaths());
   }
-  const draftHasAnchors =
-    !node && !blocked && paths[0].contours[0].anchors.length > 0;
+  const draftCanUndo =
+    !node && !blocked ? paths[0].contours[0].anchors.length > 0 : null;
   useLayoutEffect(() => {
-    if (!draftHasAnchors) return;
-    e.setCanUndoDraft(true);
-    return () => e.setCanUndoDraft(false);
-  }, [draftHasAnchors, e.setCanUndoDraft]);
+    e.setCanUndoDraft(draftCanUndo);
+    return () => e.setCanUndoDraft(null);
+  }, [draftCanUndo, e.setCanUndoDraft]);
 
   useLayoutEffect(() => {
     if (blocked) return;
@@ -455,7 +454,8 @@ export function VectorEditor({
         return true;
       },
       undo() {
-        if (!canEditNow() || !draftHasAnchors) return false;
+        if (!canEditNow() || node) return false;
+        if (!draftCanUndo) return true;
         cancelGesture();
         const next = structuredClone(paths);
         const anchors = next[0].contours[0].anchors;

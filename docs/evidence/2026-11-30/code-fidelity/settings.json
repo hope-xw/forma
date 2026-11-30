@@ -1,0 +1,1765 @@
+{
+  "browser": "158.0.8127.37",
+  "settings": {
+    "stats": {
+      "created": 74,
+      "imagesLocalized": 0,
+      "vectorsConverted": 0,
+      "autoLayoutFrames": 28
+    },
+    "warnings": [
+      "SVG 没有可编辑路径：svg"
+    ],
+    "root": "html-e0065409-b527-4b0f-90cc-40e063b64309",
+    "source": {
+      "nodes": [
+        {
+          "name": "手机 · 设置 · Light",
+          "id": "17b1d254-3d68-4f41-8bff-8752401574f7",
+          "x": 0,
+          "y": 0,
+          "w": 390,
+          "h": 844,
+          "color": "rgb(30, 41, 59)",
+          "bg": "color(srgb 0.952941 0.960784 0.976471)",
+          "fill": "none",
+          "transform": "none"
+        },
+        {
+          "name": "状态栏",
+          "id": "5d3cfab2-d2b8-47f5-bc6e-3bb85640bcb4",
+          "x": 0,
+          "y": 0,
+          "w": 390,
+          "h": 52,
+          "color": "rgb(25, 34, 52)",
+          "bg": "rgba(255, 255, 255, 0)",
+          "fill": "none",
+          "transform": "none"
+        },
+        {
+          "name": "9:41",
+          "id": "c56b4dea-c909-433b-9b23-900b811f029b",
+          "x": 28,
+          "y": 15,
+          "w": 70,
+          "h": 23,
+          "color": "color(srgb 0.0980392 0.133333 0.203922)",
+          "bg": "rgba(0, 0, 0, 0)",
+          "fill": "none",
+          "transform": "none"
+        },
+        {
+          "name": "signal-0",
+          "id": "5b75ad1c-ae54-49a9-afee-391b2dd7bc3c",
+          "x": 292,
+          "y": 25,
+          "w": 3,
+          "h": 5,
+          "color": "rgb(25, 34, 52)",
+          "bg": "color(srgb 0.0980392 0.133333 0.203922)",
+          "fill": "none",
+          "transform": "none"
+        },
+        {
+          "name": "signal-1",
+          "id": "a10ede25-f384-4b7f-8807-968fdafe8257",
+          "x": 297,
+          "y": 22,
+          "w": 3,
+          "h": 8,
+          "color": "rgb(25, 34, 52)",
+          "bg": "color(srgb 0.0980392 0.133333 0.203922)",
+          "fill": "none",
+          "transform": "none"
+        },
+        {
+          "name": "signal-2",
+          "id": "e877693d-b73b-4d9f-83fe-2c5587e9b4ca",
+          "x": 302,
+          "y": 19,
+          "w": 3,
+          "h": 11,
+          "color": "rgb(25, 34, 52)",
+          "bg": "color(srgb 0.0980392 0.133333 0.203922)",
+          "fill": "none",
+          "transform": "none"
+        },
+        {
+          "name": "signal-3",
+          "id": "fe67d168-386c-4dfa-af03-6d8fc8dab9fc",
+          "x": 307,
+          "y": 16,
+          "w": 3,
+          "h": 14,
+          "color": "rgb(25, 34, 52)",
+          "bg": "color(srgb 0.0980392 0.133333 0.203922)",
+          "fill": "none",
+          "transform": "none"
+        },
+        {
+          "name": "battery",
+          "id": "db6cb781-f61f-4c67-b679-4dcff248cc0b",
+          "x": 330,
+          "y": 17,
+          "w": 28,
+          "h": 13,
+          "color": "rgb(25, 34, 52)",
+          "bg": "rgba(255, 255, 255, 0)",
+          "fill": "none",
+          "transform": "none"
+        },
+        {
+          "name": "battery-fill",
+          "id": "b60dbad3-bc07-4699-92f8-2e0c059d95c8",
+          "x": 333,
+          "y": 20,
+          "w": 20,
+          "h": 7,
+          "color": "rgb(25, 34, 52)",
+          "bg": "color(srgb 0.0980392 0.133333 0.203922)",
+          "fill": "none",
+          "transform": "none"
+        },
+        {
+          "name": "battery-cap",
+          "id": "80fa484b-6836-4547-8ec1-1b0eff38d4d7",
+          "x": 360,
+          "y": 21,
+          "w": 2,
+          "h": 5,
+          "color": "rgb(25, 34, 52)",
+          "bg": "color(srgb 0.466667 0.505882 0.584314)",
+          "fill": "none",
+          "transform": "none"
+        },
+        {
+          "name": "导航栏",
+          "id": "095dfcf5-6d3a-40f1-a578-171314999d94",
+          "x": 0,
+          "y": 52,
+          "w": 390,
+          "h": 116,
+          "color": "rgb(25, 34, 52)",
+          "bg": "color(srgb 1 1 1)",
+          "fill": "none",
+          "transform": "none"
+        },
+        {
+          "name": "back",
+          "id": "d38147b6-76a2-4ef4-a987-4dc7601d610f",
+          "x": 16,
+          "y": 68,
+          "w": 24,
+          "h": 24,
+          "color": "color(srgb 0.141176 0.419608 0.992157)",
+          "bg": "rgba(0, 0, 0, 0)",
+          "fill": "none",
+          "transform": "none"
+        },
+        {
+          "name": "返回",
+          "id": "0020ce5a-bb91-4290-80b4-69b01bc1091a",
+          "x": 44,
+          "y": 68,
+          "w": 72,
+          "h": 24,
+          "color": "color(srgb 0.141176 0.419608 0.992157)",
+          "bg": "rgba(0, 0, 0, 0)",
+          "fill": "none",
+          "transform": "none"
+        },
+        {
+          "name": "action",
+          "id": "909befee-8a3d-4b3e-b782-ad3352804de6",
+          "x": 346,
+          "y": 68,
+          "w": 24,
+          "h": 24,
+          "color": "color(srgb 0.141176 0.419608 0.992157)",
+          "bg": "rgba(0, 0, 0, 0)",
+          "fill": "none",
+          "transform": "none"
+        },
+        {
+          "name": "资料库",
+          "id": "86f9bd4b-70f2-43f3-99bc-61a68e6c5e7a",
+          "x": 20,
+          "y": 114,
+          "w": 320,
+          "h": 48,
+          "color": "color(srgb 0.0980392 0.133333 0.203922)",
+          "bg": "rgba(0, 0, 0, 0)",
+          "fill": "none",
+          "transform": "none"
+        },
+        {
+          "name": "列表行",
+          "id": "c6629cf0-4979-4eea-a1a8-855395ef6f84",
+          "x": 20,
+          "y": 190,
+          "w": 350,
+          "h": 76,
+          "color": "rgb(25, 34, 52)",
+          "bg": "color(srgb 1 1 1)",
+          "fill": "none",
+          "transform": "none"
+        },
+        {
+          "name": "icon-bg",
+          "id": "9cec1212-b0bb-4631-a343-81da709623ae",
+          "x": 36,
+          "y": 212,
+          "w": 32,
+          "h": 32,
+          "color": "rgb(25, 34, 52)",
+          "bg": "color(srgb 0.901961 0.933333 1)",
+          "fill": "none",
+          "transform": "none"
+        },
+        {
+          "name": "icon",
+          "id": "e5984efc-43ef-43e5-8a7e-f9b3ef15f672",
+          "x": 42,
+          "y": 218,
+          "w": 20,
+          "h": 20,
+          "color": "color(srgb 0.141176 0.419608 0.992157)",
+          "bg": "rgba(0, 0, 0, 0)",
+          "fill": "none",
+          "transform": "none"
+        },
+        {
+          "name": "通知",
+          "id": "651b7bb8-ef4a-42f7-a2e9-f08dac6114e9",
+          "x": 82,
+          "y": 204,
+          "w": 205,
+          "h": 26,
+          "color": "color(srgb 0.0980392 0.133333 0.203922)",
+          "bg": "rgba(0, 0, 0, 0)",
+          "fill": "none",
+          "transform": "none"
+        },
+        {
+          "name": "管理提醒与声音",
+          "id": "8444dd97-f3ae-4dd3-9fc5-615b73db6490",
+          "x": 82,
+          "y": 232,
+          "w": 220,
+          "h": 20,
+          "color": "color(srgb 0.466667 0.505882 0.584314)",
+          "bg": "rgba(0, 0, 0, 0)",
+          "fill": "none",
+          "transform": "none"
+        },
+        {
+          "name": "chevron",
+          "id": "b43d38f5-abd1-48ad-8b55-f922f7b48377",
+          "x": 334,
+          "y": 219,
+          "w": 18,
+          "h": 18,
+          "color": "color(srgb 0.466667 0.505882 0.584314)",
+          "bg": "rgba(0, 0, 0, 0)",
+          "fill": "none",
+          "transform": "none"
+        },
+        {
+          "name": "separator-75",
+          "id": "0f598cb1-6e14-4c58-858d-2d2b4fbd7e19",
+          "x": 82,
+          "y": 265,
+          "w": 288,
+          "h": 1,
+          "color": "rgb(25, 34, 52)",
+          "bg": "color(srgb 0.862745 0.886275 0.92549)",
+          "fill": "none",
+          "transform": "none"
+        },
+        {
+          "name": "偏好设置",
+          "id": "6f1f2676-1aad-4b6d-aa0d-5f534c1952f1",
+          "x": 36,
+          "y": 298,
+          "w": 318,
+          "h": 20,
+          "color": "color(srgb 0.466667 0.505882 0.584314)",
+          "bg": "rgba(0, 0, 0, 0)",
+          "fill": "none",
+          "transform": "none"
+        },
+        {
+          "name": "列表行",
+          "id": "3cd6d44d-91f1-4df7-9dad-8d7e24c98c93",
+          "x": 20,
+          "y": 336,
+          "w": 350,
+          "h": 60,
+          "color": "rgb(25, 34, 52)",
+          "bg": "color(srgb 1 1 1)",
+          "fill": "none",
+          "transform": "none"
+        },
+        {
+          "name": "icon-bg",
+          "id": "909d9e00-d0d3-4c8b-9e7e-a37b2ad3078c",
+          "x": 36,
+          "y": 350,
+          "w": 32,
+          "h": 32,
+          "color": "rgb(25, 34, 52)",
+          "bg": "color(srgb 0.901961 0.933333 1)",
+          "fill": "none",
+          "transform": "none"
+        },
+        {
+          "name": "icon",
+          "id": "8bd3580f-b6a8-4812-8a6f-ea824fd28852",
+          "x": 42,
+          "y": 356,
+          "w": 20,
+          "h": 20,
+          "color": "color(srgb 0.141176 0.419608 0.992157)",
+          "bg": "rgba(0, 0, 0, 0)",
+          "fill": "none",
+          "transform": "none"
+        },
+        {
+          "name": "通知",
+          "id": "e22a74aa-5023-4b96-b501-a1bef43880d0",
+          "x": 82,
+          "y": 354,
+          "w": 205,
+          "h": 26,
+          "color": "color(srgb 0.0980392 0.133333 0.203922)",
+          "bg": "rgba(0, 0, 0, 0)",
+          "fill": "none",
+          "transform": "none"
+        },
+        {
+          "name": "chevron",
+          "id": "c7034bc3-d01e-4acc-9933-7a44e526ec36",
+          "x": 334,
+          "y": 357,
+          "w": 18,
+          "h": 18,
+          "color": "color(srgb 0.466667 0.505882 0.584314)",
+          "bg": "rgba(0, 0, 0, 0)",
+          "fill": "none",
+          "transform": "none"
+        },
+        {
+          "name": "separator-59",
+          "id": "0203eaf6-0f0d-4ea0-b215-c6f810c6309e",
+          "x": 82,
+          "y": 395,
+          "w": 288,
+          "h": 1,
+          "color": "rgb(25, 34, 52)",
+          "bg": "color(srgb 0.862745 0.886275 0.92549)",
+          "fill": "none",
+          "transform": "none"
+        },
+        {
+          "name": "列表行",
+          "id": "88b0ab7a-fb71-4330-ae38-8091db6373a9",
+          "x": 20,
+          "y": 396,
+          "w": 350,
+          "h": 60,
+          "color": "rgb(25, 34, 52)",
+          "bg": "color(srgb 1 1 1)",
+          "fill": "none",
+          "transform": "none"
+        },
+        {
+          "name": "icon-bg",
+          "id": "f76d3817-2662-4bf1-ac90-9e6f7e73a9eb",
+          "x": 36,
+          "y": 410,
+          "w": 32,
+          "h": 32,
+          "color": "rgb(25, 34, 52)",
+          "bg": "color(srgb 0.901961 0.933333 1)",
+          "fill": "none",
+          "transform": "none"
+        },
+        {
+          "name": "icon",
+          "id": "7746730c-675a-4c74-9bb7-6c32cec1cafe",
+          "x": 42,
+          "y": 416,
+          "w": 20,
+          "h": 20,
+          "color": "color(srgb 0.141176 0.419608 0.992157)",
+          "bg": "rgba(0, 0, 0, 0)",
+          "fill": "none",
+          "transform": "none"
+        },
+        {
+          "name": "通知",
+          "id": "0d700d2c-07f2-4060-98a7-a516d60de62e",
+          "x": 82,
+          "y": 414,
+          "w": 205,
+          "h": 26,
+          "color": "color(srgb 0.0980392 0.133333 0.203922)",
+          "bg": "rgba(0, 0, 0, 0)",
+          "fill": "none",
+          "transform": "none"
+        },
+        {
+          "name": "chevron",
+          "id": "2a6fc390-77a0-4f45-ab10-7b1fe390b534",
+          "x": 334,
+          "y": 417,
+          "w": 18,
+          "h": 18,
+          "color": "color(srgb 0.466667 0.505882 0.584314)",
+          "bg": "rgba(0, 0, 0, 0)",
+          "fill": "none",
+          "transform": "none"
+        },
+        {
+          "name": "separator-59",
+          "id": "c16ed23e-f327-42ee-b45c-740e4f862e57",
+          "x": 82,
+          "y": 455,
+          "w": 288,
+          "h": 1,
+          "color": "rgb(25, 34, 52)",
+          "bg": "color(srgb 0.862745 0.886275 0.92549)",
+          "fill": "none",
+          "transform": "none"
+        },
+        {
+          "name": "列表行",
+          "id": "3a9f0158-0b5d-43e8-a322-ed8bb7346260",
+          "x": 20,
+          "y": 456,
+          "w": 350,
+          "h": 60,
+          "color": "rgb(25, 34, 52)",
+          "bg": "color(srgb 1 1 1)",
+          "fill": "none",
+          "transform": "none"
+        },
+        {
+          "name": "icon-bg",
+          "id": "28e77dad-4fc8-4cb1-96d0-c9a2e36fe189",
+          "x": 36,
+          "y": 470,
+          "w": 32,
+          "h": 32,
+          "color": "rgb(25, 34, 52)",
+          "bg": "color(srgb 0.901961 0.933333 1)",
+          "fill": "none",
+          "transform": "none"
+        },
+        {
+          "name": "icon",
+          "id": "3d86258c-81f5-4a6c-9187-f08b27a40127",
+          "x": 42,
+          "y": 476,
+          "w": 20,
+          "h": 20,
+          "color": "color(srgb 0.141176 0.419608 0.992157)",
+          "bg": "rgba(0, 0, 0, 0)",
+          "fill": "none",
+          "transform": "none"
+        },
+        {
+          "name": "通知",
+          "id": "1800b8f9-88fb-49e7-96cd-a02b32a9de84",
+          "x": 82,
+          "y": 474,
+          "w": 205,
+          "h": 26,
+          "color": "color(srgb 0.0980392 0.133333 0.203922)",
+          "bg": "rgba(0, 0, 0, 0)",
+          "fill": "none",
+          "transform": "none"
+        },
+        {
+          "name": "chevron",
+          "id": "218304a1-3f5c-4031-864a-61dc5915a943",
+          "x": 334,
+          "y": 477,
+          "w": 18,
+          "h": 18,
+          "color": "color(srgb 0.466667 0.505882 0.584314)",
+          "bg": "rgba(0, 0, 0, 0)",
+          "fill": "none",
+          "transform": "none"
+        },
+        {
+          "name": "separator-59",
+          "id": "7f09dd43-4cff-4383-949b-ab996ebc8cd4",
+          "x": 82,
+          "y": 515,
+          "w": 288,
+          "h": 1,
+          "color": "rgb(25, 34, 52)",
+          "bg": "color(srgb 0.862745 0.886275 0.92549)",
+          "fill": "none",
+          "transform": "none"
+        },
+        {
+          "name": "同步",
+          "id": "48059208-9150-4bf4-9261-047ca5a9a000",
+          "x": 36,
+          "y": 548,
+          "w": 318,
+          "h": 20,
+          "color": "color(srgb 0.466667 0.505882 0.584314)",
+          "bg": "rgba(0, 0, 0, 0)",
+          "fill": "none",
+          "transform": "none"
+        },
+        {
+          "name": "列表行",
+          "id": "0b637211-85ff-4d70-ad6d-221aafa13f47",
+          "x": 20,
+          "y": 586,
+          "w": 350,
+          "h": 60,
+          "color": "rgb(25, 34, 52)",
+          "bg": "color(srgb 1 1 1)",
+          "fill": "none",
+          "transform": "none"
+        },
+        {
+          "name": "icon-bg",
+          "id": "2b94b231-bee4-41c8-8450-c2965450de35",
+          "x": 36,
+          "y": 600,
+          "w": 32,
+          "h": 32,
+          "color": "rgb(25, 34, 52)",
+          "bg": "color(srgb 0.901961 0.933333 1)",
+          "fill": "none",
+          "transform": "none"
+        },
+        {
+          "name": "icon",
+          "id": "0352374c-25ec-4959-9a43-b8030a3cd575",
+          "x": 42,
+          "y": 606,
+          "w": 20,
+          "h": 20,
+          "color": "color(srgb 0.141176 0.419608 0.992157)",
+          "bg": "rgba(0, 0, 0, 0)",
+          "fill": "none",
+          "transform": "none"
+        },
+        {
+          "name": "通知",
+          "id": "81c83770-72a9-488b-95fe-8117d325141f",
+          "x": 82,
+          "y": 604,
+          "w": 205,
+          "h": 26,
+          "color": "color(srgb 0.0980392 0.133333 0.203922)",
+          "bg": "rgba(0, 0, 0, 0)",
+          "fill": "none",
+          "transform": "none"
+        },
+        {
+          "name": "chevron",
+          "id": "fe1e75c6-9289-4d51-ab61-c0b41e3c5342",
+          "x": 334,
+          "y": 607,
+          "w": 18,
+          "h": 18,
+          "color": "color(srgb 0.466667 0.505882 0.584314)",
+          "bg": "rgba(0, 0, 0, 0)",
+          "fill": "none",
+          "transform": "none"
+        },
+        {
+          "name": "separator-59",
+          "id": "d76d7c8b-6264-405e-a0e7-511076fafb57",
+          "x": 82,
+          "y": 645,
+          "w": 288,
+          "h": 1,
+          "color": "rgb(25, 34, 52)",
+          "bg": "color(srgb 0.862745 0.886275 0.92549)",
+          "fill": "none",
+          "transform": "none"
+        },
+        {
+          "name": "开关",
+          "id": "850557cb-b55e-4fcc-bb12-55f3d127c4cd",
+          "x": 296,
+          "y": 600,
+          "w": 52,
+          "h": 32,
+          "color": "rgb(25, 34, 52)",
+          "bg": "color(srgb 0.145098 0.662745 0.458824)",
+          "fill": "none",
+          "transform": "none"
+        },
+        {
+          "name": "thumb",
+          "id": "bc3e709a-9c9d-4458-aee0-7fcfc7403ee9",
+          "x": 319,
+          "y": 603,
+          "w": 26,
+          "h": 26,
+          "color": "rgb(25, 34, 52)",
+          "bg": "rgb(255, 255, 255)",
+          "fill": "none",
+          "transform": "none"
+        },
+        {
+          "name": "列表行",
+          "id": "b9955fa7-1333-4b35-b2a1-ec93fc11aabc",
+          "x": 20,
+          "y": 646,
+          "w": 350,
+          "h": 76,
+          "color": "rgb(25, 34, 52)",
+          "bg": "color(srgb 1 1 1)",
+          "fill": "none",
+          "transform": "none"
+        },
+        {
+          "name": "icon-bg",
+          "id": "1a82f66a-fc01-4d31-96ab-58f2e03252a8",
+          "x": 36,
+          "y": 668,
+          "w": 32,
+          "h": 32,
+          "color": "rgb(25, 34, 52)",
+          "bg": "color(srgb 0.901961 0.933333 1)",
+          "fill": "none",
+          "transform": "none"
+        },
+        {
+          "name": "icon",
+          "id": "9bb085f2-e107-43cc-8fb0-f4ade5d7b67d",
+          "x": 42,
+          "y": 674,
+          "w": 20,
+          "h": 20,
+          "color": "color(srgb 0.141176 0.419608 0.992157)",
+          "bg": "rgba(0, 0, 0, 0)",
+          "fill": "none",
+          "transform": "none"
+        },
+        {
+          "name": "通知",
+          "id": "8356b572-7c07-4bcc-81fc-b003f9298044",
+          "x": 82,
+          "y": 660,
+          "w": 205,
+          "h": 26,
+          "color": "color(srgb 0.0980392 0.133333 0.203922)",
+          "bg": "rgba(0, 0, 0, 0)",
+          "fill": "none",
+          "transform": "none"
+        },
+        {
+          "name": "管理提醒与声音",
+          "id": "e09f5ebc-364f-4714-acbd-11c8de8d8c90",
+          "x": 82,
+          "y": 688,
+          "w": 220,
+          "h": 20,
+          "color": "color(srgb 0.466667 0.505882 0.584314)",
+          "bg": "rgba(0, 0, 0, 0)",
+          "fill": "none",
+          "transform": "none"
+        },
+        {
+          "name": "chevron",
+          "id": "48e99f0d-6512-4316-963e-3c3fc1df0726",
+          "x": 334,
+          "y": 675,
+          "w": 18,
+          "h": 18,
+          "color": "color(srgb 0.466667 0.505882 0.584314)",
+          "bg": "rgba(0, 0, 0, 0)",
+          "fill": "none",
+          "transform": "none"
+        },
+        {
+          "name": "separator-75",
+          "id": "64972c46-bdd6-4f30-b8f2-ed7d33522fc6",
+          "x": 82,
+          "y": 721,
+          "w": 288,
+          "h": 1,
+          "color": "rgb(25, 34, 52)",
+          "bg": "color(srgb 0.862745 0.886275 0.92549)",
+          "fill": "none",
+          "transform": "none"
+        },
+        {
+          "name": "手势指示",
+          "id": "65d86c15-9802-47cf-8b7e-4f6322bac8b9",
+          "x": 0,
+          "y": 810,
+          "w": 390,
+          "h": 34,
+          "color": "rgb(25, 34, 52)",
+          "bg": "rgba(255, 255, 255, 0)",
+          "fill": "none",
+          "transform": "none"
+        },
+        {
+          "name": "indicator",
+          "id": "25ca18b6-db71-4a36-a478-3833930f15f4",
+          "x": 128,
+          "y": 830,
+          "w": 134,
+          "h": 5,
+          "color": "rgb(25, 34, 52)",
+          "bg": "color(srgb 0.0980392 0.133333 0.203922)",
+          "fill": "none",
+          "transform": "none"
+        }
+      ]
+    },
+    "output": [
+      {
+        "id": "html-e0065409-b527-4b0f-90cc-40e063b64309",
+        "name": "Settings HTML recovery",
+        "type": "frame",
+        "text": "",
+        "parentId": null,
+        "rect": [
+          0,
+          0,
+          390,
+          844
+        ],
+        "color": "rgb(0, 0, 0)"
+      },
+      {
+        "id": "html-94c852a3-a26f-4dbb-93a1-635452cb6745",
+        "name": "div",
+        "type": "frame",
+        "text": "",
+        "parentId": "html-e0065409-b527-4b0f-90cc-40e063b64309",
+        "rect": [
+          0,
+          0,
+          390,
+          844
+        ],
+        "color": "rgb(0, 0, 0)"
+      },
+      {
+        "id": "html-33277e40-5dd5-45cc-9b18-1fec4e30eb76",
+        "name": "div",
+        "type": "frame",
+        "text": "",
+        "parentId": "html-94c852a3-a26f-4dbb-93a1-635452cb6745",
+        "rect": [
+          0,
+          0,
+          390,
+          52
+        ],
+        "color": "rgb(0, 0, 0)"
+      },
+      {
+        "id": "html-e38a4d2a-d7f9-4937-8cdf-e1232667f261",
+        "name": "div",
+        "type": "frame",
+        "text": "",
+        "parentId": "html-33277e40-5dd5-45cc-9b18-1fec4e30eb76",
+        "rect": [
+          28,
+          15,
+          70,
+          23
+        ],
+        "color": "rgb(0, 0, 0)"
+      },
+      {
+        "id": "html-e4e361fa-2d9e-4db7-9457-c6f8bf8676b0",
+        "name": "9:41",
+        "type": "text",
+        "text": "9:41",
+        "parentId": "html-e38a4d2a-d7f9-4937-8cdf-e1232667f261",
+        "rect": [
+          28,
+          17,
+          31.328125,
+          23
+        ],
+        "color": "rgb(0, 0, 0)"
+      },
+      {
+        "id": "html-ca7153b6-3711-48c1-89f9-9cdbd956cdfb",
+        "name": "div",
+        "type": "frame",
+        "text": "",
+        "parentId": "html-33277e40-5dd5-45cc-9b18-1fec4e30eb76",
+        "rect": [
+          292,
+          25,
+          3,
+          5
+        ],
+        "color": "rgb(0, 0, 0)"
+      },
+      {
+        "id": "html-30fc4359-75ec-4497-850d-54f40c3b9b4f",
+        "name": "div",
+        "type": "frame",
+        "text": "",
+        "parentId": "html-33277e40-5dd5-45cc-9b18-1fec4e30eb76",
+        "rect": [
+          297,
+          22,
+          3,
+          8
+        ],
+        "color": "rgb(0, 0, 0)"
+      },
+      {
+        "id": "html-86c54697-2fc8-4519-94af-2db441ae3d6a",
+        "name": "div",
+        "type": "frame",
+        "text": "",
+        "parentId": "html-33277e40-5dd5-45cc-9b18-1fec4e30eb76",
+        "rect": [
+          302,
+          19,
+          3,
+          11
+        ],
+        "color": "rgb(0, 0, 0)"
+      },
+      {
+        "id": "html-d23754e4-d3c3-42d0-ae04-5ff1c45274ba",
+        "name": "div",
+        "type": "frame",
+        "text": "",
+        "parentId": "html-33277e40-5dd5-45cc-9b18-1fec4e30eb76",
+        "rect": [
+          307,
+          16,
+          3,
+          14
+        ],
+        "color": "rgb(0, 0, 0)"
+      },
+      {
+        "id": "html-0b0532bb-f3b2-4bd4-9663-ce5ef741d99c",
+        "name": "div",
+        "type": "frame",
+        "text": "",
+        "parentId": "html-33277e40-5dd5-45cc-9b18-1fec4e30eb76",
+        "rect": [
+          330,
+          17,
+          28,
+          13
+        ],
+        "color": "rgb(0, 0, 0)"
+      },
+      {
+        "id": "html-3a0bea85-07fd-4f52-b16f-16c9489d05e5",
+        "name": "div",
+        "type": "frame",
+        "text": "",
+        "parentId": "html-33277e40-5dd5-45cc-9b18-1fec4e30eb76",
+        "rect": [
+          333,
+          20,
+          20,
+          7
+        ],
+        "color": "rgb(0, 0, 0)"
+      },
+      {
+        "id": "html-517d81e3-825c-435a-a6a7-5c0427d4cc81",
+        "name": "div",
+        "type": "frame",
+        "text": "",
+        "parentId": "html-33277e40-5dd5-45cc-9b18-1fec4e30eb76",
+        "rect": [
+          360,
+          21,
+          2,
+          5
+        ],
+        "color": "rgb(0, 0, 0)"
+      },
+      {
+        "id": "html-31967ca5-7523-4a21-bb3f-b8751455c14d",
+        "name": "div",
+        "type": "frame",
+        "text": "",
+        "parentId": "html-94c852a3-a26f-4dbb-93a1-635452cb6745",
+        "rect": [
+          0,
+          52,
+          390,
+          116
+        ],
+        "color": "rgb(0, 0, 0)"
+      },
+      {
+        "id": "html-3670a06d-8006-4ef5-b6ab-23a935d85b24",
+        "name": "div",
+        "type": "frame",
+        "text": "",
+        "parentId": "html-31967ca5-7523-4a21-bb3f-b8751455c14d",
+        "rect": [
+          16,
+          68,
+          24,
+          24
+        ],
+        "color": "rgb(0, 0, 0)"
+      },
+      {
+        "id": "html-cf9cd921-2256-4680-8852-317b739ed993",
+        "name": "div",
+        "type": "frame",
+        "text": "",
+        "parentId": "html-31967ca5-7523-4a21-bb3f-b8751455c14d",
+        "rect": [
+          44,
+          68,
+          72,
+          24
+        ],
+        "color": "rgb(0, 0, 0)"
+      },
+      {
+        "id": "html-634851a8-b2d1-4a59-8b79-6beb614427c8",
+        "name": "返回",
+        "type": "text",
+        "text": "返回",
+        "parentId": "html-cf9cd921-2256-4680-8852-317b739ed993",
+        "rect": [
+          44,
+          71,
+          32,
+          24
+        ],
+        "color": "rgb(0, 0, 0)"
+      },
+      {
+        "id": "html-7725df21-aa4e-4927-a416-b9474d9e36cc",
+        "name": "div",
+        "type": "frame",
+        "text": "",
+        "parentId": "html-31967ca5-7523-4a21-bb3f-b8751455c14d",
+        "rect": [
+          346,
+          68,
+          24,
+          24
+        ],
+        "color": "rgb(0, 0, 0)"
+      },
+      {
+        "id": "html-a7e40321-99ac-4111-aad1-b19934bac090",
+        "name": "div",
+        "type": "frame",
+        "text": "",
+        "parentId": "html-31967ca5-7523-4a21-bb3f-b8751455c14d",
+        "rect": [
+          20,
+          114,
+          320,
+          48
+        ],
+        "color": "rgb(0, 0, 0)"
+      },
+      {
+        "id": "html-53e212cf-b274-4514-a1a8-3375cefbf377",
+        "name": "设置",
+        "type": "text",
+        "text": "设置",
+        "parentId": "html-a7e40321-99ac-4111-aad1-b19934bac090",
+        "rect": [
+          20,
+          119,
+          64,
+          48
+        ],
+        "color": "rgb(0, 0, 0)"
+      },
+      {
+        "id": "html-6f5cb858-e710-4556-b309-51eeaeaecc68",
+        "name": "div",
+        "type": "frame",
+        "text": "",
+        "parentId": "html-94c852a3-a26f-4dbb-93a1-635452cb6745",
+        "rect": [
+          20,
+          190,
+          350,
+          76
+        ],
+        "color": "rgb(0, 0, 0)"
+      },
+      {
+        "id": "html-01938fec-e820-4e1c-836d-b430c00f3a85",
+        "name": "div",
+        "type": "frame",
+        "text": "",
+        "parentId": "html-6f5cb858-e710-4556-b309-51eeaeaecc68",
+        "rect": [
+          36,
+          212,
+          32,
+          32
+        ],
+        "color": "rgb(0, 0, 0)"
+      },
+      {
+        "id": "html-a36692f8-1992-4b8e-9826-b3b4e9fcd2d7",
+        "name": "div",
+        "type": "frame",
+        "text": "",
+        "parentId": "html-6f5cb858-e710-4556-b309-51eeaeaecc68",
+        "rect": [
+          42,
+          218,
+          20,
+          20
+        ],
+        "color": "rgb(0, 0, 0)"
+      },
+      {
+        "id": "html-57a3f2e8-c7ed-474c-a0e3-5c69dc8d36d0",
+        "name": "div",
+        "type": "frame",
+        "text": "",
+        "parentId": "html-6f5cb858-e710-4556-b309-51eeaeaecc68",
+        "rect": [
+          82,
+          204,
+          205,
+          26
+        ],
+        "color": "rgb(0, 0, 0)"
+      },
+      {
+        "id": "html-84b11a8e-919c-4a4f-bd70-c157be9eb3bd",
+        "name": "林小满",
+        "type": "text",
+        "text": "林小满",
+        "parentId": "html-57a3f2e8-c7ed-474c-a0e3-5c69dc8d36d0",
+        "rect": [
+          82,
+          207,
+          51,
+          26
+        ],
+        "color": "rgb(0, 0, 0)"
+      },
+      {
+        "id": "html-07748bea-16dc-49f6-8128-71a146611637",
+        "name": "div",
+        "type": "frame",
+        "text": "",
+        "parentId": "html-6f5cb858-e710-4556-b309-51eeaeaecc68",
+        "rect": [
+          82,
+          232,
+          220,
+          20
+        ],
+        "color": "rgb(0, 0, 0)"
+      },
+      {
+        "id": "html-680e8315-d2c6-42a1-add3-e17b0889a9fd",
+        "name": "个人账号与同步",
+        "type": "text",
+        "text": "个人账号与同步",
+        "parentId": "html-07748bea-16dc-49f6-8128-71a146611637",
+        "rect": [
+          82,
+          234,
+          91,
+          20
+        ],
+        "color": "rgb(0, 0, 0)"
+      },
+      {
+        "id": "html-9b5d1e8f-1b42-48c7-92d0-64ee0f73b1d1",
+        "name": "div",
+        "type": "frame",
+        "text": "",
+        "parentId": "html-6f5cb858-e710-4556-b309-51eeaeaecc68",
+        "rect": [
+          334,
+          219,
+          18,
+          18
+        ],
+        "color": "rgb(0, 0, 0)"
+      },
+      {
+        "id": "html-bf7de76d-0a48-4f3b-ba7a-1b01aa2d684e",
+        "name": "div",
+        "type": "frame",
+        "text": "",
+        "parentId": "html-6f5cb858-e710-4556-b309-51eeaeaecc68",
+        "rect": [
+          82,
+          265,
+          288,
+          1
+        ],
+        "color": "rgb(0, 0, 0)"
+      },
+      {
+        "id": "html-38cafdaa-b61c-4bda-a72a-422219fdaa33",
+        "name": "div",
+        "type": "frame",
+        "text": "",
+        "parentId": "html-94c852a3-a26f-4dbb-93a1-635452cb6745",
+        "rect": [
+          36,
+          298,
+          318,
+          20
+        ],
+        "color": "rgb(0, 0, 0)"
+      },
+      {
+        "id": "html-b5abb15f-7f5f-4ba9-873e-06309ef8b7ca",
+        "name": "偏好设置",
+        "type": "text",
+        "text": "偏好设置",
+        "parentId": "html-38cafdaa-b61c-4bda-a72a-422219fdaa33",
+        "rect": [
+          36,
+          300,
+          52,
+          20
+        ],
+        "color": "rgb(0, 0, 0)"
+      },
+      {
+        "id": "html-a694ad29-bf52-4b27-a507-a32874c886b6",
+        "name": "div",
+        "type": "frame",
+        "text": "",
+        "parentId": "html-94c852a3-a26f-4dbb-93a1-635452cb6745",
+        "rect": [
+          20,
+          336,
+          350,
+          60
+        ],
+        "color": "rgb(0, 0, 0)"
+      },
+      {
+        "id": "html-5d2142ee-531c-4c7c-b1be-b0e3a3e55101",
+        "name": "div",
+        "type": "frame",
+        "text": "",
+        "parentId": "html-a694ad29-bf52-4b27-a507-a32874c886b6",
+        "rect": [
+          36,
+          350,
+          32,
+          32
+        ],
+        "color": "rgb(0, 0, 0)"
+      },
+      {
+        "id": "html-06f73096-59b0-443f-b57f-d4e71e3d17f3",
+        "name": "div",
+        "type": "frame",
+        "text": "",
+        "parentId": "html-a694ad29-bf52-4b27-a507-a32874c886b6",
+        "rect": [
+          42,
+          356,
+          20,
+          20
+        ],
+        "color": "rgb(0, 0, 0)"
+      },
+      {
+        "id": "html-964bc56d-3769-4e82-aa59-ee616fc50d03",
+        "name": "div",
+        "type": "frame",
+        "text": "",
+        "parentId": "html-a694ad29-bf52-4b27-a507-a32874c886b6",
+        "rect": [
+          82,
+          354,
+          205,
+          26
+        ],
+        "color": "rgb(0, 0, 0)"
+      },
+      {
+        "id": "html-fdfe94ba-8696-469f-81fe-9b333c443599",
+        "name": "通知与提醒",
+        "type": "text",
+        "text": "通知与提醒",
+        "parentId": "html-964bc56d-3769-4e82-aa59-ee616fc50d03",
+        "rect": [
+          82,
+          357,
+          85,
+          26
+        ],
+        "color": "rgb(0, 0, 0)"
+      },
+      {
+        "id": "html-d9033364-74a6-43f3-b915-3fa9708c5965",
+        "name": "div",
+        "type": "frame",
+        "text": "",
+        "parentId": "html-a694ad29-bf52-4b27-a507-a32874c886b6",
+        "rect": [
+          334,
+          357,
+          18,
+          18
+        ],
+        "color": "rgb(0, 0, 0)"
+      },
+      {
+        "id": "html-a61ccc25-413a-47d9-b0d6-cca2a8f9a696",
+        "name": "div",
+        "type": "frame",
+        "text": "",
+        "parentId": "html-a694ad29-bf52-4b27-a507-a32874c886b6",
+        "rect": [
+          82,
+          395,
+          288,
+          1
+        ],
+        "color": "rgb(0, 0, 0)"
+      },
+      {
+        "id": "html-2859fa49-acbf-4963-8ee0-d6bca12d432b",
+        "name": "div",
+        "type": "frame",
+        "text": "",
+        "parentId": "html-94c852a3-a26f-4dbb-93a1-635452cb6745",
+        "rect": [
+          20,
+          396,
+          350,
+          60
+        ],
+        "color": "rgb(0, 0, 0)"
+      },
+      {
+        "id": "html-7a552c20-ffab-4583-93b8-0d239bc6fee9",
+        "name": "div",
+        "type": "frame",
+        "text": "",
+        "parentId": "html-2859fa49-acbf-4963-8ee0-d6bca12d432b",
+        "rect": [
+          36,
+          410,
+          32,
+          32
+        ],
+        "color": "rgb(0, 0, 0)"
+      },
+      {
+        "id": "html-3a092b01-bd6f-4fa4-a5d7-b34bb795957b",
+        "name": "div",
+        "type": "frame",
+        "text": "",
+        "parentId": "html-2859fa49-acbf-4963-8ee0-d6bca12d432b",
+        "rect": [
+          42,
+          416,
+          20,
+          20
+        ],
+        "color": "rgb(0, 0, 0)"
+      },
+      {
+        "id": "html-41b9e7e5-dff6-432b-a589-0845696febb4",
+        "name": "div",
+        "type": "frame",
+        "text": "",
+        "parentId": "html-2859fa49-acbf-4963-8ee0-d6bca12d432b",
+        "rect": [
+          82,
+          414,
+          205,
+          26
+        ],
+        "color": "rgb(0, 0, 0)"
+      },
+      {
+        "id": "html-f432efee-a8d8-4e9c-81ab-5db5c1c945e3",
+        "name": "隐私与安全",
+        "type": "text",
+        "text": "隐私与安全",
+        "parentId": "html-41b9e7e5-dff6-432b-a589-0845696febb4",
+        "rect": [
+          82,
+          417,
+          85,
+          26
+        ],
+        "color": "rgb(0, 0, 0)"
+      },
+      {
+        "id": "html-5207648e-802e-444c-a9bc-d3dcc3353a40",
+        "name": "div",
+        "type": "frame",
+        "text": "",
+        "parentId": "html-2859fa49-acbf-4963-8ee0-d6bca12d432b",
+        "rect": [
+          334,
+          417,
+          18,
+          18
+        ],
+        "color": "rgb(0, 0, 0)"
+      },
+      {
+        "id": "html-aa8ac4c4-b102-4e8e-913d-134f7b8d16b6",
+        "name": "div",
+        "type": "frame",
+        "text": "",
+        "parentId": "html-2859fa49-acbf-4963-8ee0-d6bca12d432b",
+        "rect": [
+          82,
+          455,
+          288,
+          1
+        ],
+        "color": "rgb(0, 0, 0)"
+      },
+      {
+        "id": "html-ef89ed3e-676e-47d6-b5a4-8a70737a6921",
+        "name": "div",
+        "type": "frame",
+        "text": "",
+        "parentId": "html-94c852a3-a26f-4dbb-93a1-635452cb6745",
+        "rect": [
+          20,
+          456,
+          350,
+          60
+        ],
+        "color": "rgb(0, 0, 0)"
+      },
+      {
+        "id": "html-3e01cf64-f48b-4ce0-a160-e79e9ab97cc9",
+        "name": "div",
+        "type": "frame",
+        "text": "",
+        "parentId": "html-ef89ed3e-676e-47d6-b5a4-8a70737a6921",
+        "rect": [
+          36,
+          470,
+          32,
+          32
+        ],
+        "color": "rgb(0, 0, 0)"
+      },
+      {
+        "id": "html-870db432-83fd-481c-bba8-865352b2cf9c",
+        "name": "div",
+        "type": "frame",
+        "text": "",
+        "parentId": "html-ef89ed3e-676e-47d6-b5a4-8a70737a6921",
+        "rect": [
+          42,
+          476,
+          20,
+          20
+        ],
+        "color": "rgb(0, 0, 0)"
+      },
+      {
+        "id": "html-88532fd9-bfe4-47d5-9e9b-a0c740e232c5",
+        "name": "div",
+        "type": "frame",
+        "text": "",
+        "parentId": "html-ef89ed3e-676e-47d6-b5a4-8a70737a6921",
+        "rect": [
+          82,
+          474,
+          205,
+          26
+        ],
+        "color": "rgb(0, 0, 0)"
+      },
+      {
+        "id": "html-b4fbde9b-95fe-4296-9911-8ea4510b85cc",
+        "name": "显示与外观",
+        "type": "text",
+        "text": "显示与外观",
+        "parentId": "html-88532fd9-bfe4-47d5-9e9b-a0c740e232c5",
+        "rect": [
+          82,
+          477,
+          85,
+          26
+        ],
+        "color": "rgb(0, 0, 0)"
+      },
+      {
+        "id": "html-9e3a38bf-33cf-4cdb-9e50-a203946c05b2",
+        "name": "div",
+        "type": "frame",
+        "text": "",
+        "parentId": "html-ef89ed3e-676e-47d6-b5a4-8a70737a6921",
+        "rect": [
+          334,
+          477,
+          18,
+          18
+        ],
+        "color": "rgb(0, 0, 0)"
+      },
+      {
+        "id": "html-345ea129-b08e-46ea-b842-5037fac06f52",
+        "name": "div",
+        "type": "frame",
+        "text": "",
+        "parentId": "html-ef89ed3e-676e-47d6-b5a4-8a70737a6921",
+        "rect": [
+          82,
+          515,
+          288,
+          1
+        ],
+        "color": "rgb(0, 0, 0)"
+      },
+      {
+        "id": "html-ba419630-ddfb-4ee9-a3d0-55b00188ef76",
+        "name": "div",
+        "type": "frame",
+        "text": "",
+        "parentId": "html-94c852a3-a26f-4dbb-93a1-635452cb6745",
+        "rect": [
+          36,
+          548,
+          318,
+          20
+        ],
+        "color": "rgb(0, 0, 0)"
+      },
+      {
+        "id": "html-dc8a911e-298c-4278-b98c-01e91fe3890b",
+        "name": "同步",
+        "type": "text",
+        "text": "同步",
+        "parentId": "html-ba419630-ddfb-4ee9-a3d0-55b00188ef76",
+        "rect": [
+          36,
+          550,
+          26,
+          20
+        ],
+        "color": "rgb(0, 0, 0)"
+      },
+      {
+        "id": "html-bfe1486e-8400-4bad-9653-1c311f6fb196",
+        "name": "div",
+        "type": "frame",
+        "text": "",
+        "parentId": "html-94c852a3-a26f-4dbb-93a1-635452cb6745",
+        "rect": [
+          20,
+          586,
+          350,
+          60
+        ],
+        "color": "rgb(0, 0, 0)"
+      },
+      {
+        "id": "html-e579c60c-6dfa-4112-99de-a1f4e69428ff",
+        "name": "div",
+        "type": "frame",
+        "text": "",
+        "parentId": "html-bfe1486e-8400-4bad-9653-1c311f6fb196",
+        "rect": [
+          36,
+          600,
+          32,
+          32
+        ],
+        "color": "rgb(0, 0, 0)"
+      },
+      {
+        "id": "html-8b7ad411-8d84-480b-b1b4-1755aad260fa",
+        "name": "div",
+        "type": "frame",
+        "text": "",
+        "parentId": "html-bfe1486e-8400-4bad-9653-1c311f6fb196",
+        "rect": [
+          42,
+          606,
+          20,
+          20
+        ],
+        "color": "rgb(0, 0, 0)"
+      },
+      {
+        "id": "html-fcc3de54-1f38-45c8-8b52-6a8c4215d71c",
+        "name": "div",
+        "type": "frame",
+        "text": "",
+        "parentId": "html-bfe1486e-8400-4bad-9653-1c311f6fb196",
+        "rect": [
+          82,
+          604,
+          205,
+          26
+        ],
+        "color": "rgb(0, 0, 0)"
+      },
+      {
+        "id": "html-16ba0872-dd0f-40c3-a1a0-2a5c9a34c9f9",
+        "name": "自动同步",
+        "type": "text",
+        "text": "自动同步",
+        "parentId": "html-fcc3de54-1f38-45c8-8b52-6a8c4215d71c",
+        "rect": [
+          82,
+          607,
+          68,
+          26
+        ],
+        "color": "rgb(0, 0, 0)"
+      },
+      {
+        "id": "html-cc11f00a-9de7-4742-afb8-2c505ee42b8b",
+        "name": "div",
+        "type": "frame",
+        "text": "",
+        "parentId": "html-bfe1486e-8400-4bad-9653-1c311f6fb196",
+        "rect": [
+          334,
+          607,
+          18,
+          18
+        ],
+        "color": "rgb(0, 0, 0)"
+      },
+      {
+        "id": "html-6e6b8318-66c3-490b-9a9e-838ab3507343",
+        "name": "div",
+        "type": "frame",
+        "text": "",
+        "parentId": "html-bfe1486e-8400-4bad-9653-1c311f6fb196",
+        "rect": [
+          82,
+          645,
+          288,
+          1
+        ],
+        "color": "rgb(0, 0, 0)"
+      },
+      {
+        "id": "html-46ed20e1-aecd-48e4-a3c2-429578fddceb",
+        "name": "div",
+        "type": "frame",
+        "text": "",
+        "parentId": "html-94c852a3-a26f-4dbb-93a1-635452cb6745",
+        "rect": [
+          296,
+          600,
+          52,
+          32
+        ],
+        "color": "rgb(0, 0, 0)"
+      },
+      {
+        "id": "html-cb7eeb71-852e-4708-b98e-68a77e277040",
+        "name": "div",
+        "type": "frame",
+        "text": "",
+        "parentId": "html-46ed20e1-aecd-48e4-a3c2-429578fddceb",
+        "rect": [
+          319,
+          603,
+          26,
+          26
+        ],
+        "color": "rgb(0, 0, 0)"
+      },
+      {
+        "id": "html-338bd659-1d19-43dd-8ef0-e67d387a27a9",
+        "name": "开关",
+        "type": "frame",
+        "text": "",
+        "parentId": "html-46ed20e1-aecd-48e4-a3c2-429578fddceb",
+        "rect": [
+          296,
+          600,
+          52,
+          32
+        ],
+        "color": "rgb(0, 0, 0)"
+      },
+      {
+        "id": "html-8968c17d-4a8b-4c12-9b63-68ecdf3671fc",
+        "name": "div",
+        "type": "frame",
+        "text": "",
+        "parentId": "html-94c852a3-a26f-4dbb-93a1-635452cb6745",
+        "rect": [
+          20,
+          646,
+          350,
+          76
+        ],
+        "color": "rgb(0, 0, 0)"
+      },
+      {
+        "id": "html-ec5b19ca-d115-4521-8600-f0c608799bf2",
+        "name": "div",
+        "type": "frame",
+        "text": "",
+        "parentId": "html-8968c17d-4a8b-4c12-9b63-68ecdf3671fc",
+        "rect": [
+          36,
+          668,
+          32,
+          32
+        ],
+        "color": "rgb(0, 0, 0)"
+      },
+      {
+        "id": "html-43427daf-b071-4eee-b4cf-a8084179e5a2",
+        "name": "div",
+        "type": "frame",
+        "text": "",
+        "parentId": "html-8968c17d-4a8b-4c12-9b63-68ecdf3671fc",
+        "rect": [
+          42,
+          674,
+          20,
+          20
+        ],
+        "color": "rgb(0, 0, 0)"
+      },
+      {
+        "id": "html-779f7502-50d4-4305-aafd-a9065c051b5f",
+        "name": "div",
+        "type": "frame",
+        "text": "",
+        "parentId": "html-8968c17d-4a8b-4c12-9b63-68ecdf3671fc",
+        "rect": [
+          82,
+          660,
+          205,
+          26
+        ],
+        "color": "rgb(0, 0, 0)"
+      },
+      {
+        "id": "html-4151c837-9899-4fe1-9423-6082df0c8816",
+        "name": "存储空间",
+        "type": "text",
+        "text": "存储空间",
+        "parentId": "html-779f7502-50d4-4305-aafd-a9065c051b5f",
+        "rect": [
+          82,
+          663,
+          68,
+          26
+        ],
+        "color": "rgb(0, 0, 0)"
+      },
+      {
+        "id": "html-e14f0ed4-d004-48c9-b96e-5c49b7d4485e",
+        "name": "div",
+        "type": "frame",
+        "text": "",
+        "parentId": "html-8968c17d-4a8b-4c12-9b63-68ecdf3671fc",
+        "rect": [
+          82,
+          688,
+          220,
+          20
+        ],
+        "color": "rgb(0, 0, 0)"
+      },
+      {
+        "id": "html-874cf91e-553a-4637-9f3f-1acd4a3fe04d",
+        "name": "已使用 2.4 GB / 10 GB",
+        "type": "text",
+        "text": "已使用 2.4 GB / 10 GB",
+        "parentId": "html-e14f0ed4-d004-48c9-b96e-5c49b7d4485e",
+        "rect": [
+          82,
+          690,
+          130.328125,
+          20
+        ],
+        "color": "rgb(0, 0, 0)"
+      },
+      {
+        "id": "html-030f2c35-98fa-492a-a06f-54653d02df4b",
+        "name": "div",
+        "type": "frame",
+        "text": "",
+        "parentId": "html-8968c17d-4a8b-4c12-9b63-68ecdf3671fc",
+        "rect": [
+          334,
+          675,
+          18,
+          18
+        ],
+        "color": "rgb(0, 0, 0)"
+      },
+      {
+        "id": "html-ca032997-a5e9-4465-9ec3-fbb30901706d",
+        "name": "div",
+        "type": "frame",
+        "text": "",
+        "parentId": "html-8968c17d-4a8b-4c12-9b63-68ecdf3671fc",
+        "rect": [
+          82,
+          721,
+          288,
+          1
+        ],
+        "color": "rgb(0, 0, 0)"
+      },
+      {
+        "id": "html-be132548-0c75-4846-850a-24f60e0106b2",
+        "name": "div",
+        "type": "frame",
+        "text": "",
+        "parentId": "html-94c852a3-a26f-4dbb-93a1-635452cb6745",
+        "rect": [
+          0,
+          810,
+          390,
+          34
+        ],
+        "color": "rgb(0, 0, 0)"
+      },
+      {
+        "id": "html-36bc194e-ef07-4f20-a262-84c8bb06b678",
+        "name": "div",
+        "type": "frame",
+        "text": "",
+        "parentId": "html-be132548-0c75-4846-850a-24f60e0106b2",
+        "rect": [
+          128,
+          830,
+          134,
+          5
+        ],
+        "color": "rgb(0, 0, 0)"
+      }
+    ]
+  }
+}

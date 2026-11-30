@@ -24,7 +24,11 @@ import { siblingMaskPaint } from "./svg-export";
 import { symbolPaintForView } from "../domain/symbol-background";
 import { tintCss } from "./group-tint";
 import { currentTextLayout, currentTextShape } from "../domain/text-shape";
-import { vectorPathProps, vectorFillMask } from "../runtime/FormaRuntime";
+import {
+  vectorPathProps,
+  vectorFillMask,
+  vectorSurfaceStyle,
+} from "../runtime/FormaRuntime";
 import { displayNode, displayColor } from "../domain/color-profile";
 import { smoothCornerCss, strokeCss, strokeInset } from "../domain/stroke";
 import { booleanVector, maskCss } from "../domain/boolean-shapes";
@@ -326,6 +330,16 @@ export function nodeCss(
         }
       : {}),
     ...stroke,
+    ...(s.offsetX || s.offsetY
+      ? { translate: (s.offsetX ?? 0) + "px " + (s.offsetY ?? 0) + "px" }
+      : {}),
+    ...(s.stackIndex === undefined ? {} : { zIndex: s.stackIndex }),
+    ...(s.borderColors ? { borderColor: s.borderColors.join(" ") } : {}),
+    ...(s.borderStyles ? { borderStyle: s.borderStyles.join(" ") } : {}),
+    ...(s.clipPolygon ? { clipPath: s.clipPolygon } : {}),
+    ...(s.viewportContainer
+      ? { containerName: "forma-screen", containerType: "inline-size" }
+      : {}),
     ...(s.fontVariationSettings
       ? { fontVariationSettings: s.fontVariationSettings }
       : {}),
@@ -549,7 +563,7 @@ export function exportReact(document: DesignDocument): string {
       ? `<span aria-hidden="true" style={${JSON.stringify(vectorMask)} as React.CSSProperties}/>`
       : "";
     const vector = drawing
-      ? `<svg width="${node.style.width === 0 ? drawing.width : "100%"}" height="${node.style.height === 0 ? drawing.height : "100%"}" viewBox="0 0 ${drawing.width} ${drawing.height}"${drawing.stretch ? ' preserveAspectRatio="none"' : ""}${drawing.overflowVisible ? ' overflow="visible"' : ""} aria-hidden="true">${drawing.paths
+      ? `<svg width="${node.style.width === 0 ? drawing.width : "100%"}" height="${node.style.height === 0 ? drawing.height : "100%"}" viewBox="0 0 ${drawing.width} ${drawing.height}"${drawing.stretch ? ' preserveAspectRatio="none"' : ""}${drawing.overflowVisible ? ' overflow="visible"' : ""} aria-hidden="true" style={${JSON.stringify(vectorSurfaceStyle(drawing))} as React.CSSProperties}>${drawing.paths
           .map((path) => {
             const attributes = Object.entries(
               vectorPathProps(path, drawing.fillFromStyle),

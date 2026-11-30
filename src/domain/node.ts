@@ -222,6 +222,33 @@ export const styleSchema = z.object({
     .optional(),
   gap: z.number().min(-1000).max(1000),
   firstChildOnTop: z.boolean().optional(),
+  offsetX: z.number().finite().optional(),
+  offsetY: z.number().finite().optional(),
+  stackIndex: z.number().int().optional(),
+  clipPolygon: z
+    .string()
+    .max(4096)
+    .regex(/^polygon\([\d\s.%+,\-px]+\)$/i)
+    .optional(),
+  borderColors: z
+    .array(z.string().regex(/^#[\da-f]{6}(?:[\da-f]{2})?$/i))
+    .length(4)
+    .optional(),
+  borderStyles: z
+    .array(z.enum(["solid", "dashed", "dotted", "double", "none"]))
+    .length(4)
+    .optional(),
+  viewportRanges: z
+    .array(
+      z.object({
+        min: z.number().int().nonnegative(),
+        max: z.number().int().positive().optional(),
+      }),
+    )
+    .min(1)
+    .max(16)
+    .optional(),
+  viewportContainer: z.boolean().optional(),
   justifyContent: z.enum(["pack", "space-between"]).optional(),
   absolutePosition: z.boolean().optional(),
   layoutReverse: z.boolean().optional(),
@@ -541,6 +568,7 @@ export const nodeSchema = z.object({
         "segmented",
         "progress",
       ]),
+      nativeCheckbox: z.boolean().optional(),
       label: z.string().max(200),
       value: z.union([z.boolean(), z.string().max(10000), z.number()]),
       disabled: z.boolean().optional(),

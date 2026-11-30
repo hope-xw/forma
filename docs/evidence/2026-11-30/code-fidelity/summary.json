@@ -1,0 +1,117 @@
+{
+  "version": "0.18.0",
+  "commit": "daf603d",
+  "platform": "macOS 27.2.1 arm64",
+  "browsers": {
+    "chrome": "158.0.8127.37",
+    "firefox": "159.0",
+    "webkit": "27.2"
+  },
+  "reversePixels": {
+    "aura-updated -> aura-sandbox": {
+      "width": 390,
+      "height": 980,
+      "different": 3598,
+      "maxChannelDelta": 1,
+      "over16": 0,
+      "over16Percent": 0.0
+    },
+    "aura-sandbox -> aura-recovered": {
+      "width": 390,
+      "height": 980,
+      "different": 370333,
+      "maxChannelDelta": 255,
+      "over16": 359938,
+      "over16Percent": 94.1753
+    },
+    "mobile-project -> settings-sandbox": {
+      "width": 390,
+      "height": 844,
+      "different": 4,
+      "maxChannelDelta": 1,
+      "over16": 0,
+      "over16Percent": 0.0
+    },
+    "settings-sandbox -> settings-recovered": {
+      "width": 390,
+      "height": 844,
+      "different": 165007,
+      "maxChannelDelta": 255,
+      "over16": 19849,
+      "over16Percent": 6.0302
+    },
+    "probe-sandbox -> probe-recovered": {
+      "width": 520,
+      "height": 400,
+      "different": 17780,
+      "maxChannelDelta": 252,
+      "over16": 17706,
+      "over16Percent": 8.5125
+    },
+    "probe-agent-ui -> probe-recovered": {
+      "width": 520,
+      "height": 400,
+      "different": 0,
+      "maxChannelDelta": 0,
+      "over16": 0,
+      "over16Percent": 0.0
+    }
+  },
+  "agentUi": {
+    "model": "local fixed response",
+    "seen": [
+      "status",
+      "status",
+      "status",
+      "skills",
+      "skills",
+      "skills",
+      "status",
+      "status",
+      "status",
+      "skills",
+      "chat"
+    ],
+    "adopted": 17,
+    "controlWidthBefore": "80",
+    "controlWidthInNewContext": "92"
+  },
+  "aura": {
+    "source": {
+      "nodes": 18,
+      "variableBindings": 13,
+      "instance": 0,
+      "vector": 0,
+      "control": 0,
+      "navigationActions": 1
+    },
+    "recovered": {
+      "nodes": 32,
+      "variableBindings": 0,
+      "instance": 0,
+      "vector": 0,
+      "control": 0,
+      "navigationActions": 0
+    },
+    "matchingOriginalIds": 0
+  },
+  "settings": {
+    "source": {
+      "nodes": 59,
+      "variableBindings": 56,
+      "instance": 10,
+      "vector": 14,
+      "control": 1,
+      "navigationActions": 0
+    },
+    "recovered": {
+      "nodes": 74,
+      "variableBindings": 0,
+      "instance": 0,
+      "vector": 0,
+      "control": 0,
+      "navigationActions": 0
+    },
+    "matchingOriginalIds": 0
+  }
+}

@@ -909,7 +909,7 @@ test("deactivating a tab cancels vector capture and leaves keyboard events for t
   assert.equal(props.editor.activeEditHandlerRef.current, null);
 });
 
-test("native Select All selects anchors and both Undo entry points exhaust pen anchors before document history", async (t) => {
+test("native Select All selects anchors and Undo stays within a new pen draft until the designer leaves it", async (t) => {
   const props = fixture();
   props.editor.doc.nodes.push(createNode("rectangle"));
   const m = await mountEditor(t, props, { controller: liveOptions(props) });
@@ -940,6 +940,12 @@ test("native Select All selects anchors and both Undo entry points exhaust pen a
     await act(() => m.editor.undo());
     assert.equal(m.circles().length, 0);
     assert.equal(m.editor.committed, committed);
+    assert.equal(m.editor.canUndo, false);
+    await act(() => m.editor.perform("undo"));
+    await act(() => m.editor.undo());
+    assert.equal(m.editor.committed, committed);
+    await m.show(props);
+    assert.equal(m.editor.canUndo, true);
     await act(() => m.editor.perform("undo"));
     assert.equal(m.editor.committed.nodes[0].name, props.node!.name);
   } finally {

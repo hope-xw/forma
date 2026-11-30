@@ -11,6 +11,7 @@ import {
   type ReactNode,
 } from "react";
 export interface RuntimeControl {
+  nativeCheckbox?: boolean;
   kind:
     | "button"
     | "switch"
@@ -101,6 +102,7 @@ export interface RuntimeNode {
   type: string;
   style: CSSProperties & { [property: `--${string}`]: string | number };
   control?: RuntimeControl;
+  viewportRanges?: { min: number; max?: number }[];
   gridBreakpoint?: {
     rules: {
       maxWidth: number;
@@ -1605,6 +1607,21 @@ export function vectorPathProps(
     strokeLinejoin: path.lineJoin ?? "round",
   };
 }
+// Fractional view boxes with overlapping fill/stroke passes need a common
+// local raster origin across the canvas and the exported player.
+export function vectorSurfaceStyle(
+  vector: NonNullable<RuntimeNode["vector"]>,
+): CSSProperties {
+  const fractional =
+    !Number.isInteger(vector.width) || !Number.isInteger(vector.height);
+  const overlapping = vector.paths.some(
+    (path) => path.strokeWidth > 0 && (path.fill || vector.paths.length > 1),
+  );
+  return {
+    display: "block",
+    willChange: fractional && overlapping ? "transform" : undefined,
+  };
+}
 function Vector({ node }: { node: RuntimeNode }) {
   return node.vector ? (
     <>
@@ -1620,7 +1637,7 @@ function Vector({ node }: { node: RuntimeNode }) {
         viewBox={`0 0 ${node.vector.width} ${node.vector.height}`}
         overflow={node.vector.overflowVisible ? "visible" : undefined}
         aria-hidden="true"
-        style={{ display: "block" }}
+        style={vectorSurfaceStyle(node.vector)}
       >
         {node.vector.paths.map((p, i) => (
           <path key={i} {...vectorPathProps(p, node.vector!.fillFromStyle)} />
@@ -1630,6 +1647,68 @@ function Vector({ node }: { node: RuntimeNode }) {
   ) : null;
 }
 /** The design width is the layout border box, independent of canvas zoom. */
+export function ViewportVisibility({
+  id,
+  ranges,
+}: {
+  id: string;
+  ranges: RuntimeNode["viewportRanges"];
+}) {
+  if (!ranges?.length) return null;
+  const selector = ["data-node-id", "data-design-id"]
+    .map((attr) => "[" + attr + '="' + CSS.escape(id) + '"]')
+    .join(",");
+  const conditions = ranges.map(
+    (r) =>
+      "((width >= " +
+      r.min +
+      "px)" +
+      (r.max === undefined ? "" : " and (width <= " + r.max + "px)") +
+      ")",
+  );
+  return (
+    <style>
+      {"@container forma-screen not (" +
+        conditions.join(" or ") +
+        "){" +
+        selector +
+        "{display:none!important}}"}
+    </style>
+  );
+}
+export function NativeCheckbox({
+  value,
+  accent,
+  disabled,
+  label,
+  onChange,
+}: {
+  value: boolean;
+  accent?: string;
+  disabled?: boolean;
+  label?: string;
+  onChange?: (v: boolean) => void;
+}) {
+  return (
+    <input
+      aria-label={label}
+      type="checkbox"
+      checked={value}
+      disabled={disabled}
+      onChange={(e) => onChange?.(e.currentTarget.checked)}
+      tabIndex={onChange ? 0 : -1}
+      style={{
+        position: "absolute",
+        inset: 0,
+        width: "100%",
+        height: "100%",
+        margin: 0,
+        accentColor: accent,
+        pointerEvents: onChange ? "auto" : "none",
+      }}
+    />
+  );
+}
 export function useContainerLayout(rule: RuntimeNode["gridBreakpoint"]) {
   const ref = useRef<HTMLDivElement>(null);
   const [width, setWidth] = useState<number>();
@@ -1681,6 +1760,24 @@ export function useContainerLayout(rule: RuntimeNode["gridBreakpoint"]) {
 }
 
 export type DesignNodeProps = { node: RuntimeNode; onAction?: DesignAction };
+
+// A separate transparent paint layer keeps the edge coverage of circular solid
+// fills independent of neighboring paint batches. The color remains a live CSS
+// background color, including when it comes from a design variable.
+export function stabilizeRoundFill(style: CSSProperties) {
+  const { borderRadius, background } = style;
+  const diameter = Math.min(Number(style.width), Number(style.height));
+  if (
+    (borderRadius === "50%" ||
+      (typeof borderRadius === "number" &&
+        diameter > 0 &&
+        borderRadius * 2 >= diameter)) &&
+    typeof background === "string" &&
+    !style.backgroundImage &&
+    /^(?:#[\da-f]{3,8}$|(?:rgba?|hsla?|color(?:-mix)?|var)\()/i.test(background)
+  )
+    style.background = `linear-gradient(transparent, transparent), ${background}`;
+}
 export const DesignComponents = createContext<
   Record<string, ComponentType<DesignNodeProps>>
 >({});
@@ -1803,10 +1900,14 @@ export function DesignNodeContent({
       : "none";
   const boundText = node.bindings?.text && session?.changes[node.bindings.text];
   const text = typeof boundText === "string" ? boundText : node.text;
-  if (activated && (c?.kind === "switch" || c?.kind === "checkbox"))
+  if (
+    activated &&
+    (c?.kind === "switch" || (c?.kind === "checkbox" && !c.nativeCheckbox))
+  )
     style.background = value ? c.palette?.accent : c.palette?.track;
-  if (activated && c?.kind === "checkbox")
+  if (activated && c?.kind === "checkbox" && !c.nativeCheckbox)
     style.border = value ? 0 : `2px solid ${c.palette?.border ?? "#a0acc0"}`;
+  stabilizeRoundFill(style);
   const showPlaceholder =
     c?.kind === "textfield" && c.value === "" && value === "";
   const children = node.children
@@ -1898,7 +1999,7 @@ export function DesignNodeContent({
             ),
           })),
         )}
-        {c?.kind === "checkbox" && Boolean(value) && (
+        {c?.kind === "checkbox" && !c.nativeCheckbox && Boolean(value) && (
           <svg
             aria-hidden="true"
             width="20"
@@ -1957,6 +2058,7 @@ export function DesignNodeContent({
           }
         : {})}
     >
+      <ViewportVisibility id={node.id} ranges={node.viewportRanges} />
       {c ? (
         <div aria-hidden="true" style={{ display: "contents" }}>
           {visual}
@@ -1972,7 +2074,17 @@ export function DesignNodeContent({
           onClick={() => change(true)}
         />
       )}
-      {(c?.kind === "switch" || c?.kind === "checkbox") && (
+      {c?.kind === "checkbox" && c.nativeCheckbox && (
+        <NativeCheckbox
+          label={c.label}
+          value={Boolean(value)}
+          accent={c.palette?.accent}
+          disabled={c.disabled}
+          onChange={change}
+        />
+      )}
+      {(c?.kind === "switch" ||
+        (c?.kind === "checkbox" && !c.nativeCheckbox)) && (
         <button
           {...common}
           type="button"

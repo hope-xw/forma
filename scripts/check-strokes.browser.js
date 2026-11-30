@@ -82,6 +82,7 @@ async (page) => {
   if ((await read("data-node-id")).x !== 270)
     throw Error("Outer-frame constraint failed");
   await b("预览").click();
+  await page.locator("[data-design-id]").first().waitFor();
   if ((await read("data-design-id")).x !== 270) throw Error("Preview mismatch");
   await b("关闭预览").click();
   const ticket = page.waitForEvent("download");

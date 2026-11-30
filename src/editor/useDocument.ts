@@ -398,8 +398,8 @@ export function useDocument({
       }
     },
     switchPage(id: string) {
-      if (isExternalPreviewRef.current) return;
       const current = historyRef.current;
+      // Navigation leaves the preview behind and carries only committed layers.
       const page = openPage(current.present, id);
       if (page !== current.present) {
         const next = { ...page, revision: current.present.revision + 1 };

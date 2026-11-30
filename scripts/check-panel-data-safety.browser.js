@@ -129,10 +129,15 @@ async (page) => {
   await page.mouse.move(box.x + 100, box.y + 100);
   await page.locator(".pen-guide").waitFor();
   await page.keyboard.press("ControlOrMeta+z");
+  assert.ok(await b("撤销").isDisabled());
   await page.keyboard.press("ControlOrMeta+z");
   await page.keyboard.press("Escape");
   assert.deepEqual(await measured(), initial);
   await select("测试画板");
+  assert.equal(await f("右下圆角").inputValue(), "16");
+  await b("撤销").click();
+  assert.equal(await f("右下圆角").inputValue(), "0");
+  await b("重做").click();
   assert.equal(await f("右下圆角").inputValue(), "16");
   await page.getByTitle("已保存到此浏览器", { exact: true }).waitFor();
   return {

@@ -1,0 +1,1568 @@
+{
+  "browser": "158.0.8127.37",
+  "settings": {
+    "stats": {
+      "created": 60,
+      "imagesLocalized": 0,
+      "vectorsConverted": 14,
+      "autoLayoutFrames": 1
+    },
+    "warnings": [],
+    "root": "html-d4b2d6fa-ae48-47f6-94c0-bcbc00b5d625",
+    "source": {
+      "nodes": [
+        {
+          "name": "手机 · 设置 · Light",
+          "id": "17b1d254-3d68-4f41-8bff-8752401574f7",
+          "x": 0,
+          "y": 0,
+          "w": 390,
+          "h": 844,
+          "color": "rgb(30, 41, 59)",
+          "bg": "color(srgb 0.952941 0.960784 0.976471)",
+          "fill": "none",
+          "transform": "none"
+        },
+        {
+          "name": "状态栏",
+          "id": "5d3cfab2-d2b8-47f5-bc6e-3bb85640bcb4",
+          "x": 0,
+          "y": 0,
+          "w": 390,
+          "h": 52,
+          "color": "rgb(25, 34, 52)",
+          "bg": "rgba(255, 255, 255, 0)",
+          "fill": "none",
+          "transform": "none"
+        },
+        {
+          "name": "9:41",
+          "id": "c56b4dea-c909-433b-9b23-900b811f029b",
+          "x": 28,
+          "y": 15,
+          "w": 70,
+          "h": 23,
+          "color": "color(srgb 0.0980392 0.133333 0.203922)",
+          "bg": "rgba(0, 0, 0, 0)",
+          "fill": "none",
+          "transform": "none"
+        },
+        {
+          "name": "signal-0",
+          "id": "5b75ad1c-ae54-49a9-afee-391b2dd7bc3c",
+          "x": 292,
+          "y": 25,
+          "w": 3,
+          "h": 5,
+          "color": "rgb(25, 34, 52)",
+          "bg": "color(srgb 0.0980392 0.133333 0.203922)",
+          "fill": "none",
+          "transform": "none"
+        },
+        {
+          "name": "signal-1",
+          "id": "a10ede25-f384-4b7f-8807-968fdafe8257",
+          "x": 297,
+          "y": 22,
+          "w": 3,
+          "h": 8,
+          "color": "rgb(25, 34, 52)",
+          "bg": "color(srgb 0.0980392 0.133333 0.203922)",
+          "fill": "none",
+          "transform": "none"
+        },
+        {
+          "name": "signal-2",
+          "id": "e877693d-b73b-4d9f-83fe-2c5587e9b4ca",
+          "x": 302,
+          "y": 19,
+          "w": 3,
+          "h": 11,
+          "color": "rgb(25, 34, 52)",
+          "bg": "color(srgb 0.0980392 0.133333 0.203922)",
+          "fill": "none",
+          "transform": "none"
+        },
+        {
+          "name": "signal-3",
+          "id": "fe67d168-386c-4dfa-af03-6d8fc8dab9fc",
+          "x": 307,
+          "y": 16,
+          "w": 3,
+          "h": 14,
+          "color": "rgb(25, 34, 52)",
+          "bg": "color(srgb 0.0980392 0.133333 0.203922)",
+          "fill": "none",
+          "transform": "none"
+        },
+        {
+          "name": "battery",
+          "id": "db6cb781-f61f-4c67-b679-4dcff248cc0b",
+          "x": 330,
+          "y": 17,
+          "w": 28,
+          "h": 13,
+          "color": "rgb(25, 34, 52)",
+          "bg": "rgba(255, 255, 255, 0)",
+          "fill": "none",
+          "transform": "none"
+        },
+        {
+          "name": "battery-fill",
+          "id": "b60dbad3-bc07-4699-92f8-2e0c059d95c8",
+          "x": 333,
+          "y": 20,
+          "w": 20,
+          "h": 7,
+          "color": "rgb(25, 34, 52)",
+          "bg": "color(srgb 0.0980392 0.133333 0.203922)",
+          "fill": "none",
+          "transform": "none"
+        },
+        {
+          "name": "battery-cap",
+          "id": "80fa484b-6836-4547-8ec1-1b0eff38d4d7",
+          "x": 360,
+          "y": 21,
+          "w": 2,
+          "h": 5,
+          "color": "rgb(25, 34, 52)",
+          "bg": "color(srgb 0.466667 0.505882 0.584314)",
+          "fill": "none",
+          "transform": "none"
+        },
+        {
+          "name": "导航栏",
+          "id": "095dfcf5-6d3a-40f1-a578-171314999d94",
+          "x": 0,
+          "y": 52,
+          "w": 390,
+          "h": 116,
+          "color": "rgb(25, 34, 52)",
+          "bg": "color(srgb 1 1 1)",
+          "fill": "none",
+          "transform": "none"
+        },
+        {
+          "name": "back",
+          "id": "d38147b6-76a2-4ef4-a987-4dc7601d610f",
+          "x": 16,
+          "y": 68,
+          "w": 24,
+          "h": 24,
+          "color": "color(srgb 0.141176 0.419608 0.992157)",
+          "bg": "rgba(0, 0, 0, 0)",
+          "fill": "none",
+          "transform": "none"
+        },
+        {
+          "name": "返回",
+          "id": "0020ce5a-bb91-4290-80b4-69b01bc1091a",
+          "x": 44,
+          "y": 68,
+          "w": 72,
+          "h": 24,
+          "color": "color(srgb 0.141176 0.419608 0.992157)",
+          "bg": "rgba(0, 0, 0, 0)",
+          "fill": "none",
+          "transform": "none"
+        },
+        {
+          "name": "action",
+          "id": "909befee-8a3d-4b3e-b782-ad3352804de6",
+          "x": 346,
+          "y": 68,
+          "w": 24,
+          "h": 24,
+          "color": "color(srgb 0.141176 0.419608 0.992157)",
+          "bg": "rgba(0, 0, 0, 0)",
+          "fill": "none",
+          "transform": "none"
+        },
+        {
+          "name": "资料库",
+          "id": "86f9bd4b-70f2-43f3-99bc-61a68e6c5e7a",
+          "x": 20,
+          "y": 114,
+          "w": 320,
+          "h": 48,
+          "color": "color(srgb 0.0980392 0.133333 0.203922)",
+          "bg": "rgba(0, 0, 0, 0)",
+          "fill": "none",
+          "transform": "none"
+        },
+        {
+          "name": "列表行",
+          "id": "c6629cf0-4979-4eea-a1a8-855395ef6f84",
+          "x": 20,
+          "y": 190,
+          "w": 350,
+          "h": 76,
+          "color": "rgb(25, 34, 52)",
+          "bg": "color(srgb 1 1 1)",
+          "fill": "none",
+          "transform": "none"
+        },
+        {
+          "name": "icon-bg",
+          "id": "9cec1212-b0bb-4631-a343-81da709623ae",
+          "x": 36,
+          "y": 212,
+          "w": 32,
+          "h": 32,
+          "color": "rgb(25, 34, 52)",
+          "bg": "color(srgb 0.901961 0.933333 1)",
+          "fill": "none",
+          "transform": "none"
+        },
+        {
+          "name": "icon",
+          "id": "e5984efc-43ef-43e5-8a7e-f9b3ef15f672",
+          "x": 42,
+          "y": 218,
+          "w": 20,
+          "h": 20,
+          "color": "color(srgb 0.141176 0.419608 0.992157)",
+          "bg": "rgba(0, 0, 0, 0)",
+          "fill": "none",
+          "transform": "none"
+        },
+        {
+          "name": "通知",
+          "id": "651b7bb8-ef4a-42f7-a2e9-f08dac6114e9",
+          "x": 82,
+          "y": 204,
+          "w": 205,
+          "h": 26,
+          "color": "color(srgb 0.0980392 0.133333 0.203922)",
+          "bg": "rgba(0, 0, 0, 0)",
+          "fill": "none",
+          "transform": "none"
+        },
+        {
+          "name": "管理提醒与声音",
+          "id": "8444dd97-f3ae-4dd3-9fc5-615b73db6490",
+          "x": 82,
+          "y": 232,
+          "w": 220,
+          "h": 20,
+          "color": "color(srgb 0.466667 0.505882 0.584314)",
+          "bg": "rgba(0, 0, 0, 0)",
+          "fill": "none",
+          "transform": "none"
+        },
+        {
+          "name": "chevron",
+          "id": "b43d38f5-abd1-48ad-8b55-f922f7b48377",
+          "x": 334,
+          "y": 219,
+          "w": 18,
+          "h": 18,
+          "color": "color(srgb 0.466667 0.505882 0.584314)",
+          "bg": "rgba(0, 0, 0, 0)",
+          "fill": "none",
+          "transform": "none"
+        },
+        {
+          "name": "separator-75",
+          "id": "0f598cb1-6e14-4c58-858d-2d2b4fbd7e19",
+          "x": 82,
+          "y": 265,
+          "w": 288,
+          "h": 1,
+          "color": "rgb(25, 34, 52)",
+          "bg": "color(srgb 0.862745 0.886275 0.92549)",
+          "fill": "none",
+          "transform": "none"
+        },
+        {
+          "name": "偏好设置",
+          "id": "6f1f2676-1aad-4b6d-aa0d-5f534c1952f1",
+          "x": 36,
+          "y": 298,
+          "w": 318,
+          "h": 20,
+          "color": "color(srgb 0.466667 0.505882 0.584314)",
+          "bg": "rgba(0, 0, 0, 0)",
+          "fill": "none",
+          "transform": "none"
+        },
+        {
+          "name": "列表行",
+          "id": "3cd6d44d-91f1-4df7-9dad-8d7e24c98c93",
+          "x": 20,
+          "y": 336,
+          "w": 350,
+          "h": 60,
+          "color": "rgb(25, 34, 52)",
+          "bg": "color(srgb 1 1 1)",
+          "fill": "none",
+          "transform": "none"
+        },
+        {
+          "name": "icon-bg",
+          "id": "909d9e00-d0d3-4c8b-9e7e-a37b2ad3078c",
+          "x": 36,
+          "y": 350,
+          "w": 32,
+          "h": 32,
+          "color": "rgb(25, 34, 52)",
+          "bg": "color(srgb 0.901961 0.933333 1)",
+          "fill": "none",
+          "transform": "none"
+        },
+        {
+          "name": "icon",
+          "id": "8bd3580f-b6a8-4812-8a6f-ea824fd28852",
+          "x": 42,
+          "y": 356,
+          "w": 20,
+          "h": 20,
+          "color": "color(srgb 0.141176 0.419608 0.992157)",
+          "bg": "rgba(0, 0, 0, 0)",
+          "fill": "none",
+          "transform": "none"
+        },
+        {
+          "name": "通知",
+          "id": "e22a74aa-5023-4b96-b501-a1bef43880d0",
+          "x": 82,
+          "y": 354,
+          "w": 205,
+          "h": 26,
+          "color": "color(srgb 0.0980392 0.133333 0.203922)",
+          "bg": "rgba(0, 0, 0, 0)",
+          "fill": "none",
+          "transform": "none"
+        },
+        {
+          "name": "chevron",
+          "id": "c7034bc3-d01e-4acc-9933-7a44e526ec36",
+          "x": 334,
+          "y": 357,
+          "w": 18,
+          "h": 18,
+          "color": "color(srgb 0.466667 0.505882 0.584314)",
+          "bg": "rgba(0, 0, 0, 0)",
+          "fill": "none",
+          "transform": "none"
+        },
+        {
+          "name": "separator-59",
+          "id": "0203eaf6-0f0d-4ea0-b215-c6f810c6309e",
+          "x": 82,
+          "y": 395,
+          "w": 288,
+          "h": 1,
+          "color": "rgb(25, 34, 52)",
+          "bg": "color(srgb 0.862745 0.886275 0.92549)",
+          "fill": "none",
+          "transform": "none"
+        },
+        {
+          "name": "列表行",
+          "id": "88b0ab7a-fb71-4330-ae38-8091db6373a9",
+          "x": 20,
+          "y": 396,
+          "w": 350,
+          "h": 60,
+          "color": "rgb(25, 34, 52)",
+          "bg": "color(srgb 1 1 1)",
+          "fill": "none",
+          "transform": "none"
+        },
+        {
+          "name": "icon-bg",
+          "id": "f76d3817-2662-4bf1-ac90-9e6f7e73a9eb",
+          "x": 36,
+          "y": 410,
+          "w": 32,
+          "h": 32,
+          "color": "rgb(25, 34, 52)",
+          "bg": "color(srgb 0.901961 0.933333 1)",
+          "fill": "none",
+          "transform": "none"
+        },
+        {
+          "name": "icon",
+          "id": "7746730c-675a-4c74-9bb7-6c32cec1cafe",
+          "x": 42,
+          "y": 416,
+          "w": 20,
+          "h": 20,
+          "color": "color(srgb 0.141176 0.419608 0.992157)",
+          "bg": "rgba(0, 0, 0, 0)",
+          "fill": "none",
+          "transform": "none"
+        },
+        {
+          "name": "通知",
+          "id": "0d700d2c-07f2-4060-98a7-a516d60de62e",
+          "x": 82,
+          "y": 414,
+          "w": 205,
+          "h": 26,
+          "color": "color(srgb 0.0980392 0.133333 0.203922)",
+          "bg": "rgba(0, 0, 0, 0)",
+          "fill": "none",
+          "transform": "none"
+        },
+        {
+          "name": "chevron",
+          "id": "2a6fc390-77a0-4f45-ab10-7b1fe390b534",
+          "x": 334,
+          "y": 417,
+          "w": 18,
+          "h": 18,
+          "color": "color(srgb 0.466667 0.505882 0.584314)",
+          "bg": "rgba(0, 0, 0, 0)",
+          "fill": "none",
+          "transform": "none"
+        },
+        {
+          "name": "separator-59",
+          "id": "c16ed23e-f327-42ee-b45c-740e4f862e57",
+          "x": 82,
+          "y": 455,
+          "w": 288,
+          "h": 1,
+          "color": "rgb(25, 34, 52)",
+          "bg": "color(srgb 0.862745 0.886275 0.92549)",
+          "fill": "none",
+          "transform": "none"
+        },
+        {
+          "name": "列表行",
+          "id": "3a9f0158-0b5d-43e8-a322-ed8bb7346260",
+          "x": 20,
+          "y": 456,
+          "w": 350,
+          "h": 60,
+          "color": "rgb(25, 34, 52)",
+          "bg": "color(srgb 1 1 1)",
+          "fill": "none",
+          "transform": "none"
+        },
+        {
+          "name": "icon-bg",
+          "id": "28e77dad-4fc8-4cb1-96d0-c9a2e36fe189",
+          "x": 36,
+          "y": 470,
+          "w": 32,
+          "h": 32,
+          "color": "rgb(25, 34, 52)",
+          "bg": "color(srgb 0.901961 0.933333 1)",
+          "fill": "none",
+          "transform": "none"
+        },
+        {
+          "name": "icon",
+          "id": "3d86258c-81f5-4a6c-9187-f08b27a40127",
+          "x": 42,
+          "y": 476,
+          "w": 20,
+          "h": 20,
+          "color": "color(srgb 0.141176 0.419608 0.992157)",
+          "bg": "rgba(0, 0, 0, 0)",
+          "fill": "none",
+          "transform": "none"
+        },
+        {
+          "name": "通知",
+          "id": "1800b8f9-88fb-49e7-96cd-a02b32a9de84",
+          "x": 82,
+          "y": 474,
+          "w": 205,
+          "h": 26,
+          "color": "color(srgb 0.0980392 0.133333 0.203922)",
+          "bg": "rgba(0, 0, 0, 0)",
+          "fill": "none",
+          "transform": "none"
+        },
+        {
+          "name": "chevron",
+          "id": "218304a1-3f5c-4031-864a-61dc5915a943",
+          "x": 334,
+          "y": 477,
+          "w": 18,
+          "h": 18,
+          "color": "color(srgb 0.466667 0.505882 0.584314)",
+          "bg": "rgba(0, 0, 0, 0)",
+          "fill": "none",
+          "transform": "none"
+        },
+        {
+          "name": "separator-59",
+          "id": "7f09dd43-4cff-4383-949b-ab996ebc8cd4",
+          "x": 82,
+          "y": 515,
+          "w": 288,
+          "h": 1,
+          "color": "rgb(25, 34, 52)",
+          "bg": "color(srgb 0.862745 0.886275 0.92549)",
+          "fill": "none",
+          "transform": "none"
+        },
+        {
+          "name": "同步",
+          "id": "48059208-9150-4bf4-9261-047ca5a9a000",
+          "x": 36,
+          "y": 548,
+          "w": 318,
+          "h": 20,
+          "color": "color(srgb 0.466667 0.505882 0.584314)",
+          "bg": "rgba(0, 0, 0, 0)",
+          "fill": "none",
+          "transform": "none"
+        },
+        {
+          "name": "列表行",
+          "id": "0b637211-85ff-4d70-ad6d-221aafa13f47",
+          "x": 20,
+          "y": 586,
+          "w": 350,
+          "h": 60,
+          "color": "rgb(25, 34, 52)",
+          "bg": "color(srgb 1 1 1)",
+          "fill": "none",
+          "transform": "none"
+        },
+        {
+          "name": "icon-bg",
+          "id": "2b94b231-bee4-41c8-8450-c2965450de35",
+          "x": 36,
+          "y": 600,
+          "w": 32,
+          "h": 32,
+          "color": "rgb(25, 34, 52)",
+          "bg": "color(srgb 0.901961 0.933333 1)",
+          "fill": "none",
+          "transform": "none"
+        },
+        {
+          "name": "icon",
+          "id": "0352374c-25ec-4959-9a43-b8030a3cd575",
+          "x": 42,
+          "y": 606,
+          "w": 20,
+          "h": 20,
+          "color": "color(srgb 0.141176 0.419608 0.992157)",
+          "bg": "rgba(0, 0, 0, 0)",
+          "fill": "none",
+          "transform": "none"
+        },
+        {
+          "name": "通知",
+          "id": "81c83770-72a9-488b-95fe-8117d325141f",
+          "x": 82,
+          "y": 604,
+          "w": 205,
+          "h": 26,
+          "color": "color(srgb 0.0980392 0.133333 0.203922)",
+          "bg": "rgba(0, 0, 0, 0)",
+          "fill": "none",
+          "transform": "none"
+        },
+        {
+          "name": "chevron",
+          "id": "fe1e75c6-9289-4d51-ab61-c0b41e3c5342",
+          "x": 334,
+          "y": 607,
+          "w": 18,
+          "h": 18,
+          "color": "color(srgb 0.466667 0.505882 0.584314)",
+          "bg": "rgba(0, 0, 0, 0)",
+          "fill": "none",
+          "transform": "none"
+        },
+        {
+          "name": "separator-59",
+          "id": "d76d7c8b-6264-405e-a0e7-511076fafb57",
+          "x": 82,
+          "y": 645,
+          "w": 288,
+          "h": 1,
+          "color": "rgb(25, 34, 52)",
+          "bg": "color(srgb 0.862745 0.886275 0.92549)",
+          "fill": "none",
+          "transform": "none"
+        },
+        {
+          "name": "开关",
+          "id": "850557cb-b55e-4fcc-bb12-55f3d127c4cd",
+          "x": 296,
+          "y": 600,
+          "w": 52,
+          "h": 32,
+          "color": "rgb(25, 34, 52)",
+          "bg": "color(srgb 0.145098 0.662745 0.458824)",
+          "fill": "none",
+          "transform": "none"
+        },
+        {
+          "name": "thumb",
+          "id": "bc3e709a-9c9d-4458-aee0-7fcfc7403ee9",
+          "x": 319,
+          "y": 603,
+          "w": 26,
+          "h": 26,
+          "color": "rgb(25, 34, 52)",
+          "bg": "rgb(255, 255, 255)",
+          "fill": "none",
+          "transform": "none"
+        },
+        {
+          "name": "列表行",
+          "id": "b9955fa7-1333-4b35-b2a1-ec93fc11aabc",
+          "x": 20,
+          "y": 646,
+          "w": 350,
+          "h": 76,
+          "color": "rgb(25, 34, 52)",
+          "bg": "color(srgb 1 1 1)",
+          "fill": "none",
+          "transform": "none"
+        },
+        {
+          "name": "icon-bg",
+          "id": "1a82f66a-fc01-4d31-96ab-58f2e03252a8",
+          "x": 36,
+          "y": 668,
+          "w": 32,
+          "h": 32,
+          "color": "rgb(25, 34, 52)",
+          "bg": "color(srgb 0.901961 0.933333 1)",
+          "fill": "none",
+          "transform": "none"
+        },
+        {
+          "name": "icon",
+          "id": "9bb085f2-e107-43cc-8fb0-f4ade5d7b67d",
+          "x": 42,
+          "y": 674,
+          "w": 20,
+          "h": 20,
+          "color": "color(srgb 0.141176 0.419608 0.992157)",
+          "bg": "rgba(0, 0, 0, 0)",
+          "fill": "none",
+          "transform": "none"
+        },
+        {
+          "name": "通知",
+          "id": "8356b572-7c07-4bcc-81fc-b003f9298044",
+          "x": 82,
+          "y": 660,
+          "w": 205,
+          "h": 26,
+          "color": "color(srgb 0.0980392 0.133333 0.203922)",
+          "bg": "rgba(0, 0, 0, 0)",
+          "fill": "none",
+          "transform": "none"
+        },
+        {
+          "name": "管理提醒与声音",
+          "id": "e09f5ebc-364f-4714-acbd-11c8de8d8c90",
+          "x": 82,
+          "y": 688,
+          "w": 220,
+          "h": 20,
+          "color": "color(srgb 0.466667 0.505882 0.584314)",
+          "bg": "rgba(0, 0, 0, 0)",
+          "fill": "none",
+          "transform": "none"
+        },
+        {
+          "name": "chevron",
+          "id": "48e99f0d-6512-4316-963e-3c3fc1df0726",
+          "x": 334,
+          "y": 675,
+          "w": 18,
+          "h": 18,
+          "color": "color(srgb 0.466667 0.505882 0.584314)",
+          "bg": "rgba(0, 0, 0, 0)",
+          "fill": "none",
+          "transform": "none"
+        },
+        {
+          "name": "separator-75",
+          "id": "64972c46-bdd6-4f30-b8f2-ed7d33522fc6",
+          "x": 82,
+          "y": 721,
+          "w": 288,
+          "h": 1,
+          "color": "rgb(25, 34, 52)",
+          "bg": "color(srgb 0.862745 0.886275 0.92549)",
+          "fill": "none",
+          "transform": "none"
+        },
+        {
+          "name": "手势指示",
+          "id": "65d86c15-9802-47cf-8b7e-4f6322bac8b9",
+          "x": 0,
+          "y": 810,
+          "w": 390,
+          "h": 34,
+          "color": "rgb(25, 34, 52)",
+          "bg": "rgba(255, 255, 255, 0)",
+          "fill": "none",
+          "transform": "none"
+        },
+        {
+          "name": "indicator",
+          "id": "25ca18b6-db71-4a36-a478-3833930f15f4",
+          "x": 128,
+          "y": 830,
+          "w": 134,
+          "h": 5,
+          "color": "rgb(25, 34, 52)",
+          "bg": "color(srgb 0.0980392 0.133333 0.203922)",
+          "fill": "none",
+          "transform": "none"
+        }
+      ]
+    },
+    "output": [
+      {
+        "id": "html-d4b2d6fa-ae48-47f6-94c0-bcbc00b5d625",
+        "name": "Settings HTML recovery",
+        "type": "frame",
+        "text": "",
+        "parentId": null,
+        "rect": [
+          0,
+          0,
+          390,
+          844
+        ],
+        "color": "rgb(0, 0, 0)"
+      },
+      {
+        "id": "html-e1bfe806-ff2a-4fb2-b264-924ab9869e21",
+        "name": "手机 · 设置 · Light",
+        "type": "frame",
+        "text": "",
+        "parentId": "html-d4b2d6fa-ae48-47f6-94c0-bcbc00b5d625",
+        "rect": [
+          0,
+          0,
+          390,
+          844
+        ],
+        "color": "rgb(0, 0, 0)"
+      },
+      {
+        "id": "html-f263b150-1893-40d1-bfb4-220a3c81a556",
+        "name": "状态栏",
+        "type": "frame",
+        "text": "",
+        "parentId": "html-e1bfe806-ff2a-4fb2-b264-924ab9869e21",
+        "rect": [
+          0,
+          0,
+          390,
+          52
+        ],
+        "color": "rgb(0, 0, 0)"
+      },
+      {
+        "id": "html-33d43dae-68bc-45db-87b9-9a98b451accf",
+        "name": "9:41",
+        "type": "text",
+        "text": "9:41",
+        "parentId": "html-f263b150-1893-40d1-bfb4-220a3c81a556",
+        "rect": [
+          28,
+          15,
+          70,
+          23
+        ],
+        "color": "rgb(25, 34, 52)"
+      },
+      {
+        "id": "html-12d33343-0c2d-4d59-a192-b652d4772463",
+        "name": "signal-0",
+        "type": "frame",
+        "text": "",
+        "parentId": "html-f263b150-1893-40d1-bfb4-220a3c81a556",
+        "rect": [
+          292,
+          25,
+          3,
+          5
+        ],
+        "color": "rgb(0, 0, 0)"
+      },
+      {
+        "id": "html-dfe0ae66-3fab-4231-a54d-cc9c0869334a",
+        "name": "signal-1",
+        "type": "frame",
+        "text": "",
+        "parentId": "html-f263b150-1893-40d1-bfb4-220a3c81a556",
+        "rect": [
+          297,
+          22,
+          3,
+          8
+        ],
+        "color": "rgb(0, 0, 0)"
+      },
+      {
+        "id": "html-fa9130a1-3252-4e39-a46f-f46280a833ca",
+        "name": "signal-2",
+        "type": "frame",
+        "text": "",
+        "parentId": "html-f263b150-1893-40d1-bfb4-220a3c81a556",
+        "rect": [
+          302,
+          19,
+          3,
+          11
+        ],
+        "color": "rgb(0, 0, 0)"
+      },
+      {
+        "id": "html-22c203a6-b7a3-4283-920d-cb255a187077",
+        "name": "signal-3",
+        "type": "frame",
+        "text": "",
+        "parentId": "html-f263b150-1893-40d1-bfb4-220a3c81a556",
+        "rect": [
+          307,
+          16,
+          3,
+          14
+        ],
+        "color": "rgb(0, 0, 0)"
+      },
+      {
+        "id": "html-8bc437c4-aa36-4aab-a7a7-b95ef5889dfe",
+        "name": "battery",
+        "type": "frame",
+        "text": "",
+        "parentId": "html-f263b150-1893-40d1-bfb4-220a3c81a556",
+        "rect": [
+          330,
+          17,
+          28,
+          13
+        ],
+        "color": "rgb(0, 0, 0)"
+      },
+      {
+        "id": "html-9fbbb8d5-1c63-4a38-b61f-31812ded36ac",
+        "name": "battery-fill",
+        "type": "frame",
+        "text": "",
+        "parentId": "html-f263b150-1893-40d1-bfb4-220a3c81a556",
+        "rect": [
+          333,
+          20,
+          20,
+          7
+        ],
+        "color": "rgb(0, 0, 0)"
+      },
+      {
+        "id": "html-d31c96af-01b6-42fa-a110-23d3e408ee86",
+        "name": "battery-cap",
+        "type": "frame",
+        "text": "",
+        "parentId": "html-f263b150-1893-40d1-bfb4-220a3c81a556",
+        "rect": [
+          360,
+          21,
+          2,
+          5
+        ],
+        "color": "rgb(0, 0, 0)"
+      },
+      {
+        "id": "html-d768e254-9ba2-400e-99b3-24a1a75cd893",
+        "name": "导航栏",
+        "type": "frame",
+        "text": "",
+        "parentId": "html-e1bfe806-ff2a-4fb2-b264-924ab9869e21",
+        "rect": [
+          0,
+          52,
+          390,
+          116
+        ],
+        "color": "rgb(0, 0, 0)"
+      },
+      {
+        "id": "html-cd3fb2f5-f170-493e-96ef-1c2ccbc5fa40",
+        "name": "back",
+        "type": "vector",
+        "text": "",
+        "parentId": "html-d768e254-9ba2-400e-99b3-24a1a75cd893",
+        "rect": [
+          16,
+          68,
+          24,
+          24
+        ],
+        "color": "rgb(0, 0, 0)"
+      },
+      {
+        "id": "html-83d56358-dc52-4868-8641-6e1918d86f83",
+        "name": "返回",
+        "type": "text",
+        "text": "返回",
+        "parentId": "html-d768e254-9ba2-400e-99b3-24a1a75cd893",
+        "rect": [
+          44,
+          68,
+          72,
+          24
+        ],
+        "color": "rgb(36, 107, 253)"
+      },
+      {
+        "id": "html-dd2317c4-6e2e-4e73-8b3a-2ec78c570a1c",
+        "name": "action",
+        "type": "vector",
+        "text": "",
+        "parentId": "html-d768e254-9ba2-400e-99b3-24a1a75cd893",
+        "rect": [
+          346,
+          68,
+          24,
+          24
+        ],
+        "color": "rgb(0, 0, 0)"
+      },
+      {
+        "id": "html-4262bda6-8de1-4568-bd11-a3a0b595c5af",
+        "name": "资料库",
+        "type": "text",
+        "text": "设置",
+        "parentId": "html-d768e254-9ba2-400e-99b3-24a1a75cd893",
+        "rect": [
+          20,
+          114,
+          320,
+          48
+        ],
+        "color": "rgb(25, 34, 52)"
+      },
+      {
+        "id": "html-ae539a57-a907-4814-85d5-b2d9f2c6e5d7",
+        "name": "列表行",
+        "type": "frame",
+        "text": "",
+        "parentId": "html-e1bfe806-ff2a-4fb2-b264-924ab9869e21",
+        "rect": [
+          20,
+          190,
+          350,
+          76
+        ],
+        "color": "rgb(0, 0, 0)"
+      },
+      {
+        "id": "html-b8740af3-6444-4842-ad17-07a752ca205e",
+        "name": "icon-bg",
+        "type": "frame",
+        "text": "",
+        "parentId": "html-ae539a57-a907-4814-85d5-b2d9f2c6e5d7",
+        "rect": [
+          36,
+          212,
+          32,
+          32
+        ],
+        "color": "rgb(0, 0, 0)"
+      },
+      {
+        "id": "html-454d2aa4-7166-4199-922d-db684417e2bc",
+        "name": "icon",
+        "type": "vector",
+        "text": "",
+        "parentId": "html-ae539a57-a907-4814-85d5-b2d9f2c6e5d7",
+        "rect": [
+          42,
+          218,
+          20,
+          20
+        ],
+        "color": "rgb(0, 0, 0)"
+      },
+      {
+        "id": "html-2ca44987-2e88-48ea-aade-21c35e8553a3",
+        "name": "通知",
+        "type": "text",
+        "text": "林小满",
+        "parentId": "html-ae539a57-a907-4814-85d5-b2d9f2c6e5d7",
+        "rect": [
+          82,
+          204,
+          205,
+          26
+        ],
+        "color": "rgb(25, 34, 52)"
+      },
+      {
+        "id": "html-1e964ac5-bf1b-4111-82d0-da4c6d09bb54",
+        "name": "管理提醒与声音",
+        "type": "text",
+        "text": "个人账号与同步",
+        "parentId": "html-ae539a57-a907-4814-85d5-b2d9f2c6e5d7",
+        "rect": [
+          82,
+          232,
+          220,
+          20
+        ],
+        "color": "rgb(119, 129, 149)"
+      },
+      {
+        "id": "html-132cdbae-4681-4fa8-9c0e-6271c946f6b8",
+        "name": "chevron",
+        "type": "vector",
+        "text": "",
+        "parentId": "html-ae539a57-a907-4814-85d5-b2d9f2c6e5d7",
+        "rect": [
+          334,
+          219,
+          18,
+          18
+        ],
+        "color": "rgb(0, 0, 0)"
+      },
+      {
+        "id": "html-f5bb25c8-f627-43bf-8242-d0103e36f83a",
+        "name": "separator-75",
+        "type": "frame",
+        "text": "",
+        "parentId": "html-ae539a57-a907-4814-85d5-b2d9f2c6e5d7",
+        "rect": [
+          82,
+          265,
+          288,
+          1
+        ],
+        "color": "rgb(0, 0, 0)"
+      },
+      {
+        "id": "html-f1d39242-b153-4f24-a9f7-d05b4ae6cb59",
+        "name": "偏好设置",
+        "type": "text",
+        "text": "偏好设置",
+        "parentId": "html-e1bfe806-ff2a-4fb2-b264-924ab9869e21",
+        "rect": [
+          36,
+          298,
+          318,
+          20
+        ],
+        "color": "rgb(119, 129, 149)"
+      },
+      {
+        "id": "html-daf19825-1906-4b17-8ba5-c2393362a506",
+        "name": "列表行",
+        "type": "frame",
+        "text": "",
+        "parentId": "html-e1bfe806-ff2a-4fb2-b264-924ab9869e21",
+        "rect": [
+          20,
+          336,
+          350,
+          60
+        ],
+        "color": "rgb(0, 0, 0)"
+      },
+      {
+        "id": "html-8dfed65c-7daf-4262-91e6-140aa8ecf9f6",
+        "name": "icon-bg",
+        "type": "frame",
+        "text": "",
+        "parentId": "html-daf19825-1906-4b17-8ba5-c2393362a506",
+        "rect": [
+          36,
+          350,
+          32,
+          32
+        ],
+        "color": "rgb(0, 0, 0)"
+      },
+      {
+        "id": "html-dd359835-f453-4f65-a727-960dfa206f77",
+        "name": "icon",
+        "type": "vector",
+        "text": "",
+        "parentId": "html-daf19825-1906-4b17-8ba5-c2393362a506",
+        "rect": [
+          42,
+          356,
+          20,
+          20
+        ],
+        "color": "rgb(0, 0, 0)"
+      },
+      {
+        "id": "html-745e1204-abfb-42a4-b5d1-55249dd72691",
+        "name": "通知",
+        "type": "text",
+        "text": "通知与提醒",
+        "parentId": "html-daf19825-1906-4b17-8ba5-c2393362a506",
+        "rect": [
+          82,
+          354,
+          205,
+          26
+        ],
+        "color": "rgb(25, 34, 52)"
+      },
+      {
+        "id": "html-cd4f0ece-1ad0-44d0-b082-e5fd537598bc",
+        "name": "chevron",
+        "type": "vector",
+        "text": "",
+        "parentId": "html-daf19825-1906-4b17-8ba5-c2393362a506",
+        "rect": [
+          334,
+          357,
+          18,
+          18
+        ],
+        "color": "rgb(0, 0, 0)"
+      },
+      {
+        "id": "html-a9e5451c-980b-481c-8485-3797f1908e0c",
+        "name": "separator-59",
+        "type": "frame",
+        "text": "",
+        "parentId": "html-daf19825-1906-4b17-8ba5-c2393362a506",
+        "rect": [
+          82,
+          395,
+          288,
+          1
+        ],
+        "color": "rgb(0, 0, 0)"
+      },
+      {
+        "id": "html-2c3576c6-211d-4848-97f5-7f68153021ca",
+        "name": "列表行",
+        "type": "frame",
+        "text": "",
+        "parentId": "html-e1bfe806-ff2a-4fb2-b264-924ab9869e21",
+        "rect": [
+          20,
+          396,
+          350,
+          60
+        ],
+        "color": "rgb(0, 0, 0)"
+      },
+      {
+        "id": "html-c27727b4-1f7a-45e2-8536-e0a3b9886f2b",
+        "name": "icon-bg",
+        "type": "frame",
+        "text": "",
+        "parentId": "html-2c3576c6-211d-4848-97f5-7f68153021ca",
+        "rect": [
+          36,
+          410,
+          32,
+          32
+        ],
+        "color": "rgb(0, 0, 0)"
+      },
+      {
+        "id": "html-38d75992-dcf4-475a-aa84-9b2940cafa05",
+        "name": "icon",
+        "type": "vector",
+        "text": "",
+        "parentId": "html-2c3576c6-211d-4848-97f5-7f68153021ca",
+        "rect": [
+          42,
+          416,
+          20,
+          20
+        ],
+        "color": "rgb(0, 0, 0)"
+      },
+      {
+        "id": "html-29ac3ccd-9519-4da2-bd34-b96c424f9de3",
+        "name": "通知",
+        "type": "text",
+        "text": "隐私与安全",
+        "parentId": "html-2c3576c6-211d-4848-97f5-7f68153021ca",
+        "rect": [
+          82,
+          414,
+          205,
+          26
+        ],
+        "color": "rgb(25, 34, 52)"
+      },
+      {
+        "id": "html-789aa950-c547-44ba-bc03-afc789688c0a",
+        "name": "chevron",
+        "type": "vector",
+        "text": "",
+        "parentId": "html-2c3576c6-211d-4848-97f5-7f68153021ca",
+        "rect": [
+          334,
+          417,
+          18,
+          18
+        ],
+        "color": "rgb(0, 0, 0)"
+      },
+      {
+        "id": "html-935748ec-5f96-47db-82d2-7985f5bb8337",
+        "name": "separator-59",
+        "type": "frame",
+        "text": "",
+        "parentId": "html-2c3576c6-211d-4848-97f5-7f68153021ca",
+        "rect": [
+          82,
+          455,
+          288,
+          1
+        ],
+        "color": "rgb(0, 0, 0)"
+      },
+      {
+        "id": "html-eec10a78-7e5c-4a9d-bbbd-cdb929b6699a",
+        "name": "列表行",
+        "type": "frame",
+        "text": "",
+        "parentId": "html-e1bfe806-ff2a-4fb2-b264-924ab9869e21",
+        "rect": [
+          20,
+          456,
+          350,
+          60
+        ],
+        "color": "rgb(0, 0, 0)"
+      },
+      {
+        "id": "html-09e0041e-23a6-4ea6-9fd2-bed412c1d02f",
+        "name": "icon-bg",
+        "type": "frame",
+        "text": "",
+        "parentId": "html-eec10a78-7e5c-4a9d-bbbd-cdb929b6699a",
+        "rect": [
+          36,
+          470,
+          32,
+          32
+        ],
+        "color": "rgb(0, 0, 0)"
+      },
+      {
+        "id": "html-02705d3a-287e-4a14-966c-f5322426f366",
+        "name": "icon",
+        "type": "vector",
+        "text": "",
+        "parentId": "html-eec10a78-7e5c-4a9d-bbbd-cdb929b6699a",
+        "rect": [
+          42,
+          476,
+          20,
+          20
+        ],
+        "color": "rgb(0, 0, 0)"
+      },
+      {
+        "id": "html-fb2c9574-8525-45fb-804f-bf5a66f97b96",
+        "name": "通知",
+        "type": "text",
+        "text": "显示与外观",
+        "parentId": "html-eec10a78-7e5c-4a9d-bbbd-cdb929b6699a",
+        "rect": [
+          82,
+          474,
+          205,
+          26
+        ],
+        "color": "rgb(25, 34, 52)"
+      },
+      {
+        "id": "html-86a92b68-a730-4d20-93ca-511771aa7914",
+        "name": "chevron",
+        "type": "vector",
+        "text": "",
+        "parentId": "html-eec10a78-7e5c-4a9d-bbbd-cdb929b6699a",
+        "rect": [
+          334,
+          477,
+          18,
+          18
+        ],
+        "color": "rgb(0, 0, 0)"
+      },
+      {
+        "id": "html-90e6ccad-89d9-4c07-911e-85a14397c279",
+        "name": "separator-59",
+        "type": "frame",
+        "text": "",
+        "parentId": "html-eec10a78-7e5c-4a9d-bbbd-cdb929b6699a",
+        "rect": [
+          82,
+          515,
+          288,
+          1
+        ],
+        "color": "rgb(0, 0, 0)"
+      },
+      {
+        "id": "html-3f7d373a-c427-4321-8e7e-2a245106e689",
+        "name": "同步",
+        "type": "text",
+        "text": "同步",
+        "parentId": "html-e1bfe806-ff2a-4fb2-b264-924ab9869e21",
+        "rect": [
+          36,
+          548,
+          318,
+          20
+        ],
+        "color": "rgb(119, 129, 149)"
+      },
+      {
+        "id": "html-1a3e8f12-d2f0-4656-ae1a-f8d44a3b3554",
+        "name": "列表行",
+        "type": "frame",
+        "text": "",
+        "parentId": "html-e1bfe806-ff2a-4fb2-b264-924ab9869e21",
+        "rect": [
+          20,
+          586,
+          350,
+          60
+        ],
+        "color": "rgb(0, 0, 0)"
+      },
+      {
+        "id": "html-91522951-b1fc-4571-b861-1113923cba3e",
+        "name": "icon-bg",
+        "type": "frame",
+        "text": "",
+        "parentId": "html-1a3e8f12-d2f0-4656-ae1a-f8d44a3b3554",
+        "rect": [
+          36,
+          600,
+          32,
+          32
+        ],
+        "color": "rgb(0, 0, 0)"
+      },
+      {
+        "id": "html-e5b209e3-311a-4c88-bc51-a345250ac2c6",
+        "name": "icon",
+        "type": "vector",
+        "text": "",
+        "parentId": "html-1a3e8f12-d2f0-4656-ae1a-f8d44a3b3554",
+        "rect": [
+          42,
+          606,
+          20,
+          20
+        ],
+        "color": "rgb(0, 0, 0)"
+      },
+      {
+        "id": "html-fb023e71-fc77-4325-b66e-3e2620228668",
+        "name": "通知",
+        "type": "text",
+        "text": "自动同步",
+        "parentId": "html-1a3e8f12-d2f0-4656-ae1a-f8d44a3b3554",
+        "rect": [
+          82,
+          604,
+          205,
+          26
+        ],
+        "color": "rgb(25, 34, 52)"
+      },
+      {
+        "id": "html-0ac8a749-a575-474a-b7eb-dccb6fda5b66",
+        "name": "chevron",
+        "type": "vector",
+        "text": "",
+        "parentId": "html-1a3e8f12-d2f0-4656-ae1a-f8d44a3b3554",
+        "rect": [
+          334,
+          607,
+          18,
+          18
+        ],
+        "color": "rgb(0, 0, 0)"
+      },
+      {
+        "id": "html-e091baf6-7398-4356-b3ad-512da01a1dfd",
+        "name": "separator-59",
+        "type": "frame",
+        "text": "",
+        "parentId": "html-1a3e8f12-d2f0-4656-ae1a-f8d44a3b3554",
+        "rect": [
+          82,
+          645,
+          288,
+          1
+        ],
+        "color": "rgb(0, 0, 0)"
+      },
+      {
+        "id": "html-2ff884ac-8193-431a-9c5f-c1c503d82dff",
+        "name": "开关",
+        "type": "frame",
+        "text": "",
+        "parentId": "html-e1bfe806-ff2a-4fb2-b264-924ab9869e21",
+        "rect": [
+          296,
+          600,
+          52,
+          32
+        ],
+        "color": "rgb(0, 0, 0)",
+        "role": "switch"
+      },
+      {
+        "id": "html-90eaa3b7-89ba-4307-a9d7-34777612b888",
+        "name": "thumb",
+        "type": "frame",
+        "text": "",
+        "parentId": "html-2ff884ac-8193-431a-9c5f-c1c503d82dff",
+        "rect": [
+          319,
+          603,
+          26,
+          26
+        ],
+        "color": "rgb(0, 0, 0)"
+      },
+      {
+        "id": "html-e67a46a3-715a-4e37-8501-c0dba0fef452",
+        "name": "列表行",
+        "type": "frame",
+        "text": "",
+        "parentId": "html-e1bfe806-ff2a-4fb2-b264-924ab9869e21",
+        "rect": [
+          20,
+          646,
+          350,
+          76
+        ],
+        "color": "rgb(0, 0, 0)"
+      },
+      {
+        "id": "html-cc5493a4-47ec-4528-964e-ee60ce0af4f4",
+        "name": "icon-bg",
+        "type": "frame",
+        "text": "",
+        "parentId": "html-e67a46a3-715a-4e37-8501-c0dba0fef452",
+        "rect": [
+          36,
+          668,
+          32,
+          32
+        ],
+        "color": "rgb(0, 0, 0)"
+      },
+      {
+        "id": "html-b304531c-5817-4b92-bcb1-b7b26adbd38a",
+        "name": "icon",
+        "type": "vector",
+        "text": "",
+        "parentId": "html-e67a46a3-715a-4e37-8501-c0dba0fef452",
+        "rect": [
+          42,
+          674,
+          20,
+          20
+        ],
+        "color": "rgb(0, 0, 0)"
+      },
+      {
+        "id": "html-e18c3577-323c-4c1f-9a67-58ab7095cb52",
+        "name": "通知",
+        "type": "text",
+        "text": "存储空间",
+        "parentId": "html-e67a46a3-715a-4e37-8501-c0dba0fef452",
+        "rect": [
+          82,
+          660,
+          205,
+          26
+        ],
+        "color": "rgb(25, 34, 52)"
+      },
+      {
+        "id": "html-ac97b4d3-9c86-409c-a9e4-5afbd0c135e3",
+        "name": "管理提醒与声音",
+        "type": "text",
+        "text": "已使用 2.4 GB / 10 GB",
+        "parentId": "html-e67a46a3-715a-4e37-8501-c0dba0fef452",
+        "rect": [
+          82,
+          688,
+          220,
+          20
+        ],
+        "color": "rgb(119, 129, 149)"
+      },
+      {
+        "id": "html-1dfcc347-d55a-49f2-b697-be0718a292a8",
+        "name": "chevron",
+        "type": "vector",
+        "text": "",
+        "parentId": "html-e67a46a3-715a-4e37-8501-c0dba0fef452",
+        "rect": [
+          334,
+          675,
+          18,
+          18
+        ],
+        "color": "rgb(0, 0, 0)"
+      },
+      {
+        "id": "html-36a69927-cf54-4e20-bf1d-0324a71082cf",
+        "name": "separator-75",
+        "type": "frame",
+        "text": "",
+        "parentId": "html-e67a46a3-715a-4e37-8501-c0dba0fef452",
+        "rect": [
+          82,
+          721,
+          288,
+          1
+        ],
+        "color": "rgb(0, 0, 0)"
+      },
+      {
+        "id": "html-2d720947-36da-46d2-a614-aadb91b2ede3",
+        "name": "手势指示",
+        "type": "frame",
+        "text": "",
+        "parentId": "html-e1bfe806-ff2a-4fb2-b264-924ab9869e21",
+        "rect": [
+          0,
+          810,
+          390,
+          34
+        ],
+        "color": "rgb(0, 0, 0)"
+      },
+      {
+        "id": "html-d7011685-b7fa-44b6-ad3d-10abdb8b1d15",
+        "name": "indicator",
+        "type": "frame",
+        "text": "",
+        "parentId": "html-2d720947-36da-46d2-a614-aadb91b2ede3",
+        "rect": [
+          128,
+          830,
+          134,
+          5
+        ],
+        "color": "rgb(0, 0, 0)"
+      }
+    ]
+  }
+}

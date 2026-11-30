@@ -1,3 +1,4 @@
+import { convertColor } from "../domain/color-profile";
 import type { DesignDocument, DesignNode, NodeStyle } from "../domain/document";
 import { effectiveModes, resolveVariable } from "../domain/design-system";
 import type { DesignSystem } from "../domain/design-system-schema";
@@ -41,6 +42,7 @@ export type HtmlDesignDraft = Omit<
   snapLibraryTokens?: boolean;
 };
 export type HtmlToFormaOptions = {
+  viewportRanges?: Map<Element, NonNullable<NodeStyle["viewportRanges"]>>;
   baseDocument: DesignDocument;
   name?: string;
   width?: number;
@@ -420,6 +422,33 @@ export function parseCssColor(value: string): Color | null {
       opacity: hex.length === 8 ? parseInt(hex.slice(6), 16) / 255 : 1,
     };
   }
+  const profile = /^color\((srgb|display-p3)\s+([^()]*)\)$/.exec(v);
+  if (profile) {
+    const [channels, alpha = "1"] = profile[2].split(/\s*\/\s*/);
+    const rgb = channels.trim().split(/\s+/).map(fraction);
+    if (
+      rgb.length !== 3 ||
+      !rgb.every(Number.isFinite) ||
+      !Number.isFinite(fraction(alpha))
+    )
+      return null;
+    const hex =
+      "#" +
+      rgb
+        .map((c) =>
+          Math.round(clamp(c, 0, 1) * 255)
+            .toString(16)
+            .padStart(2, "0"),
+        )
+        .join("");
+    return {
+      hex:
+        profile[1] === "display-p3"
+          ? convertColor(hex, "display-p3", "srgb")
+          : hex,
+      opacity: clamp(fraction(alpha), 0, 1),
+    };
+  }
   const fn = /^(rgb|hsl)a?\(([^()]*)\)$/.exec(v);
   if (!fn) return null;
   const channels = fn[2].trim().split(/\s*[,/]\s*|\s+/);
@@ -474,13 +503,27 @@ export function parseCssColor(value: string): Color | null {
 function parseSingleCssGradient(
   layer: string,
 ): NodeStyle["gradient"] | undefined {
-  const match = /^(linear|radial)-gradient\(([\s\S]*)\)$/i.exec(layer.trim());
+  const match = /^(linear|radial|conic)-gradient\(([\s\S]*)\)$/i.exec(
+    layer.trim(),
+  );
   if (!match) return;
-  const type = match[1].toLowerCase() === "linear" ? "linear" : "radial";
+  const type =
+    match[1].toLowerCase() === "conic"
+      ? "angular"
+      : match[1].toLowerCase() === "linear"
+        ? "linear"
+        : "radial";
   const args = parts(match[2]);
-  let degrees = 180;
+  let degrees = type === "angular" ? 0 : 180;
   const first = args[0]?.toLowerCase() ?? "";
-  if (type === "linear" && first.startsWith("to ")) {
+  if (
+    type === "angular" &&
+    first.startsWith("from ") &&
+    angle(first.slice(5)) !== undefined
+  ) {
+    degrees = angle(first.slice(5))!;
+    args.shift();
+  } else if (type === "linear" && first.startsWith("to ")) {
     const x = Number(first.includes("right")) - Number(first.includes("left"));
     const y = Number(first.includes("top")) - Number(first.includes("bottom"));
     degrees = ((Math.atan2(x, y) * 180) / Math.PI + 360) % 360;
@@ -844,7 +887,15 @@ function surface(
     opacity: clamp(numeric(cs.opacity, 1), 0, 1),
   };
   if (!radii.every((r) => r === corners.tl)) s.corners = corners;
-  if (el.hasAttribute("data-squircle") || Math.max(...radii) >= 24) {
+  const shape = cs.getPropertyValue("corner-shape");
+  if (
+    el.hasAttribute("data-squircle") ||
+    shape === "squircle" ||
+    (!shape &&
+      !el.hasAttribute("data-design-id") &&
+      Math.max(...radii) >= 24 &&
+      !radii.every((r) => r >= Math.min(box.width, box.height) / 2))
+  ) {
     s.cornerSmoothing = 0.6;
     s.cornerSmoothingModel = "figma";
   }
@@ -918,11 +969,35 @@ function surface(
       primary.style === "double"
         ? primary.style
         : "solid";
+    const colors = border.map((b) => {
+      const c = b.color ?? { hex: "#000000", opacity: 1 };
+      return (
+        c.hex +
+        (c.opacity === 1
+          ? ""
+          : Math.round(c.opacity * 255)
+              .toString(16)
+              .padStart(2, "0"))
+      );
+    });
+    const styles = border.map((b) =>
+      b.style === "dashed" ||
+      b.style === "dotted" ||
+      b.style === "double" ||
+      b.style === "none"
+        ? b.style
+        : ("solid" as const),
+    );
+    if (colors.some((c) => c !== colors[0])) s.borderColors = colors;
+    if (styles.some((t) => t !== styles[0])) s.borderStyles = styles;
     if (!border.every((b) => b.width === primary.width))
       s.strokeSides = Object.fromEntries(
         sides.map((side, i) => [side, clamp(border[i].width, 0, 64)]),
       );
   }
+  if (/^polygon\([\d\s.%+,\-px]+\)$/i.test(cs.clipPath ?? ""))
+    s.clipPolygon = cs.clipPath;
+  if (/^-?\d+$/.test(cs.zIndex ?? "")) s.stackIndex = Number(cs.zIndex);
   const shadows = parseCssBoxShadows(cs.boxShadow || "");
   if (shadows) s.shadows = shadows;
   if (
@@ -1012,7 +1087,7 @@ function inlineParagraph(
 ) {
   if (
     !el.childElementCount ||
-    !/^(?:p|h[1-6]|label|span|button|a)$/.test(el.localName) ||
+    !/^(?:div|p|h[1-6]|label|span|button|a)$/.test(el.localName) ||
     /flex|grid/.test(cs.display)
   )
     return;
@@ -1139,6 +1214,7 @@ function label(el: Element, text = "") {
   const semantic =
     el.getAttribute("data-forma-name") ||
     el.getAttribute("aria-label") ||
+    el.getAttribute("data-component") ||
     el.getAttribute("alt");
   const cls = el.getAttribute("class")?.trim().split(/\s+/)[0];
   return (
@@ -1879,6 +1955,10 @@ export function compileRenderedDomToForma(
       } else if (n.nodeType === 1) {
         const child = n as Element;
         if (!visible(child)) continue;
+        if (computed(child).display === "contents" && child.childNodes.length) {
+          items.push(...visibleChildren(child, computed(child), box));
+          continue;
+        }
         const cb = rect(child);
         if (
           (!cb.width || !cb.height) &&
@@ -1895,6 +1975,18 @@ export function compileRenderedDomToForma(
         });
       }
     }
+    const order = (item: Child) =>
+      item.node.nodeType === 1
+        ? numeric(computed(item.node as Element).order)
+        : 0;
+    if (cs.display?.includes("flex") || cs.display?.includes("grid"))
+      items.sort((a, b) => order(a) - order(b));
+    else if (items.every((item) => item.absolute))
+      items.sort(
+        (a, b) =>
+          numeric(computed(a.node as Element).zIndex) -
+          numeric(computed(b.node as Element).zIndex),
+      );
     return items;
   }
   function room(depth: number) {
@@ -1999,8 +2091,27 @@ export function compileRenderedDomToForma(
     }
     const svg = el.localName === "svg",
       img = el.localName === "img";
-    const children = svg || img ? [] : visibleChildren(el, cs, box);
-    const paragraph = inlineParagraph(el, cs, computed);
+    const allChildren = svg || img ? [] : visibleChildren(el, cs, box);
+    const switchHit =
+      el.hasAttribute("data-design-id") &&
+      allChildren.find(
+        (c) =>
+          c.node.nodeType === 1 &&
+          (c.node as Element).getAttribute("role") === "switch",
+      );
+    const children = switchHit
+      ? allChildren.filter((c) => c !== switchHit)
+      : allChildren;
+    const responsiveChild =
+      options.viewportRanges?.size &&
+      children.some(
+        (c) =>
+          c.node.nodeType === 1 &&
+          options.viewportRanges?.has(c.node as Element),
+      );
+    const paragraph = responsiveChild
+      ? undefined
+      : inlineParagraph(el, cs, computed);
     const textOnly =
       !!paragraph ||
       (children.length > 0 && children.every((c) => c.node.nodeType === 3));
@@ -2045,6 +2156,7 @@ export function compileRenderedDomToForma(
       !numeric(cs.flexGrow) &&
       zeroInsets &&
       !placeholder &&
+      !options.viewportRanges?.has(el) &&
       !el.hasAttribute("data-forma-name") &&
       !el.hasAttribute("aria-label") &&
       (cs.display === "contents" ||
@@ -2058,9 +2170,21 @@ export function compileRenderedDomToForma(
       visit(children[0].node as Element, parent, origin, depth);
       return;
     }
+    const artwork = svg
+      ? el
+      : children.length === 1 &&
+          children[0].node.nodeType === 1 &&
+          (children[0].node as Element).localName === "svg" &&
+          !hasPaint &&
+          zeroInsets &&
+          (["left", "top", "width", "height"] as const).every(
+            (k) => Math.abs(box[k] - children[0].box[k]) < 0.01,
+          )
+        ? (children[0].node as Element)
+        : undefined;
     const type: DesignNode["type"] = isRoot
       ? "frame"
-      : svg
+      : artwork
         ? "vector"
         : img
           ? "rectangle"
@@ -2102,8 +2226,95 @@ export function compileRenderedDomToForma(
           range.lines === 1 &&
           Math.abs(measured.width - range.box.width) < 1,
       );
-    if (svg) {
-      node.vector = readVector(el, box, computed, warn);
+    if (isRoot && options.viewportRanges?.size) {
+      node.style.viewportContainer = true;
+      node.style.viewportWidth = true;
+    }
+    const responsive = options.viewportRanges?.get(el);
+    if (responsive) node.style.viewportRanges = responsive;
+    if (
+      parent?.style.layout === "grid" &&
+      (/^\d+$/.test(cs.gridColumnStart) || /^\d+$/.test(cs.gridRowStart))
+    )
+      node.style.gridCell = {
+        column: clamp(numeric(cs.gridColumnStart, 1), 1, 64),
+        row: clamp(numeric(cs.gridRowStart, 1), 1, 1024),
+      };
+    if (parent && cs.transform?.startsWith("matrix(")) {
+      const [a, b, c, d, tx, ty] = cs.transform
+        .slice(7, -1)
+        .split(",")
+        .map(Number);
+      if (
+        Math.abs(Math.hypot(a, b) - 1) < 0.0001 &&
+        Math.abs(c + b) < 0.0001 &&
+        Math.abs(d - a) < 0.0001
+      ) {
+        const w = numeric(cs.width, box.width),
+          h = numeric(cs.height, box.height);
+        node.style.rotation = (Math.atan2(b, a) * 180) / Math.PI;
+        node.style.x += (box.width - w) / 2;
+        node.style.y += (box.height - h) / 2;
+        if (!absolute && parent.style.layout !== "free") {
+          node.style.offsetX = tx;
+          node.style.offsetY = ty;
+        }
+        node.style.width = w;
+        node.style.height = h;
+      } else warn("变换含缩放或倾斜：" + node.name);
+    }
+    if (
+      parent &&
+      !absolute &&
+      parent.style.layout !== "free" &&
+      cs.translate &&
+      cs.translate !== "none"
+    ) {
+      const [x, y] = cs.translate.split(/\s+/);
+      node.style.offsetX = numeric(x);
+      node.style.offsetY = numeric(y);
+    }
+    if (
+      el.localName === "input" &&
+      el.getAttribute("type")?.toLowerCase() === "checkbox"
+    ) {
+      const input = el as HTMLInputElement;
+      node.control = {
+        kind: "checkbox",
+        label: el.getAttribute("aria-label") || node.name,
+        value: input.checked,
+        disabled: input.disabled,
+        nativeCheckbox: true,
+        palette: {
+          accent: parseCssColor(cs.accentColor ?? "")?.hex ?? "#0075ff",
+          track: "#ffffff",
+          surface: "#ffffff",
+        },
+      };
+      node.style.fillOpacity = 0;
+      return;
+    }
+    if (switchHit) {
+      const hit = switchHit.node as Element;
+      node.control = {
+        kind: "switch",
+        label: hit.getAttribute("aria-label") || node.name,
+        value: hit.getAttribute("aria-checked") === "true",
+        disabled: hit.hasAttribute("disabled"),
+        palette: {
+          accent: paint.fill || "#34c759",
+          track: "#a0acc0",
+          surface: "#ffffff",
+        },
+      };
+    }
+    if (
+      parent?.control?.kind === "switch" &&
+      el.getAttribute("data-component") === "thumb"
+    )
+      node.templateKey = "thumb";
+    if (artwork) {
+      node.vector = readVector(artwork, box, computed, warn);
       if (node.vector) stats.vectorsConverted++;
       else {
         nodes.pop();

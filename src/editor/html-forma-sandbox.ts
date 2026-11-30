@@ -1,4 +1,9 @@
 import {
+  measureViewportVariants,
+  materializeGeneratedContent,
+  localizeInlineBitmaps,
+} from "./html-draft-layout";
+import {
   compileRenderedDomToForma,
   computeMatrixArtboardPlacements,
   mergeHtmlArtboardResults,
@@ -201,7 +206,13 @@ async function compileBoard(
       options.baseDocument,
       options.activeLibraryId,
     );
+    const viewportRanges = measureViewportVariants(frame, root, clean.css);
+    materializeGeneratedContent(root, clean.css);
     await waitForAssets(doc, root);
+    const localized = await localizeInlineBitmaps(root, {
+      ...options.baseDocument.images,
+      ...images,
+    });
     return compileRenderedDomToForma(root, {
       baseDocument: options.baseDocument,
       selectionParentId: options.selectionParentId,
@@ -209,7 +220,8 @@ async function compileBoard(
       width,
       height,
       placement: draft.placement,
-      images,
+      images: localized,
+      viewportRanges,
       activeLibraryId: options.activeLibraryId,
       snapLibraryTokens: options.snapLibraryTokens,
     });

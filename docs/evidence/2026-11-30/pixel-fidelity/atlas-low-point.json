@@ -1,0 +1,64 @@
+[
+  {
+    "board": "atlas-tablet-root",
+    "surface": "engine-replay",
+    "x": 370,
+    "y": 283,
+    "reactSample": [
+      183,
+      202,
+      167
+    ],
+    "contributors": [
+      {
+        "id": "atlas-tablet-root-map",
+        "without": [
+          251,
+          250,
+          244
+        ]
+      },
+      {
+        "id": "atlas-tablet-root-mapridge0-0",
+        "without": [
+          192,
+          208,
+          177
+        ]
+      },
+      {
+        "id": "atlas-tablet-root-mapridge0-1",
+        "without": [
+          168,
+          190,
+          153
+        ]
+      },
+      {
+        "id": "atlas-tablet-root-mapridge0-3",
+        "without": [
+          168,
+          190,
+          153
+        ]
+      },
+      {
+        "id": "atlas-tablet-root-mapridge0-5",
+        "without": [
+          168,
+          190,
+          153
+        ]
+      },
+      {
+        "id": "atlas-tablet-root-mapridge0-6",
+        "without": [
+          214,
+          225,
+          196
+        ]
+      }
+    ],
+    "owner": "atlas-tablet-root-mapridge0-6"
+  }
+]

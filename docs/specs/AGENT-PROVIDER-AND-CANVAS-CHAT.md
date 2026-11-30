@@ -1,6 +1,6 @@
 # Forma 多模型配置、能力识别与画布对话设计规格
 
-- **最近更新日期**：2026-11-27
+- **最近更新日期**：2026-11-30
 - **状态**：已实施并验收（v2.2：跨文件/重启模型自动水合、彻底移除「创作设置」浮层与引擎模式暴露、独立 MCP 集成弹窗；单测 + HTTP 集成测试 + 生产构建 + 真实浏览器端到端验收）
 - **关联源码**：
   - 后端供应商与能力真相源：[provider-registry.ts](../../src/agent/provider-registry.ts)、[model-catalog.ts](../../src/agent/model-catalog.ts)、[capabilities.ts](../../src/agent/capabilities.ts)、[adapters.ts](../../src/agent/adapters.ts)
@@ -154,3 +154,4 @@ Web 开发/预览服务（[vite.config.ts](../../vite.config.ts)）与 Electron 
   - 未连接模型时每处界面仅展示一次温和引导，移除双重提示与原始像素坐标；已连接后在输入卡底栏提供紧凑模型切换胶囊（窄栏自动双行排列并将发送按钮固定在右下角），未归入项目且无历史记录的草稿不常驻展示工程条。
   - 视觉参考图上传按钮按 `capabilities.supportsVision` 控制；对于未知模型，用户可在「已保存连接 → 调整能力」手动开启视觉识图。
 - 所有画布写入均先通过 `useDocument.setPreview` 高保真预览（`.is-ai-preview` + 浮动 HUD「采纳到画布 / 继续微调 / 丢弃」），确认后写入单步可撤销原子事务，详见[Forma Agent 原生工具调用与第三方 Skill 生态规格](AGENT-TOOLS-AND-SKILLS.md)。
+- 同一文件内点击另一设计页时，编辑器从已提交的图层切页并关闭旧页的提案预览和操作栏。返回原页保留该页原有内容，之前的指令只发送一次。点击当前页或切换到图层面板可以继续审阅。

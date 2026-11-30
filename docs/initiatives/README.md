@@ -35,6 +35,7 @@ docs/initiatives/<YYYY-MM-DD>-<slug>/
 
 | 课题目录 | 状态 | 启动日期 | 核心目标 | 关联长期规格 |
 | --- | --- | --- | --- | --- |
+| [2026-11-30-react-design-writeback](2026-11-30-react-design-writeback/PRD.md) | 已实施并验收 | 2026-11-30 | React 工程回写原设计稿、HTML 转层与双向保真验收 | [React 工程](../specs/REACT-PROJECT-UPDATES.md) |
 | [2026-11-24-ai-generation-v2](2026-11-24-ai-generation-v2/PRD.md) | 已实施并验收（Wave 1） | 2026-11-24 | 跨越 AI UI 生成代差：真实摄影配图（44 张核验精选 + 安全本地化）+ 369 枚本地 Lucide 矢量图标 + 现代材质解锁 + HTML/CSS-to-Forma 双引擎编译 + 多模态视觉自审闭环 | [AGENT-GENERATION-V2.md](../specs/AGENT-GENERATION-V2.md) · [AGENT-TOOLS-AND-SKILLS.md](../specs/AGENT-TOOLS-AND-SKILLS.md) |
 | [2026-11-25-assets-and-library-manager](2026-11-25-assets-and-library-manager/PRD.md) | 已实施并验收 | 2026-11-25 | 资源面板 UI3 一致性重构 + 组件库管理中心（官方 4 大体系 98 组件 / 686 变体 / 10 模板按文件启停、文档主组件打包、`.fig`/`.sketch` 离线提取建库、安全卸载与 AI 联动） | [COMPONENT-LIBRARY-MANAGEMENT.md](../specs/COMPONENT-LIBRARY-MANAGEMENT.md) · [EDITOR-UI-CONTROLS.md](../specs/EDITOR-UI-CONTROLS.md) |
 | [2026-11-25-forma-ai-library-intelligence](2026-11-25-forma-ai-library-intelligence/PRD.md) | 已实施并验收（Stage 1） | 2026-11-25 | Forma AI 组件库智能理解与混合装配：活体三级资产（Page/Block/Component）+ 离线/增量 AI 说明书、HTML 插槽化原装实例混编与 Token 吸附、Blueprint 模块派生、多画板主/异常矩阵与前置收口一镜到底生成（预留三维记忆契约） | [FORMA-AI-LIBRARY-AND-MEMORY.md](../specs/FORMA-AI-LIBRARY-AND-MEMORY.md) · [AGENT-TOOLS-AND-SKILLS.md](../specs/AGENT-TOOLS-AND-SKILLS.md) |

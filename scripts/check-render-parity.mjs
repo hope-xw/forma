@@ -50,6 +50,37 @@ async function measure(page, attr, id) {
     return out;
   }, attr);
 }
+async function captureCanvas(page, id) {
+  await page.mouse.move(0, 0);
+  const board = page.locator('[data-node-id="' + id + '"]');
+  const offset = await board.evaluate((el) => {
+    const world = el.closest(".canvas-world").getBoundingClientRect();
+    const rect = el.getBoundingClientRect();
+    return [world.left - rect.left + 24, world.top - rect.top + 24];
+  });
+  // Use a fixed capture origin and remove editor-only overlays; retain the board's paint styles.
+  const chrome = await page.addStyleTag({
+    content: `
+    .editor-canvas { background: white !important }
+    .editor-canvas > :not(.canvas-world),
+    .canvas-world > :not([data-node-id="${id}"]),
+    .layout-guides-overlay { visibility: hidden !important }
+    .editor-canvas .canvas-world { transform: translate(${offset[0]}px,${offset[1]}px) scale(1) !important }
+    .design-node.selected::after { display: none !important; content: none !important }
+  `,
+  });
+  try {
+    await page.evaluate(
+      () =>
+        new Promise((r) =>
+          requestAnimationFrame(() => requestAnimationFrame(r)),
+        ),
+    );
+    return await board.screenshot({ scale: "css", animations: "disabled" });
+  } finally {
+    await chrome.evaluate((el) => el.remove());
+  }
+}
 async function comparePaint(page, left, right) {
   return page.evaluate(
     async ([a, b]) => {
@@ -128,27 +159,56 @@ try {
   for (const example of ["aura-showcase", "mobile-studio"]) {
     const dir = await mkdtemp(path.join(tmpdir(), "forma-parity-"));
     const context = await browser.newContext({
-      viewport: { width: 2000, height: 2500 },
+      viewport: { width: 2500, height: 2800 },
       deviceScaleFactor: 1,
     });
     const page = await context.newPage(),
       app = await context.newPage();
     let host;
     try {
-      const doc = JSON.parse(
-        await readFile("public/examples/" + example + ".forma.json", "utf8"),
-      );
       const base = process.env.FORMA_URL ?? "http://127.0.0.1:5173/";
-      await page.goto(new URL("?example=" + example, base).href);
-      await page.getByLabel("文件菜单", { exact: true }).click();
-      const ticket = page.waitForEvent("download");
-      await page
-        .getByRole("button", {
-          name: "导出整个文件为 React 项目…",
-          exact: true,
-        })
-        .click();
-      const zip = unzipSync(await readFile(await (await ticket).path()));
+      const saved = process.env.FORMA_WRITEBACK_DIR;
+      let doc, zip;
+      if (saved) {
+        const file = path.resolve(saved, example + ".forma");
+        doc = JSON.parse(
+          new TextDecoder().decode(
+            unzipSync(await readFile(file))["document.json"],
+          ),
+        );
+        await page.goto(new URL("?editor=1", base).href);
+        await page.getByLabel("文件菜单", { exact: true }).click();
+        const ticket = page.waitForEvent("filechooser");
+        await page
+          .getByRole("button", { name: "打开设计文件…", exact: true })
+          .last()
+          .click();
+        await (await ticket).setFiles(file);
+        await page
+          .getByRole("button", {
+            name: "选择图层 " + doc.nodes.find((n) => !n.parentId).name,
+            exact: true,
+          })
+          .last()
+          .waitFor();
+        zip = unzipSync(
+          await readFile(path.resolve(saved, example + "-edited.zip")),
+        );
+      } else {
+        doc = JSON.parse(
+          await readFile("public/examples/" + example + ".forma.json", "utf8"),
+        );
+        await page.goto(new URL("?example=" + example, base).href);
+        await page.getByLabel("文件菜单", { exact: true }).click();
+        const ticket = page.waitForEvent("download");
+        await page
+          .getByRole("button", {
+            name: "导出整个文件为 React 项目…",
+            exact: true,
+          })
+          .click();
+        zip = unzipSync(await readFile(await (await ticket).path()));
+      }
       for (const [name, bytes] of Object.entries(zip)) {
         const dest = path.resolve(dir, name);
         assert.ok(dest.startsWith(dir + path.sep));
@@ -194,6 +254,7 @@ try {
           await page.keyboard.press("Shift+2");
           await page.getByTitle("缩放至 100%", { exact: true }).click();
           const canvas = await measure(page, "data-node-id", id);
+          const canvasPng = await captureCanvas(page, id);
           await page.getByRole("button", { name: "预览", exact: true }).click();
           const player = await measure(page, "data-design-id", id);
           await app.setViewportSize({
@@ -209,8 +270,16 @@ try {
           const left = await picture(page),
             right = await picture(app);
           const paint = await comparePaint(app, left, right);
-          if (process.env.FORMA_VISUAL_DIR && paint.over16) {
+          const canvasPaint = await comparePaint(app, canvasPng, right);
+          if (
+            process.env.FORMA_VISUAL_DIR &&
+            (paint.over16 || canvasPaint.over16)
+          ) {
             await mkdir(process.env.FORMA_VISUAL_DIR, { recursive: true });
+            await writeFile(
+              path.join(process.env.FORMA_VISUAL_DIR, id + "-canvas.png"),
+              canvasPng,
+            );
             await writeFile(
               path.join(process.env.FORMA_VISUAL_DIR, id + "-preview.png"),
               left,
@@ -224,12 +293,24 @@ try {
             engine,
             id,
             previewProjectPixels: paint,
+            canvasProjectPixels: canvasPaint,
             canvasToPreview: compare(canvas, player),
             previewToProject: compare(player, delivered),
           };
           console.log(JSON.stringify(result));
-          if (paint.over16 / (paint.width * paint.height) > 0.0001)
-            failures.push(id + " 预览与工程像素差");
+          for (const [surface, sample] of [
+            ["预览", paint],
+            ["画布", canvasPaint],
+          ]) {
+            const limit = Number(
+              process.env.FORMA_PIXEL_LIMIT ??
+                0.0001 * sample.width * sample.height,
+            );
+            if (sample.over16 > limit)
+              failures.push(
+                id + " " + surface + "与工程像素差 " + sample.over16,
+              );
+          }
           for (const stats of [
             result.canvasToPreview,
             result.previewToProject,

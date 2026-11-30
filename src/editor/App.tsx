@@ -1,3 +1,4 @@
+import type { WritebackReview } from "../infrastructure/project-writeback";
 import { sourceNameFonts } from "./SourceName";
 import { readNativeDocument } from "../infrastructure/native-document";
 import { displayColor, profileLabel } from "../domain/color-profile";
@@ -103,7 +104,7 @@ import type { Transaction } from "../agent/provider";
 import type { ExternalBridgeSnapshot } from "./ExternalAgentSession";
 import type { PendingIntegrationProposal } from "./IntegrationsModal";
 import type { EditorFileOptions } from "./useDocument";
-import { type DesignComment } from "../domain/document";
+import { type DesignComment, type DesignDocument } from "../domain/document";
 import {
   AgentPanel,
   archiveAppliedProposal,
@@ -233,6 +234,7 @@ const CodePreviewModal = lazy(() =>
     default: m.CodePreviewModal,
   })),
 );
+const ProjectWritebackDialog = lazy(() => import("./ProjectWritebackDialog"));
 const ProjectUpdateModal = lazy(() =>
   import("./CodeAndUpdateModals").then((m) => ({
     default: m.ProjectUpdateModal,
@@ -777,6 +779,19 @@ export function App(options: AppProps) {
       setRightOpen(previousPanels.current.right);
     }
   };
+  const [writeback, setWriteback] = useState<{
+    review: WritebackReview;
+    base: DesignDocument;
+    activation: number;
+  } | null>(null);
+  const writebackFile = useRef<HTMLInputElement>(null);
+  const writebackOrigin = useRef<{
+    base: DesignDocument;
+    activation: number;
+  } | null>(null);
+  useEffect(() => {
+    if (!tabActive) setWriteback(null);
+  }, [tabActive]);
   const [projectUpdate, setProjectUpdate] = useState<{
     zipBytes: Uint8Array;
     preview: ProjectRevisionPreview;
@@ -1236,22 +1251,23 @@ export function App(options: AppProps) {
     return () =>
       editor.setPreview((current) => (current === proposal ? null : current));
   }, [aiPreviewState, editor.setPreview]);
+  const committedPage = editor.committed.activePage;
   const previousIdentity = useRef({
     file: doc.id,
-    page: doc.activePage,
+    page: committedPage,
     scope: currentScopeId,
   });
-  useEffect(() => {
+  useLayoutEffect(() => {
     const previous = previousIdentity.current;
     if (
       previous.file === doc.id &&
-      previous.page === doc.activePage &&
+      previous.page === committedPage &&
       previous.scope === currentScopeId
     )
       return;
     previousIdentity.current = {
       file: doc.id,
-      page: doc.activePage,
+      page: committedPage,
       scope: currentScopeId,
     };
     if (
@@ -1260,12 +1276,14 @@ export function App(options: AppProps) {
     ) {
       setStatusToast(staleProposalMessage, "warning");
     }
-    setPendingProposal(null);
+    if (previous.file === doc.id && previous.page !== committedPage)
+      discardPendingProposal();
+    else setPendingProposal(null);
     setExternalChatRequest(null);
     setLastAppliedProposalEvent(null);
     setAgentCancelToken((token) => token + 1);
     setActiveCommentId(null);
-  }, [doc.id, doc.activePage, currentScopeId]);
+  }, [doc.id, committedPage, currentScopeId]);
 
   async function commitAgentProposal(proposal: PendingAgentProposal) {
     if (fileLifetimeInvalid || committingProposalRef.current) return false;
@@ -1507,6 +1525,39 @@ export function App(options: AppProps) {
         data-right-open={showRight}
       >
         <input
+          ref={writebackFile}
+          hidden
+          type="file"
+          accept=".zip"
+          aria-label="选择要回写的 React 工程"
+          onChange={async (event) => {
+            const selected = event.currentTarget.files?.[0],
+              origin = writebackOrigin.current;
+            event.currentTarget.value = "";
+            if (!selected || !origin) return;
+            try {
+              const { maxProjectZipBytes } =
+                await import("../infrastructure/project-revision");
+              if (selected.size > maxProjectZipBytes)
+                throw Error("源码 ZIP 超过 512 MiB");
+              const { reviewProjectWriteback } =
+                await import("../infrastructure/project-writeback");
+              const review = await reviewProjectWriteback(
+                origin.base,
+                new Uint8Array(await selected.arrayBuffer()),
+              );
+              if (editor.activationTokenRef.current !== origin.activation)
+                return;
+              if (editor.historyRef.current.present !== origin.base)
+                throw Error("设计稿在读取工程期间发生变化，请重新选择工程");
+              setWriteback({ ...origin, review });
+            } catch (err) {
+              if (editor.activationTokenRef.current === origin.activation)
+                editor.setError(String(err));
+            }
+          }}
+        />
+        <input
           type="file"
           hidden
           ref={projectFile}
@@ -1732,6 +1783,19 @@ export function App(options: AppProps) {
               >
                 <FileCode2 size={13} />
                 <span>导出整个文件为 React 项目…</span>
+              </button>
+              <button
+                disabled={editor.hasPreview}
+                onClick={() => {
+                  writebackOrigin.current = {
+                    base: editor.historyRef.current.present,
+                    activation: editor.activationTokenRef.current,
+                  };
+                  writebackFile.current?.click();
+                }}
+              >
+                <FileCode2 size={13} />
+                <span>从 React 工程回写设计稿…</span>
               </button>
               <button onClick={() => projectFile.current?.click()}>
                 <FolderSync size={13} />
@@ -3164,6 +3228,29 @@ export function App(options: AppProps) {
               />
             </Suspense>
           </ErrorBoundary>
+        )}
+        {writeback && tabActive && (
+          <Suspense fallback={null}>
+            <ProjectWritebackDialog
+              review={writeback.review}
+              close={() => setWriteback(null)}
+              apply={() => {
+                if (
+                  editor.historyRef.current.present !== writeback.base ||
+                  editor.activationTokenRef.current !== writeback.activation ||
+                  editor.previewRef.current
+                ) {
+                  setWriteback(null);
+                  editor.setError("设计稿或选项卡已变化，请重新核对工程");
+                  return;
+                }
+                editor.attempt(() => {
+                  editor.importDocument(writeback.review.next);
+                  setWriteback(null);
+                });
+              }}
+            />
+          </Suspense>
         )}
         {projectUpdate && (
           <ErrorBoundary

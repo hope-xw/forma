@@ -1,0 +1,22 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>Forma HTML fidelity probe</title>
+<style>
+*{box-sizing:border-box}body{margin:0}#board{position:relative;width:520px;height:400px;background:white;font:16px/24px Arial,sans-serif;color:#172033}
+.block{position:absolute;width:70px;height:55px}.high{left:20px;top:20px;background:#ef4444;z-index:5}.low{left:45px;top:38px;background:#2563eb}
+.rot{position:absolute;left:167px;top:41px;width:76px;height:30px;background:#16a34a;transform:rotate(30deg)}
+.badge{position:absolute;left:300px;top:34px;width:120px;height:42px;background:#eef2ff}.badge::after{content:"NEW";position:absolute;left:16px;top:8px;font:bold 20px/24px Arial;color:#4338ca}
+.row{display:flex;position:absolute;left:20px;top:122px;width:160px;height:40px;gap:8px}.row>div{width:54px;height:32px}.first{background:#fcba03;order:2}.second{background:#7c3aed;order:1}
+.grid{display:grid;grid-template-columns:repeat(3,44px);gap:6px;position:absolute;left:230px;top:122px;width:145px;height:38px}.cell{grid-column:3;width:44px;height:32px;background:#03979c}
+.edges{position:absolute;left:20px;top:200px;width:86px;height:54px;border-top:6px solid #ef4444;border-right:6px dashed #2563eb;border-bottom:6px dotted #16a34a;border-left:6px solid #7c3aed}
+.conic{position:absolute;left:155px;top:200px;width:60px;height:60px;border-radius:50%;background:conic-gradient(#fb923c,#6d28d9,#fb923c)}
+.clip{position:absolute;left:263px;top:200px;width:64px;height:58px;background:#2563eb;clip-path:polygon(0 100%,50% 0,100% 100%)}
+.toggle{position:absolute;left:375px;top:210px;width:24px;height:24px;margin:0;accent-color:#059669}
+.rich{position:absolute;left:20px;top:310px;margin:0;font:20px/30px Arial}.rich strong{color:#cc2211;font-weight:700}
+.control{position:absolute;left:350px;top:305px;width:80px;height:45px;background:#0f766e;border-radius:8px}
+</style><div id="board" data-forma-name="Probe board">
+<div class="block high" data-forma-name="Red foreground"></div><div class="block low" data-forma-name="Blue background"></div>
+<div class="rot" data-forma-name="Rotated rectangle"></div><div class="badge" data-forma-name="Pseudo badge"></div>
+<div class="row" data-forma-name="Flex row"><div class="first" data-forma-name="Golden item"></div><div class="second" data-forma-name="Purple item"></div></div>
+<div class="grid" data-forma-name="Explicit grid"><div class="cell" data-forma-name="Third column"></div></div>
+<div class="edges" data-forma-name="Four borders"></div><div class="conic" data-forma-name="Conic gradient"></div><div class="clip" data-forma-name="Triangle clip"></div>
+<input type="checkbox" checked class="toggle" data-forma-name="Checked control"><p class="rich" data-forma-name="Rich paragraph">Plain <strong>accent</strong></p>
+<div class="control" data-forma-name="Control rectangle"></div></div></html>

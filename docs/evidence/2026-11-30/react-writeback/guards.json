@@ -1,0 +1,40 @@
+{
+  "oldProject": "React 工程回写\n4 项改动\n写入设计稿\nindex.html · 移动主标题 · offsetX → 24\nindex.html · 移动主标题 · offsetY → 0\nindex.html · 移动主标题 · color → #ff497b\nindex.html · 移动主标题 · colorOpacity → 1\n关闭\n应用到原设计稿",
+  "title": {
+    "color": "rgb(255, 73, 123)",
+    "x": 39.39794921875,
+    "translate": "24px"
+  },
+  "conflict": {
+    "changes": [
+      "index.html · 移动主标题 · offsetY → 0",
+      "index.html · 移动主标题 · color → #ff497b",
+      "index.html · 移动主标题 · colorOpacity → 1"
+    ],
+    "warnings": [],
+    "conflicts": [
+      "index.html · 移动主标题 · offsetX → 24"
+    ],
+    "untouched": true
+  },
+  "foreign": {
+    "error": "工程来自另一份设计文件"
+  },
+  "modifiedBaseline": {
+    "error": "原始设计基线缺失或已被修改，请使用导出时附带的原稿"
+  },
+  "customCode": {
+    "changes": [
+      "index.html · 移动主标题 · offsetX → 24",
+      "index.html · 移动主标题 · offsetY → 0",
+      "index.html · 移动主标题 · color → #ff497b",
+      "index.html · 移动主标题 · colorOpacity → 1"
+    ],
+    "warnings": [
+      "src/business.ts · 自定义入口或业务逻辑",
+      "custom.ts · 自定义源码"
+    ],
+    "conflicts": [],
+    "untouched": false
+  }
+}

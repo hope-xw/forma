@@ -1,0 +1,4730 @@
+[
+  {
+    "board": "ws-desktop",
+    "surface": "canvas",
+    "x": 47,
+    "y": 39,
+    "delta": 17,
+    "surfaceRgb": [
+      75,
+      141,
+      223
+    ],
+    "reactRgb": [
+      92,
+      142,
+      223
+    ],
+    "layer": "ws-brand-dot",
+    "layerName": "工作区徽标",
+    "withoutLayer": [
+      26,
+      32,
+      51
+    ]
+  },
+  {
+    "board": "ws-desktop",
+    "surface": "canvas",
+    "x": 39,
+    "y": 47,
+    "delta": 17,
+    "surfaceRgb": [
+      75,
+      141,
+      223
+    ],
+    "reactRgb": [
+      92,
+      142,
+      223
+    ],
+    "layer": "ws-brand-dot",
+    "layerName": "工作区徽标",
+    "withoutLayer": [
+      26,
+      32,
+      51
+    ]
+  },
+  {
+    "board": "17b1d254-3d68-4f41-8bff-8752401574f7",
+    "surface": "canvas",
+    "x": 307,
+    "y": 16,
+    "delta": 19,
+    "surfaceRgb": [
+      57,
+      65,
+      81
+    ],
+    "reactRgb": [
+      76,
+      84,
+      99
+    ],
+    "layer": "fe67d168-386c-4dfa-af03-6d8fc8dab9fc",
+    "layerName": "signal-3",
+    "withoutLayer": [
+      243,
+      245,
+      249
+    ]
+  },
+  {
+    "board": "17b1d254-3d68-4f41-8bff-8752401574f7",
+    "surface": "canvas",
+    "x": 309,
+    "y": 16,
+    "delta": 19,
+    "surfaceRgb": [
+      57,
+      65,
+      81
+    ],
+    "reactRgb": [
+      76,
+      84,
+      99
+    ],
+    "layer": "fe67d168-386c-4dfa-af03-6d8fc8dab9fc",
+    "layerName": "signal-3",
+    "withoutLayer": [
+      243,
+      245,
+      249
+    ]
+  },
+  {
+    "board": "17b1d254-3d68-4f41-8bff-8752401574f7",
+    "surface": "canvas",
+    "x": 302,
+    "y": 19,
+    "delta": 19,
+    "surfaceRgb": [
+      57,
+      65,
+      81
+    ],
+    "reactRgb": [
+      76,
+      84,
+      99
+    ],
+    "layer": "e877693d-b73b-4d9f-83fe-2c5587e9b4ca",
+    "layerName": "signal-2",
+    "withoutLayer": [
+      243,
+      245,
+      249
+    ]
+  },
+  {
+    "board": "17b1d254-3d68-4f41-8bff-8752401574f7",
+    "surface": "canvas",
+    "x": 304,
+    "y": 19,
+    "delta": 19,
+    "surfaceRgb": [
+      57,
+      65,
+      81
+    ],
+    "reactRgb": [
+      76,
+      84,
+      99
+    ],
+    "layer": "e877693d-b73b-4d9f-83fe-2c5587e9b4ca",
+    "layerName": "signal-2",
+    "withoutLayer": [
+      243,
+      245,
+      249
+    ]
+  },
+  {
+    "board": "17b1d254-3d68-4f41-8bff-8752401574f7",
+    "surface": "canvas",
+    "x": 333,
+    "y": 20,
+    "delta": 19,
+    "surfaceRgb": [
+      57,
+      65,
+      81
+    ],
+    "reactRgb": [
+      76,
+      84,
+      99
+    ],
+    "layer": "b60dbad3-bc07-4699-92f8-2e0c059d95c8",
+    "layerName": "battery-fill",
+    "withoutLayer": [
+      243,
+      245,
+      249
+    ]
+  },
+  {
+    "board": "17b1d254-3d68-4f41-8bff-8752401574f7",
+    "surface": "canvas",
+    "x": 297,
+    "y": 22,
+    "delta": 19,
+    "surfaceRgb": [
+      57,
+      65,
+      81
+    ],
+    "reactRgb": [
+      76,
+      84,
+      99
+    ],
+    "layer": "a10ede25-f384-4b7f-8807-968fdafe8257",
+    "layerName": "signal-1",
+    "withoutLayer": [
+      243,
+      245,
+      249
+    ]
+  },
+  {
+    "board": "17b1d254-3d68-4f41-8bff-8752401574f7",
+    "surface": "canvas",
+    "x": 299,
+    "y": 22,
+    "delta": 19,
+    "surfaceRgb": [
+      57,
+      65,
+      81
+    ],
+    "reactRgb": [
+      76,
+      84,
+      99
+    ],
+    "layer": "a10ede25-f384-4b7f-8807-968fdafe8257",
+    "layerName": "signal-1",
+    "withoutLayer": [
+      243,
+      245,
+      249
+    ]
+  },
+  {
+    "board": "17b1d254-3d68-4f41-8bff-8752401574f7",
+    "surface": "canvas",
+    "x": 292,
+    "y": 25,
+    "delta": 19,
+    "surfaceRgb": [
+      57,
+      65,
+      81
+    ],
+    "reactRgb": [
+      76,
+      84,
+      99
+    ],
+    "layer": "5b75ad1c-ae54-49a9-afee-391b2dd7bc3c",
+    "layerName": "signal-0",
+    "withoutLayer": [
+      243,
+      245,
+      249
+    ]
+  },
+  {
+    "board": "17b1d254-3d68-4f41-8bff-8752401574f7",
+    "surface": "canvas",
+    "x": 294,
+    "y": 25,
+    "delta": 19,
+    "surfaceRgb": [
+      57,
+      65,
+      81
+    ],
+    "reactRgb": [
+      76,
+      84,
+      98
+    ],
+    "layer": "5b75ad1c-ae54-49a9-afee-391b2dd7bc3c",
+    "layerName": "signal-0",
+    "withoutLayer": [
+      243,
+      245,
+      249
+    ]
+  },
+  {
+    "board": "17b1d254-3d68-4f41-8bff-8752401574f7",
+    "surface": "canvas",
+    "x": 333,
+    "y": 26,
+    "delta": 19,
+    "surfaceRgb": [
+      57,
+      65,
+      81
+    ],
+    "reactRgb": [
+      76,
+      84,
+      99
+    ],
+    "layer": "b60dbad3-bc07-4699-92f8-2e0c059d95c8",
+    "layerName": "battery-fill",
+    "withoutLayer": [
+      243,
+      245,
+      249
+    ]
+  },
+  {
+    "board": "17b1d254-3d68-4f41-8bff-8752401574f7",
+    "surface": "canvas",
+    "x": 292,
+    "y": 29,
+    "delta": 19,
+    "surfaceRgb": [
+      57,
+      65,
+      81
+    ],
+    "reactRgb": [
+      76,
+      84,
+      99
+    ],
+    "layer": "5b75ad1c-ae54-49a9-afee-391b2dd7bc3c",
+    "layerName": "signal-0",
+    "withoutLayer": [
+      243,
+      245,
+      249
+    ]
+  },
+  {
+    "board": "17b1d254-3d68-4f41-8bff-8752401574f7",
+    "surface": "canvas",
+    "x": 294,
+    "y": 29,
+    "delta": 19,
+    "surfaceRgb": [
+      57,
+      65,
+      81
+    ],
+    "reactRgb": [
+      76,
+      84,
+      99
+    ],
+    "layer": "5b75ad1c-ae54-49a9-afee-391b2dd7bc3c",
+    "layerName": "signal-0",
+    "withoutLayer": [
+      243,
+      245,
+      249
+    ]
+  },
+  {
+    "board": "17b1d254-3d68-4f41-8bff-8752401574f7",
+    "surface": "canvas",
+    "x": 297,
+    "y": 29,
+    "delta": 19,
+    "surfaceRgb": [
+      57,
+      65,
+      81
+    ],
+    "reactRgb": [
+      76,
+      84,
+      99
+    ],
+    "layer": "a10ede25-f384-4b7f-8807-968fdafe8257",
+    "layerName": "signal-1",
+    "withoutLayer": [
+      243,
+      245,
+      249
+    ]
+  },
+  {
+    "board": "17b1d254-3d68-4f41-8bff-8752401574f7",
+    "surface": "canvas",
+    "x": 299,
+    "y": 29,
+    "delta": 19,
+    "surfaceRgb": [
+      57,
+      65,
+      81
+    ],
+    "reactRgb": [
+      76,
+      84,
+      99
+    ],
+    "layer": "a10ede25-f384-4b7f-8807-968fdafe8257",
+    "layerName": "signal-1",
+    "withoutLayer": [
+      243,
+      245,
+      249
+    ]
+  },
+  {
+    "board": "17b1d254-3d68-4f41-8bff-8752401574f7",
+    "surface": "canvas",
+    "x": 302,
+    "y": 29,
+    "delta": 19,
+    "surfaceRgb": [
+      57,
+      65,
+      81
+    ],
+    "reactRgb": [
+      76,
+      84,
+      99
+    ],
+    "layer": "e877693d-b73b-4d9f-83fe-2c5587e9b4ca",
+    "layerName": "signal-2",
+    "withoutLayer": [
+      243,
+      245,
+      249
+    ]
+  },
+  {
+    "board": "17b1d254-3d68-4f41-8bff-8752401574f7",
+    "surface": "canvas",
+    "x": 304,
+    "y": 29,
+    "delta": 19,
+    "surfaceRgb": [
+      57,
+      65,
+      81
+    ],
+    "reactRgb": [
+      76,
+      84,
+      99
+    ],
+    "layer": "e877693d-b73b-4d9f-83fe-2c5587e9b4ca",
+    "layerName": "signal-2",
+    "withoutLayer": [
+      243,
+      245,
+      249
+    ]
+  },
+  {
+    "board": "17b1d254-3d68-4f41-8bff-8752401574f7",
+    "surface": "canvas",
+    "x": 307,
+    "y": 29,
+    "delta": 19,
+    "surfaceRgb": [
+      57,
+      65,
+      81
+    ],
+    "reactRgb": [
+      76,
+      84,
+      99
+    ],
+    "layer": "fe67d168-386c-4dfa-af03-6d8fc8dab9fc",
+    "layerName": "signal-3",
+    "withoutLayer": [
+      243,
+      245,
+      249
+    ]
+  },
+  {
+    "board": "17b1d254-3d68-4f41-8bff-8752401574f7",
+    "surface": "canvas",
+    "x": 309,
+    "y": 29,
+    "delta": 19,
+    "surfaceRgb": [
+      57,
+      65,
+      81
+    ],
+    "reactRgb": [
+      76,
+      84,
+      99
+    ],
+    "layer": "fe67d168-386c-4dfa-af03-6d8fc8dab9fc",
+    "layerName": "signal-3",
+    "withoutLayer": [
+      243,
+      245,
+      249
+    ]
+  },
+  {
+    "board": "17b1d254-3d68-4f41-8bff-8752401574f7",
+    "surface": "preview",
+    "x": 325,
+    "y": 604,
+    "delta": 42,
+    "surfaceRgb": [
+      44,
+      169,
+      120
+    ],
+    "reactRgb": [
+      86,
+      186,
+      147
+    ],
+    "layer": "bc3e709a-9c9d-4458-aee0-7fcfc7403ee9",
+    "layerName": "thumb",
+    "withoutLayer": [
+      37,
+      169,
+      117
+    ]
+  },
+  {
+    "board": "17b1d254-3d68-4f41-8bff-8752401574f7",
+    "surface": "preview",
+    "x": 323,
+    "y": 606,
+    "delta": 45,
+    "surfaceRgb": [
+      141,
+      208,
+      182
+    ],
+    "reactRgb": [
+      186,
+      227,
+      211
+    ],
+    "layer": "bc3e709a-9c9d-4458-aee0-7fcfc7403ee9",
+    "layerName": "thumb",
+    "withoutLayer": [
+      37,
+      169,
+      117
+    ]
+  },
+  {
+    "board": "17b1d254-3d68-4f41-8bff-8752401574f7",
+    "surface": "preview",
+    "x": 321,
+    "y": 608,
+    "delta": 44,
+    "surfaceRgb": [
+      108,
+      194,
+      160
+    ],
+    "reactRgb": [
+      152,
+      212,
+      189
+    ],
+    "layer": "bc3e709a-9c9d-4458-aee0-7fcfc7403ee9",
+    "layerName": "thumb",
+    "withoutLayer": [
+      37,
+      169,
+      117
+    ]
+  },
+  {
+    "board": "2af89d1d-c8f4-44d3-81e4-76cfd259bd44",
+    "surface": "canvas",
+    "x": 926,
+    "y": 290,
+    "delta": 34,
+    "surfaceRgb": [
+      215,
+      171,
+      143
+    ],
+    "reactRgb": [
+      229,
+      201,
+      177
+    ],
+    "layer": "studio-overview-swatch0",
+    "layerName": "swatch0",
+    "withoutLayer": [
+      241,
+      228,
+      207
+    ]
+  },
+  {
+    "board": "2af89d1d-c8f4-44d3-81e4-76cfd259bd44",
+    "surface": "canvas",
+    "x": 1090,
+    "y": 290,
+    "delta": 42,
+    "surfaceRgb": [
+      162,
+      171,
+      154
+    ],
+    "reactRgb": [
+      204,
+      201,
+      182
+    ],
+    "layer": "studio-overview-swatch4",
+    "layerName": "swatch4",
+    "withoutLayer": [
+      241,
+      228,
+      207
+    ]
+  },
+  {
+    "board": "2af89d1d-c8f4-44d3-81e4-76cfd259bd44",
+    "surface": "canvas",
+    "x": 924,
+    "y": 292,
+    "delta": 35,
+    "surfaceRgb": [
+      196,
+      130,
+      98
+    ],
+    "reactRgb": [
+      210,
+      161,
+      133
+    ],
+    "layer": "studio-overview-swatch0",
+    "layerName": "swatch0",
+    "withoutLayer": [
+      241,
+      228,
+      207
+    ]
+  },
+  {
+    "board": "2af89d1d-c8f4-44d3-81e4-76cfd259bd44",
+    "surface": "canvas",
+    "x": 1088,
+    "y": 292,
+    "delta": 42,
+    "surfaceRgb": [
+      106,
+      130,
+      116
+    ],
+    "reactRgb": [
+      148,
+      161,
+      145
+    ],
+    "layer": "studio-overview-swatch4",
+    "layerName": "swatch4",
+    "withoutLayer": [
+      241,
+      228,
+      207
+    ]
+  },
+  {
+    "board": "2af89d1d-c8f4-44d3-81e4-76cfd259bd44",
+    "surface": "canvas",
+    "x": 922,
+    "y": 294,
+    "delta": 35,
+    "surfaceRgb": [
+      196,
+      130,
+      98
+    ],
+    "reactRgb": [
+      210,
+      161,
+      133
+    ],
+    "layer": "studio-overview-swatch0",
+    "layerName": "swatch0",
+    "withoutLayer": [
+      241,
+      228,
+      207
+    ]
+  },
+  {
+    "board": "2af89d1d-c8f4-44d3-81e4-76cfd259bd44",
+    "surface": "canvas",
+    "x": 1086,
+    "y": 294,
+    "delta": 42,
+    "surfaceRgb": [
+      106,
+      130,
+      116
+    ],
+    "reactRgb": [
+      148,
+      161,
+      145
+    ],
+    "layer": "studio-overview-swatch4",
+    "layerName": "swatch4",
+    "withoutLayer": [
+      241,
+      228,
+      207
+    ]
+  },
+  {
+    "board": "2af89d1d-c8f4-44d3-81e4-76cfd259bd44",
+    "surface": "canvas",
+    "x": 920,
+    "y": 296,
+    "delta": 34,
+    "surfaceRgb": [
+      215,
+      171,
+      143
+    ],
+    "reactRgb": [
+      229,
+      201,
+      177
+    ],
+    "layer": "studio-overview-swatch0",
+    "layerName": "swatch0",
+    "withoutLayer": [
+      241,
+      228,
+      207
+    ]
+  },
+  {
+    "board": "2af89d1d-c8f4-44d3-81e4-76cfd259bd44",
+    "surface": "canvas",
+    "x": 1084,
+    "y": 296,
+    "delta": 42,
+    "surfaceRgb": [
+      162,
+      171,
+      154
+    ],
+    "reactRgb": [
+      204,
+      201,
+      182
+    ],
+    "layer": "studio-overview-swatch4",
+    "layerName": "swatch4",
+    "withoutLayer": [
+      241,
+      228,
+      207
+    ]
+  },
+  {
+    "board": "2af89d1d-c8f4-44d3-81e4-76cfd259bd44",
+    "surface": "canvas",
+    "x": 515,
+    "y": 424,
+    "delta": 20,
+    "surfaceRgb": [
+      192,
+      208,
+      177
+    ],
+    "reactRgb": [
+      172,
+      193,
+      158
+    ],
+    "layer": "studio-overview-project0-mapridge2-0",
+    "layerName": "等高线 · 520 m",
+    "withoutLayer": [
+      232,
+      236,
+      216
+    ]
+  },
+  {
+    "board": "2af89d1d-c8f4-44d3-81e4-76cfd259bd44",
+    "surface": "preview",
+    "x": 927,
+    "y": 289,
+    "delta": 19,
+    "surfaceRgb": [
+      241,
+      228,
+      207
+    ],
+    "reactRgb": [
+      234,
+      211,
+      188
+    ],
+    "layer": "studio-overview-swatch0",
+    "layerName": "swatch0",
+    "withoutLayer": [
+      241,
+      228,
+      207
+    ]
+  },
+  {
+    "board": "2af89d1d-c8f4-44d3-81e4-76cfd259bd44",
+    "surface": "preview",
+    "x": 1091,
+    "y": 289,
+    "delta": 23,
+    "surfaceRgb": [
+      241,
+      228,
+      207
+    ],
+    "reactRgb": [
+      218,
+      211,
+      191
+    ],
+    "layer": "studio-overview-swatch4",
+    "layerName": "swatch4",
+    "withoutLayer": [
+      241,
+      228,
+      207
+    ]
+  },
+  {
+    "board": "2af89d1d-c8f4-44d3-81e4-76cfd259bd44",
+    "surface": "preview",
+    "x": 926,
+    "y": 290,
+    "delta": 25,
+    "surfaceRgb": [
+      219,
+      179,
+      152
+    ],
+    "reactRgb": [
+      229,
+      201,
+      177
+    ],
+    "layer": "studio-overview-swatch0",
+    "layerName": "swatch0",
+    "withoutLayer": [
+      241,
+      228,
+      207
+    ]
+  },
+  {
+    "board": "2af89d1d-c8f4-44d3-81e4-76cfd259bd44",
+    "surface": "preview",
+    "x": 1090,
+    "y": 290,
+    "delta": 31,
+    "surfaceRgb": [
+      173,
+      179,
+      161
+    ],
+    "reactRgb": [
+      204,
+      201,
+      182
+    ],
+    "layer": "studio-overview-swatch4",
+    "layerName": "swatch4",
+    "withoutLayer": [
+      241,
+      228,
+      207
+    ]
+  },
+  {
+    "board": "2af89d1d-c8f4-44d3-81e4-76cfd259bd44",
+    "surface": "preview",
+    "x": 925,
+    "y": 291,
+    "delta": 25,
+    "surfaceRgb": [
+      217,
+      176,
+      149
+    ],
+    "reactRgb": [
+      207,
+      153,
+      124
+    ],
+    "layer": "studio-overview-swatch0",
+    "layerName": "swatch0",
+    "withoutLayer": [
+      241,
+      228,
+      207
+    ]
+  },
+  {
+    "board": "2af89d1d-c8f4-44d3-81e4-76cfd259bd44",
+    "surface": "preview",
+    "x": 1089,
+    "y": 291,
+    "delta": 31,
+    "surfaceRgb": [
+      169,
+      176,
+      159
+    ],
+    "reactRgb": [
+      138,
+      153,
+      137
+    ],
+    "layer": "studio-overview-swatch4",
+    "layerName": "swatch4",
+    "withoutLayer": [
+      241,
+      228,
+      207
+    ]
+  },
+  {
+    "board": "2af89d1d-c8f4-44d3-81e4-76cfd259bd44",
+    "surface": "preview",
+    "x": 924,
+    "y": 292,
+    "delta": 26,
+    "surfaceRgb": [
+      200,
+      138,
+      107
+    ],
+    "reactRgb": [
+      210,
+      161,
+      133
+    ],
+    "layer": "studio-overview-swatch0",
+    "layerName": "swatch0",
+    "withoutLayer": [
+      241,
+      228,
+      207
+    ]
+  },
+  {
+    "board": "2af89d1d-c8f4-44d3-81e4-76cfd259bd44",
+    "surface": "preview",
+    "x": 1088,
+    "y": 292,
+    "delta": 31,
+    "surfaceRgb": [
+      117,
+      138,
+      123
+    ],
+    "reactRgb": [
+      148,
+      161,
+      145
+    ],
+    "layer": "studio-overview-swatch4",
+    "layerName": "swatch4",
+    "withoutLayer": [
+      241,
+      228,
+      207
+    ]
+  },
+  {
+    "board": "2af89d1d-c8f4-44d3-81e4-76cfd259bd44",
+    "surface": "preview",
+    "x": 923,
+    "y": 293,
+    "delta": 26,
+    "surfaceRgb": [
+      208,
+      156,
+      127
+    ],
+    "reactRgb": [
+      198,
+      133,
+      101
+    ],
+    "layer": "studio-overview-swatch0",
+    "layerName": "swatch0",
+    "withoutLayer": [
+      241,
+      228,
+      207
+    ]
+  },
+  {
+    "board": "2af89d1d-c8f4-44d3-81e4-76cfd259bd44",
+    "surface": "preview",
+    "x": 1087,
+    "y": 293,
+    "delta": 32,
+    "surfaceRgb": [
+      141,
+      156,
+      140
+    ],
+    "reactRgb": [
+      109,
+      133,
+      118
+    ],
+    "layer": "studio-overview-swatch4",
+    "layerName": "swatch4",
+    "withoutLayer": [
+      241,
+      228,
+      207
+    ]
+  },
+  {
+    "board": "2af89d1d-c8f4-44d3-81e4-76cfd259bd44",
+    "surface": "preview",
+    "x": 922,
+    "y": 294,
+    "delta": 26,
+    "surfaceRgb": [
+      200,
+      138,
+      107
+    ],
+    "reactRgb": [
+      210,
+      161,
+      133
+    ],
+    "layer": "studio-overview-swatch0",
+    "layerName": "swatch0",
+    "withoutLayer": [
+      241,
+      228,
+      207
+    ]
+  },
+  {
+    "board": "2af89d1d-c8f4-44d3-81e4-76cfd259bd44",
+    "surface": "preview",
+    "x": 1086,
+    "y": 294,
+    "delta": 31,
+    "surfaceRgb": [
+      117,
+      138,
+      123
+    ],
+    "reactRgb": [
+      148,
+      161,
+      145
+    ],
+    "layer": "studio-overview-swatch4",
+    "layerName": "swatch4",
+    "withoutLayer": [
+      241,
+      228,
+      207
+    ]
+  },
+  {
+    "board": "2af89d1d-c8f4-44d3-81e4-76cfd259bd44",
+    "surface": "preview",
+    "x": 921,
+    "y": 295,
+    "delta": 25,
+    "surfaceRgb": [
+      217,
+      176,
+      149
+    ],
+    "reactRgb": [
+      207,
+      153,
+      124
+    ],
+    "layer": "studio-overview-swatch0",
+    "layerName": "swatch0",
+    "withoutLayer": [
+      241,
+      228,
+      207
+    ]
+  },
+  {
+    "board": "2af89d1d-c8f4-44d3-81e4-76cfd259bd44",
+    "surface": "preview",
+    "x": 1085,
+    "y": 295,
+    "delta": 31,
+    "surfaceRgb": [
+      169,
+      176,
+      159
+    ],
+    "reactRgb": [
+      138,
+      153,
+      137
+    ],
+    "layer": "studio-overview-swatch4",
+    "layerName": "swatch4",
+    "withoutLayer": [
+      241,
+      228,
+      207
+    ]
+  },
+  {
+    "board": "2af89d1d-c8f4-44d3-81e4-76cfd259bd44",
+    "surface": "preview",
+    "x": 920,
+    "y": 296,
+    "delta": 25,
+    "surfaceRgb": [
+      219,
+      179,
+      152
+    ],
+    "reactRgb": [
+      229,
+      201,
+      177
+    ],
+    "layer": "studio-overview-swatch0",
+    "layerName": "swatch0",
+    "withoutLayer": [
+      241,
+      228,
+      207
+    ]
+  },
+  {
+    "board": "2af89d1d-c8f4-44d3-81e4-76cfd259bd44",
+    "surface": "preview",
+    "x": 1084,
+    "y": 296,
+    "delta": 31,
+    "surfaceRgb": [
+      173,
+      179,
+      161
+    ],
+    "reactRgb": [
+      204,
+      201,
+      182
+    ],
+    "layer": "studio-overview-swatch4",
+    "layerName": "swatch4",
+    "withoutLayer": [
+      241,
+      228,
+      207
+    ]
+  },
+  {
+    "board": "2af89d1d-c8f4-44d3-81e4-76cfd259bd44",
+    "surface": "preview",
+    "x": 919,
+    "y": 297,
+    "delta": 19,
+    "surfaceRgb": [
+      241,
+      228,
+      207
+    ],
+    "reactRgb": [
+      234,
+      211,
+      188
+    ],
+    "layer": "studio-overview-swatch0",
+    "layerName": "swatch0",
+    "withoutLayer": [
+      241,
+      228,
+      207
+    ]
+  },
+  {
+    "board": "2af89d1d-c8f4-44d3-81e4-76cfd259bd44",
+    "surface": "preview",
+    "x": 1083,
+    "y": 297,
+    "delta": 23,
+    "surfaceRgb": [
+      241,
+      228,
+      207
+    ],
+    "reactRgb": [
+      218,
+      211,
+      191
+    ],
+    "layer": "studio-overview-swatch4",
+    "layerName": "swatch4",
+    "withoutLayer": [
+      241,
+      228,
+      207
+    ]
+  },
+  {
+    "board": "3043708f-e647-48a1-b52d-0bd7daf226ab",
+    "surface": "canvas",
+    "x": 1018,
+    "y": 290,
+    "delta": 18,
+    "surfaceRgb": [
+      81,
+      61,
+      62
+    ],
+    "reactRgb": [
+      63,
+      53,
+      58
+    ],
+    "layer": "6c376ce4-fb1a-47a9-920b-e01787811e36",
+    "layerName": "一帆",
+    "withoutLayer": [
+      32,
+      39,
+      52
+    ]
+  },
+  {
+    "board": "3043708f-e647-48a1-b52d-0bd7daf226ab",
+    "surface": "canvas",
+    "x": 1016,
+    "y": 292,
+    "delta": 19,
+    "surfaceRgb": [
+      116,
+      76,
+      69
+    ],
+    "reactRgb": [
+      97,
+      68,
+      65
+    ],
+    "layer": "6c376ce4-fb1a-47a9-920b-e01787811e36",
+    "layerName": "一帆",
+    "withoutLayer": [
+      32,
+      39,
+      52
+    ]
+  },
+  {
+    "board": "3043708f-e647-48a1-b52d-0bd7daf226ab",
+    "surface": "canvas",
+    "x": 1014,
+    "y": 294,
+    "delta": 19,
+    "surfaceRgb": [
+      116,
+      76,
+      69
+    ],
+    "reactRgb": [
+      97,
+      68,
+      65
+    ],
+    "layer": "6c376ce4-fb1a-47a9-920b-e01787811e36",
+    "layerName": "一帆",
+    "withoutLayer": [
+      32,
+      39,
+      52
+    ]
+  },
+  {
+    "board": "3043708f-e647-48a1-b52d-0bd7daf226ab",
+    "surface": "canvas",
+    "x": 1012,
+    "y": 296,
+    "delta": 18,
+    "surfaceRgb": [
+      81,
+      61,
+      62
+    ],
+    "reactRgb": [
+      63,
+      53,
+      58
+    ],
+    "layer": "6c376ce4-fb1a-47a9-920b-e01787811e36",
+    "layerName": "一帆",
+    "withoutLayer": [
+      32,
+      39,
+      52
+    ]
+  },
+  {
+    "board": "3043708f-e647-48a1-b52d-0bd7daf226ab",
+    "surface": "preview",
+    "x": 1019,
+    "y": 289,
+    "delta": 18,
+    "surfaceRgb": [
+      33,
+      39,
+      52
+    ],
+    "reactRgb": [
+      51,
+      47,
+      56
+    ],
+    "layer": "6c376ce4-fb1a-47a9-920b-e01787811e36",
+    "layerName": "一帆",
+    "withoutLayer": [
+      32,
+      39,
+      52
+    ]
+  },
+  {
+    "board": "3043708f-e647-48a1-b52d-0bd7daf226ab",
+    "surface": "preview",
+    "x": 834,
+    "y": 290,
+    "delta": 17,
+    "surfaceRgb": [
+      50,
+      63,
+      96
+    ],
+    "reactRgb": [
+      43,
+      54,
+      79
+    ],
+    "layer": "d4dd19e0-366b-46d3-80f7-e6fce536bea4",
+    "layerName": "小林",
+    "withoutLayer": [
+      32,
+      39,
+      52
+    ]
+  },
+  {
+    "board": "3043708f-e647-48a1-b52d-0bd7daf226ab",
+    "surface": "preview",
+    "x": 1018,
+    "y": 290,
+    "delta": 18,
+    "surfaceRgb": [
+      81,
+      61,
+      62
+    ],
+    "reactRgb": [
+      63,
+      53,
+      58
+    ],
+    "layer": "6c376ce4-fb1a-47a9-920b-e01787811e36",
+    "layerName": "一帆",
+    "withoutLayer": [
+      32,
+      39,
+      52
+    ]
+  },
+  {
+    "board": "3043708f-e647-48a1-b52d-0bd7daf226ab",
+    "surface": "preview",
+    "x": 833,
+    "y": 291,
+    "delta": 17,
+    "surfaceRgb": [
+      51,
+      65,
+      98
+    ],
+    "reactRgb": [
+      58,
+      74,
+      115
+    ],
+    "layer": "d4dd19e0-366b-46d3-80f7-e6fce536bea4",
+    "layerName": "小林",
+    "withoutLayer": [
+      32,
+      39,
+      52
+    ]
+  },
+  {
+    "board": "3043708f-e647-48a1-b52d-0bd7daf226ab",
+    "surface": "preview",
+    "x": 1017,
+    "y": 291,
+    "delta": 19,
+    "surfaceRgb": [
+      84,
+      62,
+      62
+    ],
+    "reactRgb": [
+      103,
+      70,
+      66
+    ],
+    "layer": "6c376ce4-fb1a-47a9-920b-e01787811e36",
+    "layerName": "一帆",
+    "withoutLayer": [
+      32,
+      39,
+      52
+    ]
+  },
+  {
+    "board": "3043708f-e647-48a1-b52d-0bd7daf226ab",
+    "surface": "preview",
+    "x": 832,
+    "y": 292,
+    "delta": 17,
+    "surfaceRgb": [
+      62,
+      80,
+      127
+    ],
+    "reactRgb": [
+      55,
+      71,
+      110
+    ],
+    "layer": "d4dd19e0-366b-46d3-80f7-e6fce536bea4",
+    "layerName": "小林",
+    "withoutLayer": [
+      32,
+      39,
+      52
+    ]
+  },
+  {
+    "board": "3043708f-e647-48a1-b52d-0bd7daf226ab",
+    "surface": "preview",
+    "x": 1016,
+    "y": 292,
+    "delta": 19,
+    "surfaceRgb": [
+      116,
+      76,
+      69
+    ],
+    "reactRgb": [
+      97,
+      68,
+      65
+    ],
+    "layer": "6c376ce4-fb1a-47a9-920b-e01787811e36",
+    "layerName": "一帆",
+    "withoutLayer": [
+      32,
+      39,
+      52
+    ]
+  },
+  {
+    "board": "3043708f-e647-48a1-b52d-0bd7daf226ab",
+    "surface": "preview",
+    "x": 831,
+    "y": 293,
+    "delta": 17,
+    "surfaceRgb": [
+      57,
+      73,
+      114
+    ],
+    "reactRgb": [
+      64,
+      82,
+      131
+    ],
+    "layer": "d4dd19e0-366b-46d3-80f7-e6fce536bea4",
+    "layerName": "小林",
+    "withoutLayer": [
+      32,
+      39,
+      52
+    ]
+  },
+  {
+    "board": "3043708f-e647-48a1-b52d-0bd7daf226ab",
+    "surface": "preview",
+    "x": 1015,
+    "y": 293,
+    "delta": 20,
+    "surfaceRgb": [
+      101,
+      70,
+      65
+    ],
+    "reactRgb": [
+      121,
+      78,
+      69
+    ],
+    "layer": "6c376ce4-fb1a-47a9-920b-e01787811e36",
+    "layerName": "一帆",
+    "withoutLayer": [
+      32,
+      39,
+      52
+    ]
+  },
+  {
+    "board": "3043708f-e647-48a1-b52d-0bd7daf226ab",
+    "surface": "preview",
+    "x": 830,
+    "y": 294,
+    "delta": 17,
+    "surfaceRgb": [
+      62,
+      80,
+      127
+    ],
+    "reactRgb": [
+      55,
+      71,
+      110
+    ],
+    "layer": "d4dd19e0-366b-46d3-80f7-e6fce536bea4",
+    "layerName": "小林",
+    "withoutLayer": [
+      32,
+      39,
+      52
+    ]
+  },
+  {
+    "board": "3043708f-e647-48a1-b52d-0bd7daf226ab",
+    "surface": "preview",
+    "x": 1014,
+    "y": 294,
+    "delta": 19,
+    "surfaceRgb": [
+      116,
+      76,
+      69
+    ],
+    "reactRgb": [
+      97,
+      68,
+      65
+    ],
+    "layer": "6c376ce4-fb1a-47a9-920b-e01787811e36",
+    "layerName": "一帆",
+    "withoutLayer": [
+      32,
+      39,
+      52
+    ]
+  },
+  {
+    "board": "3043708f-e647-48a1-b52d-0bd7daf226ab",
+    "surface": "preview",
+    "x": 829,
+    "y": 295,
+    "delta": 17,
+    "surfaceRgb": [
+      51,
+      65,
+      98
+    ],
+    "reactRgb": [
+      58,
+      74,
+      115
+    ],
+    "layer": "d4dd19e0-366b-46d3-80f7-e6fce536bea4",
+    "layerName": "小林",
+    "withoutLayer": [
+      32,
+      39,
+      52
+    ]
+  },
+  {
+    "board": "3043708f-e647-48a1-b52d-0bd7daf226ab",
+    "surface": "preview",
+    "x": 1013,
+    "y": 295,
+    "delta": 19,
+    "surfaceRgb": [
+      84,
+      62,
+      62
+    ],
+    "reactRgb": [
+      103,
+      70,
+      66
+    ],
+    "layer": "6c376ce4-fb1a-47a9-920b-e01787811e36",
+    "layerName": "一帆",
+    "withoutLayer": [
+      32,
+      39,
+      52
+    ]
+  },
+  {
+    "board": "3043708f-e647-48a1-b52d-0bd7daf226ab",
+    "surface": "preview",
+    "x": 828,
+    "y": 296,
+    "delta": 17,
+    "surfaceRgb": [
+      50,
+      63,
+      96
+    ],
+    "reactRgb": [
+      43,
+      54,
+      79
+    ],
+    "layer": "d4dd19e0-366b-46d3-80f7-e6fce536bea4",
+    "layerName": "小林",
+    "withoutLayer": [
+      32,
+      39,
+      52
+    ]
+  },
+  {
+    "board": "3043708f-e647-48a1-b52d-0bd7daf226ab",
+    "surface": "preview",
+    "x": 1012,
+    "y": 296,
+    "delta": 18,
+    "surfaceRgb": [
+      81,
+      61,
+      62
+    ],
+    "reactRgb": [
+      63,
+      53,
+      58
+    ],
+    "layer": "6c376ce4-fb1a-47a9-920b-e01787811e36",
+    "layerName": "一帆",
+    "withoutLayer": [
+      32,
+      39,
+      52
+    ]
+  },
+  {
+    "board": "3043708f-e647-48a1-b52d-0bd7daf226ab",
+    "surface": "preview",
+    "x": 1011,
+    "y": 297,
+    "delta": 18,
+    "surfaceRgb": [
+      33,
+      39,
+      52
+    ],
+    "reactRgb": [
+      51,
+      47,
+      56
+    ],
+    "layer": "6c376ce4-fb1a-47a9-920b-e01787811e36",
+    "layerName": "一帆",
+    "withoutLayer": [
+      32,
+      39,
+      52
+    ]
+  },
+  {
+    "board": "656bd4d2-13d7-4a00-bab0-81c16c5f8acb",
+    "surface": "canvas",
+    "x": 307,
+    "y": 16,
+    "delta": 20,
+    "surfaceRgb": [
+      212,
+      214,
+      219
+    ],
+    "reactRgb": [
+      192,
+      194,
+      199
+    ],
+    "layer": "e785fc23-f27f-4b63-9e90-aa270fc2d651",
+    "layerName": "signal-3",
+    "withoutLayer": [
+      17,
+      21,
+      29
+    ]
+  },
+  {
+    "board": "656bd4d2-13d7-4a00-bab0-81c16c5f8acb",
+    "surface": "canvas",
+    "x": 309,
+    "y": 16,
+    "delta": 20,
+    "surfaceRgb": [
+      212,
+      214,
+      219
+    ],
+    "reactRgb": [
+      192,
+      194,
+      199
+    ],
+    "layer": "e785fc23-f27f-4b63-9e90-aa270fc2d651",
+    "layerName": "signal-3",
+    "withoutLayer": [
+      17,
+      21,
+      29
+    ]
+  },
+  {
+    "board": "656bd4d2-13d7-4a00-bab0-81c16c5f8acb",
+    "surface": "canvas",
+    "x": 302,
+    "y": 19,
+    "delta": 20,
+    "surfaceRgb": [
+      212,
+      214,
+      219
+    ],
+    "reactRgb": [
+      192,
+      194,
+      199
+    ],
+    "layer": "9ce57316-7895-4039-95e2-41e383775cc3",
+    "layerName": "signal-2",
+    "withoutLayer": [
+      17,
+      21,
+      29
+    ]
+  },
+  {
+    "board": "656bd4d2-13d7-4a00-bab0-81c16c5f8acb",
+    "surface": "canvas",
+    "x": 304,
+    "y": 19,
+    "delta": 20,
+    "surfaceRgb": [
+      212,
+      214,
+      219
+    ],
+    "reactRgb": [
+      192,
+      194,
+      199
+    ],
+    "layer": "9ce57316-7895-4039-95e2-41e383775cc3",
+    "layerName": "signal-2",
+    "withoutLayer": [
+      17,
+      21,
+      29
+    ]
+  },
+  {
+    "board": "656bd4d2-13d7-4a00-bab0-81c16c5f8acb",
+    "surface": "canvas",
+    "x": 333,
+    "y": 20,
+    "delta": 20,
+    "surfaceRgb": [
+      212,
+      214,
+      219
+    ],
+    "reactRgb": [
+      192,
+      194,
+      199
+    ],
+    "layer": "3cc1ba84-789c-42f0-9ce4-af564d30169c",
+    "layerName": "battery-fill",
+    "withoutLayer": [
+      17,
+      21,
+      29
+    ]
+  },
+  {
+    "board": "656bd4d2-13d7-4a00-bab0-81c16c5f8acb",
+    "surface": "canvas",
+    "x": 297,
+    "y": 22,
+    "delta": 20,
+    "surfaceRgb": [
+      212,
+      214,
+      219
+    ],
+    "reactRgb": [
+      192,
+      194,
+      199
+    ],
+    "layer": "659682a5-ccfb-4b4a-be1c-b884ce03f707",
+    "layerName": "signal-1",
+    "withoutLayer": [
+      17,
+      21,
+      29
+    ]
+  },
+  {
+    "board": "656bd4d2-13d7-4a00-bab0-81c16c5f8acb",
+    "surface": "canvas",
+    "x": 299,
+    "y": 22,
+    "delta": 20,
+    "surfaceRgb": [
+      212,
+      214,
+      219
+    ],
+    "reactRgb": [
+      192,
+      194,
+      199
+    ],
+    "layer": "659682a5-ccfb-4b4a-be1c-b884ce03f707",
+    "layerName": "signal-1",
+    "withoutLayer": [
+      17,
+      21,
+      29
+    ]
+  },
+  {
+    "board": "656bd4d2-13d7-4a00-bab0-81c16c5f8acb",
+    "surface": "canvas",
+    "x": 292,
+    "y": 25,
+    "delta": 20,
+    "surfaceRgb": [
+      212,
+      214,
+      219
+    ],
+    "reactRgb": [
+      192,
+      194,
+      199
+    ],
+    "layer": "3507b3ad-83f2-44b1-b1e1-1c726726e8b7",
+    "layerName": "signal-0",
+    "withoutLayer": [
+      17,
+      21,
+      29
+    ]
+  },
+  {
+    "board": "656bd4d2-13d7-4a00-bab0-81c16c5f8acb",
+    "surface": "canvas",
+    "x": 294,
+    "y": 25,
+    "delta": 20,
+    "surfaceRgb": [
+      212,
+      214,
+      219
+    ],
+    "reactRgb": [
+      192,
+      194,
+      200
+    ],
+    "layer": "3507b3ad-83f2-44b1-b1e1-1c726726e8b7",
+    "layerName": "signal-0",
+    "withoutLayer": [
+      17,
+      21,
+      29
+    ]
+  },
+  {
+    "board": "656bd4d2-13d7-4a00-bab0-81c16c5f8acb",
+    "surface": "canvas",
+    "x": 333,
+    "y": 26,
+    "delta": 20,
+    "surfaceRgb": [
+      212,
+      214,
+      219
+    ],
+    "reactRgb": [
+      192,
+      194,
+      199
+    ],
+    "layer": "3cc1ba84-789c-42f0-9ce4-af564d30169c",
+    "layerName": "battery-fill",
+    "withoutLayer": [
+      17,
+      21,
+      29
+    ]
+  },
+  {
+    "board": "656bd4d2-13d7-4a00-bab0-81c16c5f8acb",
+    "surface": "canvas",
+    "x": 292,
+    "y": 29,
+    "delta": 20,
+    "surfaceRgb": [
+      212,
+      214,
+      219
+    ],
+    "reactRgb": [
+      192,
+      194,
+      199
+    ],
+    "layer": "3507b3ad-83f2-44b1-b1e1-1c726726e8b7",
+    "layerName": "signal-0",
+    "withoutLayer": [
+      17,
+      21,
+      29
+    ]
+  },
+  {
+    "board": "656bd4d2-13d7-4a00-bab0-81c16c5f8acb",
+    "surface": "canvas",
+    "x": 294,
+    "y": 29,
+    "delta": 20,
+    "surfaceRgb": [
+      212,
+      214,
+      219
+    ],
+    "reactRgb": [
+      192,
+      194,
+      199
+    ],
+    "layer": "3507b3ad-83f2-44b1-b1e1-1c726726e8b7",
+    "layerName": "signal-0",
+    "withoutLayer": [
+      17,
+      21,
+      29
+    ]
+  },
+  {
+    "board": "656bd4d2-13d7-4a00-bab0-81c16c5f8acb",
+    "surface": "canvas",
+    "x": 297,
+    "y": 29,
+    "delta": 20,
+    "surfaceRgb": [
+      212,
+      214,
+      219
+    ],
+    "reactRgb": [
+      192,
+      194,
+      199
+    ],
+    "layer": "659682a5-ccfb-4b4a-be1c-b884ce03f707",
+    "layerName": "signal-1",
+    "withoutLayer": [
+      17,
+      21,
+      29
+    ]
+  },
+  {
+    "board": "656bd4d2-13d7-4a00-bab0-81c16c5f8acb",
+    "surface": "canvas",
+    "x": 299,
+    "y": 29,
+    "delta": 20,
+    "surfaceRgb": [
+      212,
+      214,
+      219
+    ],
+    "reactRgb": [
+      192,
+      194,
+      199
+    ],
+    "layer": "659682a5-ccfb-4b4a-be1c-b884ce03f707",
+    "layerName": "signal-1",
+    "withoutLayer": [
+      17,
+      21,
+      29
+    ]
+  },
+  {
+    "board": "656bd4d2-13d7-4a00-bab0-81c16c5f8acb",
+    "surface": "canvas",
+    "x": 302,
+    "y": 29,
+    "delta": 20,
+    "surfaceRgb": [
+      212,
+      214,
+      219
+    ],
+    "reactRgb": [
+      192,
+      194,
+      199
+    ],
+    "layer": "9ce57316-7895-4039-95e2-41e383775cc3",
+    "layerName": "signal-2",
+    "withoutLayer": [
+      17,
+      21,
+      29
+    ]
+  },
+  {
+    "board": "656bd4d2-13d7-4a00-bab0-81c16c5f8acb",
+    "surface": "canvas",
+    "x": 304,
+    "y": 29,
+    "delta": 20,
+    "surfaceRgb": [
+      212,
+      214,
+      219
+    ],
+    "reactRgb": [
+      192,
+      194,
+      199
+    ],
+    "layer": "9ce57316-7895-4039-95e2-41e383775cc3",
+    "layerName": "signal-2",
+    "withoutLayer": [
+      17,
+      21,
+      29
+    ]
+  },
+  {
+    "board": "656bd4d2-13d7-4a00-bab0-81c16c5f8acb",
+    "surface": "canvas",
+    "x": 307,
+    "y": 29,
+    "delta": 20,
+    "surfaceRgb": [
+      212,
+      214,
+      219
+    ],
+    "reactRgb": [
+      192,
+      194,
+      199
+    ],
+    "layer": "e785fc23-f27f-4b63-9e90-aa270fc2d651",
+    "layerName": "signal-3",
+    "withoutLayer": [
+      17,
+      21,
+      29
+    ]
+  },
+  {
+    "board": "656bd4d2-13d7-4a00-bab0-81c16c5f8acb",
+    "surface": "canvas",
+    "x": 309,
+    "y": 29,
+    "delta": 20,
+    "surfaceRgb": [
+      212,
+      214,
+      219
+    ],
+    "reactRgb": [
+      192,
+      194,
+      199
+    ],
+    "layer": "e785fc23-f27f-4b63-9e90-aa270fc2d651",
+    "layerName": "signal-3",
+    "withoutLayer": [
+      17,
+      21,
+      29
+    ]
+  },
+  {
+    "board": "6d8bd64c-b80b-41a2-9663-f9cd6414fc68",
+    "surface": "canvas",
+    "x": 1370,
+    "y": 60,
+    "delta": 17,
+    "surfaceRgb": [
+      17,
+      22,
+      30
+    ],
+    "reactRgb": [
+      22,
+      31,
+      47
+    ],
+    "layer": "7633036b-9d40-48f6-b1d5-a156c745b082",
+    "layerName": "profile-shortcut",
+    "withoutLayer": [
+      17,
+      21,
+      29
+    ]
+  },
+  {
+    "board": "6d8bd64c-b80b-41a2-9663-f9cd6414fc68",
+    "surface": "preview",
+    "x": 1376,
+    "y": 54,
+    "delta": 17,
+    "surfaceRgb": [
+      17,
+      22,
+      30
+    ],
+    "reactRgb": [
+      22,
+      31,
+      47
+    ],
+    "layer": "7633036b-9d40-48f6-b1d5-a156c745b082",
+    "layerName": "profile-shortcut",
+    "withoutLayer": [
+      17,
+      21,
+      29
+    ]
+  },
+  {
+    "board": "6d8bd64c-b80b-41a2-9663-f9cd6414fc68",
+    "surface": "preview",
+    "x": 1374,
+    "y": 56,
+    "delta": 18,
+    "surfaceRgb": [
+      26,
+      39,
+      61
+    ],
+    "reactRgb": [
+      31,
+      49,
+      79
+    ],
+    "layer": "7633036b-9d40-48f6-b1d5-a156c745b082",
+    "layerName": "profile-shortcut",
+    "withoutLayer": [
+      17,
+      21,
+      29
+    ]
+  },
+  {
+    "board": "6d8bd64c-b80b-41a2-9663-f9cd6414fc68",
+    "surface": "preview",
+    "x": 1372,
+    "y": 58,
+    "delta": 18,
+    "surfaceRgb": [
+      26,
+      39,
+      61
+    ],
+    "reactRgb": [
+      31,
+      49,
+      79
+    ],
+    "layer": "7633036b-9d40-48f6-b1d5-a156c745b082",
+    "layerName": "profile-shortcut",
+    "withoutLayer": [
+      17,
+      21,
+      29
+    ]
+  },
+  {
+    "board": "6d8bd64c-b80b-41a2-9663-f9cd6414fc68",
+    "surface": "preview",
+    "x": 1370,
+    "y": 60,
+    "delta": 17,
+    "surfaceRgb": [
+      17,
+      22,
+      30
+    ],
+    "reactRgb": [
+      22,
+      31,
+      47
+    ],
+    "layer": "7633036b-9d40-48f6-b1d5-a156c745b082",
+    "layerName": "profile-shortcut",
+    "withoutLayer": [
+      17,
+      21,
+      29
+    ]
+  },
+  {
+    "board": "77f272c8-b198-4143-922d-44014c89e546",
+    "surface": "canvas",
+    "x": 850,
+    "y": 842,
+    "delta": 17,
+    "surfaceRgb": [
+      82,
+      138,
+      251
+    ],
+    "reactRgb": [
+      65,
+      126,
+      252
+    ],
+    "layer": "be6d81a8-1a36-4103-903b-c09a2a4b3313",
+    "layerName": "level-4",
+    "withoutLayer": [
+      233,
+      237,
+      244
+    ]
+  },
+  {
+    "board": "77f272c8-b198-4143-922d-44014c89e546",
+    "surface": "preview",
+    "x": 850,
+    "y": 842,
+    "delta": 17,
+    "surfaceRgb": [
+      82,
+      138,
+      251
+    ],
+    "reactRgb": [
+      65,
+      126,
+      252
+    ],
+    "layer": "be6d81a8-1a36-4103-903b-c09a2a4b3313",
+    "layerName": "level-4",
+    "withoutLayer": [
+      233,
+      237,
+      244
+    ]
+  },
+  {
+    "board": "95a3e457-95f8-4b1f-ae35-1447db6c4215",
+    "surface": "canvas",
+    "x": 307,
+    "y": 16,
+    "delta": 20,
+    "surfaceRgb": [
+      212,
+      214,
+      219
+    ],
+    "reactRgb": [
+      192,
+      194,
+      199
+    ],
+    "layer": "e980288b-4249-41db-b4d6-a24fc79a3304",
+    "layerName": "signal-3",
+    "withoutLayer": [
+      17,
+      21,
+      29
+    ]
+  },
+  {
+    "board": "95a3e457-95f8-4b1f-ae35-1447db6c4215",
+    "surface": "canvas",
+    "x": 309,
+    "y": 16,
+    "delta": 20,
+    "surfaceRgb": [
+      212,
+      214,
+      219
+    ],
+    "reactRgb": [
+      192,
+      194,
+      199
+    ],
+    "layer": "e980288b-4249-41db-b4d6-a24fc79a3304",
+    "layerName": "signal-3",
+    "withoutLayer": [
+      17,
+      21,
+      29
+    ]
+  },
+  {
+    "board": "95a3e457-95f8-4b1f-ae35-1447db6c4215",
+    "surface": "canvas",
+    "x": 302,
+    "y": 19,
+    "delta": 20,
+    "surfaceRgb": [
+      212,
+      214,
+      219
+    ],
+    "reactRgb": [
+      192,
+      194,
+      199
+    ],
+    "layer": "c3c9d069-b5c3-47ce-aabb-3f5026095999",
+    "layerName": "signal-2",
+    "withoutLayer": [
+      17,
+      21,
+      29
+    ]
+  },
+  {
+    "board": "95a3e457-95f8-4b1f-ae35-1447db6c4215",
+    "surface": "canvas",
+    "x": 304,
+    "y": 19,
+    "delta": 20,
+    "surfaceRgb": [
+      212,
+      214,
+      219
+    ],
+    "reactRgb": [
+      192,
+      194,
+      199
+    ],
+    "layer": "c3c9d069-b5c3-47ce-aabb-3f5026095999",
+    "layerName": "signal-2",
+    "withoutLayer": [
+      17,
+      21,
+      29
+    ]
+  },
+  {
+    "board": "95a3e457-95f8-4b1f-ae35-1447db6c4215",
+    "surface": "canvas",
+    "x": 333,
+    "y": 20,
+    "delta": 20,
+    "surfaceRgb": [
+      212,
+      214,
+      219
+    ],
+    "reactRgb": [
+      192,
+      194,
+      199
+    ],
+    "layer": "f8f17a6c-a437-4fcb-88be-7c77e862e19f",
+    "layerName": "battery-fill",
+    "withoutLayer": [
+      17,
+      21,
+      29
+    ]
+  },
+  {
+    "board": "95a3e457-95f8-4b1f-ae35-1447db6c4215",
+    "surface": "canvas",
+    "x": 297,
+    "y": 22,
+    "delta": 20,
+    "surfaceRgb": [
+      212,
+      214,
+      219
+    ],
+    "reactRgb": [
+      192,
+      194,
+      199
+    ],
+    "layer": "70cee43c-aa20-48f4-8fe9-ec873bb0e4c5",
+    "layerName": "signal-1",
+    "withoutLayer": [
+      17,
+      21,
+      29
+    ]
+  },
+  {
+    "board": "95a3e457-95f8-4b1f-ae35-1447db6c4215",
+    "surface": "canvas",
+    "x": 299,
+    "y": 22,
+    "delta": 20,
+    "surfaceRgb": [
+      212,
+      214,
+      219
+    ],
+    "reactRgb": [
+      192,
+      194,
+      199
+    ],
+    "layer": "70cee43c-aa20-48f4-8fe9-ec873bb0e4c5",
+    "layerName": "signal-1",
+    "withoutLayer": [
+      17,
+      21,
+      29
+    ]
+  },
+  {
+    "board": "95a3e457-95f8-4b1f-ae35-1447db6c4215",
+    "surface": "canvas",
+    "x": 292,
+    "y": 25,
+    "delta": 20,
+    "surfaceRgb": [
+      212,
+      214,
+      219
+    ],
+    "reactRgb": [
+      192,
+      194,
+      199
+    ],
+    "layer": "6af7ce23-fdad-4202-a2d4-a7375f21dbbf",
+    "layerName": "signal-0",
+    "withoutLayer": [
+      17,
+      21,
+      29
+    ]
+  },
+  {
+    "board": "95a3e457-95f8-4b1f-ae35-1447db6c4215",
+    "surface": "canvas",
+    "x": 294,
+    "y": 25,
+    "delta": 20,
+    "surfaceRgb": [
+      212,
+      214,
+      219
+    ],
+    "reactRgb": [
+      192,
+      194,
+      200
+    ],
+    "layer": "6af7ce23-fdad-4202-a2d4-a7375f21dbbf",
+    "layerName": "signal-0",
+    "withoutLayer": [
+      17,
+      21,
+      29
+    ]
+  },
+  {
+    "board": "95a3e457-95f8-4b1f-ae35-1447db6c4215",
+    "surface": "canvas",
+    "x": 333,
+    "y": 26,
+    "delta": 20,
+    "surfaceRgb": [
+      212,
+      214,
+      219
+    ],
+    "reactRgb": [
+      192,
+      194,
+      199
+    ],
+    "layer": "f8f17a6c-a437-4fcb-88be-7c77e862e19f",
+    "layerName": "battery-fill",
+    "withoutLayer": [
+      17,
+      21,
+      29
+    ]
+  },
+  {
+    "board": "95a3e457-95f8-4b1f-ae35-1447db6c4215",
+    "surface": "canvas",
+    "x": 292,
+    "y": 29,
+    "delta": 20,
+    "surfaceRgb": [
+      212,
+      214,
+      219
+    ],
+    "reactRgb": [
+      192,
+      194,
+      199
+    ],
+    "layer": "6af7ce23-fdad-4202-a2d4-a7375f21dbbf",
+    "layerName": "signal-0",
+    "withoutLayer": [
+      17,
+      21,
+      29
+    ]
+  },
+  {
+    "board": "95a3e457-95f8-4b1f-ae35-1447db6c4215",
+    "surface": "canvas",
+    "x": 294,
+    "y": 29,
+    "delta": 20,
+    "surfaceRgb": [
+      212,
+      214,
+      219
+    ],
+    "reactRgb": [
+      192,
+      194,
+      199
+    ],
+    "layer": "6af7ce23-fdad-4202-a2d4-a7375f21dbbf",
+    "layerName": "signal-0",
+    "withoutLayer": [
+      17,
+      21,
+      29
+    ]
+  },
+  {
+    "board": "95a3e457-95f8-4b1f-ae35-1447db6c4215",
+    "surface": "canvas",
+    "x": 297,
+    "y": 29,
+    "delta": 20,
+    "surfaceRgb": [
+      212,
+      214,
+      219
+    ],
+    "reactRgb": [
+      192,
+      194,
+      199
+    ],
+    "layer": "70cee43c-aa20-48f4-8fe9-ec873bb0e4c5",
+    "layerName": "signal-1",
+    "withoutLayer": [
+      17,
+      21,
+      29
+    ]
+  },
+  {
+    "board": "95a3e457-95f8-4b1f-ae35-1447db6c4215",
+    "surface": "canvas",
+    "x": 299,
+    "y": 29,
+    "delta": 20,
+    "surfaceRgb": [
+      212,
+      214,
+      219
+    ],
+    "reactRgb": [
+      192,
+      194,
+      199
+    ],
+    "layer": "70cee43c-aa20-48f4-8fe9-ec873bb0e4c5",
+    "layerName": "signal-1",
+    "withoutLayer": [
+      17,
+      21,
+      29
+    ]
+  },
+  {
+    "board": "95a3e457-95f8-4b1f-ae35-1447db6c4215",
+    "surface": "canvas",
+    "x": 302,
+    "y": 29,
+    "delta": 20,
+    "surfaceRgb": [
+      212,
+      214,
+      219
+    ],
+    "reactRgb": [
+      192,
+      194,
+      199
+    ],
+    "layer": "c3c9d069-b5c3-47ce-aabb-3f5026095999",
+    "layerName": "signal-2",
+    "withoutLayer": [
+      17,
+      21,
+      29
+    ]
+  },
+  {
+    "board": "95a3e457-95f8-4b1f-ae35-1447db6c4215",
+    "surface": "canvas",
+    "x": 304,
+    "y": 29,
+    "delta": 20,
+    "surfaceRgb": [
+      212,
+      214,
+      219
+    ],
+    "reactRgb": [
+      192,
+      194,
+      199
+    ],
+    "layer": "c3c9d069-b5c3-47ce-aabb-3f5026095999",
+    "layerName": "signal-2",
+    "withoutLayer": [
+      17,
+      21,
+      29
+    ]
+  },
+  {
+    "board": "95a3e457-95f8-4b1f-ae35-1447db6c4215",
+    "surface": "canvas",
+    "x": 307,
+    "y": 29,
+    "delta": 20,
+    "surfaceRgb": [
+      212,
+      214,
+      219
+    ],
+    "reactRgb": [
+      192,
+      194,
+      199
+    ],
+    "layer": "e980288b-4249-41db-b4d6-a24fc79a3304",
+    "layerName": "signal-3",
+    "withoutLayer": [
+      17,
+      21,
+      29
+    ]
+  },
+  {
+    "board": "95a3e457-95f8-4b1f-ae35-1447db6c4215",
+    "surface": "canvas",
+    "x": 309,
+    "y": 29,
+    "delta": 20,
+    "surfaceRgb": [
+      212,
+      214,
+      219
+    ],
+    "reactRgb": [
+      192,
+      194,
+      199
+    ],
+    "layer": "e980288b-4249-41db-b4d6-a24fc79a3304",
+    "layerName": "signal-3",
+    "withoutLayer": [
+      17,
+      21,
+      29
+    ]
+  },
+  {
+    "board": "atlas-phone-root",
+    "surface": "canvas",
+    "x": 241,
+    "y": 122,
+    "delta": 50,
+    "surfaceRgb": [
+      235,
+      209,
+      194
+    ],
+    "reactRgb": [
+      251,
+      250,
+      244
+    ],
+    "layer": "atlas-phone-root-maproute",
+    "layerName": "徒步线路",
+    "withoutLayer": [
+      214,
+      225,
+      196
+    ]
+  },
+  {
+    "board": "atlas-phone-root",
+    "surface": "preview",
+    "x": 241,
+    "y": 122,
+    "delta": 50,
+    "surfaceRgb": [
+      235,
+      209,
+      194
+    ],
+    "reactRgb": [
+      251,
+      250,
+      244
+    ],
+    "layer": "atlas-phone-root-maproute",
+    "layerName": "徒步线路",
+    "withoutLayer": [
+      214,
+      225,
+      196
+    ]
+  },
+  {
+    "board": "atlas-tablet-root",
+    "surface": "canvas",
+    "x": 25,
+    "y": 754,
+    "delta": 57,
+    "surfaceRgb": [
+      186,
+      203,
+      195
+    ],
+    "reactRgb": [
+      243,
+      244,
+      238
+    ],
+    "layer": "atlas-tablet-open",
+    "layerName": "查看路线手记",
+    "withoutLayer": [
+      251,
+      250,
+      244
+    ]
+  },
+  {
+    "board": "atlas-tablet-root",
+    "surface": "engine-replay",
+    "x": 433,
+    "y": 508,
+    "delta": 20,
+    "surfaceRgb": [
+      232,
+      236,
+      216
+    ],
+    "reactRgb": [
+      212,
+      222,
+      197
+    ],
+    "layer": "atlas-tablet-root-mapridge2-0",
+    "layerName": "等高线 · 520 m",
+    "withoutLayer": [
+      232,
+      236,
+      216
+    ]
+  },
+  {
+    "board": "e3d36fb4-dda1-4ead-b985-f21f0521b013",
+    "surface": "canvas",
+    "x": 307,
+    "y": 16,
+    "delta": 19,
+    "surfaceRgb": [
+      57,
+      65,
+      81
+    ],
+    "reactRgb": [
+      76,
+      84,
+      99
+    ],
+    "layer": "b85840fe-11c6-41fd-87b2-28623da53cf2",
+    "layerName": "signal-3",
+    "withoutLayer": [
+      243,
+      245,
+      249
+    ]
+  },
+  {
+    "board": "e3d36fb4-dda1-4ead-b985-f21f0521b013",
+    "surface": "canvas",
+    "x": 309,
+    "y": 16,
+    "delta": 19,
+    "surfaceRgb": [
+      57,
+      65,
+      81
+    ],
+    "reactRgb": [
+      76,
+      84,
+      99
+    ],
+    "layer": "b85840fe-11c6-41fd-87b2-28623da53cf2",
+    "layerName": "signal-3",
+    "withoutLayer": [
+      243,
+      245,
+      249
+    ]
+  },
+  {
+    "board": "e3d36fb4-dda1-4ead-b985-f21f0521b013",
+    "surface": "canvas",
+    "x": 302,
+    "y": 19,
+    "delta": 19,
+    "surfaceRgb": [
+      57,
+      65,
+      81
+    ],
+    "reactRgb": [
+      76,
+      84,
+      99
+    ],
+    "layer": "a27507b8-fd13-4ada-a5e1-2967b9728db7",
+    "layerName": "signal-2",
+    "withoutLayer": [
+      243,
+      245,
+      249
+    ]
+  },
+  {
+    "board": "e3d36fb4-dda1-4ead-b985-f21f0521b013",
+    "surface": "canvas",
+    "x": 304,
+    "y": 19,
+    "delta": 19,
+    "surfaceRgb": [
+      57,
+      65,
+      81
+    ],
+    "reactRgb": [
+      76,
+      84,
+      99
+    ],
+    "layer": "a27507b8-fd13-4ada-a5e1-2967b9728db7",
+    "layerName": "signal-2",
+    "withoutLayer": [
+      243,
+      245,
+      249
+    ]
+  },
+  {
+    "board": "e3d36fb4-dda1-4ead-b985-f21f0521b013",
+    "surface": "canvas",
+    "x": 333,
+    "y": 20,
+    "delta": 19,
+    "surfaceRgb": [
+      57,
+      65,
+      81
+    ],
+    "reactRgb": [
+      76,
+      84,
+      99
+    ],
+    "layer": "b36aa8b4-93ea-40f1-a97c-3e5c5511fed8",
+    "layerName": "battery-fill",
+    "withoutLayer": [
+      243,
+      245,
+      249
+    ]
+  },
+  {
+    "board": "e3d36fb4-dda1-4ead-b985-f21f0521b013",
+    "surface": "canvas",
+    "x": 297,
+    "y": 22,
+    "delta": 19,
+    "surfaceRgb": [
+      57,
+      65,
+      81
+    ],
+    "reactRgb": [
+      76,
+      84,
+      99
+    ],
+    "layer": "9c2dc0e7-2ab5-4b9a-b483-506326788f5e",
+    "layerName": "signal-1",
+    "withoutLayer": [
+      243,
+      245,
+      249
+    ]
+  },
+  {
+    "board": "e3d36fb4-dda1-4ead-b985-f21f0521b013",
+    "surface": "canvas",
+    "x": 299,
+    "y": 22,
+    "delta": 19,
+    "surfaceRgb": [
+      57,
+      65,
+      81
+    ],
+    "reactRgb": [
+      76,
+      84,
+      99
+    ],
+    "layer": "9c2dc0e7-2ab5-4b9a-b483-506326788f5e",
+    "layerName": "signal-1",
+    "withoutLayer": [
+      243,
+      245,
+      249
+    ]
+  },
+  {
+    "board": "e3d36fb4-dda1-4ead-b985-f21f0521b013",
+    "surface": "canvas",
+    "x": 292,
+    "y": 25,
+    "delta": 19,
+    "surfaceRgb": [
+      57,
+      65,
+      81
+    ],
+    "reactRgb": [
+      76,
+      84,
+      99
+    ],
+    "layer": "c0c99105-1c1a-4ff0-b307-70e05c30ed81",
+    "layerName": "signal-0",
+    "withoutLayer": [
+      243,
+      245,
+      249
+    ]
+  },
+  {
+    "board": "e3d36fb4-dda1-4ead-b985-f21f0521b013",
+    "surface": "canvas",
+    "x": 294,
+    "y": 25,
+    "delta": 19,
+    "surfaceRgb": [
+      57,
+      65,
+      81
+    ],
+    "reactRgb": [
+      76,
+      84,
+      98
+    ],
+    "layer": "c0c99105-1c1a-4ff0-b307-70e05c30ed81",
+    "layerName": "signal-0",
+    "withoutLayer": [
+      243,
+      245,
+      249
+    ]
+  },
+  {
+    "board": "e3d36fb4-dda1-4ead-b985-f21f0521b013",
+    "surface": "canvas",
+    "x": 333,
+    "y": 26,
+    "delta": 19,
+    "surfaceRgb": [
+      57,
+      65,
+      81
+    ],
+    "reactRgb": [
+      76,
+      84,
+      99
+    ],
+    "layer": "b36aa8b4-93ea-40f1-a97c-3e5c5511fed8",
+    "layerName": "battery-fill",
+    "withoutLayer": [
+      243,
+      245,
+      249
+    ]
+  },
+  {
+    "board": "e3d36fb4-dda1-4ead-b985-f21f0521b013",
+    "surface": "canvas",
+    "x": 292,
+    "y": 29,
+    "delta": 19,
+    "surfaceRgb": [
+      57,
+      65,
+      81
+    ],
+    "reactRgb": [
+      76,
+      84,
+      99
+    ],
+    "layer": "c0c99105-1c1a-4ff0-b307-70e05c30ed81",
+    "layerName": "signal-0",
+    "withoutLayer": [
+      243,
+      245,
+      249
+    ]
+  },
+  {
+    "board": "e3d36fb4-dda1-4ead-b985-f21f0521b013",
+    "surface": "canvas",
+    "x": 294,
+    "y": 29,
+    "delta": 19,
+    "surfaceRgb": [
+      57,
+      65,
+      81
+    ],
+    "reactRgb": [
+      76,
+      84,
+      99
+    ],
+    "layer": "c0c99105-1c1a-4ff0-b307-70e05c30ed81",
+    "layerName": "signal-0",
+    "withoutLayer": [
+      243,
+      245,
+      249
+    ]
+  },
+  {
+    "board": "e3d36fb4-dda1-4ead-b985-f21f0521b013",
+    "surface": "canvas",
+    "x": 297,
+    "y": 29,
+    "delta": 19,
+    "surfaceRgb": [
+      57,
+      65,
+      81
+    ],
+    "reactRgb": [
+      76,
+      84,
+      99
+    ],
+    "layer": "9c2dc0e7-2ab5-4b9a-b483-506326788f5e",
+    "layerName": "signal-1",
+    "withoutLayer": [
+      243,
+      245,
+      249
+    ]
+  },
+  {
+    "board": "e3d36fb4-dda1-4ead-b985-f21f0521b013",
+    "surface": "canvas",
+    "x": 299,
+    "y": 29,
+    "delta": 19,
+    "surfaceRgb": [
+      57,
+      65,
+      81
+    ],
+    "reactRgb": [
+      76,
+      84,
+      99
+    ],
+    "layer": "9c2dc0e7-2ab5-4b9a-b483-506326788f5e",
+    "layerName": "signal-1",
+    "withoutLayer": [
+      243,
+      245,
+      249
+    ]
+  },
+  {
+    "board": "e3d36fb4-dda1-4ead-b985-f21f0521b013",
+    "surface": "canvas",
+    "x": 302,
+    "y": 29,
+    "delta": 19,
+    "surfaceRgb": [
+      57,
+      65,
+      81
+    ],
+    "reactRgb": [
+      76,
+      84,
+      99
+    ],
+    "layer": "a27507b8-fd13-4ada-a5e1-2967b9728db7",
+    "layerName": "signal-2",
+    "withoutLayer": [
+      243,
+      245,
+      249
+    ]
+  },
+  {
+    "board": "e3d36fb4-dda1-4ead-b985-f21f0521b013",
+    "surface": "canvas",
+    "x": 304,
+    "y": 29,
+    "delta": 19,
+    "surfaceRgb": [
+      57,
+      65,
+      81
+    ],
+    "reactRgb": [
+      76,
+      84,
+      99
+    ],
+    "layer": "a27507b8-fd13-4ada-a5e1-2967b9728db7",
+    "layerName": "signal-2",
+    "withoutLayer": [
+      243,
+      245,
+      249
+    ]
+  },
+  {
+    "board": "e3d36fb4-dda1-4ead-b985-f21f0521b013",
+    "surface": "canvas",
+    "x": 307,
+    "y": 29,
+    "delta": 19,
+    "surfaceRgb": [
+      57,
+      65,
+      81
+    ],
+    "reactRgb": [
+      76,
+      84,
+      99
+    ],
+    "layer": "b85840fe-11c6-41fd-87b2-28623da53cf2",
+    "layerName": "signal-3",
+    "withoutLayer": [
+      243,
+      245,
+      249
+    ]
+  },
+  {
+    "board": "e3d36fb4-dda1-4ead-b985-f21f0521b013",
+    "surface": "canvas",
+    "x": 309,
+    "y": 29,
+    "delta": 19,
+    "surfaceRgb": [
+      57,
+      65,
+      81
+    ],
+    "reactRgb": [
+      76,
+      84,
+      99
+    ],
+    "layer": "b85840fe-11c6-41fd-87b2-28623da53cf2",
+    "layerName": "signal-3",
+    "withoutLayer": [
+      243,
+      245,
+      249
+    ]
+  },
+  {
+    "board": "e863a26f-7063-424d-8ca5-a2de05846262",
+    "surface": "canvas",
+    "x": 1018,
+    "y": 290,
+    "delta": 23,
+    "surfaceRgb": [
+      226,
+      201,
+      193
+    ],
+    "reactRgb": [
+      236,
+      221,
+      216
+    ],
+    "layer": "a7931a77-5215-421f-9715-2e5f9468e104",
+    "layerName": "一帆",
+    "withoutLayer": [
+      255,
+      255,
+      255
+    ]
+  },
+  {
+    "board": "e863a26f-7063-424d-8ca5-a2de05846262",
+    "surface": "canvas",
+    "x": 1016,
+    "y": 292,
+    "delta": 23,
+    "surfaceRgb": [
+      205,
+      162,
+      149
+    ],
+    "reactRgb": [
+      216,
+      183,
+      172
+    ],
+    "layer": "a7931a77-5215-421f-9715-2e5f9468e104",
+    "layerName": "一帆",
+    "withoutLayer": [
+      255,
+      255,
+      255
+    ]
+  },
+  {
+    "board": "e863a26f-7063-424d-8ca5-a2de05846262",
+    "surface": "canvas",
+    "x": 1014,
+    "y": 294,
+    "delta": 23,
+    "surfaceRgb": [
+      205,
+      162,
+      149
+    ],
+    "reactRgb": [
+      216,
+      183,
+      172
+    ],
+    "layer": "a7931a77-5215-421f-9715-2e5f9468e104",
+    "layerName": "一帆",
+    "withoutLayer": [
+      255,
+      255,
+      255
+    ]
+  },
+  {
+    "board": "e863a26f-7063-424d-8ca5-a2de05846262",
+    "surface": "canvas",
+    "x": 1012,
+    "y": 296,
+    "delta": 23,
+    "surfaceRgb": [
+      226,
+      201,
+      193
+    ],
+    "reactRgb": [
+      236,
+      221,
+      216
+    ],
+    "layer": "a7931a77-5215-421f-9715-2e5f9468e104",
+    "layerName": "一帆",
+    "withoutLayer": [
+      255,
+      255,
+      255
+    ]
+  },
+  {
+    "board": "e863a26f-7063-424d-8ca5-a2de05846262",
+    "surface": "preview",
+    "x": 835,
+    "y": 289,
+    "delta": 23,
+    "surfaceRgb": [
+      254,
+      254,
+      254
+    ],
+    "reactRgb": [
+      231,
+      235,
+      244
+    ],
+    "layer": "83b9541d-051a-4924-b0b8-8065cf89666d",
+    "layerName": "小林",
+    "withoutLayer": [
+      255,
+      255,
+      255
+    ]
+  },
+  {
+    "board": "e863a26f-7063-424d-8ca5-a2de05846262",
+    "surface": "preview",
+    "x": 1019,
+    "y": 289,
+    "delta": 23,
+    "surfaceRgb": [
+      254,
+      254,
+      254
+    ],
+    "reactRgb": [
+      244,
+      234,
+      231
+    ],
+    "layer": "a7931a77-5215-421f-9715-2e5f9468e104",
+    "layerName": "一帆",
+    "withoutLayer": [
+      255,
+      255,
+      255
+    ]
+  },
+  {
+    "board": "e863a26f-7063-424d-8ca5-a2de05846262",
+    "surface": "preview",
+    "x": 1111,
+    "y": 289,
+    "delta": 20,
+    "surfaceRgb": [
+      254,
+      254,
+      254
+    ],
+    "reactRgb": [
+      236,
+      234,
+      240
+    ],
+    "layer": "b9a8bf9d-6ca8-40df-9a6d-c738a871feb5",
+    "layerName": "乔木",
+    "withoutLayer": [
+      255,
+      255,
+      255
+    ]
+  },
+  {
+    "board": "e863a26f-7063-424d-8ca5-a2de05846262",
+    "surface": "preview",
+    "x": 834,
+    "y": 290,
+    "delta": 23,
+    "surfaceRgb": [
+      194,
+      203,
+      227
+    ],
+    "reactRgb": [
+      217,
+      222,
+      237
+    ],
+    "layer": "83b9541d-051a-4924-b0b8-8065cf89666d",
+    "layerName": "小林",
+    "withoutLayer": [
+      255,
+      255,
+      255
+    ]
+  },
+  {
+    "board": "e863a26f-7063-424d-8ca5-a2de05846262",
+    "surface": "preview",
+    "x": 1018,
+    "y": 290,
+    "delta": 23,
+    "surfaceRgb": [
+      226,
+      201,
+      193
+    ],
+    "reactRgb": [
+      236,
+      221,
+      216
+    ],
+    "layer": "a7931a77-5215-421f-9715-2e5f9468e104",
+    "layerName": "一帆",
+    "withoutLayer": [
+      255,
+      255,
+      255
+    ]
+  },
+  {
+    "board": "e863a26f-7063-424d-8ca5-a2de05846262",
+    "surface": "preview",
+    "x": 1110,
+    "y": 290,
+    "delta": 20,
+    "surfaceRgb": [
+      207,
+      200,
+      217
+    ],
+    "reactRgb": [
+      225,
+      220,
+      231
+    ],
+    "layer": "b9a8bf9d-6ca8-40df-9a6d-c738a871feb5",
+    "layerName": "乔木",
+    "withoutLayer": [
+      255,
+      255,
+      255
+    ]
+  },
+  {
+    "board": "e863a26f-7063-424d-8ca5-a2de05846262",
+    "surface": "preview",
+    "x": 833,
+    "y": 291,
+    "delta": 23,
+    "surfaceRgb": [
+      190,
+      199,
+      225
+    ],
+    "reactRgb": [
+      167,
+      180,
+      215
+    ],
+    "layer": "83b9541d-051a-4924-b0b8-8065cf89666d",
+    "layerName": "小林",
+    "withoutLayer": [
+      255,
+      255,
+      255
+    ]
+  },
+  {
+    "board": "e863a26f-7063-424d-8ca5-a2de05846262",
+    "surface": "preview",
+    "x": 1017,
+    "y": 291,
+    "delta": 24,
+    "surfaceRgb": [
+      223,
+      197,
+      189
+    ],
+    "reactRgb": [
+      212,
+      177,
+      165
+    ],
+    "layer": "a7931a77-5215-421f-9715-2e5f9468e104",
+    "layerName": "一帆",
+    "withoutLayer": [
+      255,
+      255,
+      255
+    ]
+  },
+  {
+    "board": "e863a26f-7063-424d-8ca5-a2de05846262",
+    "surface": "preview",
+    "x": 1109,
+    "y": 291,
+    "delta": 20,
+    "surfaceRgb": [
+      204,
+      196,
+      215
+    ],
+    "reactRgb": [
+      186,
+      176,
+      201
+    ],
+    "layer": "b9a8bf9d-6ca8-40df-9a6d-c738a871feb5",
+    "layerName": "乔木",
+    "withoutLayer": [
+      255,
+      255,
+      255
+    ]
+  },
+  {
+    "board": "e863a26f-7063-424d-8ca5-a2de05846262",
+    "surface": "preview",
+    "x": 832,
+    "y": 292,
+    "delta": 23,
+    "surfaceRgb": [
+      151,
+      166,
+      207
+    ],
+    "reactRgb": [
+      174,
+      186,
+      217
+    ],
+    "layer": "83b9541d-051a-4924-b0b8-8065cf89666d",
+    "layerName": "小林",
+    "withoutLayer": [
+      255,
+      255,
+      255
+    ]
+  },
+  {
+    "board": "e863a26f-7063-424d-8ca5-a2de05846262",
+    "surface": "preview",
+    "x": 1016,
+    "y": 292,
+    "delta": 23,
+    "surfaceRgb": [
+      205,
+      162,
+      149
+    ],
+    "reactRgb": [
+      216,
+      183,
+      172
+    ],
+    "layer": "a7931a77-5215-421f-9715-2e5f9468e104",
+    "layerName": "一帆",
+    "withoutLayer": [
+      255,
+      255,
+      255
+    ]
+  },
+  {
+    "board": "e863a26f-7063-424d-8ca5-a2de05846262",
+    "surface": "preview",
+    "x": 1108,
+    "y": 292,
+    "delta": 21,
+    "surfaceRgb": [
+      173,
+      161,
+      191
+    ],
+    "reactRgb": [
+      192,
+      182,
+      205
+    ],
+    "layer": "b9a8bf9d-6ca8-40df-9a6d-c738a871feb5",
+    "layerName": "乔木",
+    "withoutLayer": [
+      255,
+      255,
+      255
+    ]
+  },
+  {
+    "board": "e863a26f-7063-424d-8ca5-a2de05846262",
+    "surface": "preview",
+    "x": 831,
+    "y": 293,
+    "delta": 23,
+    "surfaceRgb": [
+      168,
+      181,
+      215
+    ],
+    "reactRgb": [
+      145,
+      161,
+      205
+    ],
+    "layer": "83b9541d-051a-4924-b0b8-8065cf89666d",
+    "layerName": "小林",
+    "withoutLayer": [
+      255,
+      255,
+      255
+    ]
+  },
+  {
+    "board": "e863a26f-7063-424d-8ca5-a2de05846262",
+    "surface": "preview",
+    "x": 1015,
+    "y": 293,
+    "delta": 24,
+    "surfaceRgb": [
+      213,
+      178,
+      167
+    ],
+    "reactRgb": [
+      202,
+      157,
+      143
+    ],
+    "layer": "a7931a77-5215-421f-9715-2e5f9468e104",
+    "layerName": "一帆",
+    "withoutLayer": [
+      255,
+      255,
+      255
+    ]
+  },
+  {
+    "board": "e863a26f-7063-424d-8ca5-a2de05846262",
+    "surface": "preview",
+    "x": 1107,
+    "y": 293,
+    "delta": 21,
+    "surfaceRgb": [
+      188,
+      177,
+      202
+    ],
+    "reactRgb": [
+      169,
+      156,
+      187
+    ],
+    "layer": "b9a8bf9d-6ca8-40df-9a6d-c738a871feb5",
+    "layerName": "乔木",
+    "withoutLayer": [
+      255,
+      255,
+      255
+    ]
+  },
+  {
+    "board": "e863a26f-7063-424d-8ca5-a2de05846262",
+    "surface": "preview",
+    "x": 830,
+    "y": 294,
+    "delta": 23,
+    "surfaceRgb": [
+      151,
+      166,
+      207
+    ],
+    "reactRgb": [
+      174,
+      186,
+      217
+    ],
+    "layer": "83b9541d-051a-4924-b0b8-8065cf89666d",
+    "layerName": "小林",
+    "withoutLayer": [
+      255,
+      255,
+      255
+    ]
+  },
+  {
+    "board": "e863a26f-7063-424d-8ca5-a2de05846262",
+    "surface": "preview",
+    "x": 1014,
+    "y": 294,
+    "delta": 23,
+    "surfaceRgb": [
+      205,
+      162,
+      149
+    ],
+    "reactRgb": [
+      216,
+      183,
+      172
+    ],
+    "layer": "a7931a77-5215-421f-9715-2e5f9468e104",
+    "layerName": "一帆",
+    "withoutLayer": [
+      255,
+      255,
+      255
+    ]
+  },
+  {
+    "board": "e863a26f-7063-424d-8ca5-a2de05846262",
+    "surface": "preview",
+    "x": 1106,
+    "y": 294,
+    "delta": 21,
+    "surfaceRgb": [
+      173,
+      161,
+      191
+    ],
+    "reactRgb": [
+      192,
+      182,
+      205
+    ],
+    "layer": "b9a8bf9d-6ca8-40df-9a6d-c738a871feb5",
+    "layerName": "乔木",
+    "withoutLayer": [
+      255,
+      255,
+      255
+    ]
+  },
+  {
+    "board": "e863a26f-7063-424d-8ca5-a2de05846262",
+    "surface": "preview",
+    "x": 829,
+    "y": 295,
+    "delta": 23,
+    "surfaceRgb": [
+      190,
+      199,
+      225
+    ],
+    "reactRgb": [
+      167,
+      180,
+      215
+    ],
+    "layer": "83b9541d-051a-4924-b0b8-8065cf89666d",
+    "layerName": "小林",
+    "withoutLayer": [
+      255,
+      255,
+      255
+    ]
+  },
+  {
+    "board": "e863a26f-7063-424d-8ca5-a2de05846262",
+    "surface": "preview",
+    "x": 1013,
+    "y": 295,
+    "delta": 24,
+    "surfaceRgb": [
+      223,
+      197,
+      189
+    ],
+    "reactRgb": [
+      212,
+      177,
+      165
+    ],
+    "layer": "a7931a77-5215-421f-9715-2e5f9468e104",
+    "layerName": "一帆",
+    "withoutLayer": [
+      255,
+      255,
+      255
+    ]
+  },
+  {
+    "board": "e863a26f-7063-424d-8ca5-a2de05846262",
+    "surface": "preview",
+    "x": 1105,
+    "y": 295,
+    "delta": 20,
+    "surfaceRgb": [
+      204,
+      196,
+      215
+    ],
+    "reactRgb": [
+      186,
+      176,
+      201
+    ],
+    "layer": "b9a8bf9d-6ca8-40df-9a6d-c738a871feb5",
+    "layerName": "乔木",
+    "withoutLayer": [
+      255,
+      255,
+      255
+    ]
+  },
+  {
+    "board": "e863a26f-7063-424d-8ca5-a2de05846262",
+    "surface": "preview",
+    "x": 828,
+    "y": 296,
+    "delta": 23,
+    "surfaceRgb": [
+      194,
+      203,
+      227
+    ],
+    "reactRgb": [
+      217,
+      222,
+      237
+    ],
+    "layer": "83b9541d-051a-4924-b0b8-8065cf89666d",
+    "layerName": "小林",
+    "withoutLayer": [
+      255,
+      255,
+      255
+    ]
+  },
+  {
+    "board": "e863a26f-7063-424d-8ca5-a2de05846262",
+    "surface": "preview",
+    "x": 1012,
+    "y": 296,
+    "delta": 23,
+    "surfaceRgb": [
+      226,
+      201,
+      193
+    ],
+    "reactRgb": [
+      236,
+      221,
+      216
+    ],
+    "layer": "a7931a77-5215-421f-9715-2e5f9468e104",
+    "layerName": "一帆",
+    "withoutLayer": [
+      255,
+      255,
+      255
+    ]
+  },
+  {
+    "board": "e863a26f-7063-424d-8ca5-a2de05846262",
+    "surface": "preview",
+    "x": 1104,
+    "y": 296,
+    "delta": 20,
+    "surfaceRgb": [
+      207,
+      200,
+      217
+    ],
+    "reactRgb": [
+      225,
+      220,
+      231
+    ],
+    "layer": "b9a8bf9d-6ca8-40df-9a6d-c738a871feb5",
+    "layerName": "乔木",
+    "withoutLayer": [
+      255,
+      255,
+      255
+    ]
+  },
+  {
+    "board": "e863a26f-7063-424d-8ca5-a2de05846262",
+    "surface": "preview",
+    "x": 827,
+    "y": 297,
+    "delta": 23,
+    "surfaceRgb": [
+      254,
+      254,
+      254
+    ],
+    "reactRgb": [
+      231,
+      235,
+      244
+    ],
+    "layer": "83b9541d-051a-4924-b0b8-8065cf89666d",
+    "layerName": "小林",
+    "withoutLayer": [
+      255,
+      255,
+      255
+    ]
+  },
+  {
+    "board": "e863a26f-7063-424d-8ca5-a2de05846262",
+    "surface": "preview",
+    "x": 1011,
+    "y": 297,
+    "delta": 23,
+    "surfaceRgb": [
+      254,
+      254,
+      254
+    ],
+    "reactRgb": [
+      244,
+      234,
+      231
+    ],
+    "layer": "a7931a77-5215-421f-9715-2e5f9468e104",
+    "layerName": "一帆",
+    "withoutLayer": [
+      255,
+      255,
+      255
+    ]
+  },
+  {
+    "board": "e863a26f-7063-424d-8ca5-a2de05846262",
+    "surface": "preview",
+    "x": 1103,
+    "y": 297,
+    "delta": 20,
+    "surfaceRgb": [
+      254,
+      254,
+      254
+    ],
+    "reactRgb": [
+      236,
+      234,
+      240
+    ],
+    "layer": "b9a8bf9d-6ca8-40df-9a6d-c738a871feb5",
+    "layerName": "乔木",
+    "withoutLayer": [
+      255,
+      255,
+      255
+    ]
+  },
+  {
+    "board": "sheet-c03ed0aa-dbee-40a5-8e55-1fd61bc77854",
+    "surface": "canvas",
+    "x": 36,
+    "y": 196,
+    "delta": 23,
+    "surfaceRgb": [
+      217,
+      222,
+      237
+    ],
+    "reactRgb": [
+      194,
+      203,
+      227
+    ],
+    "layer": "sheet-83b9541d-051a-4924-b0b8-8065cf89666d",
+    "layerName": "小林",
+    "withoutLayer": [
+      255,
+      255,
+      255
+    ]
+  },
+  {
+    "board": "sheet-c03ed0aa-dbee-40a5-8e55-1fd61bc77854",
+    "surface": "canvas",
+    "x": 220,
+    "y": 196,
+    "delta": 31,
+    "surfaceRgb": [
+      222,
+      194,
+      185
+    ],
+    "reactRgb": [
+      236,
+      221,
+      216
+    ],
+    "layer": "sheet-a7931a77-5215-421f-9715-2e5f9468e104",
+    "layerName": "一帆",
+    "withoutLayer": [
+      255,
+      255,
+      255
+    ]
+  },
+  {
+    "board": "sheet-c03ed0aa-dbee-40a5-8e55-1fd61bc77854",
+    "surface": "canvas",
+    "x": 312,
+    "y": 196,
+    "delta": 27,
+    "surfaceRgb": [
+      201,
+      193,
+      212
+    ],
+    "reactRgb": [
+      225,
+      220,
+      231
+    ],
+    "layer": "sheet-b9a8bf9d-6ca8-40df-9a6d-c738a871feb5",
+    "layerName": "乔木",
+    "withoutLayer": [
+      255,
+      255,
+      255
+    ]
+  },
+  {
+    "board": "sheet-c03ed0aa-dbee-40a5-8e55-1fd61bc77854",
+    "surface": "canvas",
+    "x": 34,
+    "y": 198,
+    "delta": 23,
+    "surfaceRgb": [
+      174,
+      186,
+      218
+    ],
+    "reactRgb": [
+      151,
+      166,
+      207
+    ],
+    "layer": "sheet-83b9541d-051a-4924-b0b8-8065cf89666d",
+    "layerName": "小林",
+    "withoutLayer": [
+      255,
+      255,
+      255
+    ]
+  },
+  {
+    "board": "sheet-c03ed0aa-dbee-40a5-8e55-1fd61bc77854",
+    "surface": "canvas",
+    "x": 218,
+    "y": 198,
+    "delta": 31,
+    "surfaceRgb": [
+      201,
+      155,
+      141
+    ],
+    "reactRgb": [
+      216,
+      183,
+      172
+    ],
+    "layer": "sheet-a7931a77-5215-421f-9715-2e5f9468e104",
+    "layerName": "一帆",
+    "withoutLayer": [
+      255,
+      255,
+      255
+    ]
+  },
+  {
+    "board": "sheet-c03ed0aa-dbee-40a5-8e55-1fd61bc77854",
+    "surface": "canvas",
+    "x": 310,
+    "y": 198,
+    "delta": 28,
+    "surfaceRgb": [
+      167,
+      154,
+      186
+    ],
+    "reactRgb": [
+      192,
+      182,
+      205
+    ],
+    "layer": "sheet-b9a8bf9d-6ca8-40df-9a6d-c738a871feb5",
+    "layerName": "乔木",
+    "withoutLayer": [
+      255,
+      255,
+      255
+    ]
+  },
+  {
+    "board": "sheet-c03ed0aa-dbee-40a5-8e55-1fd61bc77854",
+    "surface": "canvas",
+    "x": 32,
+    "y": 200,
+    "delta": 23,
+    "surfaceRgb": [
+      174,
+      186,
+      218
+    ],
+    "reactRgb": [
+      151,
+      166,
+      207
+    ],
+    "layer": "sheet-83b9541d-051a-4924-b0b8-8065cf89666d",
+    "layerName": "小林",
+    "withoutLayer": [
+      255,
+      255,
+      255
+    ]
+  },
+  {
+    "board": "sheet-c03ed0aa-dbee-40a5-8e55-1fd61bc77854",
+    "surface": "canvas",
+    "x": 124,
+    "y": 200,
+    "delta": 25,
+    "surfaceRgb": [
+      165,
+      203,
+      187
+    ],
+    "reactRgb": [
+      140,
+      189,
+      168
+    ],
+    "layer": "sheet-14f37e8e-7cd3-411e-85d4-1992533fdb12",
+    "layerName": "阿岚",
+    "withoutLayer": [
+      255,
+      255,
+      255
+    ]
+  },
+  {
+    "board": "sheet-c03ed0aa-dbee-40a5-8e55-1fd61bc77854",
+    "surface": "canvas",
+    "x": 216,
+    "y": 200,
+    "delta": 31,
+    "surfaceRgb": [
+      201,
+      155,
+      141
+    ],
+    "reactRgb": [
+      216,
+      183,
+      172
+    ],
+    "layer": "sheet-a7931a77-5215-421f-9715-2e5f9468e104",
+    "layerName": "一帆",
+    "withoutLayer": [
+      255,
+      255,
+      255
+    ]
+  },
+  {
+    "board": "sheet-c03ed0aa-dbee-40a5-8e55-1fd61bc77854",
+    "surface": "canvas",
+    "x": 308,
+    "y": 200,
+    "delta": 28,
+    "surfaceRgb": [
+      167,
+      154,
+      186
+    ],
+    "reactRgb": [
+      192,
+      182,
+      205
+    ],
+    "layer": "sheet-b9a8bf9d-6ca8-40df-9a6d-c738a871feb5",
+    "layerName": "乔木",
+    "withoutLayer": [
+      255,
+      255,
+      255
+    ]
+  },
+  {
+    "board": "sheet-c03ed0aa-dbee-40a5-8e55-1fd61bc77854",
+    "surface": "canvas",
+    "x": 122,
+    "y": 202,
+    "delta": 25,
+    "surfaceRgb": [
+      213,
+      231,
+      223
+    ],
+    "reactRgb": [
+      188,
+      216,
+      204
+    ],
+    "layer": "sheet-14f37e8e-7cd3-411e-85d4-1992533fdb12",
+    "layerName": "阿岚",
+    "withoutLayer": [
+      255,
+      255,
+      255
+    ]
+  },
+  {
+    "board": "sheet-c03ed0aa-dbee-40a5-8e55-1fd61bc77854",
+    "surface": "canvas",
+    "x": 214,
+    "y": 202,
+    "delta": 31,
+    "surfaceRgb": [
+      222,
+      194,
+      185
+    ],
+    "reactRgb": [
+      236,
+      221,
+      216
+    ],
+    "layer": "sheet-a7931a77-5215-421f-9715-2e5f9468e104",
+    "layerName": "一帆",
+    "withoutLayer": [
+      255,
+      255,
+      255
+    ]
+  },
+  {
+    "board": "sheet-c03ed0aa-dbee-40a5-8e55-1fd61bc77854",
+    "surface": "canvas",
+    "x": 306,
+    "y": 202,
+    "delta": 27,
+    "surfaceRgb": [
+      201,
+      193,
+      212
+    ],
+    "reactRgb": [
+      225,
+      220,
+      231
+    ],
+    "layer": "sheet-b9a8bf9d-6ca8-40df-9a6d-c738a871feb5",
+    "layerName": "乔木",
+    "withoutLayer": [
+      255,
+      255,
+      255
+    ]
+  },
+  {
+    "board": "sheet-c03ed0aa-dbee-40a5-8e55-1fd61bc77854",
+    "surface": "preview",
+    "x": 37,
+    "y": 195,
+    "delta": 23,
+    "surfaceRgb": [
+      254,
+      254,
+      254
+    ],
+    "reactRgb": [
+      231,
+      235,
+      244
+    ],
+    "layer": "sheet-83b9541d-051a-4924-b0b8-8065cf89666d",
+    "layerName": "小林",
+    "withoutLayer": [
+      255,
+      255,
+      255
+    ]
+  },
+  {
+    "board": "sheet-c03ed0aa-dbee-40a5-8e55-1fd61bc77854",
+    "surface": "preview",
+    "x": 221,
+    "y": 195,
+    "delta": 23,
+    "surfaceRgb": [
+      254,
+      254,
+      254
+    ],
+    "reactRgb": [
+      244,
+      234,
+      231
+    ],
+    "layer": "sheet-a7931a77-5215-421f-9715-2e5f9468e104",
+    "layerName": "一帆",
+    "withoutLayer": [
+      255,
+      255,
+      255
+    ]
+  },
+  {
+    "board": "sheet-c03ed0aa-dbee-40a5-8e55-1fd61bc77854",
+    "surface": "preview",
+    "x": 220,
+    "y": 196,
+    "delta": 23,
+    "surfaceRgb": [
+      226,
+      201,
+      193
+    ],
+    "reactRgb": [
+      236,
+      221,
+      216
+    ],
+    "layer": "sheet-a7931a77-5215-421f-9715-2e5f9468e104",
+    "layerName": "一帆",
+    "withoutLayer": [
+      255,
+      255,
+      255
+    ]
+  },
+  {
+    "board": "sheet-c03ed0aa-dbee-40a5-8e55-1fd61bc77854",
+    "surface": "preview",
+    "x": 312,
+    "y": 196,
+    "delta": 20,
+    "surfaceRgb": [
+      207,
+      200,
+      217
+    ],
+    "reactRgb": [
+      225,
+      220,
+      231
+    ],
+    "layer": "sheet-b9a8bf9d-6ca8-40df-9a6d-c738a871feb5",
+    "layerName": "乔木",
+    "withoutLayer": [
+      255,
+      255,
+      255
+    ]
+  },
+  {
+    "board": "sheet-c03ed0aa-dbee-40a5-8e55-1fd61bc77854",
+    "surface": "preview",
+    "x": 35,
+    "y": 197,
+    "delta": 23,
+    "surfaceRgb": [
+      190,
+      199,
+      225
+    ],
+    "reactRgb": [
+      167,
+      180,
+      215
+    ],
+    "layer": "sheet-83b9541d-051a-4924-b0b8-8065cf89666d",
+    "layerName": "小林",
+    "withoutLayer": [
+      255,
+      255,
+      255
+    ]
+  },
+  {
+    "board": "sheet-c03ed0aa-dbee-40a5-8e55-1fd61bc77854",
+    "surface": "preview",
+    "x": 219,
+    "y": 197,
+    "delta": 24,
+    "surfaceRgb": [
+      223,
+      197,
+      189
+    ],
+    "reactRgb": [
+      212,
+      177,
+      165
+    ],
+    "layer": "sheet-a7931a77-5215-421f-9715-2e5f9468e104",
+    "layerName": "一帆",
+    "withoutLayer": [
+      255,
+      255,
+      255
+    ]
+  },
+  {
+    "board": "sheet-c03ed0aa-dbee-40a5-8e55-1fd61bc77854",
+    "surface": "preview",
+    "x": 218,
+    "y": 198,
+    "delta": 23,
+    "surfaceRgb": [
+      205,
+      162,
+      149
+    ],
+    "reactRgb": [
+      216,
+      183,
+      172
+    ],
+    "layer": "sheet-a7931a77-5215-421f-9715-2e5f9468e104",
+    "layerName": "一帆",
+    "withoutLayer": [
+      255,
+      255,
+      255
+    ]
+  },
+  {
+    "board": "sheet-c03ed0aa-dbee-40a5-8e55-1fd61bc77854",
+    "surface": "preview",
+    "x": 310,
+    "y": 198,
+    "delta": 21,
+    "surfaceRgb": [
+      173,
+      161,
+      191
+    ],
+    "reactRgb": [
+      192,
+      182,
+      205
+    ],
+    "layer": "sheet-b9a8bf9d-6ca8-40df-9a6d-c738a871feb5",
+    "layerName": "乔木",
+    "withoutLayer": [
+      255,
+      255,
+      255
+    ]
+  },
+  {
+    "board": "sheet-c03ed0aa-dbee-40a5-8e55-1fd61bc77854",
+    "surface": "preview",
+    "x": 33,
+    "y": 199,
+    "delta": 23,
+    "surfaceRgb": [
+      168,
+      181,
+      215
+    ],
+    "reactRgb": [
+      145,
+      161,
+      205
+    ],
+    "layer": "sheet-83b9541d-051a-4924-b0b8-8065cf89666d",
+    "layerName": "小林",
+    "withoutLayer": [
+      255,
+      255,
+      255
+    ]
+  },
+  {
+    "board": "sheet-c03ed0aa-dbee-40a5-8e55-1fd61bc77854",
+    "surface": "preview",
+    "x": 217,
+    "y": 199,
+    "delta": 24,
+    "surfaceRgb": [
+      213,
+      178,
+      167
+    ],
+    "reactRgb": [
+      202,
+      157,
+      143
+    ],
+    "layer": "sheet-a7931a77-5215-421f-9715-2e5f9468e104",
+    "layerName": "一帆",
+    "withoutLayer": [
+      255,
+      255,
+      255
+    ]
+  },
+  {
+    "board": "sheet-c03ed0aa-dbee-40a5-8e55-1fd61bc77854",
+    "surface": "preview",
+    "x": 216,
+    "y": 200,
+    "delta": 23,
+    "surfaceRgb": [
+      205,
+      162,
+      149
+    ],
+    "reactRgb": [
+      216,
+      183,
+      172
+    ],
+    "layer": "sheet-a7931a77-5215-421f-9715-2e5f9468e104",
+    "layerName": "一帆",
+    "withoutLayer": [
+      255,
+      255,
+      255
+    ]
+  },
+  {
+    "board": "sheet-c03ed0aa-dbee-40a5-8e55-1fd61bc77854",
+    "surface": "preview",
+    "x": 308,
+    "y": 200,
+    "delta": 21,
+    "surfaceRgb": [
+      173,
+      161,
+      191
+    ],
+    "reactRgb": [
+      192,
+      182,
+      205
+    ],
+    "layer": "sheet-b9a8bf9d-6ca8-40df-9a6d-c738a871feb5",
+    "layerName": "乔木",
+    "withoutLayer": [
+      255,
+      255,
+      255
+    ]
+  },
+  {
+    "board": "sheet-c03ed0aa-dbee-40a5-8e55-1fd61bc77854",
+    "surface": "preview",
+    "x": 31,
+    "y": 201,
+    "delta": 23,
+    "surfaceRgb": [
+      190,
+      199,
+      225
+    ],
+    "reactRgb": [
+      167,
+      180,
+      215
+    ],
+    "layer": "sheet-83b9541d-051a-4924-b0b8-8065cf89666d",
+    "layerName": "小林",
+    "withoutLayer": [
+      255,
+      255,
+      255
+    ]
+  },
+  {
+    "board": "sheet-c03ed0aa-dbee-40a5-8e55-1fd61bc77854",
+    "surface": "preview",
+    "x": 215,
+    "y": 201,
+    "delta": 24,
+    "surfaceRgb": [
+      223,
+      197,
+      189
+    ],
+    "reactRgb": [
+      212,
+      177,
+      165
+    ],
+    "layer": "sheet-a7931a77-5215-421f-9715-2e5f9468e104",
+    "layerName": "一帆",
+    "withoutLayer": [
+      255,
+      255,
+      255
+    ]
+  },
+  {
+    "board": "sheet-c03ed0aa-dbee-40a5-8e55-1fd61bc77854",
+    "surface": "preview",
+    "x": 214,
+    "y": 202,
+    "delta": 23,
+    "surfaceRgb": [
+      226,
+      201,
+      193
+    ],
+    "reactRgb": [
+      236,
+      221,
+      216
+    ],
+    "layer": "sheet-a7931a77-5215-421f-9715-2e5f9468e104",
+    "layerName": "一帆",
+    "withoutLayer": [
+      255,
+      255,
+      255
+    ]
+  },
+  {
+    "board": "sheet-c03ed0aa-dbee-40a5-8e55-1fd61bc77854",
+    "surface": "preview",
+    "x": 306,
+    "y": 202,
+    "delta": 20,
+    "surfaceRgb": [
+      207,
+      200,
+      217
+    ],
+    "reactRgb": [
+      225,
+      220,
+      231
+    ],
+    "layer": "sheet-b9a8bf9d-6ca8-40df-9a6d-c738a871feb5",
+    "layerName": "乔木",
+    "withoutLayer": [
+      255,
+      255,
+      255
+    ]
+  },
+  {
+    "board": "sheet-c03ed0aa-dbee-40a5-8e55-1fd61bc77854",
+    "surface": "preview",
+    "x": 29,
+    "y": 203,
+    "delta": 23,
+    "surfaceRgb": [
+      254,
+      254,
+      254
+    ],
+    "reactRgb": [
+      231,
+      235,
+      244
+    ],
+    "layer": "sheet-83b9541d-051a-4924-b0b8-8065cf89666d",
+    "layerName": "小林",
+    "withoutLayer": [
+      255,
+      255,
+      255
+    ]
+  },
+  {
+    "board": "sheet-c03ed0aa-dbee-40a5-8e55-1fd61bc77854",
+    "surface": "preview",
+    "x": 213,
+    "y": 203,
+    "delta": 23,
+    "surfaceRgb": [
+      254,
+      254,
+      254
+    ],
+    "reactRgb": [
+      244,
+      234,
+      231
+    ],
+    "layer": "sheet-a7931a77-5215-421f-9715-2e5f9468e104",
+    "layerName": "一帆",
+    "withoutLayer": [
+      255,
+      255,
+      255
+    ]
+  }
+]

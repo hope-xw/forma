@@ -168,8 +168,15 @@ export function PreviewDialog({
   );
   const bounds = useMemo(() => layoutBounds(document), [document]),
     size = activeBoard ? bounds.get(activeBoard.id) : undefined;
+  const responsiveWidth =
+    previewWidth ??
+    (activeBoard?.style.viewportContainer
+      ? Math.min(size?.width ?? 390, window.innerWidth)
+      : undefined);
   const width =
-      (activeBoard?.style.viewportWidth && previewWidth) || size?.width || 390,
+      (activeBoard?.style.viewportWidth && responsiveWidth) ||
+      size?.width ||
+      390,
     height = size?.height ?? 844;
   const { width: stageW, height: stageH } = area;
   const scale =
@@ -294,7 +301,11 @@ export function PreviewDialog({
                   setPreviewWidth(Number(ev.target.value) || undefined)
                 }
               >
-                <option value="">设计宽度</option>
+                <option value="">
+                  {activeBoard?.style.viewportContainer
+                    ? "跟随窗口"
+                    : "设计宽度"}
+                </option>
                 {[375, 390, 768, 1024, 1440].map((w) => (
                   <option key={w} value={w}>
                     {w} px
@@ -472,7 +483,7 @@ export function PreviewDialog({
                     nodes={nodes}
                     program={program}
                     start={start}
-                    previewWidth={previewWidth}
+                    previewWidth={responsiveWidth}
                     onAction={(summary) => setLastAction(summary)}
                     fit={{ width: stageW, height: stageH, mode: zoomMode }}
                     style={documentRuntimeStyle(document, true)}
@@ -488,6 +499,7 @@ export function PreviewDialog({
                         width,
                         height,
                         transform: `scale(${scale})`,
+                        willChange: scale === 1 ? "transform" : undefined,
                         transformOrigin: "top left",
                         position: "relative",
                       }}

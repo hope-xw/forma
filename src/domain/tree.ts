@@ -21,6 +21,11 @@ export function instanceOwner(
   return node?.instance ? node : instanceAncestor(doc, id);
 }
 export const instanceGeometryKeys = new Set([
+  "offsetX",
+  "offsetY",
+  "stackIndex",
+  "viewportContainer",
+  "viewportRanges",
   "x",
   "y",
   "width",

@@ -1133,7 +1133,8 @@ async (page) => {
     await canvas.focus();
     await page.keyboard.press("Shift+2");
     const authoredText = "搜索开门红好物";
-    await node(label.id).dblclick();
+    // The parent selection shows an AutoLayout handle at the center of the label.
+    await node(label.id).dblclick({ position: { x: 4, y: 4 } });
     const editor = page.getByRole("textbox", { name: "画布文本编辑" });
     await editor.fill(authoredText);
     await editor.press("Escape");
@@ -1789,14 +1790,26 @@ async (page) => {
     await button("新建页面").click();
     const pages = page.locator(".file-page .page-name");
     const originalPage = pages.first();
+    const proposalPage = pages.last();
+    const beforePreview = await downloadDocument();
+    assert.equal(await proposalPage.getAttribute("aria-current"), "page");
     await button("AI 设计助手").click();
     await page.getByLabel("切换当前模型").waitFor();
     await canvas.focus();
     await page.keyboard.press(mod + "+Enter");
     await sendCanvasPrompt(projectPrompt + " · 页面切换");
     await button("图层").click();
+    await proposalPage.click();
+    assert.ok(await hud.isVisible());
     await originalPage.click();
     await hud.waitFor({ state: "hidden" });
+    assert.equal(await originalPage.getAttribute("aria-current"), "page");
+    assert.deepEqual((await downloadDocument()).nodes, durable.nodes);
+    await proposalPage.click();
+    assert.equal(await proposalPage.getAttribute("aria-current"), "page");
+    assert.equal(await hud.count(), 0);
+    assert.deepEqual((await downloadDocument()).nodes, beforePreview.nodes);
+    await originalPage.click();
     await saved();
     assert.equal(projectChatRequests.length, 4);
     assert.equal((await projectArchives()).length, initialCount + 2);

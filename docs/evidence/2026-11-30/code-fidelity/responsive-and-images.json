@@ -1,0 +1,37 @@
+{
+  "html": "<section data-forma-name=\"Toolbar\"><span class=\"wide\">Desktop actions</span><span class=\"narrow\">Mobile menu</span></section>",
+  "css": ".narrow{display:none}@media(max-width:480px){.wide{display:none}.narrow{display:block}}",
+  "states": {
+    "375": {
+      "texts": [
+        "Mobile menu"
+      ],
+      "breakpoints": 0
+    },
+    "768": {
+      "texts": [
+        "Desktop actions"
+      ],
+      "breakpoints": 0
+    }
+  },
+  "images": {
+    "unregistered": {
+      "bitmapLayers": 0,
+      "warnings": [
+        "图像缺少本地资源：Logo"
+      ]
+    },
+    "registered": {
+      "bitmapLayers": 1,
+      "warnings": []
+    }
+  },
+  "viewportPickerCount": 0,
+  "wideDesignIn375Preview": {
+    "layoutWidth": 768,
+    "visualWidth": 277,
+    "viewport": 375,
+    "text": "Desktop actions"
+  }
+}

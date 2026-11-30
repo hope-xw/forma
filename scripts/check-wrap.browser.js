@@ -100,6 +100,7 @@ async (page) => {
       }
     }
     await page.getByRole("button", { name: "预览", exact: true }).click();
+    await page.locator("[data-design-id]").first().waitFor();
     const preview = await measure("data-design-id");
     if (JSON.stringify(preview) !== JSON.stringify(canvas))
       throw Error(JSON.stringify({ preview, canvas }));

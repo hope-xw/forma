@@ -1,0 +1,213 @@
+{
+  "chromium": {
+    "browser": "158.0.8127.37",
+    "samples": {
+      "aura-showcase": {
+        "nativeDocumentMatches0190": true,
+        "zipEntriesIdenticalTo0190": {
+          "edited": 21,
+          "roundtrip": 21
+        },
+        "original": {
+          "layers": 253,
+          "instances": 0,
+          "vectors": 13,
+          "bound": 145,
+          "actions": 12
+        },
+        "restored": {
+          "layers": 253,
+          "instances": 0,
+          "vectors": 13,
+          "bound": 144,
+          "actions": 12
+        },
+        "boards": 4,
+        "responsiveWidths": [
+          375,
+          768,
+          769
+        ],
+        "domDifferences": 0,
+        "pixelsOver16": 0,
+        "maxChannelDelta": 0,
+        "pixelsWithAnyDifference": 0,
+        "samePaintCountsAs0190": false
+      },
+      "mobile-studio": {
+        "nativeDocumentMatches0190": true,
+        "zipEntriesIdenticalTo0190": {
+          "edited": 44,
+          "roundtrip": 44
+        },
+        "original": {
+          "layers": 1575,
+          "instances": 85,
+          "vectors": 495,
+          "bound": 878,
+          "actions": 24
+        },
+        "restored": {
+          "layers": 1575,
+          "instances": 85,
+          "vectors": 495,
+          "bound": 878,
+          "actions": 24
+        },
+        "boards": 16,
+        "responsiveWidths": [],
+        "domDifferences": 0,
+        "pixelsOver16": 1,
+        "maxChannelDelta": 20,
+        "pixelsWithAnyDifference": 18,
+        "samePaintCountsAs0190": false
+      }
+    }
+  },
+  "firefox": {
+    "browser": "159.0",
+    "samples": {
+      "aura-showcase": {
+        "nativeDocumentMatches0190": true,
+        "zipEntriesIdenticalTo0190": {
+          "edited": 21,
+          "roundtrip": 21
+        },
+        "original": {
+          "layers": 253,
+          "instances": 0,
+          "vectors": 13,
+          "bound": 145,
+          "actions": 12
+        },
+        "restored": {
+          "layers": 253,
+          "instances": 0,
+          "vectors": 13,
+          "bound": 144,
+          "actions": 12
+        },
+        "boards": 4,
+        "responsiveWidths": [
+          375,
+          768,
+          769
+        ],
+        "domDifferences": 0,
+        "pixelsOver16": 0,
+        "maxChannelDelta": 0,
+        "pixelsWithAnyDifference": 0,
+        "samePaintCountsAs0190": true
+      },
+      "mobile-studio": {
+        "nativeDocumentMatches0190": true,
+        "zipEntriesIdenticalTo0190": {
+          "edited": 44,
+          "roundtrip": 44
+        },
+        "original": {
+          "layers": 1575,
+          "instances": 85,
+          "vectors": 495,
+          "bound": 878,
+          "actions": 24
+        },
+        "restored": {
+          "layers": 1575,
+          "instances": 85,
+          "vectors": 495,
+          "bound": 878,
+          "actions": 24
+        },
+        "boards": 16,
+        "responsiveWidths": [],
+        "domDifferences": 0,
+        "pixelsOver16": 0,
+        "maxChannelDelta": 0,
+        "pixelsWithAnyDifference": 0,
+        "samePaintCountsAs0190": true
+      }
+    }
+  },
+  "webkit": {
+    "browser": "27.2",
+    "samples": {
+      "aura-showcase": {
+        "nativeDocumentMatches0190": true,
+        "zipEntriesIdenticalTo0190": {
+          "edited": 21,
+          "roundtrip": 21
+        },
+        "original": {
+          "layers": 253,
+          "instances": 0,
+          "vectors": 13,
+          "bound": 145,
+          "actions": 12
+        },
+        "restored": {
+          "layers": 253,
+          "instances": 0,
+          "vectors": 13,
+          "bound": 144,
+          "actions": 12
+        },
+        "boards": 4,
+        "responsiveWidths": [
+          375,
+          768,
+          769
+        ],
+        "domDifferences": 0,
+        "pixelsOver16": 0,
+        "maxChannelDelta": 0,
+        "pixelsWithAnyDifference": 0,
+        "samePaintCountsAs0190": true
+      },
+      "mobile-studio": {
+        "nativeDocumentMatches0190": true,
+        "zipEntriesIdenticalTo0190": {
+          "edited": 44,
+          "roundtrip": 44
+        },
+        "original": {
+          "layers": 1575,
+          "instances": 85,
+          "vectors": 495,
+          "bound": 878,
+          "actions": 24
+        },
+        "restored": {
+          "layers": 1575,
+          "instances": 85,
+          "vectors": 495,
+          "bound": 878,
+          "actions": 24
+        },
+        "boards": 16,
+        "responsiveWidths": [],
+        "domDifferences": 0,
+        "pixelsOver16": 0,
+        "maxChannelDelta": 0,
+        "pixelsWithAnyDifference": 0,
+        "samePaintCountsAs0190": true
+      }
+    }
+  },
+  "directChromeComparison": {
+    "canvasToReactPixels": {
+      "pixels": 16227848,
+      "pixelsOver16": 108,
+      "priorPixelsOver16": 108,
+      "exactBoardMeasurementsMatch0190": 17,
+      "maxChannelDelta": 57
+    },
+    "previewProjectPixels": {
+      "pixels": 16227848,
+      "pixelsOver16": 88,
+      "priorPixelsOver16": 88,
+      "exactBoardMeasurementsMatch0190": 17,
+      "maxChannelDelta": 50
+    }
+  }
+}

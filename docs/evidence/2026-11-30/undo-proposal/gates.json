@@ -1,0 +1,453 @@
+{
+  "version": "0.19.1",
+  "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+  "node": "v25.8.0",
+  "browser": "158.0.8127.37",
+  "unit": {
+    "tests": 1571,
+    "pass": 1570,
+    "fail": 0,
+    "skipped": 1
+  },
+  "nodeSkippedCaseOnChrome": {
+    "name": "IndexedDB transactions coordinate independent connections, ignore corrupt records and persist after reopen",
+    "browser": "158.0.8127.37",
+    "assertions": 14,
+    "result": "pass"
+  },
+  "architectureViolations": 0,
+  "format": "pass",
+  "releaseBuild": "pass",
+  "servedFilesMatchingDesktopReleaseSha256": 57,
+  "baseline0190": {
+    "panel-data-safety": "actual: '0',",
+    "agent-canvas-chat": "  - waiting for locator('.canvas-agent-hud') to be hidden"
+  },
+  "defaultBrowserCasesInOneRun": [
+    "workspace-home",
+    "multi-tab",
+    "canvas-pro-feel",
+    "canvas-phase2",
+    "mcp-agent-runtime",
+    "color-profile",
+    "professional-editor",
+    "container-rules",
+    "mixed-materials",
+    "mixed-instances",
+    "keyboard-authoring",
+    "designer-delivery",
+    "aura",
+    "editing-workflow",
+    "atlas",
+    "cross-page",
+    "responsive-player",
+    "shapes",
+    "smart-selection",
+    "wires",
+    "optional-gateway",
+    "library-tokens",
+    "assets-libraries",
+    "library-subscription",
+    "library-publish",
+    "component-properties",
+    "variant-authoring",
+    "canvas-component-set",
+    "nested-instances",
+    "size-limits",
+    "strokes",
+    "stroke-paints",
+    "figma-capsule",
+    "files",
+    "storage",
+    "studio",
+    "editor-panels",
+    "inspector-layout",
+    "inspector-ux",
+    "panel-dialogs",
+    "release-notes",
+    "panel-parity",
+    "panel-gestures",
+    "panel-data-safety",
+    "sizing",
+    "wrap",
+    "responsive",
+    "prototype",
+    "prototype-input",
+    "images",
+    "image-paint",
+    "group-tint",
+    "source-layout",
+    "vector",
+    "vector-network",
+    "booleans",
+    "rich-text",
+    "text-position",
+    "mask",
+    "guides",
+    "asset-import",
+    "figma-new-panels",
+    "agent-canvas-chat"
+  ],
+  "supplemental": [
+    {
+      "check": "mcp",
+      "result": {
+        "tools": [
+          "read_design",
+          "list_components",
+          "search_nodes",
+          "get_node_details",
+          "get_design_system",
+          "lint_design",
+          "list_open_tabs",
+          "render_artboard_preview",
+          "export_react_code",
+          "propose_design",
+          "delegate_design_task"
+        ],
+        "scope": "one board",
+        "applied": true,
+        "undo": true
+      }
+    },
+    {
+      "check": "bitmap-session",
+      "result": {
+        "images": 8,
+        "formats": [
+          [
+            2048,
+            2048,
+            "jpeg"
+          ],
+          [
+            3072,
+            1536,
+            "png"
+          ],
+          [
+            1536,
+            3072,
+            "webp"
+          ],
+          [
+            2560,
+            1440,
+            "jpeg"
+          ],
+          [
+            1280,
+            2560,
+            "png"
+          ],
+          [
+            4096,
+            1024,
+            "webp"
+          ],
+          [
+            1024,
+            4096,
+            "jpeg"
+          ],
+          [
+            1920,
+            1080,
+            "png"
+          ]
+        ],
+        "changes": 96,
+        "undoRedoPairs": 12,
+        "previewReloads": 3,
+        "peakJsHeapBytes": 218715990,
+        "longestRoundMs": 1073,
+        "elapsedSeconds": 17
+      }
+    }
+  ],
+  "largeDocumentScenarios": [
+    {
+      "check": "layer-tree",
+      "result": [
+        {
+          "count": 100,
+          "importMs": 70,
+          "selectMs": 107,
+          "mountedRows": 100,
+          "treeScroll": 1890,
+          "zoomMs": 68,
+          "dragMs": 143,
+          "nativeDownloadMs": 67,
+          "reactDownloadMs": 73,
+          "heapMiB": 19
+        },
+        {
+          "count": 1000,
+          "importMs": 82,
+          "selectMs": 60,
+          "mountedRows": 38,
+          "treeScroll": 25290,
+          "zoomMs": 70,
+          "dragMs": 126,
+          "nativeDownloadMs": 49,
+          "reactDownloadMs": 74,
+          "heapMiB": 31
+        },
+        {
+          "count": 10000,
+          "importMs": 511,
+          "selectMs": 89,
+          "mountedRows": 38,
+          "treeScroll": 259290,
+          "zoomMs": 88,
+          "dragMs": 227,
+          "nativeDownloadMs": 78,
+          "reactDownloadMs": 225,
+          "heapMiB": 92
+        }
+      ]
+    },
+    {
+      "check": "complex",
+      "result": [
+        {
+          "layers": 259,
+          "boards": 4,
+          "vectors": 130,
+          "instances": 6,
+          "importMs": 219,
+          "initialDomNodes": 259,
+          "dragSamplesMs": [
+            248,
+            247,
+            244,
+            242,
+            243,
+            241
+          ],
+          "dragP50": 243,
+          "dragP95": 248,
+          "rafSamples": 84,
+          "rafMax": 17,
+          "rafOver25ms": 0,
+          "rafP50": 17,
+          "rafP95": 17,
+          "heapMiB": 53
+        },
+        {
+          "layers": 8288,
+          "boards": 128,
+          "vectors": 4160,
+          "instances": 192,
+          "importMs": 1089,
+          "initialDomNodes": 128,
+          "dragSamplesMs": [
+            240,
+            241,
+            242,
+            243,
+            251,
+            241
+          ],
+          "dragP50": 241,
+          "dragP95": 251,
+          "rafSamples": 86,
+          "rafMax": 17,
+          "rafOver25ms": 0,
+          "rafP50": 17,
+          "rafP95": 17,
+          "heapMiB": 44
+        }
+      ]
+    }
+  ],
+  "browserRegressionDetails": {
+    "panel-data-safety": {
+      "topFirst": [
+        "txt1",
+        "txt0"
+      ],
+      "treeKeyboard": true,
+      "untouchedMixedLimits": [
+        40,
+        60
+      ],
+      "untouchedMixedText": [
+        "甲",
+        "乙"
+      ],
+      "inlineEscapeUndo": true,
+      "cornerOrder": [
+        "4px",
+        "8px",
+        "12px",
+        "16px"
+      ],
+      "penDraftUndoIsolated": true
+    },
+    "agent-canvas-chat": {
+      "migratedEpisodes": 3,
+      "selectedBoardsArchived": 2,
+      "durableCommittedRoots": 2,
+      "promotionRetriedAfterQuotaError": true,
+      "crossFileTools": [
+        "search_project_episodes",
+        "get_episode_details"
+      ]
+    }
+  },
+  "independentExports": [
+    {
+      "name": "canvas-phase2",
+      "freshUiZipSha256": "ee7cc6822e2ce98937058e65ae6e14a6c6d7138bbebc483574aab1b2878819a0"
+    },
+    {
+      "name": "canvas-pro-feel",
+      "freshUiZipSha256": "ac4be058833ba979e6a4fe8cb75b50ed08cf75197d1c03f4f25c75ec9bc936bd"
+    },
+    {
+      "name": "agent-canvas-chat",
+      "freshUiZipSha256": "d1c50bf183713b65e073b7a123b616f241aa392698ada747c4aeb7cb6551f4ed"
+    },
+    {
+      "name": "color-profile",
+      "freshUiZipSha256": "c1c631a5bee74be0bc6438c1f52ebbfc78a8b136d8213893be628e493795104f"
+    },
+    {
+      "name": "color-profile-srgb",
+      "freshUiZipSha256": "99437ff872dadd3f0666c17c4e2d6eb7d7521735fd13f8ef74841ea63e608882"
+    },
+    {
+      "name": "vector-network",
+      "freshUiZipSha256": "e3227defc2cb0eeacfabef4d0445d1a934b5505da32503463199ecab61e84117"
+    },
+    {
+      "name": "variant-authoring",
+      "freshUiZipSha256": "15b5741da9694bc52c8b1043d40c6033a1019b7f74d47f8c7434816e673dcf99"
+    },
+    {
+      "name": "forwarded-instances",
+      "freshUiZipSha256": "ddebc25d028a31fe3b3db66c4c689fb9544875357edcc98d790098eb234c2ed3"
+    },
+    {
+      "name": "nested-instances",
+      "freshUiZipSha256": "ac6f2a983a61f426fe7815279f1e306d5665bd8b858d7f74144f11c9584c81f8"
+    },
+    {
+      "name": "component-properties",
+      "freshUiZipSha256": "73f729ba2b2e1140e31eb15a67c7be100ff148cf2c53a68c88709517b18b3d77"
+    },
+    {
+      "name": "container-rules",
+      "freshUiZipSha256": "00fc7ae1e077dc757572a58cf036a7d85ad34a6611071cff928e51a73ab52306"
+    },
+    {
+      "name": "image-paint",
+      "freshUiZipSha256": "99dda5d2c4ccce68567f8f0d59d43ca15bf546a2840ff6bfaed496f4d2f56e85"
+    },
+    {
+      "name": "text-position",
+      "freshUiZipSha256": "83ccd19c0447883ca74b0a27b1a4f1e5859d11ad06e2c1bc7a3fe6d6c866c568"
+    },
+    {
+      "name": "professional-editor",
+      "freshUiZipSha256": "c264c872a6054186a48118744db12df1795b73723d1868e73e5d77ed41c41dcb"
+    },
+    {
+      "name": "designer-delivery",
+      "freshUiZipSha256": "9168c47bad6b710be7f231b3581630fd0a4607042bcb063be78642c06a7bcd16"
+    },
+    {
+      "name": "span",
+      "freshUiZipSha256": "0b3c40dce20f67d1dc6e831694f41b3114a87ba12c9c423bac43613b6a776815"
+    },
+    {
+      "name": "atlas",
+      "freshUiZipSha256": "3153b1ed07e5783d02b46856bc8bb9f5297e88ab9e86dcc952f4fc687427878c"
+    },
+    {
+      "name": "studio-file",
+      "freshUiZipSha256": "54d471020de2c7c19032157bc9b9bfb3598784d36f71e8fd84800e0ae22dc78d"
+    },
+    {
+      "name": "renamed-library",
+      "freshUiZipSha256": "c8d2aa381a351ea47465aaffc829e260e98f15e5381c6f9d7ada247a300404f6"
+    },
+    {
+      "name": "route-upgrade",
+      "freshUiZipSha256": "2d6a476a75769db928027836245c67e804904bb1f28b35beac4612f0937a1965"
+    },
+    {
+      "name": "file",
+      "freshUiZipSha256": "7227528f282d1907b5cc12c2a43cf302ab8f69e3d01cad8ae7eee6320503a004"
+    },
+    {
+      "name": "shapes",
+      "freshUiZipSha256": "741fa1fa2e637b4765a5e0908e104437a4db6e76f19d1b67f819bcb6ded92eaf"
+    },
+    {
+      "name": "limits",
+      "freshUiZipSha256": "332356835236aa1d719f67b0d9f408bc72943e3b9e33f34c7bcc0e7c833adbd4"
+    },
+    {
+      "name": "sizing",
+      "freshUiZipSha256": "022bc145ed8de0ff75e9aa6d3a519dcd54153e6772a50edcb282bb6ce8afff4e"
+    },
+    {
+      "name": "wrap",
+      "freshUiZipSha256": "b0a7d4e0a8dc9ebf63520844a09d48e573ab3efd9b166ae2ba329b3de81b5a08"
+    },
+    {
+      "name": "rich",
+      "freshUiZipSha256": "e62ff4797084a8b4e13e93108482bf6afc0efeef4c74eb54aa4e62f6766fefa7"
+    },
+    {
+      "name": "image",
+      "freshUiZipSha256": "255f7c6b2f889a4a1b10cd90658aded7aeeae815fc31836df0402dd242296bc7"
+    },
+    {
+      "name": "stroke-paints",
+      "freshUiZipSha256": "ab17bbd5f19f671bbb32f6d4c89912e3ab505388d4480a74a8e202cebfb2fac2"
+    },
+    {
+      "name": "stroke",
+      "freshUiZipSha256": "b548f3086a22a5c4e27c8dac4d8b8c5197fde15cb951e342103267237526490e"
+    },
+    {
+      "name": "mask",
+      "freshUiZipSha256": "a7eaab351e0f96325fd6ecec54db4a9d0ce5882d559bfa743457c662907b97bb"
+    },
+    {
+      "name": "vector",
+      "freshUiZipSha256": "0e6e5fc230843bfa00a4e53cd676aedaa7d2b40f4d3dd788951e93856adea3f2"
+    },
+    {
+      "name": "boolean",
+      "freshUiZipSha256": "61c942cacb3a410319b48d1bfbc7e0dfbd4f5b87c0e6bb63e03dd260e54b4d1d"
+    },
+    {
+      "name": "responsive",
+      "freshUiZipSha256": "d3eca4822d4f716436d34d584a0735efb60ad914e2d6808a9a2df24239cc4a29"
+    },
+    {
+      "name": "responsive-player",
+      "freshUiZipSha256": "459d1c005aed7fabc1474164a104e977fd8a97528df72d5c68de9a480e4b4471"
+    },
+    {
+      "name": "prototype",
+      "freshUiZipSha256": "5888f84f71f0b89a90a6c73e7c70fd5df34ae92897802156ac73f5adc599ca57"
+    },
+    {
+      "name": "prototype-input",
+      "freshUiZipSha256": "c2c7570e5faa1d5c2c28d9a6c05e97ff99669bca89fa6fe8a86234cc4b1482a8"
+    },
+    {
+      "name": "cross",
+      "freshUiZipSha256": "790f5f3bcf9caa18e33119511741dc9fb998baf051a88be793f9f1a6e20933fa"
+    },
+    {
+      "name": "aura",
+      "freshUiZipSha256": "eec9c34a55b81c7bc4c2aa6469da2ecd1a9d9a1c1eca2d7c4993ee3d8b1ced12"
+    }
+  ]
+}

@@ -95,6 +95,7 @@ async (page) => {
     tile: [250, 12],
   });
   await page.getByRole("button", { name: "预览", exact: true }).click();
+  await page.locator("[data-design-id]").first().waitFor();
   expect(await measure("data-design-id"), next);
   await page.getByRole("button", { name: "关闭预览" }).click();
   const ticket = page.waitForEvent("download");

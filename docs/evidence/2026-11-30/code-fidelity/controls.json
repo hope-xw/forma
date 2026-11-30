@@ -1,0 +1,42 @@
+{
+  "svg": {
+    "elements": 14,
+    "changedPaintDeclarations": 14,
+    "originalPaintValues": [
+      "color(srgb 0.141176 0.419608 0.992157)",
+      "none",
+      "color(srgb 0.466667 0.505882 0.584314)"
+    ],
+    "before": {
+      "vectors": 0,
+      "warnings": [
+        "SVG 没有可编辑路径：svg"
+      ]
+    },
+    "after": {
+      "vectors": 14,
+      "warnings": []
+    }
+  },
+  "projectButton": "ws-desktop",
+  "recoveredButtonHotspot": null,
+  "afterRecoveredClick": 1,
+  "aura": {
+    "sameDocumentId": true,
+    "pages": 2,
+    "layerCount": 253,
+    "idsAndOrderEqual": true,
+    "layerRecordsEqual": true,
+    "designSystemEqual": true,
+    "librariesEqual": true
+  },
+  "settings": {
+    "sameDocumentId": true,
+    "pages": 4,
+    "layerCount": 1575,
+    "idsAndOrderEqual": true,
+    "layerRecordsEqual": true,
+    "designSystemEqual": true,
+    "librariesEqual": true
+  }
+}

@@ -1,0 +1,181 @@
+{
+  "browser": "158.0.8127.37",
+  "board": "atlas-tablet-root",
+  "observations": [
+    {
+      "round": 1,
+      "current": {
+        "width": 1180,
+        "height": 820,
+        "changed": 0,
+        "over16": 0,
+        "max": 0,
+        "witnesses": []
+      },
+      "previous": {
+        "width": 1180,
+        "height": 820,
+        "changed": 0,
+        "over16": 0,
+        "max": 0,
+        "witnesses": []
+      },
+      "changedAcrossVersions": {
+        "width": 1180,
+        "height": 820,
+        "changed": 0,
+        "over16": 0,
+        "max": 0,
+        "witnesses": []
+      },
+      "restoredAcrossVersions": {
+        "width": 1180,
+        "height": 820,
+        "changed": 0,
+        "over16": 0,
+        "max": 0,
+        "witnesses": []
+      }
+    },
+    {
+      "round": 2,
+      "current": {
+        "width": 1180,
+        "height": 820,
+        "changed": 0,
+        "over16": 0,
+        "max": 0,
+        "witnesses": []
+      },
+      "previous": {
+        "width": 1180,
+        "height": 820,
+        "changed": 0,
+        "over16": 0,
+        "max": 0,
+        "witnesses": []
+      },
+      "changedAcrossVersions": {
+        "width": 1180,
+        "height": 820,
+        "changed": 0,
+        "over16": 0,
+        "max": 0,
+        "witnesses": []
+      },
+      "restoredAcrossVersions": {
+        "width": 1180,
+        "height": 820,
+        "changed": 0,
+        "over16": 0,
+        "max": 0,
+        "witnesses": []
+      }
+    },
+    {
+      "round": 3,
+      "current": {
+        "width": 1180,
+        "height": 820,
+        "changed": 0,
+        "over16": 0,
+        "max": 0,
+        "witnesses": []
+      },
+      "previous": {
+        "width": 1180,
+        "height": 820,
+        "changed": 0,
+        "over16": 0,
+        "max": 0,
+        "witnesses": []
+      },
+      "changedAcrossVersions": {
+        "width": 1180,
+        "height": 820,
+        "changed": 0,
+        "over16": 0,
+        "max": 0,
+        "witnesses": []
+      },
+      "restoredAcrossVersions": {
+        "width": 1180,
+        "height": 820,
+        "changed": 0,
+        "over16": 0,
+        "max": 0,
+        "witnesses": []
+      }
+    },
+    {
+      "round": 4,
+      "current": {
+        "width": 1180,
+        "height": 820,
+        "changed": 0,
+        "over16": 0,
+        "max": 0,
+        "witnesses": []
+      },
+      "previous": {
+        "width": 1180,
+        "height": 820,
+        "changed": 0,
+        "over16": 0,
+        "max": 0,
+        "witnesses": []
+      },
+      "changedAcrossVersions": {
+        "width": 1180,
+        "height": 820,
+        "changed": 0,
+        "over16": 0,
+        "max": 0,
+        "witnesses": []
+      },
+      "restoredAcrossVersions": {
+        "width": 1180,
+        "height": 820,
+        "changed": 0,
+        "over16": 0,
+        "max": 0,
+        "witnesses": []
+      }
+    },
+    {
+      "round": 5,
+      "current": {
+        "width": 1180,
+        "height": 820,
+        "changed": 0,
+        "over16": 0,
+        "max": 0,
+        "witnesses": []
+      },
+      "previous": {
+        "width": 1180,
+        "height": 820,
+        "changed": 0,
+        "over16": 0,
+        "max": 0,
+        "witnesses": []
+      },
+      "changedAcrossVersions": {
+        "width": 1180,
+        "height": 820,
+        "changed": 0,
+        "over16": 0,
+        "max": 0,
+        "witnesses": []
+      },
+      "restoredAcrossVersions": {
+        "width": 1180,
+        "height": 820,
+        "changed": 0,
+        "over16": 0,
+        "max": 0,
+        "witnesses": []
+      }
+    }
+  ]
+}

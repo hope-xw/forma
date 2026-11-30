@@ -1,0 +1,35 @@
+{
+  "aura": {
+    "pixels": 382200,
+    "different": 6668,
+    "over16": 0,
+    "maxDifference": 1,
+    "layers": 19,
+    "vectors": 0,
+    "controls": 0
+  },
+  "settings": {
+    "pixels": 329160,
+    "different": 9,
+    "over16": 1,
+    "maxDifference": 45,
+    "layers": 60,
+    "vectors": 14,
+    "controls": 1,
+    "over16CoordinatesXY": [
+      [
+        323,
+        606
+      ]
+    ]
+  },
+  "probe": {
+    "pixels": 208000,
+    "different": 541,
+    "over16": 0,
+    "maxDifference": 12,
+    "layers": 18,
+    "vectors": 0,
+    "controls": 1
+  }
+}

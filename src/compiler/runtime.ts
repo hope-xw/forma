@@ -365,6 +365,7 @@ export function runtimeNodes(
           }
         : {}),
       control: node.control,
+      viewportRanges: node.style.viewportRanges,
       gridBreakpoint: gridBreakpoint(node),
       ...(node.variableBindings?.visible || node.variableBindings?.text
         ? {
@@ -504,7 +505,10 @@ export function exportInteractiveReact(
       : []),
     "const nodes: RuntimeNode[] = " + nodeSource + ";",
     "const pageStyle = " +
-      JSON.stringify(documentRuntimeStyle(doc)) +
+      JSON.stringify({
+        ...documentRuntimeStyle(doc),
+        ...(!program && { willChange: "transform" }),
+      }) +
       " as CSSProperties;",
   ];
   if (program)
@@ -580,6 +584,16 @@ export function imageFilename(id: string, data: string) {
   );
 }
 
+export const projectEntryFiles = {
+  "index.html":
+    '<!doctype html><html lang="zh-CN"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/><title>Forma Design</title></head><body style="margin:0"><div id="root"></div><script type="module" src="/src/main.tsx"></script></body></html>',
+  "src/main.tsx":
+    "import './tokens.css';\n" +
+    "import { createRoot } from 'react-dom/client';\nimport DesignPage from './DesignPage';\nimport { onDesignAction } from './business';\ncreateRoot(document.getElementById('root')!).render(<DesignPage onAction={onDesignAction}/>);\n",
+  "src/business.ts":
+    "import type { DesignAction } from './FormaRuntime';\n\n/** Connect design node IDs to your application here. */\nexport const onDesignAction: DesignAction = (_id, _value) => {};\n",
+};
+
 export function reactProjectBase(
   doc: DesignDocument,
   runtimeSource: string,
@@ -642,13 +656,7 @@ export function reactProjectBase(
       null,
       2,
     ),
-    "index.html":
-      '<!doctype html><html lang="zh-CN"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/><title>Forma Design</title></head><body style="margin:0"><div id="root"></div><script type="module" src="/src/main.tsx"></script></body></html>',
-    "src/main.tsx":
-      "import './tokens.css';\n" +
-      "import { createRoot } from 'react-dom/client';\nimport DesignPage from './DesignPage';\nimport { onDesignAction } from './business';\ncreateRoot(document.getElementById('root')!).render(<DesignPage onAction={onDesignAction}/>);\n",
-    "src/business.ts":
-      "import type { DesignAction } from './FormaRuntime';\n\n/** Connect design node IDs to your application here. */\nexport const onDesignAction: DesignAction = (_id, _value) => {};\n",
+    ...projectEntryFiles,
     "src/FormaRuntime.tsx": runtimeSource,
     ...(Object.keys(doc.images ?? {}).length
       ? {
@@ -674,6 +682,6 @@ export function reactProjectBase(
     "src/tokens.css": [...faces, tokens["src/tokens.css"] ?? ""].join("\n"),
     ...(includeDesign ? { "design.forma.json": nativeDocumentText(doc) } : {}),
     "README.md":
-      "# Forma React export\n\nRun `npm install` then `npm run dev`. Verify with `npm run build`.\n\nReusable component modules live in src/components for the components used in your file. Import a module and pass instanceId, variant, and optional text overrides keyed by template key. The generated pages use the same modules with their exact instance overrides.\n\nPlace your business handlers in src/business.ts. To update a design, ZIP the project source with forma-project.json (exclude dependencies, dist and .git). In Forma choose 文件菜单 → 更新已有 React 工程 and select that ZIP. The new archive preserves your entry point, configuration and custom files. A conflict in generated code blocks the merge and names the file.\n\nDesignPage accepts an optional `onAction(id, value)` callback for business integration. Native inputs, switches, checkboxes, sliders, steppers, segmented controls and progress semantics are implemented. Declared prototype flows include navigation, overlays, history, scrolling, conditions, variables and ordered actions. Wire business services and system sharing through the application.\n\nThe exporter writes fixed, intrinsic and fill sizes, text runs, horizontal wrapping, responsive grids, free-frame constraints, image crops and vector paths. Fixed-column grids can change column count and spacing at their configured container width. The project includes resources embedded in the source document and uses system fallbacks for unavailable fonts. The serialized design is included for reopening in Forma. Design-system exports include collections, modes, aliases, style definitions and bindings in design-system.json and design.forma.json, plus CSS and TypeScript tokens. Supported paint, numeric and typography bindings use CSS variables. String content, boolean visibility and native control geometry are resolved for the exported modes; those changes require re-export. Element mode overrides are emitted as scoped CSS custom properties.\n",
+      "# Forma React export\n\nRun `npm install` then `npm run dev`. Verify with `npm run build`.\n\nReusable component modules live in src/components for the components used in your file. Import a module and pass instanceId, variant, and optional text overrides keyed by template key. The generated pages use the same modules with their exact instance overrides.\n\nPlace your business handlers in src/business.ts. To update a design, ZIP the project source with forma-project.json (exclude dependencies, dist and .git). In Forma choose 文件菜单 → 更新已有 React 工程 and select that ZIP. The new archive preserves your entry point, configuration and custom files. A conflict in generated code blocks the merge and names the file.\n\nDesignPage accepts an optional `onAction(id, value)` callback for business integration. Native inputs, switches, checkboxes, sliders, steppers, segmented controls and progress semantics are implemented. Declared prototype flows include navigation, overlays, history, scrolling, conditions, variables and ordered actions. Wire business services and system sharing through the application.\n\nThe exporter writes fixed, intrinsic and fill sizes, text runs, horizontal wrapping, responsive grids, free-frame constraints, image crops and vector paths. Fixed-column grids can change column count and spacing at their configured container width. The project includes resources embedded in the source document and uses system fallbacks for unavailable fonts. To bring supported source edits back to the original design, open that file in Forma, choose 文件菜单 → 从 React 工程回写设计稿, select the edited source ZIP and review the changes. Keep design.forma.json and forma-project.json intact. The page node arrays are keyed by layer ID, prototype rules by trigger layer ID, and tokens by collection and mode. Design-system exports include collections, modes, aliases, style definitions and bindings in design-system.json and design.forma.json, plus CSS and TypeScript tokens. Supported paint, numeric and typography bindings use CSS variables. String content, boolean visibility and native control geometry are resolved for the exported modes; those changes require re-export. Element mode overrides are emitted as scoped CSS custom properties.\n",
   };
 }

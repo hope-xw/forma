@@ -723,6 +723,7 @@ export function PrototypePlayer({
           minHeight: 0,
           overflow: "hidden",
           transform: "scale(" + scale + ")",
+          willChange: scale === 1 ? "transform" : undefined,
           transformOrigin: "top left",
         }}
         onScrollCapture={(e) => {

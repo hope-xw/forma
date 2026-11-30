@@ -1,3 +1,4 @@
+import { NativeCheckbox, ViewportVisibility } from "../runtime/FormaRuntime";
 import { strokePaintLayers } from "../compiler/stroke-paints";
 import { exposeSurface, sampleGlass } from "../compiler/figma-glass";
 import { separateCapsuleFill } from "../compiler/capsule-fill";
@@ -26,8 +27,10 @@ import {
   ImagePaint,
   LayerText,
   separateImageOverlay,
+  stabilizeRoundFill,
   useContainerLayout,
   vectorPathProps,
+  vectorSurfaceStyle,
   VectorPaint,
 } from "../runtime/FormaRuntime";
 import { textParts } from "../domain/rich-text";
@@ -246,6 +249,7 @@ export const CanvasNode = memo(
           }
         : {}),
     };
+    stabilizeRoundFill(appliedStyle);
     return (
       <div
         ref={layout.ref}
@@ -256,6 +260,15 @@ export const CanvasNode = memo(
         className={`design-node ${selection.includes(node.id) ? "selected" : ""} ${node.type === "button" ? "design-button" : ""} ${isAiPreview ? "is-ai-preview" : ""}`}
         style={appliedStyle}
       >
+        <ViewportVisibility id={node.id} ranges={node.style.viewportRanges} />
+        {node.control?.nativeCheckbox && (
+          <NativeCheckbox
+            value={Boolean(node.control.value)}
+            accent={node.control.palette?.accent}
+            disabled={node.control.disabled}
+            label={node.control.label}
+          />
+        )}
         {isSlice && (
           <div
             aria-hidden="true"
@@ -310,7 +323,7 @@ export const CanvasNode = memo(
             overflow={vector.overflowVisible ? "visible" : undefined}
             aria-hidden="true"
             style={{
-              display: "block",
+              ...vectorSurfaceStyle(vector),
               pointerEvents: "none",
               visibility: editing === node.id ? "hidden" : undefined,
             }}

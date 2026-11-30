@@ -1,0 +1,1322 @@
+[
+  {
+    "id": "17b1d254-3d68-4f41-8bff-8752401574f7",
+    "page": "02  iPhone · 发现与设置",
+    "name": "手机 · 设置 · Light",
+    "doc": "mobile-studio",
+    "before": {
+      "canvas": {
+        "pixels": 329160,
+        "changed": 22,
+        "over16": 18,
+        "maximum": 19
+      },
+      "preview": {
+        "pixels": 329160,
+        "changed": 9,
+        "over16": 3,
+        "maximum": 45
+      }
+    },
+    "after": {
+      "canvas": {
+        "pixels": 329160,
+        "changed": 0,
+        "over16": 0,
+        "maximum": 0
+      },
+      "preview": {
+        "pixels": 329160,
+        "changed": 0,
+        "over16": 0,
+        "maximum": 0
+      }
+    },
+    "geometry": {
+      "canvasToReact": {
+        "layers": 59,
+        "movedParents": [],
+        "zChanges": [],
+        "siblingSequenceChanges": [],
+        "extra": [],
+        "maximumCssPx": 0,
+        "missing": [],
+        "boxes": [],
+        "lines": []
+      },
+      "previewToReact": {
+        "layers": 59,
+        "movedParents": [],
+        "zChanges": [],
+        "siblingSequenceChanges": [],
+        "extra": [],
+        "maximumCssPx": 0,
+        "missing": [],
+        "boxes": [],
+        "lines": []
+      }
+    },
+    "reactAcrossVersions": {
+      "pixels": 329160,
+      "changed": 141,
+      "over16": 0,
+      "maximum": 1
+    },
+    "width": 390,
+    "height": 844
+  },
+  {
+    "id": "2af89d1d-c8f4-44d3-81e4-76cfd259bd44",
+    "page": "01  iPad · 工作空间",
+    "name": "分栏导航 · Light",
+    "doc": "mobile-studio",
+    "before": {
+      "canvas": {
+        "pixels": 1009140,
+        "changed": 34700,
+        "over16": 9,
+        "maximum": 42
+      },
+      "preview": {
+        "pixels": 1009140,
+        "changed": 189686,
+        "over16": 18,
+        "maximum": 32
+      }
+    },
+    "after": {
+      "canvas": {
+        "pixels": 1009140,
+        "changed": 17,
+        "over16": 0,
+        "maximum": 2
+      },
+      "preview": {
+        "pixels": 1009140,
+        "changed": 0,
+        "over16": 0,
+        "maximum": 0
+      }
+    },
+    "geometry": {
+      "canvasToReact": {
+        "layers": 136,
+        "movedParents": [],
+        "zChanges": [],
+        "siblingSequenceChanges": [],
+        "extra": [],
+        "maximumCssPx": 0,
+        "missing": [],
+        "boxes": [],
+        "lines": []
+      },
+      "previewToReact": {
+        "layers": 136,
+        "movedParents": [],
+        "zChanges": [],
+        "siblingSequenceChanges": [],
+        "extra": [],
+        "maximumCssPx": 0,
+        "missing": [],
+        "boxes": [],
+        "lines": []
+      }
+    },
+    "reactAcrossVersions": {
+      "pixels": 1009140,
+      "changed": 3786,
+      "over16": 18,
+      "maximum": 40
+    },
+    "width": 1210,
+    "height": 834
+  },
+  {
+    "id": "3043708f-e647-48a1-b52d-0bd7daf226ab",
+    "page": "01  iPad · 工作空间",
+    "name": "协作分享 · Dark",
+    "doc": "mobile-studio",
+    "before": {
+      "canvas": {
+        "pixels": 1009140,
+        "changed": 107,
+        "over16": 4,
+        "maximum": 19
+      },
+      "preview": {
+        "pixels": 1009140,
+        "changed": 200,
+        "over16": 16,
+        "maximum": 20
+      }
+    },
+    "after": {
+      "canvas": {
+        "pixels": 1009140,
+        "changed": 2,
+        "over16": 0,
+        "maximum": 1
+      },
+      "preview": {
+        "pixels": 1009140,
+        "changed": 0,
+        "over16": 0,
+        "maximum": 0
+      }
+    },
+    "geometry": {
+      "canvasToReact": {
+        "layers": 74,
+        "movedParents": [],
+        "zChanges": [],
+        "siblingSequenceChanges": [],
+        "extra": [],
+        "maximumCssPx": 0,
+        "missing": [],
+        "boxes": [],
+        "lines": []
+      },
+      "previewToReact": {
+        "layers": 74,
+        "movedParents": [],
+        "zChanges": [],
+        "siblingSequenceChanges": [],
+        "extra": [],
+        "maximumCssPx": 0,
+        "missing": [],
+        "boxes": [],
+        "lines": []
+      }
+    },
+    "reactAcrossVersions": {
+      "pixels": 1009140,
+      "changed": 204,
+      "over16": 8,
+      "maximum": 19
+    },
+    "width": 1210,
+    "height": 834
+  },
+  {
+    "id": "5e8b5438-0587-463c-a0d6-cd0599bacde8",
+    "page": "01  iPad · 工作空间",
+    "name": "文件浏览与长按 · Light",
+    "doc": "mobile-studio",
+    "before": {
+      "canvas": {
+        "pixels": 1009140,
+        "changed": 80,
+        "over16": 0,
+        "maximum": 5
+      },
+      "preview": {
+        "pixels": 1009140,
+        "changed": 147,
+        "over16": 0,
+        "maximum": 5
+      }
+    },
+    "after": {
+      "canvas": {
+        "pixels": 1009140,
+        "changed": 29,
+        "over16": 0,
+        "maximum": 5
+      },
+      "preview": {
+        "pixels": 1009140,
+        "changed": 0,
+        "over16": 0,
+        "maximum": 0
+      }
+    },
+    "geometry": {
+      "canvasToReact": {
+        "layers": 68,
+        "movedParents": [],
+        "zChanges": [],
+        "siblingSequenceChanges": [],
+        "extra": [],
+        "maximumCssPx": 0,
+        "missing": [],
+        "boxes": [],
+        "lines": []
+      },
+      "previewToReact": {
+        "layers": 68,
+        "movedParents": [],
+        "zChanges": [],
+        "siblingSequenceChanges": [],
+        "extra": [],
+        "maximumCssPx": 0,
+        "missing": [],
+        "boxes": [],
+        "lines": []
+      }
+    },
+    "reactAcrossVersions": {
+      "pixels": 1009140,
+      "changed": 4,
+      "over16": 0,
+      "maximum": 5
+    },
+    "width": 1210,
+    "height": 834
+  },
+  {
+    "id": "656bd4d2-13d7-4a00-bab0-81c16c5f8acb",
+    "page": "02  iPhone · 发现与设置",
+    "name": "手机 · 内容发现 · Dark",
+    "doc": "mobile-studio",
+    "before": {
+      "canvas": {
+        "pixels": 329160,
+        "changed": 848,
+        "over16": 18,
+        "maximum": 20
+      },
+      "preview": {
+        "pixels": 329160,
+        "changed": 802,
+        "over16": 0,
+        "maximum": 6
+      }
+    },
+    "after": {
+      "canvas": {
+        "pixels": 329160,
+        "changed": 611,
+        "over16": 0,
+        "maximum": 1
+      },
+      "preview": {
+        "pixels": 329160,
+        "changed": 592,
+        "over16": 0,
+        "maximum": 1
+      }
+    },
+    "geometry": {
+      "canvasToReact": {
+        "layers": 47,
+        "movedParents": [],
+        "zChanges": [],
+        "siblingSequenceChanges": [],
+        "extra": [],
+        "maximumCssPx": 0,
+        "missing": [],
+        "boxes": [],
+        "lines": []
+      },
+      "previewToReact": {
+        "layers": 47,
+        "movedParents": [],
+        "zChanges": [],
+        "siblingSequenceChanges": [],
+        "extra": [],
+        "maximumCssPx": 0,
+        "missing": [],
+        "boxes": [],
+        "lines": []
+      }
+    },
+    "reactAcrossVersions": {
+      "pixels": 329160,
+      "changed": 232,
+      "over16": 0,
+      "maximum": 1
+    },
+    "width": 390,
+    "height": 844
+  },
+  {
+    "id": "6d8bd64c-b80b-41a2-9663-f9cd6414fc68",
+    "page": "03  Soundspace · 音乐",
+    "name": "平板 · 声场音乐工作台",
+    "doc": "mobile-studio",
+    "before": {
+      "canvas": {
+        "pixels": 1474560,
+        "changed": 82569,
+        "over16": 1,
+        "maximum": 17
+      },
+      "preview": {
+        "pixels": 1474560,
+        "changed": 84178,
+        "over16": 4,
+        "maximum": 18
+      }
+    },
+    "after": {
+      "canvas": {
+        "pixels": 1474560,
+        "changed": 41464,
+        "over16": 0,
+        "maximum": 2
+      },
+      "preview": {
+        "pixels": 1474560,
+        "changed": 41465,
+        "over16": 0,
+        "maximum": 2
+      }
+    },
+    "geometry": {
+      "canvasToReact": {
+        "layers": 311,
+        "movedParents": [],
+        "zChanges": [],
+        "siblingSequenceChanges": [],
+        "extra": [],
+        "maximumCssPx": 0,
+        "missing": [],
+        "boxes": [],
+        "lines": []
+      },
+      "previewToReact": {
+        "layers": 311,
+        "movedParents": [],
+        "zChanges": [],
+        "siblingSequenceChanges": [],
+        "extra": [],
+        "maximumCssPx": 0,
+        "missing": [],
+        "boxes": [],
+        "lines": []
+      }
+    },
+    "reactAcrossVersions": {
+      "pixels": 1474560,
+      "changed": 320,
+      "over16": 0,
+      "maximum": 16
+    },
+    "width": 1440,
+    "height": 1024
+  },
+  {
+    "id": "77f272c8-b198-4143-922d-44014c89e546",
+    "page": "03  Soundspace · 音乐",
+    "name": "平板 · 声场音乐工作台",
+    "doc": "mobile-studio",
+    "before": {
+      "canvas": {
+        "pixels": 1474560,
+        "changed": 81322,
+        "over16": 1,
+        "maximum": 17
+      },
+      "preview": {
+        "pixels": 1474560,
+        "changed": 82205,
+        "over16": 1,
+        "maximum": 17
+      }
+    },
+    "after": {
+      "canvas": {
+        "pixels": 1474560,
+        "changed": 39821,
+        "over16": 0,
+        "maximum": 2
+      },
+      "preview": {
+        "pixels": 1474560,
+        "changed": 39821,
+        "over16": 0,
+        "maximum": 2
+      }
+    },
+    "geometry": {
+      "canvasToReact": {
+        "layers": 311,
+        "movedParents": [],
+        "zChanges": [],
+        "siblingSequenceChanges": [],
+        "extra": [],
+        "maximumCssPx": 0,
+        "missing": [],
+        "boxes": [],
+        "lines": []
+      },
+      "previewToReact": {
+        "layers": 311,
+        "movedParents": [],
+        "zChanges": [],
+        "siblingSequenceChanges": [],
+        "extra": [],
+        "maximumCssPx": 0,
+        "missing": [],
+        "boxes": [],
+        "lines": []
+      }
+    },
+    "reactAcrossVersions": {
+      "pixels": 1474560,
+      "changed": 255,
+      "over16": 1,
+      "maximum": 17
+    },
+    "width": 1440,
+    "height": 1024
+  },
+  {
+    "id": "95a3e457-95f8-4b1f-ae35-1447db6c4215",
+    "page": "02  iPhone · 发现与设置",
+    "name": "手机 · 内容发现 · Dark / 分享面板",
+    "doc": "mobile-studio",
+    "before": {
+      "canvas": {
+        "pixels": 329160,
+        "changed": 233,
+        "over16": 18,
+        "maximum": 20
+      },
+      "preview": {
+        "pixels": 329160,
+        "changed": 265,
+        "over16": 0,
+        "maximum": 6
+      }
+    },
+    "after": {
+      "canvas": {
+        "pixels": 329160,
+        "changed": 19,
+        "over16": 0,
+        "maximum": 1
+      },
+      "preview": {
+        "pixels": 329160,
+        "changed": 58,
+        "over16": 0,
+        "maximum": 1
+      }
+    },
+    "geometry": {
+      "canvasToReact": {
+        "layers": 66,
+        "movedParents": [],
+        "zChanges": [],
+        "siblingSequenceChanges": [],
+        "extra": [],
+        "maximumCssPx": 0,
+        "missing": [],
+        "boxes": [],
+        "lines": []
+      },
+      "previewToReact": {
+        "layers": 66,
+        "movedParents": [],
+        "zChanges": [],
+        "siblingSequenceChanges": [],
+        "extra": [],
+        "maximumCssPx": 0,
+        "missing": [],
+        "boxes": [],
+        "lines": []
+      }
+    },
+    "reactAcrossVersions": {
+      "pixels": 329160,
+      "changed": 236,
+      "over16": 0,
+      "maximum": 12
+    },
+    "width": 390,
+    "height": 844
+  },
+  {
+    "id": "atlas-note-root",
+    "page": "04  Field Atlas · 野径图志",
+    "name": "iPhone · 路线手记",
+    "doc": "mobile-studio",
+    "before": {
+      "canvas": {
+        "pixels": 329160,
+        "changed": 0,
+        "over16": 0,
+        "maximum": 0
+      },
+      "preview": {
+        "pixels": 329160,
+        "changed": 1,
+        "over16": 0,
+        "maximum": 10
+      }
+    },
+    "after": {
+      "canvas": {
+        "pixels": 329160,
+        "changed": 2164,
+        "over16": 0,
+        "maximum": 15
+      },
+      "preview": {
+        "pixels": 329160,
+        "changed": 1,
+        "over16": 0,
+        "maximum": 10
+      }
+    },
+    "geometry": {
+      "canvasToReact": {
+        "layers": 60,
+        "movedParents": [],
+        "zChanges": [],
+        "siblingSequenceChanges": [],
+        "extra": [],
+        "maximumCssPx": 0,
+        "missing": [],
+        "boxes": [],
+        "lines": []
+      },
+      "previewToReact": {
+        "layers": 60,
+        "movedParents": [],
+        "zChanges": [],
+        "siblingSequenceChanges": [],
+        "extra": [],
+        "maximumCssPx": 0,
+        "missing": [],
+        "boxes": [],
+        "lines": []
+      }
+    },
+    "reactAcrossVersions": {
+      "pixels": 329160,
+      "changed": 9625,
+      "over16": 9,
+      "maximum": 20
+    },
+    "width": 390,
+    "height": 844
+  },
+  {
+    "id": "atlas-phone-root",
+    "page": "04  Field Atlas · 野径图志",
+    "name": "iPhone · 雾岭环线",
+    "doc": "mobile-studio",
+    "before": {
+      "canvas": {
+        "pixels": 329160,
+        "changed": 234,
+        "over16": 1,
+        "maximum": 50
+      },
+      "preview": {
+        "pixels": 329160,
+        "changed": 14,
+        "over16": 1,
+        "maximum": 50
+      }
+    },
+    "after": {
+      "canvas": {
+        "pixels": 329160,
+        "changed": 2250,
+        "over16": 0,
+        "maximum": 9
+      },
+      "preview": {
+        "pixels": 329160,
+        "changed": 70,
+        "over16": 0,
+        "maximum": 9
+      }
+    },
+    "geometry": {
+      "canvasToReact": {
+        "layers": 85,
+        "movedParents": [],
+        "zChanges": [],
+        "siblingSequenceChanges": [],
+        "extra": [],
+        "maximumCssPx": 0,
+        "missing": [],
+        "boxes": [],
+        "lines": []
+      },
+      "previewToReact": {
+        "layers": 85,
+        "movedParents": [],
+        "zChanges": [],
+        "siblingSequenceChanges": [],
+        "extra": [],
+        "maximumCssPx": 0,
+        "missing": [],
+        "boxes": [],
+        "lines": []
+      }
+    },
+    "reactAcrossVersions": {
+      "pixels": 329160,
+      "changed": 11612,
+      "over16": 0,
+      "maximum": 16
+    },
+    "width": 390,
+    "height": 844
+  },
+  {
+    "id": "atlas-sheet-root",
+    "page": "04  Field Atlas · 野径图志",
+    "name": "路线分享 · 浮层",
+    "doc": "mobile-studio",
+    "before": {
+      "canvas": {
+        "pixels": 85608,
+        "changed": 0,
+        "over16": 0,
+        "maximum": 0
+      },
+      "preview": {
+        "pixels": 85608,
+        "changed": 0,
+        "over16": 0,
+        "maximum": 0
+      }
+    },
+    "after": {
+      "canvas": {
+        "pixels": 85608,
+        "changed": 1074,
+        "over16": 0,
+        "maximum": 1
+      },
+      "preview": {
+        "pixels": 85608,
+        "changed": 0,
+        "over16": 0,
+        "maximum": 0
+      }
+    },
+    "geometry": {
+      "canvasToReact": {
+        "layers": 14,
+        "movedParents": [],
+        "zChanges": [],
+        "siblingSequenceChanges": [],
+        "extra": [],
+        "maximumCssPx": 0,
+        "missing": [],
+        "boxes": [],
+        "lines": []
+      },
+      "previewToReact": {
+        "layers": 14,
+        "movedParents": [],
+        "zChanges": [],
+        "siblingSequenceChanges": [],
+        "extra": [],
+        "maximumCssPx": 0,
+        "missing": [],
+        "boxes": [],
+        "lines": []
+      }
+    },
+    "reactAcrossVersions": {
+      "pixels": 85608,
+      "changed": 1152,
+      "over16": 0,
+      "maximum": 1
+    },
+    "width": 348,
+    "height": 246
+  },
+  {
+    "id": "atlas-tablet-root",
+    "page": "04  Field Atlas · 野径图志",
+    "name": "iPad · 雾岭路线规划",
+    "doc": "mobile-studio",
+    "before": {
+      "canvas": {
+        "pixels": 967600,
+        "changed": 102,
+        "over16": 1,
+        "maximum": 57
+      },
+      "preview": {
+        "pixels": 967600,
+        "changed": 35,
+        "over16": 0,
+        "maximum": 16
+      }
+    },
+    "after": {
+      "canvas": {
+        "pixels": 967600,
+        "changed": 2270,
+        "over16": 0,
+        "maximum": 15
+      },
+      "preview": {
+        "pixels": 967600,
+        "changed": 52,
+        "over16": 0,
+        "maximum": 1
+      }
+    },
+    "geometry": {
+      "canvasToReact": {
+        "layers": 100,
+        "movedParents": [],
+        "zChanges": [],
+        "siblingSequenceChanges": [],
+        "extra": [],
+        "maximumCssPx": 0,
+        "missing": [],
+        "boxes": [],
+        "lines": []
+      },
+      "previewToReact": {
+        "layers": 100,
+        "movedParents": [],
+        "zChanges": [],
+        "siblingSequenceChanges": [],
+        "extra": [],
+        "maximumCssPx": 0,
+        "missing": [],
+        "boxes": [],
+        "lines": []
+      }
+    },
+    "reactAcrossVersions": {
+      "pixels": 967600,
+      "changed": 28559,
+      "over16": 16,
+      "maximum": 57
+    },
+    "width": 1180,
+    "height": 820
+  },
+  {
+    "id": "e3d36fb4-dda1-4ead-b985-f21f0521b013",
+    "page": "02  iPhone · 发现与设置",
+    "name": "手机 · 设置 · Light / 操作菜单",
+    "doc": "mobile-studio",
+    "before": {
+      "canvas": {
+        "pixels": 329160,
+        "changed": 24,
+        "over16": 18,
+        "maximum": 19
+      },
+      "preview": {
+        "pixels": 329160,
+        "changed": 22,
+        "over16": 0,
+        "maximum": 1
+      }
+    },
+    "after": {
+      "canvas": {
+        "pixels": 329160,
+        "changed": 19,
+        "over16": 0,
+        "maximum": 1
+      },
+      "preview": {
+        "pixels": 329160,
+        "changed": 0,
+        "over16": 0,
+        "maximum": 0
+      }
+    },
+    "geometry": {
+      "canvasToReact": {
+        "layers": 70,
+        "movedParents": [],
+        "zChanges": [],
+        "siblingSequenceChanges": [],
+        "extra": [],
+        "maximumCssPx": 0,
+        "missing": [],
+        "boxes": [],
+        "lines": []
+      },
+      "previewToReact": {
+        "layers": 70,
+        "movedParents": [],
+        "zChanges": [],
+        "siblingSequenceChanges": [],
+        "extra": [],
+        "maximumCssPx": 0,
+        "missing": [],
+        "boxes": [],
+        "lines": []
+      }
+    },
+    "reactAcrossVersions": {
+      "pixels": 329160,
+      "changed": 135,
+      "over16": 0,
+      "maximum": 1
+    },
+    "width": 390,
+    "height": 844
+  },
+  {
+    "id": "e863a26f-7063-424d-8ca5-a2de05846262",
+    "page": "01  iPad · 工作空间",
+    "name": "协作分享 · Light",
+    "doc": "mobile-studio",
+    "before": {
+      "canvas": {
+        "pixels": 1009140,
+        "changed": 89,
+        "over16": 4,
+        "maximum": 23
+      },
+      "preview": {
+        "pixels": 1009140,
+        "changed": 203,
+        "over16": 27,
+        "maximum": 24
+      }
+    },
+    "after": {
+      "canvas": {
+        "pixels": 1009140,
+        "changed": 11,
+        "over16": 0,
+        "maximum": 1
+      },
+      "preview": {
+        "pixels": 1009140,
+        "changed": 0,
+        "over16": 0,
+        "maximum": 0
+      }
+    },
+    "geometry": {
+      "canvasToReact": {
+        "layers": 74,
+        "movedParents": [],
+        "zChanges": [],
+        "siblingSequenceChanges": [],
+        "extra": [],
+        "maximumCssPx": 0,
+        "missing": [],
+        "boxes": [],
+        "lines": []
+      },
+      "previewToReact": {
+        "layers": 74,
+        "movedParents": [],
+        "zChanges": [],
+        "siblingSequenceChanges": [],
+        "extra": [],
+        "maximumCssPx": 0,
+        "missing": [],
+        "boxes": [],
+        "lines": []
+      }
+    },
+    "reactAcrossVersions": {
+      "pixels": 1009140,
+      "changed": 95,
+      "over16": 12,
+      "maximum": 23
+    },
+    "width": 1210,
+    "height": 834
+  },
+  {
+    "id": "fb60e9db-72ea-4d32-8215-4f8a7269b9bd",
+    "page": "01  iPad · 工作空间",
+    "name": "上下文菜单 · Light",
+    "doc": "mobile-studio",
+    "before": {
+      "canvas": {
+        "pixels": 1009140,
+        "changed": 176,
+        "over16": 0,
+        "maximum": 4
+      },
+      "preview": {
+        "pixels": 1009140,
+        "changed": 348,
+        "over16": 0,
+        "maximum": 11
+      }
+    },
+    "after": {
+      "canvas": {
+        "pixels": 1009140,
+        "changed": 8,
+        "over16": 0,
+        "maximum": 1
+      },
+      "preview": {
+        "pixels": 1009140,
+        "changed": 0,
+        "over16": 0,
+        "maximum": 0
+      }
+    },
+    "geometry": {
+      "canvasToReact": {
+        "layers": 38,
+        "movedParents": [],
+        "zChanges": [],
+        "siblingSequenceChanges": [],
+        "extra": [],
+        "maximumCssPx": 0,
+        "missing": [],
+        "boxes": [],
+        "lines": []
+      },
+      "previewToReact": {
+        "layers": 38,
+        "movedParents": [],
+        "zChanges": [],
+        "siblingSequenceChanges": [],
+        "extra": [],
+        "maximumCssPx": 0,
+        "missing": [],
+        "boxes": [],
+        "lines": []
+      }
+    },
+    "reactAcrossVersions": {
+      "pixels": 1009140,
+      "changed": 88,
+      "over16": 0,
+      "maximum": 1
+    },
+    "width": 1210,
+    "height": 834
+  },
+  {
+    "id": "mkt-desktop",
+    "page": "01  营销官网 · Marketing Landing",
+    "name": "Aura Studio · 营销官网 (Desktop)",
+    "doc": "aura-showcase",
+    "before": {
+      "canvas": {
+        "pixels": 3052800,
+        "changed": 121316,
+        "over16": 0,
+        "maximum": 16
+      },
+      "preview": {
+        "pixels": 3052800,
+        "changed": 197504,
+        "over16": 0,
+        "maximum": 8
+      }
+    },
+    "after": {
+      "canvas": {
+        "pixels": 3052800,
+        "changed": 923,
+        "over16": 0,
+        "maximum": 16
+      },
+      "preview": {
+        "pixels": 3052800,
+        "changed": 0,
+        "over16": 0,
+        "maximum": 0
+      }
+    },
+    "geometry": {
+      "canvasToReact": {
+        "layers": 107,
+        "movedParents": [],
+        "zChanges": [],
+        "siblingSequenceChanges": [],
+        "extra": [],
+        "maximumCssPx": 0,
+        "missing": [],
+        "boxes": [],
+        "lines": []
+      },
+      "previewToReact": {
+        "layers": 107,
+        "movedParents": [],
+        "zChanges": [],
+        "siblingSequenceChanges": [],
+        "extra": [],
+        "maximumCssPx": 0,
+        "missing": [],
+        "boxes": [],
+        "lines": []
+      }
+    },
+    "reactAcrossVersions": {
+      "pixels": 3052800,
+      "changed": 2875,
+      "over16": 0,
+      "maximum": 1
+    },
+    "width": 1440,
+    "height": 2120
+  },
+  {
+    "id": "mkt-mobile",
+    "page": "01  营销官网 · Marketing Landing",
+    "name": "Aura Studio · 移动 H5 官网 (390)",
+    "doc": "aura-showcase",
+    "before": {
+      "canvas": {
+        "pixels": 382200,
+        "changed": 1196,
+        "over16": 0,
+        "maximum": 4
+      },
+      "preview": {
+        "pixels": 382200,
+        "changed": 7039,
+        "over16": 0,
+        "maximum": 1
+      }
+    },
+    "after": {
+      "canvas": {
+        "pixels": 382200,
+        "changed": 0,
+        "over16": 0,
+        "maximum": 0
+      },
+      "preview": {
+        "pixels": 382200,
+        "changed": 0,
+        "over16": 0,
+        "maximum": 0
+      }
+    },
+    "geometry": {
+      "canvasToReact": {
+        "layers": 18,
+        "movedParents": [],
+        "zChanges": [],
+        "siblingSequenceChanges": [],
+        "extra": [],
+        "maximumCssPx": 0,
+        "missing": [],
+        "boxes": [],
+        "lines": []
+      },
+      "previewToReact": {
+        "layers": 18,
+        "movedParents": [],
+        "zChanges": [],
+        "siblingSequenceChanges": [],
+        "extra": [],
+        "maximumCssPx": 0,
+        "missing": [],
+        "boxes": [],
+        "lines": []
+      }
+    },
+    "reactAcrossVersions": {
+      "pixels": 382200,
+      "changed": 160,
+      "over16": 0,
+      "maximum": 1
+    },
+    "width": 390,
+    "height": 980
+  },
+  {
+    "id": "sheet-c03ed0aa-dbee-40a5-8e55-1fd61bc77854",
+    "page": "01  iPad · 工作空间",
+    "name": "共享 · 浮层",
+    "doc": "mobile-studio",
+    "before": {
+      "canvas": {
+        "pixels": 293460,
+        "changed": 184,
+        "over16": 13,
+        "maximum": 31
+      },
+      "preview": {
+        "pixels": 293460,
+        "changed": 199,
+        "over16": 18,
+        "maximum": 24
+      }
+    },
+    "after": {
+      "canvas": {
+        "pixels": 293460,
+        "changed": 32,
+        "over16": 0,
+        "maximum": 14
+      },
+      "preview": {
+        "pixels": 293460,
+        "changed": 0,
+        "over16": 0,
+        "maximum": 0
+      }
+    },
+    "geometry": {
+      "canvasToReact": {
+        "layers": 62,
+        "movedParents": [],
+        "zChanges": [],
+        "siblingSequenceChanges": [],
+        "extra": [],
+        "maximumCssPx": 0,
+        "missing": [],
+        "boxes": [],
+        "lines": []
+      },
+      "previewToReact": {
+        "layers": 62,
+        "movedParents": [],
+        "zChanges": [],
+        "siblingSequenceChanges": [],
+        "extra": [],
+        "maximumCssPx": 0,
+        "missing": [],
+        "boxes": [],
+        "lines": []
+      }
+    },
+    "reactAcrossVersions": {
+      "pixels": 293460,
+      "changed": 779,
+      "over16": 8,
+      "maximum": 23
+    },
+    "width": 402,
+    "height": 730
+  },
+  {
+    "id": "ws-deploy-modal",
+    "page": "02  产品工作台 · SaaS Analytics",
+    "name": "新建部署任务 · 浮层",
+    "doc": "aura-showcase",
+    "before": {
+      "canvas": {
+        "pixels": 180400,
+        "changed": 1253,
+        "over16": 0,
+        "maximum": 10
+      },
+      "preview": {
+        "pixels": 180400,
+        "changed": 4676,
+        "over16": 0,
+        "maximum": 9
+      }
+    },
+    "after": {
+      "canvas": {
+        "pixels": 180400,
+        "changed": 1250,
+        "over16": 0,
+        "maximum": 9
+      },
+      "preview": {
+        "pixels": 180400,
+        "changed": 834,
+        "over16": 0,
+        "maximum": 9
+      }
+    },
+    "geometry": {
+      "canvasToReact": {
+        "layers": 12,
+        "movedParents": [],
+        "zChanges": [],
+        "siblingSequenceChanges": [],
+        "extra": [],
+        "maximumCssPx": 0,
+        "missing": [],
+        "boxes": [],
+        "lines": []
+      },
+      "previewToReact": {
+        "layers": 12,
+        "movedParents": [],
+        "zChanges": [],
+        "siblingSequenceChanges": [],
+        "extra": [],
+        "maximumCssPx": 0,
+        "missing": [],
+        "boxes": [],
+        "lines": []
+      }
+    },
+    "reactAcrossVersions": {
+      "pixels": 180400,
+      "changed": 73,
+      "over16": 0,
+      "maximum": 1
+    },
+    "width": 440,
+    "height": 410
+  },
+  {
+    "id": "ws-desktop",
+    "page": "02  产品工作台 · SaaS Analytics",
+    "name": "Aura Analytics · 产品工作台 (1440×900)",
+    "doc": "aura-showcase",
+    "before": {
+      "canvas": {
+        "pixels": 1296000,
+        "changed": 1901,
+        "over16": 2,
+        "maximum": 17
+      },
+      "preview": {
+        "pixels": 1296000,
+        "changed": 882,
+        "over16": 0,
+        "maximum": 7
+      }
+    },
+    "after": {
+      "canvas": {
+        "pixels": 1296000,
+        "changed": 1641,
+        "over16": 0,
+        "maximum": 16
+      },
+      "preview": {
+        "pixels": 1296000,
+        "changed": 337,
+        "over16": 0,
+        "maximum": 3
+      }
+    },
+    "geometry": {
+      "canvasToReact": {
+        "layers": 116,
+        "movedParents": [],
+        "zChanges": [],
+        "siblingSequenceChanges": [],
+        "extra": [],
+        "maximumCssPx": 0,
+        "missing": [],
+        "boxes": [],
+        "lines": []
+      },
+      "previewToReact": {
+        "layers": 116,
+        "movedParents": [],
+        "zChanges": [],
+        "siblingSequenceChanges": [],
+        "extra": [],
+        "maximumCssPx": 0,
+        "missing": [],
+        "boxes": [],
+        "lines": []
+      }
+    },
+    "reactAcrossVersions": {
+      "pixels": 1296000,
+      "changed": 82,
+      "over16": 0,
+      "maximum": 3
+    },
+    "width": 1440,
+    "height": 900
+  }
+]

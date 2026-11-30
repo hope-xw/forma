@@ -1,0 +1,663 @@
+{
+  "before": [
+    {
+      "iteration": 0,
+      "context": "full preceding board sequence",
+      "width": 1180,
+      "height": 820,
+      "changed": 0,
+      "over16": 0,
+      "max": 0,
+      "witnesses": []
+    },
+    {
+      "iteration": 1,
+      "context": "preceding board",
+      "width": 1180,
+      "height": 820,
+      "changed": 0,
+      "over16": 0,
+      "max": 0,
+      "witnesses": []
+    },
+    {
+      "iteration": 2,
+      "context": "cold",
+      "width": 1180,
+      "height": 820,
+      "changed": 0,
+      "over16": 0,
+      "max": 0,
+      "witnesses": []
+    },
+    {
+      "iteration": 3,
+      "context": "cold",
+      "width": 1180,
+      "height": 820,
+      "changed": 0,
+      "over16": 0,
+      "max": 0,
+      "witnesses": []
+    },
+    {
+      "iteration": 4,
+      "context": "full preceding board sequence",
+      "width": 1180,
+      "height": 820,
+      "changed": 0,
+      "over16": 0,
+      "max": 0,
+      "witnesses": []
+    },
+    {
+      "iteration": 5,
+      "context": "preceding board",
+      "width": 1180,
+      "height": 820,
+      "changed": 0,
+      "over16": 0,
+      "max": 0,
+      "witnesses": []
+    },
+    {
+      "iteration": 6,
+      "context": "cold",
+      "width": 1180,
+      "height": 820,
+      "changed": 0,
+      "over16": 0,
+      "max": 0,
+      "witnesses": []
+    },
+    {
+      "iteration": 7,
+      "context": "cold",
+      "width": 1180,
+      "height": 820,
+      "changed": 0,
+      "over16": 0,
+      "max": 0,
+      "witnesses": []
+    },
+    {
+      "iteration": 8,
+      "context": "full preceding board sequence",
+      "width": 1180,
+      "height": 820,
+      "changed": 0,
+      "over16": 0,
+      "max": 0,
+      "witnesses": []
+    },
+    {
+      "iteration": 9,
+      "context": "preceding board",
+      "width": 1180,
+      "height": 820,
+      "changed": 0,
+      "over16": 0,
+      "max": 0,
+      "witnesses": []
+    },
+    {
+      "iteration": 10,
+      "context": "cold",
+      "width": 1180,
+      "height": 820,
+      "changed": 0,
+      "over16": 0,
+      "max": 0,
+      "witnesses": []
+    },
+    {
+      "iteration": 11,
+      "context": "cold",
+      "width": 1180,
+      "height": 820,
+      "changed": 0,
+      "over16": 0,
+      "max": 0,
+      "witnesses": []
+    },
+    {
+      "iteration": 12,
+      "context": "full preceding board sequence",
+      "width": 1180,
+      "height": 820,
+      "changed": 0,
+      "over16": 0,
+      "max": 0,
+      "witnesses": []
+    },
+    {
+      "iteration": 13,
+      "context": "preceding board",
+      "width": 1180,
+      "height": 820,
+      "changed": 0,
+      "over16": 0,
+      "max": 0,
+      "witnesses": []
+    },
+    {
+      "iteration": 14,
+      "context": "cold",
+      "width": 1180,
+      "height": 820,
+      "changed": 0,
+      "over16": 0,
+      "max": 0,
+      "witnesses": []
+    },
+    {
+      "iteration": 15,
+      "context": "cold",
+      "width": 1180,
+      "height": 820,
+      "changed": 0,
+      "over16": 0,
+      "max": 0,
+      "witnesses": []
+    },
+    {
+      "iteration": 16,
+      "context": "full preceding board sequence",
+      "width": 1180,
+      "height": 820,
+      "changed": 0,
+      "over16": 0,
+      "max": 0,
+      "witnesses": []
+    },
+    {
+      "iteration": 17,
+      "context": "preceding board",
+      "width": 1180,
+      "height": 820,
+      "changed": 0,
+      "over16": 0,
+      "max": 0,
+      "witnesses": []
+    },
+    {
+      "iteration": 18,
+      "context": "cold",
+      "width": 1180,
+      "height": 820,
+      "changed": 0,
+      "over16": 0,
+      "max": 0,
+      "witnesses": []
+    },
+    {
+      "iteration": 19,
+      "context": "cold",
+      "width": 1180,
+      "height": 820,
+      "changed": 0,
+      "over16": 0,
+      "max": 0,
+      "witnesses": []
+    },
+    {
+      "iteration": 20,
+      "context": "full preceding board sequence",
+      "width": 1180,
+      "height": 820,
+      "changed": 0,
+      "over16": 0,
+      "max": 0,
+      "witnesses": []
+    },
+    {
+      "iteration": 21,
+      "context": "preceding board",
+      "width": 1180,
+      "height": 820,
+      "changed": 0,
+      "over16": 0,
+      "max": 0,
+      "witnesses": []
+    },
+    {
+      "iteration": 22,
+      "context": "cold",
+      "width": 1180,
+      "height": 820,
+      "changed": 0,
+      "over16": 0,
+      "max": 0,
+      "witnesses": []
+    },
+    {
+      "iteration": 23,
+      "context": "cold",
+      "width": 1180,
+      "height": 820,
+      "changed": 0,
+      "over16": 0,
+      "max": 0,
+      "witnesses": []
+    },
+    {
+      "iteration": 24,
+      "context": "full preceding board sequence",
+      "width": 1180,
+      "height": 820,
+      "changed": 0,
+      "over16": 0,
+      "max": 0,
+      "witnesses": []
+    },
+    {
+      "iteration": 25,
+      "context": "preceding board",
+      "width": 1180,
+      "height": 820,
+      "changed": 0,
+      "over16": 0,
+      "max": 0,
+      "witnesses": []
+    },
+    {
+      "iteration": 26,
+      "context": "cold",
+      "width": 1180,
+      "height": 820,
+      "changed": 0,
+      "over16": 0,
+      "max": 0,
+      "witnesses": []
+    },
+    {
+      "iteration": 27,
+      "context": "cold",
+      "width": 1180,
+      "height": 820,
+      "changed": 0,
+      "over16": 0,
+      "max": 0,
+      "witnesses": []
+    },
+    {
+      "iteration": 28,
+      "context": "full preceding board sequence",
+      "width": 1180,
+      "height": 820,
+      "changed": 1,
+      "over16": 1,
+      "max": 20,
+      "witnesses": [
+        {
+          "x": 433,
+          "y": 508,
+          "left": [
+            232,
+            236,
+            216,
+            255
+          ],
+          "right": [
+            212,
+            222,
+            197,
+            255
+          ]
+        }
+      ]
+    },
+    {
+      "iteration": 29,
+      "context": "preceding board",
+      "width": 1180,
+      "height": 820,
+      "changed": 0,
+      "over16": 0,
+      "max": 0,
+      "witnesses": []
+    },
+    {
+      "iteration": 30,
+      "context": "cold",
+      "width": 1180,
+      "height": 820,
+      "changed": 0,
+      "over16": 0,
+      "max": 0,
+      "witnesses": []
+    },
+    {
+      "iteration": 31,
+      "context": "cold",
+      "width": 1180,
+      "height": 820,
+      "changed": 0,
+      "over16": 0,
+      "max": 0,
+      "witnesses": []
+    }
+  ],
+  "after": [
+    {
+      "iteration": 0,
+      "context": "full preceding board sequence",
+      "width": 1180,
+      "height": 820,
+      "changed": 0,
+      "over16": 0,
+      "max": 0,
+      "witnesses": []
+    },
+    {
+      "iteration": 1,
+      "context": "preceding board",
+      "width": 1180,
+      "height": 820,
+      "changed": 0,
+      "over16": 0,
+      "max": 0,
+      "witnesses": []
+    },
+    {
+      "iteration": 2,
+      "context": "cold",
+      "width": 1180,
+      "height": 820,
+      "changed": 0,
+      "over16": 0,
+      "max": 0,
+      "witnesses": []
+    },
+    {
+      "iteration": 3,
+      "context": "cold",
+      "width": 1180,
+      "height": 820,
+      "changed": 0,
+      "over16": 0,
+      "max": 0,
+      "witnesses": []
+    },
+    {
+      "iteration": 4,
+      "context": "full preceding board sequence",
+      "width": 1180,
+      "height": 820,
+      "changed": 1,
+      "over16": 0,
+      "max": 15,
+      "witnesses": []
+    },
+    {
+      "iteration": 5,
+      "context": "preceding board",
+      "width": 1180,
+      "height": 820,
+      "changed": 0,
+      "over16": 0,
+      "max": 0,
+      "witnesses": []
+    },
+    {
+      "iteration": 6,
+      "context": "cold",
+      "width": 1180,
+      "height": 820,
+      "changed": 0,
+      "over16": 0,
+      "max": 0,
+      "witnesses": []
+    },
+    {
+      "iteration": 7,
+      "context": "cold",
+      "width": 1180,
+      "height": 820,
+      "changed": 0,
+      "over16": 0,
+      "max": 0,
+      "witnesses": []
+    },
+    {
+      "iteration": 8,
+      "context": "full preceding board sequence",
+      "width": 1180,
+      "height": 820,
+      "changed": 0,
+      "over16": 0,
+      "max": 0,
+      "witnesses": []
+    },
+    {
+      "iteration": 9,
+      "context": "preceding board",
+      "width": 1180,
+      "height": 820,
+      "changed": 0,
+      "over16": 0,
+      "max": 0,
+      "witnesses": []
+    },
+    {
+      "iteration": 10,
+      "context": "cold",
+      "width": 1180,
+      "height": 820,
+      "changed": 0,
+      "over16": 0,
+      "max": 0,
+      "witnesses": []
+    },
+    {
+      "iteration": 11,
+      "context": "cold",
+      "width": 1180,
+      "height": 820,
+      "changed": 0,
+      "over16": 0,
+      "max": 0,
+      "witnesses": []
+    },
+    {
+      "iteration": 12,
+      "context": "full preceding board sequence",
+      "width": 1180,
+      "height": 820,
+      "changed": 0,
+      "over16": 0,
+      "max": 0,
+      "witnesses": []
+    },
+    {
+      "iteration": 13,
+      "context": "preceding board",
+      "width": 1180,
+      "height": 820,
+      "changed": 0,
+      "over16": 0,
+      "max": 0,
+      "witnesses": []
+    },
+    {
+      "iteration": 14,
+      "context": "cold",
+      "width": 1180,
+      "height": 820,
+      "changed": 0,
+      "over16": 0,
+      "max": 0,
+      "witnesses": []
+    },
+    {
+      "iteration": 15,
+      "context": "cold",
+      "width": 1180,
+      "height": 820,
+      "changed": 0,
+      "over16": 0,
+      "max": 0,
+      "witnesses": []
+    },
+    {
+      "iteration": 16,
+      "context": "full preceding board sequence",
+      "width": 1180,
+      "height": 820,
+      "changed": 0,
+      "over16": 0,
+      "max": 0,
+      "witnesses": []
+    },
+    {
+      "iteration": 17,
+      "context": "preceding board",
+      "width": 1180,
+      "height": 820,
+      "changed": 0,
+      "over16": 0,
+      "max": 0,
+      "witnesses": []
+    },
+    {
+      "iteration": 18,
+      "context": "cold",
+      "width": 1180,
+      "height": 820,
+      "changed": 0,
+      "over16": 0,
+      "max": 0,
+      "witnesses": []
+    },
+    {
+      "iteration": 19,
+      "context": "cold",
+      "width": 1180,
+      "height": 820,
+      "changed": 0,
+      "over16": 0,
+      "max": 0,
+      "witnesses": []
+    },
+    {
+      "iteration": 20,
+      "context": "full preceding board sequence",
+      "width": 1180,
+      "height": 820,
+      "changed": 0,
+      "over16": 0,
+      "max": 0,
+      "witnesses": []
+    },
+    {
+      "iteration": 21,
+      "context": "preceding board",
+      "width": 1180,
+      "height": 820,
+      "changed": 0,
+      "over16": 0,
+      "max": 0,
+      "witnesses": []
+    },
+    {
+      "iteration": 22,
+      "context": "cold",
+      "width": 1180,
+      "height": 820,
+      "changed": 0,
+      "over16": 0,
+      "max": 0,
+      "witnesses": []
+    },
+    {
+      "iteration": 23,
+      "context": "cold",
+      "width": 1180,
+      "height": 820,
+      "changed": 0,
+      "over16": 0,
+      "max": 0,
+      "witnesses": []
+    },
+    {
+      "iteration": 24,
+      "context": "full preceding board sequence",
+      "width": 1180,
+      "height": 820,
+      "changed": 0,
+      "over16": 0,
+      "max": 0,
+      "witnesses": []
+    },
+    {
+      "iteration": 25,
+      "context": "preceding board",
+      "width": 1180,
+      "height": 820,
+      "changed": 0,
+      "over16": 0,
+      "max": 0,
+      "witnesses": []
+    },
+    {
+      "iteration": 26,
+      "context": "cold",
+      "width": 1180,
+      "height": 820,
+      "changed": 0,
+      "over16": 0,
+      "max": 0,
+      "witnesses": []
+    },
+    {
+      "iteration": 27,
+      "context": "cold",
+      "width": 1180,
+      "height": 820,
+      "changed": 0,
+      "over16": 0,
+      "max": 0,
+      "witnesses": []
+    },
+    {
+      "iteration": 28,
+      "context": "full preceding board sequence",
+      "width": 1180,
+      "height": 820,
+      "changed": 0,
+      "over16": 0,
+      "max": 0,
+      "witnesses": []
+    },
+    {
+      "iteration": 29,
+      "context": "preceding board",
+      "width": 1180,
+      "height": 820,
+      "changed": 0,
+      "over16": 0,
+      "max": 0,
+      "witnesses": []
+    },
+    {
+      "iteration": 30,
+      "context": "cold",
+      "width": 1180,
+      "height": 820,
+      "changed": 0,
+      "over16": 0,
+      "max": 0,
+      "witnesses": []
+    },
+    {
+      "iteration": 31,
+      "context": "cold",
+      "width": 1180,
+      "height": 820,
+      "changed": 0,
+      "over16": 0,
+      "max": 0,
+      "witnesses": []
+    }
+  ]
+}

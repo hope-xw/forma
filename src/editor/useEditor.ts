@@ -107,7 +107,7 @@ export function useEditor(options?: import("./useDocument").EditorFileOptions) {
     selectAll?(): boolean;
     undo?(): boolean;
   } | null>(null);
-  const [canUndoDraft, setCanUndoDraft] = useState(false);
+  const [canUndoDraft, setCanUndoDraft] = useState<boolean | null>(null);
   const [selection, setSelection] = useState<string[]>(
     options?.initialSelection ?? [],
   );
@@ -391,7 +391,7 @@ export function useEditor(options?: import("./useDocument").EditorFileOptions) {
   const actionEligibility: ActionEligibilityContext = {
     doc,
     selection,
-    canUndo: document.canUndo || canUndoDraft,
+    canUndo: canUndoDraft ?? document.canUndo,
     canRedo: document.canRedo,
     canPasteStyle: !!styleClipboard,
     hasSmartGrid: !!smartGrid,

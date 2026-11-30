@@ -1,0 +1,39 @@
+{
+  "counts": [
+    196,
+    191
+  ],
+  "sharedPositions": 191,
+  "secondRunAbsent": [
+    {
+      "board": "sheet-c03ed0aa-dbee-40a5-8e55-1fd61bc77854",
+      "surface": "canvas",
+      "x": 32,
+      "y": 200
+    },
+    {
+      "board": "sheet-c03ed0aa-dbee-40a5-8e55-1fd61bc77854",
+      "surface": "canvas",
+      "x": 34,
+      "y": 198
+    },
+    {
+      "board": "sheet-c03ed0aa-dbee-40a5-8e55-1fd61bc77854",
+      "surface": "canvas",
+      "x": 36,
+      "y": 196
+    },
+    {
+      "board": "sheet-c03ed0aa-dbee-40a5-8e55-1fd61bc77854",
+      "surface": "canvas",
+      "x": 122,
+      "y": 202
+    },
+    {
+      "board": "sheet-c03ed0aa-dbee-40a5-8e55-1fd61bc77854",
+      "surface": "canvas",
+      "x": 124,
+      "y": 200
+    }
+  ]
+}

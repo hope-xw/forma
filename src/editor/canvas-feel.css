@@ -44,6 +44,7 @@
   .canvas-top .fp-view-presets {
     grid-template-columns: repeat(4, 1fr);
   }
+  .editor-canvas[data-zoom="1"] .canvas-world,
   .editor-canvas.is-camera-moving .canvas-world {
     will-change: transform;
   }

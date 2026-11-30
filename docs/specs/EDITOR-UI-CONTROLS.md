@@ -1,9 +1,11 @@
 # 编辑器功能入口、图标按钮与悬停提示规格
 
-- **最近更新**：2026-11-27
+- **最近更新**：2026-11-30
 - **状态**：已实施并验收
 - **核心实现**：[TooltipHost.tsx](../../src/editor/TooltipHost.tsx)、[ui3-theme.css](../../src/editor/ui3-theme.css)、[canvas-feel.css](../../src/editor/canvas-feel.css)、[Inspector.tsx](../../src/editor/Inspector.tsx)、[Canvas.tsx](../../src/editor/Canvas.tsx)及各编辑器区域组件
 - **关联验收**：[编辑器验收记录](../EDITOR-ACCEPTANCE.md)
+
+文件菜单的「从 React 工程回写设计稿…」打开源码 ZIP 选择器。接受外部提案期间禁用。预览有冲突时禁用应用，未映射代码显示来源并保留「仅应用已识别改动」选项。[回写协议](REACT-PROJECT-UPDATES.md)
 
 ---
 
@@ -231,7 +233,7 @@
 
 | 控件 | 弹出方向 | `data-tip` | `data-tip-kbd` | `data-tip-desc` |
 | --- | --- | --- | --- | --- |
-| 撤销（支持禁用态悬停） | `bottom` | 撤销 | `⌘Z` | 撤销上一步文档修改并恢复选区 |
+| 撤销（支持禁用态悬停） | `bottom` | 撤销 | `⌘Z` | 新建钢笔路径时逐次移除一个草稿锚点。草稿为空时按钮禁用，连续按键也会保留文档历史。按 Esc 退出钢笔后可撤销上一步文档修改并恢复选区。 |
 | 重做（支持禁用态悬停） | `bottom` | 重做 | `⇧⌘Z` | 重做已撤销的操作 |
 | 标尺与辅助线 | `bottom` | 标尺与辅助线 | `⇧R` | 显示像素标尺，可从标尺边缘拖出吸附辅助线 |
 | 智能吸附对齐 | `bottom` | 智能吸附对齐 | — | 拖拽时自动对齐相邻边界、中心线与辅助线（按住 ⌘ 临时关闭） |

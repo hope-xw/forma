@@ -2,7 +2,7 @@
 
 Forma 是面向设计师的本地设计工具。你可以从空白画板开始，也可以导入 Sketch 或 Figma 文件，编辑图层和组件、预览交互，再导出可运行的 React + TypeScript 工程。手动编辑、组件库、原型预览和工程导出都可以离线使用。
 
-**[下载 Forma 0.18.0 · macOS Apple Silicon（DMG）](https://github.com/hope-xw/forma/releases/download/v0.18.0/Forma-0.18.0-arm64.dmg)** · [最新发布与 ZIP 下载](https://github.com/hope-xw/forma/releases/latest) · [版本日志](docs/CHANGELOG.md)
+**[下载 Forma 0.19.2 · macOS Apple Silicon（DMG）](https://github.com/hope-xw/forma/releases/download/v0.19.2/Forma-0.19.2-arm64.dmg)** · [最新发布与 ZIP 下载](https://github.com/hope-xw/forma/releases/latest) · [版本日志](docs/CHANGELOG.md)
 
 打开 DMG，把 Forma 拖入「应用程序」。此安装包使用本地 ad-hoc 签名，尚未经过 Apple 公证，macOS 首次打开时可能显示安全提示。
 
@@ -11,6 +11,7 @@ Forma 是面向设计师的本地设计工具。你可以从空白画板开始�
 1. 在「文件」菜单选择「打开移动设计研究室」，从样例中选择一个画板。也可以选择「打开设计文件…」，载入自己的 `.sketch` 或 `.fig`，查看导入报告后点击「导入为新文件」。[导入兼容范围](docs/specs/DESIGN-FILE-IMPORT.md)
 2. 选中图层修改文字、布局或样式。按 **⌥3** 打开组件库管理中心，为当前文件启用 Forma Mobile、Material Design 3、Ant Design 5 或 shadcn/ui，再从「资源」面板拖入组件。四个内置库共提供 98 类组件和 10 套整页模板。[组件库使用说明](docs/specs/COMPONENT-LIBRARY-MANAGEMENT.md)
 3. 在右侧「原型」栏设置画板跳转或浮层，打开预览检查交互。顶栏可以导出当前画板及其原型目标；要交付所有页面，在「文件」菜单选择「导出整个文件为 React 项目…」。导出的工程包含组件、资源和设计变量，后续设计改版也可以更新到已有工程。[工程更新方法](docs/specs/REACT-PROJECT-UPDATES.md)
+4. 开发修改工程后，打开原设计稿，选择「文件」→「从 React 工程回写设计稿…」，选取改过的源码 ZIP。审阅可识别的位置、样式、图层顺序、实例覆盖、变量、交互和断点改动，再应用到原稿；整次回写支持撤销。[Aura 与 Mobile Studio 完整往返实测](docs/evidence/2026-11-30/pixel-fidelity/REPORT.md)
 
 ## 使用 Forma AI
 

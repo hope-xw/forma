@@ -244,6 +244,8 @@ export function layoutBounds(doc: DesignDocument): Map<string, Rect> {
         width: n.style.width,
         height: n.style.height,
       };
+      rect.x += n.style.offsetX ?? 0;
+      rect.y += n.style.offsetY ?? 0;
       output.set(n.id, rect);
       visit(n.id, rect);
       if (!n.hidden && layout !== "free")

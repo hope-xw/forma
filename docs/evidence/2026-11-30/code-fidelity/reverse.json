@@ -1,0 +1,1170 @@
+{
+  "browser": "158.0.8127.37",
+  "title": {
+    "original": {
+      "x": 21,
+      "y": 89,
+      "w": 350,
+      "h": 112,
+      "color": "color(srgb 0.960784 0.968627 1)",
+      "text": "开放式设计工程平台\n直出生产代码"
+    },
+    "updated": {
+      "x": 45,
+      "y": 89,
+      "w": 350,
+      "h": 112,
+      "color": "rgb(255, 73, 123)",
+      "text": "开放式设计工程平台\n直出生产代码"
+    },
+    "reopenedDesignSnapshot": {
+      "x": 21,
+      "y": 89,
+      "w": 350,
+      "h": 112,
+      "color": "color(srgb 0.960784 0.968627 1)",
+      "text": "开放式设计工程平台\n直出生产代码"
+    }
+  },
+  "probe": {
+    "stats": {
+      "created": 17,
+      "imagesLocalized": 0,
+      "vectorsConverted": 0,
+      "autoLayoutFrames": 3
+    },
+    "warnings": [],
+    "root": "html-06c47802-1ff6-4294-8ac1-860489efe8cd",
+    "source": {
+      "nodes": [
+        {
+          "name": "Probe board",
+          "id": null,
+          "x": 0,
+          "y": 0,
+          "w": 520,
+          "h": 400,
+          "color": "rgb(23, 32, 51)",
+          "bg": "rgb(255, 255, 255)",
+          "fill": "none",
+          "transform": "none"
+        },
+        {
+          "name": "Red foreground",
+          "id": null,
+          "x": 20,
+          "y": 20,
+          "w": 70,
+          "h": 55,
+          "color": "rgb(23, 32, 51)",
+          "bg": "rgb(239, 68, 68)",
+          "fill": "none",
+          "transform": "none"
+        },
+        {
+          "name": "Blue background",
+          "id": null,
+          "x": 45,
+          "y": 38,
+          "w": 70,
+          "h": 55,
+          "color": "rgb(23, 32, 51)",
+          "bg": "rgb(37, 99, 235)",
+          "fill": "none",
+          "transform": "none"
+        },
+        {
+          "name": "Rotated rectangle",
+          "id": null,
+          "x": 164.59103393554688,
+          "y": 24.009618759155273,
+          "w": 80.81793212890625,
+          "h": 63.98075866699219,
+          "color": "rgb(23, 32, 51)",
+          "bg": "rgb(22, 163, 74)",
+          "fill": "none",
+          "transform": "matrix(0.866025, 0.5, -0.5, 0.866025, 0, 0)"
+        },
+        {
+          "name": "Pseudo badge",
+          "id": null,
+          "x": 300,
+          "y": 34,
+          "w": 120,
+          "h": 42,
+          "color": "rgb(23, 32, 51)",
+          "bg": "rgb(238, 242, 255)",
+          "fill": "none",
+          "transform": "none"
+        },
+        {
+          "name": "Flex row",
+          "id": null,
+          "x": 20,
+          "y": 122,
+          "w": 160,
+          "h": 40,
+          "color": "rgb(23, 32, 51)",
+          "bg": "rgba(0, 0, 0, 0)",
+          "fill": "none",
+          "transform": "none"
+        },
+        {
+          "name": "Golden item",
+          "id": null,
+          "x": 82,
+          "y": 122,
+          "w": 54,
+          "h": 32,
+          "color": "rgb(23, 32, 51)",
+          "bg": "rgb(252, 186, 3)",
+          "fill": "none",
+          "transform": "none"
+        },
+        {
+          "name": "Purple item",
+          "id": null,
+          "x": 20,
+          "y": 122,
+          "w": 54,
+          "h": 32,
+          "color": "rgb(23, 32, 51)",
+          "bg": "rgb(124, 58, 237)",
+          "fill": "none",
+          "transform": "none"
+        },
+        {
+          "name": "Explicit grid",
+          "id": null,
+          "x": 230,
+          "y": 122,
+          "w": 145,
+          "h": 38,
+          "color": "rgb(23, 32, 51)",
+          "bg": "rgba(0, 0, 0, 0)",
+          "fill": "none",
+          "transform": "none"
+        },
+        {
+          "name": "Third column",
+          "id": null,
+          "x": 330,
+          "y": 122,
+          "w": 44,
+          "h": 32,
+          "color": "rgb(23, 32, 51)",
+          "bg": "rgb(3, 151, 156)",
+          "fill": "none",
+          "transform": "none"
+        },
+        {
+          "name": "Four borders",
+          "id": null,
+          "x": 20,
+          "y": 200,
+          "w": 86,
+          "h": 54,
+          "color": "rgb(23, 32, 51)",
+          "bg": "rgba(0, 0, 0, 0)",
+          "fill": "none",
+          "transform": "none"
+        },
+        {
+          "name": "Conic gradient",
+          "id": null,
+          "x": 155,
+          "y": 200,
+          "w": 60,
+          "h": 60,
+          "color": "rgb(23, 32, 51)",
+          "bg": "rgba(0, 0, 0, 0)",
+          "fill": "conic-gradient(rgb(251, 146, 60), rgb(109, 40, 217), rgb(251, 146, 60))",
+          "transform": "none"
+        },
+        {
+          "name": "Triangle clip",
+          "id": null,
+          "x": 263,
+          "y": 200,
+          "w": 64,
+          "h": 58,
+          "color": "rgb(23, 32, 51)",
+          "bg": "rgb(37, 99, 235)",
+          "fill": "none",
+          "transform": "none"
+        },
+        {
+          "name": "Checked control",
+          "id": null,
+          "x": 375,
+          "y": 210,
+          "w": 24,
+          "h": 24,
+          "color": "rgb(23, 32, 51)",
+          "bg": "rgba(0, 0, 0, 0)",
+          "fill": "none",
+          "transform": "none"
+        },
+        {
+          "name": "Rich paragraph",
+          "id": null,
+          "x": 20,
+          "y": 310,
+          "w": 113.40625,
+          "h": 30,
+          "color": "rgb(23, 32, 51)",
+          "bg": "rgba(0, 0, 0, 0)",
+          "fill": "none",
+          "transform": "none"
+        },
+        {
+          "name": "Control rectangle",
+          "id": null,
+          "x": 350,
+          "y": 305,
+          "w": 80,
+          "h": 45,
+          "color": "rgb(23, 32, 51)",
+          "bg": "rgb(15, 118, 110)",
+          "fill": "none",
+          "transform": "none"
+        }
+      ]
+    },
+    "output": [
+      {
+        "id": "html-06c47802-1ff6-4294-8ac1-860489efe8cd",
+        "name": "HTML fidelity probe",
+        "type": "frame",
+        "text": "",
+        "parentId": null,
+        "rect": [
+          0,
+          0,
+          520,
+          400
+        ],
+        "color": "rgb(0, 0, 0)"
+      },
+      {
+        "id": "html-98092b4b-282c-4bf5-80dd-57d46b8cf1f1",
+        "name": "Probe board",
+        "type": "frame",
+        "text": "",
+        "parentId": "html-06c47802-1ff6-4294-8ac1-860489efe8cd",
+        "rect": [
+          0,
+          0,
+          520,
+          400
+        ],
+        "color": "rgb(0, 0, 0)"
+      },
+      {
+        "id": "html-6b376bed-ecc3-40f8-896d-f0685f72a2c0",
+        "name": "Red foreground",
+        "type": "frame",
+        "text": "",
+        "parentId": "html-98092b4b-282c-4bf5-80dd-57d46b8cf1f1",
+        "rect": [
+          20,
+          20,
+          70,
+          55
+        ],
+        "color": "rgb(0, 0, 0)"
+      },
+      {
+        "id": "html-5fa777ff-21f3-4b7f-82af-ed3c588b70b2",
+        "name": "Blue background",
+        "type": "frame",
+        "text": "",
+        "parentId": "html-98092b4b-282c-4bf5-80dd-57d46b8cf1f1",
+        "rect": [
+          45,
+          38,
+          70,
+          55
+        ],
+        "color": "rgb(0, 0, 0)"
+      },
+      {
+        "id": "html-162f29c7-82c5-4f8d-b635-a19c7fe10da0",
+        "name": "Rotated rectangle",
+        "type": "frame",
+        "text": "",
+        "parentId": "html-98092b4b-282c-4bf5-80dd-57d46b8cf1f1",
+        "rect": [
+          164.578125,
+          24,
+          80.8125,
+          63.96875
+        ],
+        "color": "rgb(0, 0, 0)"
+      },
+      {
+        "id": "html-b1dd74f2-32a2-4f7a-b18f-5867ada80218",
+        "name": "Pseudo badge",
+        "type": "frame",
+        "text": "",
+        "parentId": "html-98092b4b-282c-4bf5-80dd-57d46b8cf1f1",
+        "rect": [
+          300,
+          34,
+          120,
+          42
+        ],
+        "color": "rgb(0, 0, 0)"
+      },
+      {
+        "id": "html-8af5c074-7ec8-4351-886f-0592d87159dc",
+        "name": "Flex row",
+        "type": "frame",
+        "text": "",
+        "parentId": "html-98092b4b-282c-4bf5-80dd-57d46b8cf1f1",
+        "rect": [
+          20,
+          122,
+          160,
+          40
+        ],
+        "color": "rgb(0, 0, 0)"
+      },
+      {
+        "id": "html-06d3625f-c8e8-4c20-b963-1e93d4317cd4",
+        "name": "Golden item",
+        "type": "frame",
+        "text": "",
+        "parentId": "html-8af5c074-7ec8-4351-886f-0592d87159dc",
+        "rect": [
+          20,
+          122,
+          54,
+          32
+        ],
+        "color": "rgb(0, 0, 0)"
+      },
+      {
+        "id": "html-ff80864b-eaa9-4417-9f6f-379ed1247607",
+        "name": "Purple item",
+        "type": "frame",
+        "text": "",
+        "parentId": "html-8af5c074-7ec8-4351-886f-0592d87159dc",
+        "rect": [
+          82,
+          122,
+          54,
+          32
+        ],
+        "color": "rgb(0, 0, 0)"
+      },
+      {
+        "id": "html-0cd2648f-f9bc-4040-a31b-02833e68b14b",
+        "name": "Explicit grid",
+        "type": "frame",
+        "text": "",
+        "parentId": "html-98092b4b-282c-4bf5-80dd-57d46b8cf1f1",
+        "rect": [
+          230,
+          122,
+          145,
+          38
+        ],
+        "color": "rgb(0, 0, 0)"
+      },
+      {
+        "id": "html-e6ad1143-c963-4bc8-bc16-bff24f2c33ad",
+        "name": "Third column",
+        "type": "frame",
+        "text": "",
+        "parentId": "html-0cd2648f-f9bc-4040-a31b-02833e68b14b",
+        "rect": [
+          230,
+          122,
+          44,
+          32
+        ],
+        "color": "rgb(0, 0, 0)"
+      },
+      {
+        "id": "html-c325e1eb-0698-4f95-98de-03c0debf1d30",
+        "name": "Four borders",
+        "type": "frame",
+        "text": "",
+        "parentId": "html-98092b4b-282c-4bf5-80dd-57d46b8cf1f1",
+        "rect": [
+          20,
+          200,
+          86,
+          54
+        ],
+        "color": "rgb(0, 0, 0)"
+      },
+      {
+        "id": "html-2646d970-e405-4497-8a78-54e26340b624",
+        "name": "Conic gradient",
+        "type": "frame",
+        "text": "",
+        "parentId": "html-98092b4b-282c-4bf5-80dd-57d46b8cf1f1",
+        "rect": [
+          155,
+          200,
+          60,
+          60
+        ],
+        "color": "rgb(0, 0, 0)"
+      },
+      {
+        "id": "html-1766afb4-4da3-447c-b524-12f752a5d71a",
+        "name": "Triangle clip",
+        "type": "frame",
+        "text": "",
+        "parentId": "html-98092b4b-282c-4bf5-80dd-57d46b8cf1f1",
+        "rect": [
+          263,
+          200,
+          64,
+          58
+        ],
+        "color": "rgb(0, 0, 0)"
+      },
+      {
+        "id": "html-0cc1f62e-e035-475c-bf0d-68f9aadc1c4e",
+        "name": "Checked control",
+        "type": "frame",
+        "text": "",
+        "parentId": "html-98092b4b-282c-4bf5-80dd-57d46b8cf1f1",
+        "rect": [
+          375,
+          210,
+          24,
+          24
+        ],
+        "color": "rgb(0, 0, 0)"
+      },
+      {
+        "id": "html-8873ea77-56af-4c0c-8161-4f518265eae1",
+        "name": "Rich paragraph",
+        "type": "text",
+        "text": "Plain accent",
+        "parentId": "html-98092b4b-282c-4bf5-80dd-57d46b8cf1f1",
+        "rect": [
+          20,
+          310,
+          113.40625,
+          30
+        ],
+        "color": "rgb(23, 32, 51)",
+        "rich": [
+          {
+            "start": 6,
+            "end": 12,
+            "style": {
+              "fontWeight": 700,
+              "color": "#cc2211"
+            }
+          }
+        ]
+      },
+      {
+        "id": "html-ea3f8462-0aab-4275-aa88-8a4158d81ea2",
+        "name": "Control rectangle",
+        "type": "frame",
+        "text": "",
+        "parentId": "html-98092b4b-282c-4bf5-80dd-57d46b8cf1f1",
+        "rect": [
+          350,
+          305,
+          80,
+          45
+        ],
+        "color": "rgb(0, 0, 0)"
+      }
+    ],
+    "edited": {
+      "name": "Control rectangle",
+      "widthAfterReopen": 92,
+      "originalWidth": 80
+    }
+  },
+  "aura": {
+    "stats": {
+      "created": 32,
+      "imagesLocalized": 0,
+      "vectorsConverted": 0,
+      "autoLayoutFrames": 19
+    },
+    "warnings": [],
+    "root": "html-a000c0bd-f67f-400c-bd75-91762c8fe01a",
+    "source": {
+      "nodes": [
+        {
+          "name": "Aura Studio · 移动 H5 官网 (390)",
+          "id": "mkt-mobile",
+          "x": 0,
+          "y": 0,
+          "w": 390,
+          "h": 980,
+          "color": "rgb(30, 41, 59)",
+          "bg": "color(srgb 0.0431373 0.0509804 0.0784314)",
+          "fill": "none",
+          "transform": "none"
+        },
+        {
+          "name": "移动端标题栏",
+          "id": "mkt-mob-brand",
+          "x": 21,
+          "y": 45,
+          "w": 350,
+          "h": 24,
+          "color": "color(srgb 0.960784 0.968627 1)",
+          "bg": "rgba(0, 0, 0, 0)",
+          "fill": "none",
+          "transform": "none"
+        },
+        {
+          "name": "移动主标题",
+          "id": "mkt-mob-h1",
+          "x": 45,
+          "y": 89,
+          "w": 350,
+          "h": 112,
+          "color": "rgb(255, 73, 123)",
+          "bg": "rgba(0, 0, 0, 0)",
+          "fill": "none",
+          "transform": "none"
+        },
+        {
+          "name": "移动副标题",
+          "id": "mkt-mob-sub",
+          "x": 21,
+          "y": 221,
+          "w": 350,
+          "h": 66,
+          "color": "color(srgb 0.588235 0.627451 0.737255)",
+          "bg": "rgba(0, 0, 0, 0)",
+          "fill": "none",
+          "transform": "none"
+        },
+        {
+          "name": "移动主按钮",
+          "id": "mkt-mob-cta",
+          "x": 21,
+          "y": 307,
+          "w": 348,
+          "h": 48,
+          "color": "rgb(30, 41, 59)",
+          "bg": "rgba(0, 0, 0, 0)",
+          "fill": "linear-gradient(135deg, rgb(138, 107, 255) 0%, rgb(94, 63, 244) 100%)",
+          "transform": "none"
+        },
+        {
+          "name": "按钮文案",
+          "id": "mkt-mob-cta-t",
+          "x": 95,
+          "y": 322,
+          "w": 200,
+          "h": 18,
+          "color": "rgb(255, 255, 255)",
+          "bg": "rgba(0, 0, 0, 0)",
+          "fill": "none",
+          "transform": "none"
+        },
+        {
+          "name": "移动卡片 · 可编辑的原生图层",
+          "id": "mkt-mob-card-0",
+          "x": 21,
+          "y": 375,
+          "w": 348,
+          "h": 132,
+          "color": "rgb(30, 41, 59)",
+          "bg": "color(srgb 0.0745098 0.0901961 0.141176)",
+          "fill": "none",
+          "transform": "none"
+        },
+        {
+          "name": "亮点值",
+          "id": "mkt-mob-v-0",
+          "x": 40,
+          "y": 394,
+          "w": 200,
+          "h": 26,
+          "color": "rgb(167, 139, 250)",
+          "bg": "rgba(0, 0, 0, 0)",
+          "fill": "none",
+          "transform": "none"
+        },
+        {
+          "name": "亮点标题",
+          "id": "mkt-mob-t-0",
+          "x": 40,
+          "y": 426,
+          "w": 300,
+          "h": 20,
+          "color": "color(srgb 0.960784 0.968627 1)",
+          "bg": "rgba(0, 0, 0, 0)",
+          "fill": "none",
+          "transform": "none"
+        },
+        {
+          "name": "亮点说明",
+          "id": "mkt-mob-d-0",
+          "x": 40,
+          "y": 452,
+          "w": 310,
+          "h": 36,
+          "color": "color(srgb 0.588235 0.627451 0.737255)",
+          "bg": "rgba(0, 0, 0, 0)",
+          "fill": "none",
+          "transform": "none"
+        },
+        {
+          "name": "移动卡片 · 变量驱动明暗模式",
+          "id": "mkt-mob-card-1",
+          "x": 21,
+          "y": 527,
+          "w": 348,
+          "h": 132,
+          "color": "rgb(30, 41, 59)",
+          "bg": "color(srgb 0.0745098 0.0901961 0.141176)",
+          "fill": "none",
+          "transform": "none"
+        },
+        {
+          "name": "亮点值",
+          "id": "mkt-mob-v-1",
+          "x": 40,
+          "y": 546,
+          "w": 200,
+          "h": 26,
+          "color": "rgb(167, 139, 250)",
+          "bg": "rgba(0, 0, 0, 0)",
+          "fill": "none",
+          "transform": "none"
+        },
+        {
+          "name": "亮点标题",
+          "id": "mkt-mob-t-1",
+          "x": 40,
+          "y": 578,
+          "w": 300,
+          "h": 20,
+          "color": "color(srgb 0.960784 0.968627 1)",
+          "bg": "rgba(0, 0, 0, 0)",
+          "fill": "none",
+          "transform": "none"
+        },
+        {
+          "name": "亮点说明",
+          "id": "mkt-mob-d-1",
+          "x": 40,
+          "y": 604,
+          "w": 310,
+          "h": 36,
+          "color": "color(srgb 0.588235 0.627451 0.737255)",
+          "bg": "rgba(0, 0, 0, 0)",
+          "fill": "none",
+          "transform": "none"
+        },
+        {
+          "name": "移动卡片 · 无锁工程导出",
+          "id": "mkt-mob-card-2",
+          "x": 21,
+          "y": 679,
+          "w": 348,
+          "h": 132,
+          "color": "rgb(30, 41, 59)",
+          "bg": "color(srgb 0.0745098 0.0901961 0.141176)",
+          "fill": "none",
+          "transform": "none"
+        },
+        {
+          "name": "亮点值",
+          "id": "mkt-mob-v-2",
+          "x": 40,
+          "y": 698,
+          "w": 200,
+          "h": 26,
+          "color": "rgb(167, 139, 250)",
+          "bg": "rgba(0, 0, 0, 0)",
+          "fill": "none",
+          "transform": "none"
+        },
+        {
+          "name": "亮点标题",
+          "id": "mkt-mob-t-2",
+          "x": 40,
+          "y": 730,
+          "w": 300,
+          "h": 20,
+          "color": "color(srgb 0.960784 0.968627 1)",
+          "bg": "rgba(0, 0, 0, 0)",
+          "fill": "none",
+          "transform": "none"
+        },
+        {
+          "name": "亮点说明",
+          "id": "mkt-mob-d-2",
+          "x": 40,
+          "y": 756,
+          "w": 310,
+          "h": 36,
+          "color": "color(srgb 0.588235 0.627451 0.737255)",
+          "bg": "rgba(0, 0, 0, 0)",
+          "fill": "none",
+          "transform": "none"
+        }
+      ]
+    },
+    "output": [
+      {
+        "id": "html-a000c0bd-f67f-400c-bd75-91762c8fe01a",
+        "name": "Aura HTML recovery",
+        "type": "frame",
+        "text": "",
+        "parentId": null,
+        "rect": [
+          0,
+          0,
+          390,
+          980
+        ],
+        "color": "rgb(0, 0, 0)"
+      },
+      {
+        "id": "html-49e4997b-5393-4408-b9d1-d65ac371cc2e",
+        "name": "div",
+        "type": "frame",
+        "text": "",
+        "parentId": "html-a000c0bd-f67f-400c-bd75-91762c8fe01a",
+        "rect": [
+          0,
+          0,
+          390,
+          980
+        ],
+        "color": "rgb(0, 0, 0)"
+      },
+      {
+        "id": "html-b9559ef6-c3d7-49a0-83b0-a16bcd3022b7",
+        "name": "div",
+        "type": "frame",
+        "text": "",
+        "parentId": "html-49e4997b-5393-4408-b9d1-d65ac371cc2e",
+        "rect": [
+          21,
+          45,
+          350,
+          24
+        ],
+        "color": "rgb(0, 0, 0)"
+      },
+      {
+        "id": "html-7283ad8d-9986-4062-838b-5a564d293b1c",
+        "name": "▲ Aura Studio",
+        "type": "text",
+        "text": "▲ Aura Studio",
+        "parentId": "html-b9559ef6-c3d7-49a0-83b0-a16bcd3022b7",
+        "rect": [
+          21,
+          47,
+          106.5625,
+          22.40625
+        ],
+        "color": "rgb(0, 0, 0)"
+      },
+      {
+        "id": "html-0541896f-a4bd-4f8b-b03f-21469065c32f",
+        "name": "div",
+        "type": "frame",
+        "text": "",
+        "parentId": "html-49e4997b-5393-4408-b9d1-d65ac371cc2e",
+        "rect": [
+          21,
+          89,
+          350,
+          112
+        ],
+        "color": "rgb(0, 0, 0)"
+      },
+      {
+        "id": "html-29d19796-603b-47b6-8961-9c3dcbbc5c8c",
+        "name": "开放式设计工程平台\n直出生产代码",
+        "type": "text",
+        "text": "开放式设计工程平台\n直出生产代码",
+        "parentId": "html-0541896f-a4bd-4f8b-b03f-21469065c32f",
+        "rect": [
+          21,
+          89,
+          280.8125,
+          76
+        ],
+        "color": "rgb(255, 73, 123)"
+      },
+      {
+        "id": "html-5386541a-8c19-4de7-8dfb-a72c646513e8",
+        "name": "div",
+        "type": "frame",
+        "text": "",
+        "parentId": "html-49e4997b-5393-4408-b9d1-d65ac371cc2e",
+        "rect": [
+          21,
+          221,
+          350,
+          66
+        ],
+        "color": "rgb(0, 0, 0)"
+      },
+      {
+        "id": "html-df6c52c0-834d-47c5-8841-6d99cbbf86f7",
+        "name": "原生变量、多模式主题与可编辑画板，让移动端 H5 与桌面应用设计开发一体化。",
+        "type": "text",
+        "text": "原生变量、多模式主题与可编辑画板，让移动端 H5 与桌面应用设计开发一体化。",
+        "parentId": "html-5386541a-8c19-4de7-8dfb-a72c646513e8",
+        "rect": [
+          21,
+          223,
+          348.328125,
+          39
+        ],
+        "color": "rgb(0, 0, 0)"
+      },
+      {
+        "id": "html-4786e260-7bc2-40c6-88c3-ae0eb87f0b74",
+        "name": "移动主按钮",
+        "type": "frame",
+        "text": "",
+        "parentId": "html-49e4997b-5393-4408-b9d1-d65ac371cc2e",
+        "rect": [
+          21,
+          307,
+          348,
+          48
+        ],
+        "color": "rgb(0, 0, 0)"
+      },
+      {
+        "id": "html-e1be44ae-2bd5-490f-a719-898f1482074c",
+        "name": "div",
+        "type": "frame",
+        "text": "",
+        "parentId": "html-4786e260-7bc2-40c6-88c3-ae0eb87f0b74",
+        "rect": [
+          95,
+          322,
+          200,
+          18
+        ],
+        "color": "rgb(0, 0, 0)"
+      },
+      {
+        "id": "html-35eb6f3e-6adc-4180-b818-cc9f35035c5a",
+        "name": "立即进入工作台 →",
+        "type": "text",
+        "text": "立即进入工作台 →",
+        "parentId": "html-e1be44ae-2bd5-490f-a719-898f1482074c",
+        "rect": [
+          133.75,
+          323,
+          122.484375,
+          21
+        ],
+        "color": "rgb(255, 255, 255)"
+      },
+      {
+        "id": "html-cc8f2976-eb22-423b-b68f-18821c0b6907",
+        "name": "div",
+        "type": "frame",
+        "text": "",
+        "parentId": "html-49e4997b-5393-4408-b9d1-d65ac371cc2e",
+        "rect": [
+          21,
+          375,
+          348,
+          132
+        ],
+        "color": "rgb(0, 0, 0)"
+      },
+      {
+        "id": "html-c40b232d-4da7-4838-8272-9a3b89cdea3b",
+        "name": "div",
+        "type": "frame",
+        "text": "",
+        "parentId": "html-cc8f2976-eb22-423b-b68f-18821c0b6907",
+        "rect": [
+          40,
+          394,
+          200,
+          26
+        ],
+        "color": "rgb(0, 0, 0)"
+      },
+      {
+        "id": "html-8553b484-d3c7-4242-8d19-737312a84b36",
+        "name": "253 层",
+        "type": "text",
+        "text": "253 层",
+        "parentId": "html-c40b232d-4da7-4838-8272-9a3b89cdea3b",
+        "rect": [
+          40,
+          396,
+          68.046875,
+          30.796875
+        ],
+        "color": "rgb(167, 139, 250)"
+      },
+      {
+        "id": "html-61980b4c-66e6-4190-b5cd-aef04e9d88f9",
+        "name": "div",
+        "type": "frame",
+        "text": "",
+        "parentId": "html-cc8f2976-eb22-423b-b68f-18821c0b6907",
+        "rect": [
+          40,
+          426,
+          300,
+          20
+        ],
+        "color": "rgb(0, 0, 0)"
+      },
+      {
+        "id": "html-512b497f-d54e-4036-9f22-fc08ef879611",
+        "name": "可编辑的原生图层",
+        "type": "text",
+        "text": "可编辑的原生图层",
+        "parentId": "html-61980b4c-66e6-4190-b5cd-aef04e9d88f9",
+        "rect": [
+          40,
+          427,
+          120,
+          21
+        ],
+        "color": "rgb(0, 0, 0)"
+      },
+      {
+        "id": "html-728d471d-dcc2-4385-81c6-b0f411e3184a",
+        "name": "div",
+        "type": "frame",
+        "text": "",
+        "parentId": "html-cc8f2976-eb22-423b-b68f-18821c0b6907",
+        "rect": [
+          40,
+          452,
+          310,
+          36
+        ],
+        "color": "rgb(0, 0, 0)"
+      },
+      {
+        "id": "html-0df6acda-4bef-4da0-b2e5-126e26d33a78",
+        "name": "桌面与移动画板共用一份多页设计文件",
+        "type": "text",
+        "text": "桌面与移动画板共用一份多页设计文件",
+        "parentId": "html-728d471d-dcc2-4385-81c6-b0f411e3184a",
+        "rect": [
+          40,
+          453,
+          212.5,
+          18
+        ],
+        "color": "rgb(0, 0, 0)"
+      },
+      {
+        "id": "html-00d524c9-ec3c-4286-834d-f467ba1674da",
+        "name": "div",
+        "type": "frame",
+        "text": "",
+        "parentId": "html-49e4997b-5393-4408-b9d1-d65ac371cc2e",
+        "rect": [
+          21,
+          527,
+          348,
+          132
+        ],
+        "color": "rgb(0, 0, 0)"
+      },
+      {
+        "id": "html-fec1d758-59da-42e0-9d34-3546e2cdf75d",
+        "name": "div",
+        "type": "frame",
+        "text": "",
+        "parentId": "html-00d524c9-ec3c-4286-834d-f467ba1674da",
+        "rect": [
+          40,
+          546,
+          200,
+          26
+        ],
+        "color": "rgb(0, 0, 0)"
+      },
+      {
+        "id": "html-f541609b-0796-4737-972b-944e7afa1609",
+        "name": "2 套主题",
+        "type": "text",
+        "text": "2 套主题",
+        "parentId": "html-fec1d758-59da-42e0-9d34-3546e2cdf75d",
+        "rect": [
+          40,
+          548,
+          84.15625,
+          30.796875
+        ],
+        "color": "rgb(167, 139, 250)"
+      },
+      {
+        "id": "html-76231779-673f-41ad-8400-6a238abee900",
+        "name": "div",
+        "type": "frame",
+        "text": "",
+        "parentId": "html-00d524c9-ec3c-4286-834d-f467ba1674da",
+        "rect": [
+          40,
+          578,
+          300,
+          20
+        ],
+        "color": "rgb(0, 0, 0)"
+      },
+      {
+        "id": "html-f9f0f35a-b13b-45b2-890f-6c0a64f60a0e",
+        "name": "变量驱动明暗模式",
+        "type": "text",
+        "text": "变量驱动明暗模式",
+        "parentId": "html-76231779-673f-41ad-8400-6a238abee900",
+        "rect": [
+          40,
+          579,
+          120,
+          21
+        ],
+        "color": "rgb(0, 0, 0)"
+      },
+      {
+        "id": "html-40251479-f2ac-4812-ab5a-bc928e3e3130",
+        "name": "div",
+        "type": "frame",
+        "text": "",
+        "parentId": "html-00d524c9-ec3c-4286-834d-f467ba1674da",
+        "rect": [
+          40,
+          604,
+          310,
+          36
+        ],
+        "color": "rgb(0, 0, 0)"
+      },
+      {
+        "id": "html-dc059085-6509-407b-82fd-37ae690e5673",
+        "name": "Design System 变量一键切换 Obsidian / Cloud",
+        "type": "text",
+        "text": "Design System 变量一键切换 Obsidian / Cloud",
+        "parentId": "html-40251479-f2ac-4812-ab5a-bc928e3e3130",
+        "rect": [
+          40,
+          605,
+          265.921875,
+          18
+        ],
+        "color": "rgb(0, 0, 0)"
+      },
+      {
+        "id": "html-455f6c2e-1032-4e0f-b631-908e6b69ae44",
+        "name": "div",
+        "type": "frame",
+        "text": "",
+        "parentId": "html-49e4997b-5393-4408-b9d1-d65ac371cc2e",
+        "rect": [
+          21,
+          679,
+          348,
+          132
+        ],
+        "color": "rgb(0, 0, 0)"
+      },
+      {
+        "id": "html-30abb2eb-7704-458a-8558-ff50a633e528",
+        "name": "div",
+        "type": "frame",
+        "text": "",
+        "parentId": "html-455f6c2e-1032-4e0f-b631-908e6b69ae44",
+        "rect": [
+          40,
+          698,
+          200,
+          26
+        ],
+        "color": "rgb(0, 0, 0)"
+      },
+      {
+        "id": "html-3cf7bd80-db97-4215-b5ff-556a16c95a1f",
+        "name": "React + TS",
+        "type": "text",
+        "text": "React + TS",
+        "parentId": "html-30abb2eb-7704-458a-8558-ff50a633e528",
+        "rect": [
+          40,
+          700,
+          110.515625,
+          30.796875
+        ],
+        "color": "rgb(167, 139, 250)"
+      },
+      {
+        "id": "html-3d030a68-4703-4cbb-9ab0-5f8fb8e9b706",
+        "name": "div",
+        "type": "frame",
+        "text": "",
+        "parentId": "html-455f6c2e-1032-4e0f-b631-908e6b69ae44",
+        "rect": [
+          40,
+          730,
+          300,
+          20
+        ],
+        "color": "rgb(0, 0, 0)"
+      },
+      {
+        "id": "html-7b47344b-dda4-4a0c-a84a-7b8bcdc3dfc5",
+        "name": "无锁工程导出",
+        "type": "text",
+        "text": "无锁工程导出",
+        "parentId": "html-3d030a68-4703-4cbb-9ab0-5f8fb8e9b706",
+        "rect": [
+          40,
+          731,
+          90,
+          21
+        ],
+        "color": "rgb(0, 0, 0)"
+      },
+      {
+        "id": "html-ef0a4085-4158-4543-bf28-c6651c046ebf",
+        "name": "div",
+        "type": "frame",
+        "text": "",
+        "parentId": "html-455f6c2e-1032-4e0f-b631-908e6b69ae44",
+        "rect": [
+          40,
+          756,
+          310,
+          36
+        ],
+        "color": "rgb(0, 0, 0)"
+      },
+      {
+        "id": "html-d93aa793-4175-4bde-a236-09a665693097",
+        "name": "独立 Vite 工程直出，完整保留交互与样式",
+        "type": "text",
+        "text": "独立 Vite 工程直出，完整保留交互与样式",
+        "parentId": "html-ef0a4085-4158-4543-bf28-c6651c046ebf",
+        "rect": [
+          40,
+          757,
+          229.921875,
+          18
+        ],
+        "color": "rgb(0, 0, 0)"
+      }
+    ]
+  }
+}

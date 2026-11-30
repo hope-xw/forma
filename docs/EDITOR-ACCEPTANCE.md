@@ -1,5 +1,21 @@
 # Forma 手动设计与交付验收
 
+## 2026-11-30 · 0.19.2 原生画板圆角与矢量边缘
+
+Aura 与 Mobile Studio 的 13 块画板、38 个图层复现了画布 108 个及预览 88 个超差像素。修正圆角填充、100% 画面和小数视口 SVG 的合成条件后，Chrome 重新逐板对照 20 板、1,828 层。画布与预览的超差均为 0，几何最大误差 0 CSS px。「野径图志」平板 (433, 508) 经 32 轮重放均一致，另一个坐标出现过 1 个通道差 15 的像素。三浏览器均走完修改 React 工程再回写原稿的完整流程。[放大对照](evidence/2026-11-30/pixel-fidelity/layers.html) · [完整记录与测试边界](evidence/2026-11-30/pixel-fidelity/REPORT.md)
+
+## 2026-11-30 · 0.19.1 钢笔撤销与 AI 提案切页
+
+钢笔草稿撤空后保留上一笔圆角修改；AI 提案跨设计页关闭，回到原页仍是已提交图层。默认 63 项浏览器回归、38 项独立工程验证全部通过。Chrome、Firefox、WebKit 重新从 Aura 与 Mobile Studio 导出改动工程、回写、撤销重做、保存重开及再导出。6 页、20 板、1,828 层的几何和顺序一致。首次截图的单像素差异、五轮复拍及与 0.19.0 的逐板对照见[实测报告与可编辑原稿](evidence/2026-11-30/undo-proposal/REPORT.md)。
+
+## 2026-11-30 · React 工程回写原设计稿
+
+Aura 和 Mobile Studio 整稿从界面导出后修改，回写、撤销重做、保存重开，再导出并独立安装构建。逐层核对全部 20 个画板、1,828 层，另外复核三个响应式宽度、真实切屏和开关状态。[逐项结论与实测文件](evidence/2026-11-30/react-writeback/REPORT.md)
+
+## 2026-11-30 · 0.18.0 设计稿与 React 代码双向还原盘点
+
+两套内置稿共 20 个画板、1,828 层，在 Chrome、Firefox、WebKit 的画布、预览及独立 React 工程中逐层核对，几何与可测文字行数一致。Chrome 另验父层、同级顺序及画布像素。反向抽查复现了工程 CSS 改动无法回写附稿、HTML 转图层丢失背景色和矢量、布局错位、前后层翻转、实例/变量/原型关系及断点丢失。Aura 和设置页的技术路径、适用范围与待处理缺陷见[双向盘点与截图](evidence/2026-11-30/code-fidelity/REPORT.md)。
+
 ## 2026-11-28 0.18.0 右侧属性面板全面治理、系统字体转轮廓与 macOS 桌面安装包验收
 
 2026-11-28，Forma **`0.18.0`**，macOS Apple Silicon（`arm64`）、Node 25.8.0、Electron 45.4.1、`electron-builder` 26.18.0、Playwright Chromium（生产 `vite preview`，2× Retina 实拍）。以课题 [2026-11-28-inspector-ux-fonts-toast-polish](initiatives/2026-11-28-inspector-ux-fonts-toast-polish/PRD.md) 完成多路并行 Codex CLI 施工、主干集成与 **18 轮独立只读 Codex CLI 复审（全部 P0/P1 清零正式签核 PASS — 0 P0 / 0 P1）**，并通过自动化发版流水线完成 `0.17.0 → 0.18.0` 发布与只读挂载 DMG 实机验收。[0.18.0 安装包校验记录](evidence/2026-11-28/desktop-0.18.0.json) · [v0.18.0 2× Retina 实拍与基准数据](evidence/2026-11-28/inspector-ux-v18/) · [架构增量](ARCHITECTURE.md#0180-右侧属性面板治理系统字体转轮廓与-ui3-轻提示增量) · [控件规格](specs/EDITOR-UI-CONTROLS.md#0180-系统字体转轮廓视口自适应弹层与标准-ui3-轻提示规范)

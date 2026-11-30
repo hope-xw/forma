@@ -1,0 +1,17 @@
+{
+  "version": "0.19.1",
+  "samples": {
+    "aura-showcase": {
+      "nativeRowsCompared": 253,
+      "review": "React 工程回写\n8 项改动\n写入设计稿\nsrc/Page2.tsx · 移动主按钮 · interaction → {\"actions\":[{\"kind\":\"navigate\",\"target\":\"mkt-desktop\"}]}\nsrc/Page2.nodes.json · Aura Studio · 营销官网 (Desktop) · layoutBreakpoints → [{\"maxWidth\":768,\"opacity\":0.8}]\nsrc/Page2.nodes.json · Aura Studio · 移动 H5 官网 (390) · children → [\"mkt-mob-brand\",\"mkt-mob-h1\",\"mkt-mob-sub\",\"mkt-mob-cta\",\"mkt-mob-card-1\",\"mkt-mob-card-0\",\"mkt-mob-card-2\"]\nsrc/tokens.css · brandPrimary · dark → #654abc\nindex.html · 移动主标题 · offsetX → 24\nindex.html · 移动主标题 · offsetY → 0\nindex.html · 移动主标题 · color → #ff497b\nindex.html · 移动主标题 · colorOpacity → 1\n关闭\n应用到原设计稿",
+      "openedNative": true,
+      "savedReopenedAndExported": true
+    },
+    "mobile-studio": {
+      "nativeRowsCompared": 1575,
+      "review": "React 工程回写\n3 项改动\n写入设计稿\nsrc/Page2.nodes.json · 资料库 · color → mobile-color-muted\nsrc/Page2.nodes.json · 资料库 · text → 账户设置\nsrc/Page2.nodes.json · 开关 · control → {\"kind\":\"switch\",\"label\":\"开关\",\"value\":false,\"disabled\":false,\"palette\":{\"accent\":\"#25a975\",\"track\":\"#e9edf4\",\"surface\":\"#ffffff\",\"border\":\"#dce2ec\"}}\n关闭\n应用到原设计稿",
+      "openedNative": true,
+      "savedReopenedAndExported": true
+    }
+  }
+}
