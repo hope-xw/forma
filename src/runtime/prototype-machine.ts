@@ -27,6 +27,7 @@ export type Action =
   | { kind: "set"; variable: string; value: Value }
   | { kind: "input" | "toggle"; variable: string };
 export interface Rule {
+  requiresOnline?: true;
   trigger?: Trigger;
   delayMs?: number;
   condition?: {
@@ -140,7 +141,11 @@ export function act(
   }
   return next;
 }
-export function actionsFor(rule: Rule | undefined, session: Session): Action[] {
+export function actionsFor(
+  rule: Rule | undefined,
+  session: Session,
+  online = true,
+): Action[] {
   const condition = rule?.condition;
   const value = condition && session.variables[condition.variable];
   const matches =
@@ -154,7 +159,11 @@ export function actionsFor(rule: Rule | undefined, session: Session): Action[] {
           (condition.operator === "greater"
             ? value > condition.value
             : value < condition.value));
-  return (matches ? rule?.actions : rule?.otherwise) ?? [];
+  return (
+    (matches && (!rule?.requiresOnline || online)
+      ? rule?.actions
+      : rule?.otherwise) ?? []
+  );
 }
 export function trigger(
   program: Program,
@@ -162,6 +171,7 @@ export function trigger(
   id: string,
   input: Value,
   event: Trigger = "click",
+  online = true,
 ) {
   const matching = rulesFor(program, id).filter(
     (rule) => (rule.trigger ?? "click") === event,
@@ -172,7 +182,7 @@ export function trigger(
       ? { ...session, controls: { ...session.controls, [id]: input } }
       : session;
   for (const rule of matching) {
-    next = act(program, next, actionsFor(rule, next), input);
+    next = act(program, next, actionsFor(rule, next, online), input);
   }
   return next;
 }

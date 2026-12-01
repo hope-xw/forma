@@ -552,11 +552,14 @@ async function forwardAgentRequest(request, pathname, search = "") {
     const external =
       port > 0 && port <= 65535 ? "http://127.0.0.1:" + port : undefined;
     const base =
-      external && (await supportsExternalAgent(external, sessionRoute))
+      pathname !== "/api/agent/local-codex/chat" &&
+      external &&
+      (await supportsExternalAgent(external, sessionRoute))
         ? external
         : await localAgentAddress();
     const response = await fetch(new URL(pathname + search, base), {
       method: request.method,
+      signal: request.signal,
       headers,
       redirect: "error",
       ...(request.body ? { body: request.body, duplex: "half" } : {}),
@@ -605,6 +608,7 @@ function registerAppProtocol() {
     }
     if (
       url.pathname === "/mcp" ||
+      url.pathname === "/api/agent/local-codex/chat" ||
       url.pathname === "/api/a2a" ||
       url.pathname === "/.well-known/agent-card.json" ||
       /^\/api\/agent\/(providers|status|detect|profiles(?:\/[^/]+(?:\/refresh)?)?|skills(?:\/[^/]+)?|chat|critique|library-playbook|generate|sessions(?:\/(?:proposal(?:\/ack)?|sync|tabs|render-preview|export-react|delegate-design|context|components|search-nodes|node-details|design-system|lint|tasks\/[^/]+\/(?:complete|reject)))?)$/.test(

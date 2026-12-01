@@ -1140,7 +1140,7 @@ export const antd5Templates = [
 
 // A portable snapshot may already be installed with file-local variable IDs.
 // Compare its components in that namespace before creating a second library.
-function templateLibrary(doc: DesignDocument) {
+export function antd5TemplateLibrary(doc: DesignDocument) {
   const incoming = installLibrary(doc, antd5Library);
   if (incoming.id === ANTD5_LIBRARY_ID) return incoming;
   for (const installed of Object.values(doc.libraries ?? {})) {
@@ -1268,7 +1268,10 @@ export function createAntd5Template(
 
   // Install once so every sibling uses the same snapshot and variable IDs, including
   // when an imported file already owns a conflicting collection or library ID.
-  const { library, system } = integrateLibrarySystem(doc, templateLibrary(doc));
+  const { library, system } = integrateLibrarySystem(
+    doc,
+    antd5TemplateLibrary(doc),
+  );
   const operations: Operation[] = [];
   if (system && system !== doc.designSystem)
     operations.push({ type: "setDesignSystem", system });

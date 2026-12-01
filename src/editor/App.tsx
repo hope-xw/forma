@@ -699,6 +699,7 @@ export function App(options: AppProps) {
   const [agentStatus, setAgentStatus] = useState<AgentStatusResponse | null>(
     null,
   );
+  const [localCodex, setLocalCodex] = useState(false);
   const [pendingProposal, setPendingProposal] =
     useState<PendingIntegrationProposal | null>(null);
   const [committingProposal, setCommittingProposal] = useState(false);
@@ -825,12 +826,30 @@ export function App(options: AppProps) {
     doc.activePage,
     currentScopeId,
   ]);
+  const codexSelection =
+    tabActive && editor.selection.length <= 1
+      ? (editor.selection[0] ?? null)
+      : undefined;
+  useLayoutEffect(() => {
+    if (
+      pendingProposal &&
+      pendingProposal.codexSelection !== undefined &&
+      (!localCodex || pendingProposal.codexSelection !== codexSelection)
+    )
+      setPendingProposal(null);
+  }, [localCodex, codexSelection, pendingProposal]);
   const proposalContext = useRef({
+    codexSelection,
     pendingProposal,
     currentScopeId,
     currentFileKey,
   });
-  proposalContext.current = { pendingProposal, currentScopeId, currentFileKey };
+  proposalContext.current = {
+    pendingProposal,
+    currentScopeId,
+    currentFileKey,
+    codexSelection,
+  };
   const [memoryNotice, setMemoryNotice] = useState("");
   const clearMemoryNotice = useCallback(() => setMemoryNotice(""), []);
   const episodeArchive = useEpisodeArchive(
@@ -1322,7 +1341,12 @@ export function App(options: AppProps) {
         fileKey: currentFileKey,
         project: liveProject,
       }).scopeProjectId;
-      if (proposalContext.current.pendingProposal !== proposal) return false;
+      if (
+        proposalContext.current.pendingProposal !== proposal ||
+        (proposal.codexSelection !== undefined &&
+          proposal.codexSelection !== proposalContext.current.codexSelection)
+      )
+        return false;
       if (
         liveScopeId !== proposal.scopeProjectId ||
         liveScopeId !== proposalContext.current.currentScopeId
@@ -2284,7 +2308,10 @@ export function App(options: AppProps) {
               <div className="agent-sidebar-host" hidden={tab !== "agent"}>
                 <AgentPanel
                   key={chatSessionKey}
-                  document={agentDocument}
+                  document={localCodex ? editor.committed : agentDocument}
+                  localCodex={localCodex}
+                  codexTabActive={tabActive}
+                  onLocalCodexChange={setLocalCodex}
                   activePageId={doc.activePage}
                   fileKey={currentFileKey}
                   getFileLifetimeToken={editor.getLifetimeToken}
@@ -2436,6 +2463,8 @@ export function App(options: AppProps) {
           progressText={agentBusyState.progressText}
           error={agentBusyState.error}
           onOpenConfig={() => setModelConfigOpen(true)}
+          localCodex={localCodex}
+          onLocalCodexChange={setLocalCodex}
           onSendPrompt={(input) => {
             chatSeqRef.current += 1;
             setExternalChatRequest({

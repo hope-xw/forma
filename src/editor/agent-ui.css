@@ -2816,4 +2816,38 @@
   .agent-undo-bar > span:first-child {
     color: var(--text-primary);
   }
+
+  .agent-source-picker {
+    font: inherit;
+    font-size: 11px;
+    color: inherit;
+    border: 0;
+    border-radius: 4px;
+    background: var(--panel-bg, transparent);
+    max-width: 92px;
+  }
+
+  .codex-change-list {
+    position: relative;
+    font-size: 11px;
+  }
+  .codex-change-list summary {
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .codex-change-list p {
+    position: absolute;
+    bottom: 100%;
+    right: 0;
+    width: min(270px, 60vw);
+    max-height: 32vh;
+    overflow: auto;
+    white-space: pre-line;
+    overflow-wrap: anywhere;
+    padding: 8px;
+    background: var(--panel, Canvas);
+    color: var(--text, CanvasText);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+  }
 }

@@ -267,6 +267,10 @@ function serveLocalAgent(server: ViteDevServer | PreviewServer) {
       return;
     }
 
+    if (url.split("?")[0] === "/api/agent/local-codex/chat") {
+      void inProcessHandler(req, res);
+      return;
+    }
     const isSessionRoute =
       url.startsWith("/api/agent/sessions") || isMcp || isA2a;
     const checkExternal = isSessionRoute

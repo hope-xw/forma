@@ -196,6 +196,7 @@ export interface AgentHistoryTurn {
 }
 
 export interface AgentChatRequest {
+  executor?: "local-codex";
   targetLibraryId?: string | null;
   confirmedScope?: ScopeProposal;
   memoryScope?: DesignMemoryScope;
@@ -246,7 +247,7 @@ export interface AgentChatResult {
   modelUsed: string;
   providerId: string;
   providerName: string;
-  capabilities: ModelCapabilities;
+  capabilities?: ModelCapabilities;
 }
 
 export interface ProposalEpisodeMeta {
@@ -261,6 +262,7 @@ export interface ProposalEpisodeMeta {
 }
 
 export interface PendingAgentProposal {
+  codexSelection?: string | null;
   transaction: Transaction;
   summary: string;
   reply: string;
@@ -794,7 +796,11 @@ export async function streamAgentChat(
   onProgress?: (progress: AgentChatProgress) => void,
   signal?: AbortSignal,
 ): Promise<AgentChatResult> {
-  const response = await fetch("/api/agent/chat", {
+  const endpoint =
+    payload.executor === "local-codex"
+      ? "/api/agent/local-codex/chat"
+      : "/api/agent/chat";
+  const response = await fetch(endpoint, {
     method: "POST",
     headers: {
       "Content-Type": "application/json",

@@ -1,5 +1,6 @@
 import type { IncomingMessage, ServerResponse } from "node:http";
 import { z } from "zod";
+import { runLocalCodex } from "./local-codex";
 import pkg from "../package.json";
 import { imageAssets } from "../src/domain/images";
 import { parseDocument } from "../src/domain/document";
@@ -695,6 +696,7 @@ export function createAgentRequestHandler(options: AgentHttpOptions = {}) {
     const importSkill = skillPath === "import" && method === "POST";
     const updateSettings =
       skillPath === "settings" && (method === "POST" || method === "PATCH");
+    const localCodexChat = pathname === "/api/agent/local-codex/chat";
     const isKnownMutatingRoute =
       refreshMatch ||
       rescan ||
@@ -705,7 +707,8 @@ export function createAgentRequestHandler(options: AgentHttpOptions = {}) {
       (pathname === "/api/agent/profiles" && method === "POST") ||
       (Boolean(profileIdMatch) &&
         (method === "PATCH" || method === "DELETE")) ||
-      (pathname === "/api/agent/chat" && method === "POST") ||
+      ((pathname === "/api/agent/chat" || localCodexChat) &&
+        method === "POST") ||
       (pathname === "/api/agent/library-playbook" && method === "POST") ||
       (pathname === "/api/agent/critique" && method === "POST") ||
       (pathname === "/api/agent/generate" && method === "POST");
@@ -952,7 +955,10 @@ export function createAgentRequestHandler(options: AgentHttpOptions = {}) {
     }
 
     const critique = pathname === "/api/agent/critique";
-    if ((pathname === "/api/agent/chat" || critique) && method === "POST") {
+    if (
+      (pathname === "/api/agent/chat" || localCodexChat || critique) &&
+      method === "POST"
+    ) {
       if (activeGenerations >= 3) {
         sendJson(res, 429, { error: "生成任务繁忙，请稍后重试" });
         return;
@@ -988,6 +994,44 @@ export function createAgentRequestHandler(options: AgentHttpOptions = {}) {
         const input = critique
           ? { kind: "critique" as const, ...critiqueRequestSchema.parse(body) }
           : { kind: "chat" as const, ...chatRequestSchema.parse(body) };
+        if (input.kind === "chat" && localCodexChat) {
+          const origin = req.headers.origin ?? "";
+          if (
+            !isLoopbackHost(req.headers.host ?? "") ||
+            !["127.0.0.1", "::1", "::ffff:127.0.0.1"].includes(
+              req.socket.remoteAddress ?? "",
+            ) ||
+            !(
+              origin === "forma://app" ||
+              /^https?:\/\/(localhost|127\.0\.0\.1|\[::1\])(:\d+)?$/.test(
+                origin,
+              )
+            )
+          )
+            throw Error("本机 Codex 仅可从本机编辑器使用");
+          if (input.selectionCount !== (input.selection ? 1 : 0))
+            throw Error("请单选图层进行改稿，或清空选区生成流程");
+          if (wantsSse)
+            writeSse("progress", {
+              stage: "processing",
+              message: input.selection
+                ? "Codex 正在读取选区并准备改稿…"
+                : "Codex 正在规划画板、浮层与交互…",
+            });
+          const result = await runLocalCodex(
+            parseDocument(input.document),
+            input.selection,
+            input.prompt,
+            AbortSignal.any([controller.signal, AbortSignal.timeout(180000)]),
+          );
+          if (!controller.signal.aborted) {
+            if (wantsSse) {
+              writeSse("result", result);
+              res.end();
+            } else sendJson(res, 200, result);
+          }
+          return;
+        }
         const profile = store.getResolvedProfile(input.profileId);
         if (!profile) {
           sendJson(res, 503, {

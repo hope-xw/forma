@@ -30,7 +30,7 @@ import {
   type AgentStatusResponse,
   type PendingAgentProposal as ClientProposal,
 } from "./agent-client";
-import { compactModelLabel } from "./agent/agent-copy";
+import { codexEditPrompts, compactModelLabel } from "./agent/agent-copy";
 import "./agent-ui.css";
 
 export type PendingAgentProposal = ClientProposal & { scopeProjectId: string };
@@ -45,7 +45,8 @@ export function episodeLimitReached(mentions: AgentMention[]) {
 }
 export const canvasScopeReady = "forma:canvas-scope-ready";
 
-export interface CanvasAgentBarProps {
+import { CodexSourcePicker, type CodexSourceProps } from "./CodexSourcePicker";
+export interface CanvasAgentBarProps extends CodexSourceProps {
   open: boolean;
   focusTick?: number;
   onClose(): void;
@@ -414,6 +415,8 @@ export function CanvasAgentBar({
   projectEpisodes,
   selection,
   selectionCount,
+  localCodex = false,
+  onLocalCodexChange,
   status,
   pendingProposal,
   applyingProposal = false,
@@ -442,8 +445,11 @@ export function CanvasAgentBar({
     [document.nodes, selection],
   );
   const starters = useMemo(
-    () => contextualStarters(selectedNode, document, selectionCount),
-    [selectedNode, document, selectionCount],
+    () =>
+      localCodex
+        ? codexEditPrompts(selectedNode, selectionCount)
+        : contextualStarters(selectedNode, document, selectionCount),
+    [localCodex, selectedNode, document, selectionCount],
   );
 
   useEffect(() => {
@@ -482,7 +488,8 @@ export function CanvasAgentBar({
 
   if (!open && !pendingProposal) return null;
 
-  const isConfigured = Boolean(status?.configured && status.activeProfile);
+  const isConfigured =
+    localCodex || Boolean(status?.configured && status.activeProfile);
   const supportsVision = Boolean(
     status?.activeProfile?.capabilities.supportsVision,
   );
@@ -494,11 +501,13 @@ export function CanvasAgentBar({
     ? `当前选区：${selectedNode.name}`
     : selectionCount > 1
       ? `已选 ${selectionCount} 个图层`
-      : "新建画板 · 当前页面";
+      : localCodex
+        ? "当前页面 · 新建流程"
+        : "新建画板 · 当前页面";
 
   function handleSubmit() {
     const trimmed = prompt.trim();
-    if (!trimmed || busy) return;
+    if (!trimmed || busy || (localCodex && selectionCount > 1)) return;
     if (!isConfigured) {
       onOpenConfig();
       return;
@@ -512,9 +521,11 @@ export function CanvasAgentBar({
         resolveProjectMemoryScope({ fileKey: "forma.document.v1" })
           .scopeProjectId,
       prompt: trimmed,
-      mentions,
+      mentions: localCodex ? [] : mentions,
       attachments:
-        supportsVision && attachments.length ? attachments : undefined,
+        !localCodex && supportsVision && attachments.length
+          ? attachments
+          : undefined,
     });
     setPrompt("");
     setMentions([]);
@@ -597,6 +608,12 @@ export function CanvasAgentBar({
             </span>
           </span>
 
+          {pendingProposal.codexSelection !== undefined && (
+            <details className="codex-change-list">
+              <summary>查看改动</summary>
+              <p>{pendingProposal.reply}</p>
+            </details>
+          )}
           {isProposalStale && (
             <span className="canvas-agent-hud-stale" role="status">
               <AlertTriangle size={11} />
@@ -639,7 +656,7 @@ export function CanvasAgentBar({
           role="region"
           aria-label="画布 AI 快捷对话栏"
         >
-          {mentionOpen && (
+          {!localCodex && mentionOpen && (
             <AgentMentionPopover
               document={document}
               episodes={projectEpisodes}
@@ -659,8 +676,13 @@ export function CanvasAgentBar({
               {scopeText}
             </span>
 
+            <CodexSourcePicker
+              localCodex={localCodex}
+              onLocalCodexChange={onLocalCodexChange}
+              disabled={busy}
+            />
             {/* Show active model chip ONLY when configured — eliminates duplicate unconnected nag */}
-            {isConfigured && status?.activeProfile && (
+            {!localCodex && isConfigured && status?.activeProfile && (
               <button
                 type="button"
                 className="canvas-agent-model-chip"
@@ -705,7 +727,7 @@ export function CanvasAgentBar({
             </div>
           </div>
 
-          {(mentions.length > 0 || attachments.length > 0) && (
+          {!localCodex && (mentions.length > 0 || attachments.length > 0) && (
             <div className="agent-chips-row">
               {mentions.map((m) => (
                 <span key={`${m.kind}:${m.id}`} className="agent-mention-chip">
@@ -758,68 +780,77 @@ export function CanvasAgentBar({
           )}
 
           <div className="canvas-agent-input-row">
-            <button
-              type="button"
-              className={`icon-btn icon-btn-sm ${mentionOpen ? "active" : ""}`}
-              aria-label="引用组件、变量、样式、画板或历史需求"
-              aria-expanded={mentionOpen}
-              data-tip="引用设计元素"
-              data-tip-kbd="@"
-              data-tip-desc="引用画布中的组件、样式变量或历史设计"
-              data-tip-side="top"
-              disabled={busy}
-              onClick={() => {
-                setMentionQuery("");
-                setMentionOpen((v) => !v);
-              }}
-            >
-              <AtSign size={14} />
-            </button>
+            {!localCodex && (
+              <>
+                <button
+                  type="button"
+                  className={`icon-btn icon-btn-sm ${mentionOpen ? "active" : ""}`}
+                  aria-label="引用组件、变量、样式、画板或历史需求"
+                  aria-expanded={mentionOpen}
+                  data-tip="引用设计元素"
+                  data-tip-kbd="@"
+                  data-tip-desc="引用画布中的组件、样式变量或历史设计"
+                  data-tip-side="top"
+                  disabled={busy}
+                  onClick={() => {
+                    setMentionQuery("");
+                    setMentionOpen((v) => !v);
+                  }}
+                >
+                  <AtSign size={14} />
+                </button>
 
-            <button
-              type="button"
-              className="icon-btn icon-btn-sm"
-              aria-label="添加参考图"
-              data-tip="添加参考图"
-              data-tip-desc={
-                !isConfigured
-                  ? "连接支持识图的模型后可上传参考图"
-                  : supportsVision
-                    ? "上传截图或草图供 AI 参考（最多 3 张）"
-                    : "当前模型未开启识图，可在模型设置中调整"
-              }
-              data-tip-side="top"
-              disabled={
-                busy ||
-                !isConfigured ||
-                !supportsVision ||
-                attachments.length >= 3
-              }
-              onClick={() => fileInputRef.current?.click()}
-            >
-              <ImagePlus size={14} />
-            </button>
+                <button
+                  type="button"
+                  className="icon-btn icon-btn-sm"
+                  aria-label="添加参考图"
+                  data-tip="添加参考图"
+                  data-tip-desc={
+                    !isConfigured
+                      ? "连接支持识图的模型后可上传参考图"
+                      : supportsVision
+                        ? "上传截图或草图供 AI 参考（最多 3 张）"
+                        : "当前模型未开启识图，可在模型设置中调整"
+                  }
+                  data-tip-side="top"
+                  disabled={
+                    busy ||
+                    !isConfigured ||
+                    !supportsVision ||
+                    attachments.length >= 3
+                  }
+                  onClick={() => fileInputRef.current?.click()}
+                >
+                  <ImagePlus size={14} />
+                </button>
 
-            <input
-              ref={fileInputRef}
-              type="file"
-              accept="image/jpeg,image/png,image/webp,image/gif"
-              multiple
-              hidden
-              onChange={(ev) => {
-                void handleAddImages(ev.currentTarget.files);
-                ev.currentTarget.value = "";
-              }}
-            />
-
+                <input
+                  ref={fileInputRef}
+                  type="file"
+                  accept="image/jpeg,image/png,image/webp,image/gif"
+                  multiple
+                  hidden
+                  onChange={(ev) => {
+                    void handleAddImages(ev.currentTarget.files);
+                    ev.currentTarget.value = "";
+                  }}
+                />
+              </>
+            )}
             <textarea
               ref={textareaRef}
               rows={1}
               aria-label="画布 AI 指令"
               placeholder={
-                selectedNode
-                  ? `描述想对「${selectedNode.name}」做的调整，输入 @ 可引用元素…`
-                  : "描述想生成的页面或修改内容，输入 @ 可引用元素…"
+                localCodex
+                  ? selection
+                    ? "让 Codex 修改当前选区…"
+                    : selectionCount > 1
+                      ? "请选择一个图层，或清空选区"
+                      : "描述页面、弹窗与成功和失败路径…"
+                  : selectedNode
+                    ? `描述想对「${selectedNode.name}」做的调整，输入 @ 可引用元素…`
+                    : "描述想生成的页面或修改内容，输入 @ 可引用元素…"
               }
               value={prompt}
               disabled={busy}
@@ -827,7 +858,7 @@ export function CanvasAgentBar({
                 const val = ev.target.value;
                 setPrompt(val);
                 const inlineMatch = val.match(/(?:^|\s)@([^\s@]*)$/);
-                if (inlineMatch) {
+                if (!localCodex && inlineMatch) {
                   setMentionQuery(inlineMatch[1] ?? "");
                   setMentionOpen(true);
                 } else if (mentionOpen && mentionQuery !== "") {
@@ -861,7 +892,7 @@ export function CanvasAgentBar({
                 type="button"
                 className="canvas-agent-send-btn"
                 aria-label="发送 AI 指令"
-                disabled={!prompt.trim()}
+                disabled={!prompt.trim() || (localCodex && selectionCount > 1)}
                 onClick={handleSubmit}
               >
                 <ArrowUp size={13} />
@@ -891,7 +922,7 @@ export function CanvasAgentBar({
             </p>
           )}
 
-          {!busy && !prompt.trim() && (
+          {!busy && !prompt.trim() && starters.length > 0 && (
             <div className="canvas-agent-starters" aria-label="快捷设计提示">
               {starters.map((starter) => (
                 <button

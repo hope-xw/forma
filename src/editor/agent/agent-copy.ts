@@ -117,6 +117,26 @@ export const GENERATION_MODE_META: Record<
   },
 };
 
+export function codexEditPrompts(
+  node: DesignDocument["nodes"][number] | null | undefined,
+  selectionCount: number,
+) {
+  if (selectionCount === 0)
+    return ["生成订单列表、详情与取消确认，包含空态和失败重试"];
+  if (!node || selectionCount !== 1) return [];
+  if (node.type === "text" || node.text)
+    return [
+      "将文案精简为一句话",
+      "将文字字号改为 18",
+      "把图层重命名为「标题」",
+    ];
+  return [
+    "将圆角设为 12",
+    ...(node.style.layout === "free" ? [] : ["将子项间距设为 8"]),
+    "把图层重命名为「主操作」",
+  ];
+}
+
 export const SELECTION_PROMPTS = [
   "优化留白与视觉层次",
   "整理为自动布局",

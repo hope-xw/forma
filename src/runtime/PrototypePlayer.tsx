@@ -362,12 +362,13 @@ export function PrototypePlayer({
       event === "click"
         ? { ...before, controls: { ...before.controls, [id]: value } }
         : before;
+    const online = navigator.onLine !== false;
     for (const rule of matching) {
-      const ruleActions = actionsFor(rule, previewSession);
+      const ruleActions = actionsFor(rule, previewSession, online);
       actions.push(...ruleActions);
       previewSession = act(program, previewSession, ruleActions, value);
     }
-    const next = trigger(program, before, id, value, event);
+    const next = trigger(program, before, id, value, event, online);
     const from = before.overlays.at(-1)?.target ?? before.screen;
     const to = next.overlays.at(-1)?.target ?? next.screen;
     if (from !== to || before.resetCount !== next.resetCount) {

@@ -905,6 +905,22 @@ function RuleEditor({
             )}
           </div>
         )}
+        <label>
+          <input
+            type="checkbox"
+            disabled={disabled}
+            checked={!!rule.requiresOnline}
+            onChange={(ev) =>
+              patch({
+                requiresOnline: ev.target.checked ? true : undefined,
+                ...(!ev.target.checked && !rule.condition
+                  ? { otherwise: undefined }
+                  : {}),
+              })
+            }
+          />
+          需要联网
+        </label>
         <select
           disabled={disabled}
           aria-label={label("条件变量")}
@@ -915,7 +931,7 @@ function RuleEditor({
               condition: id
                 ? { variable: id, operator: "equals", value: initial(id) }
                 : undefined,
-              ...(!id ? { otherwise: undefined } : {}),
+              ...(!id && !rule.requiresOnline ? { otherwise: undefined } : {}),
             });
           }}
         >
@@ -963,7 +979,7 @@ function RuleEditor({
         )}
       </section>
       {sequence("actions")}
-      {rule.condition && sequence("otherwise")}
+      {(rule.condition || rule.requiresOnline) && sequence("otherwise")}
     </>
   );
 }

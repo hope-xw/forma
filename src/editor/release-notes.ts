@@ -330,6 +330,24 @@ export const releaseUpdates: ReleaseUpdate[] = [
     date: "2026-11-30",
     summary: "修正画布、预览和 React 工程在原始尺寸下的圆角与矢量边缘色差。",
   },
+  {
+    version: "0.20.0",
+    date: "2026-11-30",
+    title: "用本机 Codex 修改选区",
+    summary: "选中图层，在 AI 面板或画布中用自然语言修改文案、样式和跳转。",
+    highlights: [
+      "可先查看逐项改动，采纳后一次撤销。支持使用本机已登录的 Codex CLI。",
+    ],
+  },
+  {
+    version: "0.21.0",
+    date: "2026-11-30",
+    title: "让 Codex 生成可点击的流程",
+    summary: "在空白画布描述需求即可生成订单列表、详情、确认浮层和失败重试。",
+    highlights: [
+      "手改列表与详情后，可单独让 Codex 修改浮层，保留组件实例和设计变量。",
+    ],
+  },
 ];
 
 export function publishedReleaseNotes(updates: readonly ReleaseUpdate[]) {

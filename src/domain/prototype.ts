@@ -47,6 +47,7 @@ export const actionSchema = z.discriminatedUnion("kind", [
 ]);
 const sequence = z.array(actionSchema).max(64);
 export const interactionSchema = z.object({
+  requiresOnline: z.literal(true).optional(),
   trigger: z.enum(["click", "hover", "delay"]).optional(),
   delayMs: z.number().int().min(0).max(2147483647).optional(),
   flow: z.string().trim().min(1).max(100).optional(),

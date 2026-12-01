@@ -14,6 +14,7 @@ const names = chosen.length
       "canvas-pro-feel",
       "canvas-phase2",
       "mcp-agent-runtime",
+      "local-codex",
       "color-profile",
       "professional-editor",
       "container-rules",

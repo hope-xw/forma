@@ -359,7 +359,11 @@ export function ChatMessageItem({
     >
       <div className="agent-msg-head">
         <span className="agent-msg-role" title={msg.modelUsed || undefined}>
-          {msg.role === "user" ? "我" : "Forma AI"}
+          {msg.role === "user"
+            ? "我"
+            : msg.providerName === "本机 Codex"
+              ? msg.providerName
+              : "Forma AI"}
         </span>
         {!!msg.recalledEpisodes?.length && (
           <span

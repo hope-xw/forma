@@ -18,6 +18,7 @@ import {
 } from "lucide-react";
 
 import { AgentMentionPopover, MentionKindIcon } from "./CanvasAgentBar";
+import { CodexSourcePicker } from "./CodexSourcePicker";
 import { ModelConfigModal } from "./ModelConfigModal";
 import { SkillsModal } from "./SkillsModal";
 import { compactModelLabel, mentionIdentity } from "./agent/agent-copy";
@@ -216,12 +217,16 @@ function Conversation(view: AgentSession["conversation"]) {
                 ? `要如何优化「${view.selectedNode.name}」？`
                 : view.selectionCount > 1
                   ? `要如何调整已选的 ${view.selectionCount} 个图层？`
-                  : "想设计什么界面？"}
+                  : view.localCodex
+                    ? "想设计什么流程？"
+                    : "想设计什么界面？"}
             </h3>
             <p>
-              {view.hasSelection
-                ? "可以直接调整排版、配色、文案，或整理为自动布局。"
-                : "描述页面目标与视觉方向，基于设计系统生成可编辑画板。"}
+              {view.localCodex
+                ? "清空选区可创建可点击的流程。单选图层可修改文案、跳转或样式。"
+                : view.hasSelection
+                  ? "可以直接调整排版、配色、文案，或整理为自动布局。"
+                  : "描述页面目标与视觉方向，基于设计系统生成可编辑画板。"}
             </p>
           </div>
 
@@ -276,21 +281,23 @@ function Conversation(view: AgentSession["conversation"]) {
             </div>
           )}
 
-          <div className="agent-starters-block">
-            <span className="agent-starters-label">试试这样说</span>
-            <div className="agent-quick-chips" aria-label="快捷设计需求">
-              {view.quickPrompts.map((chip) => (
-                <button
-                  key={chip}
-                  type="button"
-                  className="agent-quick-chip"
-                  onClick={() => view.choosePrompt(chip)}
-                >
-                  {chip}
-                </button>
-              ))}
+          {view.quickPrompts.length > 0 && (
+            <div className="agent-starters-block">
+              <span className="agent-starters-label">试试这样说</span>
+              <div className="agent-quick-chips" aria-label="快捷设计需求">
+                {view.quickPrompts.map((chip) => (
+                  <button
+                    key={chip}
+                    type="button"
+                    className="agent-quick-chip"
+                    onClick={() => view.choosePrompt(chip)}
+                  >
+                    {chip}
+                  </button>
+                ))}
+              </div>
             </div>
-          </div>
+          )}
         </div>
       ) : (
         <div className="agent-chat-thread" role="log" aria-label="AI 对话记录">
@@ -420,8 +427,10 @@ function Conversation(view: AgentSession["conversation"]) {
 function Composer(view: AgentSession["composer"]) {
   return (
     <div className="agent-composer">
-      {view.picker && <AgentMentionPopover {...view.picker} />}
-      {view.skills && view.skills.length > 0 && (
+      {!view.localCodex && view.picker && (
+        <AgentMentionPopover {...view.picker} />
+      )}
+      {!view.localCodex && view.skills && view.skills.length > 0 && (
         <details className="agent-turn-skills">
           <summary>
             本轮技能
@@ -454,7 +463,7 @@ function Composer(view: AgentSession["composer"]) {
           </div>
         </details>
       )}
-      {view.skillError && (
+      {!view.localCodex && view.skillError && (
         <p className="agent-config-error" role="status">
           无法载入本轮技能，可在「设计技能」中重试。
         </p>
@@ -462,7 +471,7 @@ function Composer(view: AgentSession["composer"]) {
 
       <div className="agent-composer-box">
         {/* Active context tags — only shown when user set constraints or attached refs */}
-        {view.hasContext && (
+        {!view.localCodex && view.hasContext && (
           <div className="agent-chips-row agent-composer-context">
             {view.mentions.map((m) => (
               <span key={mentionIdentity(m)} className="agent-mention-chip">
@@ -530,9 +539,15 @@ function Composer(view: AgentSession["composer"]) {
           rows={2}
           aria-label="设计需求"
           placeholder={
-            view.hasSelection
-              ? "告诉 Forma AI 如何调整选中内容…"
-              : "描述想设计的页面或交互…"
+            view.localCodex
+              ? view.singleSelection
+                ? "让 Codex 修改当前选区…"
+                : view.selectionCount > 1
+                  ? "请选择一个图层，或清空选区"
+                  : "描述页面、弹窗与成功和失败路径…"
+              : view.hasSelection
+                ? "告诉 Forma AI 如何调整选中内容…"
+                : "描述想设计的页面或交互…"
           }
           value={view.prompt}
           disabled={view.busy}
@@ -542,66 +557,74 @@ function Composer(view: AgentSession["composer"]) {
 
         <div className="agent-composer-footer agent-composer-actions">
           <div className="agent-composer-tools">
-            <button
-              type="button"
-              className={`icon-btn icon-btn-sm ${view.mentionOpen ? "active" : ""}`}
-              aria-label="引用组件、变量、样式、画板或历史需求"
-              aria-expanded={view.mentionOpen}
-              data-tip="引用设计元素"
-              data-tip-kbd="@"
-              data-tip-desc="引用画布中的组件、样式变量或历史设计"
-              data-tip-side="top"
+            <CodexSourcePicker
+              localCodex={view.localCodex}
+              onLocalCodexChange={view.onLocalCodexChange}
               disabled={view.busy}
-              onClick={view.toggleMentions}
-            >
-              <AtSign size={13} />
-            </button>
+            />
+            {!view.localCodex && (
+              <>
+                <button
+                  type="button"
+                  className={`icon-btn icon-btn-sm ${view.mentionOpen ? "active" : ""}`}
+                  aria-label="引用组件、变量、样式、画板或历史需求"
+                  aria-expanded={view.mentionOpen}
+                  data-tip="引用设计元素"
+                  data-tip-kbd="@"
+                  data-tip-desc="引用画布中的组件、样式变量或历史设计"
+                  data-tip-side="top"
+                  disabled={view.busy}
+                  onClick={view.toggleMentions}
+                >
+                  <AtSign size={13} />
+                </button>
 
-            <button
-              type="button"
-              className="icon-btn icon-btn-sm"
-              aria-label="上传参考图"
-              data-tip="添加参考图"
-              data-tip-desc={
-                view.connection !== "ready"
-                  ? "连接支持识图的模型后可上传参考图"
-                  : view.supportsVision
-                    ? "上传界面截图或草图供 AI 参考（最多 3 张）"
-                    : "当前模型未开启识图，可在模型设置中调整"
-              }
-              data-tip-side="top"
-              disabled={
-                view.busy ||
-                view.connection !== "ready" ||
-                !view.supportsVision ||
-                view.attachments.length >= 3
-              }
-              onClick={() => view.fileInputRef.current?.click()}
-            >
-              <ImagePlus size={13} />
-            </button>
+                <button
+                  type="button"
+                  className="icon-btn icon-btn-sm"
+                  aria-label="上传参考图"
+                  data-tip="添加参考图"
+                  data-tip-desc={
+                    view.connection !== "ready"
+                      ? "连接支持识图的模型后可上传参考图"
+                      : view.supportsVision
+                        ? "上传界面截图或草图供 AI 参考（最多 3 张）"
+                        : "当前模型未开启识图，可在模型设置中调整"
+                  }
+                  data-tip-side="top"
+                  disabled={
+                    view.busy ||
+                    view.connection !== "ready" ||
+                    !view.supportsVision ||
+                    view.attachments.length >= 3
+                  }
+                  onClick={() => view.fileInputRef.current?.click()}
+                >
+                  <ImagePlus size={13} />
+                </button>
 
-            <label
-              className="agent-composer-lib-pill"
-              data-tip="目标组件库"
-              data-tip-side="top"
-            >
-              <Package size={12} aria-hidden="true" />
-              <select
-                aria-label="目标组件库"
-                value={view.selectedLibraryId}
-                disabled={view.busy}
-                onChange={(event) => view.chooseLibrary(event.target.value)}
-              >
-                <option value="">自动匹配</option>
-                {view.libraries.map((lib) => (
-                  <option key={lib.id} value={lib.id}>
-                    {lib.name}
-                  </option>
-                ))}
-              </select>
-            </label>
-
+                <label
+                  className="agent-composer-lib-pill"
+                  data-tip="目标组件库"
+                  data-tip-side="top"
+                >
+                  <Package size={12} aria-hidden="true" />
+                  <select
+                    aria-label="目标组件库"
+                    value={view.selectedLibraryId}
+                    disabled={view.busy}
+                    onChange={(event) => view.chooseLibrary(event.target.value)}
+                  >
+                    <option value="">自动匹配</option>
+                    {view.libraries.map((lib) => (
+                      <option key={lib.id} value={lib.id}>
+                        {lib.name}
+                      </option>
+                    ))}
+                  </select>
+                </label>
+              </>
+            )}
             <input
               ref={view.fileInputRef}
               type="file"
@@ -616,42 +639,44 @@ function Composer(view: AgentSession["composer"]) {
           </div>
 
           <div className="agent-composer-submit-group">
-            {view.connection === "ready" && view.activeProfile && (
-              <div
-                className="agent-model-pill"
-                data-tip={view.activeModelSummary}
-                data-tip-side="top"
-              >
-                <span
-                  className="agent-status-dot is-ready"
-                  aria-hidden="true"
-                  style={
-                    view.profileBadge
-                      ? { background: view.profileBadge.accent }
-                      : undefined
-                  }
-                />
-                <select
-                  aria-label="切换当前模型"
-                  value={view.activeProfile.selectedModel}
-                  disabled={
-                    view.busy ||
-                    view.switchingModel ||
-                    view.activeProfile.source === "env"
-                  }
-                  onChange={(ev) =>
-                    void view.handleModelSwitch(ev.target.value)
-                  }
+            {view.connection === "ready" &&
+              !view.localCodex &&
+              view.activeProfile && (
+                <div
+                  className="agent-model-pill"
+                  data-tip={view.activeModelSummary}
+                  data-tip-side="top"
                 >
-                  {view.activeModels.map((m) => (
-                    <option key={m.id} value={m.id}>
-                      {compactModelLabel(m.id, m.label)}
-                      {m.recommended ? " ★" : ""}
-                    </option>
-                  ))}
-                </select>
-              </div>
-            )}
+                  <span
+                    className="agent-status-dot is-ready"
+                    aria-hidden="true"
+                    style={
+                      view.profileBadge
+                        ? { background: view.profileBadge.accent }
+                        : undefined
+                    }
+                  />
+                  <select
+                    aria-label="切换当前模型"
+                    value={view.activeProfile.selectedModel}
+                    disabled={
+                      view.busy ||
+                      view.switchingModel ||
+                      view.activeProfile.source === "env"
+                    }
+                    onChange={(ev) =>
+                      void view.handleModelSwitch(ev.target.value)
+                    }
+                  >
+                    {view.activeModels.map((m) => (
+                      <option key={m.id} value={m.id}>
+                        {compactModelLabel(m.id, m.label)}
+                        {m.recommended ? " ★" : ""}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+              )}
 
             {view.busy ? (
               <button
@@ -679,6 +704,7 @@ function Composer(view: AgentSession["composer"]) {
                 data-tip-kbd={view.connection === "ready" ? "↵" : undefined}
                 data-tip-side="top"
                 disabled={
+                  (view.localCodex && view.selectionCount > 1) ||
                   view.lifetimeInvalid ||
                   !view.prompt.trim() ||
                   view.connection !== "ready"

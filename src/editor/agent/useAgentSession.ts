@@ -64,6 +64,7 @@ import {
   type HtmlDesignDraftProposal,
 } from "../agent-client";
 import {
+  codexEditPrompts,
   FIXED_PROGRESS_LABELS,
   HTML_COMPILE_PROGRESS,
   mentionIdentity,
@@ -106,6 +107,9 @@ import {
 } from "../../application/agent-session";
 
 export interface AgentPanelProps {
+  localCodex?: boolean;
+  codexTabActive?: boolean;
+  onLocalCodexChange?(active: boolean): void;
   document: DesignDocument;
   activePageId?: string;
   fileKey?: string;
@@ -206,6 +210,9 @@ export function useAgentSession({
   getFileLifetimeToken,
   getFileDocumentEpoch,
   fileLifetimeInvalid = false,
+  localCodex = false,
+  codexTabActive = true,
+  onLocalCodexChange,
   onFileLifetimeInvalidated,
   activeProject: suppliedProject,
   onProjectScopeChanged,
@@ -514,8 +521,9 @@ export function useAgentSession({
     el.style.height = `${Math.min(Math.max(el.scrollHeight, 38), 120)}px`;
   }, [prompt]);
 
-  const connection: "idle" | "checking" | "ready" | "unavailable" =
-    connectionState === "checking"
+  const connection: "idle" | "checking" | "ready" | "unavailable" = localCodex
+    ? "ready"
+    : connectionState === "checking"
       ? "checking"
       : effectiveStatus?.configured
         ? "ready"
@@ -540,7 +548,15 @@ export function useAgentSession({
   const checkRunRevision = useRef<(() => boolean) | null>(null);
   useLayoutEffect(() => {
     checkRunRevision.current?.();
-  }, [document.id, document.revision, scopeId]);
+  }, [
+    document.id,
+    document.revision,
+    scopeId,
+    selection,
+    selectionCount,
+    codexTabActive,
+    localCodex,
+  ]);
 
   const selectedNode = useMemo(
     () => (selection ? document.nodes.find((n) => n.id === selection) : null),
@@ -549,6 +565,8 @@ export function useAgentSession({
 
   // Keep latest values in refs for async chat invocations triggered externally
   const latestRef = useRef({
+    codexTabActive,
+    localCodex,
     document,
     activeProject,
     activeProposal,
@@ -561,6 +579,8 @@ export function useAgentSession({
     messages,
   });
   latestRef.current = {
+    codexTabActive,
+    localCodex,
     document,
     activeProject,
     activeProposal,
@@ -849,6 +869,10 @@ export function useAgentSession({
       messages: currentMessages,
     } = latestRef.current;
 
+    if (localCodex && (count > 1 || !codexTabActive || (count === 1 && !sel))) {
+      setError("请单选图层进行改稿，或清空选区生成流程");
+      return;
+    }
     abort.current?.abort();
     refining.current = null;
     const controller = new AbortController();
@@ -856,6 +880,10 @@ export function useAgentSession({
 
     const baseRevision = doc.revision;
     const baseScopeId = memoryScope.scopeProjectId;
+    const userMsgId = `u-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`;
+    const assistantMsgId = `a-${userMsgId}`;
+    let previewReady = false;
+    if (localCodex) checkRunRevision.current = isCurrent;
     const wireMentions: AgentMention[] = [];
     const explicitEpisodeIds: string[] = [];
 
@@ -884,9 +912,11 @@ export function useAgentSession({
       const liveScopeId = checkProject(liveProject);
       if (!liveScopeId) return;
       const updateEpisodes = beginRead();
-      liveEpisodes = await listScopeEpisodes(liveScopeId, {
-        requireDurable: typeof indexedDB !== "undefined",
-      });
+      liveEpisodes = localCodex
+        ? []
+        : await listScopeEpisodes(liveScopeId, {
+            requireDurable: typeof indexedDB !== "undefined",
+          });
       if (controller.signal.aborted) return;
       // Listing and scope verification use separate transactions.
       const verified = await readDurableSessionProject(sessionIdentity);
@@ -932,24 +962,26 @@ export function useAgentSession({
       return;
     }
 
-    const roundSkills = inputReq.sourceSkills ?? activeSkills;
+    const roundSkills = localCodex
+      ? []
+      : (inputReq.sourceSkills ?? activeSkills);
     const generation = chatGeneration(
       selected,
       generationMode,
       inputReq.confirmedScope,
     );
-    const libraryId = generation.confirmedScope
-      ? generation.confirmedScope.targetLibraryId
-      : selectedLibraryId || undefined;
-    let previewReady = false;
-    const profile = currentStatus?.activeProfile;
+    const libraryId = localCodex
+      ? undefined
+      : generation.confirmedScope
+        ? generation.confirmedScope.targetLibraryId
+        : selectedLibraryId || undefined;
+    const profile = localCodex ? null : currentStatus?.activeProfile;
     const context = {
       prompt: trimmed,
       document: doc,
       selection: sel,
     };
     setActiveSkills([]);
-    const userMsgId = `u-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`;
     const userMsg: ChatMessage = {
       id: userMsgId,
       role: "user",
@@ -988,7 +1020,6 @@ export function useAgentSession({
       setMentionOpen(false);
     }
 
-    const assistantMsgId = `a-${userMsgId}`;
     function restoreScope() {
       if (inputReq.scopeMessageId)
         setMessages((previous) =>
@@ -1014,6 +1045,11 @@ export function useAgentSession({
         return false;
       const scopeChanged = latestRef.current.scopeProjectId !== baseScopeId;
       if (
+        (!localCodex ||
+          (latestRef.current.localCodex &&
+            latestRef.current.codexTabActive &&
+            latestRef.current.selection === sel &&
+            latestRef.current.selectionCount === count)) &&
         !scopeChanged &&
         latestRef.current.document.id === doc.id &&
         latestRef.current.document.revision === baseRevision
@@ -1026,7 +1062,9 @@ export function useAgentSession({
       setError(
         scopeChanged
           ? staleProposalMessage
-          : "生成期间文档已修改，已丢弃过期提案，可重新确认或发送",
+          : localCodex
+            ? "选区、文件或版本已改变，已停止本次 Codex 改稿"
+            : "生成期间文档已修改，已丢弃过期提案，可重新确认或发送",
       );
       if (previewReady) {
         previewReady = false;
@@ -1084,30 +1122,33 @@ export function useAgentSession({
         limit: 5,
       });
       const recalledEpisodeIds = recalledEpisodes.map((ep) => ep.id);
+      if (!isCurrent()) return;
       const result = await streamAgentChat(
-        {
-          ...context,
-          selectionCount: count,
-          targetLibraryId: libraryId,
-          ...generation,
-          memoryScope: {
-            projectId: scopeId,
-            projectName: activeProject?.name,
-            fileKey: effectiveFileKey,
-            libraryId,
-            userId: memoryScope.userId,
-          },
-          recalledEpisodes: recalledEpisodes.length
-            ? recalledEpisodes
-            : undefined,
-          profileId: profile?.id,
-          model: profile?.selectedModel,
-          history,
-          mentions: wireMentions.length ? wireMentions : undefined,
-          attachments: userMsg.attachments,
-          viewportCenter: center,
-          activeSkills: roundSkills.length ? roundSkills : undefined,
-        },
+        localCodex
+          ? { ...context, executor: "local-codex", selectionCount: count }
+          : {
+              ...context,
+              selectionCount: count,
+              targetLibraryId: libraryId,
+              ...generation,
+              memoryScope: {
+                projectId: scopeId,
+                projectName: activeProject?.name,
+                fileKey: effectiveFileKey,
+                libraryId,
+                userId: memoryScope.userId,
+              },
+              recalledEpisodes: recalledEpisodes.length
+                ? recalledEpisodes
+                : undefined,
+              profileId: profile?.id,
+              model: profile?.selectedModel,
+              history,
+              mentions: wireMentions.length ? wireMentions : undefined,
+              attachments: userMsg.attachments,
+              viewportCenter: center,
+              activeSkills: roundSkills.length ? roundSkills : undefined,
+            },
         (event) => {
           if (!isCurrent()) return;
           const stage = Object.hasOwn(FIXED_PROGRESS_LABELS, event.stage)
@@ -1115,7 +1156,11 @@ export function useAgentSession({
             : undefined;
           reportProgress({
             stage: stage ?? "processing",
-            message: stage ? FIXED_PROGRESS_LABELS[stage] : "正在处理设计需求…",
+            message: localCodex
+              ? "Codex 正在准备选区改稿…"
+              : stage
+                ? FIXED_PROGRESS_LABELS[stage]
+                : "正在处理设计需求…",
             detail:
               event.detail && /^已接收 \d+ 字符$/.test(event.detail)
                 ? event.detail
@@ -1145,6 +1190,7 @@ export function useAgentSession({
         const tx = validateProposal(context, result.transaction);
         proposal = {
           transaction: tx,
+          ...(localCodex && { codexSelection: sel }),
           summary: result.summary || `${tx.operations.length} 项改动`,
           reply: result.reply,
           createdRootIds: result.createdRootIds?.length
@@ -1215,7 +1261,10 @@ export function useAgentSession({
         proposalId: proposal ? assistantMsgId : undefined,
       };
       setMessages((prev) => [...prev, assistantMsg]);
-      if (inputReq.fromCanvas && assistantMsg.scopeProposal)
+      if (
+        inputReq.fromCanvas &&
+        (assistantMsg.scopeProposal || (localCodex && !proposal))
+      )
         window.dispatchEvent(new Event(canvasScopeReady));
 
       if (!proposal) return;
@@ -1359,9 +1408,11 @@ export function useAgentSession({
       clearComposer: !canvasInput && !retry,
       fromCanvas: !!canvasInput,
     };
-    const scope = card?.scopeProposal;
+    if (localCodex) input = { prompt: input.prompt, mentions: [] };
+    const scope = localCodex ? undefined : card?.scopeProposal;
     const supplement = input.prompt.trim();
     if (
+      localCodex ||
       !card ||
       !scope ||
       card.scopeConfirmed ||
@@ -1549,7 +1600,11 @@ export function useAgentSession({
   }
 
   const supportsVision = Boolean(activeProfile?.capabilities.supportsVision);
-  const quickPrompts = hasSelection ? SELECTION_PROMPTS : PAGE_PROMPTS;
+  const quickPrompts = localCodex
+    ? codexEditPrompts(selectedNode, selectionCount)
+    : hasSelection
+      ? SELECTION_PROMPTS
+      : PAGE_PROMPTS;
   const activeModels =
     activeProfile && activeProfile.models.length > 0
       ? activeProfile.models
@@ -1703,7 +1758,7 @@ export function useAgentSession({
     return {
       msg,
       isLatestAssistant: msg === latestAssistant,
-      scopeDisabled: busy || connection !== "ready",
+      scopeDisabled: localCodex || busy || connection !== "ready",
       invalidatedReason: scopeProblem(
         msg,
         selection,
@@ -1743,6 +1798,7 @@ export function useAgentSession({
       isSubmitKey &&
       prompt.trim() &&
       connection === "ready" &&
+      (!localCodex || selectionCount <= 1) &&
       !busy &&
       !lifetimeInvalid
     ) {
@@ -1785,6 +1841,7 @@ export function useAgentSession({
     },
     drawer: memoryDrawerOpen ? drawer : null,
     conversation: {
+      localCodex,
       isEmptyConversation,
       selectedNode,
       selectionCount,
@@ -1825,6 +1882,10 @@ export function useAgentSession({
       error,
     },
     composer: {
+      localCodex,
+      onLocalCodexChange,
+      selectionCount,
+      singleSelection: !!selection && selectionCount === 1,
       picker,
       libraries: Object.values(document.libraries ?? {}),
       selectedLibraryId,
