@@ -113,6 +113,11 @@ const extensions = [".dmg", ".dmg.blockmap", ".zip", ".zip.blockmap"];
 const string = { type: "string" } as const,
   flag = { type: "boolean" } as const,
   repeated = { type: "string", multiple: true } as const;
+function completedLocally(packaged: boolean) {
+  return packaged
+    ? "桌面包已通过本机验收。推送源码版本标签后，运行 python3 scripts/release/deliver-github.py --publish 完成 GitHub 发布与旧包清理。"
+    : "版本变更已写入工作区。";
+}
 function print(report: object, label: string, json?: boolean) {
   if (!json) console.log(label);
   console.log(JSON.stringify(report, null, 2));
@@ -1423,7 +1428,11 @@ export async function main(
         (!flags.confirmMajor || !tx.releaseEntry.migrationNotes?.trim())
       )
         throw Error("Major release requires --confirm-major");
-      print(await execute(root, tx, flags, hooks), "发布完成。", values.json);
+      print(
+        await execute(root, tx, flags, hooks),
+        completedLocally(tx.decision.packageDesktop),
+        values.json,
+      );
       return;
     }
     if (values.resume || values.rollback) throw Error("No unfinished release");
@@ -1756,7 +1765,7 @@ export async function main(
     }
     print(
       await execute(root, tx, flags, hooks, true),
-      "发布完成。",
+      completedLocally(tx.decision.packageDesktop),
       values.json,
     );
   } finally {

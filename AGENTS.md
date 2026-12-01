@@ -52,6 +52,8 @@
 | 大文档性能 | 按[交接文档](docs/HANDOFF.md)用生产预览运行 `layer-tree` 和 `complex` 两个场景，分别记录平铺图层与复杂嵌套画板的结果。 |
 | 版本更新与桌面打包 | 交付前运行 `npm run release:assess` 判定升版与打包需求；需要发版时使用 `npm run release:run` 同步完成版本号/日志更新、全量门禁、桌面端打包及只读挂载 DMG 实机验收（详见[版本分级与自动化打包规范](docs/specs/VERSIONING-AND-DESKTOP.md#5-版本升级判定与同步打包规则)）。 |
 
+每次产出桌面安装包，交付人继续把对应源码提交和版本标签推送到 GitHub，再执行 `python3 scripts/release/deliver-github.py --publish`。它会补传附件、设置 Latest，核对每个本地版本在 GitHub 的公开下载、字节数和 SHA-256，再清理旧包。最终回复须给出公开 Release 链接及本地保留版本。[发布与保留规则](docs/specs/VERSIONING-AND-DESKTOP.md#6-github-发布与本地安装包保留)
+
 ## 版本升级与同步打包规则
 
 每次完成功能开发或问题修复、进入最终交付前，**必须**根据变更的体量与重要程度运行 `npm run release:assess` 评估是否需要递增版本号并同步构建桌面安装包，禁止重大功能交付后遗漏版本递增或让安装包长期滞后于工作区代码：

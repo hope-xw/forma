@@ -1,0 +1,430 @@
+{
+  "date": "2026-12-01",
+  "repository": "hope-xw/forma",
+  "latest": "v0.21.0",
+  "releaseUrl": "https://github.com/hope-xw/forma/releases/tag/v0.21.0",
+  "source": {
+    "commit": "0fc4a54d4ca405bc0b3566d1de1b09bf1198c3c9",
+    "verifiedBuildInputs": 309
+  },
+  "previouslyPublished": [
+    "v0.12.0",
+    "v0.15.0",
+    "v0.18.0",
+    "v0.19.2"
+  ],
+  "newHistoricalArchives": [
+    "archive-v0.20.0",
+    "archive-v0.19.1",
+    "archive-v0.19.0",
+    "archive-v0.17.0",
+    "archive-v0.16.0",
+    "archive-v0.14.0",
+    "archive-v0.13.0"
+  ],
+  "publicDownloadCheck": "Anonymous HTTP 206 for byte 0, Content-Range size and first byte checked; all 48 local files and GitHub digests matched the original desktop receipt. Latest was also downloaded and hashed in full.",
+  "assets": [
+    {
+      "release": "v0.12.0",
+      "filename": "Forma-0.12.0-arm64.dmg",
+      "bytes": 125420820,
+      "sha256": "618d97218b98899c6644b1410a29402dc7726875334982a8c882906726b2f41a",
+      "publicUrl": "https://github.com/hope-xw/forma/releases/download/v0.12.0/Forma-0.12.0-arm64.dmg"
+    },
+    {
+      "release": "v0.12.0",
+      "filename": "Forma-0.12.0-arm64.dmg.blockmap",
+      "bytes": 133014,
+      "sha256": "0e42c5b7ffc1e00854cb437ce3588c11e082a9d2a824e609ab427ab4460847c4",
+      "publicUrl": "https://github.com/hope-xw/forma/releases/download/v0.12.0/Forma-0.12.0-arm64.dmg.blockmap"
+    },
+    {
+      "release": "v0.12.0",
+      "filename": "Forma-0.12.0-arm64.zip",
+      "bytes": 120987815,
+      "sha256": "e24c1ba4d0a413a9a2e0e0ac7a6f963001d2579390792c123662480e4dba5665",
+      "publicUrl": "https://github.com/hope-xw/forma/releases/download/v0.12.0/Forma-0.12.0-arm64.zip"
+    },
+    {
+      "release": "v0.12.0",
+      "filename": "Forma-0.12.0-arm64.zip.blockmap",
+      "bytes": 127796,
+      "sha256": "2c19c9992482348b0186de705af2fdcdab6af9a8d9d91e8f10d0e8c5d42938e6",
+      "publicUrl": "https://github.com/hope-xw/forma/releases/download/v0.12.0/Forma-0.12.0-arm64.zip.blockmap"
+    },
+    {
+      "release": "archive-v0.13.0",
+      "filename": "Forma-0.13.0-arm64.dmg",
+      "bytes": 125457881,
+      "sha256": "9614085d996f3f844d4e9405812c3f50a663be7f13a63c46dffb8afe37e793f6",
+      "publicUrl": "https://github.com/hope-xw/forma/releases/download/archive-v0.13.0/Forma-0.13.0-arm64.dmg"
+    },
+    {
+      "release": "archive-v0.13.0",
+      "filename": "Forma-0.13.0-arm64.dmg.blockmap",
+      "bytes": 132087,
+      "sha256": "f5fdaf04207e93b45e3677954b878d1917978b629c1b164bbb3563ab1750334f",
+      "publicUrl": "https://github.com/hope-xw/forma/releases/download/archive-v0.13.0/Forma-0.13.0-arm64.dmg.blockmap"
+    },
+    {
+      "release": "archive-v0.13.0",
+      "filename": "Forma-0.13.0-arm64.zip",
+      "bytes": 121010552,
+      "sha256": "b9bb7f54ea150c51186487d6776717cb14f26cb78b64b6cc3bb3ee8d242f6a21",
+      "publicUrl": "https://github.com/hope-xw/forma/releases/download/archive-v0.13.0/Forma-0.13.0-arm64.zip"
+    },
+    {
+      "release": "archive-v0.13.0",
+      "filename": "Forma-0.13.0-arm64.zip.blockmap",
+      "bytes": 128042,
+      "sha256": "084377d6bf52d03ec8caf1b9c3c5b4c7be5cb39080652859b1cf6d5ef45cf49b",
+      "publicUrl": "https://github.com/hope-xw/forma/releases/download/archive-v0.13.0/Forma-0.13.0-arm64.zip.blockmap"
+    },
+    {
+      "release": "archive-v0.14.0",
+      "filename": "Forma-0.14.0-arm64.dmg",
+      "bytes": 125450578,
+      "sha256": "4048ab601551a4dfb670607c45ecc22339350f0273f3b3f32b5b1c368a5c3b12",
+      "publicUrl": "https://github.com/hope-xw/forma/releases/download/archive-v0.14.0/Forma-0.14.0-arm64.dmg"
+    },
+    {
+      "release": "archive-v0.14.0",
+      "filename": "Forma-0.14.0-arm64.dmg.blockmap",
+      "bytes": 131745,
+      "sha256": "5f9eaf335b0f7b4b5b8eea3dbf4d477c0df76273f84b65c3d562d54696ba57d3",
+      "publicUrl": "https://github.com/hope-xw/forma/releases/download/archive-v0.14.0/Forma-0.14.0-arm64.dmg.blockmap"
+    },
+    {
+      "release": "archive-v0.14.0",
+      "filename": "Forma-0.14.0-arm64.zip",
+      "bytes": 121023875,
+      "sha256": "aba9b43da38665dd4dca6654976e60d0f2090a67550eb3bb5bfefbdf95a4e948",
+      "publicUrl": "https://github.com/hope-xw/forma/releases/download/archive-v0.14.0/Forma-0.14.0-arm64.zip"
+    },
+    {
+      "release": "archive-v0.14.0",
+      "filename": "Forma-0.14.0-arm64.zip.blockmap",
+      "bytes": 128421,
+      "sha256": "d2633a9fa2201b26217d5d49c6b5227d5ae5a428bd841322ac02d9ac0e3ef38a",
+      "publicUrl": "https://github.com/hope-xw/forma/releases/download/archive-v0.14.0/Forma-0.14.0-arm64.zip.blockmap"
+    },
+    {
+      "release": "v0.15.0",
+      "filename": "Forma-0.15.0-arm64.dmg",
+      "bytes": 125685552,
+      "sha256": "693c84a9be5317c7248c1f48837c295a809225d21f0974b50fa14208dab65ba0",
+      "publicUrl": "https://github.com/hope-xw/forma/releases/download/v0.15.0/Forma-0.15.0-arm64.dmg"
+    },
+    {
+      "release": "v0.15.0",
+      "filename": "Forma-0.15.0-arm64.dmg.blockmap",
+      "bytes": 132576,
+      "sha256": "035a05e93ef9f90c9a320123fcdfc463a8875e44725fa0ed28737dd94b27f922",
+      "publicUrl": "https://github.com/hope-xw/forma/releases/download/v0.15.0/Forma-0.15.0-arm64.dmg.blockmap"
+    },
+    {
+      "release": "v0.15.0",
+      "filename": "Forma-0.15.0-arm64.zip",
+      "bytes": 121227387,
+      "sha256": "b75f2cfa124b24116a18cba148acbe9e4f0c13e51a6aa56e17152269b357c14f",
+      "publicUrl": "https://github.com/hope-xw/forma/releases/download/v0.15.0/Forma-0.15.0-arm64.zip"
+    },
+    {
+      "release": "v0.15.0",
+      "filename": "Forma-0.15.0-arm64.zip.blockmap",
+      "bytes": 128079,
+      "sha256": "73f527c262a79bb6febfa104f17a3b9e691bb5d07d635e112482ea8a92e8a2cd",
+      "publicUrl": "https://github.com/hope-xw/forma/releases/download/v0.15.0/Forma-0.15.0-arm64.zip.blockmap"
+    },
+    {
+      "release": "archive-v0.16.0",
+      "filename": "Forma-0.16.0-arm64.dmg",
+      "bytes": 125686563,
+      "sha256": "cfb4ea1cdcd5b21286f4b591cd640f081309d71cafbea040dd0ee625a8c505b9",
+      "publicUrl": "https://github.com/hope-xw/forma/releases/download/archive-v0.16.0/Forma-0.16.0-arm64.dmg"
+    },
+    {
+      "release": "archive-v0.16.0",
+      "filename": "Forma-0.16.0-arm64.dmg.blockmap",
+      "bytes": 133467,
+      "sha256": "e1b4dc2d1fbe531c686a58958217709d9043dd8e9a7a289306c5ee57d3f4607a",
+      "publicUrl": "https://github.com/hope-xw/forma/releases/download/archive-v0.16.0/Forma-0.16.0-arm64.dmg.blockmap"
+    },
+    {
+      "release": "archive-v0.16.0",
+      "filename": "Forma-0.16.0-arm64.zip",
+      "bytes": 121243927,
+      "sha256": "2ed5bf0da41576412fd8093bfcec300538b9f38753cb96f6f285b79f51299d85",
+      "publicUrl": "https://github.com/hope-xw/forma/releases/download/archive-v0.16.0/Forma-0.16.0-arm64.zip"
+    },
+    {
+      "release": "archive-v0.16.0",
+      "filename": "Forma-0.16.0-arm64.zip.blockmap",
+      "bytes": 128061,
+      "sha256": "d610b841675eeb0f5762a5b70800f7c270f8a8294198a2a9820e1ada72b16d91",
+      "publicUrl": "https://github.com/hope-xw/forma/releases/download/archive-v0.16.0/Forma-0.16.0-arm64.zip.blockmap"
+    },
+    {
+      "release": "archive-v0.17.0",
+      "filename": "Forma-0.17.0-arm64.dmg",
+      "bytes": 125718050,
+      "sha256": "4965a45501e7f8bd06f3aecf666619b4d785b17f3ab0c089ebfa2228a3ef8638",
+      "publicUrl": "https://github.com/hope-xw/forma/releases/download/archive-v0.17.0/Forma-0.17.0-arm64.dmg"
+    },
+    {
+      "release": "archive-v0.17.0",
+      "filename": "Forma-0.17.0-arm64.dmg.blockmap",
+      "bytes": 133311,
+      "sha256": "017cc990a65bc13f6814049e8a3a4666a4e027fb71f2d18195e2478205380cfe",
+      "publicUrl": "https://github.com/hope-xw/forma/releases/download/archive-v0.17.0/Forma-0.17.0-arm64.dmg.blockmap"
+    },
+    {
+      "release": "archive-v0.17.0",
+      "filename": "Forma-0.17.0-arm64.zip",
+      "bytes": 121283857,
+      "sha256": "5171709b570bda668fa53511f1f5819954eedd79b53ea848bdcbf59397da0f1c",
+      "publicUrl": "https://github.com/hope-xw/forma/releases/download/archive-v0.17.0/Forma-0.17.0-arm64.zip"
+    },
+    {
+      "release": "archive-v0.17.0",
+      "filename": "Forma-0.17.0-arm64.zip.blockmap",
+      "bytes": 128091,
+      "sha256": "deb595cfb72a8571cef8453ecaf894c489cdc7ba096134e57db09001c74076fe",
+      "publicUrl": "https://github.com/hope-xw/forma/releases/download/archive-v0.17.0/Forma-0.17.0-arm64.zip.blockmap"
+    },
+    {
+      "release": "v0.18.0",
+      "filename": "Forma-0.18.0-arm64.dmg",
+      "bytes": 126033640,
+      "sha256": "8028bf339578a6a57b0d7f89bb0c1fb950a0ce26cae1d44bb712cf48a708e472",
+      "publicUrl": "https://github.com/hope-xw/forma/releases/download/v0.18.0/Forma-0.18.0-arm64.dmg"
+    },
+    {
+      "release": "v0.18.0",
+      "filename": "Forma-0.18.0-arm64.dmg.blockmap",
+      "bytes": 133191,
+      "sha256": "5b2eb0563f245b44d07d8cac5e67c04a6f6c28b0b5eeeaa8c5eb0efc85c8f05f",
+      "publicUrl": "https://github.com/hope-xw/forma/releases/download/v0.18.0/Forma-0.18.0-arm64.dmg.blockmap"
+    },
+    {
+      "release": "v0.18.0",
+      "filename": "Forma-0.18.0-arm64.zip",
+      "bytes": 121574257,
+      "sha256": "92e44db7378a32ed78f1dcddb65b4e92b37e1bbe03f2f22e85aedb22c8d8000a",
+      "publicUrl": "https://github.com/hope-xw/forma/releases/download/v0.18.0/Forma-0.18.0-arm64.zip"
+    },
+    {
+      "release": "v0.18.0",
+      "filename": "Forma-0.18.0-arm64.zip.blockmap",
+      "bytes": 128457,
+      "sha256": "bb3756203d90e3ac3cb534377efcff4944b2599fbebb6ae7abaa6e3378a281b2",
+      "publicUrl": "https://github.com/hope-xw/forma/releases/download/v0.18.0/Forma-0.18.0-arm64.zip.blockmap"
+    },
+    {
+      "release": "archive-v0.19.0",
+      "filename": "Forma-0.19.0-arm64.dmg",
+      "bytes": 126077337,
+      "sha256": "9456c6c8a0a684cdbcd79cc7c45771e60dcacbaf75172ec1f25bab3ca98dc2a5",
+      "publicUrl": "https://github.com/hope-xw/forma/releases/download/archive-v0.19.0/Forma-0.19.0-arm64.dmg"
+    },
+    {
+      "release": "archive-v0.19.0",
+      "filename": "Forma-0.19.0-arm64.dmg.blockmap",
+      "bytes": 133424,
+      "sha256": "e926ba73a2f13e304b9dac8aa111de1a74957677caeddb8aafce51d93c1155e9",
+      "publicUrl": "https://github.com/hope-xw/forma/releases/download/archive-v0.19.0/Forma-0.19.0-arm64.dmg.blockmap"
+    },
+    {
+      "release": "archive-v0.19.0",
+      "filename": "Forma-0.19.0-arm64.zip",
+      "bytes": 121585677,
+      "sha256": "1997898c7e2583738059de04aab4b156896f75ba02b71c9876602d00096a2b5b",
+      "publicUrl": "https://github.com/hope-xw/forma/releases/download/archive-v0.19.0/Forma-0.19.0-arm64.zip"
+    },
+    {
+      "release": "archive-v0.19.0",
+      "filename": "Forma-0.19.0-arm64.zip.blockmap",
+      "bytes": 128396,
+      "sha256": "25ae2f5a4bec4482ef49fb4702233c9a60069a999036eaa8df5556349705a90e",
+      "publicUrl": "https://github.com/hope-xw/forma/releases/download/archive-v0.19.0/Forma-0.19.0-arm64.zip.blockmap"
+    },
+    {
+      "release": "archive-v0.19.1",
+      "filename": "Forma-0.19.1-arm64.dmg",
+      "bytes": 126077044,
+      "sha256": "61079dcf2f8de579e8fa97495fdbe2648beb162b0296d91e48af3999b8f77e06",
+      "publicUrl": "https://github.com/hope-xw/forma/releases/download/archive-v0.19.1/Forma-0.19.1-arm64.dmg"
+    },
+    {
+      "release": "archive-v0.19.1",
+      "filename": "Forma-0.19.1-arm64.dmg.blockmap",
+      "bytes": 133422,
+      "sha256": "270ac0097a70b35d19c53d8b1c3ecc750ce1f851d77901203efc6e859a6f1250",
+      "publicUrl": "https://github.com/hope-xw/forma/releases/download/archive-v0.19.1/Forma-0.19.1-arm64.dmg.blockmap"
+    },
+    {
+      "release": "archive-v0.19.1",
+      "filename": "Forma-0.19.1-arm64.zip",
+      "bytes": 121585519,
+      "sha256": "e102da815c2c9fd75d17301fa171759a74e4d0e8e919e64fb9b774c1ad9d1b3f",
+      "publicUrl": "https://github.com/hope-xw/forma/releases/download/archive-v0.19.1/Forma-0.19.1-arm64.zip"
+    },
+    {
+      "release": "archive-v0.19.1",
+      "filename": "Forma-0.19.1-arm64.zip.blockmap",
+      "bytes": 128386,
+      "sha256": "6ee83d9afc3477001a86ea0c2346e2edcacb2ada66401be74ce87f1589c87576",
+      "publicUrl": "https://github.com/hope-xw/forma/releases/download/archive-v0.19.1/Forma-0.19.1-arm64.zip.blockmap"
+    },
+    {
+      "release": "v0.19.2",
+      "filename": "Forma-0.19.2-arm64.dmg",
+      "bytes": 126070459,
+      "sha256": "dd26574bae28daf35c69ad8a034be19c6ba309a144c3cce896b1dc77b3e5c884",
+      "publicUrl": "https://github.com/hope-xw/forma/releases/download/v0.19.2/Forma-0.19.2-arm64.dmg"
+    },
+    {
+      "release": "v0.19.2",
+      "filename": "Forma-0.19.2-arm64.dmg.blockmap",
+      "bytes": 133661,
+      "sha256": "c48bd6caf19bc96041b411dd152f862a281811a14bea276ac6e6a47b3e2ff241",
+      "publicUrl": "https://github.com/hope-xw/forma/releases/download/v0.19.2/Forma-0.19.2-arm64.dmg.blockmap"
+    },
+    {
+      "release": "v0.19.2",
+      "filename": "Forma-0.19.2-arm64.zip",
+      "bytes": 121587737,
+      "sha256": "ecd5aec6f196286ea8c1e5765e963a397801c46b1d13a2ced8ec794fc46cac18",
+      "publicUrl": "https://github.com/hope-xw/forma/releases/download/v0.19.2/Forma-0.19.2-arm64.zip"
+    },
+    {
+      "release": "v0.19.2",
+      "filename": "Forma-0.19.2-arm64.zip.blockmap",
+      "bytes": 128758,
+      "sha256": "18df2afe50780d8ce2d46573694082f2b6677c2d35b75e940198a1326f998844",
+      "publicUrl": "https://github.com/hope-xw/forma/releases/download/v0.19.2/Forma-0.19.2-arm64.zip.blockmap"
+    },
+    {
+      "release": "archive-v0.20.0",
+      "filename": "Forma-0.20.0-arm64.dmg",
+      "bytes": 126059294,
+      "sha256": "93280cad13601f4e6e84e9852c804ddb823e3b9932159f06bb5a4c54ba13c1ef",
+      "publicUrl": "https://github.com/hope-xw/forma/releases/download/archive-v0.20.0/Forma-0.20.0-arm64.dmg"
+    },
+    {
+      "release": "archive-v0.20.0",
+      "filename": "Forma-0.20.0-arm64.dmg.blockmap",
+      "bytes": 132817,
+      "sha256": "81f8eee675426087fb99b28fc46ee4c61b410b3f274175a88dbb3f71f3231daf",
+      "publicUrl": "https://github.com/hope-xw/forma/releases/download/archive-v0.20.0/Forma-0.20.0-arm64.dmg.blockmap"
+    },
+    {
+      "release": "archive-v0.20.0",
+      "filename": "Forma-0.20.0-arm64.zip",
+      "bytes": 121591858,
+      "sha256": "a70b6f8d7ec25bb5f0a2610abe8a576ade36d254828295a837ec7425bec80d92",
+      "publicUrl": "https://github.com/hope-xw/forma/releases/download/archive-v0.20.0/Forma-0.20.0-arm64.zip"
+    },
+    {
+      "release": "archive-v0.20.0",
+      "filename": "Forma-0.20.0-arm64.zip.blockmap",
+      "bytes": 128283,
+      "sha256": "ddf0258ae86957bfecfcbe46ccb2b9608e1e7065dc3a31aa555bd0738a1b174a",
+      "publicUrl": "https://github.com/hope-xw/forma/releases/download/archive-v0.20.0/Forma-0.20.0-arm64.zip.blockmap"
+    },
+    {
+      "release": "v0.21.0",
+      "filename": "Forma-0.21.0-arm64.dmg",
+      "bytes": 126077086,
+      "sha256": "fbd0730bb07cfc4162ea5cca5f4abb0597ce9832eefdfe867072bfec957e8359",
+      "publicUrl": "https://github.com/hope-xw/forma/releases/download/v0.21.0/Forma-0.21.0-arm64.dmg"
+    },
+    {
+      "release": "v0.21.0",
+      "filename": "Forma-0.21.0-arm64.dmg.blockmap",
+      "bytes": 133462,
+      "sha256": "cea9ef7637f183a901b3974043f63f1358428147285d854031d383004ed7742c",
+      "publicUrl": "https://github.com/hope-xw/forma/releases/download/v0.21.0/Forma-0.21.0-arm64.dmg.blockmap"
+    },
+    {
+      "release": "v0.21.0",
+      "filename": "Forma-0.21.0-arm64.zip",
+      "bytes": 121597000,
+      "sha256": "e57abde46106b0ba16c42c0febb9ab272881800497b95a8a93fd464f986daa59",
+      "publicUrl": "https://github.com/hope-xw/forma/releases/download/v0.21.0/Forma-0.21.0-arm64.zip"
+    },
+    {
+      "release": "v0.21.0",
+      "filename": "Forma-0.21.0-arm64.zip.blockmap",
+      "bytes": 128567,
+      "sha256": "3675d1c51d76f852afe2108d44093b37ae53536d3e644b057c660c0e3ccf95a0",
+      "publicUrl": "https://github.com/hope-xw/forma/releases/download/v0.21.0/Forma-0.21.0-arm64.zip.blockmap"
+    }
+  ],
+  "latestFullDownloads": [
+    {
+      "filename": "Forma-0.21.0-arm64.dmg",
+      "bytes": 126077086,
+      "downloadSha256": "fbd0730bb07cfc4162ea5cca5f4abb0597ce9832eefdfe867072bfec957e8359"
+    },
+    {
+      "filename": "Forma-0.21.0-arm64.zip",
+      "bytes": 121597000,
+      "downloadSha256": "e57abde46106b0ba16c42c0febb9ab272881800497b95a8a93fd464f986daa59"
+    },
+    {
+      "filename": "Forma-0.21.0-arm64.dmg.blockmap",
+      "bytes": 133462,
+      "downloadSha256": "cea9ef7637f183a901b3974043f63f1358428147285d854031d383004ed7742c"
+    },
+    {
+      "filename": "Forma-0.21.0-arm64.zip.blockmap",
+      "bytes": 128567,
+      "downloadSha256": "3675d1c51d76f852afe2108d44093b37ae53536d3e644b057c660c0e3ccf95a0"
+    }
+  ],
+  "removedFileCount": 44,
+  "removedBytes": 2721313164,
+  "retained": [
+    "Forma-0.21.0-arm64.dmg",
+    "Forma-0.21.0-arm64.dmg.blockmap",
+    "Forma-0.21.0-arm64.zip",
+    "Forma-0.21.0-arm64.zip.blockmap"
+  ],
+  "idempotentVerification": {
+    "latest": "v0.21.0",
+    "versions": [
+      "0.21.0"
+    ],
+    "verifiedAssets": 4,
+    "removed": [],
+    "removedBytes": 0,
+    "retained": [
+      "Forma-0.21.0-arm64.dmg",
+      "Forma-0.21.0-arm64.dmg.blockmap",
+      "Forma-0.21.0-arm64.zip",
+      "Forma-0.21.0-arm64.zip.blockmap"
+    ]
+  },
+  "deliveryChecks": {
+    "initialIncompleteDraft": "archive-v0.14.0",
+    "localAssetsPreservedAtInitialCheck": 48,
+    "isolatedRetentionCases": [
+      "successful removal",
+      "draft",
+      "digest mismatch",
+      "anonymous download failure",
+      "file added during verification",
+      "read-only mode"
+    ],
+    "typecheckAndProductionBuild": "passed",
+    "format": "passed",
+    "unitTests": {
+      "run": 1576,
+      "passed": 1575,
+      "skipped": 1,
+      "failed": 0,
+      "rerun": "An initial cold path-bounds timing exceeded the threshold. Both path-bounds cases and the full suite passed on rerun."
+    }
+  }
+}

@@ -1,6 +1,6 @@
 # 产品版本号规范与 Electron 桌面客户端架构规格
 
-- **最近更新**：2026-11-27
+- **最近更新**：2026-12-01
 - **状态**：已实施并验收
 - **核心实现**：[package.json](../../package.json)、[vite.config.ts](../../vite.config.ts)、[electron/main.mjs](../../electron/main.mjs)、[electron/preload.cjs](../../electron/preload.cjs)、[src/application/workspace-tabs.ts](../../src/application/workspace-tabs.ts)、[src/editor/WorkspaceShell.tsx](../../src/editor/WorkspaceShell.tsx)、[src/editor/WorkspaceTabBar.tsx](../../src/editor/WorkspaceTabBar.tsx)、[src/editor/RecentFilesSubmenu.tsx](../../src/editor/RecentFilesSubmenu.tsx)、[src/infrastructure/forma-package.ts](../../src/infrastructure/forma-package.ts)、[src/editor/WorkspaceHome.tsx](../../src/editor/WorkspaceHome.tsx)、[src/editor/App.tsx](../../src/editor/App.tsx)、[scripts/release/pipeline.ts](../../scripts/release/pipeline.ts)
 - **关联文档**：[架构约定](../ARCHITECTURE.md) · [规格目录](README.md) · [编辑器验收记录](../EDITOR-ACCEPTANCE.md)
@@ -86,7 +86,11 @@ Forma 采用语义化版本号 `MAJOR.MINOR.PATCH[-prerelease]`：
 
 历史安装包保存在 [GitHub Releases](https://github.com/hope-xw/forma/releases)。清理本地副本前，逐个比对 GitHub 附件的文件名、字节数和 SHA-256，并检查公开下载链接。全部通过后，本地 `release/` 只保留最新正式版的安装文件；旧版解包目录与已归档 ZIP 内容一致时一并清理。上传或校验失败的版本继续保留在本地。
 
-源码历史始于 0.10.0。早期安装包使用 `archive-v<版本>` 标签，对应的归档说明和 `SHA256SUMS` 可用于核对下载文件。
+打包后推送本次源码提交和 `v<版本>` 标签，然后执行 `python3 scripts/release/deliver-github.py --publish`。命令会创建或续传当前版本的草稿，匹配四个附件后发布，检查公开 Latest 跳转和逐个匿名下载，再清理 `release/`。再次不带参数执行可只读复核最终状态。历史版本缺附件或摘要不符时，先补齐历史归档再重跑。[发布与验证脚本](../../scripts/release/deliver-github.py)
+
+2026-12-01 已按上述流程核对 12 个版本、48 个附件，并清理 44 个旧附件。[GitHub 发布与本地清理记录](../evidence/2026-12-01/github-desktop.json)
+
+源码历史始于 0.10.0。缺少独立源码提交的历史安装包使用 `archive-v<版本>` 标签，对应的归档说明和 `SHA256SUMS` 可用于核对下载文件。
 
 ## 二、桌面客户端技术选型与架构
 
