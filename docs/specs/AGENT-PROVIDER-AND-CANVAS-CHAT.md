@@ -1,8 +1,9 @@
 # Forma 多模型配置、能力识别与画布对话设计规格
 
 - **最近更新日期**：2026-12-02
-- **状态**：已实施并验收（v2.3：大小模型分级路由配置、BYOK 生图插件标签页、SSE 流式 `partial`/`route` 事件与 Code Connect 扫描路由；单测 + HTTP 集成测试 + 生产构建 + 真实浏览器端到端验收）
+- **状态**：已实施并验收（v2.4：Design Agent Harness 实时流式架构、Direct-to-Canvas 单步撤销、透明时间轴与施工 HUD、多会话持久化与自动压缩；单测 + HTTP/Bridge 集成测试 + 生产构建 + 真实浏览器端到端验收）
 - **关联源码**：
+  - Design Agent Harness：[src/agent/harness/](../../src/agent/harness/index.ts)、[agent-bridge.ts](../../server/agent-bridge.ts)、[agent-turn-history.ts](../../src/application/agent-turn-history.ts)、[agent-session-store.ts](../../src/infrastructure/agent-session-store.ts)
   - 后端供应商与能力真相源：[provider-registry.ts](../../src/agent/provider-registry.ts)、[model-catalog.ts](../../src/agent/model-catalog.ts)、[capabilities.ts](../../src/agent/capabilities.ts)、[adapters.ts](../../src/agent/adapters.ts)
   - 工具调用与蓝图引擎：[forma-tools.ts](../../src/agent/forma-tools.ts)、[context-builder.ts](../../src/agent/context-builder.ts)、[blueprint-compiler.ts](../../src/agent/blueprint-compiler.ts)、[design-engine.ts](../../src/agent/design-engine.ts)
   - 第三方技能与本地安全存储：[skills.ts](../../src/agent/skills.ts)、[skill-registry.ts](../../server/skill-registry.ts)、[agent-config-store.ts](../../server/agent-config-store.ts)、[agent-http.ts](../../server/agent-http.ts)、[agent-service.ts](../../server/agent-service.ts)

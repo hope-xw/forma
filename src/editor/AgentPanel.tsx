@@ -3,12 +3,10 @@ import {
   AtSign,
   BookOpen,
   Check,
-  CheckCircle2,
   Columns3,
   FolderOpen,
   History,
   ImagePlus,
-  Loader2,
   Package,
   Play,
   ScanLine,
@@ -31,9 +29,12 @@ import { compactModelLabel, mentionIdentity } from "./agent/agent-copy";
 import { EpisodeDrawer } from "./agent/EpisodeDrawer";
 import { ChatMessageItem, ProposalPreviewCard } from "./agent/ChatMessageItem";
 import { useAgentSession, type AgentPanelProps } from "./agent/useAgentSession";
+import { AgentTimeline } from "./agent/AgentTimeline";
+import { SessionSwitcher } from "./agent/SessionSwitcher";
 import "./agent-ui.css";
 import "./agent-wave-a.css";
 import "./agent-wave-b.css";
+import "./agent-harness.css";
 
 export type { AgentPanelProps } from "./agent/useAgentSession";
 export type {
@@ -127,6 +128,9 @@ function PanelHeader(view: AgentSession["header"]) {
         </div>
 
         <div className="agent-header-actions">
+          {view.sessionSwitcher && (
+            <SessionSwitcher {...view.sessionSwitcher} />
+          )}
           <button
             ref={view.drawerToggleRef}
             type="button"
@@ -178,7 +182,7 @@ function PanelHeader(view: AgentSession["header"]) {
             <Settings2 size={14} />
           </button>
 
-          {view.hasMessages && (
+          {view.hasMessages && !view.sessionSwitcher && (
             <button
               type="button"
               className="icon-btn icon-btn-sm"
@@ -343,47 +347,18 @@ function Conversation(view: AgentSession["conversation"]) {
             <ChatMessageItem key={msg.id} {...view.messageProps(msg)} />
           ))}
 
-          {/* Live Streaming Progress Timeline */}
-          {view.busy && view.progressSteps.length > 0 && (
-            <div
-              className="agent-progress-timeline"
-              role="status"
-              aria-live="polite"
-            >
-              {view.progressSteps.map((step, idx) => {
-                const isLatest = idx === view.progressSteps.length - 1;
-                return (
-                  <div
-                    key={`${step.stage}:${idx}`}
-                    className={`agent-progress-step ${isLatest ? "is-latest" : ""}`}
-                  >
-                    {isLatest ? (
-                      <Loader2
-                        size={12}
-                        className="agent-spin"
-                        style={{
-                          color: "var(--figma-blue)",
-                          flexShrink: 0,
-                          marginTop: 2,
-                        }}
-                      />
-                    ) : (
-                      <CheckCircle2
-                        size={12}
-                        style={{
-                          color: "var(--figma-green)",
-                          flexShrink: 0,
-                          marginTop: 2,
-                        }}
-                      />
-                    )}
-                    <span>
-                      {step.message}
-                      {step.detail ? `（${step.detail}）` : ""}
-                    </span>
-                  </div>
-                );
-              })}
+          {view.busy && (
+            <AgentTimeline
+              busy
+              thoughtText={view.liveThoughtText}
+              items={view.liveTimeline}
+              elapsedSec={view.elapsedSec}
+              onFocusNode={view.onFocusNode}
+            />
+          )}
+          {view.busy && view.liveText && (
+            <div className="agent-msg agent-msg-assistant">
+              <div className="agent-msg-text">{view.liveText}</div>
             </div>
           )}
 
@@ -392,10 +367,10 @@ function Conversation(view: AgentSession["conversation"]) {
 
           {/* Post-Apply Confirmation & Quick Actions */}
           {view.showApplied && (
-            <div className="agent-undo-bar" role="status">
+            <div className="agent-undo-bar harness-direct-bar" role="status">
               <span className="agent-undo-msg">
                 <Check size={13} />
-                {view.episodeSavedNote || "已应用到画布"}
+                {view.episodeSavedNote || "已写入画布"}
               </span>
               <div className="agent-undo-actions">
                 {view.canPlayPrototype && view.onOpenPrototypePreview && (
@@ -424,9 +399,16 @@ function Conversation(view: AgentSession["conversation"]) {
                   </button>
                 )}
                 {view.onUndo ? (
-                  <button type="button" onClick={view.onUndo}>
+                  <button
+                    type="button"
+                    aria-label="撤回本轮"
+                    data-tip="撤回本轮"
+                    data-tip-kbd="⌘Z"
+                    data-tip-side="top"
+                    onClick={view.onUndo}
+                  >
                     <Undo2 size={12} />
-                    撤回
+                    撤回本轮 (⌘Z)
                   </button>
                 ) : (
                   <span className="agent-undo-hint">⌘Z 可撤回</span>
@@ -435,7 +417,7 @@ function Conversation(view: AgentSession["conversation"]) {
             </div>
           )}
 
-          {!view.busy && view.lastRouteInfo && (
+          {view.lastRouteInfo && (
             <div
               className="wave-route-banner"
               role="status"
@@ -494,41 +476,34 @@ function Conversation(view: AgentSession["conversation"]) {
 function Composer(view: AgentSession["composer"]) {
   return (
     <div className="agent-composer">
-      {!view.localCodex && view.picker && (
-        <AgentMentionPopover {...view.picker} />
-      )}
-      {!view.localCodex && view.skills && view.skills.length > 0 && (
-        <details className="agent-turn-skills">
-          <summary>
-            本轮技能
-            {view.activeSkills.length > 0 && ` · ${view.activeSkills.length}`}
-          </summary>
-          <div
-            className="agent-skill-picker"
-            role="group"
-            aria-label="选择本轮技能"
-          >
-            {view.skills.map((skill) => (
-              <label
-                key={skill.id}
-                data-tip={skill.name}
-                data-tip-desc={skill.description}
-              >
-                <input
-                  type="checkbox"
-                  checked={view.activeSkills.includes(skill.id)}
+      {!view.localCodex && (
+        <div className="harness-mention-options" hidden={!view.picker}>
+          {view.picker && <AgentMentionPopover {...view.picker} />}
+          {!!view.skills?.length && (
+            <select
+              aria-label="点名设计技能"
+              value=""
+              disabled={view.busy}
+              onChange={(event) => view.pinSkill(event.target.value)}
+            >
+              <option value="" disabled>
+                点名设计技能…
+              </option>
+              {view.skills.map((skill) => (
+                <option
+                  key={skill.id}
+                  value={skill.id}
                   disabled={
-                    view.busy ||
-                    (view.activeSkills.length >= 16 &&
-                      !view.activeSkills.includes(skill.id))
+                    view.activeSkills.includes(skill.id) ||
+                    view.activeSkills.length >= 16
                   }
-                  onChange={() => view.toggleSkill(skill.id)}
-                />
-                {skill.name}
-              </label>
-            ))}
-          </div>
-        </details>
+                >
+                  {skill.name}
+                </option>
+              ))}
+            </select>
+          )}
+        </div>
       )}
       {!view.localCodex && view.skillError && (
         <p className="agent-config-error" role="status">

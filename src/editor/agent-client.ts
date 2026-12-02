@@ -22,6 +22,13 @@ import type { GeneratedLibraryPlaybook } from "../agent/library-intelligence";
 import type { Transaction } from "../agent/provider";
 import type { RouteTier, RoutingPreference } from "../agent/model-routing";
 import type { PartialDesignSnapshot } from "../agent/streaming-parser";
+import type {
+  HarnessBridgeSubmission,
+  HarnessChatResult,
+  HarnessNodeLedgerEntry,
+  HarnessStreamEvent,
+  ManualEditSummary,
+} from "../agent/harness/types";
 import {
   IMAGE_PROVIDER_PRESETS as IMAGE_BACKEND_PRESETS,
   type ImageEditInput,
@@ -269,6 +276,16 @@ export interface AgentHistoryTurn {
 }
 
 export interface AgentChatRequest {
+  harnessMode?: boolean;
+  bridgeRunId?: string;
+  supportsClientBridge?: boolean;
+  sessionId?: string;
+  sessionSummary?: string;
+  nodeLedger?: HarnessNodeLedgerEntry[];
+  manualEditDiff?: ManualEditSummary[];
+  pinnedSkillIds?: string[];
+  excludedSkillIds?: string[];
+  forceCompact?: boolean;
   executor?: "local-codex";
   targetLibraryId?: string | null;
   confirmedScope?: ScopeProposal;
@@ -1093,6 +1110,72 @@ export async function streamAgentChat(
     payload.executor === "local-codex"
       ? "/api/agent/local-codex/chat"
       : "/api/agent/chat";
+  return readChatStream<AgentChatResult>(
+    endpoint,
+    payload,
+    { onProgress, onPartial },
+    signal,
+  );
+}
+
+export async function submitHarnessBridgeResult(
+  submission: HarnessBridgeSubmission,
+  bridgeToken: string,
+  signal?: AbortSignal,
+): Promise<void> {
+  const response = await fetch("/api/agent/harness/tool-result", {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      "X-Forma-Bridge-Token": bridgeToken,
+    },
+    body: JSON.stringify(submission),
+    signal,
+  });
+  if (!response.ok)
+    throw new Error(await parseErrorResponse(response, "画布工具结果回传失败"));
+}
+
+interface HarnessChatCallbacks {
+  onEvent?: (event: HarnessStreamEvent) => void;
+  onProgress?: (progress: AgentChatProgress) => void;
+  onPartial?: (snapshot: PartialDesignSnapshot) => void;
+}
+
+const harnessEvents = {
+  harness_init: true,
+  thought_delta: true,
+  text_delta: true,
+  tool_start: true,
+  tool_result: true,
+  canvas_op: true,
+  bridge_request: true,
+  working_state: true,
+  compaction: true,
+  skill_activated: true,
+} satisfies Record<HarnessStreamEvent["type"], true>;
+
+export function streamHarnessChat(
+  payload: AgentChatRequest,
+  callbacks: HarnessChatCallbacks,
+  signal?: AbortSignal,
+): Promise<HarnessChatResult> {
+  return readChatStream<HarnessChatResult>(
+    "/api/agent/chat",
+    { ...payload, harnessMode: true },
+    callbacks,
+    signal,
+  );
+}
+
+async function readChatStream<
+  Result extends AgentChatResult | HarnessChatResult,
+>(
+  endpoint: string,
+  payload: AgentChatRequest,
+  { onEvent, onProgress, onPartial }: HarnessChatCallbacks,
+  signal?: AbortSignal,
+): Promise<Result> {
   const response = await fetch(endpoint, {
     method: "POST",
     headers: {
@@ -1109,7 +1192,7 @@ export async function streamAgentChat(
 
   const contentType = response.headers.get("content-type") ?? "";
   if (!contentType.includes("text/event-stream") || !response.body) {
-    const json = (await response.json()) as AgentChatResult & {
+    const json = (await response.json()) as Result & {
       error?: string;
     };
     if (json.error) {
@@ -1121,7 +1204,7 @@ export async function streamAgentChat(
   const reader = response.body.getReader();
   const decoder = new TextDecoder();
   let buffer = "";
-  let finalResult: AgentChatResult | null = null;
+  let finalResult: Result | null = null;
   let streamError: string | null = null;
 
   const handleBlock = (rawBlock: string) => {
@@ -1149,7 +1232,7 @@ export async function streamAgentChat(
     } else if (parsed.event === "partial") {
       onPartial?.(body as PartialDesignSnapshot);
     } else if (parsed.event === "result") {
-      finalResult = body as AgentChatResult;
+      finalResult = body as Result;
     } else if (parsed.event === "error") {
       const errObj = body as { error?: unknown; message?: unknown };
       streamError =
@@ -1158,6 +1241,13 @@ export async function streamAgentChat(
           : typeof errObj.message === "string"
             ? errObj.message
             : "AI 生成失败";
+    } else if (
+      onEvent &&
+      Object.hasOwn(harnessEvents, parsed.event) &&
+      body &&
+      typeof body === "object"
+    ) {
+      onEvent({ ...body, type: parsed.event } as HarnessStreamEvent);
     }
   };
 
@@ -1179,6 +1269,9 @@ export async function streamAgentChat(
     if (buffer.trim()) {
       handleBlock(buffer);
     }
+  } catch (error) {
+    void reader.cancel().catch(() => {});
+    throw error;
   } finally {
     reader.releaseLock();
   }

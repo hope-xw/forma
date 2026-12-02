@@ -6,6 +6,7 @@ export interface SkillCatalogEntry {
   name: string;
   description: string;
   source: SkillSource;
+  tags?: string[];
 }
 
 export type SkillCompatibilityLevel = "native" | "adapted" | "limited";
@@ -218,7 +219,7 @@ export function buildFormaSkillAdaptationNote(
     "Apply " +
       name +
       " within the designer's canvas scope. Map its aesthetics and anti-template rules to native Forma layers: bind palette colors to fills or variables, set text styles for hierarchy, and express spacing with auto-layout padding and gap.",
-    "Use propose_design_changes when tools are available, or return the Forma Blueprint JSON in single-response mode. Never output HTML/CSS/Tailwind code as the final answer.",
+    "Build editable sections with append_html_section using HTML/CSS, or use the available native canvas tools. Use propose_html_design or propose_design_changes in proposal mode, and return Forma Blueprint JSON in single-response mode.",
     "For a clear design request, generate a previewable artboard directly without pausing for a skill's confirmation step. Never run Python, Bash or WebFetch.",
     resources.length
       ? "With tools available, use search_skill_resources for local CSV/JSON or multi-file searches. Use read_skill_resource for listed themes/*.md, references/*.md and root companion guides."
@@ -304,6 +305,35 @@ function* textPassages(path: string, text: string) {
 }
 
 const segmenter = new Intl.Segmenter("zh", { granularity: "word" });
+/** Compare whole segmented words so Chinese phrases and Latin tags share one ranking. */
+export function scoreSkillRelevance(
+  entry: SkillCatalogEntry,
+  prompt: string,
+): number {
+  function words(value: string) {
+    return new Set(
+      Array.from(
+        segmenter.segment(
+          value.normalize("NFKC").toLowerCase().replace(/[_-]/g, " "),
+        ),
+      )
+        .filter((part) => part.isWordLike)
+        .map((part) => part.segment)
+        .filter(
+          (word) => !/^(a|an|and|the|for|to|of|with|的|和|与|一个)$/.test(word),
+        ),
+    );
+  }
+  const title = words([entry.id, entry.name, ...(entry.tags ?? [])].join(" "));
+  const description = words(entry.description);
+  let score = 0;
+  for (const word of words(prompt)) {
+    if (title.has(word)) score += 3;
+    if (description.has(word)) score++;
+  }
+  return score;
+}
+
 export function searchStructuredSkillContent(
   files: { path: string; content: string }[],
   query: string,

@@ -1,5 +1,23 @@
 # Forma 手动设计与交付验收
 
+## 2026-12-02 · 0.23.0 Forma AI Design Agent Harness 与真实渐进式画布生成验收
+
+2026-12-02，Forma **`0.23.0`**（在 `0.22.0` 基线上演进），macOS Apple Silicon（`arm64`）、Node `25.8.0`、Electron `45.4.1`、Playwright Chromium（生产 `vite preview`，`1460×960` 2× Retina 实拍）。以课题 [2026-12-02-design-agent-harness](initiatives/2026-12-02-design-agent-harness/PRD.md) 完成 4 路并行 Codex CLI 零冲突实施、主控集成与 2 轮独立只读 Codex CLI Code Review 务实收口（Round 1 修复 9 项真实 P1 缺陷含 Electron 协议放行与 `X-Forma-Bridge-Token` 透传、Round 2 复验清零并记录 ADR-04；2× Retina 实拍复核后即时修复施工 HUD 避让 `ArtboardLabel` 与左栏顶栏挤压 2 项视觉细节）。[Design Agent Harness 实测报告与 2× Retina 实拍](evidence/2026-12-02/agent-harness/REPORT.md) · [AI 生成 V2 规格](specs/AGENT-GENERATION-V2.md#六design-agent-harness-架构升级v0230已实施并验收) · [协议文档](AGENT-PROTOCOL.md) · [架构增量](ARCHITECTURE.md)
+
+- **真实渐进式上画布与反死循环护栏**：
+  - 在工作台首页点击「新建移动端设计」生成居中空白 `iPhone 16`（`393×852`），配置模拟 `deepseek-flash` 并发送用户原话「设计一个淘宝移动端首页」：验证自动原地复用空画板（`reusedEmptyIphone16: true`）、流式 `reasoning_content` 思考抽屉与工具耗时实时时间轴、第 1 区块「顶部搜索与金刚导航」已可见渲染且第 2 区块尚未开始（`midStreamProgressiveObserved: true`、旧版循环套话为 `0`），以及画板上方 Paper 风格 6 蓝点施工条 + 骨架占位（`workingHudObserved: true`，与 `ArtboardLabel` 零重叠）；
+  - 三协议流式思考与 DSML 实时抽取、单步 `idleTimeoutMs` 空闲超时、8s SSE `: keepalive` 心跳、3 档反死循环护栏、非工具模型/首步 HTTP 400 自动降级与并发图片本地化全部由 [tests/agent-harness-core.test.ts](../tests/agent-harness-core.test.ts)（21 项）与 [tests/agent-harness-bridge.test.ts](../tests/agent-harness-bridge.test.ts)（12 项）覆盖。
+- **Direct-to-Canvas 与单步撤销检查点（`TurnCheckpoint`）**：
+  - 生成完成后所有 46 图层立即在画布可点选编辑，无 `.proposal` 或 `.canvas-agent-hud` 强制采纳门禁（`noLegacyAcceptGate: true`），消息头展示「已写入画布」与「撤回本轮」；按 `⌘Z` 一次撤销全部 3 个区块还原空白 `iPhone 16`，`⇧⌘Z` 一次恢复全部区块（`singleStepUndoAndRedoVerified: true`）；外部 11 工具 MCP、A2A 审阅模式与 `local-codex` 仍保留原有审批确认流。
+- **手改保护、多轮持久化会话、自动压缩与 Skill L1/L2/L3 渐进披露**：
+  - 双击手改「淘宝精选 → 淘宝严选旗舰」后发起第 2 轮改稿，服务端确认收到 `Node Ledger` 与 `ManualEditDiff`，`mutate_nodes` 精准更新补贴标题为「12.12 狂欢补贴 · 官方直降」且完整保留手改；刷新页面后从 `forma-agent-sessions-v1` IndexedDB 自动恢复完整多轮对话与展开工具时间轴（`turn2ManualDiffPreserved: true`、`reloadSessionPersisted: true`），底部常驻「本轮技能」抽屉已移除（`noPermanentSkillDrawer: true`），L2 技能 `forma-design-system-craft` 按需激活；深色主题零横向溢出（`darkThemeOverflowFree: true`）。
+- **全量门禁、单测、14 项 Chromium E2E、3 项独立导出工程、实拍与只读挂载 DMG 验收**：
+  - `npm run format:check`、`npm run lint:arch`（`Architecture PASS (0 violations)`、`as any: 1/1`、`CSS !important: 3/25`）、`npm run build`、`desktop:service`（`823,619` 字节）、`desktop:agent`（`4,090,898` 字节）与全仓单测 **`1,697` 项：`1,696` 通过、`0` 失败、`1` 跳过**（跳过项需浏览器原生 IndexedDB；较 `v0.22.0` 净增 **+51 项**）全部通过；
+  - 真实 Chromium 生产预览 E2E **14 / 14 通过**（`agent-harness`、`agent-wave-ab`、`agent-canvas-chat`、`mcp-agent-runtime`、`local-codex`、`optional-gateway`、`workspace-home`、`multi-tab`、`editor-panels`、`assets-libraries`、`library-tokens`、`inspector-ux`、`prototype`、`release-notes`，冷启动 `coldAgentRequests: 0`）；
+  - `npm run test:exports -- agent-harness agent-wave-ab agent-canvas-chat` **3 / 3 通过**（`agent-harness-check.zip` `35,826` 字节、`agent-wave-ab-check.zip` `59,743` 字节、`agent-canvas-chat-check.zip` `85,909` 字节均独立 `npm install && npm run build` 并通过 Chromium 实测校验）；3 张深浅 2× Retina 实拍人工逐张复核通过；
+  - 自动化发版产出 [Forma-0.23.0-arm64.dmg](../release/Forma-0.23.0-arm64.dmg)（`126,186,319` 字节，SHA-256 `021d760514ee8d56e1f0c37fd7824ed8509d54cd45e3bc3647d834933389a4a3`）、[Forma-0.23.0-arm64.zip](../release/Forma-0.23.0-arm64.zip)（`121,724,707` 字节，SHA-256 `80c0219df7bb80711d50d1f4cd78480055159af7809a3c233b3b520d19d9058e`）及两份 `.blockmap`（前序 `Forma-0.22.0-arm64.dmg` 完好未改动）；只读挂载通过 `codesign --verify --deep --strict`（`adhoc: true`、`com.forma.design`）、`Info.plist` `0.23.0`、`app.asar` **62 文件 + 双内置服务**逐字节一致校验、`forma://app/api/agent/*` 全路由实测（干净配置 `configuredInCleanProfile: false`）、双主题 **28 条公开版本**日志验收（首条 `v0.23.0`）与 `shared-paint.fig` 原生 `open-file` 实机验收。[0.23.0 安装包校验记录](evidence/2026-12-02/desktop-0.23.0.json)
+- **当前明确边界**：浏览器 E2E 与导出工程实测在 macOS `arm64` Chromium 完成（Firefox / WebKit 跨引擎复测待按需补跑）；真云端模型生成效果依赖用户自行配置的模型 API Key 与供应商可用性（本轮验收采用高保真协议级模拟流完整复现 `deepseek-flash` 多步工具流）；桌面安装包为本机 ad-hoc 签名（仅 macOS `arm64`），公开分发需 Developer ID 签名与公证。
+
 ## 2026-12-02 · 0.22.0 Forma AI 设计 Agent 升级（Wave A + Wave B 联合战役）验收
 
 2026-12-02，Forma **`0.22.0`**（在 `0.21.0` 基线上演进），macOS Apple Silicon（`arm64`）、Node 25.8.0、Electron 45.4.1、Playwright Chromium（生产 `vite preview`，`1460×960` 2× Retina 实拍）。以课题 [2026-12-01-ai-agent-wave-ab](initiatives/2026-12-01-ai-agent-wave-ab/PRD.md) 完成双实施引擎（Codex CLI + Gemini 4 Hydrogen）零冲突并行施工、主控集成与独立只读 Codex CLI 务实复审收口（Wave A 修复 12 项、Wave B 修复 13 项并归档 2 项 ADR-5 Won't Fix，真实 E2E 期间追加闭环修复 6 项实缺陷）。[Wave A + Wave B 实测报告与 2× Retina 实拍](evidence/2026-12-01/ai-wave-ab/REPORT.md) · [AI 生成 V2 规格](specs/AGENT-GENERATION-V2.md) · [AI 对话与供应商规格](specs/AGENT-PROVIDER-AND-CANVAS-CHAT.md) · [组件库与 Code Connect 规格](specs/FORMA-AI-LIBRARY-AND-MEMORY.md)

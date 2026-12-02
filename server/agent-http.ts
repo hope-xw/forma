@@ -1,5 +1,12 @@
 import type { IncomingMessage, ServerResponse } from "node:http";
 import { z } from "zod";
+import { randomUUID } from "node:crypto";
+import { bridgeSubmissionSchema, HarnessBridgeHub } from "./agent-bridge";
+import {
+  resolveHarnessRoute,
+  runHarnessDesignChat,
+  type HarnessStreamEvent,
+} from "../src/agent/harness";
 import { scanLocalCodebase } from "./code-connect";
 import { runLocalCodex } from "./local-codex";
 import pkg from "../package.json";
@@ -319,24 +326,63 @@ const chatFields = z.object({
     .optional(),
 });
 
-const chatRequestSchema = chatFields.superRefine((value, ctx) => {
-  const mentions = value.mentions ?? [];
-  if (mentions.filter((m) => m.kind === "episode").length > 8)
-    ctx.addIssue({
-      code: "custom",
-      path: ["mentions"],
-      message: "单轮最多引用 8 条历史需求档案",
-    });
-  const recalledIds = new Set(value.recalledEpisodes?.map((ep) => ep.id));
-  mentions.forEach((mention, index) => {
-    if (mention.kind === "episode" && !recalledIds.has(mention.id))
+const harnessId = z.string().trim().min(1).max(256);
+const skillIds = z.array(z.string().trim().min(1).max(120)).max(64);
+const chatRequestSchema = chatFields
+  .extend({
+    harnessMode: z.boolean().optional(),
+    bridgeRunId: harnessId.optional(),
+    supportsClientBridge: z.boolean().optional(),
+    sessionId: harnessId.optional(),
+    sessionSummary: z.string().max(32000).optional(),
+    nodeLedger: z
+      .array(
+        z.strictObject({
+          nodeId: harnessId,
+          name: z.string().max(1024),
+          kind: z.enum(["artboard", "section", "layer", "component"]),
+          parentId: harnessId.nullable(),
+          width: z.number().optional(),
+          height: z.number().optional(),
+          turnIndex: z.number().int().nonnegative(),
+          updatedAt: z.string().max(64),
+        }),
+      )
+      .max(20000)
+      .optional(),
+    manualEditDiff: z
+      .array(
+        z.strictObject({
+          kind: z.enum(["added", "updated", "removed", "moved"]),
+          nodeId: harnessId,
+          name: z.string().max(1024),
+          detail: z.string().max(4000),
+        }),
+      )
+      .max(2000)
+      .optional(),
+    pinnedSkillIds: skillIds.optional(),
+    excludedSkillIds: skillIds.optional(),
+    forceCompact: z.boolean().optional(),
+  })
+  .superRefine((value, ctx) => {
+    const mentions = value.mentions ?? [];
+    if (mentions.filter((m) => m.kind === "episode").length > 8)
       ctx.addIssue({
         code: "custom",
-        path: ["mentions", index, "id"],
-        message: "引用的历史需求档案不在本轮召回上下文中",
+        path: ["mentions"],
+        message: "单轮最多引用 8 条历史需求档案",
       });
+    const recalledIds = new Set(value.recalledEpisodes?.map((ep) => ep.id));
+    mentions.forEach((mention, index) => {
+      if (mention.kind === "episode" && !recalledIds.has(mention.id))
+        ctx.addIssue({
+          code: "custom",
+          path: ["mentions", index, "id"],
+          message: "引用的历史需求档案不在本轮召回上下文中",
+        });
+    });
   });
-});
 
 const count = z.number().int().nonnegative().optional();
 const localizedArtboard = htmlArtboardSchema.extend({
@@ -486,6 +532,12 @@ export function createAgentRequestHandler(options: AgentHttpOptions = {}) {
     );
   };
 
+  const bridgeHub = new HarnessBridgeHub();
+  const isBridgeLoopback = (req: IncomingMessage) =>
+    isLoopbackHost(req.headers.host ?? "") &&
+    ["127.0.0.1", "::1", "::ffff:127.0.0.1"].includes(
+      req.socket.remoteAddress ?? "",
+    );
   let activeGenerations = 0;
 
   const delegateRunner: DelegateDesignRunner = async (input) => {
@@ -795,7 +847,10 @@ export function createAgentRequestHandler(options: AgentHttpOptions = {}) {
     const imageOperation =
       method === "POST" &&
       /^\/api\/agent\/images\/(generate|edit)$/.exec(pathname);
+    const bridgeResult =
+      pathname === "/api/agent/harness/tool-result" && method === "POST";
     const isKnownMutatingRoute =
+      bridgeResult ||
       imageMutation ||
       imageOperation ||
       refreshMatch ||
@@ -847,6 +902,31 @@ export function createAgentRequestHandler(options: AgentHttpOptions = {}) {
       }
     }
 
+    if (bridgeResult) {
+      if (!isBridgeLoopback(req)) {
+        sendJson(res, 403, { error: "画布桥接仅限本机" });
+        return;
+      }
+      const token = req.headers["x-forma-bridge-token"];
+      if (typeof token !== "string" || !token) {
+        sendJson(res, 403, { error: "缺少画布桥接凭据" });
+        return;
+      }
+      try {
+        const submission = bridgeSubmissionSchema.parse(
+          await readJsonBody(req),
+        );
+        const result = bridgeHub.submitResult(token, submission);
+        sendJson(
+          res,
+          result.ok ? 200 : result.status,
+          result.ok ? result : { error: result.error },
+        );
+      } catch {
+        sendJson(res, 400, { error: "画布响应格式无效" });
+      }
+      return;
+    }
     if (imageMutation) {
       try {
         const id = decodeURIComponent(imageProfile?.[1] ?? "");
@@ -1300,6 +1380,58 @@ export function createAgentRequestHandler(options: AgentHttpOptions = {}) {
             runOptions,
           );
           sendJson(res, 200, { ok: true, ...result });
+          return;
+        }
+        if (!localCodexChat && input.harnessMode === true && wantsSse) {
+          if (!isBridgeLoopback(req)) {
+            sendJson(res, 403, { error: "画布桥接仅限本机" });
+            return;
+          }
+          const ctx = {
+            ...input,
+            document: parseDocument(input.document),
+            runId: input.bridgeRunId ?? randomUUID(),
+          };
+          const onEvent = (event: HarnessStreamEvent) =>
+            writeSse(event.type, event);
+          const options = {
+            ...runOptions,
+            routingPreference:
+              input.routingPreference ?? profile.routingPreference,
+            fastModel: profile.fastModel,
+            flagshipModel: profile.flagshipModel,
+            models: profile.models,
+            skillProvider: skillRegistry.asRuntimeProvider(),
+            onEvent,
+          };
+          const run = bridgeHub.registerRun(ctx.runId, (request) =>
+            onEvent({ type: "bridge_request", request }),
+          );
+          const keepalive = setInterval(() => {
+            if (!res.writableEnded && !res.destroyed)
+              res.write(": keepalive\n\n");
+          }, 8_000);
+          try {
+            onEvent({
+              type: "harness_init",
+              runId: ctx.runId,
+              bridgeToken: run.bridgeToken,
+              sessionId: ctx.sessionId,
+              routeInfo: resolveHarnessRoute(ctx, options).routeInfo,
+            });
+            const result = await runHarnessDesignChat(ctx, {
+              ...options,
+              bridge:
+                input.supportsClientBridge === false
+                  ? undefined
+                  : run.dispatcher,
+            });
+            writeSse("result", result);
+            res.end();
+          } finally {
+            clearInterval(keepalive);
+            run.cleanup();
+          }
           return;
         }
         const result = await runDesignChat(

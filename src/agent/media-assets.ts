@@ -33,6 +33,8 @@ type NetworkOptions = {
   allowNetwork?: boolean;
   fetchImpl?: typeof fetch;
   signal?: AbortSignal;
+  /** Shared deadline for stock search, redirects and image bytes. */
+  deadline?: AbortSignal;
 };
 type SearchOptions = NetworkOptions & {
   orientation?: Orientation;
@@ -70,7 +72,7 @@ async function download(
   options: NetworkOptions,
   headers: Record<string, string> = {},
 ) {
-  const timeout = AbortSignal.timeout(10_000);
+  const timeout = options.deadline ?? AbortSignal.timeout(10_000);
   const signal = options.signal
     ? AbortSignal.any([timeout, options.signal])
     : timeout;
@@ -963,6 +965,15 @@ export async function localizeImageUrl(
   input: string,
   options: LocalizeOptions = {},
 ): Promise<Localized> {
+  const result = await resolveImageUrl(input, options);
+  options.registry?.register(result);
+  return result;
+}
+
+async function resolveImageUrl(
+  input: string,
+  options: LocalizeOptions,
+): Promise<Localized> {
   let result: Localized;
   try {
     const url = safeUrl(input);
@@ -1003,7 +1014,6 @@ export async function localizeImageUrl(
       source: "procedural-fallback",
     };
   }
-  options.registry?.register(result);
   return result;
 }
 
@@ -1101,6 +1111,8 @@ export type ImageGeneratorCallback = (
 type HtmlOptions = NetworkOptions & {
   imageGenerator?: ImageGeneratorCallback;
   maxImages?: number;
+  concurrency?: number;
+  perImageTimeoutMs?: number;
   registry?: MediaAssetRegistry;
 };
 
@@ -1113,8 +1125,31 @@ export async function resolveMediaAssetsForHtml(
   const maximum = Number.isFinite(options.maxImages)
     ? Math.max(0, Math.floor(options.maxImages!))
     : 12;
-  let resolvedCount = 0,
-    fallbackCount = 0;
+  const concurrency = Number.isFinite(options.concurrency)
+    ? Math.max(1, Math.floor(options.concurrency!))
+    : 4;
+  const perImageTimeoutMs = Number.isFinite(options.perImageTimeoutMs)
+    ? Math.min(
+        2_147_483_647,
+        Math.max(0, Math.floor(options.perImageTimeoutMs!)),
+      )
+    : 5_000;
+  const waiters: (() => void)[] = [];
+  const placements: Promise<Localized>[] = [];
+  let active = 0;
+
+  async function schedule(work: () => Promise<Localized>) {
+    if (active >= concurrency)
+      await new Promise<void>((resume) => waiters.push(resume));
+    else active++;
+    try {
+      return await work();
+    } finally {
+      const next = waiters.shift();
+      if (next) next();
+      else active--;
+    }
+  }
 
   async function locate(
     url: string,
@@ -1136,9 +1171,11 @@ export async function resolveMediaAssetsForHtml(
         asset = options.registry?.get(assetId);
       if (asset) return { assetId, asset, source: "cache" };
     }
+    const deadline = AbortSignal.timeout(perImageTimeoutMs);
+    const network = { ...options, deadline };
     if (query)
       url =
-        (await searchStockImages(query, { ...options, limit: 1 }))[0]?.url ??
+        (await searchStockImages(query, { ...network, limit: 1 }))[0]?.url ??
         url;
     if (/^data:/i.test(url)) {
       try {
@@ -1150,8 +1187,8 @@ export async function resolveMediaAssetsForHtml(
         /* Invalid embedded media gets the same offline treatment. */
       }
     }
-    return localizeImageUrl(url, {
-      ...options,
+    return resolveImageUrl(url, {
+      ...network,
       registry: options.registry ?? registry,
       name: name || query,
       fallbackPrompt: query || name || url || "Editorial backdrop",
@@ -1160,21 +1197,15 @@ export async function resolveMediaAssetsForHtml(
 
   // resolvedCount counts image placements, including procedural replacements. Excess placements are stripped.
   function placement(url: string, query = "", name = "", prompt = "") {
-    if (resolvedCount >= maximum) return;
-    resolvedCount++;
+    if (placements.length >= maximum) return;
     const key = JSON.stringify([prompt, query, query ? "" : url]);
     let job = pending.get(key);
     if (!job) {
-      job = locate(url, query, name, prompt);
+      job = schedule(() => locate(url, query, name, prompt));
       pending.set(key, job);
     }
-    return job.then((result) => {
-      registry.register(result);
-      if (options.registry && !options.registry.get(result.assetId))
-        options.registry.register(result);
-      if (result.source === "procedural-fallback") fallbackCount++;
-      return result;
-    });
+    placements.push(job);
+    return job;
   }
 
   function rewriteCss(css: string) {
@@ -1320,10 +1351,17 @@ export async function resolveMediaAssetsForHtml(
     (prefix: string) =>
       html.startsWith(policy, prefix.length) ? prefix : prefix + policy,
   );
+  // Commit in placement order, including when identical bytes have different alt names.
+  let fallbackCount = 0;
+  for (const result of await Promise.all(placements)) {
+    registry.register(result);
+    options.registry?.register(result);
+    if (result.source === "procedural-fallback") fallbackCount++;
+  }
   return {
     html: output,
     images: registry.toRecord(),
-    resolvedCount,
+    resolvedCount: placements.length,
     fallbackCount,
   };
 }

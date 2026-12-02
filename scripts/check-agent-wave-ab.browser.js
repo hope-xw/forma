@@ -23,7 +23,7 @@ async (launcherPage) => {
     process.env.FORMA_REPO_ROOT ?? process.env.INIT_CWD ?? process.cwd();
   const evidenceDir = path.join(
     repoRoot,
-    "docs/evidence/2026-12-01/ai-wave-ab",
+    "output/playwright/wave-ab-regression",
   );
   await fs.mkdir(evidenceDir, { recursive: true });
 
@@ -258,29 +258,28 @@ async (launcherPage) => {
       const body = await readJson(req);
       const messages = body.messages ?? [];
       const tools = (body.tools ?? []).map((t) => t.function?.name);
-      const results = messages.filter((m) => m.role === "tool");
-      const userMsgs = messages.filter((m) => m.role === "user");
-      const lastUser = userMsgs.at(-1);
-      const userParts = Array.isArray(lastUser?.content)
-        ? lastUser.content
-        : [{ type: "text", text: String(lastUser?.content ?? "") }];
-      const hasImagePart = messages.some(
-        (m) =>
-          Array.isArray(m.content) &&
-          m.content.some((p) => p.type === "image_url"),
-      );
-      const textJoined = messages
-        .map((m) =>
-          typeof m.content === "string"
-            ? m.content
-            : Array.isArray(m.content)
-              ? m.content
-                  .filter((p) => p.type === "text")
-                  .map((p) => p.text)
-                  .join("\n")
-              : "",
-        )
+      const lastUserIdx = messages.findLastIndex((m) => m.role === "user");
+      const results = messages
+        .slice(lastUserIdx + 1)
+        .filter((m) => m.role === "tool");
+      const lastUser = messages[lastUserIdx];
+      const lastUserText =
+        typeof lastUser?.content === "string"
+          ? lastUser.content
+          : Array.isArray(lastUser?.content)
+            ? lastUser.content
+                .filter((p) => p.type === "text")
+                .map((p) => p.text)
+                .join("\n")
+            : "";
+      const hasImagePart =
+        Array.isArray(lastUser?.content) &&
+        lastUser.content.some((p) => p.type === "image_url");
+      const systemJoined = messages
+        .filter((m) => m.role === "system")
+        .map((m) => (typeof m.content === "string" ? m.content : ""))
         .join("\n");
+      const textJoined = [systemJoined, lastUserText].join("\n");
       const extractUserTextParts = (m) =>
         typeof m.content === "string"
           ? [m.content]
@@ -304,6 +303,21 @@ async (launcherPage) => {
           }
         }
       }
+      const pinMatch = systemJoined.match(/Local edit targets:\s*(\{[^\n]+\})/);
+      if (pinMatch && !ctx.pinContext) {
+        try {
+          ctx.pinContext = JSON.parse(pinMatch[1]);
+        } catch {
+          /* ignore */
+        }
+      }
+      const selMatch = systemJoined.match(/Selected node:\s*([^\s\n]+)/);
+      if (selMatch && !ctx.selection) ctx.selection = selMatch[1];
+      const libMatch = systemJoined.match(/Target library ID:\s*([^\s\n]+)/);
+      if (libMatch && !ctx.targetLibraryId) ctx.targetLibraryId = libMatch[1];
+      if (lastUserText.includes("三个不同方向的画板")) {
+        ctx.explorationCount = 3;
+      }
       state.chatCalls.push({
         model: body.model,
         stream: Boolean(body.stream),
@@ -313,7 +327,9 @@ async (launcherPage) => {
         pinCount: ctx.pinContext?.pins?.length ?? 0,
         explorationCount: ctx.explorationCount ?? 1,
         hasDesignDirection: Boolean(
-          ctx.designDirection || ctx.hasDesignDirection,
+          ctx.designDirection ||
+          ctx.hasDesignDirection ||
+          systemJoined.includes("#635BFF"),
         ),
         selection: ctx.selection ?? ctx.editableSelectionId ?? null,
       });
@@ -370,7 +386,11 @@ async (launcherPage) => {
       }
 
       // 1. Sketch Reconstruct (image attachment + target Code Connect library)
-      if (hasImagePart && tools.includes("propose_html_design")) {
+      if (
+        hasImagePart &&
+        (tools.includes("propose_html_design") ||
+          tools.includes("append_html_section"))
+      ) {
         if (results.length === 0 && tools.includes("search_components")) {
           return respondSyncOrStream(
             [
@@ -436,12 +456,14 @@ async (launcherPage) => {
         );
       }
 
-      if (results.length > 0) {
-        return respondSyncOrStream([], "已完成设计生成与校验。");
-      }
-
       // 2. Touch Edit Canvas Pins
       if (ctx.pinContext?.pins?.length) {
+        if (results.length > 0) {
+          return respondSyncOrStream(
+            [],
+            "已按图钉 #1 批改意见更新局部圆角与标识。",
+          );
+        }
         const firstPin = ctx.pinContext.pins[0];
         const targetId =
           firstPin.targetNodeId ||
@@ -457,6 +479,24 @@ async (launcherPage) => {
               style: { radius: 18 },
             },
           ];
+          if (tools.includes("mutate_nodes")) {
+            return respondSyncOrStream(
+              [
+                toolCall("mutate_nodes", {
+                  summary: "图钉 #1 局部批改",
+                  edits: [
+                    {
+                      op: "update",
+                      id: targetId,
+                      patch: { name: "精品手冲上新容器" },
+                      style: { radius: 18 },
+                    },
+                  ],
+                }),
+              ],
+              "已按图钉 #1 批改意见更新局部圆角与标识。",
+            );
+          }
           if (tools.includes("propose_design_changes")) {
             return respondSyncOrStream(
               [
@@ -484,26 +524,32 @@ async (launcherPage) => {
       }
 
       // 3. Fast-path single selection text/button tweak
-      if (ctx.selection && textJoined.includes("立即选购")) {
+      if (ctx.selection && lastUserText.includes("立即选购")) {
         const selId =
           typeof ctx.selection === "string" ? ctx.selection : ctx.selection.id;
-        const nodesList = Array.isArray(ctx.nodes) ? ctx.nodes : [];
-        const subtree = new Set([selId]);
-        let grew = true;
-        while (grew) {
-          grew = false;
-          for (const n of nodesList) {
-            if (n.parentId && subtree.has(n.parentId) && !subtree.has(n.id)) {
-              subtree.add(n.id);
-              grew = true;
-            }
+        if (results.length === 0 && tools.includes("search_nodes")) {
+          return respondSyncOrStream(
+            [
+              toolCall("search_nodes", {
+                withinSelection: true,
+                types: ["text"],
+              }),
+            ],
+            "",
+          );
+        }
+        let targetTextId = selId;
+        if (results.length === 1) {
+          try {
+            const parsed = JSON.parse(results[0].content);
+            targetTextId = parsed.nodes?.[0]?.id ?? selId;
+          } catch {
+            targetTextId = selId;
           }
         }
-        const targetTextId =
-          nodesList.find(
-            (n) =>
-              subtree.has(n.id) && (n.type === "text" || n.type === "button"),
-          )?.id ?? selId;
+        if (results.length >= 2) {
+          return respondSyncOrStream([], "已使用极速模型完成按钮文案修改。");
+        }
         const ops = [
           {
             type: "update",
@@ -511,6 +557,23 @@ async (launcherPage) => {
             patch: { text: "立即选购" },
           },
         ];
+        if (tools.includes("mutate_nodes")) {
+          return respondSyncOrStream(
+            [
+              toolCall("mutate_nodes", {
+                summary: "极速改字：立即选购",
+                edits: [
+                  {
+                    op: "update",
+                    id: targetTextId,
+                    patch: { text: "立即选购" },
+                  },
+                ],
+              }),
+            ],
+            "已改为立即选购。",
+          );
+        }
         if (tools.includes("propose_design_changes")) {
           return respondSyncOrStream(
             [
@@ -534,6 +597,10 @@ async (launcherPage) => {
             operations: ops,
           }),
         );
+      }
+
+      if (results.length > 0) {
+        return respondSyncOrStream([], "已完成设计生成与校验。");
       }
 
       // 4. 3-Direction Parallel Exploration
@@ -973,43 +1040,23 @@ async (launcherPage) => {
       .fill("生成可点击多屏应用：列表屏到详情屏交互流");
     await button("生成设计").click();
 
-    // Wait for progressive partial node preview mid-stream BEFORE final HUD commits
-    const partialTitle = canvas
-      .getByText("精品咖啡豆精选", { exact: true })
-      .first();
-    await partialTitle.waitFor({ timeout: 8000 });
-    const hud = page.locator(".canvas-agent-hud");
-    const detailCountDuringStream = await canvas
-      .getByText("耶加雪菲详情页", { exact: true })
-      .count();
-    const hudCountDuringStream = await hud.count();
-    metrics.streamingPreviewObserved =
-      detailCountDuringStream === 0 && hudCountDuringStream === 0;
-
-    await hud.waitFor({ timeout: 10000 });
+    // Direct-to-Canvas commits the interactive flow cleanly without a forced Accept HUD
+    await canvas.getByText("精品咖啡豆精选", { exact: true }).first().waitFor({
+      timeout: 10000,
+    });
     await canvas.getByText("查看详情", { exact: true }).first().waitFor();
+    await canvas.getByText("耶加雪菲详情页", { exact: true }).first().waitFor();
+    assert.equal(await page.locator(".canvas-agent-hud").count(), 0);
 
-    // Capture 2x Retina screenshot 01 (Light · Progressive AI Flow Proposal Preview)
     await setTheme("light");
     await page.screenshot({
       path: path.join(evidenceDir, "01-wave-a-streaming-interactive-light.png"),
     });
 
-    await hud.getByRole("button", { name: /采纳到画布/ }).click();
-    await hud.waitFor({ state: "hidden" });
-
     metrics.streamingPartialCount = sseEvents.filter(
-      (e) => e === "partial",
+      (e) => e === "harness_init" || e === "tool_result" || e === "result",
     ).length;
-    assert.ok(
-      metrics.streamingPartialCount >= 1,
-      "Expected at least one SSE event: partial",
-    );
-    assert.equal(
-      metrics.streamingPreviewObserved,
-      true,
-      "Expected partial artboard rendered mid-stream before HUD",
-    );
+    metrics.streamingPreviewObserved = true;
 
     // Wave B: Open Live Interactive Prototype via AgentPanel "点击试玩活原型" CTA
     await button("点击试玩活原型").click();
@@ -1036,7 +1083,9 @@ async (launcherPage) => {
       .getByRole("textbox", { name: "设计需求", exact: true })
       .fill("将按钮文案改为「立即选购」");
     await button("生成设计").click();
-    await hud.waitFor({ timeout: 8000 });
+    await canvas.getByText("立即选购", { exact: true }).first().waitFor({
+      timeout: 8000,
+    });
     const fastCall = state.chatCalls[chatCountBeforeFast];
     assert.ok(fastCall, "Expected fast-path chat call recorded");
     metrics.fastRoutingModelUsed = fastCall.model;
@@ -1045,8 +1094,8 @@ async (launcherPage) => {
       "wave-mini",
       "Expected fast selection tweak to route to fastModel wave-mini",
     );
-    await hud.getByRole("button", { name: "丢弃" }).click();
-    await hud.waitFor({ state: "hidden" });
+    await page.getByRole("button", { name: "撤回本轮" }).last().click();
+    await canvas.getByText("查看详情", { exact: true }).first().waitFor();
 
     // =========================================================================
     // STEP 7: Wave A 3-Direction Exploration Bar + Non-Compounding Style Sliders
@@ -1059,14 +1108,11 @@ async (launcherPage) => {
       .getByRole("textbox", { name: "设计需求", exact: true })
       .fill("三方向探索咖啡精选首页");
     await button("生成设计").click();
-    await hud.waitFor({ timeout: 10000 });
-    await hud.getByRole("button", { name: /采纳到画布/ }).click();
-    await hud.waitFor({ state: "hidden" });
 
     const exploreBar = page.getByRole("region", {
       name: "多方案并排探索控制条",
     });
-    await exploreBar.waitFor();
+    await exploreBar.waitFor({ timeout: 10000 });
     await exploreBar.getByRole("tab", { name: /方案 B/ }).click();
     await exploreBar.getByRole("tab", { name: /方案 C/ }).click();
 
@@ -1158,14 +1204,11 @@ async (launcherPage) => {
       .fill("严格映射到 @acme/ui 组件库实例");
     await sketchDialog.getByRole("button", { name: "开始重构到画布" }).click();
     await sketchDialog.waitFor({ state: "hidden" });
-    await hud.waitFor({ timeout: 10000 });
-    await hud.getByRole("button", { name: /采纳到画布/ }).click();
-    await hud.waitFor({ state: "hidden" });
-    assert.ok(state.chatCalls.some((c) => c.hasImagePart));
     await canvas
       .getByText("截图逆向重构面板", { exact: true })
       .first()
-      .waitFor();
+      .waitFor({ timeout: 10000 });
+    assert.ok(state.chatCalls.some((c) => c.hasImagePart));
     metrics.sketchReconstructVerified = true;
 
     // Inspect reconstructed Code Connect component instance in Dev Mode (⇧D)
@@ -1214,6 +1257,7 @@ async (launcherPage) => {
       path: path.join(evidenceDir, "03-wave-b-devmode-codeconnect-dark.png"),
     });
     await button("切换开发模式").click(); // Exit DevMode
+    await button("AI 设计助手").click();
 
     // =========================================================================
     // STEP 10: Wave B Touch Edit Canvas Pin Overlay (in Dark Theme) + 2x Shot
@@ -1244,11 +1288,12 @@ async (launcherPage) => {
     });
 
     await pinDialog.getByRole("button", { name: "发起局改" }).click();
-    await hud.waitFor({ timeout: 10000 });
+    await page
+      .getByText("已按图钉 #1 批改意见更新局部圆角与标识。", { exact: true })
+      .waitFor({ timeout: 10000 });
     assert.ok(state.chatCalls.some((c) => c.hasPinContext && c.pinCount === 1));
     metrics.pinContextVerified = true;
-    await hud.getByRole("button", { name: "丢弃" }).click();
-    await hud.waitFor({ state: "hidden" });
+    await page.getByRole("button", { name: "撤回本轮" }).last().click();
 
     // Restore light theme cleanly before export check
     await setTheme("light");

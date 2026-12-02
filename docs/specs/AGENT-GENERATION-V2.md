@@ -1,8 +1,10 @@
 # Forma Agent 生成引擎 V2 规格（现代视觉资产、HTML-to-Forma 编译与视觉自审）
 
 - **最近更新日期**：2026-12-02
-- **状态**：已实施并验收（Wave 1 + Wave A & Wave B，随 `v0.22.0` 发布；见课题 [2026-12-01-ai-agent-wave-ab](../initiatives/2026-12-01-ai-agent-wave-ab/PRD.md)）
+- **状态**：已实施并验收（Wave 1 + Wave A & Wave B + Design Agent Harness，随 `v0.23.0` 发布；见课题 [2026-12-02-design-agent-harness](../initiatives/2026-12-02-design-agent-harness/PRD.md)）
 - **关联源码**：
+  - Design Agent Harness 核心与增量直落工具：[types.ts](../../src/agent/harness/types.ts)、[agent-loop.ts](../../src/agent/harness/agent-loop.ts)、[loop-guard.ts](../../src/agent/harness/loop-guard.ts)、[context-manager.ts](../../src/agent/harness/context-manager.ts)、[skill-loader.ts](../../src/agent/harness/skill-loader.ts)、[canvas-tools.ts](../../src/agent/harness/canvas-tools.ts)、[index.ts](../../src/agent/harness/index.ts)、[agent-bridge.ts](../../server/agent-bridge.ts)
+  - 单步撤销检查点与多轮持久化：[agent-turn-history.ts](../../src/application/agent-turn-history.ts)、[agent-session-store.ts](../../src/infrastructure/agent-session-store.ts)、[AgentTimeline.tsx](../../src/editor/agent/AgentTimeline.tsx)、[SessionSwitcher.tsx](../../src/editor/agent/SessionSwitcher.tsx)、[CanvasWorkingHud.tsx](../../src/editor/CanvasWorkingHud.tsx)
   - 矢量图标库：[icon-library.ts](../../src/agent/icon-library.ts)（369 枚零 React 依赖 Lucide 矢量图标）
   - 摄影媒体资产管线：[media-assets.ts](../../src/agent/media-assets.ts)（44 张经核验精选摄影目录 + Openverse/Wikimedia/Unsplash/Pexels 扩展 + SSRF 安全本地化与离线 PNG 兜底）
   - 流式渐进编译与分级路由：[model-routing.ts](../../src/agent/model-routing.ts)、[streaming-parser.ts](../../src/agent/streaming-parser.ts)、[adapters.ts](../../src/agent/adapters.ts)、[design-engine.ts](../../src/agent/design-engine.ts)
@@ -69,3 +71,23 @@
 ### 5.5 截图 / 草图逆向组件重构与画布 Pin 局部批改
 - **画布图钉局改（Touch Edit）**：[CanvasPinOverlay.tsx](../../src/editor/CanvasPinOverlay.tsx) + [canvas-pins.ts](../../src/application/canvas-pins.ts) 支持点击钉图钉或拖拽框选区域（单批上限 `24` 枚图钉、单条 `1000` 字，发送前校验失败保留草稿不误清），将精确命中 `targetNodeId` 与区域边界经 `pinContext` 注入系统提示与工具模式 JSON 上下文，严格限定选区与受保护实例边界。
 - **截图 / 草图逆向重构**：[SketchReconstructModal.tsx](../../src/editor/SketchReconstructModal.tsx) + [vision-reconstruct.ts](../../src/agent/vision-reconstruct.ts) 支持拖拽、粘贴、上传或画布位图右键一键预载参考图，选择「竞品截图高保真重构 / 白板草图语义成稿」、目标组件库与映射严格度（`strict-library` / `hybrid-native`），引导视觉模型调用 `search_components` 并以 `<div data-forma-component>` 产出 100% 可编辑原生图层与受保护 `Instance`（未配置视觉模型时诚实提示，启用本机 Codex 时显式走配置好的视觉网关）。
+
+---
+
+## 六、Design Agent Harness 架构升级（`v0.23.0`，已实施并验收）
+
+为根治 `v0.22.0` 中 `deepseek-flash` 等模型长流输出时出现的「无限循环进度提示 + 空白画布空等 + 末尾强制采纳」痛点，内置 AI 全面升级为 **Design Agent Harness** 模式（对标 Paper / Pencil 实时增量落画布体验，保持与外部 11 工具 MCP 公共契约及 `local-codex` 审阅锁完全兼容）：
+
+### 6.1 增量直落画布工具与双向回环沙盒 Bridge
+- **8 项增量工具（[canvas-tools.ts](../../src/agent/harness/canvas-tools.ts)）**：`create_artboard`（唯一匹配空白画板时原地复用，如居中空 `iPhone 16`；否则安全落位旁侧并自动平滑跟焦）、`append_html_section`（按 4–6 个语义区块逐段调用浏览器无脚本沙盒 `compileHtmlSectionInBrowser` 实时落画布并回传实测高度 / `remainingHeight` / 溢出告警）、`mutate_nodes`（原位增改删与组件实例安全更新）、`set_design_tokens`、`wire_prototype`、`inspect_layout`、`capture_screenshot`（视觉模型自主按需看图自查，取代旧版阻塞式生成后 `/api/agent/critique`）与 `finish_artboard`。
+- **服务端保序双向回环 Bridge（[agent-bridge.ts](../../server/agent-bridge.ts) + `POST /api/agent/harness/tool-result`）**：单次运行绑定随机高熵 `bridgeToken`（`X-Forma-Bridge-Token` 常量时间比对 + 回环 `Host`/`Origin` 校验，桌面端 `electron/main.mjs` 显式透传与白名单放行）；服务端收到浏览器沙盒编译结果并校验通过后统一经 SSE 下发 `event: canvas_op`，确保服务端与浏览器文档树及截图顺序严格一致。
+- **反死循环与传输护栏（[loop-guard.ts](../../src/agent/harness/loop-guard.ts) + [adapters.ts](../../src/agent/adapters.ts)）**：全三协议（OpenAI `reasoning_content` / Anthropic `thinking_delta` / Gemini `thought`）原生流式思考文本与 DeepSeek DSML 实时抽取；单步空闲超时保护（`idleTimeoutMs` + `AdapterIdleTimeoutError`）、8 秒 SSE `: keepalive` 心跳、3 档反死循环检测（连续重复工具调用 / 无进展步骤 / 上限步数）及 `supportsTools === false` 或首步 HTTP 400 自动降级。图片本地化改为有界并发（并发 4、单图默认 5s 超时）。
+
+### 6.2 Direct-to-Canvas 与单步撤销检查点（`TurnCheckpoint`）
+- 内置 AI 默认取消生成完毕后的强制「采纳到画布 / 应用到画布」弹窗与预览锁定；每完成一个语义区块立即成为真实可点击编辑的原生图层。
+- 整轮所有增量 `canvas_op` 通过 [agent-turn-history.ts](../../src/application/agent-turn-history.ts) 合并为 **1 条 `⌘Z` 撤销历史**，并在最新回复头部与回执条提供一键「撤回本轮」按钮；中途手动撤销、切稿或停止生成时自动回滚或保留已完成区块并附可撤销检查点。外部非信任 MCP/A2A 审阅模式与 `local-codex` 继续保留原有 `pendingProposal` 审阅锁。
+
+### 6.3 透明时间轴、蓝点施工 HUD、多轮上下文压缩与 Skill 三层披露
+- **透明执行 UI**：[AgentTimeline.tsx](../../src/editor/agent/AgentTimeline.tsx) 实时展示可折叠流式思考抽屉与每个工具/落画布步骤的耗时、状态与「定位图层」按钮；[CanvasWorkingHud.tsx](../../src/editor/CanvasWorkingHud.tsx) 在施工画板上方渲染 Paper 风格蓝色动态圆点状态条（避让 `ArtboardLabel`）与剩余区域骨架占位条及停止按钮。
+- **上下文工程与持久化多轮对话（[context-manager.ts](../../src/agent/harness/context-manager.ts) + [agent-session-store.ts](../../src/infrastructure/agent-session-store.ts)）**：按文件持久化多会话于独立 IndexedDB（`forma-agent-sessions-v1`，多窗口写入按轮次 ID 合并防覆盖），支持 [SessionSwitcher.tsx](../../src/editor/agent/SessionSwitcher.tsx) 切换/新建/删除/手动整理上下文；每轮自动附带 `Node Ledger` 与 `ManualEditDiff`（保护设计师手改图层），并在上下文达到 `60%` / `78%` 预算时自动执行工具观测折叠与有界摘要压缩（≤ 11.8K 字符、≤ 24 条最近节点账本）。
+- **Skill 三层渐进式披露（[skill-loader.ts](../../src/agent/harness/skill-loader.ts)）**：移除底部常驻「本轮技能」勾选抽屉，L1 紧凑目录随动态状态注入，L2 正文按需激活（修复旧版 `buildFormaSkillAdaptationNote` 中禁止 HTML 输出与 HTML-First 工具的冲突），L3 参考文档按需分页检索/读取并在超预算时淘汰最旧 L3 片段。

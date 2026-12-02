@@ -12,6 +12,7 @@ import {
   resolveProjectMemoryScope,
   type ProjectSpace,
 } from "../agent/project-memory";
+import type { CanvasWorkingState } from "../agent/harness/types";
 import {
   getFileProjectSpace,
   isFileLifetimeMismatchError,
@@ -776,6 +777,8 @@ export function App(options: AppProps) {
   const [agentStatus, setAgentStatus] = useState<AgentStatusResponse | null>(
     null,
   );
+  const [agentWorkingState, setAgentWorkingState] =
+    useState<CanvasWorkingState | null>(null);
   const [localCodex, setLocalCodex] = useState(false);
   const [pendingProposal, setPendingProposal] =
     useState<PendingIntegrationProposal | null>(null);
@@ -951,6 +954,9 @@ export function App(options: AppProps) {
     tabActive && editor.selection.length <= 1
       ? (editor.selection[0] ?? null)
       : undefined;
+  useLayoutEffect(() => {
+    setAgentWorkingState(null);
+  }, [chatSessionKey]);
   useLayoutEffect(() => {
     if (
       pendingProposal &&
@@ -3025,6 +3031,36 @@ export function App(options: AppProps) {
                     editor.selection.length === 1 ? editor.selection[0] : null
                   }
                   selectionIds={editor.selection}
+                  getLatestDocument={() => editor.historyRef.current.present}
+                  onBeginAgentTurn={editor.beginAgentTurn}
+                  onApplyAgentTurnStep={editor.applyAgentTurnStep}
+                  onFinishAgentTurn={editor.finishAgentTurn}
+                  onRollbackAgentTurn={editor.rollbackAgentTurn}
+                  onWorkingStateChange={setAgentWorkingState}
+                  onExplorationReady={(ids) => {
+                    const liveDoc = editor.historyRef.current.present;
+                    const rootIds = ids.filter((id) =>
+                      liveDoc.nodes.some(
+                        (n) => n.id === id && n.parentId === null,
+                      ),
+                    );
+                    if (rootIds.length < 2) return;
+                    const items: ExplorationDirectionItem[] = rootIds.map(
+                      (rootId, index) => {
+                        const node = liveDoc.nodes.find((n) => n.id === rootId);
+                        const spec = EXPLORATION_DIRECTIONS[index];
+                        return {
+                          rootId,
+                          title:
+                            node?.name || spec?.title || `方案 ${index + 1}`,
+                          rationale: spec?.summary ?? "并排对比候选方向",
+                          presetId: spec?.id,
+                        };
+                      },
+                    );
+                    setExplorationItems(items);
+                    setActiveExplorationRootId(items[0].rootId);
+                  }}
                   onApplyOperations={(ops) =>
                     editor.attempt(() => editor.apply(ops))
                   }
@@ -3138,6 +3174,8 @@ export function App(options: AppProps) {
             onOpenSketchReconstruct={() => openSketchReconstructModal()}
             onDropPinAtNode={handleDropPinAtNode}
             aiPreviewNodeIds={aiPreviewState?.changedIds}
+            agentWorkingState={agentWorkingState}
+            onCancelAgent={() => setAgentCancelToken((n) => n + 1)}
             exploration={
               survivingExplorationItems.length >= 2
                 ? {

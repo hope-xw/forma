@@ -1257,7 +1257,10 @@ test("first upstream HTTP 400 falls back once, keeps selected skill and repairs 
       fetchImpl: async (_url, init) => {
         const b = JSON.parse(String(init?.body));
         assert.match(b.messages[0].content, /Pine palette/);
-        assert.match(b.messages[0].content, /Never output HTML\/CSS\/Tailwind/);
+        assert.match(
+          b.messages[0].content,
+          /append_html_section|propose_html_design|propose_design_changes/,
+        );
         assert.match(b.messages[0].content, /without pausing/);
         assert.match(b.messages[0].content, /references\/colors\.json/);
         assert.match(b.messages[0].content, /search_skill_resources/);

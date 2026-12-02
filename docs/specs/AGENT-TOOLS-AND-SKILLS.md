@@ -1,8 +1,9 @@
 # Forma Agent 原生工具调用与第三方 Skill 生态规格
 
-- **最近更新日期**：2026-11-24
-- **状态**：已实施并验收（Phase 1：原生 Tool-Calling 闭环 + 增强编译器 + `SKILL.md` 开放标准引擎 + 7 工具外部 MCP Server；Phase 2 第三方 MCP Client 为规划蓝图，非本期已完成项）
+- **最近更新日期**：2026-12-02
+- **状态**：已实施并验收（Phase 1 + v0.23.0 Design Agent Harness：8 项增量直落画布工具 + 双向回环 Bridge + L1/L2/L3 Skill 渐进式披露引擎 + 11 工具外部 MCP Server；Phase 2 第三方 MCP Client 为规划蓝图，非本期已完成项）
 - **关联源码**：
+  - Design Agent Harness 工具与三层 Skill 加载：[src/agent/harness/canvas-tools.ts](../../src/agent/harness/canvas-tools.ts)、[src/agent/harness/skill-loader.ts](../../src/agent/harness/skill-loader.ts)、[src/agent/harness/agent-loop.ts](../../src/agent/harness/agent-loop.ts)、[src/agent/harness/context-manager.ts](../../src/agent/harness/context-manager.ts)、[server/agent-bridge.ts](../../server/agent-bridge.ts)
   - 协议适配器与原生工具调用：[adapters.ts](../../src/agent/adapters.ts)、[forma-tools.ts](../../src/agent/forma-tools.ts)、[design-engine.ts](../../src/agent/design-engine.ts)
   - 上下文与增强蓝图编译：[context-builder.ts](../../src/agent/context-builder.ts)、[blueprint-compiler.ts](../../src/agent/blueprint-compiler.ts)
   - 第三方 Skill 开放标准引擎：[skills.ts](../../src/agent/skills.ts)、[skill-registry.ts](../../server/skill-registry.ts)

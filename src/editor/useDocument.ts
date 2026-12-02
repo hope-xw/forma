@@ -1,5 +1,12 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { commitEditorOperations } from "../application/geometry-preview";
+import {
+  applyAgentTurnStep as applyTurnStep,
+  beginAgentTurn as beginTurn,
+  finishAgentTurn as finishTurn,
+  rollbackAgentTurn as rollbackTurn,
+  type AgentTurnCheckpoint,
+} from "../application/agent-turn-history";
 import { commit, travel, type History } from "../application/history";
 import type { Operation } from "../domain/commands";
 import { parseDocument, type DesignDocument } from "../domain/document";
@@ -38,6 +45,17 @@ export function useDocument({
     future: [],
   });
   const historyRef = useRef(history);
+  const activeAgentTurnRef = useRef<AgentTurnCheckpoint | null>(null);
+  // A bridge callback from a page that has since been closed must not edit a
+  // newer turn, even if the designer navigated back to the same page ID.
+  const agentPageEpochRef = useRef(0);
+  const agentPageEpoch = agentPageEpochRef.current;
+  useEffect(
+    () => () => {
+      activeAgentTurnRef.current = null;
+    },
+    [],
+  );
   const [documentSession, setDocumentSession] = useState(1);
   const documentSessionRef = useRef(documentSession);
   const branchIdsRef = useRef(new WeakMap<DesignDocument, number>());
@@ -213,6 +231,13 @@ export function useDocument({
   // Update the ref synchronously: rapid keyboard/pointer events must never commit against stale React state.
   const replaceHistory = useCallback(
     (next: History, replacedDocument = false) => {
+      if (
+        replacedDocument ||
+        next.present.activePage !== historyRef.current.present.activePage
+      ) {
+        activeAgentTurnRef.current = null;
+        agentPageEpochRef.current++;
+      }
       if (replacedDocument) setDocumentSession(++documentSessionRef.current);
       historyRef.current = next;
       setHistory(next);
@@ -220,6 +245,63 @@ export function useDocument({
     },
     [publish],
   );
+  // Close the turn before recording a separate edit or crossing a page boundary.
+  const takeFinishedHistory = useCallback(() => {
+    const turn = activeAgentTurnRef.current;
+    activeAgentTurnRef.current = null;
+    return turn ? finishTurn(historyRef.current, turn) : historyRef.current;
+  }, []);
+  const beginAgentTurn = useCallback(
+    (turnId: string) => {
+      if (
+        isExternalPreviewRef.current ||
+        agentPageEpoch !== agentPageEpochRef.current
+      )
+        return false;
+      if (activeAgentTurnRef.current?.turnId === turnId) return true;
+      if (activeAgentTurnRef.current) replaceHistory(takeFinishedHistory());
+      activeAgentTurnRef.current = beginTurn(historyRef.current, turnId);
+      return true;
+    },
+    [agentPageEpoch, replaceHistory, takeFinishedHistory],
+  );
+  const applyAgentTurnStep = useCallback(
+    (operations: Operation[]): DesignDocument | null => {
+      const turn = activeAgentTurnRef.current;
+      const current = historyRef.current;
+      if (!turn || !operations.length) return current.present;
+      if (
+        isExternalPreviewRef.current ||
+        agentPageEpoch !== agentPageEpochRef.current
+      )
+        return null;
+      const step = applyTurnStep(current, turn, operations);
+      branchIdsRef.current.set(step.document, branchOf(current.present));
+      activeAgentTurnRef.current = step.checkpoint;
+      replaceHistory(step.history);
+      return step.document;
+    },
+    [agentPageEpoch, branchOf, replaceHistory],
+  );
+  const finishAgentTurn = useCallback(() => {
+    if (
+      activeAgentTurnRef.current &&
+      agentPageEpoch === agentPageEpochRef.current
+    ) {
+      historyRef.current = takeFinishedHistory();
+      setHistory(historyRef.current);
+    }
+    return historyRef.current.present;
+  }, [agentPageEpoch, takeFinishedHistory]);
+  const rollbackAgentTurn = useCallback((): DesignDocument | null => {
+    const turn = activeAgentTurnRef.current;
+    if (!turn || agentPageEpoch !== agentPageEpochRef.current) return null;
+    const restored = rollbackTurn(historyRef.current, turn);
+    activeAgentTurnRef.current = null;
+    branchIdsRef.current.set(restored.present, branchOf(turn.baseDoc));
+    replaceHistory(restored);
+    return restored.present;
+  }, [agentPageEpoch, branchOf, replaceHistory]);
   const apply = useCallback(
     (
       operations: Operation[],
@@ -239,10 +321,10 @@ export function useDocument({
         baseRevision ?? current.present.revision,
       );
       branchIdsRef.current.set(next, branchOf(current.present));
-      replaceHistory(commit(current, next));
+      replaceHistory(commit(takeFinishedHistory(), next));
       setError("");
     },
-    [branchOf, documentSession, replaceHistory],
+    [branchOf, documentSession, replaceHistory, takeFinishedHistory],
   );
   const attempt = useCallback((work: () => void) => {
     try {
@@ -265,8 +347,13 @@ export function useDocument({
     (direction: "undo" | "redo") => {
       const current = historyRef.current;
       if (isExternalPreviewRef.current) return;
+      if (direction === "undo" && activeAgentTurnRef.current) {
+        rollbackAgentTurn();
+        return;
+      }
       const traveled = travel(current, direction);
       if (traveled.present === current.present) return;
+      activeAgentTurnRef.current = null;
       // travel clones the history target to give it a new revision.
       const target = (direction === "undo" ? current.past : current.future).at(
         -1,
@@ -277,7 +364,13 @@ export function useDocument({
       replaceHistory(traveled, replacedDocument);
       if (replacedDocument && !protectCache) saveReplacement(traveled.present);
     },
-    [branchOf, protectCache, replaceHistory, saveReplacement],
+    [
+      branchOf,
+      protectCache,
+      replaceHistory,
+      rollbackAgentTurn,
+      saveReplacement,
+    ],
   );
   const undo = useCallback(() => travelHistory("undo"), [travelHistory]);
   const redo = useCallback(() => travelHistory("redo"), [travelHistory]);
@@ -300,7 +393,7 @@ export function useDocument({
         setProtectCache(false);
         replaceHistory({ present: next, past: [], future: [] }, true);
       } else {
-        replaceHistory(commit(current, next), replacedDocument);
+        replaceHistory(commit(takeFinishedHistory(), next), replacedDocument);
       }
       setError("");
       if (replacedDocument) {
@@ -309,7 +402,7 @@ export function useDocument({
         saveReplacement(next);
       }
     },
-    [branchOf, replaceHistory, saveReplacement],
+    [branchOf, replaceHistory, saveReplacement, takeFinishedHistory],
   );
   return {
     doc: preview ?? history.present,
@@ -331,6 +424,10 @@ export function useDocument({
     setLocalPreview,
     setPreview,
     apply,
+    beginAgentTurn,
+    applyAgentTurnStep,
+    finishAgentTurn,
+    rollbackAgentTurn,
     attempt,
     undo,
     redo,
@@ -404,14 +501,14 @@ export function useDocument({
       if (page !== current.present) {
         const next = { ...page, revision: current.present.revision + 1 };
         branchIdsRef.current.set(next, branchOf(current.present));
-        replaceHistory({ ...current, present: next });
+        replaceHistory({ ...takeFinishedHistory(), present: next });
       }
     },
     error,
     setError,
     saved,
     flushSave,
-    canUndo: history.past.length > 0,
+    canUndo: history.past.length > 0 || !!activeAgentTurnRef.current?.stepCount,
     canRedo: history.future.length > 0,
   };
 }

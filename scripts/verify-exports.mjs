@@ -184,6 +184,27 @@ const checks = {
     await page.getByText("返回列表", { exact: true }).click();
     await page.getByText("精品咖啡豆精选", { exact: true }).waitFor();
   },
+  async "agent-harness"(page, doc) {
+    const nodes =
+      doc.format === "forma/design-parts"
+        ? doc.records.filter((r) => r.kind === "page").flatMap((r) => r.nodes)
+        : doc.nodes;
+    const homeBoard = nodes.find(
+      (n) => n.parentId === null && n.name === "淘宝移动端首页",
+    );
+    assert.ok(homeBoard, "Expected 淘宝移动端首页 root artboard in export");
+    await page.goto(
+      new URL("#screen=" + encodeURIComponent(homeBoard.id), page.url()).href,
+    );
+    for (const copy of [
+      "淘宝严选旗舰",
+      "12.12 狂欢补贴 · 官方直降",
+      "降噪蓝牙耳机 Pro",
+      "极简手冲咖啡壶",
+    ]) {
+      await page.getByText(copy, { exact: true }).waitFor();
+    }
+  },
   async "color-profile"(page, doc) {
     assert.equal(doc.colorProfile, "display-p3");
     const el = page.locator(

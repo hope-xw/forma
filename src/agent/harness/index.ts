@@ -1,0 +1,222 @@
+import { parseDocument } from "../../domain/document";
+import {
+  AdapterHttpError,
+  createModelAdapter,
+  type AdapterMessage,
+} from "../adapters";
+import { runDesignChat } from "../design-engine";
+import {
+  assessDesignTaskComplexity,
+  selectRoutedModel,
+} from "../model-routing";
+import { runHarnessAgentLoop } from "./agent-loop";
+import { emptyArtboards, HarnessCanvasToolExecutor } from "./canvas-tools";
+import { buildHarnessSystemPrompt } from "./context-manager";
+import { ProgressiveSkillLoader } from "./skill-loader";
+import type {
+  HarnessChatContext,
+  HarnessChatResult,
+  RunHarnessChatOptions,
+} from "./types";
+
+export type * from "./types";
+
+export function resolveHarnessRoute(
+  ctx: HarnessChatContext,
+  options: RunHarnessChatOptions,
+) {
+  const config = options.adapterConfig;
+  const assessment = assessDesignTaskComplexity({
+    ...ctx,
+    hasSelection: Boolean(ctx.selection || ctx.selectionCount),
+    hasAttachments: Boolean(ctx.attachments?.length),
+    hasConfirmedScope: Boolean(ctx.confirmedScope),
+    preference: options.routingPreference ?? ctx.routingPreference,
+  });
+  const { model, capabilities } = selectRoutedModel(
+    {
+      selectedModel: config.model,
+      capabilities: config.capabilities,
+      models: options.models ?? config.models ?? [],
+      fastModel: options.fastModel,
+      flagshipModel: options.flagshipModel,
+    },
+    assessment,
+  );
+  return {
+    model,
+    capabilities,
+    routeInfo: {
+      tier: assessment.tier,
+      modelUsed: model,
+      reason: assessment.reason,
+      fastPath: false,
+    },
+  };
+}
+
+export async function runHarnessDesignChat(
+  rawContext: HarnessChatContext,
+  options: RunHarnessChatOptions,
+): Promise<HarnessChatResult> {
+  options.signal.throwIfAborted();
+  const ctx = { ...rawContext, document: parseDocument(rawContext.document) };
+  const { model, capabilities, routeInfo } = resolveHarnessRoute(ctx, options);
+  const adapter = createModelAdapter(
+    { ...options.adapterConfig, model, capabilities },
+    options.fetchImpl,
+  );
+  const runStructuredFallback = async (): Promise<HarnessChatResult> => {
+    const legacy = await runDesignChat(ctx, {
+      adapterConfig: { ...options.adapterConfig, model, capabilities },
+      models: options.models,
+      routingPreference: options.routingPreference,
+      fastModel: options.fastModel,
+      flagshipModel: options.flagshipModel,
+      providerName: options.providerName,
+      fetchImpl: options.fetchImpl,
+      signal: options.signal,
+      skillProvider: options.skillProvider,
+      enableTools: false,
+      enableScopePlan: false,
+      allowNetworkMedia: options.allowNetworkMedia,
+      imageGenerator: options.imageGenerator,
+    });
+    return {
+      ...legacy,
+      directApplied: false,
+      nodeLedger: ctx.nodeLedger ?? [],
+      sessionSummary: ctx.sessionSummary,
+      timeline: [],
+      compacted: false,
+      stoppedReason: "completed",
+    };
+  };
+  if (capabilities.supportsTools === false) return runStructuredFallback();
+  const skills = new ProgressiveSkillLoader(options.skillProvider, ctx);
+  const bridge =
+    ctx.supportsClientBridge === false ? undefined : options.bridge;
+  const hasSelection = Boolean(ctx.selection || ctx.selectionCount);
+  const enableScopePlan =
+    !hasSelection && !ctx.confirmedScope && options.enableScopePlan !== false;
+  const executor = new HarnessCanvasToolExecutor(
+    ctx,
+    { ...options, bridge, capabilities, enableScopePlan },
+    skills,
+  );
+  const prompt = buildHarnessSystemPrompt({
+    ctx,
+    capabilities,
+    skillCatalogPrompt: skills.buildTier1CatalogPrompt(),
+    preloadedSkills: skills.preloadedSkills,
+    enableScopePlan,
+    supportsClientBridge: !!bridge,
+    emptyArtboards: emptyArtboards(ctx.document),
+  });
+  const messages: AdapterMessage[] = [
+    { role: "system", text: prompt.fullPrompt },
+    ...(ctx.history ?? []).filter((t) => t.text.trim()),
+    {
+      role: "user",
+      text: [
+        ctx.prompt,
+        ctx.mentions
+          ?.map((m) => "@" + m.label + " (" + m.kind + " " + m.id + ")")
+          .join("\n"),
+        ctx.recalledEpisodes?.length &&
+          "Recalled episodes (reference):\n" +
+            ctx.recalledEpisodes
+              .map((ep) =>
+                JSON.stringify({
+                  id: ep.id,
+                  title: ep.title,
+                  summary: ep.summary.replace(/\s+/g, " ").trim().slice(0, 400),
+                  decisions: ep.decisions,
+                }),
+              )
+              .join("\n"),
+        ctx.explorationCount === 3 && "请在同一提案中生成三个不同方向的画板。",
+      ]
+        .filter(Boolean)
+        .join("\n"),
+      images: ctx.attachments,
+    },
+  ];
+  for (const skill of skills.preloadedSkills)
+    options.onEvent?.({
+      type: "skill_activated",
+      skillId: skill.id,
+      skillName: skill.name,
+      tier: 2,
+    });
+  let result;
+  try {
+    result = await runHarnessAgentLoop({
+      adapter,
+      executor,
+      messages,
+      capabilities,
+      signal: options.signal,
+      maxSteps:
+        options.maxSteps ??
+        (hasSelection ? 8 : ctx.explorationCount === 3 ? 20 : 16),
+      idleTimeoutMs: options.idleTimeoutMs,
+      sessionSummary: ctx.sessionSummary,
+      forceCompact: ctx.forceCompact,
+      onEvent: options.onEvent,
+    });
+  } catch (error) {
+    if (
+      !executor.hasCanvasProgress() &&
+      error instanceof AdapterHttpError &&
+      error.status === 400 &&
+      !options.signal.aborted
+    )
+      return runStructuredFallback();
+    throw error;
+  }
+  const directApplied = executor.hasCanvasProgress();
+  const proposal = executor.latestLegacyProposal;
+  const htmlDraft =
+    !bridge || !directApplied ? executor.latestLegacyHtmlDraft : undefined;
+  const scope = executor.latestScopeProposal;
+  return {
+    ...result,
+    mode: scope
+      ? "clarify"
+      : directApplied
+        ? executor.createdRootIds.length
+          ? "generate"
+          : "edit"
+        : htmlDraft
+          ? "generate"
+          : (proposal?.mode ?? "answer"),
+    reply:
+      scope?.reply ??
+      ((!directApplied && (htmlDraft?.reply || proposal?.reply)) ||
+        result.reply),
+    summary:
+      scope?.scopeProposal.summary ??
+      ((!directApplied && (htmlDraft?.summary || proposal?.summary)) ||
+        result.summary),
+    directApplied,
+    createdRootIds: executor.createdRootIds.length
+      ? executor.createdRootIds
+      : (proposal?.createdRootIds ?? []),
+    stats: directApplied ? executor.stats : (proposal?.stats ?? executor.stats),
+    nodeLedger: executor.nodeLedger,
+    toolTrace: executor.toolTrace,
+    activatedSkills: [...skills.activatedSkills],
+    scopeProposal: scope?.scopeProposal,
+    htmlDraft,
+    transaction: directApplied ? undefined : proposal?.transaction,
+    diagnostics: proposal?.diagnostics,
+    targetLibraryId: ctx.targetLibraryId ?? ctx.confirmedScope?.targetLibraryId,
+    routeInfo,
+    modelUsed: model,
+    providerId: options.adapterConfig.providerId,
+    providerName: options.providerName,
+    capabilities,
+    recalledEpisodeIds: executor.recalledEpisodeIds,
+  };
+}

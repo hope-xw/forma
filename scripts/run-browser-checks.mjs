@@ -73,6 +73,7 @@ const names = chosen.length
       "asset-import",
       "figma-new-panels",
       "agent-canvas-chat",
+      "agent-harness",
     ];
 const engine = process.env.BROWSER_ENGINE || "chromium";
 const browser = await launchQaBrowser(engine);

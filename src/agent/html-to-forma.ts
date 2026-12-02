@@ -52,6 +52,8 @@ export type HtmlDesignDraft = Omit<
 export type HtmlToFormaOptions = {
   /** Matrix callers verify shared bindings after merging all boards. */
   deferInteractiveVerification?: boolean;
+  /** Known artboard refId -> nodeId mapping for progressive section compilation. */
+  artboardRefMap?: Record<string, string>;
   refId?: string;
   role?: ArtboardRole;
   viewportRanges?: Map<Element, NonNullable<NodeStyle["viewportRanges"]>>;
@@ -2542,6 +2544,13 @@ export function compileRenderedDomToForma(
     authoredRoot?.getAttribute("data-forma-ref") ??
     undefined;
   const transaction = { baseRevision: baseDocument.revision, operations };
+  const flowRefs =
+    refId || options.artboardRefMap
+      ? new Map<string, string>([
+          ...Object.entries(options.artboardRefMap ?? {}),
+          ...(refId ? ([[refId, nodes[0].id]] as [string, string][]) : []),
+        ])
+      : undefined;
   const verified =
     !board &&
     !options.deferInteractiveVerification &&
@@ -2552,11 +2561,7 @@ export function compileRenderedDomToForma(
         n.variableBindings?.text ||
         n.variableBindings?.visible,
     )
-      ? verifyInteractiveFlowTransaction(
-          baseDocument,
-          transaction,
-          refId ? new Map([[refId, nodes[0].id]]) : undefined,
-        )
+      ? verifyInteractiveFlowTransaction(baseDocument, transaction, flowRefs)
       : undefined;
   verified?.warnings.forEach(warn);
   return {

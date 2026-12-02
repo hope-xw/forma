@@ -303,12 +303,34 @@ export function planSwitchInstance(
     }
   }
   const targetRoot = target.nodes.find((n) => n.parentId === null)!;
+  const usedIds = new Set(doc.nodes.map((n) => n.id));
+  const deriveId = (seed: string) => {
+    for (let attempt = 0; ; attempt++) {
+      const input = attempt ? `${seed}#${attempt}` : seed;
+      const parts = [0x811c9dc5, 0x01000193, 0x9e3779b9, 0x85ebca6b];
+      for (let p = 0; p < 4; p++) {
+        let h = parts[p] >>> 0;
+        for (let i = 0; i < input.length; i++) {
+          h ^= input.charCodeAt(i) + (p + 1) * 31;
+          h = Math.imul(h, 0x01000193) >>> 0;
+        }
+        parts[p] = h;
+      }
+      const hex = parts.map((v) => v.toString(16).padStart(8, "0")).join("");
+      const candidate = `${hex.slice(0, 8)}-${hex.slice(8, 12)}-5${hex.slice(13, 16)}-8${hex.slice(17, 20)}-${hex.slice(20, 32)}`;
+      if (!usedIds.has(candidate)) {
+        usedIds.add(candidate);
+        return candidate;
+      }
+    }
+  };
   const mapping = new Map(
     target.nodes.map((n) => [
       n.id,
       n.id === targetRoot.id
         ? id
-        : (byKey.get(n.templateKey)?.id ?? crypto.randomUUID()),
+        : (byKey.get(n.templateKey)?.id ??
+          deriveId(`${id}:${target.id}:${n.templateKey ?? n.id}`)),
     ]),
   );
   const operations: Operation[] = [];

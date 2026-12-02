@@ -10,12 +10,36 @@ import {
   type KeyboardEvent,
 } from "react";
 import type { DesignDocument } from "../../domain/document";
-import { transact, type Operation } from "../../domain/commands";
+import {
+  transact,
+  transactionSchema,
+  type Operation,
+} from "../../domain/commands";
 import { extractDesignDirectionFromDocument } from "../../domain/design-direction";
 import { linkedPrototypeScene, nodeInteractions } from "../../domain/prototype";
 import { prototypeProgram } from "../../compiler/runtime";
 import type { DesignDirectionDraft } from "../DesignDirectionCard";
-import type { AgentProgressStage } from "../../agent/design-engine";
+import type {
+  CanvasWorkingState,
+  HarnessBridgeRequest,
+  HarnessBridgeSubmission,
+  HarnessChatResult,
+  HarnessStreamEvent,
+  HarnessTimelineItem,
+  PersistedAgentSession,
+} from "../../agent/harness/types";
+import {
+  captureNodeDigest,
+  computeManualEditDiff,
+} from "../../application/agent-turn-history";
+import {
+  createEmptyAgentSession,
+  listFileAgentSessions,
+  saveAgentSession,
+  deleteAgentSession,
+} from "../../infrastructure/agent-session-store";
+import { compactConversationIfNeeded } from "../../agent/harness/context-manager";
+import type { SessionMessage } from "./ChatMessageItem";
 import {
   buildManualEpisodeFromSelection,
   episodeIdentityKey,
@@ -54,18 +78,17 @@ import {
   type SkillSummary,
   providerBadgeStyle,
   readImageFileAsAttachment,
-  requestVisualCritique,
+  streamHarnessChat,
+  submitHarnessBridgeResult,
   streamAgentChat,
   updateProviderProfile,
   type AgentAttachment,
-  type AgentChatProgress,
   type AgentChatResult,
   type CompileDiagnostic,
   type AgentHistoryTurn,
   type AgentMention,
   type AgentStatusResponse,
   type GenerationMode,
-  type PartialDesignSnapshot,
   type PinContextPayload,
   type RoutingPreference,
   type ScopeProposal,
@@ -73,14 +96,10 @@ import {
 } from "../agent-client";
 import {
   codexEditPrompts,
-  FIXED_PROGRESS_LABELS,
-  HTML_COMPILE_PROGRESS,
   mentionIdentity,
   PAGE_PROMPTS,
   SELECTION_PROMPTS,
-  VISUAL_CRITIQUE_PROGRESS,
   type AppliedProposalEvent,
-  type ChatMessage,
   type ComposerInput,
   type ComposerMention,
   type ExternalChatRequest,
@@ -114,6 +133,28 @@ import {
   staleProposalMessage,
 } from "../../application/agent-session";
 
+interface StoredSession extends PersistedAgentSession {
+  compactedThroughId?: string;
+  scopeProjectId?: string;
+}
+
+function chatHistory(messages: SessionMessage[]): AgentHistoryTurn[] {
+  return messages.map((m) => ({
+    role: m.role,
+    text: [m.text, m.summary, m.rolledBack && "此轮画布改动已撤回"]
+      .filter(Boolean)
+      .join("\n")
+      .slice(0, 16000),
+  }));
+}
+
+function contextTurns(session: StoredSession) {
+  const cut = session.turns.findIndex(
+    (t) => t.id === session.compactedThroughId,
+  );
+  return session.turns.slice(cut + 1);
+}
+
 export interface AgentPanelProps {
   localCodex?: boolean;
   tabActive?: boolean;
@@ -140,6 +181,13 @@ export interface AgentPanelProps {
   selection: string | null;
   selectionIds?: string[];
   selectionCount: number;
+  getLatestDocument?(): DesignDocument;
+  onBeginAgentTurn?(turnId: string): boolean;
+  onApplyAgentTurnStep?(ops: Operation[]): DesignDocument | null;
+  onFinishAgentTurn?(): DesignDocument | void;
+  onRollbackAgentTurn?(): DesignDocument | null;
+  onWorkingStateChange?(state: CanvasWorkingState | null): void;
+  onExplorationReady?(ids: string[]): void;
   apply?(transaction: Transaction): DesignDocument | void;
   onApplyOperations?(ops: Operation[]): DesignDocument | void;
   onStreamingPreview?(doc: DesignDocument | null): void;
@@ -255,8 +303,14 @@ export function useAgentSession({
   selectionCount,
   selectionIds,
   apply,
+  getLatestDocument,
+  onBeginAgentTurn,
+  onApplyAgentTurnStep,
+  onFinishAgentTurn,
+  onRollbackAgentTurn,
+  onWorkingStateChange,
+  onExplorationReady,
   onApplyOperations,
-  onStreamingPreview,
   onFocusNodes,
   onCommitProposal,
   applyingProposal = false,
@@ -306,24 +360,6 @@ export function useAgentSession({
   const [lastRouteInfo, setLastRouteInfo] = useState<
     AgentChatResult["routeInfo"] | null
   >(null);
-  const onStreamingPreviewRef = useRef(onStreamingPreview);
-  onStreamingPreviewRef.current = onStreamingPreview;
-  const tabActiveRef = useRef(tabActive);
-  tabActiveRef.current = tabActive;
-  const partialPreviewGenRef = useRef(0);
-  useLayoutEffect(() => {
-    tabActiveRef.current = tabActive;
-    if (!tabActive) {
-      partialPreviewGenRef.current += 1;
-      onStreamingPreview?.(null);
-    }
-    return () => {
-      if (!tabActiveRef.current) {
-        partialPreviewGenRef.current += 1;
-        onStreamingPreview?.(null);
-      }
-    };
-  }, [tabActive, onStreamingPreview]);
   const generationMode: GenerationMode = "auto";
 
   const effectiveFileKey = fileKey ?? "forma.document.v1";
@@ -493,7 +529,7 @@ export function useAgentSession({
     resolveSessionIdentity,
   ]);
 
-  const [messages, setMessages] = useState<ChatMessage[]>([]);
+  const [messages, setMessages] = useState<SessionMessage[]>([]);
   const latestAssistant = [...messages]
     .reverse()
     .find((m) => m.role === "assistant" && !m.discarded);
@@ -514,7 +550,29 @@ export function useAgentSession({
   const [busy, setBusy] = useState(false);
   const [committing, setCommitting] = useState(false);
   const committingRef = useRef(false);
-  const [progressSteps, setProgressSteps] = useState<AgentChatProgress[]>([]);
+  const [liveTimeline, setLiveTimeline] = useState<HarnessTimelineItem[]>([]);
+  const [liveThoughtText, setLiveThoughtText] = useState("");
+  const [liveText, setLiveText] = useState("");
+  const [elapsedSec, setElapsedSec] = useState(0);
+  const expectedLiveRevisionRef = useRef(document.revision);
+  const stopHarness = useRef<((message: string) => void) | null>(null);
+  const [sessions, setSessions] = useState<PersistedAgentSession[]>([]);
+  const activeSession = useRef<StoredSession | null>(null);
+  const loadingSessions = useRef<Promise<void> | null>(null);
+  const [compacting, setCompacting] = useState(false);
+  const compactLock = useRef(false);
+  const [undoableTurn, setUndoableTurn] = useState<string | null>(null);
+  const rollbackLedger = useRef<PersistedAgentSession["nodeLedger"]>([]);
+  useEffect(() => {
+    if (!busy) return;
+    const started = Date.now();
+    setElapsedSec(0);
+    const timer = setInterval(
+      () => setElapsedSec(Math.floor((Date.now() - started) / 1000)),
+      1000,
+    );
+    return () => clearInterval(timer);
+  }, [busy]);
   const [error, setError] = useState("");
   const [statusNote, setStatusNote] = useState("");
   const [localProposal, setLocalProposal] =
@@ -525,7 +583,7 @@ export function useAgentSession({
   const [appliedRevision, setAppliedRevision] = useState<number | null>(null);
 
   const abort = useRef<AbortController | null>(null);
-  const refining = useRef<PendingAgentProposal | null>(null);
+
   const statusRequest = useRef<AbortController | null>(null);
   const threadEndRef = useRef<HTMLDivElement>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
@@ -592,17 +650,6 @@ export function useAgentSession({
   const activeProposal =
     pendingProposal !== undefined ? pendingProposal : localProposal;
 
-  // Once this preview is accepted, discarded, replaced or stale, a late
-  // critique must never put it back on the canvas.
-  useLayoutEffect(
-    () => () => {
-      if (activeProposal && refining.current === activeProposal) {
-        abort.current?.abort();
-      }
-    },
-    [activeProposal],
-  );
-
   const checkRunRevision = useRef<(() => boolean) | null>(null);
   useLayoutEffect(() => {
     checkRunRevision.current?.();
@@ -612,6 +659,7 @@ export function useAgentSession({
     scopeId,
     selection,
     selectionCount,
+    tabActive,
     codexTabActive,
     localCodex,
   ]);
@@ -623,6 +671,7 @@ export function useAgentSession({
 
   // Keep latest values in refs for async chat invocations triggered externally
   const latestRef = useRef({
+    tabActive,
     codexTabActive,
     localCodex,
     document,
@@ -637,6 +686,7 @@ export function useAgentSession({
     messages,
   });
   latestRef.current = {
+    tabActive,
     codexTabActive,
     localCodex,
     document,
@@ -657,9 +707,9 @@ export function useAgentSession({
     return () => {
       panelMounted.current = false;
       abort.current?.abort();
+      stopHarness.current?.("已停止生成");
       abort.current = null;
       statusRequest.current?.abort();
-      onStreamingPreviewRef.current?.(null);
     };
   }, []);
 
@@ -699,10 +749,7 @@ export function useAgentSession({
   }, []);
 
   const latestProgressText =
-    progressSteps.length > 0
-      ? progressSteps[progressSteps.length - 1].message
-      : "";
-
+    liveTimeline.at(-1)?.title ?? (busy ? "正在连接设计 Agent…" : "");
   const onBusyChangeRef = useRef(onBusyChange);
   onBusyChangeRef.current = onBusyChange;
 
@@ -712,7 +759,7 @@ export function useAgentSession({
 
   useEffect(() => {
     threadEndRef.current?.scrollIntoView({ block: "nearest" });
-  }, [messages.length, progressSteps.length, activeProposal]);
+  }, [messages.length, liveTimeline.length, activeProposal]);
 
   function markApplied(
     proposal: PendingAgentProposal,
@@ -864,33 +911,175 @@ export function useAgentSession({
 
   function cancelChat(reportCancellation = false) {
     const controller = abort.current;
-    onStreamingPreviewRef.current?.(null);
     if (!controller) return;
-    if (reportCancellation) {
-      if (refining.current) {
-        setMessages((prev) =>
-          prev.map((m) =>
-            m.id === activeProposalMsgId
-              ? {
-                  ...m,
-                  critiqueNotes: [
-                    ...(m.critiqueNotes ?? []),
-                    "已停止视觉细节优化，保留当前初稿。",
-                  ],
-                }
-              : m,
-          ),
-        );
-      } else {
-        setError("已取消生成，当前画布未做改动");
-      }
-    }
     controller.abort();
+    if (stopHarness.current) {
+      stopHarness.current("已停止生成");
+    } else if (reportCancellation) {
+      setError("已取消生成，当前画布未做改动");
+    }
     abort.current = null;
     checkRunRevision.current = null;
-    refining.current = null;
     setBusy(false);
-    setProgressSteps([]);
+  }
+
+  function activateSession(session: StoredSession) {
+    activeSession.current = session;
+    setMessages(session.turns);
+    setUndoableTurn(null);
+    setAppliedRevision(null);
+    setEpisodeSavedNote("");
+    setLastRouteInfo(null);
+    setError("");
+  }
+
+  function freshSession() {
+    const doc = latestRef.current.document;
+    return {
+      ...createEmptyAgentSession({
+        fileKey: effectiveFileKey,
+        documentId: doc.id,
+        revision: doc.revision,
+      }),
+      scopeProjectId: scopeId,
+    };
+  }
+
+  useLayoutEffect(() => {
+    let current = true;
+    activeSession.current = null;
+    setMessages([]);
+    setSessions([]);
+    setUndoableTurn(null);
+    setAppliedRevision(null);
+    setLastRouteInfo(null);
+    if (lifetimeInvalid) return;
+    loadingSessions.current = listFileAgentSessions(effectiveFileKey)
+      .then((rows) => {
+        if (!current) return;
+        const matching = rows.filter(
+          (s: StoredSession) =>
+            s.documentId === document.id &&
+            (!s.scopeProjectId || s.scopeProjectId === scopeId),
+        );
+        const session = matching[0] ?? freshSession();
+        activeSession.current = session;
+        setSessions(matching.length ? matching : [session]);
+        if (!localCodex) setMessages(session.turns);
+      })
+      .catch((e: unknown) => {
+        if (!current) return;
+        const session = freshSession();
+        activeSession.current = session;
+        setSessions([session]);
+        setError("无法读取对话历史：" + String(e));
+      });
+    return () => {
+      current = false;
+      cancelChat();
+    };
+  }, [effectiveFileKey, document.id, localCodex, scopeId, lifetimeInvalid]);
+
+  function persistSession(next: StoredSession) {
+    if (panelMounted.current && activeSession.current?.id === next.id) {
+      activeSession.current = next;
+      setSessions((previous) =>
+        [next, ...previous.filter((s) => s.id !== next.id)].slice(0, 20),
+      );
+    }
+    void saveAgentSession(next).catch((e: unknown) => {
+      if (panelMounted.current && activeSession.current?.id === next.id)
+        setError("无法保存对话：" + String(e));
+    });
+  }
+
+  function selectSession(id: string) {
+    const session = sessions.find((s) => s.id === id);
+    if (!session || abort.current || compactLock.current) return;
+    activateSession(session);
+    if (activeProposal?.source === "chat") updatePendingProposal(null);
+  }
+
+  function startNewSession() {
+    if (abort.current || compactLock.current) return;
+    const next = freshSession();
+    activateSession(next);
+    persistSession(next);
+    if (activeProposal?.source === "chat") updatePendingProposal(null);
+  }
+
+  async function deleteSession(id: string) {
+    if (abort.current || compactLock.current) return;
+    const previous = activeSession.current;
+    compactLock.current = true;
+    setCompacting(true);
+    try {
+      await deleteAgentSession(id);
+    } catch (e) {
+      if (previous === activeSession.current)
+        setError("无法删除对话：" + String(e));
+      return;
+    } finally {
+      compactLock.current = false;
+      setCompacting(false);
+    }
+    if (!panelMounted.current || previous !== activeSession.current) return;
+    const remaining = sessions.filter((s) => s.id !== id);
+    if (activeSession.current?.id === id) {
+      activateSession(remaining[0] ?? freshSession());
+      if (activeProposal?.source === "chat") updatePendingProposal(null);
+    }
+    setSessions(
+      remaining.length
+        ? remaining
+        : activeSession.current
+          ? [activeSession.current]
+          : [],
+    );
+  }
+
+  async function compactSession() {
+    const session = activeSession.current;
+    if (!session || abort.current || compactLock.current) return;
+    compactLock.current = true;
+    setCompacting(true);
+    try {
+      const turns = contextTurns(session);
+      const compacted = await compactConversationIfNeeded({
+        messages: chatHistory(turns),
+        existingSummary: session.sessionSummary,
+        nodeLedger: session.nodeLedger,
+        maxContextTokens: activeProfile?.capabilities.maxContextTokens ?? 32000,
+        maxOutputTokens: activeProfile?.capabilities.maxOutputTokens ?? 4096,
+        force: true,
+      });
+      if (!compacted.compacted || activeSession.current !== session) return;
+      const last = session.turns.at(-1);
+      const note: HarnessTimelineItem = {
+        id: crypto.randomUUID(),
+        step: 0,
+        kind: "compaction",
+        title: "已整理上下文",
+        detail: `已将 ${compacted.removedTurns} 条历史消息整理为摘要`,
+        status: "ok",
+      };
+      const updated = session.turns.map((t) =>
+        t === last ? { ...t, timeline: [...(t.timeline ?? []), note] } : t,
+      );
+      persistSession({
+        ...session,
+        updatedAt: new Date().toISOString(),
+        turns: updated,
+        sessionSummary: compacted.summary,
+        compactedThroughId: turns[compacted.removedTurns - 1]?.id,
+      });
+      setMessages(updated);
+    } catch (e) {
+      setError("整理上下文失败：" + String(e));
+    } finally {
+      compactLock.current = false;
+      setCompacting(false);
+    }
   }
 
   function clearChatContext(message: string) {
@@ -975,7 +1164,7 @@ export function useAgentSession({
       return;
     }
     const {
-      document: doc,
+      document: renderedDocument,
       selection: sel,
       selectionCount: count,
       hasSelection: selected,
@@ -984,6 +1173,7 @@ export function useAgentSession({
       messages: currentMessages,
     } = latestRef.current;
 
+    const doc = getLatestDocument?.() ?? renderedDocument;
     const forceGateway = Boolean(
       inputReq.forceGateway ||
       inputReq.attachments?.length ||
@@ -1024,8 +1214,10 @@ export function useAgentSession({
       }
     }
 
-    abort.current?.abort();
-    refining.current = null;
+    if (abort.current || compactLock.current) {
+      notifyRejected("busy", "请等待当前对话完成");
+      return;
+    }
     const controller = new AbortController();
     abort.current = controller;
 
@@ -1033,8 +1225,7 @@ export function useAgentSession({
     const baseScopeId = memoryScope.scopeProjectId;
     const userMsgId = `u-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`;
     const assistantMsgId = `a-${userMsgId}`;
-    let previewReady = false;
-    if (effectiveLocalCodex) checkRunRevision.current = isCurrent;
+    let completed = false;
     const wireMentions: AgentMention[] = [];
     const explicitEpisodeIds: string[] = [];
 
@@ -1055,7 +1246,13 @@ export function useAgentSession({
     let liveEpisodes: DesignEpisode[];
     let sessionIdentity: SessionIdentity;
     setBusy(true);
+    setLiveTimeline([]);
+    setLiveText("");
+    setLiveThoughtText("");
+    setElapsedSec(0);
     try {
+      await loadingSessions.current;
+      if (controller.signal.aborted) return;
       sessionIdentity = await resolveSessionIdentity();
       const liveProject = await readDurableSessionProject(sessionIdentity);
       if (controller.signal.aborted) return;
@@ -1099,7 +1296,8 @@ export function useAgentSession({
       }
       if (
         latestRef.current.document.id !== doc.id ||
-        latestRef.current.document.revision !== baseRevision
+        (getLatestDocument?.() ?? latestRef.current.document).revision !==
+          baseRevision
       ) {
         const msg = "生成期间文档已修改，已丢弃过期提案，可重新确认或发送";
         cancelChat();
@@ -1157,7 +1355,9 @@ export function useAgentSession({
       effectiveLocalCodex || selected ? 1 : requestedExplore === 3 ? 3 : 1;
     setActiveSkills([]);
     setLastRouteInfo(null);
-    const userMsg: ChatMessage = {
+    const session = activeSession.current;
+    const userMsg: SessionMessage = {
+      createdAt: new Date().toISOString(),
       id: userMsgId,
       role: "user",
       text: trimmed,
@@ -1168,13 +1368,18 @@ export function useAgentSession({
           : undefined,
     };
 
-    const history: AgentHistoryTurn[] = currentMessages.slice(-8).map((m) => ({
-      role: m.role,
-      text: m.summary ? `${m.text}\n(${m.summary})` : m.text,
-    }));
+    const displayed = latestRef.current.messages;
+    const priorMessages = effectiveLocalCodex
+      ? currentMessages
+      : !localCodex &&
+          displayed.length &&
+          displayed.at(-1)?.id === session?.turns.at(-1)?.id
+        ? displayed
+        : (session?.turns ?? []);
+    const historyTurns = session ? contextTurns(session) : priorMessages;
 
-    setMessages((prev) => [
-      ...prev.map((m) =>
+    setMessages([
+      ...priorMessages.map((m) =>
         generation.confirmedScope && m.id === inputReq.scopeMessageId
           ? { ...m, scopeConfirmed: true, scopeAttemptId: userMsgId }
           : m,
@@ -1183,10 +1388,10 @@ export function useAgentSession({
     ]);
     setError("");
     setStatusNote("");
-    setAppliedRevision(null);
-    setProgressSteps([
-      { stage: "analyzing", message: FIXED_PROGRESS_LABELS.analyzing },
-    ]);
+    if (effectiveLocalCodex) {
+      setAppliedRevision(null);
+      setUndoableTurn(null);
+    }
     updatePendingProposal(null);
     if (inputReq.clearComposer) {
       setPrompt("");
@@ -1215,57 +1420,59 @@ export function useAgentSession({
         );
     }
 
-    let streamFinished = false;
-    let lastSeq = -1;
-    let latestSnapshot: PartialDesignSnapshot | null = null;
-    let compilingPartial = false;
-
-    const clearStreamingPreview = () => {
-      streamFinished = true;
-      latestSnapshot = null;
-      onStreamingPreviewRef.current?.(null);
-    };
+    let liveDoc = doc;
+    let lastRendered = latestRef.current.document;
+    expectedLiveRevisionRef.current = baseRevision;
+    let applyingStep = false;
+    let checkpoint = false;
+    let focused = false;
+    let wrote = false;
+    let thought = "";
+    let replyText = "";
+    let bridgeToken = "";
+    let summary = session?.sessionSummary;
+    let compactedThroughId = session?.compactedThroughId;
+    const activated = new Set<string>();
+    const timeline: HarnessTimelineItem[] = [];
+    const createdOperations: Extract<Operation, { type: "create" }>[] = [];
+    const rootIds = new Set<string>();
+    const sectionIds = new Set<string>();
+    const bridgeRunId = crypto.randomUUID();
 
     function isCurrent() {
-      if (
-        abort.current !== controller ||
-        controller.signal.aborted ||
-        (!effectiveLocalCodex && !tabActiveRef.current)
-      )
+      if (abort.current !== controller || controller.signal.aborted)
         return false;
-      const scopeChanged = latestRef.current.scopeProjectId !== baseScopeId;
+      const current = getLatestDocument?.() ?? latestRef.current.document;
+      const waitingForRender =
+        !getLatestDocument && current === lastRendered && wrote;
+      const sameRevision =
+        applyingStep ||
+        current.revision === expectedLiveRevisionRef.current ||
+        waitingForRender;
       if (
+        (effectiveLocalCodex || latestRef.current.tabActive) &&
+        current.id === doc.id &&
+        sameRevision &&
+        latestRef.current.scopeProjectId === baseScopeId &&
         (!effectiveLocalCodex ||
           (latestRef.current.localCodex &&
             latestRef.current.codexTabActive &&
             latestRef.current.selection === sel &&
-            latestRef.current.selectionCount === count)) &&
-        !scopeChanged &&
-        latestRef.current.document.id === doc.id &&
-        latestRef.current.document.revision === baseRevision
-      )
+            latestRef.current.selectionCount === count))
+      ) {
+        lastRendered = current;
         return true;
-      clearStreamingPreview();
-      controller.abort();
-      restoreScope();
-      setBusy(false);
-      setProgressSteps([]);
-      setError(
-        scopeChanged
+      }
+      const reason =
+        latestRef.current.scopeProjectId !== baseScopeId
           ? staleProposalMessage
           : effectiveLocalCodex
             ? "选区、文件或版本已改变，已停止本次 Codex 改稿"
-            : "生成期间文档已修改，已丢弃过期提案，可重新确认或发送",
-      );
-      if (previewReady) {
-        previewReady = false;
-        setMessages((previous) =>
-          previous.map((m) =>
-            m.id === assistantMsgId ? { ...m, discarded: true } : m,
-          ),
-        );
-        updatePendingProposal(null);
-      }
+            : "画布已发生其他改动，已停止生成";
+      stopHarness.current?.(reason);
+      cancelChat();
+      restoreScope();
+      setError(reason);
       return false;
     }
 
@@ -1291,67 +1498,287 @@ export function useAgentSession({
     }
 
     checkRunRevision.current = isCurrent;
-    function reportProgress(progress: AgentChatProgress) {
-      if (controller.signal.aborted) return;
-      setProgressSteps((prev) => {
-        const last = prev.at(-1);
-        if (last?.stage === progress.stage && last.message === progress.message)
-          return last.detail === progress.detail
-            ? prev
-            : [...prev.slice(0, -1), progress];
-        return [...prev.slice(-5), progress];
-      });
+    function recordStep(item: HarnessTimelineItem) {
+      const i = timeline.findIndex((s) => s.id === item.id);
+      if (i >= 0) timeline[i] = { ...timeline[i], ...item };
+      else timeline.push(item);
+      setLiveTimeline([...timeline]);
     }
 
-    async function drainPartialCompiler() {
-      if (compilingPartial) return;
-      compilingPartial = true;
+    function focusOnce(ids?: string[]) {
+      if (!focused && ids?.length) {
+        focused = true;
+        onFocusNodes?.(ids);
+      }
+    }
+
+    function applyStep(ops: Operation[], preferTransaction = false) {
+      if (!isCurrent()) throw new Error("当前绘制已停止");
+      if (!ops.length) return;
+      const tx = { baseRevision: liveDoc.revision, operations: ops };
+      applyingStep = true;
       try {
-        while (latestSnapshot && !streamFinished && isCurrent()) {
-          const snap = latestSnapshot;
-          latestSnapshot = null;
-          if (
-            !snap.partialDraft ||
-            (snap.kind !== "artboard" && snap.kind !== "html-chunk")
-          ) {
-            continue;
-          }
-          try {
-            const partialGen = partialPreviewGenRef.current;
-            const draftLib = snap.partialDraft.targetLibraryId ?? libraryId;
-            const compiled = await compileDraftProposal(
-              snap.partialDraft,
-              context,
-              center,
-              baseScopeId,
-              draftLib,
-            );
-            if (
-              streamFinished ||
-              !isCurrent() ||
-              partialGen !== partialPreviewGenRef.current
-            )
-              break;
-            const previewDoc = transact(
-              latestRef.current.document,
-              compiled.transaction,
-            );
-            if (
-              streamFinished ||
-              !isCurrent() ||
-              partialGen !== partialPreviewGenRef.current
-            )
-              break;
-            if (isCurrent()) {
-              onStreamingPreviewRef.current?.(previewDoc);
-            }
-          } catch {
-            // Ignore incomplete-partial compile glitches silently
+        let after: DesignDocument | null | void;
+        if (onApplyAgentTurnStep) after = onApplyAgentTurnStep(ops);
+        else if (preferTransaction && apply)
+          after = apply(transactionSchema.parse(tx));
+        else if (onApplyOperations) after = onApplyOperations(ops);
+        else if (apply) after = apply(transactionSchema.parse(tx));
+        else throw new Error("当前画布无法写入图层");
+        if (after === null) throw new Error("画布未接受此次绘制");
+        liveDoc = after ?? getLatestDocument?.() ?? transact(liveDoc, tx);
+        expectedLiveRevisionRef.current = liveDoc.revision;
+        wrote = true;
+        for (const op of ops) {
+          if (op.type === "create" && op.node.parentId === null) {
+            rootIds.add(op.node.id);
+            createdOperations.push(op);
           }
         }
       } finally {
-        compilingPartial = false;
+        applyingStep = false;
       }
+    }
+
+    async function dispatchBridge(req: HarnessBridgeRequest) {
+      const submission: HarnessBridgeSubmission = {
+        runId: req.runId,
+        callId: req.callId,
+        ok: false,
+      };
+      try {
+        if (req.runId !== bridgeRunId || !bridgeToken)
+          throw new Error("画布工具会话无效");
+        const sandbox = await import("../html-forma-sandbox");
+        if (!isCurrent()) return;
+        const current = getLatestDocument?.() ?? liveDoc;
+        if (req.kind === "compile_html_section") {
+          const { iconToInlineSvg } = await import("../../agent/icon-library");
+          const res = await sandbox.compileHtmlSectionInBrowser(req.payload, {
+            baseDocument: current,
+            iconResolver: iconToInlineSvg,
+          });
+          if (!isCurrent()) return;
+          if (liveDoc.revision !== current.revision)
+            throw new Error("区块编译期间画布已更新，请重新测量");
+          sectionIds.add(res.sectionNodeId);
+          submission.data = res;
+        } else {
+          const node = current.nodes.find(
+            (n) => n.id === req.payload.artboardId,
+          );
+          if (!node) throw new Error("目标画板不存在");
+          const dataUrl = await sandbox.captureFormaArtboardPng(
+            current,
+            node.id,
+            req.payload.scale ?? 1,
+          );
+          submission.data = {
+            artboardId: node.id,
+            name: node.name,
+            width: node.style.width,
+            height: node.style.height,
+            dataUrl,
+          };
+        }
+        submission.ok = true;
+      } catch (e) {
+        submission.error = (e instanceof Error ? e.message : String(e)).slice(
+          0,
+          2000,
+        );
+      }
+      if (!isCurrent()) return;
+      await submitHarnessBridgeResult(
+        submission,
+        bridgeToken,
+        controller.signal,
+      );
+    }
+
+    function onEvent(ev: HarnessStreamEvent) {
+      if (!isCurrent()) return;
+      switch (ev.type) {
+        case "harness_init":
+          bridgeToken = ev.bridgeToken;
+          setLastRouteInfo(ev.routeInfo);
+          break;
+        case "thought_delta":
+          thought += ev.delta;
+          setLiveThoughtText(thought);
+          break;
+        case "text_delta":
+          replyText += ev.delta;
+          setLiveText(replyText);
+          break;
+        case "tool_start":
+          recordStep({
+            id: ev.callId,
+            step: ev.step,
+            kind: "tool",
+            toolName: ev.name,
+            title: ev.label,
+            detail: ev.targetSummary,
+            status: "running",
+          });
+          break;
+        case "tool_result":
+          recordStep({
+            id: ev.callId,
+            step: ev.step,
+            kind: "tool",
+            toolName: ev.name,
+            title: ev.label,
+            detail: [...new Set([ev.summary, ev.error].filter(Boolean))].join(
+              "\n",
+            ),
+            status: ev.status,
+            durationMs: ev.durationMs,
+          });
+          break;
+        case "working_state":
+          onWorkingStateChange?.(ev.state);
+          break;
+        case "canvas_op":
+          applyStep(ev.operations);
+          ev.focusNodeIds?.forEach((id) => rootIds.add(id));
+          focusOnce(ev.focusNodeIds);
+          recordStep({
+            id: ev.opId,
+            step: ev.step,
+            kind: "canvas",
+            title: ev.sectionLabel || "更新画布",
+            status: "ok",
+            createdNodeIds: ev.createdNodeIds,
+            artboardId: ev.workingArtboardId,
+          });
+          break;
+        case "skill_activated":
+          activated.add(ev.skillName);
+          recordStep({
+            id: "skill-" + timeline.length,
+            step: timeline.at(-1)?.step ?? 0,
+            kind: "skill",
+            title: ev.skillName,
+            detail: ev.reason,
+            status: "ok",
+          });
+          break;
+        case "compaction":
+          summary = ev.summary;
+          recordStep({
+            id: "compact-" + timeline.length,
+            step: timeline.at(-1)?.step ?? 0,
+            kind: "compaction",
+            title: "整理上下文",
+            detail: ev.summary,
+            status: "ok",
+          });
+          break;
+        case "bridge_request":
+          void dispatchBridge(ev.request).catch((e) => {
+            if (!isCurrent()) return;
+            stopHarness.current?.("画布回传失败：" + String(e));
+            cancelChat();
+            setError("画布回传失败：" + String(e));
+          });
+          break;
+      }
+    }
+
+    function finishCheckpoint() {
+      if (checkpoint) {
+        checkpoint = false;
+        const finished = onFinishAgentTurn?.();
+        if (
+          finished?.revision === expectedLiveRevisionRef.current &&
+          finished.id === liveDoc.id
+        )
+          liveDoc = finished;
+      }
+      onWorkingStateChange?.(null);
+    }
+
+    function archiveTurn(
+      message: SessionMessage,
+      ledger = session?.nodeLedger ?? [],
+    ) {
+      if (!session) return;
+      const now = new Date().toISOString();
+      const turns = [
+        ...priorMessages.map((m) =>
+          generation.confirmedScope && m.id === inputReq.scopeMessageId
+            ? { ...m, scopeConfirmed: completed }
+            : m,
+        ),
+        userMsg,
+        message,
+      ].map((m) => ({ ...m, createdAt: m.createdAt ?? now }));
+      persistSession({
+        ...session,
+        scopeProjectId: baseScopeId,
+        title: session.turns.length ? session.title : trimmed.slice(0, 48),
+        updatedAt: now,
+        lastRevision: liveDoc.revision,
+        lastNodeDigest: captureNodeDigest(liveDoc),
+        nodeLedger: ledger,
+        sessionSummary: summary,
+        compactedThroughId,
+        turns,
+      });
+      if (message.directApplied && panelMounted.current) {
+        rollbackLedger.current = session.nodeLedger;
+        setUndoableTurn(assistantMsgId);
+        setAppliedRevision(liveDoc.revision);
+      }
+    }
+
+    function stopTurn(reason: string) {
+      stopHarness.current = null;
+      finishCheckpoint();
+      const message: SessionMessage = {
+        id: assistantMsgId,
+        role: "assistant",
+        text: [
+          replyText,
+          reason + (wrote ? "，已保留已完成内容（可点击撤回本轮或 ⌘Z）" : ""),
+        ]
+          .filter(Boolean)
+          .join("\n"),
+        directApplied: wrote,
+        thoughtText: thought,
+        timeline: timeline.map((t) =>
+          t.status === "running"
+            ? {
+                ...t,
+                status: "warning",
+                detail: [t.detail, "已中止"].filter(Boolean).join(" · "),
+              }
+            : t,
+        ),
+        activatedSkills: [...activated],
+        createdRootIds: [...rootIds],
+      };
+      if (panelMounted.current) setMessages((prev) => [...prev, message]);
+      const ledger = new Map(
+        (session?.nodeLedger ?? []).map((entry) => [entry.nodeId, entry]),
+      );
+      for (const id of [...rootIds, ...sectionIds]) {
+        const node = liveDoc.nodes.find((n) => n.id === id);
+        if (node)
+          ledger.set(id, {
+            nodeId: id,
+            name: node.name,
+            kind: sectionIds.has(id) ? "section" : "artboard",
+            parentId: node.parentId,
+            width: node.style.width,
+            height: node.style.height,
+            turnIndex:
+              (session?.turns.filter((t) => t.role === "user").length ?? 0) + 1,
+            updatedAt: new Date().toISOString(),
+          });
+      }
+      archiveTurn(message, [...ledger.values()]);
     }
 
     try {
@@ -1371,85 +1798,96 @@ export function useAgentSession({
         return;
       }
       inputReq.onDispatched?.();
-      const result = await streamAgentChat(
-        effectiveLocalCodex
-          ? { ...context, executor: "local-codex", selectionCount: count }
-          : {
-              ...context,
-              selectionCount: count,
-              targetLibraryId: libraryId,
-              ...generation,
-              memoryScope: {
-                projectId: scopeId,
-                projectName: activeProject?.name,
-                fileKey: effectiveFileKey,
-                libraryId,
-                userId: memoryScope.userId,
-              },
-              recalledEpisodes: recalledEpisodes.length
-                ? recalledEpisodes
-                : undefined,
-              profileId: profile?.id,
-              model: profile?.selectedModel,
-              history,
-              mentions: wireMentions.length ? wireMentions : undefined,
-              attachments: userMsg.attachments,
-              viewportCenter: center,
-              activeSkills: roundSkills.length ? roundSkills : undefined,
-              ...(roundRouting ? { routingPreference: roundRouting } : {}),
-              explorationCount: roundExplorationCount,
-              designDirection: doc.designDirection,
-              ...(inputReq.pinContext
-                ? { pinContext: inputReq.pinContext }
-                : {}),
-            },
-        (event) => {
-          if (!isCurrent()) return;
-          const stage = Object.hasOwn(FIXED_PROGRESS_LABELS, event.stage)
-            ? (event.stage as AgentProgressStage)
-            : undefined;
-          reportProgress({
-            stage: stage ?? "processing",
-            message: effectiveLocalCodex
-              ? "Codex 正在准备选区改稿…"
-              : stage
-                ? FIXED_PROGRESS_LABELS[stage]
-                : "正在处理设计需求…",
-            detail:
-              event.detail && /^已接收 \d+ 字符$/.test(event.detail)
-                ? event.detail
-                : undefined,
+      let harnessResult: HarnessChatResult | undefined;
+      let result: AgentChatResult;
+      if (effectiveLocalCodex) {
+        result = await streamAgentChat(
+          { ...context, executor: "local-codex", selectionCount: count },
+          (ev) => {
+            if (isCurrent())
+              recordStep({
+                id: ev.stage,
+                step: timeline.length,
+                kind: "tool",
+                title: ev.message,
+                detail: ev.detail,
+                status: "running",
+              });
+          },
+          controller.signal,
+        );
+      } else {
+        if (!session) throw new Error("对话尚未载入");
+        if (onBeginAgentTurn && !onBeginAgentTurn(assistantMsgId))
+          throw new Error("当前画布无法开始绘制");
+        checkpoint = true;
+        stopHarness.current = stopTurn;
+        // The HTTP contract accepts 40 messages. Summarize the older prefix before sending.
+        let history = chatHistory(historyTurns);
+        if (history.length > 40) {
+          const compacted = await compactConversationIfNeeded({
+            messages: history,
+            existingSummary: summary,
+            nodeLedger: session.nodeLedger,
+            maxContextTokens: profile?.capabilities.maxContextTokens ?? 32000,
+            maxOutputTokens: profile?.capabilities.maxOutputTokens ?? 4096,
+            force: true,
           });
-        },
-        controller.signal,
-        (snapshot) => {
-          if (streamFinished || !isCurrent()) return;
-          if (
-            typeof snapshot.sequence === "number" &&
-            snapshot.sequence <= lastSeq
-          ) {
-            return;
-          }
-          if (typeof snapshot.sequence === "number") {
-            lastSeq = snapshot.sequence;
-          }
-          if (snapshot.boardName) {
-            reportProgress({
-              stage: "generating",
-              message: `正在渐进生成画板：${snapshot.boardName}`,
-            });
-          }
-          if (
-            !effectiveLocalCodex &&
-            snapshot.partialDraft &&
-            (snapshot.kind === "artboard" || snapshot.kind === "html-chunk")
-          ) {
-            latestSnapshot = snapshot;
-            void drainPartialCompiler();
-          }
-        },
-      );
+          if (!isCurrent()) return;
+          summary = compacted.summary;
+          compactedThroughId = historyTurns[compacted.removedTurns - 1]?.id;
+          history = history.slice(compacted.removedTurns);
+          recordStep({
+            id: "history-compaction",
+            kind: "compaction",
+            step: 0,
+            status: "ok",
+            title: "整理上下文",
+            detail: summary,
+          });
+        }
+        harnessResult = await streamHarnessChat(
+          {
+            ...context,
+            selectionCount: count,
+            targetLibraryId: libraryId,
+            ...generation,
+            memoryScope: {
+              projectId: scopeId,
+              projectName: activeProject?.name,
+              fileKey: effectiveFileKey,
+              libraryId,
+              userId: memoryScope.userId,
+            },
+            recalledEpisodes: recalledEpisodes.length
+              ? recalledEpisodes
+              : undefined,
+            profileId: profile?.id,
+            model: profile?.selectedModel,
+            history,
+            mentions: wireMentions.length ? wireMentions : undefined,
+            attachments: userMsg.attachments,
+            viewportCenter: center,
+            activeSkills: roundSkills.length ? roundSkills : undefined,
+            ...(roundRouting ? { routingPreference: roundRouting } : {}),
+            explorationCount: roundExplorationCount,
+            designDirection: doc.designDirection,
+            ...(inputReq.pinContext ? { pinContext: inputReq.pinContext } : {}),
 
+            harnessMode: true,
+            supportsClientBridge: true,
+            bridgeRunId,
+            sessionId: session.id,
+            sessionSummary: summary,
+            nodeLedger: session.nodeLedger,
+            manualEditDiff: computeManualEditDiff(session.lastNodeDigest, doc),
+            pinnedSkillIds: roundSkills,
+          },
+          { onEvent },
+          controller.signal,
+        );
+        result = harnessResult;
+      }
       if (!(await isCurrentDurable())) return;
       if (result.routeInfo) setLastRouteInfo(result.routeInfo);
       const draftLibraryId =
@@ -1467,7 +1905,7 @@ export function useAgentSession({
 
       let proposal: PendingAgentProposal | undefined;
       const diagnostics = [...(result.diagnostics ?? [])];
-      if (result.transaction) {
+      if (!harnessResult?.directApplied && result.transaction) {
         const tx = validateProposal(context, result.transaction);
         proposal = {
           transaction: tx,
@@ -1483,11 +1921,7 @@ export function useAgentSession({
           ...(roundExplorationCount === 3 &&
             !effectiveLocalCodex && { explorationCount: 3 }),
         };
-      } else if (result.htmlDraft) {
-        reportProgress({
-          stage: "validating",
-          message: HTML_COMPILE_PROGRESS,
-        });
+      } else if (!harnessResult?.directApplied && result.htmlDraft) {
         const compiled = await compileDraftProposal(
           result.htmlDraft,
           context,
@@ -1503,6 +1937,27 @@ export function useAgentSession({
         };
         diagnostics.push(...compiled.diagnostics);
       }
+      const canWrite = Boolean(
+        onApplyAgentTurnStep || onApplyOperations || apply,
+      );
+      if (harnessResult?.directApplied && !proposal) {
+        proposal = {
+          source: "chat",
+          scopeProjectId: baseScopeId,
+          transaction: { baseRevision, operations: createdOperations },
+          summary: result.summary,
+          reply: result.reply,
+          stats: result.stats,
+          createdRootIds: result.createdRootIds ?? [...rootIds],
+        };
+      } else if (proposal && harnessResult && canWrite) {
+        applyStep(proposal.transaction.operations, true);
+        focusOnce(proposal.createdRootIds);
+      }
+      const directApplied = Boolean(
+        harnessResult && (wrote || harnessResult.directApplied),
+      );
+      if (harnessResult) finishCheckpoint();
       if (proposal)
         proposal.episodeMeta = buildEpisodeMeta(
           episodeContext,
@@ -1511,16 +1966,55 @@ export function useAgentSession({
         );
 
       const referencedIds = result.recalledEpisodeIds ?? recalledEpisodeIds;
-      const assistantMsg: ChatMessage = {
+      const finalSteps = [...timeline];
+      // Server-authored warnings (including loop stops) may arrive only with the result.
+      const matched = new Set<number>();
+      for (const item of harnessResult?.timeline ?? []) {
+        const index = timeline.findIndex(
+          (t, i) =>
+            !matched.has(i) &&
+            (t.id === item.id ||
+              (item.toolName &&
+                item.toolName === t.toolName &&
+                t.step === item.step) ||
+              (item.kind === t.kind &&
+                item.detail === t.detail &&
+                item.title === t.title)),
+        );
+        if (index < 0) finalSteps.push(item);
+        else {
+          matched.add(index);
+          const live = timeline[index];
+          finalSteps[index] = {
+            ...item,
+            ...live,
+            kind: item.kind,
+            status: item.status,
+            detail:
+              live.status === "running"
+                ? (item.detail ?? live.detail)
+                : (live.detail ?? item.detail),
+          };
+        }
+      }
+      const assistantMsg: SessionMessage = {
+        directApplied,
+        timeline: harnessResult ? finalSteps : undefined,
+        thoughtText: thought || undefined,
+        createdRootIds: proposal?.createdRootIds,
+        createdAt: new Date().toISOString(),
         id: assistantMsgId,
         role: "assistant",
         text:
           result.reply ||
+          replyText ||
           proposal?.reply ||
           result.summary ||
-          (proposal
-            ? `已为你准备好设计预览（${proposal.transaction.operations.length} 项改动），满意后可应用到画布。`
-            : "已完成分析。"),
+          (directApplied
+            ? "已写入画布"
+            : proposal
+              ? `已为你准备好设计预览（${proposal.transaction.operations.length} 项改动），满意后可应用到画布。`
+              : "已完成分析。"),
         summary: proposal?.summary ?? result.summary,
         mode: result.mode,
         ...(result.mode === "clarify" &&
@@ -1535,7 +2029,9 @@ export function useAgentSession({
             sourceSkills: roundSkills,
           }),
         toolTrace: result.toolTrace,
-        activatedSkills: result.activatedSkills,
+        activatedSkills: [
+          ...new Set([...(result.activatedSkills ?? []), ...activated]),
+        ],
         diagnostics: [...diagnostics],
         critiqueNotes: result.critiqueNotes,
         stats: proposal?.stats ?? result.stats,
@@ -1554,131 +2050,48 @@ export function useAgentSession({
       )
         window.dispatchEvent(new Event(canvasScopeReady));
 
-      if (!proposal) return;
-      previewReady = true;
-      clearStreamingPreview();
-      updatePendingProposal(proposal, assistantMsgId);
-      const rootId = proposal.createdRootIds[0];
-      if (
-        !result.htmlDraft ||
-        result.transaction ||
-        !profile?.capabilities.supportsVision ||
-        !rootId ||
-        controller.signal.aborted
-      )
-        return;
-
-      refining.current = proposal;
-      reportProgress({
-        stage: "repairing",
-        message: VISUAL_CRITIQUE_PROGRESS,
-      });
-      let toolTrace = result.toolTrace ?? [];
-      let critiqueNotes = result.critiqueNotes ?? [];
-      let refined: PendingAgentProposal | undefined;
-      try {
-        const { captureFormaArtboardPng } =
-          await import("../html-forma-sandbox");
-        const shadowDoc = transact(doc, proposal.transaction);
-        const boards = result.htmlDraft.artboards ?? [result.htmlDraft];
-        const renderedImages = [];
-        for (const [index, id] of proposal.createdRootIds.entries()) {
-          const board = boards[index];
-          if (!(await isCurrentDurable())) return;
-          const dataUrl = await captureFormaArtboardPng(shadowDoc, id, 1);
-          renderedImages.push({
-            refId: result.htmlDraft.artboards?.[index]?.refId,
-            name: board.name,
-            dataUrl,
-          });
-        }
-        if (!(await isCurrentDurable())) return;
-        const critique = await requestVisualCritique(
-          {
-            ...context,
-            htmlDraft: {
-              ...result.htmlDraft,
-              targetLibraryId:
-                result.htmlDraft.targetLibraryId ?? draftLibraryId,
-            },
-            renderedImageDataUrl: renderedImages[0].dataUrl,
-            renderedImages:
-              renderedImages.length > 1 ? renderedImages : undefined,
-            profileId: profile.id,
-            model: profile.selectedModel,
-            activeSkills: roundSkills,
-          },
-          controller.signal,
+      completed = true;
+      if (harnessResult) {
+        stopHarness.current = null;
+        summary = harnessResult.sessionSummary ?? summary;
+        archiveTurn(
+          assistantMsg,
+          harnessResult.nodeLedger ?? session?.nodeLedger,
         );
-        if (!(await isCurrentDurable())) return;
-        toolTrace = [...toolTrace, ...critique.toolTrace];
-        critiqueNotes = [...critiqueNotes, ...critique.critiqueNotes];
-        if (critique.improved && critique.htmlDraft) {
-          const compiled = await compileDraftProposal(
-            critique.htmlDraft,
-            context,
-            center,
-            baseScopeId,
-            result.htmlDraft.targetLibraryId ?? draftLibraryId,
-          );
-          if (!(await isCurrentDurable())) return;
-          refined = {
-            ...compiled,
-            ...(proposal.explorationCount !== undefined && {
-              explorationCount: proposal.explorationCount,
-            }),
-          };
-          for (const warning of compiled.diagnostics)
-            if (
-              !diagnostics.some(
-                (d) => d.code === warning.code && d.message === warning.message,
-              )
-            )
-              diagnostics.push(warning);
-          refined.reply = critique.reply || refined.reply;
-          refined.summary = critique.summary || refined.summary;
-          refined.episodeMeta = buildEpisodeMeta(
-            episodeContext,
-            refined,
-            critique.htmlDraft,
-          );
-          updatePendingProposal(refined, assistantMsgId);
-        }
-      } catch (err) {
-        if (!isCurrent()) return;
-        if (!(await isCurrentDurable())) return;
-        critiqueNotes = [
-          ...critiqueNotes,
-          `已保留初稿。视觉细节优化未完成：${err instanceof Error ? err.message : "无法取得优化结果"}`,
-        ];
       }
-      const changes = {
-        diagnostics: [...diagnostics],
-        toolTrace,
-        critiqueNotes,
-        ...(refined && {
-          text: refined.reply,
-          summary: refined.summary,
-          stats: refined.stats,
-        }),
-      };
-      setMessages((prev) =>
-        prev.map((m) => (m.id === assistantMsgId ? { ...m, ...changes } : m)),
-      );
+      if (proposal && directApplied) {
+        if (roundExplorationCount === 3 && proposal.createdRootIds.length >= 2)
+          onExplorationReady?.(proposal.createdRootIds);
+        markApplied(
+          proposal,
+          liveDoc.revision,
+          archiveAppliedProposal(
+            proposal,
+            doc,
+            liveDoc,
+            effectiveFileKey,
+            sessionIdentity.expectedLifetimeToken,
+            sessionIdentity.expectedDocumentEpoch,
+            recordReceipt,
+          ),
+        );
+      } else if (proposal) {
+        updatePendingProposal(proposal, assistantMsgId);
+      }
     } catch (err) {
       if (!isCurrent()) return;
-      if (!(await isCurrentDurable())) return;
-      const msg = err instanceof Error ? err.message : "生成失败";
-      setError(msg);
-      notifyRejected("stream-error", msg);
+      const message = err instanceof Error ? err.message : "生成失败";
+      stopHarness.current?.(message);
+      controller.abort();
+      setError(message);
+      notifyRejected("stream-error", message);
     } finally {
-      clearStreamingPreview();
-      if (!previewReady) restoreScope();
       if (abort.current === controller) {
+        stopHarness.current = null;
+        if (checkpoint) finishCheckpoint();
+        if (!completed) restoreScope();
         checkRunRevision.current = null;
         setBusy(false);
-        setProgressSteps([]);
-        refining.current = null;
         abort.current = null;
       }
     }
@@ -2088,10 +2501,53 @@ export function useAgentSession({
       }
     : null;
 
-  function messageProps(msg: ChatMessage) {
+  const canRollback = Boolean(
+    undoableTurn &&
+    !busy &&
+    !activeProposal &&
+    appliedRevision === document.revision &&
+    (onUndoLastApply || onRollbackAgentTurn),
+  );
+  function rollbackLatest() {
+    const session = activeSession.current;
+    if (
+      !canRollback ||
+      !session ||
+      (getLatestDocument?.() ?? latestRef.current.document).revision !==
+        appliedRevision
+    )
+      return;
+    const restored = onRollbackAgentTurn?.();
+    if (!restored) {
+      if (!onUndoLastApply) return;
+      onUndoLastApply();
+    }
+    const after = restored ?? getLatestDocument?.();
+    const turns = session.turns.map((t) =>
+      t.id === undoableTurn ? { ...t, rolledBack: true } : t,
+    );
+    persistSession({
+      ...session,
+      turns,
+      nodeLedger: rollbackLedger.current,
+      lastNodeDigest: after ? captureNodeDigest(after) : undefined,
+      lastRevision: after?.revision ?? session.lastRevision,
+      updatedAt: new Date().toISOString(),
+    });
+    setMessages(turns);
+    setUndoableTurn(null);
+    setAppliedRevision(null);
+  }
+
+  function messageProps(msg: SessionMessage) {
     return {
       msg,
       isLatestAssistant: msg === latestAssistant,
+      canRollbackTurn: canRollback && msg.id === undoableTurn,
+      onRollbackTurn: rollbackLatest,
+      onFocusNode:
+        focusNode ??
+        (onFocusNodes ? (id: string) => onFocusNodes([id]) : undefined),
       scopeDisabled: localCodex || busy || connection !== "ready",
       invalidatedReason: scopeProblem(
         msg,
@@ -2125,6 +2581,17 @@ export function useAgentSession({
 
   function onComposerKeyDown(ev: KeyboardEvent<HTMLTextAreaElement>) {
     if (ev.nativeEvent.isComposing || ev.keyCode === 229) return;
+    if (ev.key === "@" && !localCodex && !busy && !ev.metaKey && !ev.ctrlKey) {
+      const prefix = ev.currentTarget.value.slice(
+        0,
+        ev.currentTarget.selectionStart,
+      );
+      if (!prefix || /\s$/u.test(prefix)) {
+        ev.preventDefault();
+        setMentionOpen(true);
+        return;
+      }
+    }
     const isSubmitKey =
       (ev.key === "Enter" && !ev.shiftKey) ||
       ((ev.metaKey || ev.ctrlKey) && ev.key === "Enter");
@@ -2164,6 +2631,22 @@ export function useAgentSession({
 
   return {
     header: {
+      sessionSwitcher: localCodex
+        ? null
+        : {
+            sessions,
+            activeSessionId: activeSession.current?.id ?? "",
+            busy: busy || !activeSession.current || compacting,
+            compacting,
+            canCompact: Boolean(
+              activeSession.current &&
+              contextTurns(activeSession.current).length > 4,
+            ),
+            onSelectSession: selectSession,
+            onNewSession: startNewSession,
+            onDeleteSession: deleteSession,
+            onCompactContext: compactSession,
+          },
       selectedNode,
       selectionCount,
       scopeBadgeLabel,
@@ -2230,7 +2713,13 @@ export function useAgentSession({
       messages,
       messageProps,
       busy,
-      progressSteps,
+      liveTimeline,
+      liveThoughtText,
+      liveText,
+      elapsedSec,
+      onFocusNode:
+        focusNode ??
+        (onFocusNodes ? (id: string) => onFocusNodes([id]) : undefined),
       preview: activeProposal
         ? {
             proposal: activeProposal,
@@ -2241,17 +2730,22 @@ export function useAgentSession({
             onDiscard: handleDiscardProposal,
           }
         : null,
-      showApplied: appliedRevision === document.revision && !activeProposal,
+      showApplied:
+        !busy && appliedRevision === document.revision && !activeProposal,
       episodeSavedNote,
       canPlayPrototype,
       onOpenPrototypePreview,
       onPromote: canPromoteSelection ? onOpenPromoteModule : undefined,
-      onUndo: onUndoLastApply
-        ? () => {
-            onUndoLastApply();
-            setAppliedRevision(null);
-          }
-        : undefined,
+      onUndo: undoableTurn
+        ? canRollback
+          ? rollbackLatest
+          : undefined
+        : onUndoLastApply
+          ? () => {
+              onUndoLastApply();
+              setAppliedRevision(null);
+            }
+          : undefined,
       threadEndRef,
       error,
     },
@@ -2274,6 +2768,14 @@ export function useAgentSession({
       ),
       skills: connectedProfileId ? skills : null,
       skillError,
+      pinSkill(id: string) {
+        if (!skills?.some((s) => s.id === id)) return;
+        setActiveSkills((prev) =>
+          prev.includes(id) || prev.length >= 16 ? prev : [...prev, id],
+        );
+        setMentionOpen(false);
+        composerRef.current?.focus();
+      },
       toggleSkill(id: string) {
         setActiveSkills((previous) =>
           previous.includes(id)

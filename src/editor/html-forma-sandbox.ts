@@ -15,6 +15,13 @@ import {
   type HtmlToFormaResult,
 } from "../agent/html-to-forma";
 import type { DesignDocument } from "../domain/document";
+import type {
+  CompileHtmlSectionBridgePayload,
+  CompileHtmlSectionBridgeResult,
+} from "../agent/harness/types";
+import { commitEditorOperations } from "../application/geometry-preview";
+import { layoutBounds } from "../domain/geometry";
+import { subtreeIds } from "../domain/tree";
 import { maxLayerDimension } from "../domain/document-limits";
 import { exportNodeAsRaster } from "../infrastructure/static-export";
 
@@ -46,7 +53,11 @@ function dimension(value: number) {
   return Math.min(maxLayerDimension, Math.max(0, value));
 }
 
-async function waitForAssets(doc: Document, root: HTMLElement) {
+async function waitForAssets(
+  doc: Document,
+  root: HTMLElement,
+  timeoutMs = 4000,
+) {
   // Start layout before reading fonts.ready so newly used faces participate.
   root.getBoundingClientRect();
   const pending: Promise<unknown>[] = [];
@@ -60,7 +71,7 @@ async function waitForAssets(doc: Document, root: HTMLElement) {
     await Promise.race([
       Promise.allSettled(pending),
       new Promise<void>((resolve) => {
-        timer = setTimeout(resolve, 4000);
+        timer = setTimeout(resolve, timeoutMs);
       }),
     ]);
   } finally {
@@ -115,6 +126,7 @@ type SandboxOptions = {
   viewportCenter?: { x: number; y: number };
   activeLibraryId?: string;
   snapLibraryTokens?: boolean;
+  artboardRefMap?: Record<string, string>;
 };
 
 export async function compileHtmlDraftInBrowser(
@@ -164,18 +176,20 @@ export async function compileHtmlDraftInBrowser(
 }
 
 async function compileBoard(
-  draft: HtmlArtboardSpec,
+  draft: Omit<HtmlArtboardSpec, "height"> & { height: number | "auto" },
   images: HtmlDesignDraft["images"],
   options: SandboxOptions,
 ): Promise<HtmlToFormaResult> {
   const clean = sanitizeDesignHtml(draft.html, draft.css);
-  const width = dimension(draft.width),
-    height = dimension(draft.height);
+  const width = dimension(draft.width);
+  const height = draft.height === "auto" ? undefined : dimension(draft.height);
+  const heightCss =
+    height === undefined ? "height:auto;min-height:1px" : `height:${height}px`;
   const frame = document.createElement("iframe");
   frame.setAttribute("sandbox", "allow-same-origin");
   frame.setAttribute("aria-hidden", "true");
   frame.tabIndex = -1;
-  frame.style.cssText = `position:fixed;left:-200000px;top:0;width:${width}px;height:${height}px;border:0;opacity:0;pointer-events:none`;
+  frame.style.cssText = `position:fixed;left:-200000px;top:0;width:${width}px;${heightCss};border:0;opacity:0;pointer-events:none`;
   document.body.appendChild(frame);
   try {
     const doc = frame.contentDocument;
@@ -192,7 +206,8 @@ async function compileBoard(
     doc.head.appendChild(style);
     const root = doc.createElement("div");
     root.id = "forma-html-root";
-    root.style.cssText = `position:relative;width:${width}px;height:${height}px`;
+    root.style.cssText = `position:relative;width:${width}px;${heightCss}`;
+    if (height === undefined) root.style.display = "flow-root";
     root.innerHTML = clean.html;
     doc.body.appendChild(root);
     for (const img of root.querySelectorAll("img[data-forma-asset-id]")) {
@@ -206,9 +221,12 @@ async function compileBoard(
       options.baseDocument,
       options.activeLibraryId,
     );
-    const viewportRanges = measureViewportVariants(frame, root, clean.css);
+    const viewportRanges =
+      height === undefined
+        ? undefined
+        : measureViewportVariants(frame, root, clean.css);
     materializeGeneratedContent(root, clean.css);
-    await waitForAssets(doc, root);
+    await waitForAssets(doc, root, height === undefined ? 1500 : 4000);
     const localized = await localizeInlineBitmaps(root, {
       ...options.baseDocument.images,
       ...images,
@@ -218,16 +236,162 @@ async function compileBoard(
       selectionParentId: options.selectionParentId,
       name: draft.name,
       width,
-      height,
+      height: height ?? sectionHeight(root),
       placement: draft.placement,
       images: localized,
       viewportRanges,
       activeLibraryId: options.activeLibraryId,
       snapLibraryTokens: options.snapLibraryTokens,
+      artboardRefMap: options.artboardRefMap,
     });
   } finally {
     frame.remove();
   }
+}
+
+function sectionHeight(root: HTMLElement) {
+  const box = root.getBoundingClientRect();
+  let height = Math.max(root.scrollHeight, box.height, 24);
+  for (const child of root.children)
+    height = Math.max(height, child.getBoundingClientRect().bottom - box.top);
+  return dimension(Math.ceil(height));
+}
+
+function childrenBottom(
+  doc: DesignDocument,
+  artboardId: string,
+  skipId?: string,
+) {
+  const bounds = layoutBounds(doc);
+  const origin = bounds.get(artboardId)!;
+  let bottom = 0;
+  for (const node of doc.nodes) {
+    if (node.parentId !== artboardId || node.id === skipId) continue;
+    const box = bounds.get(node.id)!;
+    bottom = Math.max(bottom, box.y - origin.y + box.height);
+  }
+  return bottom;
+}
+
+function materializeSectionSlots(
+  doc: DesignDocument,
+  compiled: HtmlToFormaResult,
+) {
+  const ops = compiled.transaction.operations;
+  if (!ops.some((op) => op.type === "setInstanceSlot")) return;
+
+  // Slot swaps can allocate IDs for new descendants at execution time. Send
+  // the resolved instance and overrides so both bridge peers get the same IDs.
+  const materialized = commitEditorOperations(doc, ops, doc.revision);
+  const ids = subtreeIds(materialized, compiled.createdRootIds);
+  const nodes = materialized.nodes.filter((n) => ids.has(n.id));
+  const concrete: typeof ops = ops.filter(
+    (op) =>
+      op.type === "setDesignSystem" ||
+      op.type === "putLibrary" ||
+      op.type === "putToken",
+  );
+  for (const [id, image] of Object.entries(materialized.images ?? {}))
+    if (!Object.hasOwn(doc.images ?? {}, id))
+      concrete.push({ type: "putImage", id, image });
+  for (const node of nodes)
+    concrete.push({
+      type: "create",
+      node: node.locked ? { ...node, locked: false } : node,
+    });
+  // Lock only after insertion, from leaves up, as in instantiateComponent.
+  for (const node of nodes.filter((n) => n.locked).reverse())
+    concrete.push({ type: "update", id: node.id, patch: { locked: true } });
+  compiled.transaction.operations = concrete;
+}
+
+export async function compileHtmlSectionInBrowser(
+  payload: CompileHtmlSectionBridgePayload,
+  options: Pick<SandboxOptions, "baseDocument" | "iconResolver">,
+): Promise<CompileHtmlSectionBridgeResult> {
+  const doc = options.baseDocument;
+  const artboard = doc.nodes.find((n) => n.id === payload.artboardId);
+  if (!artboard) throw Error("目标画板不存在：" + payload.artboardId);
+  const artboardWidth = artboard.style.width || 390;
+  const artboardHeight = artboard.style.height || 844;
+  const free = artboard.style.layout === "free";
+  const replaced = payload.replaceNodeId
+    ? doc.nodes.find(
+        (n) => n.id === payload.replaceNodeId && n.parentId === artboard.id,
+      )
+    : undefined;
+  const placementX = free && replaced ? replaced.style.x : 0;
+  const placementY = free
+    ? replaced
+      ? replaced.style.y
+      : childrenBottom(doc, artboard.id, payload.replaceNodeId)
+    : 0;
+  const compiled = await compileBoard(
+    {
+      html: payload.html,
+      css: payload.css,
+      width: artboardWidth,
+      height: "auto",
+      name: payload.sectionName,
+      placement: { x: placementX, y: placementY },
+    },
+    payload.images,
+    {
+      ...options,
+      selectionParentId: artboard.id,
+      activeLibraryId: payload.targetLibraryId,
+      snapLibraryTokens:
+        payload.snapLibraryTokens ??
+        Boolean(payload.targetLibraryId || doc.designSystem),
+      artboardRefMap: payload.artboardRefMap,
+    },
+  );
+  const sectionNodeId = compiled.createdRootIds[0];
+  materializeSectionSlots(doc, compiled);
+  const operations = compiled.transaction.operations;
+  const section = operations.find(
+    (op) => op.type === "create" && op.node.id === sectionNodeId,
+  );
+  if (section?.type !== "create" || section.node.parentId !== artboard.id)
+    throw Error("区块未生成在目标画板内");
+  if (artboard.style.layout === "column") section.node.style.widthMode = "fill";
+
+  if (payload.replaceNodeId) {
+    const siblings = doc.nodes.filter((n) => n.parentId === artboard.id);
+    const index = siblings.findIndex((n) => n.id === payload.replaceNodeId);
+    if (index !== -1) {
+      operations.unshift({ type: "remove", id: payload.replaceNodeId });
+      if (index < siblings.length - 1)
+        operations.push({ type: "reorder", id: sectionNodeId, index });
+    }
+  }
+  const measuredHeight = section.node.style.height;
+  // Auto-layout and free-layout replacements both measure against the resulting artboard children.
+  const usedHeight = childrenBottom(
+    commitEditorOperations(doc, operations, doc.revision),
+    artboard.id,
+  );
+  const remainingHeight = artboardHeight - usedHeight;
+  const layoutWarnings = [...compiled.warnings];
+  if (remainingHeight < -2)
+    layoutWarnings.push(`内容超出画板 ${-remainingHeight}px`);
+  return {
+    sectionNodeId,
+    createdNodeIds: operations.flatMap((op) =>
+      op.type === "create" ? [op.node.id] : [],
+    ),
+    nodeCount: compiled.stats.created,
+    measuredWidth: artboardWidth,
+    measuredHeight,
+    artboardWidth,
+    artboardHeight,
+    usedHeight,
+    remainingHeight,
+    componentsInserted: compiled.stats.componentsInserted,
+    tokensBound: compiled.stats.tokensBound,
+    layoutWarnings,
+    appliedOperations: operations,
+  };
 }
 
 export async function captureFormaArtboardPng(

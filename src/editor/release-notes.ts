@@ -360,6 +360,18 @@ export const releaseUpdates: ReleaseUpdate[] = [
       "支持在画布任意位置钉图钉或圈选局部批改，以及上传竞品截图或草图按当前目标组件库逆向重构为原生受保护组件实例。",
     ],
   },
+  {
+    version: "0.23.0",
+    date: "2026-12-02",
+    title: "AI 升级为 Design Agent Harness，实时渐进落画布与单步撤销",
+    summary:
+      "内置 Forma AI 全面升级为 Design Agent Harness 架构：逐区块实时生成并直接落画布，取消末尾强制采纳弹窗，支持一键 ⌘Z 撤回整轮与刷新后持续多轮协作。",
+    highlights: [
+      "新增增量画布工具与双向回环排版沙盒，自动原地复用居中空白画板，边绘制边展示画布蓝色圆点施工状态条、骨架占位与左侧透明思考/工具耗时时间轴，根治假进度循环与空等。",
+      "内置对话默认 Direct-to-Canvas 直接落画布，生成即点选编辑且整轮合并为 1 条 ⌘Z 撤销历史；外部 MCP 审阅模式与本机 Codex 继续保留原有采纳确认流程。",
+      "新增按文件持久化的多轮会话切换与三档上下文自动压缩，每轮携带节点账本与设计师手改差异（ManualEditDiff）保护手动调整，并以 L1/L2/L3 三层按需披露替代常驻技能勾选抽屉。",
+    ],
+  },
 ];
 
 export function publishedReleaseNotes(updates: readonly ReleaseUpdate[]) {

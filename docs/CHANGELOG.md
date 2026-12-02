@@ -2,6 +2,14 @@
 
 本文按发版时间倒序记录每个版本的完整更新内容、问题修复与兼容说明。产品内「版本日志」面板会展示面向设计师的精简摘要，日常小修补会归并到下一次重要更新中统一呈现。详细维护规范见[发布与归并规则](specs/VERSIONING-AND-DESKTOP.md#4-文件菜单里的版本日志)。
 
+## 0.23.0 · 2026-12-02
+
+- 新增 Design Agent Harness 核心与代理循环（src/agent/harness/agent-loop.ts、loop-guard.ts、context-manager.ts、skill-loader.ts、adapters.ts）：三协议原生流式思考与 DSML 实时抽取、单步空闲超时与 8s SSE 心跳、3 档反死循环护栏、非工具模型与首步 HTTP 400 自动降级，以及并发图片本地化
+- 新增 8 项增量直落画布工具与双向回环沙盒桥接（src/agent/harness/canvas-tools.ts、server/agent-bridge.ts、server/agent-http.ts、electron/main.mjs、html-forma-sandbox.ts）：支持唯一空画板原地复用、逐区块沙盒实测高度回传与服务端有序 canvas_op 落画布，并确保 Electron forma://app 协议完整透传 X-Forma-Bridge-Token 与 harness/tool-result 路由
+- 内置 AI 默认切换为 Direct-to-Canvas 与单步 TurnCheckpoint 撤销（src/application/agent-turn-history.ts、useDocument.ts、useAgentSession.ts）：移除末尾强制采纳弹窗与阻塞式生成后自审，整轮合并为 1 条 ⌘Z 历史并附带「撤回本轮」按钮，同时保留外部 11 工具 MCP 公共契约、A2A 审阅锁与本机 Codex 确认流
+- 新增透明实时时间轴、Paper 风格画布蓝点施工 HUD 与持久化多轮会话（AgentTimeline.tsx、CanvasWorkingHud.tsx、SessionSwitcher.tsx、agent-session-store.ts、agent-harness.css）：移除底部常驻「本轮技能」抽屉改用 Skill L1/L2/L3 按需披露，每轮注入 Node Ledger 与 ManualEditDiff 保护手改图层并支持上下文自动/手动压缩
+- 完成 2 轮独立只读 Codex CLI Code Review（Round 1 修复 9 项真实 P1 缺陷并补充 6 项回归单测，Round 2 复验清零），通过全仓单测 1,696/1,697（0 失败，1 跳过）、lint:arch 0 违规、14/14 真实 Chromium E2E（含新增 agent-harness）、3/3 独立导出 React 工程构建运行验证及 3 张深浅 2× Retina 实拍复核
+
 ## 0.22.0 · 2026-12-02
 
 - 新增流式渐进上画布编译与确定性大小模型分级路由（model-routing.ts、streaming-parser.ts、adapters.ts）：局部改字/微调自动走同供应商快速路径，整屏/多屏通过 SSE event: partial 边生成边驱动沙盒预览上画布，未配置网关冷启动保持 0 次 /api/agent/* 请求

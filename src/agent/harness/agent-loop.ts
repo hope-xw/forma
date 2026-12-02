@@ -1,0 +1,435 @@
+import {
+  AdapterIdleTimeoutError,
+  extractJsonPayload,
+  stripThinkingTags,
+  type AdapterImageAttachment,
+  type AdapterMessage,
+  type AdapterResponse,
+  type AdapterToolCall,
+  type AdapterToolDefinition,
+  type UnifiedModelAdapter,
+} from "../adapters";
+import type { ModelCapabilities } from "../capabilities";
+import { compactConversationIfNeeded } from "./context-manager";
+import { LoopGuard } from "./loop-guard";
+import type {
+  HarnessChatResult,
+  HarnessNodeLedgerEntry,
+  HarnessStreamEvent,
+  HarnessTimelineItem,
+} from "./types";
+
+export interface HarnessToolExecutionOutcome {
+  result: Record<string, unknown>;
+  ok: boolean;
+  status: "ok" | "warning" | "error";
+  summary: string;
+  mutatedCanvas: boolean;
+  error?: string;
+  imageAttachment?: AdapterImageAttachment;
+  stopWithClarify?: boolean;
+}
+
+export interface HarnessToolExecutorInterface {
+  listTools(): AdapterToolDefinition[];
+  labelForTool(
+    name: string,
+    rawArgs: string,
+  ): { label: string; targetSummary?: string };
+  executeTool(
+    call: AdapterToolCall,
+    step: number,
+    signal: AbortSignal,
+  ): Promise<HarnessToolExecutionOutcome>;
+  hasCanvasProgress(): boolean;
+  getNodeLedger(): HarnessNodeLedgerEntry[];
+  getActiveArtboardIds(): string[];
+  finishRemainingArtboards?(step: number): void;
+}
+
+interface HarnessLoopInput {
+  adapter: UnifiedModelAdapter;
+  executor: HarnessToolExecutorInterface;
+  messages: AdapterMessage[];
+  capabilities: ModelCapabilities;
+  signal: AbortSignal;
+  maxSteps?: number;
+  idleTimeoutMs?: number;
+  sessionSummary?: string;
+  forceCompact?: boolean;
+  summarize?: (transcript: string) => Promise<string>;
+  onEvent?: (event: HarnessStreamEvent) => void;
+}
+
+function cleanReply(text: string) {
+  const clean = stripThinkingTags(text);
+  let visible = "";
+  const stream = publicTextStream((piece) => {
+    visible += piece;
+  });
+  stream.feed(clean);
+  stream.finish();
+  const prose = visible.trim();
+  if (prose || replyPrefix(clean) !== "json")
+    return { reply: prose, summary: prose };
+  try {
+    const value = extractJsonPayload(clean);
+    if (value && typeof value === "object") {
+      const reply =
+        "reply" in value && typeof value.reply === "string"
+          ? value.reply.trim()
+          : "";
+      const summary =
+        "summary" in value && typeof value.summary === "string"
+          ? value.summary.trim()
+          : "";
+      return { reply: reply || summary, summary: summary || reply };
+    }
+  } catch {
+    /* Partial structured responses have no public prose. */
+  }
+  return { reply: "", summary: "" };
+}
+
+function replyPrefix(input: string): "pending" | "json" | "prose" {
+  const head = input.trimStart();
+  if (!head || head === "`" || head === "``") return "pending";
+  if (head.startsWith("```")) {
+    const language = head.slice(3).trimStart().toLowerCase();
+    if (!language || (language.length < 4 && "json".startsWith(language)))
+      return "pending";
+    return /^(?:json\b|[\[{])/.test(language) ? "json" : "prose";
+  }
+  if (head.startsWith("{")) return "json";
+  if (!head.startsWith("[")) return "prose";
+  const element = head.slice(1).trimStart();
+  if (
+    !element ||
+    ["true", "false", "null"].some((literal) => literal.startsWith(element))
+  )
+    return "pending";
+  return /^(?:[\[\]{}"\d-]|(?:true|false|null)[\s,\]])/.test(element)
+    ? "json"
+    : "prose";
+}
+
+// Hold ambiguous prefixes across chunks, including at the beginning of a new line.
+function publicTextStream(emit: (piece: string) => void) {
+  let pending = "",
+    started = false,
+    hidden = false;
+  function feedLine(piece: string) {
+    pending += piece;
+    if (!started) {
+      const kind = replyPrefix(pending);
+      if (kind === "pending") return;
+      if (kind === "json") {
+        hidden = true;
+        return;
+      }
+      started = true;
+    }
+    const tag = pending.search(/<\/?[|｜]+DSML/i);
+    if (tag >= 0) {
+      if (tag) emit(pending.slice(0, tag));
+      hidden = true;
+      return;
+    }
+    const tail =
+      /<\/?(?:[|｜]+(?:D(?:S(?:M(?:L)?)?)?)?)?$/i.exec(pending)?.[0] ?? "";
+    const safe = pending.slice(0, pending.length - tail.length);
+    if (safe) emit(safe);
+    pending = tail;
+    if (piece.endsWith("\n")) started = false;
+  }
+  return {
+    feed(piece: string) {
+      for (const line of piece.split(/(?<=\n)/)) {
+        if (hidden) break;
+        feedLine(line);
+      }
+    },
+    finish() {
+      if (!hidden && pending.trim() && !/^<\/?[|｜]/.test(pending))
+        emit(pending);
+    },
+  };
+}
+
+export async function runHarnessAgentLoop(input: HarnessLoopInput) {
+  const { adapter, executor, signal, capabilities, onEvent } = input;
+  const guard = new LoopGuard();
+  const timeline: HarnessTimelineItem[] = [];
+  const maxSteps = Number.isFinite(input.maxSteps)
+    ? Math.max(0, Math.floor(input.maxSteps!))
+    : 16;
+  let messages = input.messages.slice();
+  let sessionSummary = input.sessionSummary;
+  if (
+    sessionSummary &&
+    !messages.some((m) => m.text.includes(sessionSummary!))
+  ) {
+    const index = messages.findIndex((m) => m.role !== "system");
+    messages.splice(index < 0 ? messages.length : index, 0, {
+      role: "user",
+      text: sessionSummary.startsWith("<session_summary>")
+        ? sessionSummary
+        : "<session_summary>\n" + sessionSummary + "\n</session_summary>",
+    });
+  }
+  let compacted = false,
+    step = 0;
+  function result(
+    stoppedReason: NonNullable<HarnessChatResult["stoppedReason"]>,
+    reply: string,
+    summary = reply,
+  ) {
+    return {
+      reply,
+      summary,
+      timeline,
+      sessionSummary,
+      compacted,
+      stoppedReason,
+    };
+  }
+  function progress() {
+    if (!executor.hasCanvasProgress()) return "本轮尚未写入画布。";
+    const changed = timeline.filter(
+      (item) => item.kind === "canvas" && item.status !== "error",
+    );
+    return (
+      "已保留画布上完成的修改" +
+      (changed.length
+        ? "：" +
+          changed
+            .slice(-3)
+            .map((item) => item.detail || item.title)
+            .join("、")
+        : "。")
+    );
+  }
+  try {
+    for (step = 1; step <= maxSteps; step++) {
+      signal.throwIfAborted();
+      const context = await compactConversationIfNeeded({
+        messages,
+        existingSummary: sessionSummary,
+        maxContextTokens: capabilities.maxContextTokens,
+        maxOutputTokens: capabilities.maxOutputTokens,
+        force: step === 1 && input.forceCompact,
+        nodeLedger: executor.getNodeLedger(),
+        summarize: input.summarize,
+      });
+      messages = context.messages.slice();
+      if (context.compacted && context.summary) {
+        sessionSummary = context.summary;
+        compacted = true;
+        timeline.push({
+          id: "compact-" + step,
+          kind: "compaction",
+          step,
+          title: "整理上下文",
+          detail: context.summary,
+          status: "ok",
+        });
+        onEvent?.({
+          type: "compaction",
+          reason: step === 1 && input.forceCompact ? "manual" : "threshold",
+          removedTurns: context.removedTurns,
+          summary: context.summary,
+          estimatedTokensBefore: context.tokensBefore,
+          estimatedTokensAfter: context.tokensAfter,
+        });
+      }
+      if (guard.shouldInjectSoftWrapUp(step, maxSteps))
+        messages.push({ role: "user", text: guard.softWrapUpMessage() });
+
+      let thought: HarnessTimelineItem | undefined,
+        pending = "",
+        lastThought = -Infinity;
+      let timer: ReturnType<typeof setTimeout> | undefined;
+      const flushThought = () => {
+        clearTimeout(timer);
+        timer = undefined;
+        if (!pending) return;
+        if (!thought) {
+          thought = {
+            id: "thought-" + step,
+            step,
+            kind: "thought",
+            title: "思考",
+            detail: "",
+            status: "running",
+          };
+          timeline.push(thought);
+        }
+        thought.detail += pending;
+        onEvent?.({ type: "thought_delta", step, delta: pending });
+        pending = "";
+        lastThought = performance.now();
+      };
+      const textStream = publicTextStream((delta) =>
+        onEvent?.({ type: "text_delta", step, delta }),
+      );
+      let response: AdapterResponse;
+      try {
+        signal.throwIfAborted();
+        response = await adapter.stream(
+          { messages: messages.slice(), tools: executor.listTools() },
+          textStream.feed,
+          signal,
+          undefined,
+          {
+            idleTimeoutMs: input.idleTimeoutMs ?? 45_000,
+            onReasoningDelta(delta) {
+              pending += delta;
+              const delay = lastThought + 120 - performance.now();
+              if (delay <= 0) flushThought();
+              else timer ??= setTimeout(flushThought, delay);
+            },
+          },
+        );
+        textStream.finish();
+      } catch (error) {
+        signal.throwIfAborted();
+        if (!(error instanceof AdapterIdleTimeoutError)) throw error;
+        if (!executor.hasCanvasProgress())
+          throw new Error(
+            "模型长时间未返回数据，尚未绘制画板。请检查模型服务，或缩小到一个区块后重试。",
+            { cause: error },
+          );
+        flushThought();
+        timeline.push({
+          id: "idle-" + step,
+          kind: "warning",
+          step,
+          title: "模型响应超时",
+          status: "warning",
+        });
+        return result("idle_timeout", "模型长时间未返回数据。" + progress());
+      } finally {
+        flushThought();
+        if (thought) thought.status = "ok";
+      }
+      signal.throwIfAborted();
+      if (!response.toolCalls?.length) {
+        const { reply, summary } = cleanReply(response.text);
+        return result(
+          "completed",
+          reply || progress(),
+          summary || reply || progress(),
+        );
+      }
+
+      messages.push({
+        role: "assistant",
+        text: response.text,
+        reasoningContent: response.reasoningContent,
+        geminiParts: response.geminiParts,
+        toolCalls: response.toolCalls,
+      });
+      const images: AdapterImageAttachment[] = [],
+        steering: string[] = [];
+      for (const [index, call] of response.toolCalls.entries()) {
+        signal.throwIfAborted();
+        const { label, targetSummary } = executor.labelForTool(
+          call.name,
+          call.arguments,
+        );
+        const event = { step, callId: call.id, name: call.name, label };
+        const item: HarnessTimelineItem = {
+          id: "tool-" + step + "-" + index,
+          step,
+          kind: "tool",
+          title: label,
+          toolName: call.name,
+          detail: targetSummary,
+          status: "running",
+        };
+        timeline.push(item);
+        onEvent?.({ type: "tool_start", ...event, targetSummary });
+        const start = performance.now();
+        let outcome: HarnessToolExecutionOutcome;
+        try {
+          outcome = await executor.executeTool(call, step, signal);
+        } catch (error) {
+          signal.throwIfAborted();
+          const reason = error instanceof Error ? error.message : String(error);
+          outcome = {
+            ok: false,
+            status: "error",
+            summary: reason,
+            error: reason,
+            mutatedCanvas: false,
+            result: { ok: false, error: reason },
+          };
+        }
+        const durationMs = Math.round(performance.now() - start);
+        Object.assign(item, {
+          detail: outcome.summary,
+          status: outcome.status,
+          durationMs,
+        });
+        if (outcome.mutatedCanvas) item.kind = "canvas";
+        if (typeof outcome.result.artboardId === "string")
+          item.artboardId = outcome.result.artboardId;
+        if (Array.isArray(outcome.result.createdNodeIds))
+          item.createdNodeIds = outcome.result.createdNodeIds.filter(
+            (id): id is string => typeof id === "string",
+          );
+        signal.throwIfAborted();
+        onEvent?.({
+          type: "tool_result",
+          ...event,
+          status: outcome.status,
+          summary: outcome.summary,
+          durationMs,
+          error: outcome.error,
+        });
+        messages.push({
+          role: "tool",
+          toolCallId: call.id,
+          toolName: call.name,
+          text: JSON.stringify(outcome.result),
+        });
+        if (outcome.imageAttachment && capabilities.supportsVision)
+          images.push(outcome.imageAttachment);
+        if (outcome.stopWithClarify)
+          return result("scope_clarify", outcome.summary);
+        const next = guard.recordToolOutcome({
+          name: call.name,
+          rawArgs: call.arguments,
+          ...outcome,
+        });
+        if (next.action === "abort_doom_loop") {
+          const detail = next.reason ?? "工具重复失败。";
+          timeline.push({
+            id: "stop-" + step,
+            kind: "warning",
+            step,
+            title: "已停止重复尝试",
+            detail,
+            status: "warning",
+          });
+          return result(
+            "doom_loop",
+            progress() + "\n已停止重复尝试。" + detail,
+          );
+        }
+        if (next.steeringMessage) steering.push(next.steeringMessage);
+      }
+      if (images.length)
+        messages.push({
+          role: "user",
+          text: "请查看这些画板截图，检查排版及对比度。",
+          images,
+        });
+      if (steering.length)
+        messages.push({ role: "user", text: steering.join("\n") });
+    }
+    return result("step_budget", "已达到本轮步数上限。" + progress());
+  } finally {
+    executor.finishRemainingArtboards?.(Math.min(step, maxSteps));
+  }
+}

@@ -5,11 +5,12 @@ export const craftId = "forma-design-system-craft";
 export const instructions = "使用当前画板的间距变量，检查登录表单的标签。";
 export const htmlPrompt = "新建一屏手冲咖啡订阅卡";
 export const firstTitle = "早安手冲";
-export const refinedTitle = "本周手冲精选";
-export const critiqueNote = "卡片间距调整为 16 px。";
+export const scopedPrompt = "把所选画板命名为深色 H5 登录页";
+export const loginPrompt =
+  "生成一个深色主题 H5 登录页，带标题、表单卡片和登录按钮";
 export const projectName = "淘宝移动端";
 export const projectPrompt = "复用历史大促的尖货促销楼层";
-export const isolationPrompt = "草稿项目切换前的预览";
+export const isolationPrompt = "草稿项目切换前的修改";
 export const libraryId = "tb-mobile";
 export const libraryName = "淘宝移动端电商库（模拟）";
 export const campaignPrompt =
@@ -54,19 +55,11 @@ const htmlBoards = screens.map(({ summary, ...board }, i) => ({
   html:
     i === 0
       ? `<main><div data-forma-component="tb-nav-search" data-overrides='{"textByTemplateKey":{"旧槽位":"促销"}}'></div><section data-forma-name="尖货促销楼层"><h2>满减专场</h2></section></main>`
-      : '<main><div data-forma-component="tb-empty-state"></div></main>',
+      : '<main><div data-forma-component="tb-empty-state"></div><p>换个关键词试试</p></main>',
   css:
     "main{display:flex;flex-direction:column;width:100%;gap:16px}section{background:" +
     brand +
     ";height:96px;padding:16px;border-radius:12px}",
-}));
-export const campaignReviewNote = "促销楼层内边距已调整，空态补充无结果提示。";
-const revisedBoards = htmlBoards.map((board, index) => ({
-  ...board,
-  css: board.css + "section{padding:24px}",
-  html: index
-    ? board.html.replace("</main>", "<p>换个关键词试试</p></main>")
-    : board.html.replace(/ data-overrides='[^']*'/, ""),
 }));
 export const photo =
   "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAIAAAACCAIAAAD91JpzAAAAEElEQVR4nGNoD7EAIgYIBQAfXgRNqpqd+wAAAABJRU5ErkJggg==";
@@ -281,15 +274,15 @@ export async function contrastWhenVisible(container, selector) {
   }, selector);
 }
 
-export function coffeeDesign(refined) {
+function coffeeDesign() {
   return {
     name: "手冲订阅",
     width: 320,
     height: 240,
-    summary: refined ? "手冲订阅精修稿" : "手冲订阅初稿",
-    reply: refined ? critiqueNote : "请预览手冲订阅卡。",
-    html: `<article data-forma-name="咖啡卡片"><span data-icon="coffee"></span><img src="${photo}" alt="咖啡配图"><h2>${refined ? refinedTitle : firstTitle}</h2></article>`,
-    css: `article{display:flex;flex-direction:column;width:320px;height:240px;padding:16px;gap:${refined ? 16 : 8}px;background:#f2dfc8;color:#392720}img{width:80px;height:48px;object-fit:cover}h2{font-size:20px}`,
+    summary: "手冲订阅卡",
+    reply: "已生成手冲订阅卡。",
+    html: `<article data-forma-name="咖啡卡片"><span data-icon="coffee"></span><img src="${photo}" alt="咖啡配图"><h2>${firstTitle}</h2></article>`,
+    css: `article{display:flex;flex-direction:column;width:320px;height:240px;padding:16px;gap:8px;background:#f2dfc8;color:#392720}img{width:80px;height:48px;object-fit:cover}h2{font-size:20px}`,
   };
 }
 export function respondToModel(res, stream, tool_calls, content) {
@@ -312,61 +305,31 @@ export function respondToModel(res, stream, tool_calls, content) {
   }
 }
 
-export async function createMockProvider() {
+export async function createMockProvider(testSkill) {
   const controls = {
     isolationRoot: undefined,
     projectFixture: undefined,
     delayedConfirmation: undefined,
-    critiqueGate: Promise.withResolvers(),
     modelReads: 0,
   };
   const receivedRounds = [];
   const projectRounds = [];
   const campaignRounds = [];
-  const campaignScreenshots = [];
-  const upstreamScreenshots = [];
-  async function campaignModel(body, res, tools, results) {
-    if (!tools.includes("get_canvas_overview")) {
-      const parts = body.messages.find((m) => m.role === "user")?.content;
-      campaignScreenshots.push(
-        (Array.isArray(parts) ? parts : [])
-          .filter((p) => p.type === "image_url")
-          .map((p) => p.image_url.url),
-      );
-      respondToModel(
-        res,
-        body.stream,
-        [
-          toolCall("propose_html_design", {
-            reply: campaignReviewNote,
-            artboards: revisedBoards,
-          }),
-        ],
-        campaignReviewNote,
-      );
-      return;
-    }
-    const message = body.messages.findLast(
-      (m) =>
-        m.role === "user" &&
-        typeof m.content === "string" &&
-        m.content.includes("Context (JSON)\n"),
-    );
-    if (!message) {
-      res.writeHead(422).end("Missing shopping context");
-      return;
-    }
-    const ctx = JSON.parse(message.content.split("Context (JSON)\n").at(-1));
+  const coffeeResults = [];
+  async function campaignModel(body, res, tools, results, system) {
+    const scope = /^Confirmed scope: (.+)$/m.exec(system);
+    const confirmedScope = scope ? JSON.parse(scope[1]) : null;
+    const target = /^Target library ID: (.+)$/m.exec(system)?.[1];
     const toolResult = results.length
       ? JSON.parse(results.at(-1).content)
       : null;
-    campaignRounds.push({ tools, ctx, toolResult });
-    if (ctx.confirmedScope && controls.delayedConfirmation) {
+    campaignRounds.push({ tools, confirmedScope, target, toolResult });
+    if (confirmedScope && controls.delayedConfirmation) {
       controls.delayedConfirmation.received.resolve();
       await controls.delayedConfirmation.resume.promise;
       if (res.destroyed) return;
     }
-    const calls = ctx.confirmedScope
+    const calls = confirmedScope
       ? results.length
         ? []
         : [
@@ -480,16 +443,40 @@ export async function createMockProvider() {
       };
       const body = JSON.parse(Buffer.concat(chunks).toString("utf8"));
       const tools = body.tools?.map((tool) => tool.function.name) ?? [];
-      const results = body.messages.filter((m) => m.role === "tool");
-      // The latest user turn identifies the scenario. Recalled campaign titles
-      // also occur in the user context of the second file.
-      const userTurn = body.messages.findLast(
-        (message) =>
-          message.role === "user" &&
-          typeof message.content === "string" &&
-          message.content.includes("Context (JSON)\n"),
-      );
-      const requestText = userTurn?.content.split("Context (JSON)\n")[0] ?? "";
+      const lastUser = body.messages.findLastIndex((m) => m.role === "user");
+      const user = body.messages[lastUser]?.content ?? "";
+      const requestText = user
+        .split("\nRecalled episodes (reference):")[0]
+        .split("\n@")[0];
+      const system = body.messages
+        .filter((m) => m.role === "system")
+        .map((m) => m.content)
+        .join("\n");
+      const results = body.messages
+        .slice(lastUser + 1)
+        .filter((m) => m.role === "tool");
+      const required = [
+        "create_artboard",
+        "append_html_section",
+        "mutate_nodes",
+        "get_canvas_overview",
+        "get_library_playbook",
+        "activate_skill",
+      ];
+      if (
+        body.model !== modelId ||
+        !required.every((name) => tools.includes(name)) ||
+        tools.includes("propose_design_changes") ||
+        tools.includes("propose_html_design")
+      ) {
+        res.writeHead(422).end("Unexpected live bridge tool catalog or model");
+        return;
+      }
+      const failed = results.find((m) => !JSON.parse(m.content).ok);
+      if (failed) {
+        res.writeHead(422).end("Tool failed: " + failed.content);
+        return;
+      }
       if (controls.isolationRoot && requestText.includes(isolationPrompt)) {
         respondToModel(
           res,
@@ -497,12 +484,11 @@ export async function createMockProvider() {
           results.length
             ? []
             : [
-                toolCall("propose_design_changes", {
-                  mode: "edit",
-                  reply: isolationPrompt,
-                  operations: [
+                toolCall("mutate_nodes", {
+                  summary: isolationPrompt,
+                  edits: [
                     {
-                      type: "update",
+                      op: "update",
                       id: controls.isolationRoot,
                       patch: { name: isolationPrompt },
                     },
@@ -514,18 +500,12 @@ export async function createMockProvider() {
         return;
       }
       if (controls.projectFixture && requestText.includes(projectPrompt)) {
-        const ctx = JSON.parse(
-          userTurn.content.split("Context (JSON)\n").at(-1),
-        );
         const result = results.length
           ? JSON.parse(results.at(-1).content)
           : null;
         projectRounds.push({
-          ctx,
-          system: body.messages
-            .filter((m) => m.role === "system")
-            .map((m) => m.content)
-            .join("\n"),
+          user,
+          system,
           tools,
           result,
         });
@@ -534,12 +514,11 @@ export async function createMockProvider() {
           toolCall("get_episode_details", {
             episodeId: controls.projectFixture.episodeId,
           }),
-          toolCall("propose_design_changes", {
-            mode: "generate",
-            reply: "已复用项目模块",
-            operations: [
+          toolCall("mutate_nodes", {
+            summary: "已复用项目模块",
+            edits: [
               {
-                type: "insertComponent",
+                op: "insertComponent",
                 libraryId: controls.projectFixture.libraryId,
                 componentId: controls.projectFixture.componentId,
                 variantId: controls.projectFixture.variantId,
@@ -553,87 +532,74 @@ export async function createMockProvider() {
           res,
           body.stream,
           calls[results.length] ? [calls[results.length]] : [],
-          "请预览项目模块",
+          "已复用项目模块",
         );
         return;
       }
-      if (JSON.stringify(body.messages).includes(campaignPrompt)) {
-        await campaignModel(body, res, tools, results);
+      if (requestText.includes(campaignPrompt)) {
+        await campaignModel(body, res, tools, results, system);
         return;
       }
-      if (JSON.stringify(body.messages).includes(htmlPrompt)) {
-        if (body.model !== modelId || !tools.includes("propose_html_design")) {
-          res.writeHead(422).end("HTML proposal tool missing");
-          return;
-        }
-        const critique = !tools.includes("get_canvas_overview");
-        if (critique) {
-          const parts = body.messages.find((m) => m.role === "user")?.content;
-          const screenshot =
-            Array.isArray(parts) &&
-            parts.find((p) => p.type === "image_url")?.image_url?.url;
-          upstreamScreenshots.push(screenshot);
-          await controls.critiqueGate.promise;
-        }
-        const calls = results.length
-          ? []
-          : [
-              {
-                id: critique ? "qa-html-refine" : "qa-html-draft",
-                type: "function",
-                function: {
-                  name: "propose_html_design",
-                  arguments: JSON.stringify(coffeeDesign(critique)),
-                },
-              },
-            ];
-        respondToModel(res, body.stream, calls, "手冲订阅初稿已就绪。");
+      if (requestText.includes(htmlPrompt)) {
+        if (results.length)
+          coffeeResults.push(JSON.parse(results.at(-1).content));
+        respondToModel(
+          res,
+          body.stream,
+          results.length
+            ? []
+            : [toolCall("propose_html_design", coffeeDesign())],
+          "手冲订阅卡已就绪。",
+        );
         return;
       }
-      const advertised = [
-        "get_canvas_overview",
-        "activate_skill",
-        "propose_design_changes",
+      if (![scopedPrompt, loginPrompt].includes(requestText)) {
+        res.writeHead(422).end("Unexpected user turn: " + requestText);
+        return;
+      }
+      const scoped = requestText === scopedPrompt;
+      const selected = /^Selected node: (.+)$/m.exec(system)?.[1];
+      const catalog =
+        system.split("L1 skill catalog:\n")[1]?.split("\n\n")[0] ?? "";
+      if (
+        Boolean(selected) !== scoped ||
+        !catalog.includes("- " + craftId + " (") ||
+        catalog.includes("- " + testSkill + " (") !== scoped ||
+        system.includes(instructions)
+      ) {
+        res.writeHead(422).end("Unexpected selection or L1 skill catalog");
+        return;
+      }
+      const skills = scoped ? [craftId, testSkill] : [craftId];
+      const reads = [
+        toolCall("get_canvas_overview", {}),
+        ...skills.map((name) => ({
+          ...toolCall("activate_skill", { name }),
+          id: "qa-" + name,
+        })),
       ];
-      if (
-        body.model !== modelId ||
-        !advertised.every((name) => tools.includes(name)) ||
-        (receivedRounds.length < 3 &&
-          !JSON.stringify(body.messages).includes(instructions))
-      ) {
-        res.writeHead(422);
-        res.end(
-          "Expected Forma tools and the explicitly selected Skill instructions",
-        );
-        return;
-      }
-      const call = (id, name, args) => ({
-        id,
-        type: "function",
-        function: { name, arguments: JSON.stringify(args) },
+      const write = scoped
+        ? toolCall("mutate_nodes", {
+            summary: scopedPrompt,
+            edits: [
+              { op: "update", id: selected, patch: { name: "深色 H5 登录页" } },
+            ],
+          })
+        : toolCall("propose_design_changes", blueprint);
+      receivedRounds.push({
+        ids: results.map((m) => m.tool_call_id),
+        selected,
+        skills: results
+          .filter((m) => skills.some((id) => m.tool_call_id === "qa-" + id))
+          .map((m) => JSON.parse(m.content)),
       });
-      const ids = results.map((m) => m.tool_call_id);
-      const expected = ["qa-overview", "qa-craft", "qa-propose"];
-      if (
-        ![0, 2, 3].includes(ids.length) ||
-        !ids.every((id, i) => id === expected[i]) ||
-        results.some((m) => !JSON.parse(m.content).ok)
-      ) {
-        res.writeHead(422);
-        res.end("Unexpected tool results");
-        return;
-      }
-      receivedRounds.push(ids);
-      const tool_calls =
+      const calls =
         results.length === 0
-          ? [
-              call(expected[0], advertised[0], {}),
-              call(expected[1], advertised[1], { name: craftId }),
-            ]
-          : results.length === 2
-            ? [call(expected[2], advertised[2], blueprint)]
+          ? reads
+          : results.length === reads.length
+            ? [write]
             : [];
-      respondToModel(res, body.stream, tool_calls, "登录页已准备好供预览。");
+      respondToModel(res, body.stream, calls, "登录页设计已完成。");
       return;
     }
     res.writeHead(404);
@@ -653,7 +619,6 @@ export async function createMockProvider() {
     receivedRounds,
     projectRounds,
     campaignRounds,
-    campaignScreenshots,
-    upstreamScreenshots,
+    coffeeResults,
   };
 }

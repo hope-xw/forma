@@ -22,8 +22,8 @@ async (page) => {
     instructions,
     htmlPrompt,
     firstTitle,
-    refinedTitle,
-    critiqueNote,
+    scopedPrompt,
+    loginPrompt,
     projectName,
     projectPrompt,
     isolationPrompt,
@@ -34,14 +34,14 @@ async (page) => {
     brand,
     screens,
     scopePlan,
-    campaignReviewNote,
     photo,
   } = await import(new URL("./browser-checks/agent/fixtures.mjs", runnerUrl));
 
   const button = (name) => page.getByRole("button", { name, exact: true });
-  const canvas = page.locator(".editor-canvas");
+  const app = page.locator(".app:visible");
+  const canvas = app.locator(".editor-canvas");
   const saved = () =>
-    page.getByTitle("已保存到此浏览器", { exact: true }).waitFor();
+    app.getByTitle("已保存到此浏览器", { exact: true }).waitFor();
 
   // Track any premature /api/agent/* traffic before explicit user action
   const initialAgentRequests = [];
@@ -339,9 +339,8 @@ async (page) => {
     receivedRounds,
     projectRounds,
     campaignRounds,
-    campaignScreenshots,
-    upstreamScreenshots,
-  } = await createMockProvider();
+    coffeeResults,
+  } = await createMockProvider(testSkill);
   let savedProfileId = null;
 
   let importedSkillId = null;
@@ -378,8 +377,8 @@ async (page) => {
       0,
       "Legacy 创作设置 popover button must not exist",
     );
-    await page.getByLabel("目标组件库").selectOption(libraryId);
-    assert.equal(await page.getByLabel("目标组件库").inputValue(), libraryId);
+    await app.getByLabel("目标组件库").selectOption(libraryId);
+    assert.equal(await app.getByLabel("目标组件库").inputValue(), libraryId);
     assert.deepEqual(
       initialAgentRequests,
       [],
@@ -387,7 +386,7 @@ async (page) => {
     );
     page.off("request", onReq);
     // Keep the existing unscoped scenarios independent of the shopping library.
-    await page.getByLabel("目标组件库").selectOption("");
+    await app.getByLabel("目标组件库").selectOption("");
     const original = await act("GET", "status", () =>
       button("配置模型供应商").click(),
     );
@@ -520,17 +519,28 @@ async (page) => {
     await skillCard.getByText("1 份文档", { exact: true }).waitFor();
     await skillCard.getByRole("button", { name: "查看完整指令" }).click();
     await skillCard.locator("pre").filter({ hasText: instructions }).waitFor();
+    const skillSwitch = skillCard.getByRole("switch", {
+      name: "启用 " + testSkill,
+    });
+    async function toggleSkill(enabled) {
+      const updated = await act(
+        "PATCH",
+        "skills/" + encodeURIComponent(importedSkillId),
+        () => skillSwitch.setChecked(enabled),
+      );
+      assert.equal(
+        updated.skills.find((skill) => skill.id === importedSkillId).enabled,
+        enabled,
+      );
+      await skillCard
+        .getByText(enabled ? "已启用" : "已停用", { exact: true })
+        .waitFor();
+    }
+    if (await skillSwitch.isChecked()) await toggleSkill(false);
+    await toggleSkill(true);
     await page.keyboard.press("Escape");
     await manager.waitFor({ state: "hidden" });
-    const turnSkills = page.locator(".agent-turn-skills");
-    await turnSkills.locator("summary").click();
-    await turnSkills
-      .getByRole("checkbox", { name: testSkill, exact: true })
-      .check();
-    await page
-      .getByLabel("本轮已选技能")
-      .getByRole("button", { name: "移除本轮技能 " + testSkill })
-      .waitFor();
+    assert.equal(await app.locator(".agent-turn-skills").count(), 0);
 
     // 1.5 Verify right-sidebar contextual AI entry on ANY selected layer
     await page.getByRole("button", { name: "图层", exact: true }).click();
@@ -546,7 +556,7 @@ async (page) => {
     await button("AI 设计助手").click();
     await rightAiBtn.waitFor();
     await rightAiBtn.click();
-    const bar = page.locator(".canvas-agent-bar");
+    const bar = app.locator(".canvas-agent-bar");
     await bar.waitFor();
     const scopeText = await bar.locator(".canvas-agent-scope-pill").innerText();
     assert.ok(
@@ -559,7 +569,34 @@ async (page) => {
         document.activeElement ===
         document.querySelector(".canvas-agent-bar textarea"),
     );
-    const hud = page.locator(".canvas-agent-hud");
+    const replies = app.locator(".agent-msg-assistant");
+    const receipt = app.locator(".agent-undo-bar");
+    const legacyPreview = app.locator(
+      ".canvas-agent-hud, .agent-panel-root .proposal, .design-node.is-ai-preview",
+    );
+    const critiqueRequests = [];
+    page.on("request", (r) => {
+      if (
+        r.method() === "POST" &&
+        new URL(r.url()).pathname === "/api/agent/critique"
+      )
+        critiqueRequests.push(r.url());
+    });
+    async function waitForWrite(prompt) {
+      const user = app
+        .locator(".agent-msg-user")
+        .filter({ has: page.getByText(prompt, { exact: true }) })
+        .last();
+      await user
+        .locator("xpath=following-sibling::*[1]")
+        .locator(".agent-msg-badge")
+        .filter({ hasText: /^已写入画布$/ })
+        .waitFor();
+      await receipt
+        .getByText("已应用并存入设计记忆", { exact: true })
+        .waitFor();
+      assert.equal(await legacyPreview.count(), 0);
+    }
     async function sendCanvasPrompt(prompt) {
       await bar.getByLabel("画布 AI 指令").fill(prompt);
       const [request] = await Promise.all([
@@ -568,16 +605,28 @@ async (page) => {
         ),
         bar.getByRole("button", { name: "发送 AI 指令" }).click(),
       ]);
-      await hud.waitFor({ timeout: 10000 });
-      return request.postDataJSON();
+      const body = request.postDataJSON();
+      assert.equal(body.harnessMode, true);
+      assert.equal(body.supportsClientBridge, true);
+      await waitForWrite(prompt);
+      return body;
     }
-    const scoped = await sendCanvasPrompt("在所选画板内生成深色 H5 登录页");
+    const beforeScoped = await downloadDocument();
+    const scoped = await sendCanvasPrompt(scopedPrompt);
     assert.equal(scoped.selection, firstFrameId);
     assert.equal(scoped.generationMode, "blueprint");
-    assert.deepEqual(scoped.activeSkills, [testSkill]);
-    await canvas.locator(".design-node.is-ai-preview").first().waitFor();
-    await hud.getByRole("button", { name: "丢弃" }).click();
-    await hud.waitFor({ state: "hidden" });
+    assert.deepEqual(scoped.activeSkills ?? [], []);
+    assert.equal(
+      (await downloadDocument()).nodes.find((n) => n.id === firstFrameId).name,
+      "深色 H5 登录页",
+    );
+    await receipt.getByRole("button", { name: "撤回本轮" }).click();
+    await replies.last().getByText("已撤回", { exact: true }).waitFor();
+    assert.deepEqual((await downloadDocument()).nodes, beforeScoped.nodes);
+    await button("管理设计技能（Skills）").click();
+    await toggleSkill(false);
+    await page.keyboard.press("Escape");
+    await manager.waitFor({ state: "hidden" });
     await bar.getByLabel("画布 AI 指令").focus();
     // Close via Escape, then reopen via Cmd/Ctrl+Enter with empty selection
     await page.keyboard.press("Escape");
@@ -592,118 +641,109 @@ async (page) => {
     await bar.waitFor();
     const initialLayerCount = await page.locator(".milestone").innerText();
 
-    const unscoped = await sendCanvasPrompt(
-      "生成一个深色主题 H5 登录页，带标题、表单卡片和登录按钮",
-    );
+    const beforeLogin = await downloadDocument();
+    const unscoped = await sendCanvasPrompt(loginPrompt);
     assert.equal(unscoped.selection, null);
     assert.deepEqual(unscoped.activeSkills ?? [], []);
-
-    // Verify the uncommitted design before applying it to the canvas.
-    const artboard = canvas
-      .locator('.design-node.is-ai-preview[data-node-type="frame"]')
-      .filter({ hasText: "欢迎回到 Forma" });
-    await artboard.waitFor();
-    await artboard.getByText("工作邮箱", { exact: true }).waitFor();
-    await artboard.getByText("立即登录", { exact: true }).waitFor();
-    const preview = await artboard.evaluate((root) => {
-      const style = getComputedStyle(root);
-      return {
-        ids: [root, ...root.querySelectorAll(".design-node")].map(
-          (n) => n.dataset.nodeId,
-        ),
-        width: root.offsetWidth,
-        height: root.offsetHeight,
-        layout: style.flexDirection,
-      };
-    });
-    assert.equal(preview.width, 390);
-    assert.equal(preview.height, 844);
-    assert.equal(preview.layout, "column");
-    assert.equal(preview.ids.length, 5);
-
-    // The editor culls offscreen layers when the camera fits the new artboard.
-    // Compare the generated IDs across preview, commit and undo.
-    await hud.getByRole("button", { name: /采纳到画布/ }).click();
-    await hud.waitFor({ state: "hidden" });
-    await page.waitForFunction(
-      (ids) =>
-        ids.every((id) => {
-          const el = document.querySelector(
-            '.editor-canvas [data-node-id="' + CSS.escape(id) + '"]',
-          );
-          return el && !el.classList.contains("is-ai-preview");
-        }),
-      preview.ids,
+    const login = await downloadDocument();
+    const loginRoot = login.nodes.find(
+      (n) => !n.parentId && n.name === "AI 生成 · H5 登录页",
     );
-
-    // 5. Single-step Undo removes the entire generated artboard cleanly
-    await canvas.focus();
-    await page.keyboard.press(
-      process.platform === "darwin" ? "Meta+z" : "Control+z",
-    );
-    await page.waitForFunction(
-      (ids) =>
-        ids.every(
-          (id) =>
-            !document.querySelector(
-              '.editor-canvas [data-node-id="' + CSS.escape(id) + '"]',
-            ),
-        ),
-      preview.ids,
-    );
+    assert.ok(loginRoot);
+    const artboard = canvas.locator(`[data-node-id="${loginRoot.id}"]`);
+    for (const label of ["欢迎回到 Forma", "工作邮箱", "立即登录"])
+      await artboard.getByText(label, { exact: true }).waitFor();
+    const appliedLogin = await artboard.evaluate((root) => ({
+      ids: [root, ...root.querySelectorAll(".design-node")].map(
+        (n) => n.dataset.nodeId,
+      ),
+      width: root.offsetWidth,
+      height: root.offsetHeight,
+      layout: getComputedStyle(root).flexDirection,
+    }));
+    assert.equal(appliedLogin.width, 390);
+    assert.equal(appliedLogin.height, 844);
+    assert.equal(appliedLogin.layout, "column");
+    assert.equal(appliedLogin.ids.length, 5);
+    await undo();
+    await artboard.waitFor({ state: "detached" });
+    assert.deepEqual((await downloadDocument()).nodes, beforeLogin.nodes);
     assert.equal(
       await page.locator(".milestone").innerText(),
       initialLayerCount,
     );
 
-    await button("AI 设计助手").click();
-    const replies = page.locator(".agent-msg-assistant");
     assert.equal(await replies.count(), 2);
-    for (let i = 0; i < 2; i++) {
+    for (const [i, write] of [
+      "mutate_nodes",
+      "propose_design_changes",
+    ].entries()) {
+      const skills = i === 0 ? [craftId, testSkill] : [craftId];
       const reply = replies.nth(i);
-      await reply.getByText(/生成过程 · 3 步操作/).click();
-      for (const name of [
+      await reply.locator(".agent-call-details summary").click();
+      const steps = reply.locator(".harness-step");
+      const tools = await steps
+        .locator("strong[title]")
+        .evaluateAll((els) => els.map((el) => el.title));
+      assert.deepEqual(tools, [
         "get_canvas_overview",
-        "activate_skill",
-        "propose_design_changes",
-      ])
-        await reply.getByText(name, { exact: true }).waitFor();
-      const badges = reply.getByLabel("已激活技能");
-      await badges.getByText(craftId, { exact: true }).waitFor();
+        ...skills.map(() => "activate_skill"),
+        write,
+      ]);
       assert.equal(
-        await badges.getByText(testSkill, { exact: true }).count(),
-        i === 0 ? 1 : 0,
+        tools.length,
+        await reply
+          .locator('.harness-step[data-status="ok"] strong[title]')
+          .count(),
       );
-      assert.equal(await reply.locator('[data-status="ok"]').count(), 3);
+      const badges = reply.getByLabel("已激活技能");
+      for (const name of skills)
+        await badges.getByText(name, { exact: true }).waitFor();
+      assert.equal(
+        await badges.locator(".agent-skill-badge").count(),
+        skills.length,
+      );
+      const reads = [
+        "qa-get_canvas_overview",
+        ...skills.map((id) => "qa-" + id),
+      ];
+      const rounds = receivedRounds.slice(i * 3, (i + 1) * 3);
+      assert.deepEqual(
+        rounds.map((r) => r.ids),
+        [[], reads, [...reads, "qa-" + write]],
+      );
+      assert.ok(
+        rounds.every(
+          (r) => r.selected === (i === 0 ? firstFrameId : undefined),
+        ),
+      );
+      assert.deepEqual(
+        rounds[1].skills.map((skill) => skill.id),
+        skills,
+      );
+      if (i === 0)
+        assert.ok(rounds[1].skills[1].instructions.includes(instructions));
     }
-    const expectedRounds = [
-      [],
-      ["qa-overview", "qa-craft"],
-      ["qa-overview", "qa-craft", "qa-propose"],
-    ];
-    assert.deepEqual(receivedRounds, [...expectedRounds, ...expectedRounds]);
+    assert.equal(receivedRounds.length, 6);
 
-    // V2: hold the upstream critique until the designer can see the native first draft.
     await page.setViewportSize({ width: 1280, height: 650 });
     const errors = [];
     page.on("pageerror", (error) => errors.push(error.message));
     page.on("console", (msg) => {
       if (msg.type() === "error") errors.push(msg.text());
     });
-    const sandboxes = await page.evaluateHandle(() => {
-      const permissions = [];
-      const observer = new MutationObserver((records) => {
-        for (const record of records)
-          for (const frame of record.addedNodes)
-            if (
-              frame instanceof HTMLIFrameElement &&
-              frame.hasAttribute("sandbox")
-            )
-              permissions.push(frame.getAttribute("sandbox"));
+    const observeSandboxes = () =>
+      page.evaluateHandle(() => {
+        const permissions = [];
+        const observer = new MutationObserver((records) => {
+          for (const record of records)
+            for (const frame of record.addedNodes)
+              if (frame instanceof HTMLIFrameElement)
+                permissions.push(frame.getAttribute("sandbox"));
+        });
+        observer.observe(document.body, { childList: true });
+        return { observer, permissions };
       });
-      observer.observe(document.body, { childList: true });
-      return { observer, permissions };
-    });
     const themeSwitch = page.getByRole("button", {
       name: /^切换[浅深]色主题$/,
     });
@@ -722,178 +762,87 @@ async (page) => {
       );
       await themeSwitch.click();
     }
-    const critiqueRequest = () =>
-      page.waitForRequest(
-        (r) =>
-          r.method() === "POST" &&
-          new URL(r.url()).pathname === "/api/agent/critique",
-      );
-    const [htmlChat, reviewRequest] = await Promise.all([
-      sendCanvasPrompt(htmlPrompt),
-      critiqueRequest(),
-    ]);
+    async function checkSandboxes(log, boardCount) {
+      const permissions = await log.evaluate(({ permissions, observer }) => {
+        observer.disconnect();
+        return permissions;
+      });
+      await log.dispose();
+      assert.ok(permissions.length >= boardCount);
+      assert.ok(permissions.every((p) => p === "allow-same-origin"));
+    }
+    const sandboxes = await observeSandboxes();
+    const beforeCoffee = await downloadDocument();
+    const htmlChat = await sendCanvasPrompt(htmlPrompt);
     assert.equal(htmlChat.generationMode, "auto");
     assert.equal(htmlChat.selection, null);
-    await canvas.getByText(firstTitle, { exact: true }).waitFor();
-    await bar
-      .getByText("正在检查画面效果并做细节优化…", { exact: true })
-      .waitFor();
-    const review = reviewRequest.postDataJSON();
-    assert.equal(review.profileId, savedProfileId);
-    assert.equal(review.model, modelId);
-    assert.equal(review.prompt, htmlPrompt);
-    assert.deepEqual(review.document, htmlChat.document);
-    assert.equal(review.htmlDraft.imagesLocalized, 1);
-    assert.match(
-      review.renderedImageDataUrl,
-      /^data:image\/png;base64,iVBORw0KGgo/,
-    );
-    const raster = await page.evaluate(async (url) => {
-      const img = new Image();
-      img.src = url;
-      await img.decode();
-      const surface = document.createElement("canvas");
-      surface.width = img.naturalWidth;
-      surface.height = img.naturalHeight;
-      const ctx = surface.getContext("2d");
-      ctx.drawImage(img, 0, 0);
-      return {
-        width: surface.width,
-        height: surface.height,
-        background: [...ctx.getImageData(4, 4, 1, 1).data],
-      };
-    }, review.renderedImageDataUrl);
-    assert.deepEqual(raster, {
-      width: 320,
-      height: 240,
-      background: [242, 223, 200, 255],
-    });
-
-    const revised = await act("POST", "critique", () =>
-      controls.critiqueGate.resolve(),
-    );
-    assert.deepEqual(upstreamScreenshots, [review.renderedImageDataUrl]);
-    assert.equal(revised.improved, true);
+    const coffee = await downloadDocument();
+    const htmlIds = coffee.nodes
+      .filter((n) => !beforeCoffee.nodes.some((old) => old.id === n.id))
+      .map((n) => n.id);
+    assert.equal(htmlIds.length, 5);
     const coffeeCard = canvas
-      .locator('.design-node.is-ai-preview[data-node-type="frame"]')
-      .filter({ hasText: refinedTitle })
+      .locator('.design-node[data-node-type="frame"]')
+      .filter({ hasText: firstTitle })
       .last();
-    await coffeeCard.waitFor();
     assert.equal(
       await coffeeCard.evaluate((el) => getComputedStyle(el).flexDirection),
       "column",
     );
     assert.equal(
       await coffeeCard.evaluate((el) => getComputedStyle(el).gap),
-      "16px",
+      "8px",
     );
-    const vectorIcon = coffeeCard
-      .locator('[data-node-type="vector"] svg')
-      .first();
-    await vectorIcon.waitFor();
+    await coffeeCard
+      .locator('[data-node-type="text"]')
+      .getByText(firstTitle, { exact: true })
+      .waitFor();
+    const vectorIcon = coffeeCard.locator('[data-node-type="vector"] svg');
+    await vectorIcon.first().waitFor();
     assert.ok((await vectorIcon.locator("path").count()) >= 1);
     const bitmap = coffeeCard.locator('[data-node-type="rectangle"] img');
     await bitmap.waitFor();
     assert.equal(await bitmap.getAttribute("src"), photo);
-    await coffeeCard
-      .locator('[data-node-type="text"]')
-      .getByText(refinedTitle, { exact: true })
-      .waitFor();
-    assert.equal(
-      await canvas.getByText(firstTitle, { exact: true }).count(),
-      0,
+    const bitmapNode = coffee.nodes.find(
+      (n) => htmlIds.includes(n.id) && n.image,
     );
-    const htmlIds = await canvas
-      .locator(".design-node.is-ai-preview")
-      .evaluateAll((nodes) => nodes.map((node) => node.dataset.nodeId));
-    assert.equal(htmlIds.length, 5);
-    const sandboxPermissions = await sandboxes.evaluate(
-      ({ permissions, observer }) => {
-        observer.disconnect();
-        return permissions;
-      },
-    );
-    assert.ok(sandboxPermissions.length >= 2);
-    assert.ok(sandboxPermissions.every((p) => p === "allow-same-origin"));
-    await sandboxes.dispose();
-    const revisedReply = replies.last();
-    await revisedReply.getByText(/生成过程 · 2 步操作/).click();
-    await revisedReply
-      .locator(".agent-critique-notes")
-      .getByRole("listitem")
-      .filter({ hasText: critiqueNote })
-      .waitFor();
-    assert.equal(
-      await revisedReply
-        .getByText("propose_html_design", { exact: true })
-        .count(),
-      2,
-    );
-    await hud.getByRole("button", { name: "采纳到画布" }).click();
-    await hud.waitFor({ state: "hidden" });
-    for (const id of htmlIds)
-      await canvas
-        .locator(`[data-node-id="${id}"]:not(.is-ai-preview)`)
-        .waitFor();
-    await canvas.focus();
-    await page.keyboard.press(
-      process.platform === "darwin" ? "Meta+z" : "Control+z",
-    );
-    for (const id of htmlIds)
-      await canvas
-        .locator(`[data-node-id="${id}"]`)
-        .waitFor({ state: "detached" });
-    assert.equal(
-      await page.locator(".milestone").innerText(),
-      initialLayerCount,
-    );
+    const { createHash } = await import("node:crypto");
+    const imageHash = createHash("sha256")
+      .update(Buffer.from(photo.split(",")[1], "base64"))
+      .digest("hex");
+    assert.equal(bitmapNode.image.assetId, "img-" + imageHash);
+    assert.ok(coffee.images[bitmapNode.image.assetId]);
+    assert.equal(coffeeResults.length, 1);
+    assert.equal(coffeeResults[0].iconsHydrated, 1);
+    assert.equal(coffeeResults[0].imagesLocalized, 1);
+    await checkSandboxes(sandboxes, 1);
+    await undo();
+    assert.deepEqual((await downloadDocument()).nodes, beforeCoffee.nodes);
 
-    // Direct panel sends share the same pipeline. Stopping a review leaves its draft actionable.
-    controls.critiqueGate = Promise.withResolvers();
-    await page.getByLabel("设计需求", { exact: true }).fill(htmlPrompt);
-    await Promise.all([critiqueRequest(), button("生成设计").click()]);
-    await page
-      .locator(".left-panel")
-      .getByRole("button", { name: "停止生成", exact: true })
-      .click();
-    await button("生成设计").waitFor();
+    // Exercise the panel entry independently of the inline composer.
+    const panelPrompt = htmlPrompt + " · 面板";
+    await app.getByLabel("设计需求", { exact: true }).fill(panelPrompt);
+    await button("生成设计").click();
+    await waitForWrite(panelPrompt);
     await canvas.getByText(firstTitle, { exact: true }).waitFor();
-    await hud.getByRole("button", { name: "丢弃" }).click();
-    controls.critiqueGate.resolve();
-    await hud.waitFor({ state: "hidden" });
-    await canvas
-      .locator(".is-ai-preview")
-      .first()
-      .waitFor({ state: "detached" });
-    assert.equal(await canvas.locator(".is-ai-preview").count(), 0);
-    assert.equal(
-      await page.locator(".milestone").innerText(),
-      initialLayerCount,
-    );
+    await receipt.getByRole("button", { name: "撤回本轮" }).click();
+    assert.deepEqual((await downloadDocument()).nodes, beforeCoffee.nodes);
+    assert.deepEqual(critiqueRequests, []);
     // Stage 1: exercise the real HTTP tool loop, sandbox compiler and editor history.
     await page.setViewportSize({ width: 1024, height: 480 });
-    await button("清空对话历史").click();
-    await page.getByLabel("目标组件库").selectOption(libraryId);
+    await newSession();
+    await app.getByLabel("目标组件库").selectOption(libraryId);
     const chatRequests = [];
     const onChat = (r) => {
       if (new URL(r.url()).pathname === "/api/agent/chat")
         chatRequests.push(r.postDataJSON());
     };
     page.on("request", onChat);
-    const sandboxLog = await page.evaluateHandle(() => {
-      const permissions = [];
-      const observer = new MutationObserver((records) => {
-        for (const record of records)
-          for (const node of record.addedNodes)
-            if (node instanceof HTMLIFrameElement)
-              permissions.push(node.getAttribute("sandbox"));
-      });
-      observer.observe(document.body, { childList: true });
-      return { permissions, observer };
-    });
-    await page.getByLabel("设计需求", { exact: true }).fill(campaignPrompt);
+    const sandboxLog = await observeSandboxes();
+    const beforeApply = await downloadDocument();
+    await app.getByLabel("设计需求", { exact: true }).fill(campaignPrompt);
     await button("生成设计").click();
-    const scopeCard = page.locator(".agent-scope-card");
+    const scopeCard = app.locator(".agent-scope-card");
     await scopeCard.getByText(scopePlan.summary, { exact: true }).waitFor();
     await scopeCard.getByText(libraryName, { exact: true }).waitFor();
     for (const screen of screens) {
@@ -927,55 +876,21 @@ async (page) => {
       );
       await themeSwitch.click();
     }
-    const [campaignCritique, response] = await Promise.all([
-      critiqueRequest(),
-      responseFor("POST", "critique"),
+    const [confirmedRequest] = await Promise.all([
+      page.waitForRequest(
+        (r) => new URL(r.url()).pathname === "/api/agent/chat",
+      ),
       scopeCard.getByRole("button", { name: "确认并直接生成" }).click(),
     ]);
-    const reviewBody = campaignCritique.postDataJSON();
-    assert.deepEqual(
-      reviewBody.renderedImages.map(({ refId, name }) => ({ refId, name })),
-      screens.map(({ refId, name }) => ({ refId, name })),
-    );
-    const images = reviewBody.renderedImages.map((image) => image.dataUrl);
-    assert.equal(reviewBody.renderedImageDataUrl, images[0]);
-    assert.deepEqual(campaignScreenshots, [images]);
-    for (const [index, url] of images.entries()) {
-      assert.match(url, /^data:image\/png;base64,iVBORw0KGgo/);
-      const png = Buffer.from(url.split(",")[1], "base64");
-      assert.equal(png.readUInt32BE(16), screens[index].width);
-      assert.equal(png.readUInt32BE(20), screens[index].height);
-    }
-    assert.ok(response.ok());
-    const revision = await response.json();
-    assert.equal(revision.improved, true);
-    const identity = ({ refId, name, role, parentRef, width, height }) => ({
-      refId,
-      name,
-      role,
-      parentRef,
-      width,
-      height,
-    });
-    assert.deepEqual(
-      revision.htmlDraft.artboards.map(identity),
-      screens.map(identity),
-    );
-    await replies
-      .last()
-      .getByText(campaignReviewNote, { exact: true })
-      .first()
-      .waitFor();
-    await button("生成设计").waitFor();
-    await replies.last().locator(".agent-call-details summary").click();
-    await replies
-      .last()
+    await waitForWrite(confirmedRequest.postDataJSON().prompt);
+    const campaignReply = replies.last();
+    await campaignReply.locator(".agent-call-details summary").click();
+    await campaignReply
       .locator(".agent-diagnostic")
       .filter({ hasText: "无效的文本覆写：旧槽位" })
       .waitFor();
-    const proposal = page.locator(".agent-panel-root .proposal");
-    await proposal.getByText("2 组件", { exact: true }).waitFor();
-    const tokenPill = proposal
+    await campaignReply.getByText("2 组件", { exact: true }).waitFor();
+    const tokenPill = campaignReply
       .locator(".agent-cap-pill")
       .filter({ hasText: /^[1-9]\d* 变量$/ });
     const bindings = parseInt(await tokenPill.innerText(), 10);
@@ -1002,9 +917,10 @@ async (page) => {
     }
     assert.equal(campaignRounds.length, 4);
     for (const [i, round] of campaignRounds.entries()) {
+      assert.equal(round.target, libraryId);
       assert.equal(round.tools.includes("propose_scope_plan"), i < 2);
       assert.deepEqual(
-        round.ctx.confirmedScope,
+        round.confirmedScope,
         i < 2 ? null : confirmed.confirmedScope,
       );
     }
@@ -1012,17 +928,7 @@ async (page) => {
     assert.equal(playbook.libraryId, libraryId);
     assert.ok(playbook.playbookMarkdown.includes(customNote));
     assert.equal(campaignRounds[3].toolResult.artboardCount, 2);
-    const campaignSandboxPermissions = await sandboxLog.evaluate(
-      ({ observer, permissions }) => {
-        observer.disconnect();
-        return permissions;
-      },
-    );
-    assert.ok(campaignSandboxPermissions.length >= 4);
-    assert.ok(
-      campaignSandboxPermissions.every((p) => p === "allow-same-origin"),
-    );
-    await sandboxLog.dispose();
+    await checkSandboxes(sandboxLog, screens.length);
 
     async function downloadDocument() {
       const [file] = await Promise.all([
@@ -1048,9 +954,6 @@ async (page) => {
       }
       return JSON.parse(bytes.toString("utf8"));
     }
-    const beforeApply = await downloadDocument();
-    await proposal.getByRole("button", { name: "应用到画布" }).click();
-    await proposal.waitFor({ state: "hidden" });
     const applied = await downloadDocument();
     const priorIds = new Set(beforeApply.nodes.map((n) => n.id));
     const created = applied.nodes.filter((n) => !priorIds.has(n.id));
@@ -1064,7 +967,7 @@ async (page) => {
     assert.equal(empty.style.y, home.style.y + home.style.height + 80);
     assert.ok(
       created.some((n) => n.text === "换个关键词试试"),
-      "Refined empty state was applied",
+      "Empty-state guidance was committed",
     );
     assert.deepEqual(
       roots.map((n) => [n.style.width, n.style.height]),
@@ -1124,7 +1027,7 @@ async (page) => {
       .waitFor();
     await page.keyboard.press("Escape");
     await integrations.waitFor({ state: "hidden" });
-    assert.equal(await proposal.count(), 0);
+    assert.equal(await legacyPreview.count(), 0);
     await canvas.focus();
     await page.keyboard.press("Shift+1");
     for (const root of roots)
@@ -1204,6 +1107,29 @@ async (page) => {
       authoredText,
     );
 
+    const exportedById = new Map(exportedNodes.map((n) => [n.id, n]));
+    function screenText(rootName) {
+      const matches = exportedNodes.filter(
+        (n) => n.parentId === null && n.name === rootName,
+      );
+      assert.equal(matches.length, 1, rootName);
+      const [root] = matches;
+      return exportedNodes
+        .filter((n) => {
+          let ancestor = n;
+          while (ancestor && ancestor.parentId !== null)
+            ancestor = exportedById.get(ancestor.parentId);
+          return ancestor === root;
+        })
+        .map((n) => n.text);
+    }
+    const homeText = screenText("淘宝主会场");
+    assert.ok(homeText.includes(authoredText));
+    assert.ok(homeText.includes("满减专场"));
+    const emptyText = screenText("淘宝搜索空态");
+    assert.ok(emptyText.includes("暂无相关商品"));
+    assert.ok(emptyText.includes("换个关键词试试"));
+
     async function undo() {
       await canvas.focus();
       await page.keyboard.press(
@@ -1222,21 +1148,26 @@ async (page) => {
     await button("AI 设计助手").click();
     await canvas.focus();
     await page.keyboard.press("Escape");
-    const composer = page.getByLabel("设计需求", { exact: true });
+    const composer = app.getByLabel("设计需求", { exact: true });
+    async function newSession() {
+      await button("切换对话会话").click();
+      await button("新建对话").click();
+      await replies.first().waitFor({ state: "detached" });
+    }
     async function askForScope() {
-      await button("清空对话历史").click();
+      await newSession();
       await composer.fill(campaignPrompt);
       await button("生成设计").click();
       await scopeCard.getByText(scopePlan.summary, { exact: true }).waitFor();
     }
     await askForScope();
-    await page.getByLabel("目标组件库").selectOption("");
+    await app.getByLabel("目标组件库").selectOption("");
     await scopeCard
       .getByText("优先组件库已切换为「自动匹配」，原范围规划已失效")
       .waitFor();
     const confirm = scopeCard.getByRole("button", { name: "确认并直接生成" });
     assert.ok(await confirm.isDisabled());
-    await page.getByLabel("目标组件库").selectOption(libraryId);
+    await app.getByLabel("目标组件库").selectOption(libraryId);
     assert.ok(await confirm.isDisabled());
     await askForScope();
     await scopeCard.getByRole("button", { name: "满减" }).click();
@@ -1275,19 +1206,24 @@ async (page) => {
     } finally {
       clearTimeout(receiveTimeout);
     }
-    const reviewedBeforeEdit = campaignScreenshots.length;
+    const archivesBeforeCancel = await readMemory("episodes");
     await undo();
+    controls.delayedConfirmation.resume.resolve();
     await page
       .getByRole("alert")
       .filter({
-        hasText: "生成期间文档已修改，已丢弃过期提案，可重新确认或发送",
+        hasText:
+          /画布已发生其他改动，已停止生成|(?:版本|修订|revision).*(?:过期|不一致|stale|mismatch)/i,
       })
       .first()
       .waitFor();
-    controls.delayedConfirmation.resume.resolve();
-    assert.ok(await confirm.isEnabled());
-    assert.equal(await canvas.locator(".is-ai-preview").count(), 0);
-    assert.equal(campaignScreenshots.length, reviewedBeforeEdit);
+    assert.equal(await legacyPreview.count(), 0);
+    assert.deepEqual(await readMemory("episodes"), archivesBeforeCancel);
+    assert.ok(
+      !(await downloadDocument()).nodes.some((n) =>
+        screens.some((s) => s.name === n.name),
+      ),
+    );
     await canvas.focus();
     await page.keyboard.press(
       process.platform === "darwin" ? "Meta+Shift+z" : "Control+Shift+z",
@@ -1306,7 +1242,7 @@ async (page) => {
     assert.deepEqual(reopened.nodes, switched.nodes);
     assert.deepEqual(reopened.libraries, switched.libraries);
     assert.deepEqual(reopened.designSystem, switched.designSystem);
-    // Stage 2. All edits, uploads, project assignments and accepts use editor
+    // Stage 2. All edits, uploads and project assignments use editor
     // controls. Read the durable records independently to compare identities.
     async function readMemory(store) {
       return page.evaluate(async (store) => {
@@ -1335,10 +1271,11 @@ async (page) => {
       await canvas.focus();
       await page.keyboard.press(mod + "+Shift+z");
     };
-    const draftEpisodes = (await readMemory("episodes")).filter(
-      (ep) => ep.scopeProjectId === "file:" + fileA,
-    );
-    const campaign = draftEpisodes.find(
+    const privateEpisodes = async () =>
+      (await readMemory("episodes")).filter(
+        (ep) => ep.scopeProjectId === "file:" + fileA,
+      );
+    const campaign = (await privateEpisodes()).find(
       (ep) =>
         ep.prompt.includes(campaignPrompt) &&
         ep.decisions.some((d) => d.choice === "满减"),
@@ -1353,11 +1290,18 @@ async (page) => {
     );
     await page.setViewportSize({ width: 1460, height: 960 });
     await button("AI 设计助手").click();
-    await page.getByLabel("切换当前模型").waitFor();
+    await app.getByLabel("切换当前模型").waitFor();
     controls.isolationRoot = home.id;
     await composer.fill(isolationPrompt);
     await button("生成设计").click();
-    await proposal.waitFor();
+    await waitForWrite(isolationPrompt);
+    const beforeMigration = await downloadDocument();
+    assert.equal(
+      beforeMigration.nodes.find((n) => n.id === home.id).name,
+      isolationPrompt,
+    );
+    const draftEpisodes = await privateEpisodes();
+    assert.ok(draftEpisodes.some((ep) => ep.prompt === isolationPrompt));
 
     const offlineRequests = [];
     const trackOffline = (req) => {
@@ -1420,9 +1364,9 @@ async (page) => {
     const projectScope = "proj:" + projectId;
     await button("关闭本机文件").click();
     await breadcrumb.filter({ hasText: projectName }).waitFor();
-    await proposal.waitFor({ state: "hidden" });
-    assert.equal(await page.locator(".agent-msg-user").count(), 0);
-    assert.deepEqual((await downloadDocument()).nodes, reopened.nodes);
+    await app.locator(".agent-msg-user").first().waitFor({ state: "detached" });
+    assert.equal(await receipt.count(), 0);
+    assert.deepEqual((await downloadDocument()).nodes, beforeMigration.nodes);
     await drawerToggle.click();
     const campaignCard = drawer.getByRole("article", {
       name: campaign.title,
@@ -1466,7 +1410,7 @@ async (page) => {
     );
 
     await button("图层").click();
-    const layer = (id) => page.locator(`[data-layer-id="${id}"] .layer-main`);
+    const layer = (id) => app.locator(`[data-layer-id="${id}"] .layer-main`);
     assert.ok(
       reopened.nodes.some(
         (n) =>
@@ -1496,7 +1440,7 @@ async (page) => {
     // Expand exactly the ancestors of the Stage 1 custom module.
     const ancestors = [];
     for (let n = promo; n.parentId;) {
-      n = reopened.nodes.find((node) => node.id === n.parentId);
+      n = beforeMigration.nodes.find((node) => node.id === n.parentId);
       ancestors.unshift(n);
     }
     for (const n of ancestors) {
@@ -1543,12 +1487,12 @@ async (page) => {
     );
     await promote.getByRole("button", { name: "沉淀到组件库" }).click();
     await promote.waitFor({ state: "hidden" });
-    await page
+    await app
       .locator(".project-status-toast")
       .filter({ hasText: "AI 说明书已更新" })
       .waitFor();
     const promoted = await downloadDocument();
-    assert.equal(promoted.revision, reopened.revision + 1);
+    assert.equal(promoted.revision, beforeMigration.revision + 1);
     const defaultId = (await readMemory("projects")).find(
       (p) => p.id === projectId,
     ).defaultLibraryId;
@@ -1564,8 +1508,8 @@ async (page) => {
     });
     await undo();
     const unpromoted = await downloadDocument();
-    assert.deepEqual(unpromoted.nodes, reopened.nodes);
-    assert.deepEqual(unpromoted.libraries, reopened.libraries);
+    assert.deepEqual(unpromoted.nodes, beforeMigration.nodes);
+    assert.deepEqual(unpromoted.libraries, beforeMigration.libraries);
     await redo();
     assert.deepEqual((await downloadDocument()).nodes, promoted.nodes);
     await saved();
@@ -1586,9 +1530,7 @@ async (page) => {
     const fileB = new URL(page.url()).searchParams.get("file");
     await breadcrumb.filter({ hasText: projectName }).waitFor();
     await button("AI 设计助手").click();
-    await page
-      .getByText("项目记忆 · " + projectName, { exact: true })
-      .waitFor();
+    await app.getByText("项目记忆 · " + projectName, { exact: true }).waitFor();
     await drawerToggle.click();
     await campaignCard
       .getByText("跨稿 · " + campaign.sourceFileName, { exact: true })
@@ -1596,7 +1538,7 @@ async (page) => {
     await drawerToggle.click();
     assert.ok(!(await downloadDocument()).libraries?.[defaultId]);
     await button("载入项目默认库").click();
-    await page
+    await app
       .locator(".project-status-toast")
       .filter({ hasText: library.name })
       .waitFor();
@@ -1606,7 +1548,7 @@ async (page) => {
       installed.aiGuide.playbookMarkdown,
       library.aiGuide.playbookMarkdown,
     );
-    assert.equal(await page.getByLabel("目标组件库").inputValue(), defaultId);
+    assert.equal(await app.getByLabel("目标组件库").inputValue(), defaultId);
     await button("引用组件、变量、样式、画板或历史需求").click();
     const picker = page.getByRole("dialog", { name: "引用设计元素" });
     await picker.getByRole("tab", { name: "历史需求" }).click();
@@ -1635,7 +1577,7 @@ async (page) => {
       componentId: component.id,
       variantId: component.variants[0].id,
     };
-    await page.getByLabel("切换当前模型").waitFor();
+    await app.getByLabel("切换当前模型").waitFor();
     const projectChatRequests = [];
     const onProjectChat = (r) => {
       if (new URL(r.url()).pathname === "/api/agent/chat")
@@ -1648,42 +1590,24 @@ async (page) => {
       );
     const initialCount = (await projectArchives()).length;
     const rootIds = [];
-    async function acceptInstance(prompt, fromCanvas) {
+    async function applyInstance(prompt, fromCanvas) {
       const before = await downloadDocument();
       if (fromCanvas) {
         await canvas.focus();
         await page.keyboard.press("Escape");
-        await page.keyboard.press(mod + "+Enter");
+        if (!(await bar.isVisible())) await page.keyboard.press(mod + "+Enter");
         await sendCanvasPrompt(prompt);
       } else {
         await composer.fill(prompt);
         await button("生成设计").click();
+        await waitForWrite(prompt);
       }
-      await proposal.waitFor();
-      const preview = canvas
-        .locator(".is-ai-preview[data-node-type=frame]")
-        .first();
-      await preview.waitFor();
-      const previewId = await preview.getAttribute("data-node-id");
-      if (fromCanvas)
-        await hud.getByRole("button", { name: "采纳到画布" }).click();
-      else await proposal.getByRole("button", { name: "应用到画布" }).click();
-      await proposal.waitFor({ state: "hidden" });
-      await page
-        .locator(".agent-undo-bar")
-        .getByText("已应用并存入设计记忆", { exact: true })
-        .waitFor();
-      await replies.last().getByText("已应用", { exact: true }).waitFor();
       const after = await downloadDocument();
-      const root = after.nodes.find(
+      const roots = after.nodes.filter(
         (n) => !n.parentId && !before.nodes.some((old) => old.id === n.id),
       );
-      assert.ok(root);
-      assert.notEqual(
-        root.id,
-        previewId,
-        "insertComponent generated a fresh ID at commit",
-      );
+      assert.equal(roots.length, 1);
+      const [root] = roots;
       assert.deepEqual(root.instance, {
         libraryId: defaultId,
         componentId: component.id,
@@ -1691,6 +1615,10 @@ async (page) => {
       });
       const archive = (await projectArchives()).find(
         (ep) => ep.sourceFileKey === fileB && ep.prompt === prompt,
+      );
+      assert.ok(
+        archive,
+        "The directly applied turn has a durable project episode",
       );
       assert.deepEqual(
         archive.screens.map((s) => s.rootId),
@@ -1708,9 +1636,9 @@ async (page) => {
         ),
         [{ ...root.instance, count: 1 }],
       );
-      rootIds.push(root.id);
+      return root.id;
     }
-    await acceptInstance(projectPrompt + " · 面板", false);
+    rootIds.push(await applyInstance(projectPrompt + " · 面板", false));
     const expectedScope = {
       projectId: projectScope,
       projectName,
@@ -1731,10 +1659,20 @@ async (page) => {
     );
     assert.equal(projectRounds.length, 4);
     for (const round of projectRounds) {
-      assert.deepEqual(round.ctx.memoryScope, expectedScope);
+      assert.ok(round.system.includes("Target library ID: " + defaultId));
+      assert.ok(round.user.startsWith(projectPrompt + " · 面板"));
       assert.ok(
-        round.ctx.recalledEpisodes.some(
-          (ep) => ep.id === campaign.id && ep.explicitlyMentioned,
+        round.user.includes(
+          "@" + campaign.title + " (episode " + campaign.id + ")",
+        ),
+      );
+      const recalled = round.user
+        .split("Recalled episodes (reference):\n")[1]
+        .split("\n")
+        .map((line) => JSON.parse(line));
+      assert.ok(
+        recalled.some(
+          (ep) => ep.id === campaign.id && ep.title === campaign.title,
         ),
       );
       for (const value of [
@@ -1762,12 +1700,12 @@ async (page) => {
     );
     assert.equal((await projectArchives()).length, initialCount + 1);
     await redo();
-    await acceptInstance(projectPrompt + " · 画布", true);
-    await sendCanvasPrompt(projectPrompt + " · 丢弃");
-    await hud.getByRole("button", { name: "丢弃" }).click();
-    await hud.waitFor({ state: "hidden" });
+    assert.ok(
+      (await downloadDocument()).nodes.some((n) => n.id === rootIds[0]),
+    );
+    rootIds.push(await applyInstance(projectPrompt + " · 画布", true));
     assert.equal((await projectArchives()).length, initialCount + 2);
-    assert.equal(projectChatRequests.length, 3);
+    assert.equal(projectChatRequests.length, 2);
     const fileBSnapshot = await downloadDocument();
     await saved();
     await page.reload();
@@ -1792,31 +1730,27 @@ async (page) => {
     // A Canvas prompt sent on a named page is consumed once, even after switching back.
     await button("图层").click();
     await button("新建页面").click();
-    const pages = page.locator(".file-page .page-name");
+    const pages = app.locator(".file-page .page-name");
     const originalPage = pages.first();
-    const proposalPage = pages.last();
-    const beforePreview = await downloadDocument();
-    assert.equal(await proposalPage.getAttribute("aria-current"), "page");
+    const secondPage = pages.last();
+    const beforePageTurn = await downloadDocument();
+    assert.equal(await secondPage.getAttribute("aria-current"), "page");
     await button("AI 设计助手").click();
-    await page.getByLabel("切换当前模型").waitFor();
-    await canvas.focus();
-    await page.keyboard.press(mod + "+Enter");
-    await sendCanvasPrompt(projectPrompt + " · 页面切换");
+    await app.getByLabel("切换当前模型").waitFor();
+    const pageRoot = await applyInstance(projectPrompt + " · 页面切换", true);
+    const afterPageTurn = await downloadDocument();
+    assert.ok(!beforePageTurn.nodes.some((n) => n.id === pageRoot));
     await button("图层").click();
-    await proposalPage.click();
-    assert.ok(await hud.isVisible());
     await originalPage.click();
-    await hud.waitFor({ state: "hidden" });
     assert.equal(await originalPage.getAttribute("aria-current"), "page");
     assert.deepEqual((await downloadDocument()).nodes, durable.nodes);
-    await proposalPage.click();
-    assert.equal(await proposalPage.getAttribute("aria-current"), "page");
-    assert.equal(await hud.count(), 0);
-    assert.deepEqual((await downloadDocument()).nodes, beforePreview.nodes);
+    await secondPage.click();
+    assert.equal(await secondPage.getAttribute("aria-current"), "page");
+    assert.deepEqual((await downloadDocument()).nodes, afterPageTurn.nodes);
     await originalPage.click();
     await saved();
-    assert.equal(projectChatRequests.length, 4);
-    assert.equal((await projectArchives()).length, initialCount + 2);
+    assert.equal(projectChatRequests.length, 3);
+    assert.equal((await projectArchives()).length, initialCount + 3);
     page.off("request", onProjectChat);
     // A document-only library must be installable from a project-bound native import.
     await layer(rootIds[0]).click();
@@ -1839,6 +1773,27 @@ async (page) => {
         ),
       fileB,
     );
+    const renamedFile = "淘宝促销模块交付";
+    await fileRow.getByRole("button", { name: /^重命名 / }).click();
+    const rename = browser.getByLabel("重命名文件", { exact: true });
+    await rename.fill(renamedFile);
+    await rename.press("Enter");
+    await fileRow
+      .getByRole("button", { name: "重命名 " + renamedFile, exact: true })
+      .waitFor();
+    await button("关闭本机文件").click();
+    await saved();
+    const renamedDoc = await downloadDocument();
+    assert.equal(renamedDoc.name, renamedFile);
+    assert.deepEqual(renamedDoc.nodes, withLocalLibrary.nodes);
+    assert.deepEqual(
+      (await projectArchives())
+        .filter((ep) => ep.sourceFileKey === fileB)
+        .flatMap((ep) => ep.screens.map((s) => s.rootId))
+        .sort(),
+      [...rootIds, pageRoot].sort(),
+    );
+    await breadcrumb.click();
     await browser
       .getByRole("button", { name: "重命名项目 " + projectName, exact: true })
       .click();
@@ -1886,16 +1841,22 @@ async (page) => {
     await breadcrumb.filter({ hasText: importProject }).waitFor();
     await button("AI 设计助手").click();
     await button("载入项目默认库").click();
-    await page
+    await app
       .locator(".project-status-toast")
       .filter({ hasText: localLibrary.name })
       .waitFor();
+    await drawerToggle.click();
+    await drawer.waitFor();
+    assert.equal(await drawer.getByRole("article").count(), 0);
+    assert.equal(await app.locator(".agent-msg-user").count(), 0);
+    await drawerToggle.click();
     const importedDocument = await downloadDocument();
     assert.equal(importedDocument.importReport.format, "Figma");
     assert.equal(
       importedDocument.libraries[localLibrary.id].components[0].id,
       localLibrary.components[0].id,
     );
+    assert.deepEqual(critiqueRequests, []);
     assert.deepEqual(errors, []);
     return {
       projectMemory: {
@@ -1907,7 +1868,7 @@ async (page) => {
       },
       guideContrast,
       officialGuideAndAnnotationsPreserved: true,
-      reviewedArtboards: images.length,
+      compiledCampaignArtboards: roots.length,
       exportedProject: { path: zipPath, bytes: bytes.length },
       editedInstanceTextAndVariant: true,
       reopenedExportedDesign: true,
@@ -1922,17 +1883,16 @@ async (page) => {
       metadataSource: "provider-api",
       refreshPreservedOverrides: true,
       importedSkill: true,
-      toolCallsPerPrompt: 3,
+      loginToolCallsPerPrompt: [4, 3],
       activatedSkillsPerPrompt: [2, 1],
-      appliedNodes: preview.ids.length,
+      appliedNodes: appliedLogin.ids.length,
       singleStepUndo: true,
       htmlFirstCompiled: true,
       htmlFirstLayers: htmlIds.length,
-      visualCritiqueVerified: true,
-      critiqueCancellationKeptDraft: true,
+      automaticCritiqueRequests: critiqueRequests.length,
+      staleConfirmationStopped: true,
     };
   } finally {
-    controls.critiqueGate.resolve();
     controls.delayedConfirmation?.resume.resolve();
     page.off("request", recordProbe);
     try {

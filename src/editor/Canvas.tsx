@@ -15,6 +15,8 @@ import { buildSpatialIndex } from "../domain/spatial-index";
 import { CanvasOverlayHud } from "./CanvasOverlayHud";
 import { CanvasMinimap } from "./CanvasMinimap";
 import { CanvasPinOverlay } from "./CanvasPinOverlay";
+import { CanvasWorkingHud } from "./CanvasWorkingHud";
+import type { CanvasWorkingState } from "../agent/harness/types";
 import type { CanvasTouchPin } from "../application/canvas-pins";
 import {
   ExplorationBar,
@@ -170,6 +172,8 @@ interface Props {
   onUpdateComments?(comments: DesignComment[]): void;
   onOpenInlineAgent?(): void;
   aiPreviewNodeIds?: ReadonlySet<string>;
+  agentWorkingState?: CanvasWorkingState | null;
+  onCancelAgent?(): void;
   exploration?: {
     directions: readonly ExplorationDirectionItem[];
     activeRootId: string;
@@ -404,6 +408,8 @@ export function Canvas({
   onUpdateComments,
   onOpenInlineAgent,
   aiPreviewNodeIds,
+  agentWorkingState,
+  onCancelAgent,
   exploration,
   onImportDesign,
   onOpenNativeDesign,
@@ -3227,6 +3233,12 @@ export function Canvas({
             释放以导入 Sketch、Figma、Forma 设计文件或图片 / SVG
           </div>
         )}
+        <CanvasWorkingHud
+          workingState={agentWorkingState ?? null}
+          document={e.doc}
+          viewport={viewport}
+          onStop={onCancelAgent}
+        />
         {(pinToolActive || (pins && pins.length > 0)) &&
           onAddPin &&
           onSelectPin &&

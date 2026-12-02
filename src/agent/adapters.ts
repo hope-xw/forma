@@ -69,6 +69,11 @@ export interface AdapterConfig {
   extraHeaders?: Record<string, string>;
 }
 
+export interface StreamOptions {
+  onReasoningDelta?: (delta: string) => void;
+  idleTimeoutMs?: number;
+}
+
 export interface UnifiedModelAdapter {
   complete(
     request: AdapterRequest,
@@ -79,6 +84,7 @@ export interface UnifiedModelAdapter {
     onDelta: (delta: string) => void,
     signal: AbortSignal,
     onToolDelta?: ToolDeltaListener,
+    options?: StreamOptions,
   ): Promise<AdapterResponse>;
 }
 
@@ -252,9 +258,19 @@ interface ParsedSseEvent {
   data: string;
 }
 
+export class AdapterIdleTimeoutError extends Error {
+  readonly code = "IdleTimeoutError";
+  constructor() {
+    super("模型流长时间没有返回数据，请检查模型服务后重试");
+    this.name = "IdleTimeoutError";
+  }
+}
+
 async function readSseStream(
   body: ReadableStream<Uint8Array>,
   onEvent: (ev: ParsedSseEvent) => void,
+  idleTimeoutMs?: number,
+  signal?: AbortSignal,
 ): Promise<void> {
   const reader = body.getReader();
   const decoder = new TextDecoder();
@@ -270,9 +286,25 @@ async function readSseStream(
     currentEvent = "message";
   };
 
+  let idleError: AdapterIdleTimeoutError | undefined;
+  let deadline: ReturnType<typeof setTimeout> | undefined;
+  const cancel = () => {
+    void reader.cancel().catch(() => {});
+  };
+  signal?.addEventListener("abort", cancel, { once: true });
   try {
     for (;;) {
+      signal?.throwIfAborted();
+      if (idleTimeoutMs && idleTimeoutMs > 0) {
+        deadline = setTimeout(() => {
+          idleError = new AdapterIdleTimeoutError();
+          cancel();
+        }, idleTimeoutMs);
+      }
       const { value, done } = await reader.read();
+      clearTimeout(deadline);
+      signal?.throwIfAborted();
+      if (idleError) throw idleError;
       if (done) break;
       buffer += decoder.decode(value, { stream: true });
       const lines = buffer.split(/\r?\n/);
@@ -299,7 +331,12 @@ async function readSseStream(
       }
     }
     flush();
+  } catch (error) {
+    cancel();
+    throw error;
   } finally {
+    clearTimeout(deadline);
+    signal?.removeEventListener("abort", cancel);
     reader.releaseLock();
   }
 }
@@ -364,6 +401,7 @@ class ResponseBuffer {
     readonly mode: StructuredOutputMode,
     readonly onDelta?: (piece: string) => void,
     readonly onToolDelta?: ToolDeltaListener,
+    readonly onReasoningDelta?: (delta: string) => void,
   ) {}
 
   count(piece: string) {
@@ -419,8 +457,9 @@ abstract class HttpModelAdapter implements UnifiedModelAdapter {
     onDelta: (delta: string) => void,
     signal: AbortSignal,
     onToolDelta?: ToolDeltaListener,
+    options?: StreamOptions,
   ) {
-    return this.send(request, signal, onDelta, onToolDelta);
+    return this.send(request, signal, onDelta, onToolDelta, options);
   }
 
   private async send(
@@ -428,6 +467,7 @@ abstract class HttpModelAdapter implements UnifiedModelAdapter {
     signal: AbortSignal,
     onDelta?: (delta: string) => void,
     onToolDelta?: ToolDeltaListener,
+    options?: StreamOptions,
   ) {
     const native = Boolean(request.tools?.length);
     const execute = async (mode: StructuredOutputMode) => {
@@ -440,7 +480,12 @@ abstract class HttpModelAdapter implements UnifiedModelAdapter {
       });
       if (!response.ok) throw new AdapterHttpError(response.status);
       const decoder = this.decoder(
-        new ResponseBuffer(mode, onDelta, onToolDelta),
+        new ResponseBuffer(
+          mode,
+          onDelta,
+          onToolDelta,
+          options?.onReasoningDelta,
+        ),
         native,
       );
       if (
@@ -450,17 +495,22 @@ abstract class HttpModelAdapter implements UnifiedModelAdapter {
       ) {
         decoder.json(await response.json());
       } else {
-        await readSseStream(response.body, ({ data }) => {
-          let payload: unknown;
-          try {
-            payload = JSON.parse(data);
-          } catch {
-            return;
-          } // [DONE] and keep-alives
-          if (payload && typeof payload === "object" && "error" in payload)
-            throw new Error("模型服务中断了流式响应");
-          decoder.event(payload);
-        });
+        await readSseStream(
+          response.body,
+          ({ data }) => {
+            let payload: unknown;
+            try {
+              payload = JSON.parse(data);
+            } catch {
+              return;
+            } // [DONE] and keep-alives
+            if (payload && typeof payload === "object" && "error" in payload)
+              throw new Error("模型服务中断了流式响应");
+            decoder.event(payload);
+          },
+          options?.idleTimeoutMs,
+          signal,
+        );
       }
       return decoder.finish();
     };
@@ -478,6 +528,7 @@ abstract class HttpModelAdapter implements UnifiedModelAdapter {
 interface OpenAIChoiceMessage {
   content?: unknown;
   reasoning_content?: string;
+  reasoning?: string;
   tool_calls?: Array<{
     index?: number;
     id?: string;
@@ -571,6 +622,7 @@ export class OpenAICompatibleAdapter extends HttpModelAdapter {
 
   protected decoder(buffer: ResponseBuffer, native: boolean): ResponseDecoder {
     let reasoning: string | undefined;
+    const dsml = native ? new StreamingDsmlExtractor(buffer) : undefined;
     const consume = (raw: unknown, streaming: boolean) => {
       const payload = raw as OpenAIPayload;
       const choice = payload.choices?.[0];
@@ -581,12 +633,18 @@ export class OpenAICompatibleAdapter extends HttpModelAdapter {
           inputTokens: payload.usage.prompt_tokens,
           outputTokens: payload.usage.completion_tokens,
         };
-      buffer.append(extractOpenAIMessageText(msg?.content));
-      if (!native) return;
-      if (typeof msg?.reasoning_content === "string") {
-        buffer.count(msg.reasoning_content);
-        reasoning = (reasoning ?? "") + msg.reasoning_content;
+      const text = extractOpenAIMessageText(msg?.content);
+      if (dsml) dsml.feed(text);
+      else buffer.append(text);
+      const thought = msg?.reasoning_content || msg?.reasoning;
+      if (typeof thought === "string") {
+        buffer.count(thought);
+        reasoning = (reasoning ?? "") + thought;
+        if (thought) buffer.onReasoningDelta?.(thought);
+      } else if (msg?.reasoning_content === "") {
+        reasoning ??= "";
       }
+      if (!native) return;
       for (const [position, delta] of (msg?.tool_calls ?? []).entries()) {
         const index = delta.index ?? position;
         const call = buffer.calls.get(index) ?? {
@@ -611,24 +669,9 @@ export class OpenAICompatibleAdapter extends HttpModelAdapter {
       json: (raw) => consume(raw, false),
       event: (raw) => consume(raw, true),
       finish: () => {
-        const res = buffer.finish();
-        if (
-          native &&
-          !res.toolCalls?.length &&
-          /DSML[\uFF5C|]+\s*invoke/i.test(res.text)
-        ) {
-          const recovered = parseLeakedDsmlToolCalls(res.text);
-          if (recovered.calls.length > 0) {
-            return {
-              ...res,
-              text: recovered.cleanedText,
-              toolCalls: recovered.calls,
-              ...(reasoning !== undefined && { reasoningContent: reasoning }),
-            };
-          }
-        }
+        dsml?.finish();
         return {
-          ...res,
+          ...buffer.finish(),
           ...(reasoning !== undefined && { reasoningContent: reasoning }),
         };
       },
@@ -636,51 +679,132 @@ export class OpenAICompatibleAdapter extends HttpModelAdapter {
   }
 }
 
-function parseLeakedDsmlToolCalls(text: string): {
-  calls: AdapterToolCall[];
-  cleanedText: string;
-} {
-  const calls: AdapterToolCall[] = [];
-  const invokeRe =
-    /<[\uFF5C|]+DSML[\uFF5C|]+\s*invoke\s+name="([^"]+)"[^>]*>([\s\S]*?)<\/[\uFF5C|]+DSML[\uFF5C|]+\s*invoke>/gi;
-  const paramRe =
-    /<[\uFF5C|]+DSML[\uFF5C|]+\s*parameter\s+name="([^"]+)"(?:\s+string="(true|false)")?[^>]*>([\s\S]*?)<\/[\uFF5C|]+DSML[\uFF5C|]+\s*parameter>/gi;
-  let match: RegExpExecArray | null;
-  let index = 0;
-  while ((match = invokeRe.exec(text)) !== null) {
-    const name = match[1].trim();
-    const body = match[2];
-    const args: Record<string, unknown> = {};
-    paramRe.lastIndex = 0;
-    let p: RegExpExecArray | null;
-    while ((p = paramRe.exec(body)) !== null) {
-      const key = p[1].trim();
-      const isStr = p[2] !== "false";
-      const rawVal = p[3];
-      if (!isStr) {
-        try {
-          args[key] = JSON.parse(rawVal.trim());
-        } catch {
-          args[key] = rawVal;
-        }
-      } else {
-        args[key] = rawVal;
+// Keep only a possible split tag in carry. Parameter text can contain arbitrary HTML.
+class StreamingDsmlExtractor {
+  private carry = "";
+  private inWrapper = false;
+  private readonly recovered: AdapterToolCall[] = [];
+  private call?: AdapterToolCall;
+  private parameter?: { string: boolean; value: string };
+  constructor(private readonly buffer: ResponseBuffer) {}
+
+  feed(piece: string) {
+    if (!piece) return;
+    this.buffer.count(piece);
+    const input = this.carry + piece;
+    this.carry = "";
+    const marker = /<\/?[|｜]+DSML[|｜]+/gi;
+    let offset = 0;
+    for (let hit = marker.exec(input); hit; hit = marker.exec(input)) {
+      this.content(input.slice(offset, hit.index));
+      const end = input.indexOf(">", marker.lastIndex);
+      if (end < 0) {
+        this.carry = input.slice(hit.index);
+        return;
       }
+      const tag = input.slice(hit.index, end + 1);
+      if (!this.handleTag(tag)) {
+        this.content(hit[0]);
+        offset = marker.lastIndex;
+        continue;
+      }
+      offset = marker.lastIndex = end + 1;
     }
-    calls.push({
-      id: `dsml_call_${++index}`,
-      name,
-      arguments: JSON.stringify(args),
-    });
+    const tail = input.slice(offset);
+    this.carry =
+      /<\/?(?:[|｜]+(?:D(?:S(?:M(?:L)?)?)?)?)?$/i.exec(tail)?.[0] ?? "";
+    this.content(tail.slice(0, tail.length - this.carry.length));
   }
-  const cleanedText = text
-    .replace(
-      /<[\uFF5C|]+DSML[\uFF5C|]+\s*(?:function_)?calls>[\s\S]*?<\/[\uFF5C|]+DSML[\uFF5C|]+\s*(?:function_)?calls>/gi,
-      "",
-    )
-    .replace(invokeRe, "")
-    .trim();
-  return { calls, cleanedText };
+
+  private content(text: string) {
+    if (!text) return;
+    if (this.call && this.parameter) {
+      if (this.parameter.string) {
+        this.call.arguments += JSON.stringify(text).slice(1, -1);
+        this.publish();
+      } else {
+        this.parameter.value += text;
+        this.publish(this.call.arguments + this.parameter.value);
+      }
+    } else if (!this.call && !this.inWrapper) {
+      this.buffer.text += text;
+      this.buffer.onDelta?.(text);
+    }
+  }
+
+  private publish(args = this.call?.arguments) {
+    if (this.call && args !== undefined)
+      this.buffer.onToolDelta?.(this.recovered.length, {
+        ...this.call,
+        arguments: args,
+      });
+  }
+
+  private handleTag(tag: string) {
+    const match =
+      /^<(\/?)[|｜]+DSML[|｜]+\s*((?:function_)?calls|invoke|parameter)\b([^>]*)>$/i.exec(
+        tag,
+      );
+    if (!match) return false;
+    const [, close, kind, attrs] = match;
+    const name = /\bname="([^"]+)"/i.exec(attrs)?.[1]?.trim();
+    switch (kind.toLowerCase()) {
+      case "calls":
+      case "function_calls":
+        this.inWrapper = !close;
+        break;
+      case "invoke":
+        if (close && this.call && !this.parameter) {
+          this.call.arguments += "}";
+          this.publish();
+          this.recovered.push(this.call);
+        }
+        this.parameter = undefined;
+        this.call =
+          !close && name
+            ? {
+                id: "dsml_call_" + (this.recovered.length + 1),
+                name,
+                arguments: "{",
+              }
+            : undefined;
+        this.publish();
+        break;
+      case "parameter":
+        if (!this.call) break;
+        if (close && this.parameter) {
+          if (this.parameter.string) this.call.arguments += '"';
+          else {
+            try {
+              JSON.parse(this.parameter.value);
+              // Retain whitespace so each streamed snapshot extends the previous one.
+              this.call.arguments += this.parameter.value;
+            } catch {
+              this.call.arguments += JSON.stringify(this.parameter.value);
+            }
+          }
+          this.parameter = undefined;
+        } else if (name && !close) {
+          const string = !/\bstring="false"/i.test(attrs);
+          this.parameter = { string, value: "" };
+          if (this.call.arguments !== "{") this.call.arguments += ",";
+          this.call.arguments += JSON.stringify(name) + (string ? ':"' : ":");
+        }
+        this.publish();
+    }
+    return true;
+  }
+
+  finish() {
+    // Incomplete calls never enter execution. Native protocol calls take precedence.
+    if (!/^<\/?[|｜]+DSML/i.test(this.carry)) this.content(this.carry);
+    if (!this.buffer.calls.size && this.recovered.length) {
+      this.recovered.forEach((call, index) =>
+        this.buffer.calls.set(index, call),
+      );
+      this.buffer.text = this.buffer.text.trim();
+    }
+  }
 }
 
 function appendToolResult(
@@ -708,7 +832,13 @@ interface AnthropicPayload {
   content_block?: AnthropicBlock;
   stop_reason?: string;
   message?: { usage?: { input_tokens?: number } };
-  delta?: { text?: string; partial_json?: string; stop_reason?: string };
+  delta?: {
+    type?: string;
+    thinking?: string;
+    text?: string;
+    partial_json?: string;
+    stop_reason?: string;
+  };
   usage?: { input_tokens?: number; output_tokens?: number };
 }
 
@@ -879,7 +1009,14 @@ export class AnthropicAdapter extends HttpModelAdapter {
           };
         if (p.content_block) block(p.content_block, index);
         if (p.delta?.stop_reason) buffer.finishReason = p.delta.stop_reason;
-        if (p.delta?.text) buffer.append(p.delta.text);
+        if (
+          p.type === "content_block_delta" &&
+          p.delta?.type === "thinking_delta" &&
+          p.delta.thinking
+        ) {
+          buffer.count(p.delta.thinking);
+          buffer.onReasoningDelta?.(p.delta.thinking);
+        } else if (p.delta?.text) buffer.append(p.delta.text);
         const piece = p.delta?.partial_json;
         if (piece !== undefined) {
           buffer.count(piece);
@@ -1073,10 +1210,12 @@ export class GeminiAdapter extends HttpModelAdapter {
           outputTokens: p.usageMetadata.candidatesTokenCount,
         };
       for (const part of candidate?.content?.parts ?? []) {
-        if (!part.thought) buffer.append(part.text ?? "");
+        if (part.thought && part.text) {
+          buffer.count(part.text);
+          buffer.onReasoningDelta?.(part.text);
+        } else if (!part.thought) buffer.append(part.text ?? "");
         if (!native) continue;
         if (part.thoughtSignature) buffer.count(part.thoughtSignature);
-        if (part.thought && part.text) buffer.count(part.text);
         history.push(part);
         const call = part.functionCall;
         if (call) {

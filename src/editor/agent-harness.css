@@ -1,0 +1,242 @@
+@layer panels {
+  .harness-timeline {
+    display: grid;
+    gap: 6px;
+    color: var(--text-secondary);
+    font-size: 11px;
+    min-width: 0;
+  }
+  .harness-timeline ol {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .harness-thought-drawer {
+    border-inline-start: 2px solid var(--border-subtle);
+    padding-inline-start: 8px;
+  }
+  .harness-thought-drawer summary {
+    cursor: pointer;
+  }
+  .harness-thought-drawer[open] summary {
+    color: var(--figma-blue);
+  }
+  .harness-thought-drawer pre {
+    max-height: 9rem;
+    overflow: auto;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    font: inherit;
+    line-height: 1.55;
+  }
+  .harness-step {
+    display: flex;
+    gap: 6px;
+    align-items: baseline;
+    padding-block: 5px;
+    overflow-wrap: anywhere;
+  }
+  .harness-step > svg {
+    flex-shrink: 0;
+    align-self: flex-start;
+    margin-top: 2px;
+  }
+  .harness-step strong {
+    color: var(--text-primary);
+    font-weight: 550;
+  }
+  .harness-step p {
+    margin: 2px 0 0;
+    white-space: pre-wrap;
+  }
+  .harness-step button,
+  .harness-direct-bar button {
+    color: var(--figma-blue);
+  }
+  .harness-step-status {
+    display: inline-flex;
+    gap: 3px;
+    margin-inline-start: auto;
+    align-items: center;
+    flex-wrap: wrap;
+    flex-shrink: 0;
+    font-size: 10px;
+  }
+  .harness-step[data-status="ok"] .harness-step-status {
+    color: var(--figma-green);
+  }
+  .harness-step[data-status="error"] .harness-step-status,
+  .harness-step[data-status="warning"] .harness-step-status {
+    border-radius: 4px;
+    padding: 1px 4px;
+    color: var(--figma-red, #e24f40);
+    background: color-mix(in srgb, currentColor 10%, var(--bg-panel));
+  }
+  .harness-step[data-status="warning"] .harness-step-status {
+    color: var(--figma-orange, #c17a16);
+  }
+  .harness-skill-pill {
+    background: color-mix(in srgb, var(--figma-purple) 14%, var(--bg-panel));
+    border-radius: 4px;
+    padding: 1px 4px;
+  }
+  .agent-panel-header:has(.harness-session-switcher) {
+    position: relative;
+    gap: 4px;
+  }
+  .agent-panel-header:has(.harness-session-switcher) .agent-scope-badge {
+    display: none;
+  }
+  .agent-panel-header:has(.harness-session-switcher) .agent-header-actions {
+    gap: 1px;
+  }
+  .harness-session-switcher {
+    display: inline-flex;
+    gap: 1px;
+  }
+  .harness-session-popover {
+    position: absolute;
+    inset-block-start: calc(100% + 4px);
+    inset-inline-end: 8px;
+    z-index: 15;
+    width: min(220px, calc(100% - 16px));
+    max-height: min(320px, 55vh);
+    overflow: auto;
+    padding: 4px;
+    background: var(--bg-elevated);
+    color: var(--text-primary);
+    border: 1px solid var(--border-subtle);
+    border-radius: 8px;
+    box-shadow: 0 4px 16px #0002;
+  }
+  .harness-session-row {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+  .harness-session-row > button:first-child {
+    display: grid;
+    flex: 1;
+    min-width: 0;
+    text-align: start;
+    justify-content: start;
+  }
+  .harness-session-row strong {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .harness-session-row small {
+    color: var(--text-secondary);
+  }
+  .harness-session-row [aria-current="true"] {
+    background: var(--bg-panel-alt);
+  }
+  .harness-session-row button:hover {
+    background: var(--bg-hover);
+  }
+  .harness-direct-bar {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    flex-wrap: wrap;
+  }
+  .harness-direct-bar .agent-msg-badge {
+    color: var(--figma-green);
+  }
+  .harness-mention-options {
+    position: absolute;
+    inset: auto 0 100%;
+    z-index: 8;
+    background: var(--bg-panel);
+  }
+  .agent-panel-root .harness-mention-options .agent-mention-popover {
+    position: static;
+    width: 100%;
+  }
+  .harness-mention-options select {
+    width: 100%;
+  }
+  .canvas-working-hud {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 4;
+  }
+  .canvas-working-bar,
+  .canvas-working-frame,
+  .canvas-working-skeleton {
+    position: absolute;
+  }
+  .canvas-working-bar {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+    height: 24px;
+    max-width: 90%;
+    padding-inline: 7px;
+    border: 1px solid var(--border-subtle);
+    background: var(--bg-elevated);
+    color: var(--text-primary);
+    font-size: 11px;
+    border-radius: 6px;
+    box-shadow: 0 2px 8px color-mix(in srgb, #000 10%, transparent);
+  }
+  .canvas-working-bar span {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .canvas-working-bar button {
+    pointer-events: auto;
+    display: grid;
+    place-items: center;
+  }
+  .canvas-working-dots {
+    display: grid;
+    flex-shrink: 0;
+    grid-template-columns: repeat(3, 3px);
+    gap: 2px;
+  }
+  .canvas-working-dots i {
+    width: 3px;
+    height: 3px;
+    border-radius: 50%;
+    background: var(--figma-blue);
+    animation: harness-pulse 1.2s ease-in-out infinite alternate;
+  }
+  .canvas-working-frame {
+    pointer-events: none;
+    outline: 1px solid var(--figma-blue);
+    box-shadow: 0 0 9px color-mix(in srgb, var(--figma-blue) 35%, transparent);
+    overflow: hidden;
+  }
+  .canvas-working-skeleton {
+    inset: auto 0 0;
+    margin: 6px;
+    border: 1px dashed var(--figma-blue);
+    border-radius: 4px;
+    background: repeating-linear-gradient(
+      0deg,
+      transparent 0 19px,
+      color-mix(in srgb, var(--figma-blue) 14%, transparent) 20px 28px
+    );
+    animation: harness-pulse 2s ease-in-out infinite alternate;
+  }
+  @keyframes harness-pulse {
+    from {
+      opacity: 0.35;
+    }
+    to {
+      opacity: 0.95;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .canvas-working-dots i,
+    .canvas-working-skeleton,
+    .harness-timeline .agent-spin {
+      animation: none;
+    }
+  }
+}

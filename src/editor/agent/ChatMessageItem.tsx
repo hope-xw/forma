@@ -16,6 +16,11 @@ import {
   type ChatMessage,
 } from "./agent-copy";
 
+import type { PersistedAgentTurn } from "../../agent/harness/types";
+import { AgentTimeline } from "./AgentTimeline";
+
+export type SessionMessage = ChatMessage & Partial<PersistedAgentTurn>;
+
 export function StatsPills({ stats }: { stats: AgentChatResult["stats"] }) {
   const items: { label: string; cls: string }[] = [];
   if (stats.created > 0)
@@ -136,7 +141,13 @@ export function ScopeProposalCard({
   );
 }
 
-export function CallDetails({ message }: { message: ChatMessage }) {
+export function CallDetails({
+  message,
+  onFocusNode,
+}: {
+  message: SessionMessage;
+  onFocusNode?(id: string): void;
+}) {
   const {
     toolTrace = [],
     activatedSkills = [],
@@ -145,6 +156,8 @@ export function CallDetails({ message }: { message: ChatMessage }) {
     recalledEpisodes = [],
   } = message;
   if (
+    !message.timeline?.length &&
+    !message.thoughtText &&
     !toolTrace.length &&
     !activatedSkills.length &&
     !diagnostics.length &&
@@ -166,6 +179,14 @@ export function CallDetails({ message }: { message: ChatMessage }) {
         生成过程
         {summaryParts.length > 0 ? ` · ${summaryParts.join(" · ")}` : ""}
       </summary>
+      {message.timeline?.length || message.thoughtText ? (
+        <AgentTimeline
+          busy={false}
+          items={message.timeline ?? []}
+          thoughtText={message.thoughtText ?? ""}
+          onFocusNode={onFocusNode}
+        />
+      ) : null}
       {recalledEpisodes.length > 0 && (
         <div className="agent-detail-block">
           <strong>参考的历史设计</strong>
@@ -194,7 +215,7 @@ export function CallDetails({ message }: { message: ChatMessage }) {
           </ul>
         </div>
       )}
-      {toolTrace.length > 0 && (
+      {!message.timeline?.length && toolTrace.length > 0 && (
         <ol className="agent-trace-list">
           {toolTrace.map((item, i) => (
             <li key={i}>
@@ -340,13 +361,19 @@ export function ProposalPreviewCard({
 
 export function ChatMessageItem({
   msg,
+  canRollbackTurn,
+  onRollbackTurn,
+  onFocusNode,
   isLatestAssistant,
   scopeDisabled,
   invalidatedReason,
   onScopeChoice,
   onScopeConfirm,
 }: {
-  msg: ChatMessage;
+  msg: SessionMessage;
+  canRollbackTurn?: boolean;
+  onRollbackTurn?(): void;
+  onFocusNode?(id: string): void;
   isLatestAssistant: boolean;
   scopeDisabled: boolean;
   invalidatedReason?: string;
@@ -376,7 +403,24 @@ export function ChatMessageItem({
             参考 {msg.recalledEpisodes.length} 条记忆
           </span>
         )}
-        {msg.applied && (
+        {(msg.directApplied || msg.rolledBack) && (
+          <div className="harness-direct-bar">
+            <span className="agent-msg-badge">
+              {msg.rolledBack ? "已撤回" : "已写入画布"}
+            </span>
+            {canRollbackTurn && !msg.rolledBack && (
+              <button
+                type="button"
+                onClick={onRollbackTurn}
+                data-tip="撤回本轮（⌘Z）"
+                data-tip-side="top"
+              >
+                撤回本轮
+              </button>
+            )}
+          </div>
+        )}
+        {msg.applied && !msg.directApplied && (
           <span className="agent-msg-badge">
             <Check size={10} />
             已应用
@@ -431,7 +475,9 @@ export function ChatMessageItem({
         />
       )}
       {msg.stats && <StatsPills stats={msg.stats} />}
-      {msg.role === "assistant" && <CallDetails message={msg} />}
+      {msg.role === "assistant" && (
+        <CallDetails message={msg} onFocusNode={onFocusNode} />
+      )}
     </div>
   );
 }
