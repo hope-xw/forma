@@ -1,4 +1,5 @@
 import type { DesignDocument } from "../domain/document";
+import type { DesignDirectionSpec } from "../domain/design-direction";
 import type {
   ComponentLibrary,
   LibraryAiGuide,
@@ -6,12 +7,28 @@ import type {
 import type {
   DesignMemoryScope,
   EpisodeDecisionRecord,
+  PinContextItem,
+  PinContextPayload,
   RecalledEpisodePayload,
   ScopeProposal,
 } from "../agent/context-builder";
+import {
+  scanReactCodebaseToLibrary,
+  type CodeConnectScanReport,
+  type ScannedSourceFile,
+} from "../agent/code-connect-scanner";
 import type { DesignEpisode } from "../agent/project-memory";
 import type { GeneratedLibraryPlaybook } from "../agent/library-intelligence";
 import type { Transaction } from "../agent/provider";
+import type { RouteTier, RoutingPreference } from "../agent/model-routing";
+import type { PartialDesignSnapshot } from "../agent/streaming-parser";
+import {
+  IMAGE_PROVIDER_PRESETS as IMAGE_BACKEND_PRESETS,
+  type ImageEditInput,
+  type ImageGenerationInput,
+  type ImagePipelineResult,
+  type ImageProviderId,
+} from "../agent/image-providers";
 
 import {
   detectProviderFromKey,
@@ -63,6 +80,20 @@ export type {
   VisualCritiqueResult,
   CompileDiagnostic,
 };
+export type {
+  DesignDirectionSpec,
+  PartialDesignSnapshot,
+  RouteTier,
+  RoutingPreference,
+  ImageProviderId,
+  ImageGenerationInput,
+  ImageEditInput,
+  ImagePipelineResult,
+  PinContextItem,
+  PinContextPayload,
+  CodeConnectScanReport,
+  ScannedSourceFile,
+};
 export type { ProviderRegion } from "../agent/provider-registry";
 export type { StructuredOutputMode } from "../agent/capabilities";
 export type { SkillCompatibilityLevel } from "../agent/skills";
@@ -100,6 +131,9 @@ export interface MaskedProviderProfile {
   capabilities: ModelCapabilities;
   modelOverrides?: Record<string, ModelCapabilityOverrides>;
   activeModelOverrides?: ModelCapabilityOverrides;
+  routingPreference?: RoutingPreference;
+  fastModel?: string;
+  flagshipModel?: string;
   source: "saved" | "env";
   updatedAt: string;
 }
@@ -109,6 +143,42 @@ export interface AgentStatusResponse {
   activeProfileId: string | null;
   activeProfile: MaskedProviderProfile | null;
   profiles: MaskedProviderProfile[];
+}
+
+export const IMAGE_CONFIGURED_HINT_KEY = "forma.image.configured-hint";
+
+export function hasConfiguredImageHint(): boolean {
+  try {
+    return (
+      typeof localStorage !== "undefined" &&
+      localStorage.getItem(IMAGE_CONFIGURED_HINT_KEY) === "1"
+    );
+  } catch {
+    return false;
+  }
+}
+
+export function syncConfiguredImageHint(configured: boolean): void {
+  try {
+    if (typeof localStorage !== "undefined") {
+      if (configured) localStorage.setItem(IMAGE_CONFIGURED_HINT_KEY, "1");
+      else localStorage.removeItem(IMAGE_CONFIGURED_HINT_KEY);
+    }
+    if (typeof window !== "undefined") {
+      window.dispatchEvent(
+        new CustomEvent("forma:image-config-changed", {
+          detail: { configured },
+        }),
+      );
+    }
+  } catch {
+    // Storage can be unavailable in private or restricted contexts.
+  }
+}
+
+export function openImageConfigModal(): void {
+  if (typeof window === "undefined") return;
+  window.dispatchEvent(new CustomEvent("forma:open-image-config"));
 }
 
 export const AGENT_CONFIGURED_HINT_KEY = "forma.agent.configured-hint";
@@ -176,6 +246,9 @@ export interface UpdateProviderProfileRequest {
   label?: string;
   baseUrl?: string;
   apiKey?: string;
+  routingPreference?: RoutingPreference;
+  fastModel?: string | null;
+  flagshipModel?: string | null;
 }
 
 export interface AgentMention {
@@ -213,6 +286,10 @@ export interface AgentChatRequest {
   mentions?: AgentMention[];
   attachments?: AgentAttachment[];
   viewportCenter?: { x: number; y: number };
+  routingPreference?: RoutingPreference;
+  explorationCount?: number;
+  designDirection?: DesignDirectionSpec;
+  pinContext?: PinContextPayload;
 }
 
 export interface AgentChatProgress {
@@ -247,6 +324,12 @@ export interface AgentChatResult {
   modelUsed: string;
   providerId: string;
   providerName: string;
+  routeInfo?: {
+    tier: RouteTier;
+    modelUsed: string;
+    reason: string;
+    fastPath: boolean;
+  };
   capabilities?: ModelCapabilities;
 }
 
@@ -770,6 +853,215 @@ export function deleteSkill(id: string, signal?: AbortSignal) {
   );
 }
 
+export interface MaskedImageProviderProfileView {
+  id: string;
+  providerId: ImageProviderId | string;
+  providerName: string;
+  label?: string;
+  maskedKey: string;
+  baseUrl: string;
+  model: string;
+  cutoutUrl?: string;
+  updatedAt?: string;
+}
+
+export interface ImageProvidersStatusResponse {
+  configured: boolean;
+  activeProfileId: string | null;
+  activeProfile: MaskedImageProviderProfileView | null;
+  profiles: MaskedImageProviderProfileView[];
+}
+
+export interface SaveImageProviderPayload {
+  providerId: ImageProviderId;
+  label?: string;
+  baseUrl: string;
+  apiKey?: string;
+  model: string;
+  cutoutUrl?: string;
+}
+
+interface RawImageProfile {
+  id: string;
+  providerId: ImageProviderId | string;
+  name?: string;
+  providerName?: string;
+  label?: string;
+  maskedKey: string;
+  baseUrl: string;
+  model: string;
+  cutoutUrl?: string;
+  updatedAt?: string;
+}
+
+function normalizeImageProfile(
+  raw: RawImageProfile,
+): MaskedImageProviderProfileView {
+  const presetName =
+    raw.providerId in IMAGE_BACKEND_PRESETS
+      ? IMAGE_BACKEND_PRESETS[raw.providerId as ImageProviderId].name
+      : raw.providerId;
+  const providerName = raw.providerName || presetName;
+  const label =
+    raw.label || (raw.name && raw.name !== presetName ? raw.name : undefined);
+  return {
+    id: raw.id,
+    providerId: raw.providerId,
+    providerName,
+    ...(label ? { label } : {}),
+    maskedKey: raw.maskedKey ?? "",
+    baseUrl: raw.baseUrl,
+    model: raw.model,
+    ...(raw.cutoutUrl ? { cutoutUrl: raw.cutoutUrl } : {}),
+    ...(raw.updatedAt ? { updatedAt: raw.updatedAt } : {}),
+  };
+}
+
+function normalizeImageProvidersStatus(raw: {
+  configured?: boolean;
+  activeProfileId?: string | null;
+  activeProfile?: RawImageProfile | null;
+  profiles?: RawImageProfile[];
+}): ImageProvidersStatusResponse {
+  const profiles = Array.isArray(raw.profiles)
+    ? raw.profiles.map(normalizeImageProfile)
+    : [];
+  const activeProfile = raw.activeProfile
+    ? normalizeImageProfile(raw.activeProfile)
+    : (profiles[0] ?? null);
+  const configured = Boolean(raw.configured && activeProfile);
+  syncConfiguredImageHint(configured);
+  return {
+    configured,
+    activeProfileId: raw.activeProfileId ?? activeProfile?.id ?? null,
+    activeProfile,
+    profiles,
+  };
+}
+
+export async function fetchImageProviders(
+  signal?: AbortSignal,
+): Promise<ImageProvidersStatusResponse> {
+  const raw = await requestAgentJson<{
+    configured?: boolean;
+    activeProfileId?: string | null;
+    activeProfile?: RawImageProfile | null;
+    profiles?: RawImageProfile[];
+  }>("image-providers", "GET", signal);
+  return normalizeImageProvidersStatus(raw);
+}
+
+export async function saveImageProvider(
+  input: SaveImageProviderPayload,
+  signal?: AbortSignal,
+): Promise<ImageProvidersStatusResponse> {
+  const raw = await requestAgentJson<{
+    configured?: boolean;
+    activeProfileId?: string | null;
+    activeProfile?: RawImageProfile | null;
+    profiles?: RawImageProfile[];
+  }>("image-providers", "POST", signal, {
+    providerId: input.providerId,
+    ...(input.label?.trim() ? { name: input.label.trim() } : {}),
+    baseUrl: input.baseUrl,
+    model: input.model,
+    apiKey: input.apiKey ?? "",
+    ...(input.cutoutUrl?.trim() ? { cutoutUrl: input.cutoutUrl.trim() } : {}),
+  });
+  return normalizeImageProvidersStatus(raw);
+}
+
+export async function activateImageProvider(
+  id: string,
+  signal?: AbortSignal,
+): Promise<ImageProvidersStatusResponse> {
+  const raw = await requestAgentJson<{
+    configured?: boolean;
+    activeProfileId?: string | null;
+    activeProfile?: RawImageProfile | null;
+    profiles?: RawImageProfile[];
+  }>(`image-providers/${encodeURIComponent(id)}/activate`, "POST", signal, {});
+  return normalizeImageProvidersStatus(raw);
+}
+
+export function testImageProvider(id: string, signal?: AbortSignal) {
+  return requestAgentJson<{ ok: boolean; note?: string }>(
+    `image-providers/${encodeURIComponent(id)}/test`,
+    "POST",
+    signal,
+    {},
+  );
+}
+
+export async function deleteImageProvider(
+  id: string,
+  signal?: AbortSignal,
+): Promise<ImageProvidersStatusResponse> {
+  const raw = await requestAgentJson<{
+    configured?: boolean;
+    activeProfileId?: string | null;
+    activeProfile?: RawImageProfile | null;
+    profiles?: RawImageProfile[];
+  }>(`image-providers/${encodeURIComponent(id)}`, "DELETE", signal);
+  return normalizeImageProvidersStatus(raw);
+}
+
+export function generateImageStudio(
+  input: ImageGenerationInput,
+  signal?: AbortSignal,
+) {
+  return requestAgentJson<ImagePipelineResult>(
+    "images/generate",
+    "POST",
+    signal,
+    input,
+  );
+}
+
+export function editImageStudio(input: ImageEditInput, signal?: AbortSignal) {
+  return requestAgentJson<ImagePipelineResult>(
+    "images/edit",
+    "POST",
+    signal,
+    input,
+  );
+}
+
+export interface CodeConnectScanResult {
+  library: ComponentLibrary;
+  report: CodeConnectScanReport;
+}
+
+export function scanCodeConnectRepo(
+  input: {
+    repoPath: string;
+    importPrefix?: string;
+    libraryName?: string;
+    existingLibrary?: ComponentLibrary;
+  },
+  signal?: AbortSignal,
+) {
+  return requestAgentJson<CodeConnectScanResult>(
+    "code-connect/scan",
+    "POST",
+    signal,
+    input,
+  );
+}
+
+export function scanCodeConnectBrowserFiles(input: {
+  files: ScannedSourceFile[];
+  importPrefix?: string;
+  libraryName?: string;
+  existingLibrary?: ComponentLibrary;
+}): CodeConnectScanResult {
+  return scanReactCodebaseToLibrary(input.files, {
+    importPrefix: input.importPrefix,
+    libraryName: input.libraryName,
+    existingLibrary: input.existingLibrary,
+  });
+}
+
 function parseSseBlock(block: string): { event: string; data: string } | null {
   const trimmed = block.trim();
   if (!trimmed) return null;
@@ -795,6 +1087,7 @@ export async function streamAgentChat(
   payload: AgentChatRequest,
   onProgress?: (progress: AgentChatProgress) => void,
   signal?: AbortSignal,
+  onPartial?: (snapshot: PartialDesignSnapshot) => void,
 ): Promise<AgentChatResult> {
   const endpoint =
     payload.executor === "local-codex"
@@ -853,6 +1146,8 @@ export async function streamAgentChat(
           detail: typeof p.detail === "string" ? p.detail : undefined,
         });
       }
+    } else if (parsed.event === "partial") {
+      onPartial?.(body as PartialDesignSnapshot);
     } else if (parsed.event === "result") {
       finalResult = body as AgentChatResult;
     } else if (parsed.event === "error") {

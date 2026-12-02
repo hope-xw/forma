@@ -150,6 +150,40 @@ const checks = {
       .waitFor();
     assert.equal(await home.count(), 0);
   },
+  async "agent-wave-ab"(page, doc, files) {
+    assert.ok(
+      files["src/code-connect.json"],
+      "Expected src/code-connect.json in exported React ZIP",
+    );
+    const codeConnect = JSON.parse(
+      new TextDecoder().decode(files["src/code-connect.json"]),
+    );
+    const values = Object.values(codeConnect);
+    assert.ok(
+      values.some(
+        (entry) =>
+          entry.importPath === "@acme/ui" ||
+          /Badge|ActionCard/.test(String(entry.componentName)),
+      ),
+      "Expected Code Connect mapping metadata in src/code-connect.json",
+    );
+    const nodes =
+      doc.format === "forma/design-parts"
+        ? doc.records.filter((r) => r.kind === "page").flatMap((r) => r.nodes)
+        : doc.nodes;
+    const listBoard = nodes.find(
+      (n) => n.parentId === null && n.name === "列表屏",
+    );
+    assert.ok(listBoard, "Expected 列表屏 root artboard in exported document");
+    await page.goto(
+      new URL("#screen=" + encodeURIComponent(listBoard.id), page.url()).href,
+    );
+    await page.getByText("精品咖啡豆精选", { exact: true }).waitFor();
+    await page.getByText("查看详情", { exact: true }).click();
+    await page.getByText("耶加雪菲详情页", { exact: true }).waitFor();
+    await page.getByText("返回列表", { exact: true }).click();
+    await page.getByText("精品咖啡豆精选", { exact: true }).waitFor();
+  },
   async "color-profile"(page, doc) {
     assert.equal(doc.colorProfile, "display-p3");
     const el = page.locator(

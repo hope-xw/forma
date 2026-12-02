@@ -44,6 +44,37 @@ export const libraryAiGuideSchema = z.object({
 });
 export type LibraryAiGuide = z.infer<typeof libraryAiGuideSchema>;
 
+export const codeConnectPropSchema = z.object({
+  propName: z.string().min(1).max(120),
+  kind: z.enum(["variant", "text", "visible", "boolean", "enum", "slot"]),
+  values: z.array(z.string().max(120)).max(64).optional(),
+  defaultValue: z.union([z.string().max(400), z.boolean()]).optional(),
+});
+export const codeConnectSchema = z.object({
+  framework: z.literal("react").default("react"),
+  sourcePath: z.string().min(1).max(512),
+  importPath: z.string().min(1).max(512),
+  exportName: z.string().min(1).max(120),
+  storyTitle: z.string().max(200).optional(),
+  propsMap: z
+    .record(z.string().min(1).max(120), codeConnectPropSchema)
+    .default({}),
+  variantBindings: z
+    .record(
+      z.string().min(1).max(120),
+      z.record(
+        z.string().max(120),
+        z.union([z.string().max(400), z.boolean()]),
+      ),
+    )
+    .optional(),
+  snippetTemplate: z.string().max(4000).optional(),
+  syncedAt: z.string().max(64).optional(),
+  sourceHash: z.string().max(128).optional(),
+});
+export type CodeConnectSpec = z.infer<typeof codeConnectSchema>;
+export type CodeConnectPropSpec = z.infer<typeof codeConnectPropSchema>;
+
 export const exposedProperty = z.object({
   id,
   name: z.string().trim().min(1).max(100),
@@ -76,6 +107,7 @@ export const librarySchema = z.object({
         id,
         name: z.string().min(1).max(200),
         category: z.string().min(1).max(200),
+        codeConnect: codeConnectSchema.optional(),
         assetTier: assetTierSchema.optional(),
         aiHints: componentAiHintsSchema.optional(),
         exposed: z.array(exposedProperty).max(100).optional(),

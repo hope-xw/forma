@@ -559,11 +559,36 @@ function InspectorPanel({
   const [moreOpen, setMoreOpen] = useState(false);
   const [blurOpen, setBlurOpen] = useState(false);
   const [typeDetailsOpen, setTypeDetailsOpen] = useState(false);
+  const [aiStudioNodeId, setAiStudioNodeId] = useState<string | null>(null);
   const typeBtnRef = useRef<HTMLButtonElement>(null);
   const activeTool = tool ?? e.tool;
   const nodes = e.selected.map((n) => resolveNode(e.doc, n)),
     node = nodes[0];
+  const aiStudioOpen = Boolean(node && aiStudioNodeId === node.id);
   const anyLocked = previewBlocked || nodes.some((n) => isLocked(e.doc, n.id));
+  const aiImageTrigger =
+    nodes.length === 1 && node && node.type !== "vector" ? (
+      <button
+        type="button"
+        className={`icon-btn icon-btn-sm ${aiStudioOpen ? "active" : ""}`}
+        disabled={
+          previewBlocked ||
+          anyLocked ||
+          Boolean(instanceAncestor(e.doc, node.id))
+        }
+        aria-label="AI 生图到当前图层"
+        aria-pressed={aiStudioOpen}
+        title="AI 生图"
+        data-tip="AI 生图"
+        data-tip-desc="使用已连接的生图插件生成图片并填充到当前图层"
+        data-tip-side="left"
+        onClick={() =>
+          setAiStudioNodeId((cur) => (cur === node.id ? null : node.id))
+        }
+      >
+        <Sparkles size={13} />
+      </button>
+    ) : null;
   useLayoutEffect(() => {
     setRatio(false);
     setTypeDetailsOpen(false);
@@ -2917,7 +2942,10 @@ function InspectorPanel({
                     )}
                     <StyleBinding editor={e} kind="paint" placement="header" />
                     {colorProperty === "fill" && node.type !== "vector" && (
-                      <ImageFillTrigger editor={e} node={node} />
+                      <>
+                        <ImageFillTrigger editor={e} node={node} />
+                        {aiImageTrigger}
+                      </>
                     )}
                   </>
                 }
@@ -2931,7 +2959,10 @@ function InspectorPanel({
                   )}
                   <StyleBinding editor={e} kind="paint" placement="header" />
                   {colorProperty === "fill" && nodes.length === 1 && (
-                    <ImageFillTrigger editor={e} node={node} />
+                    <>
+                      <ImageFillTrigger editor={e} node={node} />
+                      {aiImageTrigger}
+                    </>
                   )}
                 </div>
               </div>
@@ -2944,7 +2975,12 @@ function InspectorPanel({
             {colorProperty === "fill" &&
               nodes.length === 1 &&
               node.type !== "vector" && (
-                <ImageInspector editor={e} node={node} hideWhenEmpty />
+                <ImageInspector
+                  editor={e}
+                  node={node}
+                  hideWhenEmpty
+                  forceShowStudio={aiStudioOpen}
+                />
               )}
           </section>
           {nodes.length === 1 && node.type === "vector" && node.vector && (

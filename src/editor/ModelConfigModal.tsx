@@ -15,11 +15,15 @@ import {
   inferModelCapabilities,
 } from "../agent/capabilities";
 import { useModalDialog } from "./useModalDialog";
+import { ImageProviderConfigTab } from "./ImageProviderConfigTab";
 import {
   FALLBACK_PROVIDERS,
+  activateImageProvider,
+  deleteImageProvider,
   deleteProviderProfile,
   detectProvider,
   fetchAgentStatus,
+  fetchImageProviders,
   fetchProviders,
   formatCapabilitySourceLabel,
   formatContextWindow,
@@ -28,16 +32,21 @@ import {
   guessProviderFromKey,
   providerBadgeStyle,
   refreshProviderProfile,
+  saveImageProvider,
   saveProviderProfile,
   syncConfiguredAgentHint,
+  syncConfiguredImageHint,
+  testImageProvider,
   updateProviderProfile,
   type AgentStatusResponse,
   type DetectProviderResponse,
   type DiscoveredModel,
+  type ImageProvidersStatusResponse,
   type MaskedProviderProfile,
   type ModelCapabilities,
   type ModelCapabilityOverrides,
   type ProviderPresetPublic,
+  type RoutingPreference,
 } from "./agent-client";
 import "./agent-ui.css";
 
@@ -46,6 +55,7 @@ export interface ModelConfigModalProps {
   onClose(): void;
   status: AgentStatusResponse | null;
   onStatusChange(status: AgentStatusResponse): void;
+  initialTab?: "connect" | "profiles" | "images";
 }
 
 function ProviderBadge({ id }: { id: string }) {
@@ -703,6 +713,120 @@ function ProfileCard({
       </div>
       <CapabilityPills capabilities={capabilities} />
       {editable && (
+        <div
+          aria-label="模型分级路由"
+          style={{
+            display: "flex",
+            flexWrap: "wrap",
+            gap: 8,
+            alignItems: "flex-end",
+            paddingTop: 6,
+            borderTop: "1px solid var(--border-subtle)",
+          }}
+        >
+          <label
+            style={{
+              display: "flex",
+              flexDirection: "column",
+              gap: 3,
+              flex: "1 1 130px",
+              minWidth: 0,
+              fontSize: 10.5,
+              color: "var(--text-secondary)",
+            }}
+          >
+            <span>模型分级路由</span>
+            <select
+              aria-label={
+                "模型分级路由 " + (profile.label || profile.providerName)
+              }
+              data-tip="模型分级路由"
+              data-tip-desc="按任务复杂度自动选择极速或旗舰模型，或固定路由偏好"
+              data-tip-side="top"
+              value={profile.routingPreference ?? "auto"}
+              style={{ height: 26, fontSize: 11, width: "100%" }}
+              onChange={(e) =>
+                patch({
+                  routingPreference: e.target.value as RoutingPreference,
+                })
+              }
+            >
+              <option value="auto">智能分级（推荐）</option>
+              <option value="fast">优先极速模型</option>
+              <option value="flagship">优先旗舰模型</option>
+            </select>
+          </label>
+          <label
+            style={{
+              display: "flex",
+              flexDirection: "column",
+              gap: 3,
+              flex: "1 1 120px",
+              minWidth: 0,
+              fontSize: 10.5,
+              color: "var(--text-secondary)",
+            }}
+          >
+            <span>极速模型</span>
+            <select
+              aria-label={"极速模型 " + (profile.label || profile.providerName)}
+              data-tip="极速模型"
+              data-tip-desc="轻量改字、调色等快速任务优先使用的模型"
+              data-tip-side="top"
+              value={profile.fastModel ?? ""}
+              style={{ height: 26, fontSize: 11, width: "100%" }}
+              onChange={(e) => patch({ fastModel: e.target.value || null })}
+            >
+              <option value="">自动选择</option>
+              {profile.fastModel &&
+                !profile.models.some((m) => m.id === profile.fastModel) && (
+                  <option value={profile.fastModel}>{profile.fastModel}</option>
+                )}
+              {profile.models.map((m) => (
+                <option key={m.id} value={m.id}>
+                  {m.label || m.id}
+                </option>
+              ))}
+            </select>
+          </label>
+          <label
+            style={{
+              display: "flex",
+              flexDirection: "column",
+              gap: 3,
+              flex: "1 1 120px",
+              minWidth: 0,
+              fontSize: 10.5,
+              color: "var(--text-secondary)",
+            }}
+          >
+            <span>旗舰模型</span>
+            <select
+              aria-label={"旗舰模型 " + (profile.label || profile.providerName)}
+              data-tip="旗舰模型"
+              data-tip-desc="整屏生成与复杂设计推理优先使用的旗舰模型"
+              data-tip-side="top"
+              value={profile.flagshipModel ?? ""}
+              style={{ height: 26, fontSize: 11, width: "100%" }}
+              onChange={(e) => patch({ flagshipModel: e.target.value || null })}
+            >
+              <option value="">自动选择</option>
+              {profile.flagshipModel &&
+                !profile.models.some((m) => m.id === profile.flagshipModel) && (
+                  <option value={profile.flagshipModel}>
+                    {profile.flagshipModel}
+                  </option>
+                )}
+              {profile.models.map((m) => (
+                <option key={m.id} value={m.id}>
+                  {m.label || m.id}
+                </option>
+              ))}
+            </select>
+          </label>
+        </div>
+      )}
+      {editable && (
         <details className="agent-advanced-details">
           <summary>
             <ChevronRight size={13} />
@@ -739,13 +863,19 @@ function ModelDialog({
   status,
   onClose,
   onStatusChange,
+  initialTab,
 }: Omit<ModelConfigModalProps, "open">) {
   const dialog = useModalDialog(true, onClose);
-  const [tab, setTab] = useState<"connect" | "profiles">("connect");
+  const [tab, setTab] = useState<"connect" | "profiles" | "images">(
+    initialTab ?? "connect",
+  );
   const [providers, setProviders] = useState(FALLBACK_PROVIDERS);
   const [selectedId, setSelectedId] = useState(
     status?.activeProfile?.providerId ?? "",
   );
+  const [imgStatus, setImgStatus] =
+    useState<ImageProvidersStatusResponse | null>(null);
+  const imgLoadedRef = useRef(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   const [notice, setNotice] = useState("");
@@ -756,6 +886,10 @@ function ModelDialog({
     syncConfiguredAgentHint(Boolean(next.configured && next.activeProfile));
     onStatusChange(next);
   };
+
+  useEffect(() => {
+    if (initialTab) setTab(initialTab);
+  }, [initialTab]);
 
   useEffect(() => {
     const controller = new AbortController();
@@ -785,6 +919,28 @@ function ModelDialog({
     };
   }, []);
 
+  useEffect(() => {
+    if (tab !== "images" || imgLoadedRef.current) return;
+    const controller = new AbortController();
+    void fetchImageProviders(controller.signal)
+      .then((next) => {
+        if (controller.signal.aborted) return;
+        imgLoadedRef.current = true;
+        setImgStatus(next);
+        syncConfiguredImageHint(next.configured);
+      })
+      .catch((err) => {
+        if (!controller.signal.aborted) {
+          setError(
+            err instanceof Error ? err.message : "读取生图配置失败，请重试",
+          );
+        }
+      });
+    return () => {
+      controller.abort();
+    };
+  }, [tab]);
+
   const run: RunAction = async (action) => {
     if (pending.current) return;
     initialRead.current?.abort();
@@ -804,6 +960,15 @@ function ModelDialog({
     }
   };
   const profiles = status?.profiles ?? [];
+  const applyImageStatus = (
+    next: ImageProvidersStatusResponse,
+    statusNotice: string,
+  ) => {
+    imgLoadedRef.current = true;
+    setImgStatus(next);
+    syncConfiguredImageHint(next.configured);
+    setNotice(statusNotice);
+  };
   return (
     <div
       className="agent-config-backdrop"
@@ -831,23 +996,41 @@ function ModelDialog({
             role="tablist"
             aria-label="模型配置视图"
           >
-            {(["connect", "profiles"] as const).map((t) => (
-              <button
-                key={t}
-                type="button"
-                role="tab"
-                aria-selected={tab === t}
-                disabled={busy}
-                className={tab === t ? "active" : ""}
-                onClick={() => {
-                  setTab(t);
-                  setError("");
-                  setNotice("");
-                }}
-              >
-                {t === "connect" ? "连接供应商" : "已保存连接"}
-              </button>
-            ))}
+            {(["connect", "profiles", "images"] as const).map((t) => {
+              const label =
+                t === "connect"
+                  ? "连接供应商"
+                  : t === "profiles"
+                    ? "已保存连接"
+                    : "图像生成";
+              const tipDesc =
+                t === "connect"
+                  ? "连接新的文本与视觉大模型供应商"
+                  : t === "profiles"
+                    ? "管理已保存连接、默认模型与分级路由"
+                    : "配置 BYOK 云端生图插件与本机 ComfyUI 服务";
+              return (
+                <button
+                  key={t}
+                  type="button"
+                  role="tab"
+                  aria-selected={tab === t}
+                  aria-label={label}
+                  data-tip={label}
+                  data-tip-desc={tipDesc}
+                  data-tip-side="bottom"
+                  disabled={busy}
+                  className={tab === t ? "active" : ""}
+                  onClick={() => {
+                    setTab(t);
+                    setError("");
+                    setNotice("");
+                  }}
+                >
+                  {label}
+                </button>
+              );
+            })}
           </div>
           <button
             type="button"
@@ -862,12 +1045,12 @@ function ModelDialog({
             <X size={15} />
           </button>
         </div>
-        {error && (
+        {tab !== "images" && error && (
           <p className="agent-config-error agent-dialog-feedback" role="alert">
             {error}
           </p>
         )}
-        {notice && (
+        {tab !== "images" && notice && (
           <p className="agent-dialog-feedback" role="status">
             {notice}
           </p>
@@ -887,7 +1070,7 @@ function ModelDialog({
               onClose();
             }}
           />
-        ) : (
+        ) : tab === "profiles" ? (
           <div className="agent-config-body">
             <div className="agent-section-label">
               <span>本机模型连接 · {profiles.length}</span>
@@ -934,6 +1117,60 @@ function ModelDialog({
                 }}
               />
             ))}
+          </div>
+        ) : (
+          <div className="agent-config-body">
+            <ImageProviderConfigTab
+              profiles={imgStatus?.profiles ?? []}
+              activeProfileId={imgStatus?.activeProfileId ?? null}
+              busy={busy}
+              error={error || undefined}
+              notice={notice || undefined}
+              onSave={(input) =>
+                run(async (signal) => {
+                  const next = await saveImageProvider(input, signal);
+                  if (!signal.aborted) {
+                    applyImageStatus(next, "生图服务配置已保存");
+                  }
+                })
+              }
+              onActivate={(profileId) =>
+                run(async (signal) => {
+                  const next = await activateImageProvider(profileId, signal);
+                  if (!signal.aborted) {
+                    applyImageStatus(next, "已切换当前生图服务");
+                  }
+                })
+              }
+              onTest={(profileId) =>
+                run(async (signal) => {
+                  const res = await testImageProvider(profileId, signal);
+                  if (!signal.aborted) {
+                    if (!res.ok) {
+                      setError(res.note || "生图连接测试未通过");
+                    } else {
+                      setNotice(res.note || "生图服务连接测试通过");
+                    }
+                  }
+                })
+              }
+              onDelete={(profileId) =>
+                run(async (signal) => {
+                  const next = await deleteImageProvider(profileId, signal);
+                  if (!signal.aborted) {
+                    applyImageStatus(next, "已删除生图连接");
+                  }
+                })
+              }
+              onRefresh={() =>
+                run(async (signal) => {
+                  const next = await fetchImageProviders(signal);
+                  if (!signal.aborted) {
+                    applyImageStatus(next, "生图连接列表已刷新");
+                  }
+                })
+              }
+            />
           </div>
         )}
       </div>

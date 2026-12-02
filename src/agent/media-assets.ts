@@ -1083,7 +1083,23 @@ function embeddedBitmap(data: string, name: string) {
   return bitmap(bytes, name);
 }
 
+export type ImageGeneratorCallback = (
+  req: {
+    prompt: string;
+    width?: number;
+    height?: number;
+    aspectRatio?: string;
+  },
+  options: { signal?: AbortSignal },
+) => Promise<{
+  assetId: string;
+  asset: ImageAsset;
+  engine: string;
+  note?: string;
+} | null>;
+
 type HtmlOptions = NetworkOptions & {
+  imageGenerator?: ImageGeneratorCallback;
   maxImages?: number;
   registry?: MediaAssetRegistry;
 };
@@ -1104,7 +1120,22 @@ export async function resolveMediaAssetsForHtml(
     url: string,
     query: string,
     name: string,
+    prompt: string,
   ): Promise<Localized> {
+    if (prompt) {
+      const result = await options.imageGenerator?.(
+        { prompt },
+        { signal: options.signal },
+      );
+      options.signal?.throwIfAborted();
+      if (result) return { ...result, source: "cache" };
+      query ||= prompt;
+    }
+    if (url.startsWith("forma-asset:")) {
+      const assetId = url.slice(12),
+        asset = options.registry?.get(assetId);
+      if (asset) return { assetId, asset, source: "cache" };
+    }
     if (query)
       url =
         (await searchStockImages(query, { ...options, limit: 1 }))[0]?.url ??
@@ -1128,13 +1159,13 @@ export async function resolveMediaAssetsForHtml(
   }
 
   // resolvedCount counts image placements, including procedural replacements. Excess placements are stripped.
-  function placement(url: string, query = "", name = "") {
+  function placement(url: string, query = "", name = "", prompt = "") {
     if (resolvedCount >= maximum) return;
     resolvedCount++;
-    const key = JSON.stringify([query, query ? "" : url]);
+    const key = JSON.stringify([prompt, query, query ? "" : url]);
     let job = pending.get(key);
     if (!job) {
-      job = locate(url, query, name);
+      job = locate(url, query, name, prompt);
       pending.set(key, job);
     }
     return job.then((result) => {
@@ -1237,16 +1268,24 @@ export async function resolveMediaAssetsForHtml(
       mediaKey = "src";
     else if (svg) mediaKey = attrs.has("href") ? "href" : "xlink:href";
     else if (lower === "video") mediaKey = "poster";
-    const src = get(mediaKey).trim() || firstSrcsetUrl;
+    const marker = image ? get("data-forma-asset-id") : "";
+    const src =
+      (marker && options.registry?.get(marker)
+        ? "forma-asset:" + marker
+        : "") ||
+      get(mediaKey).trim() ||
+      firstSrcsetUrl;
+    const prompt = image ? get("data-image-prompt").trim() : "";
     const query = image ? get("data-stock-query").trim() : "";
     if (image) {
       remove("data-stock-query");
+      remove("data-image-prompt");
       remove("data-forma-asset-id");
     }
     if (svg && mediaKey === "href") remove("xlink:href");
-    if ((src || query) && !(svg && src?.startsWith("#"))) {
+    if ((src || query || prompt) && !(svg && src?.startsWith("#"))) {
       remove(mediaKey);
-      const result = await placement(src, query, get("alt"));
+      const result = await placement(src, query, get("alt"), prompt);
       if (result) {
         put(mediaKey, result.asset.data);
         if (image) put("data-forma-asset-id", result.assetId);

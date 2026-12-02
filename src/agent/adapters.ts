@@ -18,6 +18,8 @@ export interface AdapterToolCall {
   arguments: string;
 }
 
+type ToolDeltaListener = (index: number, call: AdapterToolCall) => void;
+
 export interface AdapterMessage {
   role: "system" | "user" | "assistant" | "tool";
   toolCalls?: AdapterToolCall[];
@@ -76,6 +78,7 @@ export interface UnifiedModelAdapter {
     request: AdapterRequest,
     onDelta: (delta: string) => void,
     signal: AbortSignal,
+    onToolDelta?: ToolDeltaListener,
   ): Promise<AdapterResponse>;
 }
 
@@ -360,6 +363,7 @@ class ResponseBuffer {
   constructor(
     readonly mode: StructuredOutputMode,
     readonly onDelta?: (piece: string) => void,
+    readonly onToolDelta?: ToolDeltaListener,
   ) {}
 
   count(piece: string) {
@@ -414,14 +418,16 @@ abstract class HttpModelAdapter implements UnifiedModelAdapter {
     request: AdapterRequest,
     onDelta: (delta: string) => void,
     signal: AbortSignal,
+    onToolDelta?: ToolDeltaListener,
   ) {
-    return this.send(request, signal, onDelta);
+    return this.send(request, signal, onDelta, onToolDelta);
   }
 
   private async send(
     request: AdapterRequest,
     signal: AbortSignal,
     onDelta?: (delta: string) => void,
+    onToolDelta?: ToolDeltaListener,
   ) {
     const native = Boolean(request.tools?.length);
     const execute = async (mode: StructuredOutputMode) => {
@@ -433,7 +439,10 @@ abstract class HttpModelAdapter implements UnifiedModelAdapter {
         body: JSON.stringify(this.buildBody(request, mode, stream)),
       });
       if (!response.ok) throw new AdapterHttpError(response.status);
-      const decoder = this.decoder(new ResponseBuffer(mode, onDelta), native);
+      const decoder = this.decoder(
+        new ResponseBuffer(mode, onDelta, onToolDelta),
+        native,
+      );
       if (
         !onDelta ||
         !response.body ||
@@ -594,6 +603,8 @@ export class OpenAICompatibleAdapter extends HttpModelAdapter {
         call.name += delta.function?.name ?? "";
         call.arguments += delta.function?.arguments ?? "";
         buffer.calls.set(index, call);
+        if (delta.function?.name || delta.function?.arguments)
+          buffer.onToolDelta?.(index, { ...call });
       }
     };
     return {
@@ -831,10 +842,15 @@ export class AnthropicAdapter extends HttpModelAdapter {
         const input = JSON.stringify(b.input ?? {});
         buffer.count(input + (b.name ?? "") + (b.id ?? ""));
         initialInputs.set(index, input);
-        buffer.calls.set(index, {
+        const call = {
           id: b.id ?? "",
           name: b.name ?? "",
           arguments: "",
+        };
+        buffer.calls.set(index, call);
+        buffer.onToolDelta?.(index, {
+          ...call,
+          arguments: input === "{}" ? "" : input,
         });
       }
     };
@@ -868,8 +884,10 @@ export class AnthropicAdapter extends HttpModelAdapter {
         if (piece !== undefined) {
           buffer.count(piece);
           const call = buffer.calls.get(index);
-          if (call) call.arguments += piece;
-          else if (!native) {
+          if (call) {
+            call.arguments += piece;
+            if (piece) buffer.onToolDelta?.(index, { ...call });
+          } else if (!native) {
             legacyJson += piece;
             buffer.onDelta?.(piece);
           }
@@ -1064,11 +1082,14 @@ export class GeminiAdapter extends HttpModelAdapter {
         if (call) {
           const args = JSON.stringify(call.args ?? {});
           buffer.count(args + call.name);
-          buffer.calls.set(buffer.calls.size, {
+          const index = buffer.calls.size;
+          const snapshot = {
             id: call.id || crypto.randomUUID(),
             name: call.name,
             arguments: args,
-          });
+          };
+          buffer.calls.set(index, snapshot);
+          buffer.onToolDelta?.(index, { ...snapshot });
         }
       }
     };

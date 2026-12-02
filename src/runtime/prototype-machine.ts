@@ -76,6 +76,33 @@ export function startFlow(program: Program, start: string): Session {
     resetCount: 0,
   };
 }
+function inputControlTargets(program: Program, variable: string): string[] {
+  const targets: string[] = [];
+  const ids = new Set([
+    ...Object.keys(program.rules),
+    ...Object.keys(program.multiRules ?? {}),
+  ]);
+  for (const id of ids) {
+    for (const rule of rulesFor(program, id)) {
+      if (
+        rule.condition ||
+        rule.requiresOnline ||
+        (rule.trigger ?? "click") !== "click"
+      )
+        continue;
+      if (
+        rule.actions?.some(
+          (action) => action.kind === "input" && action.variable === variable,
+        )
+      ) {
+        targets.push(id);
+        break;
+      }
+    }
+  }
+  return targets;
+}
+
 export function act(
   program: Program,
   previous: Session,
@@ -135,6 +162,12 @@ export function act(
               : input;
         next.changes = { ...next.changes, [action.variable]: value };
         next.variables = { ...next.variables, [action.variable]: value };
+        const boundControls = inputControlTargets(program, action.variable);
+        if (boundControls.length) {
+          const controls = { ...next.controls };
+          for (const targetId of boundControls) controls[targetId] = value;
+          next.controls = controls;
+        }
         break;
       }
     }

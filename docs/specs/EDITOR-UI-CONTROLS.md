@@ -1,8 +1,8 @@
 # 编辑器功能入口、图标按钮与悬停提示规格
 
-- **最近更新**：2026-11-30
+- **最近更新**：2026-12-02
 - **状态**：已实施并验收
-- **核心实现**：[TooltipHost.tsx](../../src/editor/TooltipHost.tsx)、[ui3-theme.css](../../src/editor/ui3-theme.css)、[canvas-feel.css](../../src/editor/canvas-feel.css)、[Inspector.tsx](../../src/editor/Inspector.tsx)、[Canvas.tsx](../../src/editor/Canvas.tsx)及各编辑器区域组件
+- **核心实现**：[TooltipHost.tsx](../../src/editor/TooltipHost.tsx)、[ui3-theme.css](../../src/editor/ui3-theme.css)、[canvas-feel.css](../../src/editor/canvas-feel.css)、[agent-wave-a.css](../../src/editor/agent-wave-a.css)、[agent-wave-b.css](../../src/editor/agent-wave-b.css)、[Inspector.tsx](../../src/editor/Inspector.tsx)、[Canvas.tsx](../../src/editor/Canvas.tsx)及各编辑器区域组件
 - **关联验收**：[编辑器验收记录](../EDITOR-ACCEPTANCE.md)
 
 文件菜单的「从 React 工程回写设计稿…」打开源码 ZIP 选择器。接受外部提案期间禁用。预览有冲突时禁用应用，未映射代码显示来源并保留「仅应用已识别改动」选项。[回写协议](REACT-PROJECT-UPDATES.md)
@@ -352,3 +352,21 @@
 - **视口自适应弹层引擎（[useAnchoredPopover.ts](../../src/editor/useAnchoredPopover.ts)）**：右侧属性面板全部 5 类弹层（颜色选择器 `ColorField`、变量绑定 `VariablePicker`、样式绑定 `StylePicker`、组件插槽替换 `SlotSwapPicker`、高级字体设置 `type-details-popover`）统一接入真实 DOM 尺寸测量 + `ResizeObserver` + 窗口 `resize` / 面板滚动重算，严格保持至少 `12px` 视口边距、底部空间不足自动上移/翻转、按落点 `top` 动态设置 `maxHeight` 内部滚动、有界拖拽零死区，以及切换 Tab/文档会话失活收口与计算可见性安全的键盘焦点恢复。
 - **标准 Forma UI3 顶部轻提示（[ToastHost.tsx](../../src/editor/ToastHost.tsx)）**：废弃旧版右下角全框红边 `.toast`，统一为锚定于当前活跃画布容器顶部居中（`top: 12px`）的 UI3 胶囊浮层，动态避让已展开弹层、底部浮动工具栏、左右面板与小地图；使用 `--bg-elevated` / `--border-subtle` / `--shadow-popover` 与语义图标/柔和色条区分 `info` / `success` / `warning` / `error`，支持最多 4 条队列与 `info`/`success` 4.5s 自动收起（悬停或键盘聚焦暂停计时），11 处懒加载占位独立使用 `.panel-loading-pill` 不再混用轻提示样式。
 - **右栏全量控件交互与无障碍规范**：所有右栏写操作在存在外部 AI 提案预览时统一保护不误清提案；多选不同表单控件编辑可访问名称时逐节点保留原有 `control` 类型；输入草稿统一支持 IME 组合态保护、`Escape` 取消不误提交与越界回滚；`TooltipHost` 自动关联 `aria-describedby`；多 Tab 编辑器为左右栏分配每页签唯一 DOM ID，确保 `PanelDivider` 拖宽与键盘调宽严格作用于当前活跃标签页。
+
+## AI 输入区的设计助手来源
+
+侧栏和画布快捷输入均提供「设计助手来源」。选择「本机 Codex」时，空选区生成新流程，单选图层修改选区，多选时禁用发送。「查看改动」可展开逐项前后值，采纳和丢弃沿用现有操作栏。[交互与字段规格](AGENT-PROVIDER-AND-CANVAS-CHAT.md#本机-codex-选区改稿0200)
+
+## 0.22.0 Forma AI Wave A + Wave B 交互控件与入口台账
+
+全部新增样式均位于 `@layer panels`（[agent-wave-a.css](../../src/editor/agent-wave-a.css)、[agent-wave-b.css](../../src/editor/agent-wave-b.css)，`0` 新增 `!important`），图标按钮均提供 `aria-label` 与标准 `data-tip` / `TooltipHost` 提示：
+
+| 区域 | 控件 / 入口 | 无障碍名称与行为规格 |
+| --- | --- | --- |
+| 顶栏右侧操作区 | 动态视觉风格滑块 | `aria-label="动态视觉风格"`，展开可拖拽视口自适应浮层 [StyleSlidersPopover.tsx](../../src/editor/StyleSlidersPopover.tsx)（`role="dialog", aria-label="动态视觉风格滑块"`），含「留白密度」「圆角曲率」「色彩饱和度」「主色倾向」4 滑块、4 排版风格单选、「重置风格滑块」与「应用当前视觉风格」，重置后自动回焦弹层并响应全局 `Escape` 关闭。 |
+| 顶栏右侧 / AI 输入栏 / 右键菜单 | 截图或草图逆向重构 | `aria-label="截图或草图逆向重构"`，打开 [SketchReconstructModal.tsx](../../src/editor/SketchReconstructModal.tsx)（`role="dialog"` 标题 `截图 / 草图智能重构为组件`），支持拖拽/粘贴/选图/位图右键预载、选择目标组件库与严格度（`role="radio"`），未配视觉模型时展示明确提示与配置入口。 |
+| AI 左侧栏 | `DESIGN.md` 美术指导卡 / 3 方案开关 / 路由策略 / 试玩活原型 | 可折叠 [DesignDirectionCard.tsx](../../src/editor/DesignDirectionCard.tsx)（`展开/收起 DESIGN.md 美术指导`、`编辑 DESIGN.md 美术指导`、`应用美术指导到文档`）；输入栏底部「3方案」（`aria-label="3方案并排探索"`，选区非空时自动重置禁用）与「模型路由策略」下拉（默认「遵循配置」）；采纳含原型交互的提案后显示「点击试玩活原型」（`aria-label="点击试玩活原型"`）直达 [PreviewDialog.tsx](../../src/editor/PreviewDialog.tsx)。 |
+| 画布顶部悬浮区 | 多方案并排探索控制条 | 采纳 3 方案提案后显示 [ExplorationBar.tsx](../../src/editor/ExplorationBar.tsx)（`role="region", aria-label="多方案并排探索控制条"`），含 `role="tab"` 的 `方案 A/B/C` 切换（自适应弹性收缩不裁切）及「采用选中方案」「全部保留方案」「取消探索方案」。 |
+| 底部浮动工具栏 / 画布右键菜单 | Touch Edit 图钉局改 | 工具栏 `aria-label="Touch Edit 图钉局改"`（`aria-pressed`）开启 [CanvasPinOverlay.tsx](../../src/editor/CanvasPinOverlay.tsx)（`data-testid="canvas-pin-overlay"`），支持点击钉图钉或拖出选区框、顶部汇总条「统一发起AI修改 / 清空 / 退出图钉模式」、锚定批改气泡（`1000` 字计数、`发起局改`、`Escape` 逐级收起）且输入框不挂悬停提示以免遮挡提交按钮。 |
+| 右栏填充 / 模型设置 | AI 图像工作室 & 生图插件页 | 填充标题行 `aria-label="AI 生图到当前图层"` 展开 [ImageStudioSection.tsx](../../src/editor/ImageStudioSection.tsx)（`AI 生图`、`换背景`、`去背抠图`、`配置生图服务`），无云端生图配置时「去背抠图」仍离线可用；[ModelConfigModal.tsx](../../src/editor/ModelConfigModal.tsx) 新增「图像生成」标签页（[ImageProviderConfigTab.tsx](../../src/editor/ImageProviderConfigTab.tsx)）。 |
+| 组件库管理 / 开发模式 | Code Connect 代码同步与源码映射 | [LibraryManagerModal.tsx](../../src/editor/LibraryManagerModal.tsx)「本文件与自定义」页提供 `aria-label="打开 Code Connect 代码同步"` 唤起 [CodeConnectModal.tsx](../../src/editor/CodeConnectModal.tsx)；[DevModePanel.tsx](../../src/editor/DevModePanel.tsx) 为带 `codeConnect` 的组件实例渲染 `<section aria-label="Code Connect 源码映射">`，展示具名/默认 `import`、源码路径、Props 映射及一键复制调用示例。 |

@@ -1,7 +1,7 @@
 # Forma AI 组件库智能理解、混合装配与三维设计记忆规格
 
-- **最近更新日期**：2026-11-26
-- **状态**：已实施并验收（Stage 1 & Stage 2；Stage 3 `用户×组件库`交叉偏好为规划项）
+- **最近更新日期**：2026-12-02
+- **状态**：已实施并验收（Stage 1 & Stage 2 + Wave B Code-to-Forma 开源 Code Connect；Stage 3 `用户×组件库`交叉偏好为规划项）
 - **关联源码**：
   - 资产分层与校验：[library-schema.ts](../../src/domain/library-schema.ts)、[library-packaging.ts](../../src/domain/library-packaging.ts)、[library-promotion.ts](../../src/domain/library-promotion.ts)
   - 离线组件库智能与项目记忆引擎：[library-intelligence.ts](../../src/agent/library-intelligence.ts)、[project-memory.ts](../../src/agent/project-memory.ts)
@@ -71,6 +71,11 @@
 ### 4.3 衍生模块一键回流沉淀至组件库
 - **多入口触达**：画布右键菜单、左侧资源面板工具条与 Forma AI 应用后操作栏统一提供「沉淀为组件库模块…」弹窗（[PromoteModuleModal.tsx](../../src/editor/PromoteModuleModal.tsx)），纯本地离线可用。
 - **只读官方库保护与原子同步**：严禁改写四大官方内置组件库；支持一键沉淀至当前项目的专属衍生库（`proj-lib-<projectId>`，自动创建或追加）或已有自定义组件库；自动推断 `assetTier`、归并所引用的变量/样式/字体/图片依赖、递增修订号、**增量刷新目标库 `aiGuide` 说明书（严格保留 `<!-- forma:custom-notes -->` 手写备注）**，并通过带紧凑提交回执的 CAS 事务同步至 `forma-workspace-libraries-v1`（v2 独立 `fences` 仓）以跨文件复用；可选原地替换为受保护原生组件实例且支持单步 `⌘Z` 撤销。
+
+### 4.4 Code-to-Forma 开源 Code Connect 双向同步（`v0.22.0`）
+- **数据结构与向后兼容**：[library-schema.ts](../../src/domain/library-schema.ts) 为 `LibraryComponent` 新增可选 `codeConnect`（`sourcePath`、`importPath`、`exportName`、`defaultExport`、`propsMap`、`snippetTemplate`、`storybookId`），历史组件库零迁移成本。
+- **零外部编译依赖扫描器（[code-connect-scanner.ts](../../src/agent/code-connect-scanner.ts) + [code-connect.ts](../../server/code-connect.ts)）**：静态解析 React `.tsx/.jsx/.ts` 组件、Props 接口与字符串联合变体、Tailwind 视觉类、Storybook `.stories.*` 预设以及 CSS `:root` / Design Tokens JSON，直接生成带完整 `codeConnect` 映射与自动 `aiGuide` 的 `ComponentLibrary`；增量重扫严格保留稳定组件 ID、既有自定义组件、未重扫局部组件及团队手写 `<!-- forma:custom-notes -->` 备注。
+- **双模式安全扫描与全链路消费**：支持本机仓库路径扫描（`POST /api/agent/code-connect/scan`，强制绝对路径校验、符号链接防逃逸、大小写不敏感与 `(dev, ino)` 敏感目录拦截、`15,000` 条目遍历上限与 `512 KiB/文件` / `12 MiB` 预算，错误提示不泄露宿主路径）与浏览器文件直传（[CodeConnectModal.tsx](../../src/editor/CodeConnectModal.tsx)）；入库后自动在 [LibraryManagerModal.tsx](../../src/editor/LibraryManagerModal.tsx) 标注 `Code Connect` 徽标、在 [DevModePanel.tsx](../../src/editor/DevModePanel.tsx) 展示「Code Connect 源码映射」与精准具名/默认 `import` 片段复制、在 React 工程导出时同步生成 `src/code-connect.json`（已纳入 [project-revision.ts](../../src/infrastructure/project-revision.ts) 清单校验）及组件文件头映射注释。
 
 ---
 

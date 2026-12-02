@@ -3,6 +3,7 @@ import { createPortal } from "react-dom";
 import {
   Archive,
   ArrowLeft,
+  Code2,
   FileInput,
   Layers,
   Library,
@@ -47,7 +48,13 @@ import {
 } from "../infrastructure/subscribed-libraries";
 import { download } from "../infrastructure/storage";
 import { AssetPreview } from "./AssetPreview";
+import { CodeConnectModal } from "./CodeConnectModal";
 import { PublishLibrary } from "./PublishLibrary";
+import {
+  scanCodeConnectBrowserFiles,
+  scanCodeConnectRepo,
+  type CodeConnectScanResult,
+} from "./agent-client";
 import { useModalDialog } from "./useModalDialog";
 import type { EditorController } from "./useEditor";
 
@@ -606,11 +613,17 @@ function CustomLibraries({
   );
   const [includeImported, setIncludeImported] = useState(false);
   const [publishing, setPublishing] = useState("");
+  const [codeConnectOpen, setCodeConnectOpen] = useState(false);
+  const [codeConnectBusy, setCodeConnectBusy] = useState(false);
+  const [codeConnectError, setCodeConnectError] = useState("");
+  const [codeConnectResult, setCodeConnectResult] =
+    useState<CodeConnectScanResult | null>(null);
   const json = useRef<HTMLInputElement>(null),
     design = useRef<HTMLInputElement>(null);
   const worker = useRef<Worker | null>(null);
   const life = useRef(new AbortController());
   const refreshVersion = useRef(0);
+  const scanRequestIdRef = useRef(0);
   async function refresh() {
     const version = ++refreshVersion.current;
     const next = await listWorkspaceLibraries();
@@ -717,6 +730,78 @@ function CustomLibraries({
       notify({ message: "已移除「" + lib.name + "」" });
     });
   }
+  async function runCodeConnectScan(
+    existingLibraryId: string | undefined,
+    task: (
+      existingLibrary: ComponentLibrary | undefined,
+    ) => CodeConnectScanResult | Promise<CodeConnectScanResult>,
+  ) {
+    const requestId = ++scanRequestIdRef.current;
+    setCodeConnectBusy(true);
+    setCodeConnectError("");
+    setCodeConnectResult(null);
+    try {
+      const existingLibrary = existingLibraryId
+        ? (e.historyRef?.current?.present?.libraries ?? e.doc.libraries)?.[
+            existingLibraryId
+          ]
+        : undefined;
+      const next = await task(existingLibrary);
+      if (
+        !life.current.signal.aborted &&
+        scanRequestIdRef.current === requestId
+      ) {
+        setCodeConnectResult(next);
+      }
+    } catch (err) {
+      if (
+        !life.current.signal.aborted &&
+        scanRequestIdRef.current === requestId
+      ) {
+        setCodeConnectError(errorText(err));
+      }
+    } finally {
+      if (
+        !life.current.signal.aborted &&
+        scanRequestIdRef.current === requestId
+      ) {
+        setCodeConnectBusy(false);
+      }
+    }
+  }
+
+  function handleScanRepo(input: {
+    repoPath: string;
+    importPrefix?: string;
+    libraryName?: string;
+    existingLibraryId?: string;
+  }) {
+    return runCodeConnectScan(input.existingLibraryId, (existingLibrary) =>
+      scanCodeConnectRepo({
+        repoPath: input.repoPath,
+        importPrefix: input.importPrefix,
+        libraryName: input.libraryName,
+        existingLibrary,
+      }),
+    );
+  }
+
+  function handleScanFiles(input: {
+    files: Array<{ path: string; content: string }>;
+    importPrefix?: string;
+    libraryName?: string;
+    existingLibraryId?: string;
+  }) {
+    return runCodeConnectScan(input.existingLibraryId, (existingLibrary) =>
+      scanCodeConnectBrowserFiles({
+        files: input.files,
+        importPrefix: input.importPrefix,
+        libraryName: input.libraryName,
+        existingLibrary,
+      }),
+    );
+  }
+
   const installed = Object.values(e.doc.libraries ?? {});
   return (
     <>
@@ -773,6 +858,26 @@ function CustomLibraries({
           />
         </div>
         <div className="library-quick-card">
+          <Code2 size={17} />
+          <h3>从前端代码同步 (Code Connect)</h3>
+          <p>
+            扫描 React / Tailwind / Storybook 仓库，生成原生组件与代码映射。
+          </p>
+          <button
+            type="button"
+            aria-label="打开 Code Connect 代码同步"
+            data-tip="Code Connect 代码同步"
+            data-tip-desc="双向扫描本地前端组件库代码，生成带 Code Connect 映射的 Forma 组件库"
+            data-tip-side="top"
+            onClick={() => {
+              setCodeConnectError("");
+              setCodeConnectOpen(true);
+            }}
+          >
+            打开代码同步
+          </button>
+        </div>
+        <div className="library-quick-card">
           <Archive size={17} />
           <h3>打包当前文档主组件</h3>
           <input
@@ -823,7 +928,10 @@ function CustomLibraries({
             local = lib.components.some(
               (c) => c.master?.documentId === e.doc.id,
             ),
-            used = counts[lib.id] ?? 0;
+            used = counts[lib.id] ?? 0,
+            codeConnectCount = lib.components.filter((c) =>
+              Boolean(c.codeConnect),
+            ).length;
           return (
             <div key={lib.id} className="library-record">
               <div className="library-record-line">
@@ -832,6 +940,14 @@ function CustomLibraries({
                   <span className="platform-pill">
                     {builtin ? "官方内置" : local ? "本地主组件" : "外部导入"}
                   </span>
+                  {codeConnectCount > 0 && (
+                    <>
+                      {" "}
+                      <span className="platform-pill">
+                        Code Connect · {codeConnectCount}
+                      </span>
+                    </>
+                  )}
                   <small>
                     r{lib.revision} · {lib.components.length} 组件 · 画布已用{" "}
                     {used} 实例
@@ -910,50 +1026,95 @@ function CustomLibraries({
         {!records.length && (
           <p>从文件导入或打包主组件后，可在这里跨文件复用。</p>
         )}
-        {records.map((r) => (
-          <div className="library-record library-record-line" key={r.id}>
-            <div>
-              <strong>{r.name}</strong>{" "}
-              <span className="platform-pill">
-                {sourceLabels[r.sourceKind]}
-              </span>
-              <small>
-                {r.componentCount} 组件 · {r.variantCount} 变体
-              </small>
+        {records.map((r) => {
+          const ccCount = r.library.components.filter((c) =>
+            Boolean(c.codeConnect),
+          ).length;
+          return (
+            <div className="library-record library-record-line" key={r.id}>
+              <div>
+                <strong>{r.name}</strong>{" "}
+                <span className="platform-pill">
+                  {sourceLabels[r.sourceKind]}
+                </span>
+                {ccCount > 0 && (
+                  <>
+                    {" "}
+                    <span className="platform-pill">
+                      Code Connect · {ccCount}
+                    </span>
+                  </>
+                )}
+                <small>
+                  {r.componentCount} 组件 · {r.variantCount} 变体
+                </small>
+              </div>
+              <div className="manager-actions">
+                <button
+                  onClick={() =>
+                    void run(async () => {
+                      await loadFonts(r.library.fonts);
+                      if (!life.current.signal.aborted) {
+                        onImportLibrary(r.library);
+                        notify({ message: "已启用「" + r.name + "」" });
+                      }
+                    })
+                  }
+                >
+                  启用到当前文件
+                </button>
+                <button onClick={() => downloadLibrary(r.library)}>
+                  导出 JSON
+                </button>
+                <button
+                  onClick={() =>
+                    void run(async () => {
+                      await deleteWorkspaceLibrary(r.id);
+                      await refresh();
+                      if (!life.current.signal.aborted)
+                        notify({ message: "已从工作区删除「" + r.name + "」" });
+                    })
+                  }
+                >
+                  删除
+                </button>
+              </div>
             </div>
-            <div className="manager-actions">
-              <button
-                onClick={() =>
-                  void run(async () => {
-                    await loadFonts(r.library.fonts);
-                    if (!life.current.signal.aborted) {
-                      onImportLibrary(r.library);
-                      notify({ message: "已启用「" + r.name + "」" });
-                    }
-                  })
-                }
-              >
-                启用到当前文件
-              </button>
-              <button onClick={() => downloadLibrary(r.library)}>
-                导出 JSON
-              </button>
-              <button
-                onClick={() =>
-                  void run(async () => {
-                    await deleteWorkspaceLibrary(r.id);
-                    await refresh();
-                    if (!life.current.signal.aborted)
-                      notify({ message: "已从工作区删除「" + r.name + "」" });
-                  })
-                }
-              >
-                删除
-              </button>
-            </div>
-          </div>
-        ))}
+          );
+        })}
       </section>
+      <CodeConnectModal
+        open={codeConnectOpen}
+        existingLibraries={installed}
+        busy={codeConnectBusy}
+        error={codeConnectError}
+        result={codeConnectResult}
+        onScanRepoPath={handleScanRepo}
+        onScanFiles={handleScanFiles}
+        onInstallLibrary={(lib) => {
+          void run(async () => {
+            await loadFonts(lib.fonts);
+            if (life.current.signal.aborted) return;
+            onImportLibrary(lib);
+            let workspaceSuffix = "";
+            try {
+              await saveWorkspaceLibrary(lib, "json");
+              await refresh();
+            } catch (persistErr) {
+              if (typeof indexedDB !== "undefined") {
+                workspaceSuffix = `（工作区保存失败：${errorText(persistErr)}）`;
+              }
+            }
+            if (!life.current.signal.aborted) {
+              setCodeConnectOpen(false);
+              notify({
+                message: `已同步 Code Connect 组件库「${lib.name}」 · ${lib.components.length} 组件${workspaceSuffix}`,
+              });
+            }
+          });
+        }}
+        onClose={() => setCodeConnectOpen(false)}
+      />
     </>
   );
 }

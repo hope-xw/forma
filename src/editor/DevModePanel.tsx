@@ -81,6 +81,31 @@ const DEV_STATUS_OPTIONS: { value: DevStatus; label: string }[] = [
   { value: "completed", label: "Completed" },
 ];
 
+function toPascalIdentifier(name: string, fallback = "Component"): string {
+  const words = name
+    .replace(/[^a-zA-Z0-9_$]+/g, " ")
+    .trim()
+    .split(/\s+/)
+    .filter(Boolean);
+  if (words.length === 0) return fallback;
+  const pascal = words
+    .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
+    .join("");
+  return /^[a-zA-Z_$]/.test(pascal) ? pascal : `${fallback}${pascal}`;
+}
+
+function formatCodeConnectImport(
+  exportName: string,
+  importPath: string,
+  componentName: string,
+): string {
+  if (exportName === "default") {
+    const ident = toPascalIdentifier(componentName, "Component");
+    return `import ${ident} from "${importPath}";`;
+  }
+  return `import { ${exportName} } from "${importPath}";`;
+}
+
 function fmtVal(px: number, unit: DevUnit): string {
   if (px === 0) return "0";
   if (unit === "rem") {
@@ -143,6 +168,23 @@ export function DevModePanel({
       return null;
     }
   }, [document, primaryNode, unit]);
+
+  const codeConnectInfo = useMemo(() => {
+    const ref = primaryNode?.instance;
+    if (!ref) return null;
+    const lib = document.libraries?.[ref.libraryId];
+    const component = lib?.components.find((c) => c.id === ref.componentId);
+    if (!component?.codeConnect) return null;
+    return {
+      componentName: component.name,
+      codeConnect: component.codeConnect,
+      importStatement: formatCodeConnectImport(
+        component.codeConnect.exportName,
+        component.codeConnect.importPath,
+        component.name,
+      ),
+    };
+  }, [document.libraries, primaryNode]);
 
   const readyItems = useMemo(() => {
     const items = document.nodes.filter(
@@ -597,6 +639,162 @@ export function DevModePanel({
               </div>
             )}
           </section>
+
+          {/* Code Connect Source Mapping */}
+          {codeConnectInfo && (
+            <section className="fp-section" aria-label="Code Connect 源码映射">
+              <div className="section-title">
+                <span className="fp-section-heading">
+                  Code Connect 源码映射
+                </span>
+                <span className="fp-dev-layout-tag">
+                  {codeConnectInfo.codeConnect.framework === "react"
+                    ? "React"
+                    : codeConnectInfo.codeConnect.framework}
+                </span>
+              </div>
+              <div className="fp-token-table">
+                <div className="fp-token-row">
+                  <div className="fp-token-row-head">
+                    <span className="fp-token-prop">Import</span>
+                    <span className="fp-token-name truncate">
+                      {codeConnectInfo.componentName}
+                    </span>
+                  </div>
+                  <div className="fp-token-syntax-row">
+                    <code
+                      className="truncate"
+                      title={codeConnectInfo.importStatement}
+                    >
+                      {codeConnectInfo.importStatement}
+                    </code>
+                    <button
+                      type="button"
+                      className="icon-btn icon-btn-sm"
+                      aria-label="复制 Code Connect Import 语句"
+                      title="复制 Import 语句"
+                      data-tip={
+                        copiedKey === "cc:import"
+                          ? "已复制"
+                          : "复制 Import 语句"
+                      }
+                      data-tip-desc="复制该组件的 React Import 语句"
+                      data-tip-side="left"
+                      onClick={() =>
+                        void handleCopy(
+                          "cc:import",
+                          codeConnectInfo.importStatement,
+                        )
+                      }
+                    >
+                      {copiedKey === "cc:import" ? (
+                        <Check size={12} />
+                      ) : (
+                        <Copy size={12} />
+                      )}
+                    </button>
+                  </div>
+                </div>
+
+                <div className="fp-token-row">
+                  <div className="fp-token-row-head">
+                    <span className="fp-token-prop">源码</span>
+                    <span
+                      className="fp-token-name truncate"
+                      title={codeConnectInfo.codeConnect.sourcePath}
+                    >
+                      {codeConnectInfo.codeConnect.sourcePath}
+                    </span>
+                  </div>
+                  {codeConnectInfo.codeConnect.storyTitle && (
+                    <div className="fp-token-row-head">
+                      <span className="fp-token-prop">Story</span>
+                      <span
+                        className="fp-token-name truncate"
+                        title={codeConnectInfo.codeConnect.storyTitle}
+                      >
+                        {codeConnectInfo.codeConnect.storyTitle}
+                      </span>
+                    </div>
+                  )}
+                </div>
+
+                {Object.values(codeConnectInfo.codeConnect.propsMap ?? {})
+                  .length > 0 && (
+                  <div className="fp-token-row">
+                    <div className="fp-token-row-head">
+                      <span className="fp-token-prop">Props 映射</span>
+                    </div>
+                    <div className="fp-annotation-chips">
+                      {Object.values(codeConnectInfo.codeConnect.propsMap).map(
+                        (prop) => (
+                          <span
+                            key={prop.propName}
+                            className="fp-prop-chip"
+                            title={
+                              prop.values?.length
+                                ? `${prop.propName} (${prop.kind}): ${prop.values.join(" | ")}`
+                                : `${prop.propName} (${prop.kind})`
+                            }
+                          >
+                            {prop.propName} · {prop.kind}
+                          </span>
+                        ),
+                      )}
+                    </div>
+                  </div>
+                )}
+
+                {codeConnectInfo.codeConnect.snippetTemplate && (
+                  <div className="fp-token-row">
+                    <div
+                      className="fp-code-tabs-bar"
+                      style={{ marginBottom: 4 }}
+                    >
+                      <span className="fp-token-prop">调用示例</span>
+                      <button
+                        type="button"
+                        className="icon-btn icon-btn-sm"
+                        aria-label="复制 Code Connect 调用示例"
+                        title="复制调用示例"
+                        data-tip={
+                          copiedKey === "cc:snippet" ? "已复制" : "复制调用示例"
+                        }
+                        data-tip-desc="复制该组件的 Code Connect JSX 调用示例"
+                        data-tip-side="left"
+                        onClick={() =>
+                          void handleCopy(
+                            "cc:snippet",
+                            codeConnectInfo.codeConnect.snippetTemplate!,
+                          )
+                        }
+                      >
+                        {copiedKey === "cc:snippet" ? (
+                          <Check size={12} />
+                        ) : (
+                          <Copy size={12} />
+                        )}
+                      </button>
+                    </div>
+                    <div className="fp-code-block">
+                      <pre>
+                        {codeConnectInfo.codeConnect.snippetTemplate
+                          .split("\n")
+                          .map((line, i) => (
+                            <div key={i} className="fp-code-line">
+                              <span className="fp-code-ln" aria-hidden="true">
+                                {i + 1}
+                              </span>
+                              <code>{line || " "}</code>
+                            </div>
+                          ))}
+                      </pre>
+                    </div>
+                  </div>
+                )}
+              </div>
+            </section>
+          )}
 
           {/* Code Snippets (CSS / Tailwind / React TSX) */}
           <section className="fp-section" aria-label="代码片段">

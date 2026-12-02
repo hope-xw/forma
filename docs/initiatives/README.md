@@ -35,6 +35,9 @@ docs/initiatives/<YYYY-MM-DD>-<slug>/
 
 | 课题目录 | 状态 | 启动日期 | 核心目标 | 关联长期规格 |
 | --- | --- | --- | --- | --- |
+| [2026-12-01-ai-agent-wave-ab](2026-12-01-ai-agent-wave-ab/PRD.md) | 已实施并验收（v0.22.0） | 2026-12-01 | Forma AI 设计 Agent 全面升级：流式渐进上画布与大小模型路由、多方案探索 + `DESIGN.md` + 动态视觉滑块、BYOK 生图/抠图插件、Prompt-to-Interactive-App 活原型、Code-to-Forma 开源 Code Connect 与画布 Pin/草图逆向重构 | [AGENT-GENERATION-V2.md](../specs/AGENT-GENERATION-V2.md) · [AGENT-PROVIDER-AND-CANVAS-CHAT.md](../specs/AGENT-PROVIDER-AND-CANVAS-CHAT.md) · [FORMA-AI-LIBRARY-AND-MEMORY.md](../specs/FORMA-AI-LIBRARY-AND-MEMORY.md) |
+| [2026-11-30-codex-order-flow](2026-11-30-codex-order-flow/PRD.md) | 已实施并验收 | 2026-11-30 | 生成订单流程并在手改后独立迭代浮层 | [AI 面板](../specs/AGENT-PROVIDER-AND-CANVAS-CHAT.md) |
+| [2026-11-30-local-codex-edits](2026-11-30-local-codex-edits/PRD.md) | 已实施并验收 | 2026-11-30 | 在现有 AI 输入区使用本机 Codex 修改选区、预览采纳并交付 React | [AI 面板](../specs/AGENT-PROVIDER-AND-CANVAS-CHAT.md) |
 | [2026-11-30-react-design-writeback](2026-11-30-react-design-writeback/PRD.md) | 已实施并验收 | 2026-11-30 | React 工程回写原设计稿、HTML 转层与双向保真验收 | [React 工程](../specs/REACT-PROJECT-UPDATES.md) |
 | [2026-11-24-ai-generation-v2](2026-11-24-ai-generation-v2/PRD.md) | 已实施并验收（Wave 1） | 2026-11-24 | 跨越 AI UI 生成代差：真实摄影配图（44 张核验精选 + 安全本地化）+ 369 枚本地 Lucide 矢量图标 + 现代材质解锁 + HTML/CSS-to-Forma 双引擎编译 + 多模态视觉自审闭环 | [AGENT-GENERATION-V2.md](../specs/AGENT-GENERATION-V2.md) · [AGENT-TOOLS-AND-SKILLS.md](../specs/AGENT-TOOLS-AND-SKILLS.md) |
 | [2026-11-25-assets-and-library-manager](2026-11-25-assets-and-library-manager/PRD.md) | 已实施并验收 | 2026-11-25 | 资源面板 UI3 一致性重构 + 组件库管理中心（官方 4 大体系 98 组件 / 686 变体 / 10 模板按文件启停、文档主组件打包、`.fig`/`.sketch` 离线提取建库、安全卸载与 AI 联动） | [COMPONENT-LIBRARY-MANAGEMENT.md](../specs/COMPONENT-LIBRARY-MANAGEMENT.md) · [EDITOR-UI-CONTROLS.md](../specs/EDITOR-UI-CONTROLS.md) |

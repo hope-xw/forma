@@ -594,6 +594,11 @@ async function forwardAgentRequest(request, pathname, search = "") {
     return Response.json({ error: "本机 Agent 服务未连接" }, { status: 503 });
   }
 }
+function isDistFile(root, filePath) {
+  const rel = path.relative(root, filePath);
+  return Boolean(rel) && !rel.startsWith("..") && !path.isAbsolute(rel);
+}
+
 function registerAppProtocol() {
   protocol.handle("forma", (request) => {
     const url = new URL(request.url);
@@ -611,25 +616,37 @@ function registerAppProtocol() {
       url.pathname === "/api/agent/local-codex/chat" ||
       url.pathname === "/api/a2a" ||
       url.pathname === "/.well-known/agent-card.json" ||
-      /^\/api\/agent\/(providers|status|detect|profiles(?:\/[^/]+(?:\/refresh)?)?|skills(?:\/[^/]+)?|chat|critique|library-playbook|generate|sessions(?:\/(?:proposal(?:\/ack)?|sync|tabs|render-preview|export-react|delegate-design|context|components|search-nodes|node-details|design-system|lint|tasks\/[^/]+\/(?:complete|reject)))?)$/.test(
+      /^\/api\/agent\/(providers|image-providers(?:\/[^/]+(?:\/(?:activate|test))?)?|images\/(?:generate|edit)|status|detect|profiles(?:\/[^/]+(?:\/refresh)?)?|skills(?:\/[^/]+)?|chat|critique|library-playbook|code-connect\/scan|generate|sessions(?:\/(?:proposal(?:\/ack)?|sync|tabs|render-preview|export-react|delegate-design|context|components|search-nodes|node-details|design-system|lint|tasks\/[^/]+\/(?:complete|reject)))?)$/.test(
         url.pathname,
       )
     )
       return forwardAgentRequest(request, url.pathname, url.search);
-    const rawPath = decodeURIComponent(url.pathname || "/");
-    const relPath = rawPath.replace(/^\/+/, "");
-    let filePath = path.resolve(DIST_DIR, relPath || "index.html");
-    if (!filePath.startsWith(DIST_DIR)) {
+    let relPath;
+    try {
+      relPath = decodeURIComponent(url.pathname).replace(/^\/+/, "");
+    } catch {
+      return new Response("Bad Request", { status: 400 });
+    }
+    const filePath = path.resolve(DIST_DIR, relPath || "index.html");
+    if (!isDistFile(DIST_DIR, filePath))
       return new Response("Forbidden", { status: 403 });
+    try {
+      const root = fs.realpathSync(DIST_DIR);
+      let asset = filePath;
+      if (!fs.existsSync(asset) || fs.statSync(asset).isDirectory())
+        asset = path.join(DIST_DIR, "index.html");
+      const realFile = fs.realpathSync(asset);
+      if (!isDistFile(root, realFile))
+        return new Response("Forbidden", { status: 403 });
+      const ext = path.extname(asset).toLowerCase();
+      return new Response(fs.readFileSync(realFile), {
+        headers: {
+          "Content-Type": MIME_TYPES[ext] || "application/octet-stream",
+        },
+      });
+    } catch {
+      return new Response("Not Found", { status: 404 });
     }
-    if (!fs.existsSync(filePath) || fs.statSync(filePath).isDirectory()) {
-      filePath = path.join(DIST_DIR, "index.html");
-    }
-    const ext = path.extname(filePath).toLowerCase();
-    const contentType = MIME_TYPES[ext] || "application/octet-stream";
-    return new Response(fs.readFileSync(filePath), {
-      headers: { "Content-Type": contentType },
-    });
   });
 }
 

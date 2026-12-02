@@ -41,6 +41,7 @@ import {
   Save,
   Settings2,
   ShieldCheck,
+  SlidersHorizontal,
   Sun,
   Moon,
   LayoutGrid,
@@ -55,6 +56,7 @@ import {
   PanelLeft,
   PanelRight,
   Play,
+  ScanLine,
   Shapes,
   Sparkles,
   Upload,
@@ -80,7 +82,7 @@ import {
   lazy,
   Suspense,
 } from "react";
-import type { Viewport } from "../domain/geometry";
+import { layoutBounds, type Viewport } from "../domain/geometry";
 import {
   downloadFormaFile,
   homeUrl,
@@ -104,7 +106,24 @@ import type { Transaction } from "../agent/provider";
 import type { ExternalBridgeSnapshot } from "./ExternalAgentSession";
 import type { PendingIntegrationProposal } from "./IntegrationsModal";
 import type { EditorFileOptions } from "./useDocument";
-import { type DesignComment, type DesignDocument } from "../domain/document";
+import {
+  type DesignComment,
+  type DesignDocument,
+  type DesignNode,
+} from "../domain/document";
+import {
+  createCanvasTouchPin,
+  removeCanvasPin,
+  updateCanvasPinPrompt,
+  validateCanvasPins,
+  type CanvasTouchPin,
+} from "../application/canvas-pins";
+import { buildVisionReconstructPrompt } from "../agent/vision-reconstruct";
+import {
+  SketchReconstructModal,
+  type SketchReconstructAttachment,
+  type SketchReconstructSubmitPayload,
+} from "./SketchReconstructModal";
 import {
   AgentPanel,
   archiveAppliedProposal,
@@ -125,7 +144,24 @@ import {
   fetchAgentStatus,
   hasConfiguredAgentHint,
   type AgentStatusResponse,
+  type GenerationMode,
+  type PinContextPayload,
+  type RoutingPreference,
 } from "./agent-client";
+import {
+  EXPLORATION_DIRECTIONS,
+  buildExplorationAdoptionOperations,
+} from "../agent/exploration";
+import {
+  DEFAULT_STYLE_SLIDER_VALUES,
+  captureStyleBaseline,
+  computeStyleSliderOperations,
+  type StyleSliderBaseline,
+  type StyleSliderValues,
+} from "../application/style-sliders";
+import { ancestors, instanceAncestor, isLocked } from "../domain/tree";
+import { type ExplorationDirectionItem } from "./ExplorationBar";
+import { StyleSlidersPopover } from "./StyleSlidersPopover";
 import { BatchExportModal } from "./ExportPanel";
 import { CommentsPanel } from "./CommentsOverlay";
 import type { CanvasViewOptions } from "./ViewOptionsMenu";
@@ -161,6 +197,11 @@ const UI_THEME_KEY = "forma.ui-theme";
 
 const MINIMAP_KEY = "forma.ui-minimap";
 let unsavedMinimap: boolean | undefined;
+function mimeFromDataUrl(dataUrl: string): string {
+  const match = /^data:([^;,]+)[;,]/i.exec(dataUrl);
+  return match?.[1]?.toLowerCase() ?? "image/png";
+}
+
 function readMinimapPreference() {
   if (unsavedMinimap !== undefined) return unsavedMinimap;
   try {
@@ -337,8 +378,27 @@ type FileChooserOrigin = {
   originActivationToken: number;
 };
 
+function findTopLevelRootIds(
+  doc: DesignDocument,
+  selectionIds: readonly string[],
+): string[] | undefined {
+  if (selectionIds.length === 0) return undefined;
+  const rootIds = new Set<string>();
+  for (const id of selectionIds) {
+    const chain = ancestors(doc, id);
+    const top = chain.at(-1)?.id ?? id;
+    if (doc.nodes.some((n) => n.id === top && n.parentId === null)) {
+      rootIds.add(top);
+    }
+  }
+  return rootIds.size > 0 ? [...rootIds] : undefined;
+}
+
 export function App(options: AppProps) {
   const tabActive = options.tabActive !== false;
+  const tabActiveRef = useRef(tabActive);
+  tabActiveRef.current = tabActive;
+  const streamingGenRef = useRef(0);
   const { activeWorkspaceTabId, onActiveAppChange } = options;
   useLayoutEffect(() => {
     if (!tabActive || !activeWorkspaceTabId || !onActiveAppChange) return;
@@ -675,6 +735,23 @@ export function App(options: AppProps) {
   const [commentsOpen, setCommentsOpen] = useState(false);
   const [activeCommentId, setActiveCommentId] = useState<string | null>(null);
   const [modelConfigOpen, setModelConfigOpen] = useState(false);
+  const [modelConfigInitialTab, setModelConfigInitialTab] = useState<
+    "connect" | "profiles" | "images"
+  >("connect");
+  const openModelConfig = useCallback(() => {
+    setModelConfigInitialTab("connect");
+    setModelConfigOpen(true);
+  }, []);
+  useEffect(() => {
+    if (!tabActive) return;
+    const onOpenImageConfig = () => {
+      setModelConfigInitialTab("images");
+      setModelConfigOpen(true);
+    };
+    window.addEventListener("forma:open-image-config", onOpenImageConfig);
+    return () =>
+      window.removeEventListener("forma:open-image-config", onOpenImageConfig);
+  }, [tabActive]);
   const [integrationsOpen, setIntegrationsOpen] = useState(false);
   const [integrationsMounted, setIntegrationsMounted] = useState(false);
   const [mcpSessionActive, setMcpSessionActive] = useState(false);
@@ -704,8 +781,52 @@ export function App(options: AppProps) {
     useState<PendingIntegrationProposal | null>(null);
   const [committingProposal, setCommittingProposal] = useState(false);
   const committingProposalRef = useRef(false);
-  const [externalChatRequest, setExternalChatRequest] =
-    useState<ExternalChatRequest | null>(null);
+  const [externalChatRequest, setExternalChatRequest] = useState<
+    | (ExternalChatRequest & {
+        routingPreference?: RoutingPreference;
+        explorationCount?: 1 | 3;
+        pinContext?: PinContextPayload;
+        targetLibraryId?: string;
+        generationMode?: GenerationMode;
+        forceGateway?: boolean;
+        onDispatched?: () => void;
+        onRejected?: (reason: string, message?: string) => void;
+      })
+    | null
+  >(null);
+  const [pinToolActive, setPinToolActive] = useState(false);
+  const [pins, setPins] = useState<CanvasTouchPin[]>([]);
+  const [activePinId, setActivePinId] = useState<string | null>(null);
+  const pendingPinBatchRef = useRef<{
+    requestId: number;
+    pins: CanvasTouchPin[];
+    activePinId: string | null;
+    docId: string;
+    pageId: string | undefined;
+  } | null>(null);
+  const pinErrorActiveRef = useRef(false);
+  const [sketchReconstructOpen, setSketchReconstructOpen] = useState(false);
+  const [
+    sketchReconstructInitialAttachment,
+    setSketchReconstructInitialAttachment,
+  ] = useState<SketchReconstructAttachment | null>(null);
+  const streamingPreviewDocRef = useRef<DesignDocument | null>(null);
+  const pendingProposalRef = useRef<PendingIntegrationProposal | null>(null);
+  pendingProposalRef.current = pendingProposal;
+  const styleSlidersBtnRef = useRef<HTMLButtonElement>(null);
+  const [styleSlidersOpen, setStyleSlidersOpen] = useState(false);
+  const [styleSliderValues, setStyleSliderValues] = useState<StyleSliderValues>(
+    () =>
+      editor.committed.designDirection?.styleTokens ?? {
+        ...DEFAULT_STYLE_SLIDER_VALUES,
+      },
+  );
+  const styleBaselineRef = useRef<StyleSliderBaseline | null>(null);
+  const stylePreviewDocRef = useRef<DesignDocument | null>(null);
+  const [explorationItems, setExplorationItems] = useState<
+    ExplorationDirectionItem[]
+  >([]);
+  const [activeExplorationRootId, setActiveExplorationRootId] = useState("");
   const appliedSeqRef = useRef(0);
   const [lastAppliedProposalEvent, setLastAppliedProposalEvent] =
     useState<AppliedProposalEvent | null>(null);
@@ -885,10 +1006,260 @@ export function App(options: AppProps) {
     setPendingProposal(null);
     setExternalChatRequest(null);
     setLastAppliedProposalEvent(null);
+    setPinToolActive(false);
+    setPins([]);
+    setActivePinId(null);
+    pendingPinBatchRef.current = null;
+    pinErrorActiveRef.current = false;
+    setSketchReconstructOpen(false);
+    setSketchReconstructInitialAttachment(null);
     return () => {
       memoryRead.current++;
     };
   }, [doc.id, currentFileKey, currentDocumentEpoch, editingFailedDocument]);
+  useEffect(() => {
+    setPinToolActive(false);
+    setPins([]);
+    setActivePinId(null);
+    pendingPinBatchRef.current = null;
+  }, [doc.id, doc.activePage]);
+  useEffect(() => {
+    if (!tabActive) {
+      setPinToolActive(false);
+      setPins([]);
+      setActivePinId(null);
+      pendingPinBatchRef.current = null;
+    }
+  }, [tabActive]);
+  const clearPinErrorIfActive = useCallback(() => {
+    if (pinErrorActiveRef.current) {
+      pinErrorActiveRef.current = false;
+      editor.setError("");
+    }
+  }, [editor]);
+  const openSketchReconstructModal = useCallback(
+    (node?: DesignNode) => {
+      const asset = node?.image?.assetId
+        ? editor.committed.images?.[node.image.assetId]
+        : undefined;
+      setSketchReconstructInitialAttachment(
+        asset
+          ? {
+              name: asset.name,
+              mimeType: mimeFromDataUrl(asset.data),
+              dataUrl: asset.data,
+            }
+          : null,
+      );
+      setSketchReconstructOpen(true);
+    },
+    [editor.committed.images],
+  );
+  const handleAddPin = useCallback(
+    (input: {
+      canvasX: number;
+      canvasY: number;
+      region?: { x: number; y: number; width: number; height: number };
+    }) => {
+      clearPinErrorIfActive();
+      const nextPin = createCanvasTouchPin(editor.committed, pins, input);
+      setPins((prev) => [...prev, nextPin]);
+      setActivePinId(nextPin.id);
+    },
+    [clearPinErrorIfActive, editor.committed, pins],
+  );
+  const handleDropPinAtNode = useCallback(
+    (node: DesignNode) => {
+      clearPinErrorIfActive();
+      const rect = layoutBounds(editor.committed).get(node.id);
+      const cx = rect
+        ? rect.x + rect.width / 2
+        : node.style.x + node.style.width / 2;
+      const cy = rect
+        ? rect.y + rect.height / 2
+        : node.style.y + node.style.height / 2;
+      const nextPin = createCanvasTouchPin(editor.committed, pins, {
+        canvasX: cx,
+        canvasY: cy,
+        targetNodeId: node.id,
+        targetNodeName: node.name,
+      });
+      setPins((prev) => [...prev, nextPin]);
+      setActivePinId(nextPin.id);
+      setPinToolActive(true);
+    },
+    [clearPinErrorIfActive, editor.committed, pins],
+  );
+  const handleUpdatePinPrompt = useCallback(
+    (pinId: string, prompt: string) => {
+      clearPinErrorIfActive();
+      setPins((prev) => updateCanvasPinPrompt(prev, pinId, prompt));
+    },
+    [clearPinErrorIfActive],
+  );
+  const handleRemovePin = useCallback(
+    (pinId: string) => {
+      clearPinErrorIfActive();
+      setPins((prev) => removeCanvasPin(prev, pinId));
+      setActivePinId((cur) => (cur === pinId ? null : cur));
+    },
+    [clearPinErrorIfActive],
+  );
+  const handleClearPins = useCallback(() => {
+    clearPinErrorIfActive();
+    setPins([]);
+    setActivePinId(null);
+  }, [clearPinErrorIfActive]);
+  const handleSubmitPins = useCallback(
+    (submittedPins: readonly CanvasTouchPin[]) => {
+      if (submittedPins.length === 0) return;
+      const validation = validateCanvasPins(editor.committed, submittedPins);
+      if (!validation.valid || !validation.built) {
+        const msg = validation.error ?? "图钉批改参数无效，请检查后重试";
+        pinErrorActiveRef.current = true;
+        editor.setError(msg);
+        return;
+      }
+      if (!agentStatus?.configured) {
+        const msg = "请先连接并配置 AI 模型后再发起图钉局部批改";
+        pinErrorActiveRef.current = true;
+        editor.setError(msg);
+        setStatusToast(msg, "warning");
+        openModelConfig();
+        return;
+      }
+      clearPinErrorIfActive();
+      const built = validation.built;
+      const regionPin = submittedPins.find((p) => p.region);
+      const pinContext: PinContextPayload = {
+        pins: submittedPins
+          .filter((p) => p.targetNodeId)
+          .map((p) => ({
+            id: p.id.slice(0, 128),
+            x: p.canvasX,
+            y: p.canvasY,
+            targetNodeId: p.targetNodeId!.slice(0, 128),
+            targetName: (p.targetNodeName || "选中区域").slice(0, 200),
+            ...(p.prompt.trim() ? { note: p.prompt.trim() } : {}),
+          })),
+        targetNodeIds: built.targetNodeIds,
+        ...(regionPin?.region ? { regionBounds: regionPin.region } : {}),
+      };
+      if (built.targetNodeIds.length > 1) {
+        editor.setSelection(built.targetNodeIds);
+      } else if (built.primaryTargetId) {
+        editor.setSelection([built.primaryTargetId]);
+      }
+      setTab("agent");
+      if (compact) setCompactPanel("left");
+      else setLeftOpen(true);
+      chatSeqRef.current += 1;
+      const reqId = chatSeqRef.current;
+      const snapshotDocId = editor.committed.id;
+      const snapshotPageId = editor.committed.activePage;
+      pendingPinBatchRef.current = {
+        requestId: reqId,
+        pins: submittedPins.map((p) => ({ ...p })),
+        activePinId,
+        docId: snapshotDocId,
+        pageId: snapshotPageId,
+      };
+      setExternalChatRequest({
+        id: reqId,
+        pageId: editor.committed.activePage,
+        scopeProjectId: currentScopeId,
+        prompt: built.prompt,
+        mentions: [],
+        pinContext,
+        forceGateway: true,
+        onDispatched: () => {
+          if (pendingPinBatchRef.current?.requestId !== reqId) return;
+          pinErrorActiveRef.current = false;
+          setPins([]);
+          setActivePinId(null);
+          setPinToolActive(false);
+        },
+        onRejected: (reason, message) => {
+          const backup = pendingPinBatchRef.current;
+          if (
+            backup &&
+            backup.requestId === reqId &&
+            editor.committed.id === backup.docId &&
+            editor.committed.activePage === backup.pageId
+          ) {
+            setPins(backup.pins);
+            setActivePinId(backup.activePinId);
+            setPinToolActive(true);
+          }
+          if (pendingPinBatchRef.current?.requestId === reqId) {
+            pendingPinBatchRef.current = null;
+          }
+          const msg = message || "图钉局部批改请求未能发送，已保留原有图钉标注";
+          pinErrorActiveRef.current = true;
+          editor.setError(msg);
+          if (reason === "not-configured" || reason === "no-vision") {
+            openModelConfig();
+          }
+        },
+      });
+    },
+    [
+      activePinId,
+      agentStatus?.configured,
+      clearPinErrorIfActive,
+      compact,
+      currentScopeId,
+      editor,
+      openModelConfig,
+      setStatusToast,
+    ],
+  );
+  const handleSubmitSketchReconstruct = useCallback(
+    (payload: SketchReconstructSubmitPayload) => {
+      if (!agentStatus?.configured) {
+        setStatusToast("请先连接并配置 AI 模型后再开始重构", "warning");
+        openModelConfig();
+        return;
+      }
+      const targetLibrary = payload.targetLibraryId
+        ? editor.committed.libraries?.[payload.targetLibraryId]
+        : undefined;
+      const { prompt } = buildVisionReconstructPrompt({
+        sourceKind: payload.sourceKind,
+        targetLibrary,
+        document: editor.committed,
+        notes: payload.notes,
+        strictness: payload.strictness,
+      });
+      setSketchReconstructOpen(false);
+      setSketchReconstructInitialAttachment(null);
+      editor.setSelection([]);
+      setTab("agent");
+      if (compact) setCompactPanel("left");
+      else setLeftOpen(true);
+      chatSeqRef.current += 1;
+      setExternalChatRequest({
+        id: chatSeqRef.current,
+        pageId: editor.committed.activePage,
+        scopeProjectId: currentScopeId,
+        prompt,
+        mentions: [],
+        attachments: [payload.attachment],
+        targetLibraryId: payload.targetLibraryId ?? "",
+        routingPreference: "flagship",
+        generationMode: "html",
+        forceGateway: true,
+      });
+    },
+    [
+      agentStatus?.configured,
+      compact,
+      currentScopeId,
+      editor,
+      openModelConfig,
+      setStatusToast,
+    ],
+  );
   const invalidateFileLifetime = useCallback(
     (
       message = "当前文件已在其他窗口删除或替换，已隔离项目记忆，请重新打开文件",
@@ -1270,6 +1641,250 @@ export function App(options: AppProps) {
     return () =>
       editor.setPreview((current) => (current === proposal ? null : current));
   }, [aiPreviewState, editor.setPreview]);
+  const clearStreamingPreview = useCallback(() => {
+    if (streamingPreviewDocRef.current !== null) {
+      editor.setLocalPreview(streamingPreviewDocRef.current, null);
+      streamingPreviewDocRef.current = null;
+    }
+  }, [editor.setLocalPreview]);
+
+  const handleStreamingPreview = useCallback(
+    (nextDoc: DesignDocument | null) => {
+      if (nextDoc === null) {
+        clearStreamingPreview();
+        return;
+      }
+      if (!tabActiveRef.current) {
+        clearStreamingPreview();
+        return;
+      }
+      const gen = streamingGenRef.current;
+      if (
+        gen !== streamingGenRef.current ||
+        editor.hasExternalPreview ||
+        pendingProposalRef.current ||
+        (editor.previewRef.current !== null &&
+          editor.previewRef.current !== streamingPreviewDocRef.current)
+      ) {
+        return;
+      }
+      if (editor.setLocalPreview(streamingPreviewDocRef.current, nextDoc)) {
+        streamingPreviewDocRef.current = nextDoc;
+      }
+    },
+    [
+      clearStreamingPreview,
+      editor.hasExternalPreview,
+      editor.previewRef,
+      editor.setLocalPreview,
+    ],
+  );
+
+  const styleTargetRootIds = useMemo(
+    () => findTopLevelRootIds(editor.committed, editor.selection),
+    [editor.committed, editor.selection],
+  );
+  const styleTargetLabel = useMemo(() => {
+    if (!styleTargetRootIds?.length) return undefined;
+    if (styleTargetRootIds.length === 1) {
+      return editor.committed.nodes.find((n) => n.id === styleTargetRootIds[0])
+        ?.name;
+    }
+    return `${styleTargetRootIds.length} 个画板`;
+  }, [editor.committed.nodes, styleTargetRootIds]);
+
+  const clearStyleSliderPreview = useCallback(() => {
+    if (stylePreviewDocRef.current !== null) {
+      editor.setLocalPreview(stylePreviewDocRef.current, null);
+      stylePreviewDocRef.current = null;
+    }
+  }, [editor.setLocalPreview]);
+
+  const cancelStyleSliderPreview = useCallback(() => {
+    clearStyleSliderPreview();
+    styleBaselineRef.current = null;
+  }, [clearStyleSliderPreview]);
+
+  const closeStyleSliders = useCallback(() => {
+    cancelStyleSliderPreview();
+    setStyleSlidersOpen(false);
+  }, [cancelStyleSliderPreview]);
+
+  const previewStyleSliders = useCallback(
+    (nextValues: StyleSliderValues) => {
+      if (editor.hasExternalPreview) return;
+      if (
+        editor.previewRef.current !== null &&
+        editor.previewRef.current !== stylePreviewDocRef.current
+      ) {
+        return;
+      }
+      try {
+        const baseline =
+          styleBaselineRef.current ??
+          captureStyleBaseline(editor.committed, styleTargetRootIds);
+        styleBaselineRef.current = baseline;
+        const ops = computeStyleSliderOperations(baseline, nextValues, {
+          forceFontMood:
+            nextValues.fontMood !== baseline.initialValues.fontMood,
+        });
+        if (ops.length === 0) {
+          if (
+            stylePreviewDocRef.current !== null &&
+            editor.setLocalPreview(stylePreviewDocRef.current, null)
+          ) {
+            stylePreviewDocRef.current = null;
+          }
+          return;
+        }
+        const previewDoc = transact(baseline.doc, {
+          baseRevision: baseline.doc.revision,
+          operations: ops,
+        });
+        if (editor.setLocalPreview(stylePreviewDocRef.current, previewDoc)) {
+          stylePreviewDocRef.current = previewDoc;
+        }
+      } catch {
+        // Ignore transient preview errors cleanly
+      }
+    },
+    [
+      editor.committed,
+      editor.hasExternalPreview,
+      editor.previewRef,
+      editor.setLocalPreview,
+      styleTargetRootIds,
+    ],
+  );
+
+  const commitStyleSliders = useCallback(
+    (nextValues: StyleSliderValues) => {
+      const baseline =
+        styleBaselineRef.current ??
+        captureStyleBaseline(editor.committed, styleTargetRootIds);
+      clearStyleSliderPreview();
+      const ops = computeStyleSliderOperations(baseline, nextValues, {
+        forceFontMood: nextValues.fontMood !== baseline.initialValues.fontMood,
+      });
+      const directionOp: Operation = {
+        type: "setDesignDirection",
+        direction: {
+          markdown: editor.committed.designDirection?.markdown ?? "",
+          presetId: editor.committed.designDirection?.presetId,
+          styleTokens: nextValues,
+          updatedAt: new Date().toISOString(),
+        },
+      };
+      editor.attempt(() => editor.apply([...ops, directionOp]));
+      setStyleSliderValues(nextValues);
+      styleBaselineRef.current = null;
+    },
+    [clearStyleSliderPreview, editor, styleTargetRootIds],
+  );
+
+  const readCommittedStyleSliderValues = useCallback(
+    (targetDoc: DesignDocument): StyleSliderValues => {
+      const tokens = targetDoc.designDirection?.styleTokens;
+      if (tokens) return { ...tokens };
+      const families = targetDoc.nodes
+        .map((n) => n.style.fontFamily)
+        .filter((f): f is string => Boolean(f))
+        .join(" ")
+        .toLowerCase();
+      let baselineMood: StyleSliderValues["fontMood"] = "modern";
+      if (/mono|courier|consolas|menlo|jetbrains|fira code/.test(families)) {
+        baselineMood = "mono";
+      } else if (
+        /serif|songti|georgia|playfair|times|garamond|mincho/.test(families)
+      ) {
+        baselineMood = "editorial";
+      } else if (/nunito|fredoka|quicksand|rounded|maru|comic/.test(families)) {
+        baselineMood = "playful";
+      }
+      return { ...DEFAULT_STYLE_SLIDER_VALUES, fontMood: baselineMood };
+    },
+    [],
+  );
+
+  const resetStyleSliders = useCallback(() => {
+    const baseline =
+      styleBaselineRef.current ??
+      captureStyleBaseline(editor.committed, styleTargetRootIds);
+    clearStyleSliderPreview();
+    styleBaselineRef.current = null;
+    const resetValues: StyleSliderValues = { ...DEFAULT_STYLE_SLIDER_VALUES };
+    const ops = computeStyleSliderOperations(baseline, resetValues, {
+      forceFontMood: true,
+    });
+    const existingDirection = editor.committed.designDirection;
+    const directionOp: Operation = {
+      type: "setDesignDirection",
+      direction:
+        existingDirection?.markdown || existingDirection?.presetId
+          ? {
+              markdown: existingDirection.markdown ?? "",
+              presetId: existingDirection.presetId,
+              styleTokens: resetValues,
+              updatedAt: new Date().toISOString(),
+            }
+          : null,
+    };
+    editor.attempt(() => editor.apply([...ops, directionOp]));
+    setStyleSliderValues(resetValues);
+  }, [clearStyleSliderPreview, editor, styleTargetRootIds]);
+
+  useEffect(() => {
+    if (!styleSlidersOpen) return;
+    if (stylePreviewDocRef.current !== null) return;
+    setStyleSliderValues(readCommittedStyleSliderValues(editor.committed));
+  }, [
+    styleSlidersOpen,
+    editor.committed.id,
+    editor.committed.revision,
+    editor.committed.designDirection?.styleTokens,
+    readCommittedStyleSliderValues,
+  ]);
+
+  useEffect(() => {
+    tabActiveRef.current = tabActive;
+    if (!tabActive) {
+      streamingGenRef.current += 1;
+      clearStreamingPreview();
+      closeStyleSliders();
+    }
+  }, [tabActive, clearStreamingPreview, closeStyleSliders]);
+
+  useEffect(() => {
+    if (editor.hasExternalPreview && styleSlidersOpen) {
+      closeStyleSliders();
+    }
+  }, [editor.hasExternalPreview, styleSlidersOpen, closeStyleSliders]);
+
+  const survivingExplorationItems = useMemo(() => {
+    if (explorationItems.length === 0) return [];
+    const liveNodeIds = new Set(editor.committed.nodes.map((n) => n.id));
+    return explorationItems.filter((item) => liveNodeIds.has(item.rootId));
+  }, [editor.committed.nodes, explorationItems]);
+
+  useLayoutEffect(() => {
+    if (explorationItems.length === 0) return;
+    if (survivingExplorationItems.length < 2) {
+      setExplorationItems([]);
+      setActiveExplorationRootId("");
+      return;
+    }
+    if (survivingExplorationItems.length !== explorationItems.length) {
+      setExplorationItems(survivingExplorationItems);
+    }
+    if (
+      !survivingExplorationItems.some(
+        (item) => item.rootId === activeExplorationRootId,
+      )
+    ) {
+      setActiveExplorationRootId(survivingExplorationItems[0].rootId);
+    }
+  }, [explorationItems, survivingExplorationItems, activeExplorationRootId]);
+
   const committedPage = editor.committed.activePage;
   const previousIdentity = useRef({
     file: doc.id,
@@ -1295,6 +1910,10 @@ export function App(options: AppProps) {
     ) {
       setStatusToast(staleProposalMessage, "warning");
     }
+    clearStreamingPreview();
+    closeStyleSliders();
+    setExplorationItems([]);
+    setActiveExplorationRootId("");
     if (previous.file === doc.id && previous.page !== committedPage)
       discardPendingProposal();
     else setPendingProposal(null);
@@ -1361,12 +1980,34 @@ export function App(options: AppProps) {
         proposal.transaction.baseRevision !== beforeDoc.revision
       )
         throw new Error("文件或页面已变更，请重新生成提案");
+      clearStreamingPreview();
       runAgent(
         proposal.transaction.operations,
         proposal.transaction.baseRevision,
         aiPreviewState?.previewDoc,
       );
       const afterDoc = editor.historyRef.current.present;
+      if (proposal.explorationCount === 3) {
+        const rootIds = proposal.createdRootIds.filter((id) =>
+          afterDoc.nodes.some((n) => n.id === id && n.parentId === null),
+        );
+        if (rootIds.length >= 2) {
+          const items: ExplorationDirectionItem[] = rootIds.map(
+            (rootId, index) => {
+              const node = afterDoc.nodes.find((n) => n.id === rootId);
+              const spec = EXPLORATION_DIRECTIONS[index];
+              return {
+                rootId,
+                title: node?.name || spec?.title || `方案 ${index + 1}`,
+                rationale: spec?.summary ?? "并排对比候选方向",
+                presetId: spec?.id,
+              };
+            },
+          );
+          setExplorationItems(items);
+          setActiveExplorationRootId(items[0].rootId);
+        }
+      }
       setPendingProposal(null);
       setLastAppliedProposalEvent({
         id: ++appliedSeqRef.current,
@@ -1421,6 +2062,7 @@ export function App(options: AppProps) {
   };
   const discardPendingProposal = () => {
     const discarded = pendingProposal;
+    clearStreamingPreview();
     setPendingProposal(null);
     editor.setPreview((current) =>
       current === aiPreviewState?.previewDoc ? null : current,
@@ -1433,6 +2075,7 @@ export function App(options: AppProps) {
   };
   const handleExternalPendingProposal = useCallback(
     (proposal: PendingIntegrationProposal) => {
+      clearStreamingPreview();
       if (proposal.taskId) {
         taskProposalsRef.current.set(proposal.taskId, proposal);
         setStatusToast(
@@ -1442,7 +2085,7 @@ export function App(options: AppProps) {
       }
       setPendingProposal(proposal);
     },
-    [],
+    [clearStreamingPreview],
   );
   const handleAutoApplyTransaction = useCallback(
     async (
@@ -1453,6 +2096,7 @@ export function App(options: AppProps) {
       if (tx.baseRevision !== beforeDoc.revision) {
         throw new Error("画布已发生变更，无法自动应用外部方案");
       }
+      clearStreamingPreview();
       runAgent(tx.operations, tx.baseRevision);
       const afterDoc = editor.historyRef.current.present;
       setPendingProposal(null);
@@ -2030,6 +2674,48 @@ export function App(options: AppProps) {
               </button>
             )}
             <button
+              ref={styleSlidersBtnRef}
+              type="button"
+              className={`icon-btn ${styleSlidersOpen ? "active" : ""}`}
+              title="动态视觉风格"
+              aria-label="动态视觉风格"
+              aria-expanded={styleSlidersOpen}
+              aria-haspopup="dialog"
+              data-tip="动态视觉风格"
+              data-tip-desc="实时调节画布留白密度、圆角、饱和度、主色倾向与字体气质（支持单步撤销）"
+              data-tip-side="bottom"
+              disabled={
+                editor.hasPreview && stylePreviewDocRef.current === null
+              }
+              onClick={() => {
+                if (styleSlidersOpen) {
+                  closeStyleSliders();
+                } else {
+                  styleBaselineRef.current = null;
+                  setStyleSliderValues(
+                    readCommittedStyleSliderValues(editor.committed),
+                  );
+                  setStyleSlidersOpen(true);
+                }
+              }}
+            >
+              <SlidersHorizontal size={15} />
+            </button>
+            <button
+              type="button"
+              className={`icon-btn ${sketchReconstructOpen ? "active" : ""}`}
+              title="截图 / 草图逆向重构"
+              aria-label="截图或草图逆向重构"
+              aria-haspopup="dialog"
+              aria-expanded={sketchReconstructOpen}
+              data-tip="截图 / 草图逆向重构"
+              data-tip-desc="导入竞品截图或手绘草图，按目标组件库重构为可编辑原生图层"
+              data-tip-side="bottom"
+              onClick={() => openSketchReconstructModal()}
+            >
+              <ScanLine size={15} />
+            </button>
+            <button
               className={`icon-btn ${lintOpen ? "active" : ""}`}
               title="设计规范校验"
               aria-label="设计规范校验"
@@ -2310,6 +2996,7 @@ export function App(options: AppProps) {
                   key={chatSessionKey}
                   document={localCodex ? editor.committed : agentDocument}
                   localCodex={localCodex}
+                  tabActive={tabActive}
                   codexTabActive={tabActive}
                   onLocalCodexChange={setLocalCodex}
                   activePageId={doc.activePage}
@@ -2324,6 +3011,13 @@ export function App(options: AppProps) {
                   onRefreshEpisodes={refreshProjectMemory}
                   onOpenFileBrowser={() => setFilesOpen(true)}
                   onOpenPromoteModule={() => setPromoteModalOpen(true)}
+                  onOpenSketchReconstruct={() => openSketchReconstructModal()}
+                  onOpenPrototypePreview={() =>
+                    editor.attempt(() => {
+                      prototypeProgram(linkedPrototypeScene(doc));
+                      setPreview({ open: true });
+                    })
+                  }
                   canPromoteSelection={!editor.componentUnavailable}
                   onInstallProjectLibrary={installProjectLibrary}
                   selectionCount={editor.selection.length}
@@ -2331,6 +3025,14 @@ export function App(options: AppProps) {
                     editor.selection.length === 1 ? editor.selection[0] : null
                   }
                   selectionIds={editor.selection}
+                  onApplyOperations={(ops) =>
+                    editor.attempt(() => editor.apply(ops))
+                  }
+                  onStreamingPreview={handleStreamingPreview}
+                  onFocusNodes={(ids) => {
+                    editor.setSelection(ids);
+                    requestAnimationFrame(() => editor.api.current?.fit(ids));
+                  }}
                   onCommitProposal={commitAgentProposal}
                   applyingProposal={committingProposal}
                   lastAppliedProposalEvent={lastAppliedProposalEvent}
@@ -2345,7 +3047,7 @@ export function App(options: AppProps) {
                   }}
                   status={agentStatus}
                   onStatusChange={setAgentStatus}
-                  onOpenConfig={() => setModelConfigOpen(true)}
+                  onOpenConfig={openModelConfig}
                   pendingProposal={pendingProposal}
                   onPendingProposalChange={setPendingProposal}
                   viewportCenter={editor.api.current?.center()}
@@ -2422,7 +3124,99 @@ export function App(options: AppProps) {
             onSelectComment={setActiveCommentId}
             onUpdateComments={updateComments}
             onOpenInlineAgent={() => setInlineAgentOpen((v) => !v)}
+            pinToolActive={pinToolActive}
+            onTogglePinTool={() => setPinToolActive((v) => !v)}
+            pins={pins}
+            activePinId={activePinId}
+            pinBusy={agentBusyState.busy}
+            onAddPin={handleAddPin}
+            onSelectPin={setActivePinId}
+            onUpdatePinPrompt={handleUpdatePinPrompt}
+            onRemovePin={handleRemovePin}
+            onSubmitPins={handleSubmitPins}
+            onClearPins={handleClearPins}
+            onOpenSketchReconstruct={() => openSketchReconstructModal()}
+            onDropPinAtNode={handleDropPinAtNode}
             aiPreviewNodeIds={aiPreviewState?.changedIds}
+            exploration={
+              survivingExplorationItems.length >= 2
+                ? {
+                    directions: survivingExplorationItems,
+                    activeRootId: survivingExplorationItems.some(
+                      (item) => item.rootId === activeExplorationRootId,
+                    )
+                      ? activeExplorationRootId
+                      : survivingExplorationItems[0].rootId,
+                    busy: editor.hasPreview || committingProposal,
+                    onFocusDirection(rootId) {
+                      setActiveExplorationRootId(rootId);
+                      editor.setSelection([rootId]);
+                      requestAnimationFrame(() =>
+                        editor.api.current?.fit([rootId]),
+                      );
+                    },
+                    onAdopt(chosenRootId) {
+                      if (
+                        !survivingExplorationItems.some(
+                          (item) => item.rootId === chosenRootId,
+                        )
+                      ) {
+                        return;
+                      }
+                      const ids = survivingExplorationItems.map(
+                        (item) => item.rootId,
+                      );
+                      const ops = buildExplorationAdoptionOperations(
+                        editor.committed,
+                        ids,
+                        chosenRootId,
+                      );
+                      if (ops.length > 0) {
+                        editor.attempt(() => editor.apply(ops));
+                      }
+                      setExplorationItems([]);
+                      setActiveExplorationRootId("");
+                      editor.setSelection([chosenRootId]);
+                      requestAnimationFrame(() =>
+                        editor.api.current?.fit([chosenRootId]),
+                      );
+                    },
+                    onKeepAll() {
+                      const ids = survivingExplorationItems.map(
+                        (item) => item.rootId,
+                      );
+                      const ops = buildExplorationAdoptionOperations(
+                        editor.committed,
+                        ids,
+                        "all",
+                      );
+                      if (ops.length > 0) {
+                        editor.attempt(() => editor.apply(ops));
+                      }
+                      setExplorationItems([]);
+                      setActiveExplorationRootId("");
+                    },
+                    onDiscard() {
+                      const ids = survivingExplorationItems.map(
+                        (item) => item.rootId,
+                      );
+                      const ops: Operation[] = ids
+                        .filter(
+                          (id) =>
+                            editor.committed.nodes.some((n) => n.id === id) &&
+                            !isLocked(editor.committed, id) &&
+                            !instanceAncestor(editor.committed, id),
+                        )
+                        .map((id) => ({ type: "remove", id }));
+                      if (ops.length > 0) {
+                        editor.attempt(() => editor.apply(ops));
+                      }
+                      setExplorationItems([]);
+                      setActiveExplorationRootId("");
+                    },
+                  }
+                : null
+            }
             onOpenDesignLint={() => setLintOpen((v) => !v)}
           />
         </ErrorBoundary>
@@ -2462,7 +3256,7 @@ export function App(options: AppProps) {
           busy={agentBusyState.busy}
           progressText={agentBusyState.progressText}
           error={agentBusyState.error}
-          onOpenConfig={() => setModelConfigOpen(true)}
+          onOpenConfig={openModelConfig}
           localCodex={localCodex}
           onLocalCodexChange={setLocalCodex}
           onSendPrompt={(input) => {
@@ -2474,6 +3268,8 @@ export function App(options: AppProps) {
               prompt: input.prompt,
               mentions: input.mentions.map(capturePickerMention),
               attachments: input.attachments,
+              routingPreference: input.routingPreference,
+              explorationCount: input.explorationCount,
             });
           }}
           onCancel={() => setAgentCancelToken((n) => n + 1)}
@@ -3073,8 +3869,30 @@ export function App(options: AppProps) {
             onSelectMatching={() => editor.perform("selectMatching")}
             onToggleDevStatus={() => editor.perform("toggleDevStatus")}
             onPromoteModule={() => setPromoteModalOpen(true)}
+            onOpenSketchReconstruct={openSketchReconstructModal}
+            onDropPinAtNode={handleDropPinAtNode}
           />
         )}
+        <SketchReconstructModal
+          open={sketchReconstructOpen}
+          libraries={Object.values(editor.committed.libraries ?? {})}
+          activeLibraryId={
+            activeProject?.defaultLibraryId ??
+            Object.keys(editor.committed.libraries ?? {})[0] ??
+            null
+          }
+          supportsVision={Boolean(
+            agentStatus?.activeProfile?.capabilities.supportsVision,
+          )}
+          initialAttachment={sketchReconstructInitialAttachment}
+          busy={agentBusyState.busy}
+          onOpenModelConfig={openModelConfig}
+          onClose={() => {
+            setSketchReconstructOpen(false);
+            setSketchReconstructInitialAttachment(null);
+          }}
+          onSubmit={handleSubmitSketchReconstruct}
+        />
         <BatchExportModal
           open={batchExportOpen}
           document={editor.committed}
@@ -3135,7 +3953,11 @@ export function App(options: AppProps) {
             >
               <ModelConfigModal
                 open={modelConfigOpen}
-                onClose={() => setModelConfigOpen(false)}
+                initialTab={modelConfigInitialTab}
+                onClose={() => {
+                  setModelConfigOpen(false);
+                  setModelConfigInitialTab("connect");
+                }}
                 status={agentStatus}
                 onStatusChange={setAgentStatus}
               />
@@ -3304,6 +4126,19 @@ export function App(options: AppProps) {
             </Suspense>
           </ErrorBoundary>
         )}
+        <StyleSlidersPopover
+          open={styleSlidersOpen}
+          triggerRef={styleSlidersBtnRef}
+          values={styleSliderValues}
+          preferredSide="bottom"
+          disabled={editor.hasExternalPreview}
+          targetLabel={styleTargetLabel}
+          onPreview={previewStyleSliders}
+          onCancelPreview={cancelStyleSliderPreview}
+          onCommit={commitStyleSliders}
+          onReset={resetStyleSliders}
+          onClose={closeStyleSliders}
+        />
         <TooltipHost />
         <input
           ref={file}

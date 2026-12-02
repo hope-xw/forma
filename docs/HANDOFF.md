@@ -1,6 +1,14 @@
 # Forma 设计工具交接文档
 
-**当前版本 0.19.2 · 2026-11-30。** Aura 与 Mobile Studio 完整往返后，20 个画板的画布、预览与开发工程在原生尺寸均为 0 个超差像素。「野径图志」原等高线单点经 32 轮复测未再出现。[逐层放大对照与交付记录](evidence/2026-11-30/pixel-fidelity/REPORT.md)
+**当前版本 0.22.0 · Forma AI 设计 Agent 升级（Wave A + Wave B）。** 完成流式渐进上画布与大小模型分级路由、文档级 `DESIGN.md` 美术指导卡 / 3 方案并排探索 / 画布实时动态视觉风格滑块（单步撤销且保护组件实例）、开放 BYOK 生图/改图/离线去背抠图插件（`0600` 本机凭据、未配置 `0` 外网请求）、Prompt-to-Interactive-App 生成即活原型、Code-to-Forma 零外部编译依赖开源 Code Connect 双向同步（DevMode 源码映射 + React 导出 `src/code-connect.json`），以及画布 Touch Edit 图钉/圈选局部批改与截图/草图按目标组件库逆向重构。全链路通过全仓单测 **`1,645 / 1,646` 通过**（0 失败，1 跳过需浏览器原生 IndexedDB）、`lint:arch`（0 违规、`as any: 1/1`、`!important: 3/25`）、`format:check`、`agent-wave-ab` + 12 项既有核心 Chromium E2E（13/13 通过、冷启动 `0` 请求）、`test:exports -- agent-canvas-chat agent-wave-ab`（2/2 独立安装构建与点击跳转通过）、4 张深浅 2× Retina 实拍人工复核及 `v0.22.0` 桌面端只读挂载 DMG 实机验签（`Forma-0.22.0-arm64.dmg` `126,151,607` 字节、`app.asar` 62 文件 + 双内置服务逐字节一致、双主题 27 版日志）。[0.22.0 安装包校验记录](evidence/2026-12-02/desktop-0.22.0.json) · [Wave A + Wave B 课题文档](initiatives/2026-12-01-ai-agent-wave-ab/PRD.md) · [实测报告与 2× Retina 实拍](evidence/2026-12-01/ai-wave-ab/REPORT.md) · [验收记录](EDITOR-ACCEPTANCE.md#2026-12-02--0220-forma-ai-设计-agent-升级wave-a--wave-b-联合战役验收)
+
+**0.21.0 · Codex 生成可点击流程。** 从空白文件生成订单列表、详情、确认浮层、取消失败和空态。前两屏手改后单选弹窗继续改稿，保存重开可预览，也可交付独立 React 工程。[可编辑设计稿、工程与核验记录](evidence/2026-11-30/codex-order-flow/REPORT.md)
+
+**0.20.0 · 本机 Codex 改稿。** 单选已有图层，在 AI 面板或画布快捷输入区选「本机 Codex」，可以提交自然语言、查看前后值、采纳并撤销。Aura 实测从 Starter 按钮点到移动 H5，再点到工作台，独立导出的工程走通相同路径。[实测、可编辑文件与独立工程](evidence/2026-11-30/local-codex/REPORT.md) · [安装包内真实 Codex 验证](evidence/2026-11-30/local-codex/desktop-live.json)
+
+**0.19.2 · 2026-11-30。** Aura 与 Mobile Studio 完整往返后，20 个画板的画布、预览与开发工程在原生尺寸均为 0 个超差像素。「野径图志」原等高线单点经 32 轮复测未再出现。[逐层放大对照与交付记录](evidence/2026-11-30/pixel-fidelity/REPORT.md)
+
+**本机 Codex 接入实测。** 在 0.19.2 的 Aura 副本，Codex 客户端经 MCP 提交按钮文案及跳转提案，重开和独立工程均点通「桌面官网 → 移动 H5 → 工作台」。覆盖工具调用、画布采纳和撤销；编辑器内自然语言入口见 0.20.0。[实测与方向草案](requirements/FORMA-NEXT-DIRECTIONS.md#已完成的第一项实机验证)
 
 **0.19.1 · 2026-11-30。** 新钢笔草稿撤空后会保留之前的设计修改。切换设计页会丢弃未采纳的 AI 提案，回到原页后仍显示已提交的图层。[本次回归与两稿往返记录](evidence/2026-11-30/undo-proposal/REPORT.md)
 

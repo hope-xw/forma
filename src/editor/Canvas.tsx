@@ -14,6 +14,12 @@ import {
 import { buildSpatialIndex } from "../domain/spatial-index";
 import { CanvasOverlayHud } from "./CanvasOverlayHud";
 import { CanvasMinimap } from "./CanvasMinimap";
+import { CanvasPinOverlay } from "./CanvasPinOverlay";
+import type { CanvasTouchPin } from "../application/canvas-pins";
+import {
+  ExplorationBar,
+  type ExplorationDirectionItem,
+} from "./ExplorationBar";
 import { CornerRadiusHandles } from "./CornerRadiusHandles";
 import { AutoLayoutHandles } from "./AutoLayoutHandles";
 import { ImageCropOverlay } from "./ImageCropOverlay";
@@ -64,6 +70,7 @@ import {
   Redo2,
   MessageSquare,
   Sparkles,
+  MapPin,
   Code2,
   Magnet,
 } from "lucide-react";
@@ -163,9 +170,35 @@ interface Props {
   onUpdateComments?(comments: DesignComment[]): void;
   onOpenInlineAgent?(): void;
   aiPreviewNodeIds?: ReadonlySet<string>;
+  exploration?: {
+    directions: readonly ExplorationDirectionItem[];
+    activeRootId: string;
+    busy?: boolean;
+    onFocusDirection(rootId: string): void;
+    onAdopt(activeRootId: string): void;
+    onKeepAll(): void;
+    onDiscard(): void;
+  } | null;
   onOpenDesignLint?(): void;
   onImportDesign(file: File): void;
   onOpenNativeDesign?(file: File): void;
+  pinToolActive?: boolean;
+  onTogglePinTool?: () => void;
+  pins?: readonly CanvasTouchPin[];
+  activePinId?: string | null;
+  pinBusy?: boolean;
+  onAddPin?: (input: {
+    canvasX: number;
+    canvasY: number;
+    region?: { x: number; y: number; width: number; height: number };
+  }) => void;
+  onSelectPin?: (pinId: string | null) => void;
+  onUpdatePinPrompt?: (pinId: string, prompt: string) => void;
+  onRemovePin?: (pinId: string) => void;
+  onSubmitPins?: (pins: readonly CanvasTouchPin[]) => void;
+  onClearPins?: () => void;
+  onOpenSketchReconstruct?: () => void;
+  onDropPinAtNode?: (node: DesignNode) => void;
 }
 type DrawTool = Exclude<
   ExtendedTool,
@@ -371,8 +404,22 @@ export function Canvas({
   onUpdateComments,
   onOpenInlineAgent,
   aiPreviewNodeIds,
+  exploration,
   onImportDesign,
   onOpenNativeDesign,
+  pinToolActive,
+  onTogglePinTool,
+  pins,
+  activePinId,
+  pinBusy,
+  onAddPin,
+  onSelectPin,
+  onUpdatePinPrompt,
+  onRemovePin,
+  onSubmitPins,
+  onClearPins,
+  onOpenSketchReconstruct: _onOpenSketchReconstruct,
+  onDropPinAtNode: _onDropPinAtNode,
 }: Props) {
   const e = useGestureEditor(
     editor,
@@ -380,6 +427,7 @@ export function Canvas({
   );
   const currentTool = e.tool as ExtendedTool;
   const selectTool = (next: ExtendedTool) => {
+    if (pinToolActive) onTogglePinTool?.();
     e.setEditing(null);
     e.setTool(next as Tool);
   };
@@ -3179,6 +3227,36 @@ export function Canvas({
             释放以导入 Sketch、Figma、Forma 设计文件或图片 / SVG
           </div>
         )}
+        {(pinToolActive || (pins && pins.length > 0)) &&
+          onAddPin &&
+          onSelectPin &&
+          onUpdatePinPrompt &&
+          onRemovePin &&
+          onSubmitPins &&
+          onClearPins && (
+            <CanvasPinOverlay
+              pins={pins ?? []}
+              activePinId={activePinId ?? null}
+              toolActive={Boolean(pinToolActive)}
+              busy={Boolean(pinBusy)}
+              canvasToScreen={(cx, cy) => ({
+                x: cx * viewport.zoom + viewport.x,
+                y: cy * viewport.zoom + viewport.y,
+              })}
+              screenToCanvas={(sx, sy) =>
+                screenToWorld({ x: sx, y: sy }, viewRef.current)
+              }
+              onAddPin={onAddPin}
+              onSelectPin={onSelectPin}
+              onUpdatePinPrompt={onUpdatePinPrompt}
+              onRemovePin={onRemovePin}
+              onSubmitPins={onSubmitPins}
+              onClearPins={onClearPins}
+              onExitPinMode={() => {
+                if (pinToolActive) onTogglePinTool?.();
+              }}
+            />
+          )}
         {effectiveViewOptions.showRulers && (
           <CanvasRulers
             camera={camera}
@@ -3213,6 +3291,9 @@ export function Canvas({
           void e.importAssets(files);
         }}
       />
+      {exploration && exploration.directions.length > 0 && (
+        <ExplorationBar {...exploration} />
+      )}
       <div className="toolbar" role="toolbar" aria-label="画布绘图工具栏">
         <MoveToolGroup tool={currentTool} choose={selectTool} />
         <span className="toolbar-sep" aria-hidden="true" />
@@ -3269,6 +3350,19 @@ export function Canvas({
           onClick={() => onOpenInlineAgent?.()}
         >
           <Sparkles size={17} />
+        </button>
+        <button
+          type="button"
+          className={`tool-btn ${pinToolActive ? "selected-tool" : ""}`}
+          aria-label="Touch Edit 图钉局改"
+          aria-pressed={Boolean(pinToolActive)}
+          title="图钉局部批改 (Touch Edit)"
+          data-tip="图钉局部批改 (Touch Edit)"
+          data-tip-desc="点击画布或拖出框选区域，定位任意图层直接向 AI 发起定点修改"
+          data-tip-side="top"
+          onClick={() => onTogglePinTool?.()}
+        >
+          <MapPin size={17} />
         </button>
         <span className="toolbar-sep" aria-hidden="true" />
         <button

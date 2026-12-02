@@ -1,3 +1,4 @@
+import type { ImageGeneratorCallback } from "./media-assets";
 import { parseDocument, type DesignDocument } from "../domain/document";
 import {
   AdapterHttpError,
@@ -15,7 +16,17 @@ import {
   type CompileBlueprintResult,
   type CompileBlueprintStats,
 } from "./blueprint-compiler";
-import type { ModelCapabilities } from "./capabilities";
+import {
+  assessDesignTaskComplexity,
+  selectRoutedModel,
+  type RouteTier,
+  type RoutingPreference,
+} from "./model-routing";
+import {
+  IncrementalDesignStreamParser,
+  type PartialDesignSnapshot,
+} from "./streaming-parser";
+import type { DiscoveredModel, ModelCapabilities } from "./capabilities";
 import {
   BLUEPRINT_RESPONSE_JSON_SCHEMA,
   buildDesignContextPayload,
@@ -58,6 +69,12 @@ export interface AgentProgressEvent {
 }
 
 export interface AgentChatResult {
+  routeInfo?: {
+    tier: RouteTier;
+    modelUsed: string;
+    reason: string;
+    fastPath: boolean;
+  };
   htmlDraft?: HtmlDesignDraftProposal;
   critiqueNotes?: string[];
   toolTrace?: AgentToolTraceItem[];
@@ -79,7 +96,12 @@ export interface AgentChatResult {
 }
 
 export interface RunDesignChatOptions {
-  adapterConfig: AdapterConfig;
+  adapterConfig: AdapterConfig & { models?: DiscoveredModel[] };
+  models?: DiscoveredModel[];
+  routingPreference?: RoutingPreference;
+  fastModel?: string;
+  flagshipModel?: string;
+  onPartial?: (snapshot: PartialDesignSnapshot) => void;
   providerName: string;
   fetchImpl?: typeof fetch;
   signal: AbortSignal;
@@ -91,6 +113,7 @@ export interface RunDesignChatOptions {
   /** Transaction-only callers have no way to return a scope confirmation. */
   enableScopePlan?: boolean;
   allowNetworkMedia?: boolean;
+  imageGenerator?: ImageGeneratorCallback;
 }
 
 function conciseErrorMessage(error: unknown): string {
@@ -121,6 +144,13 @@ function buildConversationMessages(
         ),
         confirmedScope: ctx.confirmedScope ?? null,
         memoryScope: ctx.memoryScope ?? null,
+        ...(ctx.explorationCount
+          ? { explorationCount: ctx.explorationCount }
+          : {}),
+        ...(ctx.pinContext ? { pinContext: ctx.pinContext } : {}),
+        ...((ctx.designDirection ?? ctx.document.designDirection)
+          ? { hasDesignDirection: true }
+          : {}),
         ...(ctx.recalledEpisodes?.length && {
           recalledEpisodes: ctx.recalledEpisodes.map(episodeReference),
         }),
@@ -208,7 +238,11 @@ async function applyToolCalls(
   tools: AdapterToolDefinition[],
   options: Pick<
     RunDesignChatOptions,
-    "fetchImpl" | "signal" | "allowNetworkMedia" | "onProgress"
+    | "fetchImpl"
+    | "signal"
+    | "allowNetworkMedia"
+    | "imageGenerator"
+    | "onProgress"
   >,
 ) {
   const fitsBatch = executor.prepareEpisodeToolBatch(
@@ -245,6 +279,7 @@ async function applyToolCalls(
         fetchImpl: options.fetchImpl,
         signal: options.signal,
         allowNetworkMedia: options.allowNetworkMedia,
+        imageGenerator: options.imageGenerator,
       });
     } else if (isEpisodeTool(call.name)) {
       result = executor.execute(
@@ -315,25 +350,63 @@ export async function runDesignChat(
     ),
   };
   const hasSelection = Boolean(ctx.selection || (ctx.selectionCount ?? 0) > 0);
+  const assessment = assessDesignTaskComplexity({
+    ...rawContext,
+    hasSelection,
+    hasConfirmedScope: Boolean(ctx.confirmedScope),
+    hasAttachments: Boolean(ctx.attachments?.length),
+    preference: options.routingPreference ?? rawContext.routingPreference,
+    explorationCount: rawContext.explorationCount,
+  });
+  const routed = selectRoutedModel(
+    {
+      selectedModel: adapterConfig.model,
+      capabilities: adapterConfig.capabilities,
+      models: options.models ?? adapterConfig.models ?? [],
+      fastModel: options.fastModel,
+      flagshipModel: options.flagshipModel,
+    },
+    assessment,
+  );
+  const effectiveConfig =
+    routed.model === adapterConfig.model
+      ? adapterConfig
+      : {
+          ...adapterConfig,
+          model: routed.model,
+          capabilities: routed.capabilities,
+        };
+  const fastPath =
+    assessment.tier === "fast" &&
+    assessment.skipTools &&
+    !explicitEpisodes.size &&
+    !ctx.confirmedScope;
   if (hasSelection) ctx.confirmedScope = undefined;
 
-  const adapter = createModelAdapter(adapterConfig, fetchImpl);
+  const adapter = createModelAdapter(effectiveConfig, fetchImpl);
   const executor = new FormaToolExecutor(ctx, options.skillProvider);
-  const supported = adapterConfig.capabilities as ModelCapabilities & {
-    supportsTools?: boolean;
-  };
-  const turns = options.maxToolTurns ?? 10;
+  const turns =
+    options.maxToolTurns ??
+    (explicitEpisodes.size && assessment.skipTools
+      ? 10
+      : assessment.maxToolTurns);
   if (!Number.isSafeInteger(turns) || turns < 0)
     throw new Error("maxToolTurns 必须是非负整数");
   const toolMode =
-    (options.enableTools ?? supported.supportsTools !== false) && turns > 0;
+    !fastPath &&
+    (options.enableTools ??
+      effectiveConfig.capabilities.supportsTools !== false) &&
+    turns > 0;
   const enableScopePlan =
-    !ctx.confirmedScope && !hasSelection && options.enableScopePlan !== false;
+    !fastPath &&
+    !ctx.confirmedScope &&
+    !hasSelection &&
+    options.enableScopePlan !== false;
   let recalledEpisodeIds: string[] | undefined;
   const messagesFor = (native: boolean) => {
     const conversation = buildConversationMessages(
       ctx,
-      adapterConfig.capabilities,
+      effectiveConfig.capabilities,
       executor,
       native,
       enableScopePlan,
@@ -343,24 +416,55 @@ export async function runDesignChat(
   };
   emit("planning", "正在构思设计方案…");
 
+  let partialSequence = 0;
   const invoke = (req: AdapterRequest, label: string) => {
     signal.throwIfAborted();
     emit("generating", label);
-    if (!adapterConfig.capabilities.supportsStreaming)
+    if (!effectiveConfig.capabilities.supportsStreaming)
       return adapter.complete(req, signal);
     let received = 0,
       last = 0;
-    return adapter.stream(
-      req,
-      (delta) => {
-        received += delta.length;
-        if (received - last >= 320 || last === 0) {
-          last = received;
-          emit("generating", label, `已接收 ${received} 字符`);
-        }
-      },
-      signal,
-    );
+    const textParser = options.onPartial && new IncrementalDesignStreamParser();
+    const tools = new Map<number, IncrementalDesignStreamParser>();
+    let lastPartial = -Infinity;
+    let pending: PartialDesignSnapshot | null = null;
+    const publish = (snapshot: PartialDesignSnapshot | null, flush = false) => {
+      pending = snapshot ?? pending;
+      if (!pending || signal.aborted) return;
+      const now = performance.now();
+      if (!flush && pending.kind !== "artboard" && now - lastPartial < 180)
+        return;
+      lastPartial = now;
+      options.onPartial?.({ ...pending, sequence: ++partialSequence });
+      pending = null;
+    };
+    return adapter
+      .stream(
+        req,
+        (delta) => {
+          if (textParser) publish(textParser.feedTextDelta(delta));
+          received += delta.length;
+          if (received - last >= 320 || last === 0) {
+            last = received;
+            emit("generating", label, `已接收 ${received} 字符`);
+          }
+        },
+        signal,
+        options.onPartial
+          ? (index, call) => {
+              let parser = tools.get(index);
+              if (!parser) {
+                parser = new IncrementalDesignStreamParser();
+                tools.set(index, parser);
+              }
+              publish(parser.feedToolDelta(call.name, call.arguments));
+            }
+          : undefined,
+      )
+      .then((response) => {
+        publish(null, true);
+        return response;
+      });
   };
   const finish = (
     compiled: Omit<CompileBlueprintResult, "mode"> &
@@ -380,10 +484,16 @@ export async function runDesignChat(
       recalledEpisodeIds: recalledEpisodeIds?.length
         ? recalledEpisodeIds
         : undefined,
-      modelUsed: adapterConfig.model,
-      providerId: adapterConfig.providerId,
+      routeInfo: {
+        tier: assessment.tier,
+        reason: assessment.reason,
+        modelUsed: effectiveConfig.model,
+        fastPath,
+      },
+      modelUsed: effectiveConfig.model,
+      providerId: effectiveConfig.providerId,
       providerName,
-      capabilities: adapterConfig.capabilities,
+      capabilities: effectiveConfig.capabilities,
     };
   };
   const pendingCanvas = {
@@ -568,6 +678,7 @@ export async function runVisualCritique(
     | "providerName"
     | "fetchImpl"
     | "signal"
+    | "imageGenerator"
     | "allowNetworkMedia"
     | "onProgress"
   >,

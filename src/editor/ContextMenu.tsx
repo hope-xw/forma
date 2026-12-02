@@ -1,6 +1,7 @@
 import { useLayoutEffect, useRef, useState } from "react";
 import { ChevronRight, Layers, Check } from "lucide-react";
 import { editActions, isEditActionEnabled, type ActionId } from "./actions";
+import type { DesignNode } from "../domain/document";
 import { instanceAncestor, isLocked } from "../domain/tree";
 import {
   detachInstance,
@@ -59,6 +60,8 @@ export interface ContextMenuProps {
   onSelectMatching?(): void;
   onToggleDevStatus?(): void;
   onPromoteModule?(): void;
+  onOpenSketchReconstruct?(node?: DesignNode): void;
+  onDropPinAtNode?(node: DesignNode): void;
 }
 
 export function ContextMenu({
@@ -69,6 +72,8 @@ export function ContextMenu({
   onSelectMatching,
   onToggleDevStatus,
   onPromoteModule,
+  onOpenSketchReconstruct,
+  onDropPinAtNode,
 }: ContextMenuProps) {
   const [openGroup, setOpenGroup] = useState<Group | null>(null);
   const [subPos, setSubPos] = useState<{ left: number; top: number } | null>(
@@ -421,6 +426,48 @@ export function ContextMenu({
                     ? "取消待开发标记"
                     : "标记为待开发 (Ready for dev)"}
                 </span>
+              </button>
+            )}
+            {nodes.length === 1 && onDropPinAtNode && (
+              <button
+                type="button"
+                role="menuitem"
+                aria-label="钉图钉局部批改 (Touch Edit)"
+                data-tip="钉图钉局部批改"
+                data-tip-desc="在所选图层上落点并输入局部修改指令"
+                data-tip-side="right"
+                onMouseEnter={() => {
+                  if (!submenuRef.current?.contains(document.activeElement))
+                    setOpenGroup(null);
+                }}
+                onClick={() => {
+                  const targetNode = nodes[0];
+                  close();
+                  onDropPinAtNode(targetNode);
+                }}
+              >
+                <span>钉图钉局部批改 (Touch Edit)</span>
+              </button>
+            )}
+            {nodes.length === 1 && onOpenSketchReconstruct && (
+              <button
+                type="button"
+                role="menuitem"
+                aria-label="截图 / 草图逆向重构"
+                data-tip="截图 / 草图逆向重构"
+                data-tip-desc="上传线框草图或参考截图并智能重构为可编辑矢量图层"
+                data-tip-side="right"
+                onMouseEnter={() => {
+                  if (!submenuRef.current?.contains(document.activeElement))
+                    setOpenGroup(null);
+                }}
+                onClick={() => {
+                  const targetNode = nodes[0];
+                  close();
+                  onOpenSketchReconstruct(targetNode);
+                }}
+              >
+                <span>截图 / 草图逆向重构…</span>
               </button>
             )}
           </>

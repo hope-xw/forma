@@ -1,5 +1,6 @@
 import type { IncomingMessage, ServerResponse } from "node:http";
 import { z } from "zod";
+import { scanLocalCodebase } from "./code-connect";
 import { runLocalCodex } from "./local-codex";
 import pkg from "../package.json";
 import { imageAssets } from "../src/domain/images";
@@ -32,6 +33,15 @@ import {
   createA2AServer,
   type A2ARuntimeAdapter,
 } from "./a2a-server";
+import { ImageConfigStore } from "./image-config-store";
+import {
+  editImageAsset,
+  generateImageAsset,
+  testImageProviderConnection,
+} from "./image-pipeline";
+import { listPublicImagePresets } from "../src/agent/image-providers";
+import type { ImageGeneratorCallback } from "../src/agent/media-assets";
+import { designDirectionSchema } from "../src/domain/design-direction";
 import { AgentConfigStore } from "./agent-config-store";
 import {
   clearSessionProposalByTask,
@@ -59,6 +69,7 @@ export interface AgentHttpOptions {
   fetchImpl?: typeof fetch;
   env?: NodeJS.ProcessEnv;
   store?: AgentConfigStore;
+  imageStore?: ImageConfigStore;
   skillRegistry?: SkillRegistry;
   workspaceDir?: string;
 }
@@ -91,7 +102,12 @@ const capabilityOverridesSchema = z
   })
   .nullish();
 
+const routingPreference = z.enum(["auto", "fast", "flagship"]).optional();
+const routingModel = z.string().trim().min(1).max(200);
 const createProfileSchema = z.object({
+  routingPreference,
+  fastModel: routingModel.optional(),
+  flagshipModel: routingModel.optional(),
   capabilityOverrides: capabilityOverridesSchema,
   providerId: z.string().trim().max(64).optional(),
   apiKey: z.string().max(4096).optional(),
@@ -101,6 +117,9 @@ const createProfileSchema = z.object({
 });
 
 const updateProfileSchema = z.object({
+  routingPreference,
+  fastModel: routingModel.nullable().optional(),
+  flagshipModel: routingModel.nullable().optional(),
   capabilityOverrides: capabilityOverridesSchema,
   activate: z.boolean().optional(),
   selectedModel: z.string().trim().min(1).max(200).optional(),
@@ -123,6 +142,28 @@ const skillSettingsSchema = z.strictObject({
   scanExternalStandardDirs: z.boolean().optional(),
 });
 const skillEnabledSchema = z.strictObject({ enabled: z.boolean() });
+const codeConnectScanSchema = z
+  .strictObject({
+    repoPath: z.string().trim().min(1).max(2048).optional(),
+    files: z
+      .array(
+        z.strictObject({
+          path: z.string().min(1).max(512),
+          content: z.string().max(512 * 1024),
+        }),
+      )
+      .max(500)
+      .optional(),
+    importPrefix: z.string().trim().max(240).optional(),
+    libraryName: z.string().trim().max(160).optional(),
+    libraryId: z.string().trim().max(128).optional(),
+    existingLibrary: z.unknown().optional(),
+    pruneMissing: z.boolean().optional(),
+  })
+  .refine((v) => Boolean(v.repoPath || v.files?.length), {
+    message: "必须提供本地仓库路径或待扫描源码文件列表",
+  });
+
 const libraryPlaybookRequestSchema = z.strictObject({
   library: z.unknown(),
   existingGuide: libraryAiGuideSchema.optional(),
@@ -186,6 +227,34 @@ const recalledEpisodeSchema = z.strictObject({
 });
 
 const chatFields = z.object({
+  pinContext: z
+    .strictObject({
+      pins: z
+        .array(
+          z.strictObject({
+            id: z.string().min(1).max(128),
+            x: z.number().finite(),
+            y: z.number().finite(),
+            targetNodeId: z.string().max(128),
+            targetName: z.string().max(200),
+            note: z.string().max(1000).optional(),
+          }),
+        )
+        .max(24),
+      regionBounds: z
+        .strictObject({
+          x: z.number().finite(),
+          y: z.number().finite(),
+          width: z.number().finite(),
+          height: z.number().finite(),
+        })
+        .optional(),
+      targetNodeIds: z.array(z.string().min(1).max(128)).max(32).optional(),
+    })
+    .optional(),
+  routingPreference,
+  explorationCount: z.number().int().min(1).max(3).optional(),
+  designDirection: designDirectionSchema.optional(),
   targetLibraryId: targetLibraryId.nullable().optional(),
   confirmedScope: scopeProposalSchema.optional(),
   memoryScope: z
@@ -380,6 +449,9 @@ async function hasRequestBody(req: IncomingMessage): Promise<boolean> {
 export function createAgentRequestHandler(options: AgentHttpOptions = {}) {
   const env = options.env ?? process.env;
   const fetchImpl = options.fetchImpl ?? fetch;
+  const imageStore =
+    options.imageStore ??
+    new ImageConfigStore({ configDir: options.configDir });
   const store =
     options.store ??
     new AgentConfigStore({
@@ -658,6 +730,18 @@ export function createAgentRequestHandler(options: AgentHttpOptions = {}) {
       return;
     }
 
+    const imageCollection = pathname === "/api/agent/image-providers";
+    if (imageCollection && method === "GET") {
+      try {
+        sendJson(res, 200, {
+          presets: listPublicImagePresets(),
+          ...imageStore.getStatus(),
+        });
+      } catch (error) {
+        sendJson(res, 400, { error: sanitizeError(error, "读取图像服务失败") });
+      }
+      return;
+    }
     // 2. GET /api/agent/providers
     if (pathname === "/api/agent/providers" && method === "GET") {
       sendJson(res, 200, { providers: listPublicProviderPresets() });
@@ -697,7 +781,23 @@ export function createAgentRequestHandler(options: AgentHttpOptions = {}) {
     const updateSettings =
       skillPath === "settings" && (method === "POST" || method === "PATCH");
     const localCodexChat = pathname === "/api/agent/local-codex/chat";
+    const imageProfile =
+      /^\/api\/agent\/image-providers\/([^/]+)(?:\/(activate|test))?$/.exec(
+        pathname,
+      );
+    const imageAction = imageProfile?.[2];
+    const imageMutation =
+      (imageCollection && method === "POST") ||
+      (imageProfile &&
+        (imageAction
+          ? method === "POST"
+          : ["PATCH", "DELETE"].includes(method)));
+    const imageOperation =
+      method === "POST" &&
+      /^\/api\/agent\/images\/(generate|edit)$/.exec(pathname);
     const isKnownMutatingRoute =
+      imageMutation ||
+      imageOperation ||
       refreshMatch ||
       rescan ||
       importSkill ||
@@ -709,6 +809,7 @@ export function createAgentRequestHandler(options: AgentHttpOptions = {}) {
         (method === "PATCH" || method === "DELETE")) ||
       ((pathname === "/api/agent/chat" || localCodexChat) &&
         method === "POST") ||
+      (pathname === "/api/agent/code-connect/scan" && method === "POST") ||
       (pathname === "/api/agent/library-playbook" && method === "POST") ||
       (pathname === "/api/agent/critique" && method === "POST") ||
       (pathname === "/api/agent/generate" && method === "POST");
@@ -728,7 +829,7 @@ export function createAgentRequestHandler(options: AgentHttpOptions = {}) {
         ?.split(";", 1)[0]
         .trim()
         .toLowerCase();
-      const optionalBody = refreshMatch || rescan;
+      const optionalBody = refreshMatch || rescan || imageAction;
       try {
         if (contentType === "application/json") {
           if (optionalBody) await readJsonBody(req, 1_000_000);
@@ -746,6 +847,109 @@ export function createAgentRequestHandler(options: AgentHttpOptions = {}) {
       }
     }
 
+    if (imageMutation) {
+      try {
+        const id = decodeURIComponent(imageProfile?.[1] ?? "");
+        if (imageAction === "test") {
+          sendJson(
+            res,
+            200,
+            await testImageProviderConnection(id, {
+              store: imageStore,
+              fetchImpl: options.fetchImpl,
+            }),
+          );
+        } else if (method === "DELETE") {
+          imageStore.deleteProfile(id);
+          sendJson(res, 200, {
+            ok: true,
+            deleted: true,
+            ...imageStore.getStatus(),
+          });
+        } else {
+          const profile =
+            imageAction === "activate"
+              ? imageStore.activateProfile(id)
+              : imageCollection
+                ? imageStore.createProfile(await readJsonBody(req, 1_000_000))
+                : imageStore.updateProfile(
+                    id,
+                    await readJsonBody(req, 1_000_000),
+                  );
+          sendJson(res, 200, { ok: true, profile, ...imageStore.getStatus() });
+        }
+      } catch (err) {
+        sendJson(res, 400, { error: sanitizeError(err, "图像服务配置失败") });
+      }
+      return;
+    }
+    if (imageOperation) {
+      const controller = new AbortController();
+      req.on("aborted", () => controller.abort());
+      res.on("close", () => {
+        if (!res.writableEnded) controller.abort();
+      });
+      try {
+        const operation =
+          imageOperation[1] === "generate"
+            ? generateImageAsset
+            : editImageAsset;
+        const result = await operation(
+          await readJsonBody(req, 17 * 1024 * 1024),
+          {
+            store: imageStore,
+            fetchImpl: options.fetchImpl,
+            signal: controller.signal,
+          },
+        );
+        sendJson(res, 200, result);
+      } catch (err) {
+        const error = sanitizeError(err, "图像处理失败");
+        sendJson(res, error.startsWith("未配置图像生成插件") ? 503 : 400, {
+          error,
+        });
+      }
+      return;
+    }
+    if (pathname === "/api/agent/code-connect/scan") {
+      try {
+        const { existingLibrary, ...input } = codeConnectScanSchema.parse(
+          await readJsonBody(req),
+        );
+        const scanned = await scanLocalCodebase({
+          ...input,
+          existingLibrary:
+            existingLibrary === undefined
+              ? undefined
+              : parseLibrary(existingLibrary),
+        });
+        sendJson(res, 200, { ok: true, ...scanned });
+      } catch (err) {
+        const code = (err as NodeJS.ErrnoException | null)?.code;
+        const message = err instanceof Error ? err.message : "";
+        let error = "代码库扫描失败，请检查仓库路径和源码文件";
+        if (code === "ENOENT") error = "仓库目录或源码文件不存在";
+        else if (
+          code === "ENOTDIR" ||
+          message === "Expected repository directory"
+        )
+          error = "请选择有效的仓库目录";
+        else if (code === "EACCES" || code === "EPERM")
+          error = "没有权限读取仓库目录或源码文件";
+        else if (
+          /Restricted|escapes repository|without traversal/i.test(message)
+        )
+          error = "仓库路径受限，请选择允许扫描的目录";
+        else if (message === "仓库目录规模过大，请缩小扫描子目录范围")
+          error = message;
+        else if (/too large|exceeds|file count/i.test(message))
+          error = "源码文件数量或大小超出扫描限制";
+        else if (message === "No exported React components found")
+          error = "未找到导出的 React 组件";
+        sendJson(res, 400, { error });
+      }
+      return;
+    }
     if (pathname === "/api/agent/library-playbook") {
       try {
         const { library, existingGuide } = libraryPlaybookRequestSchema.parse(
@@ -841,6 +1045,9 @@ export function createAgentRequestHandler(options: AgentHttpOptions = {}) {
           providerId: probed.providerId,
           providerName: probed.providerName,
           label: input.label,
+          routingPreference: input.routingPreference,
+          fastModel: input.fastModel,
+          flagshipModel: input.flagshipModel,
           capabilityOverrides: input.capabilityOverrides,
           apiKey: (input.apiKey ?? "").trim(),
           baseUrl: probed.baseUrl,
@@ -1057,7 +1264,18 @@ export function createAgentRequestHandler(options: AgentHttpOptions = {}) {
           AbortSignal.timeout(designChatTimeoutMs),
         ]);
 
+        const resolvedImgProfile = imageStore.getResolvedProfile();
+        const imageGenerator: ImageGeneratorCallback | undefined =
+          resolvedImgProfile
+            ? (args, opts) =>
+                generateImageAsset(args, {
+                  profile: resolvedImgProfile,
+                  fetchImpl: options.fetchImpl,
+                  signal: opts.signal,
+                })
+            : undefined;
         const runOptions = {
+          imageGenerator,
           adapterConfig: {
             providerId: profile.providerId,
             baseUrl: profile.baseUrl,
@@ -1088,6 +1306,14 @@ export function createAgentRequestHandler(options: AgentHttpOptions = {}) {
           { ...input, document: parseDocument(input.document) },
           {
             ...runOptions,
+            routingPreference:
+              input.routingPreference ?? profile.routingPreference,
+            fastModel: profile.fastModel,
+            flagshipModel: profile.flagshipModel,
+            models: profile.models,
+            onPartial: wantsSse
+              ? (partial) => writeSse("partial", partial)
+              : undefined,
             skillProvider: skillRegistry.asRuntimeProvider(),
             onProgress: wantsSse
               ? (progress) => writeSse("progress", progress)
@@ -1189,3 +1415,5 @@ export function createAgentRequestHandler(options: AgentHttpOptions = {}) {
 
   return Object.assign(handler, { store, skillRegistry });
 }
+
+export { createAgentRequestHandler as createAgentHttpHandler };

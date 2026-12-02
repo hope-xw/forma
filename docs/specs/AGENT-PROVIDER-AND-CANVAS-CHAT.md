@@ -1,7 +1,7 @@
 # Forma 多模型配置、能力识别与画布对话设计规格
 
-- **最近更新日期**：2026-11-30
-- **状态**：已实施并验收（v2.2：跨文件/重启模型自动水合、彻底移除「创作设置」浮层与引擎模式暴露、独立 MCP 集成弹窗；单测 + HTTP 集成测试 + 生产构建 + 真实浏览器端到端验收）
+- **最近更新日期**：2026-12-02
+- **状态**：已实施并验收（v2.3：大小模型分级路由配置、BYOK 生图插件标签页、SSE 流式 `partial`/`route` 事件与 Code Connect 扫描路由；单测 + HTTP 集成测试 + 生产构建 + 真实浏览器端到端验收）
 - **关联源码**：
   - 后端供应商与能力真相源：[provider-registry.ts](../../src/agent/provider-registry.ts)、[model-catalog.ts](../../src/agent/model-catalog.ts)、[capabilities.ts](../../src/agent/capabilities.ts)、[adapters.ts](../../src/agent/adapters.ts)
   - 工具调用与蓝图引擎：[forma-tools.ts](../../src/agent/forma-tools.ts)、[context-builder.ts](../../src/agent/context-builder.ts)、[blueprint-compiler.ts](../../src/agent/blueprint-compiler.ts)、[design-engine.ts](../../src/agent/design-engine.ts)
@@ -11,6 +11,25 @@
 - **验收脚本**：[tests/agent-providers.test.ts](../../tests/agent-providers.test.ts)、[tests/agent-blueprint.test.ts](../../tests/agent-blueprint.test.ts)、[tests/agent-tools.test.ts](../../tests/agent-tools.test.ts)、[tests/agent-skills.test.ts](../../tests/agent-skills.test.ts)、[scripts/check-agent-canvas-chat.browser.js](../../scripts/check-agent-canvas-chat.browser.js)
 
 ---
+
+## 本机 Codex 生成流程（0.21.0）
+
+清空选区后，在 AI 输入区选择「本机 Codex」并描述流程。Codex 可返回答复，或生成最多 10 块可编辑画板的一笔提案。第一块是入口。按钮支持跳转、居中打开浮层、关闭浮层、按联网状态提交。带「需要联网」的点击动作在离线时执行备用动作；编辑器预览和导出的 React 共用此判断。示例订单的取消状态在当前原型会话中生效。
+
+采纳后，可从图层面板手改各页，再单选其中一个浮层迭代。当前文件、页面、选区或版本变化会使过期提案失效。生成的按钮和标签引用组件库，配色引用可在检查器中查看的设计变量。[流程编译](../../src/agent/codex-flow.ts) · [真实订单操作](../../scripts/check-codex-order-flow.mjs)
+
+## 本机 Codex 选区改稿（0.20.0）
+
+AI 设计助手和画布快捷输入区共用「设计助手来源」。选「本机 Codex」，单选当前页的图层或容器后输入需求。来源为当前编辑器的会话选项。用户发送后，Forma 调用本机已经登录的 Codex CLI，由该账号访问模型。Forma 的模型服务配置可以留空。0.21.0 起，清空选区可生成新流程；多选时禁用发送。
+
+| 操作 | 允许的结果 |
+| --- | --- |
+| 改文案或图层名 | 分别写入 `text` 或 `name`。容器按钮可以同时改文字子层和容器的点击动作。 |
+| 改点击跳转 | 将 `navigateTo` 映射为原型的单个 `navigate` 动作，支持同文件跨页目标画板，保留悬停、延时事件。已有条件或复合点击动作时提示原因。 |
+| 改字号、圆角、间距 | 字号 1–500，圆角 0–10000，自动布局间距 −1000–1000。字段已绑定变量时提示到属性栏处理。 |
+| 查看与采纳 | 画布「查看改动」展示图层、字段与前后值。「采纳到画布」产生一笔撤销记录。「丢弃」保留原稿。停止生成、切换选区或文件时，旧提案不能写入新上下文。 |
+
+回环接口 `POST /api/agent/local-codex/chat` 使用内置服务。模型输入为需求、选区树的相关字段和文档内目标画板的 ID 与名称。宿主限制最多 64 条修改，按 revision 校验整笔事务。CLI 缺失、登录或用量错误在当前会话中反馈。验收覆盖真实模型、受控的异步取消以及保存重开后的独立 React 工程。[实现](../../server/local-codex.ts) · [浏览器用例](../../scripts/check-local-codex.browser.js) · [交付记录](../evidence/2026-11-30/local-codex/browser.json)
 
 ## 一、设计目标与核心修正（v2 变更原因）
 
@@ -138,9 +157,20 @@ Web 开发/预览服务（[vite.config.ts](../../vite.config.ts)）与 Electron 
 | `/api/agent/skills/rescan` | `POST` | 重新扫描本地及已开启的外部标准技能目录 |
 | `/api/agent/skills/import` | `POST` | 导入第三方 `SKILL.md`（支持粘贴内容或安全导入本地目录至 `~/.forma/skills/`） |
 | `/api/agent/skills/:id` | `PATCH` / `DELETE` | 启停技能、切换扫描外部开放目录或删除已导入技能 |
-| `/api/agent/chat` | `POST` | 多轮画布对话与原生 Tool-Calling 设计引擎（支持 SSE 推送工具/技能调用进度与结果 `toolTrace`、`activatedSkills`） |
+| `/api/agent/chat` | `POST` | 多轮画布对话与原生 Tool-Calling 设计引擎（支持 SSE 推送 `route` 分级路由、`partial` 增量预览、工具/技能调用进度与结果 `toolTrace`、`activatedSkills`；支持 `designDirection`、`explorationCount`、`routingPreference`、`pinContext`） |
+| `/api/agent/image-providers` | `GET` / `POST` | 列出内置 6 类生图预设与已保存生图连接（脱敏），或新增保存至本机 `0600` 文件 `~/.forma/image-providers.json` |
+| `/api/agent/image-providers/:id` | `PATCH` / `DELETE` | 切换启用生图连接、更新模型/地址/凭据或删除连接 |
+| `/api/agent/image-providers/:id/test` | `POST` | 对已保存生图连接执行安全连通性探测（脱敏错误） |
+| `/api/agent/image/generate` | `POST` | 通过启用 BYOK 生图插件生成受控尺寸位图并回传 SHA-256 资产元数据 |
+| `/api/agent/image/edit` | `POST` | 执行换背景（`replace_bg`）、变体或去背抠图（`remove_bg`，未配置云端插件时自动降级本机离线前景边缘抠图） |
+| `/api/agent/code-connect/scan` | `POST` | 安全扫描本机 React / Tailwind / Storybook 仓库路径或浏览器直传源码文件，输出带 `codeConnect` 与 `aiGuide` 的 `ComponentLibrary` |
 | `/api/agent/generate` | `POST` | 兼容原有单轮事务生成接口 |
 | `/api/agent/sessions*` | `POST` / `GET` / `DELETE` | 外部 MCP 配对会话接口（扩展查询端点，向后兼容旧 3 端点） |
+
+### 4.1 大小模型分级路由与生图插件配置（`v0.22.0`）
+
+- **分级路由持久化（`AgentProfile` 扩展）**：每个已保存模型连接支持在「已保存连接」标签页独立配置 `routingPreference`（`auto` / `fast` / `flagship`）、`fastModel` 与 `flagshipModel`（支持传 `null` 清除恢复自动选择）。AI 侧栏与画布对话输入栏默认显示「遵循配置」，并可按单轮对话临时覆盖路由策略。
+- **图像生成标签页（[ImageProviderConfigTab.tsx](../../src/editor/ImageProviderConfigTab.tsx)）**：在 [ModelConfigModal.tsx](../../src/editor/ModelConfigModal.tsx) 中新增第 3 个懒加载标签页「图像生成」，仅在用户切换至该页签时请求 `/api/agent/image-providers`（保持冷启动 `0` 请求），支持 6 家预设选择、自定义端点与独立抠图 URL、脱敏状态展示、连通性测试与一键启停/删除。
 
 ---
 

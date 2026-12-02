@@ -10,7 +10,11 @@ import {
   type KeyboardEvent,
 } from "react";
 import type { DesignDocument } from "../../domain/document";
-import { transact } from "../../domain/commands";
+import { transact, type Operation } from "../../domain/commands";
+import { extractDesignDirectionFromDocument } from "../../domain/design-direction";
+import { linkedPrototypeScene, nodeInteractions } from "../../domain/prototype";
+import { prototypeProgram } from "../../compiler/runtime";
+import type { DesignDirectionDraft } from "../DesignDirectionCard";
 import type { AgentProgressStage } from "../../agent/design-engine";
 import {
   buildManualEpisodeFromSelection,
@@ -55,11 +59,15 @@ import {
   updateProviderProfile,
   type AgentAttachment,
   type AgentChatProgress,
+  type AgentChatResult,
   type CompileDiagnostic,
   type AgentHistoryTurn,
   type AgentMention,
   type AgentStatusResponse,
   type GenerationMode,
+  type PartialDesignSnapshot,
+  type PinContextPayload,
+  type RoutingPreference,
   type ScopeProposal,
   type HtmlDesignDraftProposal,
 } from "../agent-client";
@@ -108,6 +116,7 @@ import {
 
 export interface AgentPanelProps {
   localCodex?: boolean;
+  tabActive?: boolean;
   codexTabActive?: boolean;
   onLocalCodexChange?(active: boolean): void;
   document: DesignDocument;
@@ -124,12 +133,17 @@ export interface AgentPanelProps {
   onRefreshEpisodes?(): void;
   onOpenFileBrowser?(): void;
   onOpenPromoteModule?(): void;
+  onOpenSketchReconstruct?(): void;
+  onOpenPrototypePreview?(): void;
   canPromoteSelection?: boolean;
   onInstallProjectLibrary?(libraryId: string): Promise<void> | void;
   selection: string | null;
   selectionIds?: string[];
   selectionCount: number;
   apply?(transaction: Transaction): DesignDocument | void;
+  onApplyOperations?(ops: Operation[]): DesignDocument | void;
+  onStreamingPreview?(doc: DesignDocument | null): void;
+  onFocusNodes?(ids: string[]): void;
   onCommitProposal?(
     proposal: PendingAgentProposal,
   ): Promise<boolean | void> | void;
@@ -143,7 +157,18 @@ export interface AgentPanelProps {
   applyingProposal?: boolean;
   onPendingProposalChange?(proposal: PendingAgentProposal | null): void;
   viewportCenter?: { x: number; y: number };
-  externalChatRequest?: ExternalChatRequest | null;
+  externalChatRequest?:
+    | (ExternalChatRequest & {
+        routingPreference?: RoutingPreference;
+        explorationCount?: 1 | 3;
+        pinContext?: PinContextPayload;
+        targetLibraryId?: string;
+        generationMode?: GenerationMode;
+        forceGateway?: boolean;
+        onDispatched?: () => void;
+        onRejected?: (reason: string, message?: string) => void;
+      })
+    | null;
   cancelToken?: number;
   onBusyChange?(busy: boolean, progressText: string, error: string): void;
   onUndoLastApply?(): void;
@@ -211,6 +236,7 @@ export function useAgentSession({
   getFileDocumentEpoch,
   fileLifetimeInvalid = false,
   localCodex = false,
+  tabActive = true,
   codexTabActive = true,
   onLocalCodexChange,
   onFileLifetimeInvalidated,
@@ -221,12 +247,17 @@ export function useAgentSession({
   onRefreshEpisodes,
   onOpenFileBrowser,
   onOpenPromoteModule,
+  onOpenSketchReconstruct,
+  onOpenPrototypePreview,
   canPromoteSelection,
   onInstallProjectLibrary,
   selection,
   selectionCount,
   selectionIds,
   apply,
+  onApplyOperations,
+  onStreamingPreview,
+  onFocusNodes,
   onCommitProposal,
   applyingProposal = false,
   lastAppliedProposalEvent,
@@ -266,6 +297,33 @@ export function useAgentSession({
   const [activeSkills, setActiveSkills] = useState<string[]>([]);
   const [skillError, setSkillError] = useState("");
   const [switchingModel, setSwitchingModel] = useState(false);
+  const [routingPreference, setRoutingPreference] = useState<
+    "" | RoutingPreference
+  >("");
+  const [explorationCount, setExplorationCount] = useState<1 | 3>(1);
+  const effectiveExplorationCount: 1 | 3 =
+    localCodex || hasSelection ? 1 : explorationCount;
+  const [lastRouteInfo, setLastRouteInfo] = useState<
+    AgentChatResult["routeInfo"] | null
+  >(null);
+  const onStreamingPreviewRef = useRef(onStreamingPreview);
+  onStreamingPreviewRef.current = onStreamingPreview;
+  const tabActiveRef = useRef(tabActive);
+  tabActiveRef.current = tabActive;
+  const partialPreviewGenRef = useRef(0);
+  useLayoutEffect(() => {
+    tabActiveRef.current = tabActive;
+    if (!tabActive) {
+      partialPreviewGenRef.current += 1;
+      onStreamingPreview?.(null);
+    }
+    return () => {
+      if (!tabActiveRef.current) {
+        partialPreviewGenRef.current += 1;
+        onStreamingPreview?.(null);
+      }
+    };
+  }, [tabActive, onStreamingPreview]);
   const generationMode: GenerationMode = "auto";
 
   const effectiveFileKey = fileKey ?? "forma.document.v1";
@@ -601,6 +659,42 @@ export function useAgentSession({
       abort.current?.abort();
       abort.current = null;
       statusRequest.current?.abort();
+      onStreamingPreviewRef.current?.(null);
+    };
+  }, []);
+
+  const saveDesignDirection = useCallback(
+    (draft: DesignDirectionDraft) => {
+      const currentDoc = latestRef.current.document;
+      const op: Operation = {
+        type: "setDesignDirection",
+        direction: {
+          markdown: draft.markdown,
+          presetId: draft.presetId,
+          styleTokens: currentDoc.designDirection?.styleTokens,
+          updatedAt: draft.updatedAt ?? new Date().toISOString(),
+        },
+      };
+      if (onApplyOperations) {
+        onApplyOperations([op]);
+      } else if (apply) {
+        apply({
+          baseRevision: currentDoc.revision,
+          operations: [op],
+        });
+      }
+    },
+    [apply, onApplyOperations],
+  );
+
+  const extractDesignDirection = useCallback((): DesignDirectionDraft => {
+    const extracted = extractDesignDirectionFromDocument(
+      latestRef.current.document,
+    );
+    return {
+      markdown: extracted.markdown,
+      presetId: extracted.presetId,
+      updatedAt: extracted.updatedAt,
     };
   }, []);
 
@@ -770,6 +864,7 @@ export function useAgentSession({
 
   function cancelChat(reportCancellation = false) {
     const controller = abort.current;
+    onStreamingPreviewRef.current?.(null);
     if (!controller) return;
     if (reportCancellation) {
       if (refining.current) {
@@ -805,6 +900,7 @@ export function useAgentSession({
     setMentions([]);
     setAttachments([]);
     setAppliedRevision(null);
+    setLastRouteInfo(null);
     lastAppliedProposalRef.current = null;
     setEpisodeSavedNote("");
     setError(message);
@@ -852,11 +948,30 @@ export function useAgentSession({
     confirmedScope?: ScopeProposal;
     scopeMessageId?: string;
     sourceSkills?: string[];
+    routingPreference?: RoutingPreference;
+    explorationCount?: 1 | 3;
+    pinContext?: PinContextPayload;
+    targetLibraryId?: string;
+    generationMode?: GenerationMode;
+    forceGateway?: boolean;
+    onDispatched?: () => void;
+    onRejected?: (reason: string, message?: string) => void;
   }) {
+    let rejectedNotified = false;
+    const notifyRejected = (reason: string, message?: string) => {
+      if (rejectedNotified) return;
+      rejectedNotified = true;
+      inputReq.onRejected?.(reason, message);
+    };
+
     const trimmed = inputReq.prompt.trim();
-    if (!trimmed) return;
+    if (!trimmed) {
+      notifyRejected("empty-prompt", "请输入修改指令");
+      return;
+    }
     if (lifetimeInvalid) {
       clearChatContext(lifetimeMismatchMessage);
+      notifyRejected("lifetime-invalid", lifetimeMismatchMessage);
       return;
     }
     const {
@@ -869,10 +984,46 @@ export function useAgentSession({
       messages: currentMessages,
     } = latestRef.current;
 
-    if (localCodex && (count > 1 || !codexTabActive || (count === 1 && !sel))) {
-      setError("请单选图层进行改稿，或清空选区生成流程");
+    const forceGateway = Boolean(
+      inputReq.forceGateway ||
+      inputReq.attachments?.length ||
+      inputReq.pinContext,
+    );
+    const effectiveLocalCodex = localCodex && !forceGateway;
+
+    if (
+      effectiveLocalCodex &&
+      (count > 1 || !codexTabActive || (count === 1 && !sel))
+    ) {
+      const msg = "请单选图层进行改稿，或清空选区生成流程";
+      setError(msg);
+      notifyRejected("codex-selection", msg);
       return;
     }
+
+    if (!effectiveLocalCodex && forceGateway) {
+      if (!currentStatus?.configured) {
+        const msg = inputReq.attachments?.length
+          ? "截图/草图重构与图片附件需要连接云端模型网关，请先配置可用的多模态模型"
+          : "当前功能需要连接云端模型网关，请先配置可用的 AI 模型";
+        setError(msg);
+        openModelConfig();
+        notifyRejected("not-configured", msg);
+        return;
+      }
+      if (
+        inputReq.attachments?.length &&
+        !currentStatus.activeProfile?.capabilities.supportsVision
+      ) {
+        const msg =
+          "当前激活的网关模型不支持视觉识图（Vision），请在模型设置中切换支持识图的模型";
+        setError(msg);
+        openModelConfig();
+        notifyRejected("no-vision", msg);
+        return;
+      }
+    }
+
     abort.current?.abort();
     refining.current = null;
     const controller = new AbortController();
@@ -883,7 +1034,7 @@ export function useAgentSession({
     const userMsgId = `u-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`;
     const assistantMsgId = `a-${userMsgId}`;
     let previewReady = false;
-    if (localCodex) checkRunRevision.current = isCurrent;
+    if (effectiveLocalCodex) checkRunRevision.current = isCurrent;
     const wireMentions: AgentMention[] = [];
     const explicitEpisodeIds: string[] = [];
 
@@ -893,10 +1044,9 @@ export function useAgentSession({
         project,
       }).scopeProjectId;
       if (scope !== baseScopeId || scope !== latestRef.current.scopeProjectId) {
-        resetChatScope(
-          project,
-          "此文件所属项目空间已在其他标签页切换，已重置会话上下文，请重新发送",
-        );
+        const msg =
+          "此文件所属项目空间已在其他标签页切换，已重置会话上下文，请重新发送";
+        resetChatScope(project, msg);
         return null;
       }
       return scope;
@@ -910,9 +1060,12 @@ export function useAgentSession({
       const liveProject = await readDurableSessionProject(sessionIdentity);
       if (controller.signal.aborted) return;
       const liveScopeId = checkProject(liveProject);
-      if (!liveScopeId) return;
+      if (!liveScopeId) {
+        notifyRejected("scope-changed");
+        return;
+      }
       const updateEpisodes = beginRead();
-      liveEpisodes = localCodex
+      liveEpisodes = effectiveLocalCodex
         ? []
         : await listScopeEpisodes(liveScopeId, {
             requireDurable: typeof indexedDB !== "undefined",
@@ -920,7 +1073,11 @@ export function useAgentSession({
       if (controller.signal.aborted) return;
       // Listing and scope verification use separate transactions.
       const verified = await readDurableSessionProject(sessionIdentity);
-      if (controller.signal.aborted || !checkProject(verified)) return;
+      if (controller.signal.aborted) return;
+      if (!checkProject(verified)) {
+        notifyRejected("scope-changed");
+        return;
+      }
       updateEpisodes(liveEpisodes);
       for (const mention of inputReq.mentions) {
         let { id } = mention;
@@ -932,6 +1089,7 @@ export function useAgentSession({
             cancelChat();
             setError(staleEpisodeMention);
             onRefreshEpisodes?.();
+            notifyRejected("stale-episode", staleEpisodeMention);
             return;
           }
           id = matches[0].id;
@@ -943,45 +1101,62 @@ export function useAgentSession({
         latestRef.current.document.id !== doc.id ||
         latestRef.current.document.revision !== baseRevision
       ) {
+        const msg = "生成期间文档已修改，已丢弃过期提案，可重新确认或发送";
         cancelChat();
-        setError("生成期间文档已修改，已丢弃过期提案，可重新确认或发送");
+        setError(msg);
+        notifyRejected("stale-revision", msg);
         return;
       }
     } catch (error) {
       if (controller.signal.aborted) return;
       if (isProjectMemoryUnavailableError(error)) {
+        const msg = "无法核验当前项目历史档案，请稍后重试";
         cancelChat();
-        setError("无法核验当前项目历史档案，请稍后重试");
-      } else rejectScopeRead(error);
+        setError(msg);
+        notifyRejected("memory-unavailable", msg);
+      } else {
+        rejectScopeRead(error);
+        notifyRejected("scope-read-error");
+      }
       return;
     }
 
     if (explicitEpisodeIds.length > MAX_EPISODE_MENTIONS) {
       cancelChat();
       setError(episodeMentionLimitNote);
+      notifyRejected("episode-limit", episodeMentionLimitNote);
       return;
     }
 
-    const roundSkills = localCodex
+    const roundSkills = effectiveLocalCodex
       ? []
       : (inputReq.sourceSkills ?? activeSkills);
     const generation = chatGeneration(
       selected,
-      generationMode,
+      inputReq.generationMode ?? generationMode,
       inputReq.confirmedScope,
     );
-    const libraryId = localCodex
+    const libraryId = effectiveLocalCodex
       ? undefined
       : generation.confirmedScope
         ? generation.confirmedScope.targetLibraryId
-        : selectedLibraryId || undefined;
-    const profile = localCodex ? null : currentStatus?.activeProfile;
+        : inputReq.targetLibraryId !== undefined
+          ? inputReq.targetLibraryId || undefined
+          : selectedLibraryId || undefined;
+    const profile = effectiveLocalCodex ? null : currentStatus?.activeProfile;
     const context = {
       prompt: trimmed,
       document: doc,
       selection: sel,
     };
+    const roundRouting: RoutingPreference | undefined = inputReq.fromCanvas
+      ? inputReq.routingPreference || undefined
+      : inputReq.routingPreference || routingPreference || undefined;
+    const requestedExplore = inputReq.explorationCount ?? explorationCount;
+    const roundExplorationCount: 1 | 3 =
+      effectiveLocalCodex || selected ? 1 : requestedExplore === 3 ? 3 : 1;
     setActiveSkills([]);
+    setLastRouteInfo(null);
     const userMsg: ChatMessage = {
       id: userMsgId,
       role: "user",
@@ -1040,12 +1215,27 @@ export function useAgentSession({
         );
     }
 
+    let streamFinished = false;
+    let lastSeq = -1;
+    let latestSnapshot: PartialDesignSnapshot | null = null;
+    let compilingPartial = false;
+
+    const clearStreamingPreview = () => {
+      streamFinished = true;
+      latestSnapshot = null;
+      onStreamingPreviewRef.current?.(null);
+    };
+
     function isCurrent() {
-      if (abort.current !== controller || controller.signal.aborted)
+      if (
+        abort.current !== controller ||
+        controller.signal.aborted ||
+        (!effectiveLocalCodex && !tabActiveRef.current)
+      )
         return false;
       const scopeChanged = latestRef.current.scopeProjectId !== baseScopeId;
       if (
-        (!localCodex ||
+        (!effectiveLocalCodex ||
           (latestRef.current.localCodex &&
             latestRef.current.codexTabActive &&
             latestRef.current.selection === sel &&
@@ -1055,6 +1245,7 @@ export function useAgentSession({
         latestRef.current.document.revision === baseRevision
       )
         return true;
+      clearStreamingPreview();
       controller.abort();
       restoreScope();
       setBusy(false);
@@ -1062,7 +1253,7 @@ export function useAgentSession({
       setError(
         scopeChanged
           ? staleProposalMessage
-          : localCodex
+          : effectiveLocalCodex
             ? "选区、文件或版本已改变，已停止本次 Codex 改稿"
             : "生成期间文档已修改，已丢弃过期提案，可重新确认或发送",
       );
@@ -1112,6 +1303,57 @@ export function useAgentSession({
       });
     }
 
+    async function drainPartialCompiler() {
+      if (compilingPartial) return;
+      compilingPartial = true;
+      try {
+        while (latestSnapshot && !streamFinished && isCurrent()) {
+          const snap = latestSnapshot;
+          latestSnapshot = null;
+          if (
+            !snap.partialDraft ||
+            (snap.kind !== "artboard" && snap.kind !== "html-chunk")
+          ) {
+            continue;
+          }
+          try {
+            const partialGen = partialPreviewGenRef.current;
+            const draftLib = snap.partialDraft.targetLibraryId ?? libraryId;
+            const compiled = await compileDraftProposal(
+              snap.partialDraft,
+              context,
+              center,
+              baseScopeId,
+              draftLib,
+            );
+            if (
+              streamFinished ||
+              !isCurrent() ||
+              partialGen !== partialPreviewGenRef.current
+            )
+              break;
+            const previewDoc = transact(
+              latestRef.current.document,
+              compiled.transaction,
+            );
+            if (
+              streamFinished ||
+              !isCurrent() ||
+              partialGen !== partialPreviewGenRef.current
+            )
+              break;
+            if (isCurrent()) {
+              onStreamingPreviewRef.current?.(previewDoc);
+            }
+          } catch {
+            // Ignore incomplete-partial compile glitches silently
+          }
+        }
+      } finally {
+        compilingPartial = false;
+      }
+    }
+
     try {
       const recalledEpisodes = rankProjectEpisodes({
         episodes: liveEpisodes,
@@ -1122,9 +1364,15 @@ export function useAgentSession({
         limit: 5,
       });
       const recalledEpisodeIds = recalledEpisodes.map((ep) => ep.id);
-      if (!isCurrent()) return;
+      if (!isCurrent()) {
+        if (!controller.signal.aborted) {
+          notifyRejected("stale", "生成期间文档已修改，已丢弃过期提案");
+        }
+        return;
+      }
+      inputReq.onDispatched?.();
       const result = await streamAgentChat(
-        localCodex
+        effectiveLocalCodex
           ? { ...context, executor: "local-codex", selectionCount: count }
           : {
               ...context,
@@ -1148,6 +1396,12 @@ export function useAgentSession({
               attachments: userMsg.attachments,
               viewportCenter: center,
               activeSkills: roundSkills.length ? roundSkills : undefined,
+              ...(roundRouting ? { routingPreference: roundRouting } : {}),
+              explorationCount: roundExplorationCount,
+              designDirection: doc.designDirection,
+              ...(inputReq.pinContext
+                ? { pinContext: inputReq.pinContext }
+                : {}),
             },
         (event) => {
           if (!isCurrent()) return;
@@ -1156,7 +1410,7 @@ export function useAgentSession({
             : undefined;
           reportProgress({
             stage: stage ?? "processing",
-            message: localCodex
+            message: effectiveLocalCodex
               ? "Codex 正在准备选区改稿…"
               : stage
                 ? FIXED_PROGRESS_LABELS[stage]
@@ -1168,9 +1422,36 @@ export function useAgentSession({
           });
         },
         controller.signal,
+        (snapshot) => {
+          if (streamFinished || !isCurrent()) return;
+          if (
+            typeof snapshot.sequence === "number" &&
+            snapshot.sequence <= lastSeq
+          ) {
+            return;
+          }
+          if (typeof snapshot.sequence === "number") {
+            lastSeq = snapshot.sequence;
+          }
+          if (snapshot.boardName) {
+            reportProgress({
+              stage: "generating",
+              message: `正在渐进生成画板：${snapshot.boardName}`,
+            });
+          }
+          if (
+            !effectiveLocalCodex &&
+            snapshot.partialDraft &&
+            (snapshot.kind === "artboard" || snapshot.kind === "html-chunk")
+          ) {
+            latestSnapshot = snapshot;
+            void drainPartialCompiler();
+          }
+        },
       );
 
       if (!(await isCurrentDurable())) return;
+      if (result.routeInfo) setLastRouteInfo(result.routeInfo);
       const draftLibraryId =
         result.htmlDraft?.targetLibraryId ??
         result.targetLibraryId ??
@@ -1190,7 +1471,7 @@ export function useAgentSession({
         const tx = validateProposal(context, result.transaction);
         proposal = {
           transaction: tx,
-          ...(localCodex && { codexSelection: sel }),
+          ...(effectiveLocalCodex && { codexSelection: sel }),
           summary: result.summary || `${tx.operations.length} 项改动`,
           reply: result.reply,
           createdRootIds: result.createdRootIds?.length
@@ -1199,6 +1480,8 @@ export function useAgentSession({
           stats: result.stats,
           scopeProjectId: baseScopeId,
           source: "chat",
+          ...(roundExplorationCount === 3 &&
+            !effectiveLocalCodex && { explorationCount: 3 }),
         };
       } else if (result.htmlDraft) {
         reportProgress({
@@ -1213,7 +1496,11 @@ export function useAgentSession({
           draftLibraryId,
         );
         if (!(await isCurrentDurable())) return;
-        proposal = compiled;
+        proposal = {
+          ...compiled,
+          ...(roundExplorationCount === 3 &&
+            !effectiveLocalCodex && { explorationCount: 3 }),
+        };
         diagnostics.push(...compiled.diagnostics);
       }
       if (proposal)
@@ -1263,12 +1550,13 @@ export function useAgentSession({
       setMessages((prev) => [...prev, assistantMsg]);
       if (
         inputReq.fromCanvas &&
-        (assistantMsg.scopeProposal || (localCodex && !proposal))
+        (assistantMsg.scopeProposal || (effectiveLocalCodex && !proposal))
       )
         window.dispatchEvent(new Event(canvasScopeReady));
 
       if (!proposal) return;
       previewReady = true;
+      clearStreamingPreview();
       updatePendingProposal(proposal, assistantMsgId);
       const rootId = proposal.createdRootIds[0];
       if (
@@ -1334,7 +1622,12 @@ export function useAgentSession({
             result.htmlDraft.targetLibraryId ?? draftLibraryId,
           );
           if (!(await isCurrentDurable())) return;
-          refined = compiled;
+          refined = {
+            ...compiled,
+            ...(proposal.explorationCount !== undefined && {
+              explorationCount: proposal.explorationCount,
+            }),
+          };
           for (const warning of compiled.diagnostics)
             if (
               !diagnostics.some(
@@ -1375,8 +1668,11 @@ export function useAgentSession({
     } catch (err) {
       if (!isCurrent()) return;
       if (!(await isCurrentDurable())) return;
-      setError(err instanceof Error ? err.message : "生成失败");
+      const msg = err instanceof Error ? err.message : "生成失败";
+      setError(msg);
+      notifyRejected("stream-error", msg);
     } finally {
+      clearStreamingPreview();
       if (!previewReady) restoreScope();
       if (abort.current === controller) {
         checkRunRevision.current = null;
@@ -1390,7 +1686,16 @@ export function useAgentSession({
 
   function submitComposer(
     card = latestAssistant,
-    canvasInput?: ComposerInput,
+    canvasInput?: ComposerInput & {
+      routingPreference?: RoutingPreference;
+      explorationCount?: 1 | 3;
+      pinContext?: PinContextPayload;
+      targetLibraryId?: string;
+      generationMode?: GenerationMode;
+      forceGateway?: boolean;
+      onDispatched?: () => void;
+      onRejected?: (reason: string, message?: string) => void;
+    },
     retry = false,
   ) {
     let input: ComposerInput = retry
@@ -1400,22 +1705,42 @@ export function useAgentSession({
       const captured = captureExternalMentions(canvasInput.mentions, episodes);
       if (!captured) {
         setError(staleEpisodeMention);
+        canvasInput.onRejected?.("stale-episode", staleEpisodeMention);
         return;
       }
       input = { ...canvasInput, mentions: captured };
     }
+    const forceGateway = Boolean(
+      canvasInput?.forceGateway ||
+      input.attachments?.length ||
+      canvasInput?.pinContext,
+    );
+    const effectiveLocalCodex = localCodex && !forceGateway;
     const origin = {
       clearComposer: !canvasInput && !retry,
       fromCanvas: !!canvasInput,
+      routingPreference: canvasInput?.routingPreference,
+      explorationCount: canvasInput?.explorationCount,
+      pinContext: canvasInput?.pinContext,
+      targetLibraryId: canvasInput?.targetLibraryId,
+      generationMode: canvasInput?.generationMode,
+      forceGateway,
+      onDispatched: canvasInput?.onDispatched,
+      onRejected: canvasInput?.onRejected,
     };
-    if (localCodex) input = { prompt: input.prompt, mentions: [] };
-    const scope = localCodex ? undefined : card?.scopeProposal;
+    if (effectiveLocalCodex) input = { prompt: input.prompt, mentions: [] };
+    const scope = effectiveLocalCodex ? undefined : card?.scopeProposal;
     const supplement = input.prompt.trim();
     if (
-      localCodex ||
+      effectiveLocalCodex ||
       !card ||
       !scope ||
       card.scopeConfirmed ||
+      Boolean(canvasInput?.pinContext) ||
+      Boolean(canvasInput?.forceGateway) ||
+      Boolean(input.attachments?.length) ||
+      canvasInput?.targetLibraryId !== undefined ||
+      Boolean(canvasInput?.generationMode) ||
       scopeProblem(
         card,
         selection,
@@ -1425,6 +1750,7 @@ export function useAgentSession({
       )
     ) {
       if (supplement) void runChat({ ...input, ...origin });
+      else canvasInput?.onRejected?.("empty-prompt", "请输入修改指令");
       return;
     }
     const original = messages.find((m) => m.id === card.sourceMessageId);
@@ -1454,6 +1780,11 @@ export function useAgentSession({
         externalChatRequest.scopeProjectId === scopeId
       )
         submitRef.current(undefined, externalChatRequest);
+      else
+        externalChatRequest.onRejected?.(
+          "scope-mismatch",
+          "当前页面或项目上下文已切换，请重新提交",
+        );
     }
   }, [externalChatRequest, onExternalChatConsumed, activePageId, scopeId]);
 
@@ -1509,6 +1840,9 @@ export function useAgentSession({
         throw new Error("画布已有变动，请重新生成");
       const afterDoc = apply(activeProposal.transaction);
       if (afterDoc) {
+        if (activeProposal.createdRootIds.length > 0) {
+          onFocusNodes?.(activeProposal.createdRootIds);
+        }
         markApplied(
           activeProposal,
           afterDoc.revision,
@@ -1806,6 +2140,28 @@ export function useAgentSession({
       submitComposer();
     }
   }
+  const canPlayPrototype = useMemo(() => {
+    const hasInteractiveRule = document.nodes.some(
+      (n) =>
+        n.type !== "slice" &&
+        n.type !== "section" &&
+        nodeInteractions(n).some(
+          (rule) =>
+            Boolean(rule.flow) ||
+            Boolean(rule.scroll) ||
+            Boolean(rule.actions?.length) ||
+            Boolean(rule.otherwise?.length),
+        ),
+    );
+    if (!hasInteractiveRule) return false;
+    try {
+      const program = prototypeProgram(linkedPrototypeScene(document));
+      return Boolean(program && program.flows.length > 0);
+    } catch {
+      return false;
+    }
+  }, [document]);
+
   return {
     header: {
       selectedNode,
@@ -1830,6 +2186,7 @@ export function useAgentSession({
       clearHistory() {
         setMessages([]);
         setAppliedRevision(null);
+        setLastRouteInfo(null);
         setError("");
       },
       showProjectContextStrip,
@@ -1838,6 +2195,20 @@ export function useAgentSession({
       installDefaultLibrary,
       installingLibrary,
       lifetimeInvalid,
+    },
+    direction: {
+      visible: !localCodex,
+      value: document.designDirection
+        ? {
+            markdown: document.designDirection.markdown,
+            presetId: document.designDirection.presetId,
+            updatedAt: document.designDirection.updatedAt,
+          }
+        : null,
+      disabled: busy || lifetimeInvalid,
+      busy,
+      onSave: saveDesignDirection,
+      onExtractFromDocument: extractDesignDirection,
     },
     drawer: memoryDrawerOpen ? drawer : null,
     conversation: {
@@ -1848,6 +2219,7 @@ export function useAgentSession({
       hasSelection,
       connection,
       statusNote,
+      lastRouteInfo,
       openModelConfig,
       connect,
       quickPrompts,
@@ -1871,6 +2243,8 @@ export function useAgentSession({
         : null,
       showApplied: appliedRevision === document.revision && !activeProposal,
       episodeSavedNote,
+      canPlayPrototype,
+      onOpenPrototypePreview,
       onPromote: canPromoteSelection ? onOpenPromoteModule : undefined,
       onUndo: onUndoLastApply
         ? () => {
@@ -1913,12 +2287,18 @@ export function useAgentSession({
       busy,
       setPrompt,
       onComposerKeyDown,
+      routingPreference,
+      setRoutingPreference,
+      explorationCount,
+      effectiveExplorationCount,
+      setExplorationCount,
       mentionOpen,
       toggleMentions() {
         setMentionOpen((v) => !v);
       },
       connection,
       supportsVision,
+      onOpenSketchReconstruct,
       fileInputRef,
       handleAddImages,
       activeProfile,

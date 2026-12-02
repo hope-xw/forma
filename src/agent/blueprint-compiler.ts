@@ -1,5 +1,9 @@
+import {
+  synthesizePrototypeVariables,
+  verifyInteractiveFlowTransaction,
+  type ParsedFormaVarSpec,
+} from "./interactive-wiring";
 import { maxGradientStops } from "../domain/document-limits";
-import { variantFor } from "../domain/component-slots";
 import svgpath from "svgpath";
 import {
   imageId,
@@ -60,6 +64,11 @@ export interface BlueprintInteraction {
   delayMs?: number;
   flow?: string;
   scroll?: "vertical" | "horizontal" | "both";
+  requiresOnline?: boolean;
+  submit?: { successRef: string; failureRef: string };
+  set?: { variable: string; value: string | number | boolean };
+  toggle?: string;
+  input?: string;
   navigateToRef?: string;
   navigateToId?: string;
   overlayRef?: string;
@@ -1553,7 +1562,6 @@ function svgToVector(source: string, color: string) {
 function normalizeInteraction(
   raw: BlueprintInteraction | undefined,
   refMap: ReadonlyMap<string, string>,
-  validTargets: ReadonlySet<string>,
   isTopLevelFrame: boolean,
 ): Interaction | undefined {
   if (!raw || typeof raw !== "object") return undefined;
@@ -1595,11 +1603,20 @@ function normalizeInteraction(
 
   const resolveRef = (ref?: string) => {
     if (!ref) return undefined;
-    const mapped = refMap.get(ref) ?? ref;
-    return validTargets.has(mapped) ? mapped : undefined;
+    return refMap.get(ref) ?? ref;
   };
 
   const navTarget = resolveRef(raw.navigateToRef ?? raw.navigateToId);
+  if (raw.set)
+    actions.push({
+      kind: "set",
+      variable: raw.set.variable,
+      value: raw.set.value,
+    });
+  if (typeof raw.toggle === "string")
+    actions.push({ kind: "toggle", variable: raw.toggle });
+  if (typeof raw.input === "string")
+    actions.push({ kind: "input", variable: raw.input });
   if (navTarget) {
     actions.push({
       kind: "navigate",
@@ -1628,24 +1645,49 @@ function normalizeInteraction(
     actions.push({ kind: "openLink", url: raw.openLink.trim() });
   }
 
-  // Also preserve valid raw actions if provided and no shorthand was given
-  if (actions.length === 0 && Array.isArray(raw.actions)) {
-    for (const candidate of raw.actions) {
-      if (!candidate || typeof candidate !== "object") continue;
-      const copy = { ...(candidate as Record<string, unknown>) };
-      if (typeof copy.target === "string") {
-        copy.target = refMap.get(copy.target) ?? copy.target;
+  const otherwise: NonNullable<Interaction["actions"]> = [];
+  const appendActions = (
+    items: unknown[] | undefined,
+    branch: typeof actions,
+  ) => {
+    for (const item of Array.isArray(items) ? items : []) {
+      if (!item || typeof item !== "object") continue;
+      const copy = { ...item } as Record<string, unknown>;
+      if (copy.kind === "submit" && branch === actions) {
+        submit(copy.successRef ?? copy.target, copy.failureRef ?? copy.failure);
+        continue;
       }
-      const parsedAction = interactionSchema.shape.actions
+      if (typeof copy.target === "string")
+        copy.target = refMap.get(copy.target) ?? copy.target;
+      const parsed = interactionSchema.shape.actions
         .unwrap()
         .element.safeParse(copy);
-      if (parsedAction.success) {
-        actions.push(parsedAction.data);
-      }
+      if (parsed.success) branch.push(parsed.data);
     }
+  };
+  let online = raw.requiresOnline === true;
+  function submit(success: unknown, failure: unknown) {
+    if (typeof success !== "string" || typeof failure !== "string") return;
+    online = true;
+    actions.push({
+      kind: "navigate",
+      target: refMap.get(success) ?? success,
+      transition,
+    });
+    otherwise.push({
+      kind: "navigate",
+      target: refMap.get(failure) ?? failure,
+      transition,
+    });
   }
+  if (raw.submit) submit(raw.submit.successRef, raw.submit.failureRef);
+  appendActions(raw.actions, actions);
+  appendActions(raw.otherwise, otherwise);
 
   const candidate: Record<string, unknown> = {};
+  if (online) candidate.requiresOnline = true;
+  if (raw.condition) candidate.condition = raw.condition;
+  if (otherwise.length) candidate.otherwise = otherwise;
   if (raw.trigger && ["click", "hover", "delay"].includes(raw.trigger)) {
     candidate.trigger = raw.trigger;
   } else if (actions.length > 0) {
@@ -2251,12 +2293,6 @@ export function compileBlueprintToTransaction(
 
   const usedIds = collectExistingIds(doc);
   const refMap = new Map<string, string>();
-  const validInteractionTargets = new Set<string>(
-    doc.nodes
-      .filter((n) => n.parentId === null && n.type === "frame")
-      .map((n) => n.id),
-  );
-
   const allowedSelectionSet = selection ? subtreeIds(doc, [selection]) : null;
   const selectedNode = selection
     ? doc.nodes.find((n) => n.id === selection)
@@ -2448,12 +2484,7 @@ export function compileBlueprintToTransaction(
     }
     const interaction =
       "interaction" in bp
-        ? normalizeInteraction(
-            bp.interaction,
-            refMap,
-            validInteractionTargets,
-            parentId === null,
-          )
+        ? normalizeInteraction(bp.interaction, refMap, parentId === null)
         : undefined;
     if (
       !adapt &&
@@ -2669,23 +2700,6 @@ export function compileBlueprintToTransaction(
     ) {
       refMap.set(node.id.trim(), allocated);
     }
-    if (isTopLevel) {
-      if (node.type === "component") {
-        const ref = resolveLibraryComponent(
-          doc,
-          node.libraryId,
-          node.componentId,
-          node.variantId,
-          node.variantProperties,
-          [],
-        );
-        const root =
-          ref && variantFor(doc, ref)?.nodes.find((n) => !n.parentId);
-        if (root && (root.type === "frame" || (adapt && isContainer(root))))
-          validInteractionTargets.add(allocated);
-      } else if (normalizeNodeType(node) === "frame")
-        validInteractionTargets.add(allocated);
-    }
     if (node.type !== "component" && Array.isArray(node.children)) {
       for (const child of node.children) {
         preAllocateTree(child, false);
@@ -2795,7 +2809,6 @@ export function compileBlueprintToTransaction(
     const interaction = normalizeInteraction(
       bp.interaction,
       refMap,
-      validInteractionTargets,
       isRootArtboard && nodeType === "frame",
     );
     const control = normalizeControl(bp.control);
@@ -3011,7 +3024,6 @@ export function compileBlueprintToTransaction(
         const inter = normalizeInteraction(
           rawPatch.interaction as BlueprintInteraction,
           refMap,
-          validInteractionTargets,
           target.parentId === null && target.type === "frame",
         );
         if (inter) cleanPatch.interaction = inter;
@@ -3409,10 +3421,91 @@ export function compileBlueprintToTransaction(
     };
   }
 
-  const transaction = transactionSchema.parse({
+  const tx = transactionSchema.parse({
     baseRevision: doc.revision,
     operations: [...imageOperations, ...operations],
   });
+  let transaction = tx;
+  const system = componentSnapshot.designSystem ?? doc.designSystem;
+  const specs: ParsedFormaVarSpec[] = [];
+  let interactive = false;
+  for (const op of tx.operations) {
+    const patch =
+      op.type === "create"
+        ? op.node
+        : op.type === "update"
+          ? op.patch
+          : undefined;
+    if (!patch?.interaction && !patch?.interactions?.length) continue;
+    interactive = true;
+    const control =
+      patch.control ??
+      (op.type === "update" ? existingById.get(op.id)?.control : undefined);
+    const stateRef = (ref: string, example: string | boolean | number) => {
+      if (system && Object.hasOwn(system.variables, ref)) return ref;
+      const name = ref.replace(/^var:/, "");
+      const type =
+        typeof example === "boolean"
+          ? "boolean"
+          : typeof example === "number"
+            ? "number"
+            : "string";
+      specs.push({
+        name,
+        type,
+        defaultValue: type === "boolean" ? false : type === "number" ? 0 : "",
+      });
+      return "var:" + name;
+    };
+    for (const rule of [patch.interaction, ...(patch.interactions ?? [])]) {
+      if (!rule) continue;
+      if (rule.condition)
+        rule.condition.variable = stateRef(
+          rule.condition.variable,
+          rule.condition.value,
+        );
+      for (const action of [
+        ...(rule.actions ?? []),
+        ...(rule.otherwise ?? []),
+      ]) {
+        if ("variable" in action)
+          action.variable = stateRef(
+            action.variable,
+            action.kind === "set"
+              ? action.value
+              : action.kind === "input"
+                ? (control?.value ?? true)
+                : false,
+          );
+      }
+    }
+  }
+  if (interactive) {
+    const state = synthesizePrototypeVariables(
+      { ...doc, designSystem: system },
+      selection ? [] : specs,
+    );
+    if (state.changed)
+      tx.operations.push({
+        type: "setDesignSystem",
+        system: state.designSystem,
+      });
+    const primary = artboards.find((b) => !b.role || b.role === "primary");
+    const verified = verifyInteractiveFlowTransaction(
+      doc,
+      tx,
+      refMap,
+      primary && assignedIds.get(primary),
+    );
+    transaction = verified.transaction;
+    diagnostics.push(
+      ...verified.warnings.map((message) => ({
+        severity: "warning" as const,
+        code: "prototype-wiring",
+        message,
+      })),
+    );
+  }
 
   if (mode === "answer") {
     mode = createdRootIds.length > 0 ? "generate" : "edit";

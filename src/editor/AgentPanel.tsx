@@ -4,28 +4,36 @@ import {
   BookOpen,
   Check,
   CheckCircle2,
+  Columns3,
   FolderOpen,
   History,
   ImagePlus,
   Loader2,
   Package,
+  Play,
+  ScanLine,
   Settings2,
   Sparkles,
   Square,
   Trash2,
   Undo2,
   X,
+  Zap,
 } from "lucide-react";
 
 import { AgentMentionPopover, MentionKindIcon } from "./CanvasAgentBar";
 import { CodexSourcePicker } from "./CodexSourcePicker";
+import { DesignDirectionCard } from "./DesignDirectionCard";
 import { ModelConfigModal } from "./ModelConfigModal";
 import { SkillsModal } from "./SkillsModal";
+import type { RoutingPreference } from "./agent-client";
 import { compactModelLabel, mentionIdentity } from "./agent/agent-copy";
 import { EpisodeDrawer } from "./agent/EpisodeDrawer";
 import { ChatMessageItem, ProposalPreviewCard } from "./agent/ChatMessageItem";
 import { useAgentSession, type AgentPanelProps } from "./agent/useAgentSession";
 import "./agent-ui.css";
+import "./agent-wave-a.css";
+import "./agent-wave-b.css";
 
 export type { AgentPanelProps } from "./agent/useAgentSession";
 export type {
@@ -49,12 +57,42 @@ export {
 
 type AgentSession = ReturnType<typeof useAgentSession>;
 
+const ROUTE_TIER_LABELS = {
+  fast: "极速",
+  balanced: "均衡",
+  flagship: "旗舰",
+} as const;
+
+const ROUTING_PREF_LABELS: Record<RoutingPreference, string> = {
+  auto: "智能路由",
+  fast: "极速",
+  flagship: "旗舰",
+};
+
 export function AgentPanel(props: AgentPanelProps) {
-  const { header, drawer, conversation, composer, skillsModal, modelConfig } =
-    useAgentSession(props);
+  const {
+    header,
+    direction,
+    drawer,
+    conversation,
+    composer,
+    skillsModal,
+    modelConfig,
+  } = useAgentSession(props);
   return (
     <div className="panel-body agent-panel-root">
       <PanelHeader {...header} />
+      {direction.visible && (
+        <div className="wave-agent-direction-slot">
+          <DesignDirectionCard
+            value={direction.value}
+            disabled={direction.disabled}
+            busy={direction.busy}
+            onSave={direction.onSave}
+            onExtractFromDocument={direction.onExtractFromDocument}
+          />
+        </div>
+      )}
       {drawer && <EpisodeDrawer key={drawer.scopeProjectId} {...drawer} />}
       <Conversation {...conversation} />
       <Composer {...composer} />
@@ -360,6 +398,20 @@ function Conversation(view: AgentSession["conversation"]) {
                 {view.episodeSavedNote || "已应用到画布"}
               </span>
               <div className="agent-undo-actions">
+                {view.canPlayPrototype && view.onOpenPrototypePreview && (
+                  <button
+                    type="button"
+                    className="wave-play-prototype-pill"
+                    aria-label="点击试玩活原型"
+                    data-tip="点击试玩活原型"
+                    data-tip-desc="打开交互原型播放器，立即体验已生成的页面跳转与交互状态"
+                    data-tip-side="top"
+                    onClick={view.onOpenPrototypePreview}
+                  >
+                    <Play size={12} aria-hidden="true" />
+                    点击试玩活原型
+                  </button>
+                )}
                 {view.onPromote && (
                   <button
                     type="button"
@@ -380,6 +432,21 @@ function Conversation(view: AgentSession["conversation"]) {
                   <span className="agent-undo-hint">⌘Z 可撤回</span>
                 )}
               </div>
+            </div>
+          )}
+
+          {!view.busy && view.lastRouteInfo && (
+            <div
+              className="wave-route-banner"
+              role="status"
+              title={`${view.lastRouteInfo.modelUsed} · ${view.lastRouteInfo.reason}`}
+            >
+              <Zap size={11} aria-hidden="true" />
+              <span>
+                {ROUTE_TIER_LABELS[view.lastRouteInfo.tier]} ·{" "}
+                {view.lastRouteInfo.reason} ·{" "}
+                {compactModelLabel(view.lastRouteInfo.modelUsed)}
+              </span>
             </div>
           )}
 
@@ -603,6 +670,19 @@ function Composer(view: AgentSession["composer"]) {
                   <ImagePlus size={13} />
                 </button>
 
+                <button
+                  type="button"
+                  className="icon-btn icon-btn-sm"
+                  aria-label="截图或草图逆向重构"
+                  data-tip="截图 / 草图逆向重构"
+                  data-tip-desc="导入竞品截图或手绘草图，按目标组件库重构为可编辑原生图层"
+                  data-tip-side="top"
+                  disabled={view.busy}
+                  onClick={() => view.onOpenSketchReconstruct?.()}
+                >
+                  <ScanLine size={13} />
+                </button>
+
                 <label
                   className="agent-composer-lib-pill"
                   data-tip="目标组件库"
@@ -621,6 +701,56 @@ function Composer(view: AgentSession["composer"]) {
                         {lib.name}
                       </option>
                     ))}
+                  </select>
+                </label>
+
+                <button
+                  type="button"
+                  className={`wave-composer-pill-btn ${view.effectiveExplorationCount === 3 ? "is-active" : ""}`}
+                  aria-pressed={view.effectiveExplorationCount === 3}
+                  aria-label="3方案并排探索"
+                  disabled={view.busy || view.hasSelection}
+                  data-tip="1 Prompt 并排探索 3 套方案"
+                  data-tip-desc="同时生成极简、专业高密与品牌张力 3 个方向供画布对比选用"
+                  data-tip-side="top"
+                  onClick={() =>
+                    view.setExplorationCount(
+                      view.explorationCount === 3 ? 1 : 3,
+                    )
+                  }
+                >
+                  <Columns3 size={12} aria-hidden="true" />
+                  <span>3方案</span>
+                </button>
+
+                <label
+                  className="wave-composer-route-pill"
+                  data-tip="模型路由策略"
+                  data-tip-desc="默认遵循模型配置中的路由策略，也可为本轮对话临时覆盖"
+                  data-tip-side="top"
+                >
+                  <Zap size={11} aria-hidden="true" />
+                  <select
+                    aria-label="模型路由策略"
+                    data-tip="模型路由策略"
+                    data-tip-desc="选择遵循配置，或临时切换智能路由、极速、旗舰策略"
+                    data-tip-side="top"
+                    value={view.routingPreference}
+                    disabled={view.busy}
+                    onChange={(ev) =>
+                      view.setRoutingPreference(
+                        ev.target.value as "" | RoutingPreference,
+                      )
+                    }
+                  >
+                    <option value="">
+                      {view.activeProfile?.routingPreference
+                        ? `遵循配置 (${ROUTING_PREF_LABELS[view.activeProfile.routingPreference]})`
+                        : "遵循配置"}
+                    </option>
+                    <option value="auto">智能路由</option>
+                    <option value="fast">极速</option>
+                    <option value="flagship">旗舰</option>
                   </select>
                 </label>
               </>

@@ -1,7 +1,13 @@
 import assert from "node:assert/strict";
 import { fork } from "node:child_process";
-import { randomInt, randomUUID } from "node:crypto";
-import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { createHash, randomInt, randomUUID } from "node:crypto";
+import {
+  mkdirSync,
+  mkdtempSync,
+  rmSync,
+  symlinkSync,
+  writeFileSync,
+} from "node:fs";
 import { createServer, request, type IncomingMessage } from "node:http";
 import { registerHooks } from "node:module";
 import net from "node:net";
@@ -11,13 +17,21 @@ import { createInterface } from "node:readline";
 import { duplexPair } from "node:stream";
 import test, { type TestContext } from "node:test";
 import { DOMParser } from "@xmldom/xmldom";
-import { createAgentRequestHandler } from "../server/agent-http";
+import { AgentConfigStore } from "../server/agent-config-store";
+import { createAgentHttpHandler } from "../server/agent-http";
 import { resolveMcpSession } from "../server/mcp";
 import { SkillRegistry } from "../server/skill-registry";
 import type { ExternalChatRequest } from "../src/editor/AgentPanel";
 import type { AgentChatRequest } from "../src/editor/agent-client";
 import type { AgentChatResult } from "../src/agent/design-engine";
 import type { RecalledEpisodePayload } from "../src/agent/context-builder";
+import {
+  compileRenderedDomToForma,
+  computeMatrixArtboardPlacements,
+  mergeHtmlArtboardResults,
+} from "../src/agent/html-to-forma";
+import { prototypeProgram } from "../src/compiler/runtime";
+import { parseLibrary } from "../src/domain/library-schema";
 import { validateProposal } from "../src/agent/provider";
 import type { SkillSummary } from "../src/agent/skills";
 import { transact } from "../src/domain/commands";
@@ -43,7 +57,7 @@ function fixture(
   const configDir = path.join(directory, "config");
   const workspaceDir = path.join(directory, "workspace");
   const externalDir = path.join(directory, "external");
-  const handler = createAgentRequestHandler({
+  const handler = createAgentHttpHandler({
     configDir,
     workspaceDir,
     env,
@@ -135,6 +149,34 @@ test("detect rejects a generic sk- key before making any upstream request", asyn
     error: "无法仅凭密钥前缀唯一识别供应商，请先选择模型供应商后再连接",
   });
   assert.equal(upstream.mock.callCount(), 0);
+});
+
+test("profile PATCH persists routing models and clears each with null", async (t) => {
+  const { json, directory } = fixture(t, async () =>
+    Response.json({ data: [{ id: model }] }),
+  );
+  const { profile } = await json("POST", "/profiles", deepseek);
+  const route = "/profiles/" + profile.id;
+  const statusAfterReload = () =>
+    new AgentConfigStore({
+      configDir: path.join(directory, "config"),
+      env: {},
+    }).getStatus().activeProfile;
+  const models = { fastModel: "fast-model", flagshipModel: "flagship-model" };
+  await json("PATCH", route, models);
+  assert.equal(statusAfterReload()?.fastModel, models.fastModel);
+  assert.equal(statusAfterReload()?.flagshipModel, models.flagshipModel);
+  await json("PATCH", route, { fastModel: null });
+  assert.equal(statusAfterReload()?.fastModel, undefined);
+  assert.equal(statusAfterReload()?.flagshipModel, models.flagshipModel);
+  await json("PATCH", route, { flagshipModel: null });
+  const reloaded = statusAfterReload();
+  assert.equal(reloaded?.id, profile.id);
+  assert.equal(reloaded?.fastModel, undefined);
+  assert.equal(reloaded?.flagshipModel, undefined);
+  const { activeProfile } = await json("GET", "/status");
+  assert.ok(!("fastModel" in activeProfile));
+  assert.ok(!("flagshipModel" in activeProfile));
 });
 
 test("DeepSeek refresh preserves the selected model's overrides and clearing them restores refreshed metadata", async (t) => {
@@ -455,10 +497,18 @@ test("every new mutating route rejects a foreign Origin before parsing or probin
   const upstream = t.mock.fn(noUpstream);
   const { send } = fixture(t, upstream);
   for (const [method, route] of [
+    ["POST", "/image-providers"],
+    ["PATCH", "/image-providers/missing"],
+    ["DELETE", "/image-providers/missing"],
+    ["POST", "/image-providers/missing/activate"],
+    ["POST", "/image-providers/missing/test"],
+    ["POST", "/images/generate"],
+    ["POST", "/images/edit"],
     ["POST", "/profiles/missing/refresh"],
     ["POST", "/skills/rescan"],
     ["POST", "/critique"],
     ["POST", "/library-playbook"],
+    ["POST", "/code-connect/scan"],
     ["POST", "/skills/import"],
     ["POST", "/skills/settings"],
     ["PATCH", "/skills/settings"],
@@ -472,6 +522,53 @@ test("every new mutating route rejects a foreign Origin before parsing or probin
     assert.match(JSON.parse(response.text).error, /来源/);
   }
   assert.equal(upstream.mock.callCount(), 0);
+});
+
+test("Code Connect scans a local React and Tailwind project and validates inputs", async (t) => {
+  const { json, send, workspaceDir } = fixture(t);
+  mkdirSync(workspaceDir, { recursive: true });
+  const source = {
+    path: "Button.tsx",
+    content:
+      'export function Button(){return <button className="bg-accent">Open</button>}',
+  };
+  writeFileSync(path.join(workspaceDir, source.path), source.content);
+  writeFileSync(
+    path.join(workspaceDir, "theme.css"),
+    "@theme { --color-accent: #123abc; }",
+  );
+  const route = "/code-connect/scan";
+  const scanned = await json("POST", route, {
+    repoPath: workspaceDir,
+    importPrefix: "@ui",
+    libraryName: "Fixture UI",
+  });
+  assert.equal(scanned.ok, true);
+  const library = parseLibrary(scanned.library);
+  assert.equal(library.name, "Fixture UI");
+  assert.equal(scanned.report.componentsExtracted, 1);
+  assert.equal(scanned.report.tokensExtracted, 1);
+  assert.equal(library.components[0].codeConnect?.importPath, "@ui/Button");
+  assert.ok(library.aiGuide?.playbookMarkdown);
+  const updated = await json("POST", route, {
+    files: [source],
+    existingLibrary: library,
+  });
+  assert.equal(parseLibrary(updated.library).id, library.id);
+  await json("POST", route, { files: [source], existingLibrary: null }, 400);
+  await json("POST", route, { files: [] }, 400);
+  assert.match(
+    (await json("POST", route, { repoPath: "/etc" }, 400)).error,
+    /仓库路径受限/,
+  );
+  const missing = await json(
+    "POST",
+    route,
+    { repoPath: path.join(workspaceDir, "missing-directory") },
+    400,
+  );
+  assert.deepEqual(missing, { error: "仓库目录或源码文件不存在" });
+  assert.equal((await send("POST", route, "{}")).status, 415);
 });
 
 const toolCall = (index: number, name: string, args: unknown) => ({
@@ -855,7 +952,7 @@ for (const transport of ["SSE chat", "JSON chat", "generate"] as const) {
           });
         assert.deepEqual(
           events.filter((e) => e.event !== "progress").map((e) => e.event),
-          ["result"],
+          ["partial", "result"],
           sse.text,
         );
         assert.deepEqual(
@@ -912,6 +1009,200 @@ const draftInput = {
 };
 const screenshot =
   "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+jB1kAAAAASUVORK5CYII=";
+
+test("chat forwards canvas pins and the selected region into model messages", async (t) => {
+  const document = createStarter();
+  const target = document.nodes[0];
+  const pinContext = {
+    pins: [
+      {
+        id: "pin-1",
+        x: 21,
+        y: 42,
+        targetNodeId: target.id,
+        targetName: target.name,
+        note: "Align the title here",
+      },
+    ],
+    regionBounds: { x: 12, y: 24, width: 90, height: 45 },
+    targetNodeIds: [target.id],
+  };
+  let system = "";
+  const { json } = fixture(t, async (url, init) => {
+    if (String(url).endsWith("/models"))
+      return Response.json({ data: [{ id: "gpt-4.1" }] });
+    system = JSON.parse(String(init?.body)).messages[0].content;
+    return streamedDelta({ content: "已定位。" });
+  });
+  await json("POST", "/profiles", { providerId: "openai", apiKey });
+  const request = {
+    document,
+    selection: target.id,
+    prompt: "说明标注的位置",
+    pinContext,
+  };
+  await json(
+    "POST",
+    "/chat",
+    {
+      ...request,
+      pinContext: { ...pinContext, pins: Array(25).fill(pinContext.pins[0]) },
+    },
+    400,
+  );
+  await json("POST", "/chat", request);
+  assert.ok(
+    system.includes(
+      `Pin #1 at (21, 42) -> "${target.name}" [id=${target.id}]: Align the title here`,
+    ),
+  );
+  assert.match(system, /Selected Region Bounds: x=12, y=24, w=90, h=45/);
+  assert.ok(system.includes("Target Node IDs: " + target.id));
+  assert.ok(!system.includes("data-forma-flow="));
+});
+
+// Supply deterministic geometry for the DOM compiler in the Node HTTP fixture.
+function measuredRoot(html: string) {
+  // Like sanitizeDesignHtml in the editor sandbox, discard the transport's CSP meta element.
+  const fragment = html.replace(/^<meta\b[^>]*>/i, "");
+  const doc = new DOMParser().parseFromString(
+    '<div id="forma-html-root">' + fragment + "</div>",
+    "text/xml",
+  );
+  const style = new Proxy(
+    { getPropertyValue: () => "" },
+    {
+      get(target, key) {
+        return key === "getPropertyValue" ? target.getPropertyValue : "";
+      },
+    },
+  );
+  Object.assign(doc, {
+    defaultView: { getComputedStyle: () => style },
+    createRange: () => ({ selectNodeContents: () => {} }),
+  });
+  const all = Array.from(doc.getElementsByTagName("*"));
+  for (const el of all) {
+    const children = Array.from(el.childNodes).filter((n) => n.nodeType === 1);
+    Object.assign(el, {
+      style,
+      id: el.getAttribute("id"),
+      childElementCount: children.length,
+      firstElementChild: children[0],
+      matches: (sel: string) =>
+        sel.split(",").some((s) => el.hasAttribute(s.slice(1, -1))),
+      querySelectorAll: (s: string) =>
+        Array.from(el.getElementsByTagName("*")).filter((child) =>
+          child.matches(s),
+        ),
+      getBoundingClientRect: () => ({
+        left: 0,
+        top: 0,
+        width: 100,
+        height: 28,
+      }),
+      childNodes: Array.from(el.childNodes),
+    });
+  }
+  return doc.documentElement as HTMLElement;
+}
+
+test("HTML chat compiles the returned multi-board flow, navigation and shared variable", async (t) => {
+  const document = createStarter();
+  let round = 0;
+  const { json } = fixture(t, async (url, init) => {
+    if (String(url).endsWith("/models"))
+      return Response.json({ data: [{ id: "gpt-4.1" }] });
+    if (++round === 1) {
+      const system = JSON.parse(String(init?.body)).messages[0].content;
+      for (const attr of [
+        "flow",
+        "var",
+        "vars",
+        "nav",
+        "overlay",
+        "overlay-pos",
+        "action",
+        "trigger",
+        "condition",
+        "else",
+        "bind",
+        "bind-visible",
+        "bind-text",
+        "transition",
+      ])
+        assert.ok(system.includes("data-forma-" + attr + "="), attr);
+      return streamedDelta({
+        tool_calls: [
+          toolCall(0, "propose_html_design", {
+            reply: "完成",
+            artboards: [
+              {
+                name: "Order list",
+                refId: "list",
+                width: 390,
+                height: 844,
+                html: '<main data-forma-flow="Orders" data-forma-var="paid:boolean:false"><button data-forma-name="Open order" data-forma-nav="details">Open</button></main>',
+              },
+              {
+                name: "Order details",
+                refId: "details",
+                width: 390,
+                height: 844,
+                html: "<main><span>Details</span></main>",
+              },
+            ],
+          }),
+        ],
+      });
+    }
+    return streamedDelta({ content: "订单流程已完成。" });
+  });
+  await json("POST", "/profiles", { providerId: "openai", apiKey });
+  const result: AgentChatResult = await json("POST", "/chat", {
+    document,
+    selection: null,
+    generationMode: "html",
+    prompt: "创建订单列表和详情",
+  });
+  assert.deepEqual(result.diagnostics, []);
+  assert.deepEqual(
+    result.toolTrace?.map((t) => [t.name, t.status]),
+    [["propose_html_design", "ok"]],
+  );
+  const boards = result.htmlDraft?.artboards;
+  assert.ok(boards && boards.length === 2);
+  const placements = computeMatrixArtboardPlacements(document, boards);
+  const compiled = mergeHtmlArtboardResults(
+    document,
+    boards.map((board, index) =>
+      compileRenderedDomToForma(measuredRoot(board.html), {
+        baseDocument: document,
+        name: board.name,
+        width: board.width,
+        height: board.height,
+        placement: placements[index],
+      }),
+    ),
+  );
+  assert.deepEqual(compiled.warnings, []);
+  const applied = transact(document, compiled.transaction);
+  const id = (name: string) =>
+    applied.nodes.find((node) => node.name === name)!.id;
+  const program = prototypeProgram(applied)!;
+  assert.ok(
+    program.flows.some(
+      (flow) => flow.name === "Orders" && flow.id === id("Order list"),
+    ),
+  );
+  assert.deepEqual(program.rules[id("Open order")].actions, [
+    { kind: "navigate", target: id("Order details") },
+  ]);
+  const paid = Object.values(applied.designSystem!.variables).find(
+    (v) => v.name === "paid",
+  )!;
+  assert.equal(program.variables[paid.id], false);
+});
 
 for (const format of ["JSON", "SSE"]) {
   test(
@@ -1576,12 +1867,13 @@ async function desktopProtocol(
   t: TestContext,
   service: string,
   userData: string,
+  appPath = ".",
 ) {
   const electron = moduleUrl(`
     import { EventEmitter } from "node:events";
     export let handle;
     export const protocol={registerSchemesAsPrivileged(){},handle(_scheme, handler){handle=handler}};
-    export const app=Object.assign(new EventEmitter(),{getAppPath:()=>".",getPath:()=>${JSON.stringify(userData)},setName(){},setAboutPanelOptions(){},whenReady:async()=>{}});
+    export const app=Object.assign(new EventEmitter(),{getAppPath:()=>${JSON.stringify(appPath)},getPath:()=>${JSON.stringify(userData)},setName(){},setAboutPanelOptions(){},whenReady:async()=>{}});
     export const BrowserWindow={getAllWindows:()=>[{}]},Menu={setApplicationMenu(){},buildFromTemplate(){}},ipcMain={handle(){}},dialog={},shell={};
   `);
   const hooks = registerHooks({
@@ -1616,6 +1908,37 @@ async function desktopProtocol(
   });
   return handle;
 }
+
+test("desktop static files stay inside dist, including the index fallback", async (t) => {
+  const dir = mkdtempSync(path.join(tmpdir(), "forma-static-"));
+  t.after(() => rmSync(dir, { recursive: true, force: true }));
+  const dist = path.join(dir, "dist");
+  const sibling = path.join(dir, "dist-other");
+  mkdirSync(dist);
+  mkdirSync(sibling);
+  const index = path.join(dist, "index.html");
+  const outside = path.join(sibling, "asset.txt");
+  writeFileSync(index, "home");
+  writeFileSync(outside, "outside");
+  symlinkSync(outside, path.join(dist, "linked.txt"));
+  const handle = await desktopProtocol(
+    t,
+    desktopListener(39281),
+    "/dev/null",
+    dir,
+  );
+  const get = (route: string) => handle(new Request("forma://app/" + route));
+  for (const route of ["", "index.html", "missing"]) {
+    const response = await get(route);
+    assert.equal(response.status, 200);
+    assert.equal(await response.text(), "home");
+  }
+  for (const route of ["..%2Fdist-other/asset.txt", "linked.txt"])
+    assert.equal((await get(route)).status, 403);
+  rmSync(index);
+  symlinkSync(outside, index);
+  assert.equal((await get("missing")).status, 403);
+});
 
 test("desktop protocol forwards trusted app requests to its owned listener unless an external port is explicit", async (t) => {
   const sockets = t.mock.method(net, "createConnection", () => {
@@ -1666,6 +1989,8 @@ test("desktop protocol forwards trusted app requests to its owned listener unles
   // Origin, Referer, and Sec-Fetch-Site headers; verify both GET and POST pass.
   assert.equal((await send("providers", "GET", {})).status, 200);
   assert.equal((await send("critique", "POST", {})).status, 200);
+  assert.equal((await send("code-connect/scan", "POST", {})).status, 200);
+  assert.ok(calls.at(-1)?.endsWith("/api/agent/code-connect/scan"));
   calls.length = 0;
   for (const value of ["", " ", "0", "65536", "invalid", "1e3"]) {
     process.env.AGENT_PORT = value;
@@ -1694,9 +2019,20 @@ test("desktop protocol forwards trusted app requests to its owned listener unles
   delete process.env.AGENT_PORT;
   await send("profiles", "POST", { origin });
   assert.ok(calls.at(-1)?.includes(":39281/"));
-  for (const route of ["sessions", "sessions/context"]) {
+  for (const [route, method] of [
+    ["sessions", "POST"],
+    ["sessions/context", "POST"],
+    ["image-providers", "GET"],
+    ["image-providers", "POST"],
+    ["image-providers/id", "PATCH"],
+    ["image-providers/id", "DELETE"],
+    ["image-providers/id/activate", "POST"],
+    ["image-providers/id/test", "POST"],
+    ["images/generate", "POST"],
+    ["images/edit", "POST"],
+  ]) {
     const before: number = calls.length;
-    await send(route, "POST", { origin });
+    await send(route, method, { origin });
     assert.deepEqual(calls.slice(before), [
       "http://127.0.0.1:39281/api/agent/" + route,
     ]);
@@ -2259,4 +2595,249 @@ test("scope card eligibility, decisions and retry payload are shared by panel an
       assert.ok(notice.message.includes(term));
     assert.doesNotMatch(notice.message, /已保存/);
   }
+});
+
+const imageBase = "https://images.example/v1";
+const cutoutUrl = "https://cutout.example/remove";
+const customImage = {
+  providerId: "custom-image",
+  label: " Studio ",
+  baseUrl: imageBase,
+  model: "studio-image",
+  apiKey,
+  cutoutUrl,
+};
+// Two opaque pixels in an 8-bit RGBA PNG, suitable for the local canvas matting path.
+const imageBytes =
+  "iVBORw0KGgoAAAANSUhEUgAAAAIAAAABCAYAAAD0In+KAAAADklEQVR4nGP4DwIMDP8BHuoF+2H4iBIAAAAASUVORK5CYII=";
+const imageDataUrl = "data:image/png;base64," + imageBytes;
+const imageHash = (base64: string) =>
+  "img-" +
+  createHash("sha256").update(Buffer.from(base64, "base64")).digest("hex");
+
+test("image profiles list six offline presets and image CRUD drives remote and local edits", async (t) => {
+  const calls: string[] = [];
+  const { json, send } = fixture(t, async (url, init) => {
+    calls.push(String(url));
+    assert.equal(init?.method, "POST");
+    assert.equal(
+      new Headers(init.headers).get("authorization"),
+      String(url) === cutoutUrl ? null : "Bearer " + apiKey,
+    );
+    if (String(url).endsWith("/generations")) {
+      assert.equal(JSON.parse(String(init.body)).model, customImage.model);
+    } else {
+      assert.ok(init.body instanceof FormData);
+      assert.equal(
+        init.body.get("mode"),
+        String(url) === cutoutUrl ? "remove_bg" : "replace_bg",
+      );
+      assert.ok(init.body.get("image") instanceof Blob);
+    }
+    return Response.json({ data: [{ b64_json: imageBytes }] });
+  });
+  const status = await json("GET", "/image-providers");
+  assert.equal(status.presets.length, 6);
+  assert.equal(status.configured, false);
+  assert.deepEqual(status.profiles, []);
+  await json("POST", "/images/generate", { prompt: "poster" }, 503);
+  const { profile } = await json("POST", "/image-providers", customImage);
+  assert.equal(profile.name, "Studio");
+  assert.ok(Number.isFinite(Date.parse(profile.updatedAt)));
+  const item = "/image-providers/" + profile.id;
+  const other = await json("POST", "/image-providers", {
+    providerId: "comfyui-local",
+  });
+  assert.equal(other.activeProfileId, other.profile.id);
+  for (const bad of [
+    "https://192.168.1.1/path",
+    cutoutUrl + "?key=hidden",
+    cutoutUrl + "#frag",
+    "https://user@cutout.example/remove",
+  ]) {
+    await json("PATCH", item, { cutoutUrl: bad }, 400);
+  }
+  const updated = await json("PATCH", item, {
+    label: " Revised ",
+    updatedAt: "stale",
+  });
+  assert.equal(updated.profile.label, "Revised");
+  assert.notEqual(updated.profile.updatedAt, "stale");
+  for (const action of ["activate", "test"]) {
+    assert.equal((await send("POST", item + "/" + action, "{}")).status, 415);
+    await json("POST", item + "/" + action);
+    await json("POST", item + "/" + action, {});
+  }
+  assert.equal(
+    (await json("GET", "/image-providers")).activeProfileId,
+    profile.id,
+  );
+  assert.equal(calls.length, 0);
+  const generated = await json("POST", "/images/generate", {
+    prompt: "poster",
+  });
+  assert.equal(generated.assetId, imageHash(imageBytes));
+  for (const mode of ["replace_bg", "remove_bg"]) {
+    const result = await json("POST", "/images/edit", { mode, imageDataUrl });
+    assert.equal(result.assetId, imageHash(imageBytes));
+    assert.equal(result.engine, "remote-plugin");
+  }
+  await json("DELETE", item);
+  const deleted = await json("DELETE", "/image-providers/" + other.profile.id);
+  assert.equal(deleted.configured, false);
+  const local = await json("POST", "/images/edit", {
+    mode: "remove_bg",
+    imageDataUrl,
+  });
+  assert.equal(local.engine, "local-alpha-matting");
+  assert.equal(local.assetId, imageHash(local.asset.data.split(",")[1]));
+  assert.deepEqual(calls, [
+    imageBase + "/images/generations",
+    imageBase + "/images/edits",
+    cutoutUrl,
+  ]);
+});
+
+test("image connection tests probe read endpoints and redact failures", async (t) => {
+  let status = 200;
+  const calls: string[] = [];
+  const { json } = fixture(t, async (url, init) => {
+    calls.push(String(url));
+    assert.equal(init?.method, "GET");
+    if (!String(url).endsWith("system_stats"))
+      assert.equal(
+        new Headers(init.headers).get("authorization"),
+        "Bearer " + apiKey,
+      );
+    if (!status) throw Error(apiKey);
+    return new Response(apiKey, { status });
+  });
+  for (const providerId of [
+    "comfyui-local",
+    "openai-image",
+    "siliconflow-image",
+    "bfl-flux",
+    "volc-doubao",
+  ]) {
+    const { profile } = await json("POST", "/image-providers", {
+      providerId,
+      apiKey,
+    });
+    const route = "/image-providers/" + profile.id + "/test";
+    status = 200;
+    const before = calls.length;
+    assert.equal((await json("POST", route)).ok, true);
+    if (["bfl-flux", "volc-doubao"].includes(providerId)) {
+      assert.equal(calls.length, before);
+      continue;
+    }
+    assert.equal(
+      calls.at(-1),
+      profile.baseUrl +
+        (providerId === "comfyui-local" ? "/system_stats" : "/models"),
+    );
+    for (status of [401, 403, 500, 0]) await json("POST", route, {}, 400);
+    for (status of [404, 405])
+      await json("POST", route, {}, providerId === "comfyui-local" ? 400 : 200);
+  }
+  await json("POST", "/image-providers/missing/test", {}, 400);
+});
+
+test("chat streams partial edits and routes tool calls through the active image profile", async (t) => {
+  const document = createStarter();
+  const selection = document.nodes[0].id;
+  const edit = { op: "update", id: selection, patch: { name: "Updated" } };
+  const designDirection = { markdown: "Use warm copper headings" };
+  const fastModel = "gpt-4.1",
+    flagshipModel = "gpt-4o";
+  let turn = 0,
+    images = 0;
+  const { json, send } = fixture(t, async (url, init) => {
+    if (String(url).endsWith("/models"))
+      return Response.json({
+        data: [{ id: flagshipModel }, { id: fastModel }],
+      });
+    if (String(url) === imageBase + "/images/generations") {
+      assert.equal(JSON.parse(String(init?.body)).prompt, "Copper kettle");
+      images++;
+      return Response.json({ data: [{ b64_json: imageBytes }] });
+    }
+    const body = JSON.parse(String(init?.body));
+    if (++turn === 1) {
+      assert.equal(body.model, fastModel);
+      return streamedDelta({
+        content: JSON.stringify({
+          mode: "edit",
+          edits: [edit],
+          reply: "Updated",
+        }),
+      });
+    }
+    assert.equal(body.model, flagshipModel);
+    if (turn === 2) {
+      assert.ok(body.messages[0].content.includes(designDirection.markdown));
+      assert.match(body.messages[0].content, /3 Parallel Artboards/);
+      return streamedDelta({
+        tool_calls: [
+          toolCall(0, "generate_image", {
+            prompt: "Copper kettle",
+            aspectRatio: "1:1",
+          }),
+        ],
+      });
+    }
+    if (turn === 3) {
+      const media = JSON.parse(body.messages.at(-1).content);
+      assert.equal(media.assetId, imageHash(imageBytes));
+      return streamedDelta({
+        tool_calls: [
+          toolCall(0, "propose_html_design", {
+            ...draftInput,
+            html: draftInput.html + media.html,
+          }),
+        ],
+      });
+    }
+    return streamedDelta({ content: "Ready" });
+  });
+  await json("POST", "/profiles", {
+    providerId: "openai",
+    apiKey,
+    selectedModel: flagshipModel,
+    fastModel,
+    flagshipModel,
+    routingPreference: "flagship",
+  });
+  const response = await send(
+    "POST",
+    "/chat",
+    JSON.stringify({
+      prompt: "Rename selection",
+      selection,
+      document,
+      routingPreference: "fast",
+    }),
+    { "content-type": "application/json", accept: "text/event-stream" },
+  );
+  assert.equal(response.status, 200);
+  assert.match(
+    response.text,
+    /event: partial\ndata: [^\n]*partialEdits[\s\S]*event: result/,
+  );
+  await json("POST", "/image-providers", customImage);
+  const result = await json("POST", "/chat", {
+    prompt: "Copper layout",
+    document,
+    selection: null,
+    generationMode: "html",
+    routingPreference: "fast",
+    explorationCount: 3,
+    designDirection,
+  });
+  assert.equal(images, 1);
+  assert.equal(
+    result.htmlDraft.images[imageHash(imageBytes)].data,
+    imageDataUrl,
+  );
+  assert.equal(result.routeInfo.reason, "多方案探索");
 });

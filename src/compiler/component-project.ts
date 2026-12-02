@@ -37,6 +37,7 @@ export function componentProjectFiles(
   compile: (page: DesignDocument) => RuntimeNode[],
 ) {
   const files: Record<string, string> = {};
+  const mappings: Record<string, unknown> = {};
   const used = new Set<string>();
   for (const node of [
     ...doc.nodes,
@@ -105,7 +106,40 @@ export function componentProjectFiles(
           target,
         }),
       );
+      const connection = component.codeConnect;
+      const header: string[] = [];
+      if (connection) {
+        const {
+          importPath,
+          exportName,
+          sourcePath,
+          propsMap,
+          snippetTemplate,
+        } = connection;
+        mappings[JSON.stringify([library.id, component.id])] = {
+          componentName: component.name,
+          importPath,
+          exportName,
+          sourcePath,
+          propsMap,
+          snippetTemplate,
+        };
+        const importName =
+          exportName === "default"
+            ? (component.name.match(/[a-zA-Z0-9_$]+/g) ?? [])
+                .map((word) => word[0].toUpperCase() + word.slice(1))
+                .join("")
+                .replace(/^(?=\d)/, "Component") || "Component"
+            : `{ ${exportName} }`;
+        header.push(
+          `// Code Connect: import ${importName} from ${JSON.stringify(importPath)} (${sourcePath})`.replace(
+            /[\r\n\u2028\u2029]/g,
+            " ",
+          ),
+        );
+      }
       files[path] = [
+        ...header,
         'import { DesignNodeContent, instanceTemplate, type RuntimeNode, type DesignAction } from "../FormaRuntime";',
         ...(hasImages
           ? [
@@ -169,5 +203,7 @@ export function componentProjectFiles(
       ].join("\n");
     }
   }
+  if (Object.keys(mappings).length)
+    files["src/code-connect.json"] = JSON.stringify(mappings, null, 2);
   return files;
 }

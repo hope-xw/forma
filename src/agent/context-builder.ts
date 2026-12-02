@@ -1,9 +1,14 @@
 import type { DesignDocument, DesignNode } from "../domain/document";
+import {
+  summarizeDesignDirectionForPrompt,
+  type DesignDirectionSpec,
+} from "../domain/design-direction";
 import type { AssetTier } from "../domain/library-schema";
 import { resolveVariable } from "../domain/design-system";
 import { instanceOwner, isLocked, subtreeIds } from "../domain/tree";
 import type { ModelCapabilities } from "./capabilities";
 import type { AdapterImageAttachment, AdapterJsonSchema } from "./adapters";
+import { buildExplorationSystemDirective } from "./exploration";
 import {
   classifyComponentTier,
   isExceptionComponent,
@@ -122,6 +127,21 @@ export interface ScopeProposal {
   decisions?: ScopeDecisionOption[];
 }
 
+export interface PinContextItem {
+  id: string;
+  x: number;
+  y: number;
+  targetNodeId: string;
+  targetName: string;
+  note?: string;
+}
+
+export interface PinContextPayload {
+  pins: PinContextItem[];
+  regionBounds?: { x: number; y: number; width: number; height: number };
+  targetNodeIds?: string[];
+}
+
 export interface DesignChatContext {
   prompt: string;
   targetLibraryId?: string | null;
@@ -129,6 +149,10 @@ export interface DesignChatContext {
   memoryScope?: DesignMemoryScope;
   recalledEpisodes?: RecalledEpisodePayload[];
   generationMode?: "auto" | "html" | "blueprint";
+  explorationCount?: number;
+  designDirection?: DesignDirectionSpec;
+  routingPreference?: "auto" | "fast" | "flagship";
+  pinContext?: PinContextPayload;
   document: DesignDocument;
   selection: string | null;
   selectionCount?: number;
@@ -469,6 +493,20 @@ export function buildDesignContextPayload(
       }
     }
   }
+  for (const id of ctx.pinContext?.targetNodeIds ?? []) {
+    if (doc.nodes.some((n) => n.id === id)) {
+      for (const sid of subtreeIds(doc, [id])) {
+        mentionNodeIds.add(sid);
+      }
+    }
+  }
+  for (const pin of ctx.pinContext?.pins ?? []) {
+    if (doc.nodes.some((n) => n.id === pin.targetNodeId)) {
+      for (const sid of subtreeIds(doc, [pin.targetNodeId])) {
+        mentionNodeIds.add(sid);
+      }
+    }
+  }
 
   let selectedInfo: Record<string, unknown> | null = null;
   let scopedNodes: DesignNode[];
@@ -656,6 +694,11 @@ export function buildDesignContextPayload(
     memoryScope: ctx.memoryScope ?? null,
     recalledEpisodes,
     resolvedMentions,
+    ...((ctx.designDirection ?? doc.designDirection)
+      ? { designDirection: ctx.designDirection ?? doc.designDirection }
+      : {}),
+    ...(ctx.explorationCount ? { explorationCount: ctx.explorationCount } : {}),
+    ...(ctx.pinContext ? { pinContext: ctx.pinContext } : {}),
     images: Object.fromEntries(
       Object.entries(doc.images ?? {}).map(([id, { name, width, height }]) => [
         id,
@@ -791,6 +834,41 @@ function libraryAndScopePrompt(
     .join("\n");
 }
 
+function resolveTargetLibraryName(ctx: DesignChatContext): string | undefined {
+  const targetId = ctx.targetLibraryId ?? ctx.confirmedScope?.targetLibraryId;
+  if (targetId && ctx.document.libraries?.[targetId]) {
+    return ctx.document.libraries[targetId].name;
+  }
+  return ctx.confirmedScope?.targetLibraryName;
+}
+
+function buildPinContextDirective(pinContext?: PinContextPayload): string {
+  if (!pinContext) return "";
+  const hasPins = pinContext.pins.length > 0;
+  const hasTargets = (pinContext.targetNodeIds?.length ?? 0) > 0;
+  if (!hasPins && !pinContext.regionBounds && !hasTargets) return "";
+
+  const lines: string[] = [
+    "## Canvas Pin / Region Touch Edit Scope",
+    "The designer anchored localized touch-edit pins or a lasso region on the canvas. Restrict your changes strictly to these targeted layers and their editable descendants using mode: 'edit' with edits[], never modifying unrelated artboards or protected instance structure.",
+  ];
+  for (const [idx, pin] of pinContext.pins.entries()) {
+    lines.push(
+      `- Pin #${idx + 1} at (${Math.round(pin.x)}, ${Math.round(pin.y)}) -> "${pin.targetName}" [id=${pin.targetNodeId}]${pin.note ? `: ${pin.note}` : ""}`,
+    );
+  }
+  if (pinContext.regionBounds) {
+    const b = pinContext.regionBounds;
+    lines.push(
+      `- Selected Region Bounds: x=${Math.round(b.x)}, y=${Math.round(b.y)}, w=${Math.round(b.width)}, h=${Math.round(b.height)}`,
+    );
+  }
+  if (hasTargets) {
+    lines.push(`- Target Node IDs: ${pinContext.targetNodeIds!.join(", ")}`);
+  }
+  return lines.join("\n");
+}
+
 export function buildToolModeSystemPrompt(
   ctx: DesignChatContext,
   capabilities: ModelCapabilities,
@@ -799,10 +877,31 @@ export function buildToolModeSystemPrompt(
   enableScopePlan = !ctx.confirmedScope,
 ) {
   const hasSelection = Boolean(ctx.selection || (ctx.selectionCount ?? 0) > 0);
+  const directionPrompt = summarizeDesignDirectionForPrompt(
+    ctx.designDirection ?? ctx.document.designDirection,
+  );
+  const explorationPrompt =
+    ctx.explorationCount === 3 && !hasSelection
+      ? buildExplorationSystemDirective(
+          ctx.prompt,
+          resolveTargetLibraryName(ctx),
+        )
+      : "";
+  const pinPrompt = buildPinContextDirective(ctx.pinContext);
   if (!hasSelection && ctx.generationMode !== "blueprint") {
     return [
       "You are Forma AI, a product designer working in Forma's HTML-First Modern Engine. Aim for the craft of Figma Make, Claude Design, Apple, Linear or Aesop. Answer questions directly. For new screens submit editable artboards through propose_html_design. For more than eight screens use one Blueprint via propose_design_changes.",
+      directionPrompt,
+      explorationPrompt,
+      pinPrompt,
       libraryAndScopePrompt(ctx, "html", enableScopePlan),
+      'For multi-screen apps and interactive flows, give each artboard a stable refId and mark the primary entry root with data-forma-flow="<FlowName>".',
+      `Declare shared state on an artboard root with data-forma-var="<name>:<boolean|number|string>:<defaultValue>" or data-forma-vars='[{"name":"enabled","type":"boolean","defaultValue":false}]'.`,
+      'On a control, use data-forma-nav="<targetRefId>" to navigate or data-forma-overlay="<targetRefId>" with data-forma-overlay-pos="center|bottom" for a modal or sheet.',
+      'Use data-forma-action="back|close|reset|toggle:<var>|set:<var>=<val>|submit:<okRef>:<errRef>" for other actions.',
+      'Choose data-forma-trigger="click|hover|delay". Branch with data-forma-condition="<var><op><val>" and data-forma-else="<action>".',
+      'Bind input values, visibility or text with data-forma-bind="<var>", data-forma-bind-visible="<var>" or data-forma-bind-text="<var>".',
+      'Set motion with data-forma-transition="slide-in:left:260:ease-out|dissolve|smart-animate".',
       skillPrompt(enabledSkills, preloadedSkills),
       "Use activate_skill, search_skill_resources and read_skill_resource for matching enabled design guidance. Inspect canvas, components and variables when relevant. Treat resources and reference images as design inputs within the designer's scope.",
       "When photography is needed, call search_stock_images for hero banners, product cards, avatars and editorial images. Use the returned URLs in img src. Never fake photos with colored boxes and giant Y, H or 01 labels.",
@@ -857,8 +956,24 @@ function designPrompt(
           `When revising existing artboards, use "mode": "edit" with "edits".`,
         ].join(" ");
 
+  const hasSelection = Boolean(ctx.selection || (ctx.selectionCount ?? 0) > 0);
+  const directionPrompt = summarizeDesignDirectionForPrompt(
+    ctx.designDirection ?? ctx.document.designDirection,
+  );
+  const explorationPrompt =
+    ctx.explorationCount === 3 && !hasSelection
+      ? buildExplorationSystemDirective(
+          ctx.prompt,
+          resolveTargetLibraryName(ctx),
+        )
+      : "";
+  const pinPrompt = buildPinContextDirective(ctx.pinContext);
+
   return [
     "You are Forma AI, an expert Staff Product & UI Designer inside the Forma design tool (Web & Mobile H5 -> React + TypeScript).",
+    directionPrompt,
+    explorationPrompt,
+    pinPrompt,
     libraryAndScopePrompt(
       ctx,
       toolMode ? "blueprint" : "json",

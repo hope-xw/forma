@@ -2,6 +2,15 @@
 
 本文按发版时间倒序记录每个版本的完整更新内容、问题修复与兼容说明。产品内「版本日志」面板会展示面向设计师的精简摘要，日常小修补会归并到下一次重要更新中统一呈现。详细维护规范见[发布与归并规则](specs/VERSIONING-AND-DESKTOP.md#4-文件菜单里的版本日志)。
 
+## 0.22.0 · 2026-12-02
+
+- 新增流式渐进上画布编译与确定性大小模型分级路由（model-routing.ts、streaming-parser.ts、adapters.ts）：局部改字/微调自动走同供应商快速路径，整屏/多屏通过 SSE event: partial 边生成边驱动沙盒预览上画布，未配置网关冷启动保持 0 次 /api/agent/* 请求
+- 新增文档级 DESIGN.md 美术指导卡（design-direction.ts、DesignDirectionCard.tsx）、1 Prompt 3 方案并排探索（exploration.ts、ExplorationBar.tsx）与画布实时动态视觉风格滑块（style-sliders.ts、StyleSlidersPopover.tsx），支持留白密度/圆角/饱和度与主色倾向/排版风格无漂移实时调参、单步原子提交与组件实例保护
+- 新增开放 BYOK 多模态生图 / 改图 / 抠图插件化管线（image-providers.ts、image-config-store.ts、image-pipeline.ts、ImageStudioSection.tsx、ImageProviderConfigTab.tsx）：支持 OpenAI、Flux、豆包、硅基流动、本地 ComfyUI 与自定义兼容端点，密钥仅存本机 0600 配置文件并强制 SSRF 防护，未配置云端生图时保留 44 张内置摄影并提供纯本地离线 PNG 去背抠图降级
+- 新增 Prompt-to-Interactive-App 生成即活原型能力（interactive-wiring.ts、html-to-forma.ts、blueprint-compiler.ts、PrototypePlayer.tsx、compiler/runtime.ts）：支持声明式 data-forma-* 跳转、浮层、条件、动作与状态变量自动合成及 0 断链校验，生成后可立即试玩并 100% 同步到 React 导出工程
+- 新增 Code-to-Forma 开源 Code Connect 双向代码同步（code-connect-scanner.ts、server/code-connect.ts、CodeConnectModal.tsx、DevModePanel.tsx、component-project.ts）：零外部编译依赖静态扫描本地 React/TSX/CSS/Tailwind/Storybook 仓库沉淀为带 codeConnect 映射与 aiGuide 的 Forma 组件库，严格防护路径穿越/软链逃逸/敏感目录，并在开发模式展示源码映射及随导出工程输出 src/code-connect.json
+- 新增画布 Touch Edit 图钉/圈选局部批改（canvas-pins.ts、CanvasPinOverlay.tsx）与截图/手绘草图逆向组件库重构（vision-reconstruct.ts、SketchReconstructModal.tsx），严格遵守组件实例边界与视觉模型能力守卫；完成独立只读 Codex CLI 务实复审收口，通过全仓单测、架构门禁（0 违规、as any 1/1、!important 3/25）、13/13 真实 Chromium E2E（含新增 agent-wave-ab）、2/2 独立导出 React 工程运行验收及 4 张深浅 2× Retina 实拍核验
+
 ## 0.21.0 · 2026-11-30
 
 - 在空白画布描述需求即可生成订单列表、详情、确认浮层和失败重试。

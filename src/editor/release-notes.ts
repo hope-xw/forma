@@ -348,6 +348,18 @@ export const releaseUpdates: ReleaseUpdate[] = [
       "手改列表与详情后，可单独让 Codex 修改浮层，保留组件实例和设计变量。",
     ],
   },
+  {
+    version: "0.22.0",
+    date: "2026-12-02",
+    title: "AI 流式上画布、动态风格滑块、活原型与双向代码同步",
+    summary:
+      "AI 生成现支持边流式编译边上画布预览与大小模型分级路由，新增 DESIGN.md 美术指导卡、3 方案并排探索、画布动态视觉风格滑块及开放 BYOK 生图/抠图插件。",
+    highlights: [
+      "AI 多屏生成自动装配可点击活原型与状态变量，生成即试玩并 100% 同步到 React 导出工程。",
+      "新增开源 Code-to-Forma 双向代码同步，离线扫描本地 React / Tailwind / Storybook 仓库入库并在开发模式与导出工程保留源码映射。",
+      "支持在画布任意位置钉图钉或圈选局部批改，以及上传竞品截图或草图按当前目标组件库逆向重构为原生受保护组件实例。",
+    ],
+  },
 ];
 
 export function publishedReleaseNotes(updates: readonly ReleaseUpdate[]) {

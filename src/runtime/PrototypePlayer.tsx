@@ -19,6 +19,7 @@ import {
   startFlow,
   trigger,
   type Program,
+  type Session,
   type Transition,
   type Trigger,
   type Value,
@@ -255,6 +256,18 @@ function animation(
     animation: `forma-${exit ? "exit" : "enter"} ${duration}ms ${easing} both`,
   } as CSSProperties;
 }
+export function resolvePlayerControls(
+  inputBindings: ReadonlyMap<string, string>,
+  session: Pick<Session, "controls" | "variables">,
+): Record<string, Value> {
+  const controls = { ...session.controls };
+  for (const [id, variable] of inputBindings)
+    controls[id] = Object.hasOwn(session.controls, id)
+      ? session.controls[id]
+      : session.variables[variable];
+  return controls;
+}
+
 export function ProjectPrototypePlayer({
   onAction,
   ...props
@@ -311,6 +324,23 @@ export function PrototypePlayer({
       ]),
     [program],
   );
+  const inputBindings = useMemo(() => {
+    const bindings = new Map<string, string>();
+    for (const id of wired) {
+      for (const rule of rulesFor(program, id)) {
+        if (
+          rule.condition ||
+          rule.requiresOnline ||
+          (rule.trigger ?? "click") !== "click"
+        )
+          continue;
+        const input = rule.actions?.find((action) => action.kind === "input");
+        if (input?.kind === "input") bindings.set(id, input.variable);
+      }
+    }
+    return bindings;
+  }, [program, wired]);
+  const controls = resolvePlayerControls(inputBindings, session);
   const reset = useRef(session.resetCount);
   const previousTop = useRef("");
   const returningTo = useRef<string | undefined>(undefined);
@@ -742,8 +772,9 @@ export function PrototypePlayer({
             wired,
             rules: program.rules,
             multiRules: program.multiRules,
-            controls: session.controls,
+            controls,
             changes: session.changes,
+            variables: session.variables,
           }}
         >
           {motion &&

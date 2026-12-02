@@ -1,5 +1,35 @@
 # Forma 手动设计与交付验收
 
+## 2026-12-02 · 0.22.0 Forma AI 设计 Agent 升级（Wave A + Wave B 联合战役）验收
+
+2026-12-02，Forma **`0.22.0`**（在 `0.21.0` 基线上演进），macOS Apple Silicon（`arm64`）、Node 25.8.0、Electron 45.4.1、Playwright Chromium（生产 `vite preview`，`1460×960` 2× Retina 实拍）。以课题 [2026-12-01-ai-agent-wave-ab](initiatives/2026-12-01-ai-agent-wave-ab/PRD.md) 完成双实施引擎（Codex CLI + Gemini 4 Hydrogen）零冲突并行施工、主控集成与独立只读 Codex CLI 务实复审收口（Wave A 修复 12 项、Wave B 修复 13 项并归档 2 项 ADR-5 Won't Fix，真实 E2E 期间追加闭环修复 6 项实缺陷）。[Wave A + Wave B 实测报告与 2× Retina 实拍](evidence/2026-12-01/ai-wave-ab/REPORT.md) · [AI 生成 V2 规格](specs/AGENT-GENERATION-V2.md) · [AI 对话与供应商规格](specs/AGENT-PROVIDER-AND-CANVAS-CHAT.md) · [组件库与 Code Connect 规格](specs/FORMA-AI-LIBRARY-AND-MEMORY.md)
+
+- **Wave A（第一眼惊艳度与体感）**：
+  - **流式渐进上画布 + 大小模型分级路由**：[model-routing.ts](../src/agent/model-routing.ts) 按选区/意图/附件确定性路由 `fast / balanced / flagship`（仅在当前已配置同供应商内切模型，视觉附件强约束 `supportsVision`），[streaming-parser.ts](../src/agent/streaming-parser.ts) 与 [adapters.ts](../src/agent/adapters.ts) 通过 SSE `event: partial` 实时增量编译并经 `setLocalPreview` 上画布；E2E 实测 `streamingPartialCount: 2`、`streamingPreviewObserved: true`、`fastRoutingModelUsed: "wave-mini"`；
+  - **`DESIGN.md` 美术指导卡 + 3 方案并排探索 + 画布动态视觉风格滑块**：[design-direction.ts](../src/domain/design-direction.ts) 扩展文档可选 `designDirection` 与可撤销 `setDesignDirection` 事务；[exploration.ts](../src/agent/exploration.ts) + [ExplorationBar.tsx](../src/editor/ExplorationBar.tsx) 实现 1 Prompt 并排探索 3 方向画板与采纳/全部保留；[style-sliders.ts](../src/application/style-sliders.ts) + [StyleSlidersPopover.tsx](../src/editor/StyleSlidersPopover.tsx) 实现无漂移基准捕获的留白密度/圆角/饱和度与主色倾向/排版风格实时调参，单步原子提交 `⌘Z` 可撤销并保护受保护组件实例；
+  - **BYOK 多模态生图 / 改图 / 抠图插件管线**：[image-providers.ts](../src/agent/image-providers.ts)、[image-config-store.ts](../server/image-config-store.ts)（`0600` 文件 `~/.forma/image-providers.json` 全脱敏）与 [image-pipeline.ts](../server/image-pipeline.ts) 接入 6 套生图预设（OpenAI / Flux / 豆包 / 硅基流动 / 本地 ComfyUI / 自定义兼容），未配置时冷启动 `0` 次 `/api/agent/*` 请求且支持纯本地无外网 PNG 前景去背抠图（`offlineCutoutVerified: true`、`imageGeneratedVerified: true`）。
+- **Wave B（工程与交互护城河）**：
+  - **Prompt-to-Interactive-App（生成即活原型）**：[interactive-wiring.ts](../src/agent/interactive-wiring.ts) 解析声明式 `data-forma-*` 跳转、浮层、条件、动作与状态变量合成，跨画板自动校验 `0` 断链，并在 [PrototypePlayer.tsx](../src/runtime/PrototypePlayer.tsx) 与 [compiler/runtime.ts](../src/compiler/runtime.ts) 导出工程中保持 100% 交互一致（`interactivePrototypeVerified: true`）；
+  - **Code-to-Forma 双向代码同步（开源 Code Connect）**：[code-connect-scanner.ts](../src/agent/code-connect-scanner.ts)（零运行时外部编译依赖纯 TS 静态扫描 React/TSX/CSS/Tailwind/Storybook）与 [code-connect.ts](../server/code-connect.ts)（严格敏感目录/软链/配额安全防护）将本地组件库扫描为带 `codeConnect` 与 `aiGuide` 的 Forma 原生库；右栏 [DevModePanel.tsx](../src/editor/DevModePanel.tsx) 展示 `Code Connect 源码映射`，[component-project.ts](../src/compiler/component-project.ts) 同步输出 `src/code-connect.json`；
+  - **画布 Touch Edit Pin 批改 + 截图/草图逆向组件库重构**：[canvas-pins.ts](../src/application/canvas-pins.ts) + [CanvasPinOverlay.tsx](../src/editor/CanvasPinOverlay.tsx) 支持任意位置钉图钉/圈选发起定向局改并透传结构化 `pinContext`；[vision-reconstruct.ts](../src/agent/vision-reconstruct.ts) + [SketchReconstructModal.tsx](../src/editor/SketchReconstructModal.tsx) 支持按目标企业组件库将截图/草图逆向重构为原生受保护组件实例（`pinContextVerified: true`、`sketchReconstructVerified: true`）。
+- **门禁、全仓单测、Chromium E2E、导出工程、2× Retina 实拍与只读挂载 DMG 实机验收**：
+  - `npm run format:check`、`npm run lint:arch`（`Architecture PASS (0 violations)`、`as any: 1/1`、`CSS !important: 3/25`）、`npm run build`（主入口 `index-Dv0BX6SA.js` `388.66 kB` gzip `138.09 kB`）、`desktop:service`（`823,619` 字节）、`desktop:agent`（`3,999,633` 字节）与全仓单测 **`1,646` 项：`1,645` 通过、`0` 失败、`1` 跳过**（跳过项需浏览器原生 IndexedDB；较 `v0.18.0` 净增 **+75 项**）全部通过；
+  - 真实 Chromium 生产预览 E2E：**`agent-wave-ab`（10 步全链路）+ 12 项既有核心回归（`agent-canvas-chat`、`optional-gateway`、`local-codex`、`assets-libraries`、`library-tokens`、`inspector-ux`、`prototype`、`editor-panels`、`mcp-agent-runtime`、`multi-tab`、`workspace-home`、`release-notes`）13 / 13 通过**，冷启动 `coldAgentRequests: 0`；
+  - `npm run test:exports -- agent-canvas-chat agent-wave-ab` **2 / 2 通过**（`agent-wave-ab-check.zip` `59,682` 字节与 `agent-canvas-chat-check.zip` `85,914` 字节均独立 `npm install && npm run build` 并经 Playwright Chromium 实点跳转与 `src/code-connect.json` 校验通过）；4 张深浅 2× Retina 实拍逐张人工复核通过；
+  - 自动化发版产出 [Forma-0.22.0-arm64.dmg](../release/Forma-0.22.0-arm64.dmg)（`126,151,607` 字节，SHA-256 `46fe4c39cc6ac3e361d5df1fb28ed93eb60fc49bd26716e74b6237782560c9f7`）、[Forma-0.22.0-arm64.zip](../release/Forma-0.22.0-arm64.zip)（`121,691,451` 字节，SHA-256 `e07ca5dc558c6af09925953fc5c322f0f0cd34d0458b0090c9e8f54a4f3c8c94`）及两份 `.blockmap`（前序 `Forma-0.21.0-arm64.dmg` 完好未改动）；只读挂载通过 `codesign --verify --deep --strict`（`adhoc: true`、`com.forma.design`）、`Info.plist` `0.22.0`、`app.asar` **62 文件 + 双内置服务**逐字节一致校验、`forma://app/api/agent/*` 全路由实测（干净配置 `configuredInCleanProfile: false`）、双主题 **27 条公开版本**日志验收（首条 `v0.22.0`）与 `shared-paint.fig` 原生 `open-file` 实机验收。[0.22.0 安装包校验记录](evidence/2026-12-02/desktop-0.22.0.json)
+
+## 2026-11-30 · Codex 生成订单流程并独立改稿
+
+macOS arm64 真实 Codex 两次调用。第一次生成订单流程，第二次在前两屏手改后单独修改确认弹窗。采纳、撤销、重做、保存重开后逐层核对，并在预览和独立运行的 React 工程点击保留、确认取消、断网失败、离线重试及复网重试。[原稿、截图与验收明细](evidence/2026-11-30/codex-order-flow/REPORT.md)
+
+## 2026-11-30 · 本机 Codex 自然语言改稿
+
+在 macOS arm64 的 Chrome 生产版编辑器，分别从 AI 面板和画布输入区请求本机 Codex CLI 0.171.0。使用 Aura 原始样例，等待提案、丢弃及撤销时逐层与原稿的 253 层比对；采纳后只有按钮容器的点击动作和文字子层改变。界面保存重开、编辑器预览和从菜单导出的完整 React 工程均点通「桌面官网 → 移动 H5 → 工作台」。安装包内使用空配置复验同一流程。[完整验收与安装包证据](evidence/2026-11-30/local-codex/REPORT.md) · [模型调用与图层记录](evidence/2026-11-30/local-codex/browser.json) · [独立构建运行](evidence/2026-11-30/local-codex/export.json)
+
+## 2026-11-30 · 本机 Codex 在 Aura 副本改稿
+
+Forma 0.19.2、macOS arm64、Chrome 158 与 Codex CLI 0.171.0。通过真实 Codex 客户端的 MCP 工具调用读取画板并提交提案，采纳后 253 层仅按钮和文案两层有变化，一次撤销恢复所有图层。采纳版保存重开、从文件菜单导出并独立构建后，分别实点「Starter 按钮 → 移动 H5 → 工作台」。此次直接调用工具，模型推理轮数为 0。[原始读数](evidence/2026-11-30/codex-canvas-edit/result.json) · [可编辑样例](evidence/2026-11-30/codex-canvas-edit/Aura-Codex.forma) · [实际导出的工程](evidence/2026-11-30/codex-canvas-edit/Aura-Codex-React.zip)
+
 ## 2026-11-30 · 0.19.2 原生画板圆角与矢量边缘
 
 Aura 与 Mobile Studio 的 13 块画板、38 个图层复现了画布 108 个及预览 88 个超差像素。修正圆角填充、100% 画面和小数视口 SVG 的合成条件后，Chrome 重新逐板对照 20 板、1,828 层。画布与预览的超差均为 0，几何最大误差 0 CSS px。「野径图志」平板 (433, 508) 经 32 轮重放均一致，另一个坐标出现过 1 个通道差 15 的像素。三浏览器均走完修改 React 工程再回写原稿的完整流程。[放大对照](evidence/2026-11-30/pixel-fidelity/layers.html) · [完整记录与测试边界](evidence/2026-11-30/pixel-fidelity/REPORT.md)

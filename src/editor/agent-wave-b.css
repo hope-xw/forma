@@ -1,0 +1,792 @@
+@layer panels {
+  /* ==========================================================================
+   Forma AI Wave B UI3 Components
+   Styles for CanvasPinOverlay, SketchReconstructModal, and CodeConnectModal.
+   Wrapped strictly in @layer panels with zero priority overrides.
+   ========================================================================== */
+
+  .wave-b-btn-primary,
+  .wave-b-btn-secondary,
+  .wave-b-btn-ghost,
+  .wave-b-btn-danger {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    height: 28px;
+    padding: 0 11px;
+    border-radius: 7px;
+    font-size: 11px;
+    font-weight: 500;
+    line-height: 1;
+    cursor: pointer;
+    white-space: nowrap;
+    border: 1px solid transparent;
+    transition:
+      background-color 110ms ease,
+      border-color 110ms ease,
+      color 110ms ease,
+      opacity 110ms ease;
+  }
+
+  .wave-b-btn-primary {
+    background: var(--figma-blue);
+    color: #ffffff;
+  }
+
+  .wave-b-btn-primary:hover:not(:disabled) {
+    background: var(--figma-blue-hover, #007be5);
+  }
+
+  .wave-b-btn-primary.is-purple {
+    background: var(--figma-purple);
+    color: #ffffff;
+  }
+
+  .wave-b-btn-primary.is-purple:hover:not(:disabled) {
+    background: var(--figma-purple-soft, #7b35d9);
+  }
+
+  .wave-b-btn-secondary {
+    background: var(--bg-input);
+    color: var(--text-primary);
+    border-color: var(--border-subtle);
+  }
+
+  .wave-b-btn-secondary:hover:not(:disabled) {
+    background: var(--bg-input-hover, var(--bg-hover));
+    border-color: var(--border-strong, var(--border-subtle));
+  }
+
+  .wave-b-btn-ghost {
+    background: transparent;
+    color: var(--text-secondary);
+  }
+
+  .wave-b-btn-ghost:hover:not(:disabled) {
+    background: var(--bg-hover);
+    color: var(--text-primary);
+  }
+
+  .wave-b-btn-danger {
+    background: var(--figma-danger-bg, rgba(242, 72, 34, 0.14));
+    color: var(--figma-danger, #f24822);
+  }
+
+  .wave-b-btn-danger:hover:not(:disabled) {
+    background: rgba(242, 72, 34, 0.22);
+  }
+
+  .wave-b-btn-primary:disabled,
+  .wave-b-btn-secondary:disabled,
+  .wave-b-btn-ghost:disabled,
+  .wave-b-btn-danger:disabled {
+    opacity: 0.44;
+    cursor: not-allowed;
+  }
+
+  .wave-b-btn-sm {
+    height: 24px;
+    padding: 0 8px;
+    font-size: 10.5px;
+  }
+
+  /* ==========================================================================
+   1. CanvasPinOverlay — Touch Edit Canvas Pins
+   ========================================================================== */
+  .wave-pin-overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 15;
+    pointer-events: auto;
+    cursor: crosshair;
+    user-select: none;
+  }
+
+  .wave-pin-overlay.is-passive {
+    pointer-events: none;
+    cursor: default;
+  }
+
+  .wave-pin-region,
+  .wave-pin-region-draft {
+    position: absolute;
+    border-radius: 6px;
+    border: 1.5px dashed var(--figma-purple);
+    background: var(--figma-purple-tint, rgba(151, 71, 255, 0.14));
+    pointer-events: none;
+    box-sizing: border-box;
+  }
+
+  .wave-pin-region.is-active {
+    border-style: solid;
+    border-color: var(--figma-purple);
+    box-shadow: 0 0 0 1px rgba(151, 71, 255, 0.25);
+  }
+
+  .wave-pin-marker {
+    position: absolute;
+    transform: translate(-50%, -100%);
+    pointer-events: auto;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 26px;
+    height: 26px;
+    padding: 0 7px;
+    border-radius: 13px 13px 13px 2px;
+    border: 1.5px solid #ffffff;
+    background: var(--figma-purple);
+    color: #ffffff;
+    font-size: 11px;
+    font-weight: 700;
+    line-height: 1;
+    box-shadow: var(--shadow-popover);
+    cursor: pointer;
+    transition:
+      transform 110ms ease,
+      background-color 110ms ease,
+      box-shadow 110ms ease;
+  }
+
+  .wave-pin-marker:hover {
+    transform: translate(-50%, -108%) scale(1.06);
+    background: var(--figma-purple-soft, #7b35d9);
+  }
+
+  .wave-pin-marker.is-active {
+    background: var(--figma-blue);
+    transform: translate(-50%, -110%) scale(1.1);
+    box-shadow:
+      0 0 0 3px var(--figma-blue-tint, rgba(13, 153, 255, 0.28)),
+      var(--shadow-popover);
+  }
+
+  .wave-pin-marker.has-prompt::after {
+    content: "";
+    position: absolute;
+    top: -2px;
+    right: -2px;
+    width: 7px;
+    height: 7px;
+    border-radius: 99px;
+    background: var(--figma-green);
+    border: 1.5px solid #ffffff;
+  }
+
+  .wave-pin-popover {
+    position: absolute;
+    z-index: 18;
+    width: 312px;
+    max-width: calc(100vw - 24px);
+    padding: 10px;
+    border-radius: 12px;
+    background: var(--bg-elevated);
+    color: var(--text-primary);
+    border: 1px solid var(--border-subtle);
+    box-shadow: var(--shadow-popover);
+    pointer-events: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .wave-pin-popover-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+  }
+
+  .wave-pin-popover-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    min-width: 0;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--text-primary);
+  }
+
+  .wave-pin-popover-num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 18px;
+    height: 18px;
+    border-radius: 99px;
+    background: var(--figma-purple);
+    color: #ffffff;
+    font-size: 10px;
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+
+  .wave-pin-popover-target {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    color: var(--text-secondary);
+    font-weight: 500;
+  }
+
+  .wave-pin-popover-head-actions {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    flex-shrink: 0;
+  }
+
+  .wave-pin-textarea {
+    width: 100%;
+    min-height: 68px;
+    max-height: 140px;
+    resize: vertical;
+    padding: 7px 9px;
+    border-radius: 8px;
+    border: 1px solid var(--border-subtle);
+    background: var(--bg-input);
+    color: var(--text-primary);
+    font-size: 11.5px;
+    line-height: 1.45;
+    outline: none;
+  }
+
+  .wave-pin-textarea:focus {
+    border-color: var(--figma-purple);
+    background: var(--bg-panel);
+  }
+
+  .wave-pin-popover-foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+  }
+
+  .wave-pin-summary-pill {
+    position: absolute;
+    top: 14px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 17;
+    pointer-events: auto;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 5px 7px 5px 11px;
+    border-radius: 99px;
+    background: var(--bg-elevated);
+    color: var(--text-primary);
+    border: 1px solid var(--border-subtle);
+    box-shadow: var(--shadow-dock, var(--shadow-popover));
+    font-size: 11px;
+    white-space: nowrap;
+  }
+
+  .wave-pin-summary-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-weight: 600;
+    color: var(--text-primary);
+  }
+
+  .wave-pin-summary-label svg {
+    color: var(--figma-purple);
+  }
+
+  .wave-pin-summary-actions {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+  }
+
+  /* ==========================================================================
+   2. Shared Wave B Modal & UI3 Controls
+   ========================================================================== */
+  .wave-modal-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 64;
+    background: rgba(15, 16, 22, 0.56);
+    display: grid;
+    place-items: center;
+    padding: 16px;
+  }
+
+  .wave-modal-dialog {
+    width: min(680px, 94vw);
+    max-height: min(86vh, 760px);
+    background: var(--bg-panel);
+    color: var(--text-primary);
+    border: 1px solid var(--border-subtle);
+    border-radius: 14px;
+    box-shadow: var(--shadow-modal, var(--shadow-popover));
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    outline: none;
+  }
+
+  .wave-modal-dialog.is-wide {
+    width: min(820px, 95vw);
+  }
+
+  .wave-modal-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 12px 16px;
+    background: var(--bg-panel-alt, var(--bg-panel));
+    border-bottom: 1px solid var(--border-subtle);
+    flex-shrink: 0;
+  }
+
+  .wave-modal-title-wrap {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    min-width: 0;
+  }
+
+  .wave-modal-title-icon {
+    width: 28px;
+    height: 28px;
+    border-radius: 8px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--figma-purple-tint, rgba(151, 71, 255, 0.16));
+    color: var(--figma-purple);
+    flex-shrink: 0;
+  }
+
+  .wave-modal-title-icon.is-blue {
+    background: var(--figma-blue-tint, rgba(13, 153, 255, 0.16));
+    color: var(--figma-blue);
+  }
+
+  .wave-modal-title {
+    margin: 0;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-primary);
+  }
+
+  .wave-modal-subtitle {
+    margin: 2px 0 0;
+    font-size: 11px;
+    color: var(--text-secondary);
+  }
+
+  .wave-modal-body {
+    flex: 1;
+    overflow: auto;
+    padding: 14px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .wave-modal-footer {
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 11px 16px;
+    background: var(--bg-panel-alt, var(--bg-panel));
+    border-top: 1px solid var(--border-subtle);
+  }
+
+  .wave-modal-footer-actions {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-left: auto;
+  }
+
+  .wave-field-group {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+
+  .wave-field-label {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--text-primary);
+  }
+
+  .wave-field-hint {
+    font-size: 10.5px;
+    color: var(--text-muted);
+  }
+
+  .wave-text-input,
+  .wave-select-input,
+  .wave-textarea-input {
+    width: 100%;
+    border-radius: 8px;
+    border: 1px solid var(--border-subtle);
+    background: var(--bg-input);
+    color: var(--text-primary);
+    font-size: 11.5px;
+    outline: none;
+    transition: border-color 110ms ease;
+  }
+
+  .wave-text-input,
+  .wave-select-input {
+    height: 30px;
+    padding: 0 9px;
+  }
+
+  .wave-textarea-input {
+    min-height: 70px;
+    padding: 8px 10px;
+    resize: vertical;
+    line-height: 1.45;
+  }
+
+  .wave-text-input:focus,
+  .wave-select-input:focus,
+  .wave-textarea-input:focus {
+    border-color: var(--figma-blue);
+    background: var(--bg-elevated);
+  }
+
+  .wave-segmented {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px;
+    padding: 3px;
+    border-radius: 9px;
+    background: var(--bg-input);
+    border: 1px solid var(--border-subtle);
+  }
+
+  .wave-segmented-btn {
+    height: 28px;
+    padding: 0 10px;
+    border-radius: 6px;
+    border: 1px solid transparent;
+    background: transparent;
+    color: var(--text-secondary);
+    font-size: 11px;
+    font-weight: 500;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    cursor: pointer;
+    transition:
+      background-color 110ms ease,
+      color 110ms ease,
+      border-color 110ms ease;
+  }
+
+  .wave-segmented-btn:hover:not(:disabled) {
+    color: var(--text-primary);
+  }
+
+  .wave-segmented-btn.is-active {
+    background: var(--bg-elevated);
+    color: var(--text-primary);
+    border-color: var(--border-strong, var(--border-subtle));
+    font-weight: 600;
+  }
+
+  .wave-alert-banner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 9px 11px;
+    border-radius: 9px;
+    font-size: 11px;
+    line-height: 1.45;
+    border: 1px solid var(--border-subtle);
+  }
+
+  .wave-alert-banner.is-warning {
+    background: var(--figma-purple-tint, rgba(151, 71, 255, 0.12));
+    border-color: var(--figma-purple);
+    color: var(--text-primary);
+  }
+
+  .wave-alert-banner.is-error {
+    background: var(--figma-danger-bg, rgba(242, 72, 34, 0.14));
+    border-color: var(--figma-danger, #f24822);
+    color: var(--figma-danger, #f24822);
+  }
+
+  .wave-alert-banner-text {
+    display: flex;
+    align-items: flex-start;
+    gap: 7px;
+    min-width: 0;
+  }
+
+  .wave-icon-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 26px;
+    height: 26px;
+    padding: 0;
+    border-radius: 6px;
+    border: 1px solid transparent;
+    background: transparent;
+    color: var(--text-secondary);
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+
+  .wave-icon-btn:hover:not(:disabled) {
+    background: var(--bg-hover);
+    color: var(--text-primary);
+  }
+
+  .wave-icon-btn:disabled {
+    opacity: 0.44;
+    cursor: not-allowed;
+  }
+
+  .wave-dropzone {
+    border: 1.5px dashed var(--border-strong, var(--border-subtle));
+    border-radius: 10px;
+    background: var(--bg-panel-alt, var(--bg-input));
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    gap: 8px;
+    transition:
+      border-color 110ms ease,
+      background-color 110ms ease;
+  }
+
+  .wave-dropzone.is-drag-over {
+    border-color: var(--figma-purple);
+    background: var(--figma-purple-tint, rgba(151, 71, 255, 0.12));
+  }
+
+  .wave-dropzone-actions {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  /* ==========================================================================
+   3. SketchReconstructModal
+   ========================================================================== */
+  .wave-reconstruct-preview {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px;
+    border-radius: 10px;
+    border: 1px solid var(--border-subtle);
+    background: var(--bg-panel-alt, var(--bg-input));
+  }
+
+  .wave-reconstruct-thumb {
+    width: 88px;
+    height: 64px;
+    object-fit: cover;
+    border-radius: 7px;
+    border: 1px solid var(--border-subtle);
+    background: var(--bg-canvas, var(--bg-input));
+    flex-shrink: 0;
+  }
+
+  .wave-reconstruct-meta {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+  }
+
+  .wave-reconstruct-filename {
+    font-size: 11.5px;
+    font-weight: 600;
+    color: var(--text-primary);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .wave-reconstruct-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  /* ==========================================================================
+   4. CodeConnectModal
+   ========================================================================== */
+  .wave-cc-grid-3 {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .wave-cc-repo-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .wave-cc-repo-row .wave-text-input {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .wave-cc-metrics {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .wave-cc-metric-card {
+    padding: 8px 10px;
+    border-radius: 8px;
+    border: 1px solid var(--border-subtle);
+    background: var(--bg-panel-alt, var(--bg-input));
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .wave-cc-metric-val {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--text-primary);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .wave-cc-metric-label {
+    font-size: 10px;
+    color: var(--text-muted);
+  }
+
+  .wave-cc-table-wrap {
+    max-height: 210px;
+    overflow: auto;
+    border: 1px solid var(--border-subtle);
+    border-radius: 9px;
+    background: var(--bg-panel-alt, var(--bg-panel));
+  }
+
+  .wave-cc-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 11px;
+    text-align: left;
+  }
+
+  .wave-cc-table th {
+    position: sticky;
+    top: 0;
+    padding: 7px 10px;
+    background: var(--bg-panel);
+    color: var(--text-secondary);
+    font-weight: 600;
+    border-bottom: 1px solid var(--border-subtle);
+  }
+
+  .wave-cc-table td {
+    padding: 7px 10px;
+    border-bottom: 1px solid var(--border-subtle);
+    color: var(--text-primary);
+    vertical-align: top;
+  }
+
+  .wave-cc-table tr:last-child td {
+    border-bottom: 0;
+  }
+
+  .wave-cc-code {
+    font-family:
+      "JetBrains Mono", "SF Mono", ui-monospace, SFMono-Regular, Menlo,
+      monospace;
+    font-size: 10.5px;
+    color: var(--text-secondary);
+    word-break: break-all;
+  }
+
+  .wave-cc-guide-preview {
+    border: 1px solid var(--border-subtle);
+    border-radius: 9px;
+    background: var(--bg-panel-alt, var(--bg-input));
+    padding: 8px 10px;
+  }
+
+  .wave-cc-guide-preview summary {
+    cursor: pointer;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--text-primary);
+    user-select: none;
+  }
+
+  .wave-cc-guide-body {
+    margin-top: 8px;
+    max-height: 150px;
+    overflow: auto;
+    font-size: 10.5px;
+    line-height: 1.5;
+    color: var(--text-secondary);
+    white-space: pre-wrap;
+  }
+
+  .wave-cc-warnings {
+    margin: 0;
+    padding: 8px 10px 8px 24px;
+    border-radius: 8px;
+    border: 1px solid var(--border-subtle);
+    background: var(--bg-subtle);
+    color: var(--text-secondary);
+    font-size: 10.5px;
+    line-height: 1.45;
+  }
+
+  .wave-cc-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 1px 6px;
+    border-radius: 99px;
+    background: var(--figma-green);
+    color: #ffffff;
+    font-size: 10px;
+    font-weight: 600;
+  }
+
+  /* ==========================================================================
+   5. Agent Undo Bar — Play Prototype Pill
+   ========================================================================== */
+  .agent-undo-bar button.wave-play-prototype-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    border-radius: 999px;
+    padding: 3px 10px;
+    background: var(--figma-blue);
+    border-color: var(--figma-blue);
+    color: #ffffff;
+    font-weight: 600;
+  }
+
+  .agent-undo-bar button.wave-play-prototype-pill:hover:not(:disabled) {
+    background: var(--figma-blue-hover, #007be5);
+    border-color: var(--figma-blue-hover, #007be5);
+  }
+}

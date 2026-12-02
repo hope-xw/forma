@@ -29,7 +29,11 @@ import {
   cssVariableName,
   cssTokenValue,
 } from "./design-tokens";
-import { resolvedDocument, resolveVariable } from "../domain/design-system";
+import {
+  effectiveModes,
+  resolvedDocument,
+  resolveVariable,
+} from "../domain/design-system";
 import {
   prototypeIssues,
   linkedPrototypeScene,
@@ -223,6 +227,23 @@ export function pageForExport(
   root.parentId = null;
   return output;
 }
+function hasLocalModeOverride(
+  doc: DesignDocument,
+  variableId: string | undefined,
+  nodeModes: Record<string, string>,
+): boolean {
+  const system = doc.designSystem;
+  if (!system || !variableId) return false;
+  const variable = system.variables[variableId];
+  const collection = variable
+    ? system.collections[variable.collectionId]
+    : undefined;
+  if (!collection) return false;
+  const docMode = system.activeModes[collection.id] ?? collection.defaultModeId;
+  const nodeMode = nodeModes[collection.id] ?? collection.defaultModeId;
+  return nodeMode !== docMode;
+}
+
 export function runtimeNodes(
   doc: DesignDocument,
   rootIds?: string[],
@@ -248,6 +269,7 @@ export function runtimeNodes(
     : undefined;
   doc = resolvedDocument(unwrapSectionsAndSlices(doc));
   indexPublishedScene(doc);
+  const byId = new Map(doc.nodes.map((n) => [n.id, n]));
   const measured = new Map(sizeScene(doc).nodes.map((n) => [n.id, n.style]));
   const children = new Map<string | null, DesignNode[]>();
   for (const n of doc.nodes) {
@@ -368,17 +390,34 @@ export function runtimeNodes(
       viewportRanges: node.style.viewportRanges,
       gridBreakpoint: gridBreakpoint(node),
       ...(node.variableBindings?.visible || node.variableBindings?.text
-        ? {
-            bindings: {
-              text: node.variableBindings.text,
-              visible: node.variableBindings.visible,
-              display:
-                node.type === "button" ||
-                (node.type === "frame" && node.style.layout !== "free")
-                  ? "flex"
-                  : "block",
-            },
-          }
+        ? (() => {
+            const nodeModes = doc.designSystem
+              ? effectiveModes(doc, raw, byId)
+              : {};
+            const localTextMode = hasLocalModeOverride(
+              doc,
+              node.variableBindings.text,
+              nodeModes,
+            );
+            const localVisibleMode = hasLocalModeOverride(
+              doc,
+              node.variableBindings.visible,
+              nodeModes,
+            );
+            return {
+              bindings: {
+                text: node.variableBindings.text,
+                visible: node.variableBindings.visible,
+                ...(localTextMode ? { localTextMode: true } : {}),
+                ...(localVisibleMode ? { localVisibleMode: true } : {}),
+                display:
+                  node.type === "button" ||
+                  (node.type === "frame" && node.style.layout !== "free")
+                    ? "flex"
+                    : "block",
+              },
+            };
+          })()
         : {}),
       vector: node.booleanOperation
         ? (booleanVector(doc, node) ?? undefined)

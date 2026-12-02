@@ -28,7 +28,7 @@ const developerFiles = new Set([
   "tsconfig.json",
 ]);
 const generatedPath = (p: string) =>
-  /^(?:design(?:\.forma|-system)\.json|src\/(?:tokens\.(?:css|ts)|design-images\.ts|prototype-machine\.ts|pages\.ts|(?:Page[1-9]\d*|DesignPage)\.nodes\.json|(?:DesignPage|FormaRuntime|FileRouter|PrototypePlayer|Page[1-9]\d*)\.tsx|components\/[a-z0-9-]+-[a-f0-9]{16}\.tsx|assets\/[^/]+))$/.test(
+  /^(?:design(?:\.forma|-system)\.json|src\/(?:code-connect\.json|tokens\.(?:css|ts)|design-images\.ts|prototype-machine\.ts|pages\.ts|(?:Page[1-9]\d*|DesignPage)\.nodes\.json|(?:DesignPage|FormaRuntime|FileRouter|PrototypePlayer|Page[1-9]\d*)\.tsx|components\/[a-z0-9-]+-[a-f0-9]{16}\.tsx|assets\/[^/]+))$/.test(
     p,
   );
 async function hash(bytes: Uint8Array) {

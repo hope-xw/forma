@@ -1,3 +1,11 @@
+import {
+  parseDeclarativeElementInteraction,
+  parseFormaVarSpecs,
+  prototypeStateCollectionName,
+  synthesizePrototypeVariables,
+  verifyInteractiveFlowTransaction,
+  wiringSelector,
+} from "./interactive-wiring";
 import { convertColor } from "../domain/color-profile";
 import type { DesignDocument, DesignNode, NodeStyle } from "../domain/document";
 import { effectiveModes, resolveVariable } from "../domain/design-system";
@@ -42,6 +50,10 @@ export type HtmlDesignDraft = Omit<
   snapLibraryTokens?: boolean;
 };
 export type HtmlToFormaOptions = {
+  /** Matrix callers verify shared bindings after merging all boards. */
+  deferInteractiveVerification?: boolean;
+  refId?: string;
+  role?: ArtboardRole;
   viewportRanges?: Map<Element, NonNullable<NodeStyle["viewportRanges"]>>;
   baseDocument: DesignDocument;
   name?: string;
@@ -55,6 +67,8 @@ export type HtmlToFormaOptions = {
   snapLibraryTokens?: boolean;
 };
 export type HtmlToFormaResult = {
+  artboardRefMap?: Record<string, string>;
+  primaryRootId?: string;
   transaction: Transaction;
   createdRootIds: string[];
   stats: {
@@ -1159,6 +1173,7 @@ function inlineParagraph(
           numeric(childCss.opacity, 1) !== 1 ||
           child.hasAttribute("data-forma-component") ||
           child.hasAttribute("data-forma-name") ||
+          child.matches(wiringSelector) ||
           (parseCssColor(childCss.backgroundColor)?.opacity ?? 0) > 0 ||
           (childCss.backgroundImage && childCss.backgroundImage !== "none") ||
           [
@@ -1391,6 +1406,9 @@ export function validateArtboardRelations(
   }
 }
 
+// The sandbox forwards the allocated placement to the DOM compiler. Keep its
+// board identity alongside it without changing the public Point representation.
+const matrixBoards = new WeakMap<Point, Pick<MatrixBoard, "refId" | "role">>();
 export function computeMatrixArtboardPlacements(
   baseDocument: DesignDocument,
   artboards: ReadonlyArray<MatrixBoard>,
@@ -1470,6 +1488,12 @@ export function computeMatrixArtboardPlacements(
     const placed = place(i, { x, y: start.y }, "x");
     x = placed.x + board.width + gap;
   });
+  positions.forEach((point, i) =>
+    matrixBoards.set(point, {
+      refId: artboards[i].refId,
+      role: artboards[i].role,
+    }),
+  );
   return positions;
 }
 
@@ -1515,7 +1539,13 @@ function snapCustomNodes(
   }
   for (const id of ids) {
     const v = system.variables[id];
-    if (!v || (v.type !== "number" && v.type !== "color")) continue;
+    if (
+      !v ||
+      system.collections[v.collectionId]?.name ===
+        prototypeStateCollectionName ||
+      (v.type !== "number" && v.type !== "color")
+    )
+      continue;
     const value = resolveVariable(system, id, modes);
     if (
       typeof value === "number" &&
@@ -1955,7 +1985,11 @@ export function compileRenderedDomToForma(
       } else if (n.nodeType === 1) {
         const child = n as Element;
         if (!visible(child)) continue;
-        if (computed(child).display === "contents" && child.childNodes.length) {
+        if (
+          computed(child).display === "contents" &&
+          !child.matches(wiringSelector) &&
+          child.childNodes.length
+        ) {
           items.push(...visibleChildren(child, computed(child), box));
           continue;
         }
@@ -1964,7 +1998,8 @@ export function compileRenderedDomToForma(
           (!cb.width || !cb.height) &&
           child.localName !== "svg" &&
           !child.hasAttribute("data-forma-component") &&
-          !child.childElementCount
+          !child.childElementCount &&
+          !child.matches(wiringSelector)
         )
           continue;
         const pos = computed(child).position;
@@ -2008,6 +2043,69 @@ export function compileRenderedDomToForma(
     node.text = value.slice(0, 50000);
     if (value.length > 50000) warn("部分文字超出 50000 字符上限");
     Object.assign(node.style, typography(cs));
+  }
+  const authoredRoot =
+    rootEl.id === "forma-html-root" ? rootEl.firstElementChild : rootEl;
+  function attachWiring(el: Element, node: DesignNode) {
+    const wiring = parseDeclarativeElementInteraction(el);
+    if (!wiring) return;
+    if (wiring.interaction) {
+      if (el !== rootEl && wiring.interaction.flow) {
+        if (el === authoredRoot)
+          (nodes[0].interaction ??= {}).flow = wiring.interaction.flow;
+        delete wiring.interaction.flow;
+      }
+      if (Object.keys(wiring.interaction).length) {
+        if (node.interaction)
+          (node.interactions ??= []).push(wiring.interaction);
+        else node.interaction = wiring.interaction;
+      }
+    }
+    if (wiring.variableBindings)
+      node.variableBindings = {
+        ...node.variableBindings,
+        ...wiring.variableBindings,
+      };
+    if (
+      wiring.input &&
+      !node.control &&
+      (["input", "textarea", "progress"].includes(el.localName) ||
+        el.getAttribute("role") === "switch")
+    ) {
+      const type = el.getAttribute("type");
+      const kind =
+        el.getAttribute("role") === "switch"
+          ? "switch"
+          : type === "checkbox"
+            ? "checkbox"
+            : el.localName === "progress"
+              ? "progress"
+              : type === "range" || type === "number"
+                ? "slider"
+                : "textfield";
+      const value = el.getAttribute("value") ?? "";
+      node.control = {
+        kind,
+        label: (el.getAttribute("aria-label") || node.name).slice(0, 200),
+        value:
+          kind === "switch" || kind === "checkbox"
+            ? el.hasAttribute("checked") ||
+              el.getAttribute("aria-checked") === "true"
+            : kind === "textfield"
+              ? value.slice(0, 10000)
+              : numeric(value),
+        disabled: el.hasAttribute("disabled"),
+      };
+      if (kind === "slider" || kind === "progress") {
+        for (const key of ["min", "max", "step"] as const) {
+          const raw = el.getAttribute(key);
+          if (!raw?.trim()) continue;
+          const n = Number(raw);
+          if (Number.isFinite(n) && (key !== "step" || n > 0))
+            node.control[key] = n;
+        }
+      }
+    }
   }
   function visit(
     el: Element,
@@ -2062,6 +2160,7 @@ export function compileRenderedDomToForma(
           root.style[axis === "width" ? "widthMode" : "heightMode"] = "fixed";
         }
         sizing(root, parent, cs, false);
+        attachWiring(el, root);
         nodes.push(...layers);
         if (Object.keys(slot.overrides).length) {
           const edits = componentOverrides(
@@ -2158,6 +2257,7 @@ export function compileRenderedDomToForma(
       !placeholder &&
       !options.viewportRanges?.has(el) &&
       !el.hasAttribute("data-forma-name") &&
+      !el.matches(wiringSelector) &&
       !el.hasAttribute("aria-label") &&
       (cs.display === "contents" ||
         (el.localName === "div" &&
@@ -2190,7 +2290,9 @@ export function compileRenderedDomToForma(
           ? "rectangle"
           : button
             ? "button"
-            : textOnly && !hasPaint && zeroInsets
+            : (textOnly && !hasPaint && zeroInsets) ||
+                ((textOnly || !children.length) &&
+                  el.hasAttribute("data-forma-bind-text"))
               ? "text"
               : "frame";
     const range = type === "text" ? textBounds(el, box) : undefined;
@@ -2215,6 +2317,7 @@ export function compileRenderedDomToForma(
       parent,
       origin,
     );
+    attachWiring(el, node);
     Object.assign(node.style, paint);
     if (parent && absolute) node.style.absolutePosition = true;
     if (parent)
@@ -2296,6 +2399,7 @@ export function compileRenderedDomToForma(
     }
     if (switchHit) {
       const hit = switchHit.node as Element;
+      attachWiring(hit, node);
       node.control = {
         kind: "switch",
         label: hit.getAttribute("aria-label") || node.name,
@@ -2394,6 +2498,16 @@ export function compileRenderedDomToForma(
   stats.created = nodes.length + slotSizeChange;
   stats.imagesLocalized = imageOps.size;
   stats.tokensBound = snapCustomNodes(workingDoc, customNodes, options);
+  const specs = [
+    rootEl,
+    ...rootEl.querySelectorAll("[data-forma-var],[data-forma-vars]"),
+  ].flatMap((el) =>
+    ["data-forma-var", "data-forma-vars"].flatMap((attr) =>
+      parseFormaVarSpecs(el.getAttribute(attr) ?? ""),
+    ),
+  );
+  const state = synthesizePrototypeVariables(workingDoc, specs);
+  if (state.changed) workingDoc.designSystem = state.designSystem;
   const operations: HtmlOperation[] = [];
   if (
     workingDoc.designSystem &&
@@ -2421,8 +2535,36 @@ export function compileRenderedDomToForma(
     Object.defineProperty(stats, "componentsInserted", { enumerable: false });
     Object.defineProperty(stats, "tokensBound", { enumerable: false });
   }
+  const board = options.placement && matrixBoards.get(options.placement);
+  const refId =
+    options.refId ??
+    board?.refId ??
+    authoredRoot?.getAttribute("data-forma-ref") ??
+    undefined;
+  const transaction = { baseRevision: baseDocument.revision, operations };
+  const verified =
+    !board &&
+    !options.deferInteractiveVerification &&
+    nodes.some(
+      (n) =>
+        n.interaction ||
+        n.interactions?.length ||
+        n.variableBindings?.text ||
+        n.variableBindings?.visible,
+    )
+      ? verifyInteractiveFlowTransaction(
+          baseDocument,
+          transaction,
+          refId ? new Map([[refId, nodes[0].id]]) : undefined,
+        )
+      : undefined;
+  verified?.warnings.forEach(warn);
   return {
-    transaction: { baseRevision: baseDocument.revision, operations },
+    ...(refId && { artboardRefMap: { [refId]: nodes[0].id } }),
+    ...((options.role ?? board?.role ?? "primary") === "primary" && {
+      primaryRootId: nodes[0].id,
+    }),
+    transaction: verified?.transaction ?? transaction,
     createdRootIds: [nodes[0].id],
     stats,
     warnings: [...warningSet],
@@ -2468,6 +2610,8 @@ export function mergeHtmlArtboardResults(
     tokensBound: 0,
   };
   const warnings = new Set<string>();
+  const refs = new Map<string, string>();
+  let primaryId: string | undefined;
   for (const result of results) {
     if (result.transaction.baseRevision !== baseDocument.revision)
       throw Error("画板编译所用的文档版本不一致");
@@ -2543,6 +2687,11 @@ export function mergeHtmlArtboardResults(
           throw Error("画板编译结果含有非装配操作：" + op.type);
       }
     }
+    for (const [ref, original] of Object.entries(result.artboardRefMap ?? {})) {
+      if (refs.has(ref)) throw Error("重复的画板 refId：" + ref);
+      refs.set(ref, mapping.get(original)!);
+    }
+    if (result.primaryRootId) primaryId ??= mapping.get(result.primaryRootId);
     createdRootIds.push(...result.createdRootIds.map((id) => mapping.get(id)!));
     for (const key of [
       "created",
@@ -2568,8 +2717,22 @@ export function mergeHtmlArtboardResults(
   )
     throw Error("合并的画板超过单笔事务或页面图层上限");
   operations.push(...edits);
+  const tx = { baseRevision: baseDocument.revision, operations };
+  const interactive = edits.some(
+    (op) =>
+      op.type === "create" &&
+      (op.node.interaction ||
+        op.node.interactions?.length ||
+        op.node.variableBindings?.text ||
+        op.node.variableBindings?.visible),
+  );
+  const verified = interactive
+    ? verifyInteractiveFlowTransaction(baseDocument, tx, refs, primaryId)
+    : undefined;
+  verified?.warnings.forEach((w) => warnings.add(w));
   return {
-    transaction: { baseRevision: baseDocument.revision, operations },
+    artboardRefMap: Object.fromEntries(refs),
+    transaction: verified?.transaction ?? tx,
     createdRootIds,
     stats,
     warnings: [...warnings],

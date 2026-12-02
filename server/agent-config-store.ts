@@ -71,7 +71,15 @@ const discoveredModelSchema = z.object({
   recommended: z.boolean().optional(),
 });
 
+const routingFields = {
+  routingPreference: z.enum(["auto", "fast", "flagship"]).optional(),
+  fastModel: z.string().min(1).max(200).optional(),
+  flagshipModel: z.string().min(1).max(200).optional(),
+};
+type ProfileRouting = Pick<StoredProviderProfile, keyof typeof routingFields>;
+
 const storedProfileSchema = z.object({
+  ...routingFields,
   id: z.string().min(1).max(128),
   providerId: z.string().min(1).max(64),
   providerName: z.string().min(1).max(120),
@@ -96,7 +104,7 @@ const storeFileSchema = z.object({
 
 export type StoredProviderProfile = z.infer<typeof storedProfileSchema>;
 
-export interface MaskedProviderProfile {
+export interface MaskedProviderProfile extends ProfileRouting {
   id: string;
   providerId: string;
   providerName: string;
@@ -113,7 +121,7 @@ export interface MaskedProviderProfile {
   updatedAt: string;
 }
 
-export interface ResolvedProviderProfile {
+export interface ResolvedProviderProfile extends ProfileRouting {
   id: string;
   providerId: string;
   providerName: string;
@@ -138,7 +146,7 @@ export interface AgentStatusResponse {
   profiles: MaskedProviderProfile[];
 }
 
-export interface CreateProfileInput {
+export interface CreateProfileInput extends ProfileRouting {
   capabilityOverrides?: ModelCapabilityOverrides | null;
   providerId: string;
   providerName: string;
@@ -151,7 +159,12 @@ export interface CreateProfileInput {
   capabilities: ModelCapabilities;
 }
 
-export interface UpdateProfileInput {
+export interface UpdateProfileInput extends Pick<
+  ProfileRouting,
+  "routingPreference"
+> {
+  fastModel?: string | null;
+  flagshipModel?: string | null;
   capabilityOverrides?: ModelCapabilityOverrides | null;
   activate?: boolean;
   label?: string;
@@ -239,6 +252,9 @@ function toMasked(
     label: profile.label,
     modelOverrides: profile.modelOverrides,
     activeModelOverrides: profile.activeModelOverrides,
+    routingPreference: profile.routingPreference,
+    fastModel: profile.fastModel,
+    flagshipModel: profile.flagshipModel,
     maskedKey: maskApiKey(profile.apiKey),
     baseUrl: profile.baseUrl,
     protocol: profile.protocol,
@@ -418,6 +434,9 @@ export class AgentConfigStore {
 
     const profile = upgradeProfile(
       storedProfileSchema.parse({
+        routingPreference: input.routingPreference,
+        fastModel: input.fastModel,
+        flagshipModel: input.flagshipModel,
         id: `prof-${randomUUID().slice(0, 12)}`,
         providerId: input.providerId,
         providerName: input.providerName,
@@ -446,6 +465,9 @@ export class AgentConfigStore {
     if (id === ENV_PROFILE_ID) {
       if (!envProfile) throw new Error("配置不存在");
       const hasMutation =
+        patch.routingPreference !== undefined ||
+        patch.fastModel !== undefined ||
+        patch.flagshipModel !== undefined ||
         patch.apiKey !== undefined ||
         patch.baseUrl !== undefined ||
         patch.selectedModel !== undefined ||
@@ -514,9 +536,16 @@ export class AgentConfigStore {
       );
     }
 
+    const nextProfile = { ...current };
+    for (const field of ["fastModel", "flagshipModel"] as const) {
+      const value = patch[field];
+      if (value === null) delete nextProfile[field];
+      else if (value !== undefined) nextProfile[field] = value;
+    }
     const updated = upgradeProfile(
       storedProfileSchema.parse({
-        ...current,
+        ...nextProfile,
+        routingPreference: patch.routingPreference ?? current.routingPreference,
         providerId: nextProviderId,
         providerName: patch.providerName ?? current.providerName,
         label: patch.label?.trim().slice(0, 120) || current.label,

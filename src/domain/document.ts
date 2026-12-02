@@ -8,6 +8,7 @@ import { materializeSlots } from "./component-slots";
 import { fontAssets } from "./fonts";
 import { designSystemSchema } from "./design-system-schema";
 import { validateDesignSystem } from "./design-system";
+import { designDirectionSchema } from "./design-direction";
 import { z } from "zod";
 import { imageAssets } from "./images";
 import { nodeSchema, validateLayerGeometry } from "./node";
@@ -116,6 +117,7 @@ export const documentSchema = z.object({
   images: imageAssets.optional(),
   fonts: fontAssets.optional(),
   designSystem: designSystemSchema.optional(),
+  designDirection: designDirectionSchema.optional(),
   libraries: z.record(id, librarySchema).optional(),
   tokens: z.record(
     id,

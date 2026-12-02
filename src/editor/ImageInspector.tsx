@@ -1,4 +1,10 @@
-import { type ChangeEvent, useLayoutEffect, useRef, useState } from "react";
+import {
+  type ChangeEvent,
+  useEffect,
+  useLayoutEffect,
+  useRef,
+  useState,
+} from "react";
 import {
   ChevronRight,
   Crop,
@@ -13,11 +19,81 @@ import { instanceAncestor, isLocked } from "../domain/tree";
 import { readImage } from "../infrastructure/image-import";
 import { useInspectorPreview } from "./GradientEditor";
 import type { Operation } from "../domain/commands";
+import {
+  ImageStudioSection,
+  type ImageStudioAction,
+} from "./ImageStudioSection";
+import {
+  editImageStudio,
+  generateImageStudio,
+  hasConfiguredImageHint,
+  openImageConfigModal,
+  type ImageGenerationInput,
+  type ImagePipelineResult,
+} from "./agent-client";
+
+const VALID_ASPECT_RATIOS = new Set<string>([
+  "1:1",
+  "16:9",
+  "9:16",
+  "4:3",
+  "3:4",
+]);
+
+function normalizeAspectRatio(
+  raw: string,
+): ImageGenerationInput["aspectRatio"] | undefined {
+  return VALID_ASPECT_RATIOS.has(raw)
+    ? (raw as NonNullable<ImageGenerationInput["aspectRatio"]>)
+    : undefined;
+}
+
+async function ensurePngDataUrl(dataUrl: string): Promise<string> {
+  const isPng = /^data:image\/png;base64,/i.test(dataUrl);
+  if (typeof document === "undefined" || typeof Image === "undefined") {
+    if (isPng) return dataUrl;
+    throw new Error("当前环境不支持转换非 PNG 图像，请先转换为 PNG 后重试");
+  }
+  const canvas = document.createElement("canvas");
+  const probeCtx =
+    typeof canvas.getContext === "function" ? canvas.getContext("2d") : null;
+  if (!probeCtx) {
+    if (isPng) return dataUrl;
+    throw new Error("无法创建 2D 画布上下文以转换 PNG");
+  }
+  const img = await new Promise<HTMLImageElement>((resolve, reject) => {
+    const el = new Image();
+    el.onload = () => resolve(el);
+    el.onerror = () => reject(new Error("无法解码当前图像以执行抠图"));
+    el.src = dataUrl;
+  });
+  const width = img.naturalWidth || img.width;
+  const height = img.naturalHeight || img.height;
+  if (!width || !height) {
+    throw new Error("当前图像尺寸无效，无法执行抠图");
+  }
+  canvas.width = width;
+  canvas.height = height;
+  const ctx = canvas.getContext("2d") ?? probeCtx;
+  ctx.drawImage(img, 0, 0, width, height);
+  return canvas.toDataURL("image/png");
+}
 
 const pendingImports = new WeakMap<
   EditorController["historyRef"],
   Map<string, object>
 >();
+
+function claimLayerImageOp(
+  historyRef: EditorController["historyRef"],
+  nodeId: string,
+): { token: object; requests: Map<string, object> } {
+  const requests = pendingImports.get(historyRef) ?? new Map<string, object>();
+  pendingImports.set(historyRef, requests);
+  const token = {};
+  requests.set(nodeId, token);
+  return { token, requests };
+}
 
 function useImageImport(e: EditorController, nodeId: string) {
   const requestGenRef = useRef(0);
@@ -38,12 +114,8 @@ function useImageImport(e: EditorController, nodeId: string) {
     )
       return;
     const generation = ++requestGenRef.current;
-    // Header and body pickers share the latest request for this editor and layer.
-    const requests =
-      pendingImports.get(e.historyRef) ?? new Map<string, object>();
-    pendingImports.set(e.historyRef, requests);
-    const token = {};
-    requests.set(nodeId, token);
+    // Header, body pickers, and AI Studio edits share the latest per-layer request token.
+    const { token, requests } = claimLayerImageOp(e.historyRef, nodeId);
     const docId = e.committed.id;
     const lifetime = e.getCurrentLifetimeToken?.();
     const epoch = e.getCurrentDocumentEpoch?.();
@@ -130,16 +202,63 @@ export function ImageInspector({
   editor: e,
   node,
   hideWhenEmpty = false,
+  forceShowStudio = false,
 }: {
   editor: EditorController;
   node: DesignNode;
   hideWhenEmpty?: boolean;
+  forceShowStudio?: boolean;
 }) {
   const chooseImage = useImageImport(e, node.id);
   const input = useRef<HTMLInputElement>(null);
   const [advancedOpen, setAdvancedOpen] = useState(false);
+  const [configured, setConfigured] = useState<boolean>(() =>
+    hasConfiguredImageHint(),
+  );
+  const [studioBusy, setStudioBusy] = useState(false);
+  const [activeAction, setActiveAction] = useState<ImageStudioAction | null>(
+    null,
+  );
+  const [studioError, setStudioError] = useState("");
+  const [studioNote, setStudioNote] = useState("");
+  const studioGenRef = useRef(0);
+  const studioAbortRef = useRef<AbortController | null>(null);
+
+  useEffect(() => {
+    setConfigured(hasConfiguredImageHint());
+    if (typeof window === "undefined") return;
+    const onConfigChanged = (ev: Event) => {
+      const detail = (ev as CustomEvent<{ configured?: boolean }>).detail;
+      if (typeof detail?.configured === "boolean") {
+        setConfigured(detail.configured);
+      } else {
+        setConfigured(hasConfiguredImageHint());
+      }
+    };
+    window.addEventListener("forma:image-config-changed", onConfigChanged);
+    return () => {
+      window.removeEventListener("forma:image-config-changed", onConfigChanged);
+    };
+  }, []);
+
+  useLayoutEffect(() => {
+    studioGenRef.current++;
+    studioAbortRef.current?.abort();
+    studioAbortRef.current = null;
+    setStudioBusy(false);
+    setActiveAction(null);
+    setStudioError("");
+    setStudioNote("");
+    return () => {
+      studioGenRef.current++;
+      studioAbortRef.current?.abort();
+      studioAbortRef.current = null;
+    };
+  }, [e.doc.id, node.id]);
+
   const fill = node.image,
     asset = fill && e.doc.images?.[fill.assetId];
+  const hasImage = Boolean(fill && asset);
   const preview = useInspectorPreview(
     e,
     JSON.stringify([e.doc.id, node.id, fill?.assetId, advancedOpen]),
@@ -161,7 +280,113 @@ export function ImageInspector({
   function update(patch: Partial<DesignNode>) {
     if (!disabled && !e.previewRef?.current) e.update(patch);
   }
-  if (hideWhenEmpty && (!fill || !asset)) return null;
+
+  async function runStudioAction(
+    action: ImageStudioAction,
+    task: (signal: AbortSignal) => Promise<ImagePipelineResult>,
+    sourceAssetId?: string,
+  ) {
+    if (
+      studioBusy ||
+      disabled ||
+      e.previewRef?.current ||
+      isLocked(e.doc, node.id) ||
+      instanceAncestor(e.doc, node.id)
+    ) {
+      return;
+    }
+    const generation = ++studioGenRef.current;
+    studioAbortRef.current?.abort();
+    const controller = new AbortController();
+    studioAbortRef.current = controller;
+    const docId = e.committed.id;
+    const targetNodeId = node.id;
+    const { token, requests } = claimLayerImageOp(e.historyRef, targetNodeId);
+    const lifetime = e.getCurrentLifetimeToken?.();
+    const epoch = e.getCurrentDocumentEpoch?.();
+    const isCurrent = () => {
+      const doc = e.historyRef.current.present;
+      const liveNode = doc.nodes.find((n) => n.id === targetNodeId);
+      if (!liveNode) return false;
+      if (
+        sourceAssetId !== undefined &&
+        liveNode.image?.assetId !== sourceAssetId
+      ) {
+        return false;
+      }
+      return (
+        !controller.signal.aborted &&
+        studioGenRef.current === generation &&
+        requests.get(targetNodeId) === token &&
+        doc.id === docId &&
+        e.getCurrentLifetimeToken?.() === lifetime &&
+        e.getCurrentDocumentEpoch?.() === epoch &&
+        !e.previewRef?.current &&
+        !isLocked(doc, targetNodeId) &&
+        !instanceAncestor(doc, targetNodeId)
+      );
+    };
+    setStudioBusy(true);
+    setActiveAction(action);
+    setStudioError("");
+    setStudioNote("");
+    try {
+      const res = await task(controller.signal);
+      if (!isCurrent()) return;
+      const liveNode = e.historyRef.current.present.nodes.find(
+        (n) => n.id === targetNodeId,
+      );
+      const liveFill = liveNode?.image;
+      if (
+        !liveNode ||
+        (sourceAssetId !== undefined && liveFill?.assetId !== sourceAssetId)
+      ) {
+        return;
+      }
+      e.apply([
+        { type: "putImage", id: res.assetId, image: res.asset },
+        {
+          type: "update",
+          id: targetNodeId,
+          patch: {
+            image: {
+              ...(liveFill ?? { fit: "cover", zoom: 1, x: 50, y: 50 }),
+              assetId: res.assetId,
+            },
+          },
+        },
+      ]);
+      const defaultNote =
+        res.engine === "local-alpha-matting"
+          ? "已使用本机离线前景抠图"
+          : action === "generate"
+            ? "AI 图像已生成并填充到当前图层"
+            : action === "replace_bg"
+              ? "已替换当前图像背景"
+              : "已完成去背抠图";
+      setStudioNote(res.note || defaultNote);
+    } catch (error) {
+      if (isCurrent()) {
+        setStudioError(
+          error instanceof Error ? error.message : "图像处理失败，请重试",
+        );
+      }
+    } finally {
+      if (requests.get(targetNodeId) === token) {
+        requests.delete(targetNodeId);
+      }
+      if (studioAbortRef.current === controller) {
+        studioAbortRef.current = null;
+      }
+      if (studioGenRef.current === generation) {
+        setStudioBusy(false);
+        setActiveAction(null);
+      }
+    }
+  }
+
+  const showStudio = hasImage || forceShowStudio || !hideWhenEmpty;
+  if (hideWhenEmpty && !hasImage && !forceShowStudio) return null;
   return (
     <fieldset className="image-inspector">
       <div className="section-title">
@@ -515,6 +740,64 @@ export function ImageInspector({
             </div>
           </details>
         </>
+      )}
+      {showStudio && (
+        <ImageStudioSection
+          hasImage={hasImage}
+          disabled={disabled}
+          configured={configured}
+          busy={studioBusy}
+          activeAction={activeAction}
+          error={studioError || undefined}
+          lastNote={studioNote || undefined}
+          onGenerate={(prompt, aspectRatio) => {
+            void runStudioAction("generate", (signal) =>
+              generateImageStudio(
+                {
+                  prompt,
+                  aspectRatio: normalizeAspectRatio(aspectRatio),
+                },
+                signal,
+              ),
+            );
+          }}
+          onReplaceBg={(prompt) => {
+            if (!fill || !asset) return;
+            const sourceAssetId = fill.assetId;
+            void runStudioAction(
+              "replace_bg",
+              (signal) =>
+                editImageStudio(
+                  {
+                    mode: "replace_bg",
+                    prompt,
+                    imageDataUrl: asset.data,
+                  },
+                  signal,
+                ),
+              sourceAssetId,
+            );
+          }}
+          onRemoveBg={() => {
+            if (!fill || !asset) return;
+            const sourceAssetId = fill.assetId;
+            void runStudioAction(
+              "remove_bg",
+              async (signal) => {
+                const imageDataUrl = await ensurePngDataUrl(asset.data);
+                return editImageStudio(
+                  {
+                    mode: "remove_bg",
+                    imageDataUrl,
+                  },
+                  signal,
+                );
+              },
+              sourceAssetId,
+            );
+          }}
+          onOpenConfig={openImageConfigModal}
+        />
       )}
     </fieldset>
   );

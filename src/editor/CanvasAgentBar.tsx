@@ -5,6 +5,7 @@ import {
   AtSign,
   Box,
   Check,
+  Columns3,
   Component,
   History,
   ImagePlus,
@@ -16,6 +17,7 @@ import {
   Square,
   Variable,
   X,
+  Zap,
 } from "lucide-react";
 import type { DesignDocument } from "../domain/document";
 import {
@@ -29,11 +31,16 @@ import {
   type AgentMention,
   type AgentStatusResponse,
   type PendingAgentProposal as ClientProposal,
+  type RoutingPreference,
 } from "./agent-client";
 import { codexEditPrompts, compactModelLabel } from "./agent/agent-copy";
 import "./agent-ui.css";
+import "./agent-wave-a.css";
 
-export type PendingAgentProposal = ClientProposal & { scopeProjectId: string };
+export type PendingAgentProposal = ClientProposal & {
+  scopeProjectId: string;
+  explorationCount?: 1 | 3;
+};
 export const MAX_EPISODE_MENTIONS = 8;
 export const episodeMentionLimitNote = "单轮最多引用 8 条历史需求";
 
@@ -69,6 +76,8 @@ export interface CanvasAgentBarProps extends CodexSourceProps {
     prompt: string;
     mentions: AgentMention[];
     attachments?: { name: string; mimeType: string; dataUrl: string }[];
+    routingPreference?: RoutingPreference;
+    explorationCount?: 1 | 3;
   }): void;
   onCancel(): void;
   onApplyProposal(): void;
@@ -82,6 +91,12 @@ const MENTION_KIND_LABELS: Record<AgentMention["kind"], string> = {
   style: "样式",
   node: "画板",
   episode: "历史设计",
+};
+
+const ROUTING_PREF_LABELS: Record<RoutingPreference, string> = {
+  auto: "智能路由",
+  fast: "极速",
+  flagship: "旗舰",
 };
 
 const noEpisodes: DesignEpisode[] = [];
@@ -436,6 +451,12 @@ export function CanvasAgentBar({
   const [mentionOpen, setMentionOpen] = useState(false);
   const [mentionQuery, setMentionQuery] = useState("");
   const [localError, setLocalError] = useState("");
+  const [routingPreference, setRoutingPreference] = useState<
+    "" | RoutingPreference
+  >("");
+  const [explorationCount, setExplorationCount] = useState<1 | 3>(1);
+  const effectiveExplorationCount: 1 | 3 =
+    localCodex || selectionCount > 0 ? 1 : explorationCount;
 
   const textareaRef = useRef<HTMLTextAreaElement>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
@@ -526,6 +547,12 @@ export function CanvasAgentBar({
         !localCodex && supportsVision && attachments.length
           ? attachments
           : undefined,
+      ...(localCodex
+        ? {}
+        : {
+            ...(routingPreference ? { routingPreference } : {}),
+            explorationCount: effectiveExplorationCount,
+          }),
     });
     setPrompt("");
     setMentions([]);
@@ -908,6 +935,64 @@ export function CanvasAgentBar({
               </button>
             )}
           </div>
+
+          {!localCodex && (
+            <div
+              className="wave-canvas-bar-footer"
+              role="group"
+              aria-label="画布生成偏好"
+            >
+              {!selectionCount && (
+                <button
+                  type="button"
+                  className={`wave-composer-pill-btn ${effectiveExplorationCount === 3 ? "is-active" : ""}`}
+                  aria-pressed={effectiveExplorationCount === 3}
+                  aria-label="3方案并排探索"
+                  disabled={busy}
+                  data-tip="1 Prompt 并排探索 3 套方案"
+                  data-tip-desc="同时生成极简、专业高密与品牌张力 3 个方向供画布对比选用"
+                  data-tip-side="top"
+                  onClick={() =>
+                    setExplorationCount((prev) => (prev === 3 ? 1 : 3))
+                  }
+                >
+                  <Columns3 size={12} aria-hidden="true" />
+                  <span>3方案</span>
+                </button>
+              )}
+
+              <label
+                className="wave-composer-route-pill"
+                data-tip="模型路由策略"
+                data-tip-desc="默认遵循模型配置中的路由策略，也可为本轮对话临时覆盖"
+                data-tip-side="top"
+              >
+                <Zap size={11} aria-hidden="true" />
+                <select
+                  aria-label="模型路由策略"
+                  data-tip="模型路由策略"
+                  data-tip-desc="选择遵循配置，或临时切换智能路由、极速、旗舰策略"
+                  data-tip-side="top"
+                  value={routingPreference}
+                  disabled={busy}
+                  onChange={(ev) =>
+                    setRoutingPreference(
+                      ev.target.value as "" | RoutingPreference,
+                    )
+                  }
+                >
+                  <option value="">
+                    {status?.activeProfile?.routingPreference
+                      ? `遵循配置 (${ROUTING_PREF_LABELS[status.activeProfile.routingPreference]})`
+                      : "遵循配置"}
+                  </option>
+                  <option value="auto">智能路由</option>
+                  <option value="fast">极速</option>
+                  <option value="flagship">旗舰</option>
+                </select>
+              </label>
+            </div>
+          )}
 
           {busy && (
             <div className="canvas-agent-progress" role="status">

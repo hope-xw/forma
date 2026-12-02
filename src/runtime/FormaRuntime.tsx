@@ -121,6 +121,8 @@ export interface RuntimeNode {
   bindings?: {
     text?: string;
     visible?: string;
+    localTextMode?: boolean;
+    localVisibleMode?: boolean;
     display?: CSSProperties["display"];
   };
   image?: {
@@ -1441,6 +1443,7 @@ export const InteractionContext = createContext<{
   multiRules?: Record<string, { trigger?: "click" | "hover" | "delay" }[]>;
   controls: Record<string, ControlValue>;
   changes: Record<string, ControlValue>;
+  variables?: Record<string, ControlValue>;
 } | null>(null);
 export function vectorFillMask(
   vector: NonNullable<RuntimeNode["vector"]>,
@@ -1888,8 +1891,14 @@ export function DesignNodeContent({
     delete style.backdropFilter;
     delete style.WebkitBackdropFilter;
   }
-  const visible =
-    node.bindings?.visible && session?.changes[node.bindings.visible];
+  const visibleId = node.bindings?.visible;
+  const visible = visibleId
+    ? session?.changes && Object.hasOwn(session.changes, visibleId)
+      ? session.changes[visibleId]
+      : node.bindings?.localVisibleMode
+        ? undefined
+        : session?.variables?.[visibleId]
+    : undefined;
   if (typeof visible === "boolean")
     style.display = visible
       ? style.WebkitLineClamp
@@ -1898,7 +1907,14 @@ export function DesignNodeContent({
           ? "flex"
           : (node.bindings?.display ?? "block")
       : "none";
-  const boundText = node.bindings?.text && session?.changes[node.bindings.text];
+  const textId = node.bindings?.text;
+  const boundText = textId
+    ? session?.changes && Object.hasOwn(session.changes, textId)
+      ? session.changes[textId]
+      : node.bindings?.localTextMode
+        ? undefined
+        : session?.variables?.[textId]
+    : undefined;
   const text = typeof boundText === "string" ? boundText : node.text;
   if (
     activated &&

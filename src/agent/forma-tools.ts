@@ -22,6 +22,7 @@ import {
   resolveMediaAssetsForHtml,
   searchStockImages,
   type StockImageCandidate,
+  type ImageGeneratorCallback,
 } from "./media-assets";
 import type { DesignDocument, DesignNode } from "../domain/document";
 import { findBuiltinEntry } from "../design-system/catalog";
@@ -87,7 +88,8 @@ export type HtmlDesignDraftProposal = Omit<HtmlDesignDraft, "artboards"> &
     artboards?: (HtmlArtboardSpec & HtmlPreparationStats)[];
   };
 
-type ToolRuntimeOptions = {
+export type ToolRuntimeOptions = {
+  imageGenerator?: ImageGeneratorCallback;
   fetchImpl?: typeof fetch;
   signal?: AbortSignal;
   allowNetworkMedia?: boolean;
@@ -202,6 +204,11 @@ const schemas = {
     query: z.string().max(200).optional(),
     limit: z.number().int().min(1).max(60).optional(),
   }),
+  generate_image: z.strictObject({
+    prompt: z.string().trim().min(1).max(7000),
+    aspectRatio: z.enum(["1:1", "16:9", "9:16", "4:3", "3:4"]).optional(),
+    style: z.string().trim().max(500).optional(),
+  }),
   search_stock_images: z.strictObject({
     query: z.string().trim().min(1).max(300),
     orientation: z.enum(["landscape", "portrait", "square"]).optional(),
@@ -308,6 +315,8 @@ const descriptions: Record<ToolName, string> = {
     "Before designing an ambiguous multi-screen flow, submit one proposed scope with sensible defaults for designer confirmation. For clear requests generate directly.",
   search_icons:
     "Find Lucide vector icons by name or keyword. Use the returned names with data-icon or native Blueprint icons.",
+  generate_image:
+    "根据描述生成图片，可在 HTML 中用 data-forma-asset-id 或在 Blueprint 中用 image.assetId 引用。",
   search_stock_images:
     "Find editorial photography by subject, orientation and mood. Use the returned URL in an img element or Blueprint image.url.",
   propose_html_design:
@@ -340,6 +349,7 @@ export const toolProgress: Record<ToolName, string> = {
   inspect_component_structure: "正在分析组件内部结构…",
   propose_scope_plan: "正在梳理生成范围与模块规划…",
   search_icons: "正在检索矢量图标…",
+  generate_image: "正在生成图片…",
   search_stock_images: "正在检索摄影素材…",
   propose_html_design: "正在校验 HTML 画板并本地化素材…",
   get_canvas_overview: "正在读取画布概览…",
@@ -361,8 +371,14 @@ export function getFormaToolDefinitions(options: {
   hasEpisodes?: boolean;
   enableHtmlDesign?: boolean;
   enableScopePlan?: boolean;
+  enableImageGeneration?: boolean;
 }): AdapterToolDefinition[] {
   return (Object.keys(schemas) as ToolName[])
+    .filter(
+      (name) =>
+        name !== "generate_image" ||
+        (options.enableImageGeneration ?? options.enableHtmlDesign) === true,
+    )
     .filter((name) => options.hasEpisodes === true || !isEpisodeTool(name))
     .filter(
       (name) =>
@@ -1218,7 +1234,10 @@ function elementImageUsage(el: Element) {
         : "background";
   const source = el.getAttribute(attr)?.trim();
   const hasSource = Boolean(source && !(svg && source.startsWith("#")));
-  const stock = el.hasAttribute("data-stock-query");
+  const stock =
+    el.hasAttribute("data-stock-query") ||
+    el.hasAttribute("data-image-prompt") ||
+    el.hasAttribute("data-forma-asset-id");
   const placement =
     hasSource ||
     tag === "img" ||
@@ -1306,6 +1325,7 @@ function prepareHtmlDraft(
               "xlink:href",
               "poster",
               "data-stock-query",
+              "data-image-prompt",
               "data-forma-asset-id",
               "data-forma-component",
               "data-library",
@@ -1575,6 +1595,7 @@ export class FormaToolExecutor {
     if (
       ![
         "search_stock_images",
+        "generate_image",
         "propose_html_design",
         "propose_design_changes",
       ].includes(name)
@@ -1585,13 +1606,16 @@ export class FormaToolExecutor {
     try {
       const value = parseToolInput(input);
       const mediaOptions = {
+        imageGenerator: runtimeOpts.imageGenerator,
         fetchImpl: runtimeOpts.fetchImpl,
         signal: runtimeOpts.signal,
         allowNetwork: runtimeOpts.allowNetworkMedia ?? true,
         registry: this.mediaRegistry,
       };
       let result: Record<string, unknown>;
-      if (name === "search_stock_images")
+      if (name === "generate_image")
+        result = await this.generateImage(value, mediaOptions);
+      else if (name === "search_stock_images")
         result = await this.searchPhotos(value, mediaOptions);
       else if (name === "propose_html_design")
         result = await this.proposeHtml(value, mediaOptions);
@@ -1602,6 +1626,37 @@ export class FormaToolExecutor {
       runtimeOpts.signal?.throwIfAborted();
       return this.failure(name, start, error);
     }
+  }
+
+  private async generateImage(value: unknown, opts: MediaOptions) {
+    const { prompt, aspectRatio, style } = schemas.generate_image.parse(value);
+    const generated = await opts.imageGenerator?.(
+      { prompt: style ? prompt + "\n风格：" + style : prompt, aspectRatio },
+      { signal: opts.signal },
+    );
+    opts.signal?.throwIfAborted();
+    if (generated) {
+      const assetId = this.mediaRegistry.register(generated);
+      return {
+        assetId,
+        engine: generated.engine,
+        note: generated.note,
+        html: '<img data-forma-asset-id="' + assetId + '">',
+      };
+    }
+    const offline = { ...opts, allowNetwork: false };
+    let photos = await searchStockImages(prompt, { ...offline, limit: 3 });
+    if (!photos.length)
+      photos = await searchStockImages("", { ...offline, limit: 3 });
+    for (const photo of photos) {
+      this.stockCandidates.set(photo.id, photo);
+      this.stockCandidates.set(photo.url, photo);
+    }
+    return {
+      fallback: "stock-catalog",
+      images: photos,
+      note: "未配置外部生图插件，已从内置精选摄影库匹配替代图片",
+    };
   }
 
   private async searchPhotos(value: unknown, mediaOptions: MediaOptions) {
@@ -1632,21 +1687,12 @@ export class FormaToolExecutor {
     clean: ReturnType<typeof prepareHtmlDraft>,
     mediaOptions: MediaOptions,
   ) {
-    // A refinement can refer to previously localized photos by short IDs.
-    let restored = 0;
-    const expandAsset = (source: string) =>
-      source.replace(/forma-asset:(img-[a-f\d]{64})/g, (ref, id) => {
-        const asset = this.mediaRegistry.get(id);
-        if (!asset || restored >= maxHtmlImages) return ref;
-        restored++;
-        return asset.data;
-      });
     const stylesheet =
       '<style data-forma-stylesheet="' + crypto.randomUUID() + '">';
     const markup =
-      expandAsset(clean.html) +
+      clean.html +
       stylesheet +
-      expandAsset(clean.css).replace(/<\/style/gi, "\\3c /style") +
+      clean.css.replace(/<\/style/gi, "\\3c /style") +
       "</style>";
     const resolved = await resolveMediaAssetsForHtml(markup, {
       ...mediaOptions,

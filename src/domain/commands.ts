@@ -4,6 +4,7 @@ import { componentRef } from "./node";
 import { referencedComponents } from "./component-slots";
 import { fontAsset, fontId, mergeFonts } from "./fonts";
 import { integrateLibrarySystem } from "./library-design-system";
+import { designDirectionSchema } from "./design-direction";
 import { designSystemSchema } from "./design-system-schema";
 import { resolvedDocument, resolveNode } from "./design-system";
 import {
@@ -121,6 +122,10 @@ const operationSchema = z.discriminatedUnion("type", [
     styleId: z.string(),
   }),
   z.object({ type: z.literal("setDesignSystem"), system: designSystemSchema }),
+  z.object({
+    type: z.literal("setDesignDirection"),
+    direction: designDirectionSchema.nullable(),
+  }),
   z.object({
     type: z.literal("switchInstance"),
     id: z.string(),
@@ -248,14 +253,18 @@ export function transact(
       (op) =>
         op.type === "setGuides" ||
         op.type === "setComments" ||
-        op.type === "setPageBackground",
+        op.type === "setPageBackground" ||
+        op.type === "setDesignDirection",
     )
   ) {
     const next = { ...document, revision: document.revision + 1 };
     for (const op of tx.operations)
       if (op.type === "setGuides") next.guides = op.guides;
       else if (op.type === "setComments") next.comments = op.comments;
-      else applyBackground(next, op);
+      else if (op.type === "setDesignDirection") {
+        if (op.direction === null) delete next.designDirection;
+        else next.designDirection = op.direction;
+      } else applyBackground(next, op);
     return next;
   }
   const next = cloneDocument(document);
@@ -320,6 +329,11 @@ export function transact(
     }
     if (op.type === "setDesignSystem") {
       next.designSystem = op.system;
+      continue;
+    }
+    if (op.type === "setDesignDirection") {
+      if (op.direction === null) delete next.designDirection;
+      else next.designDirection = op.direction;
       continue;
     }
     if (
