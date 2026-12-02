@@ -317,7 +317,7 @@ export function nodeCss(
       : {}),
     fontSize: s.fontSize,
     padding: node.type === "frame" ? s.padding : node.type === "button" ? 8 : 0,
-    ...(node.type === "frame" && s.insets
+    ...((node.type === "frame" || node.type === "button") && s.insets
       ? {
           padding: [
             s.insets.top,
@@ -446,7 +446,14 @@ export function nodeCss(
       : centerStroke
         ? { boxShadow: centerStroke }
         : {}),
-    whiteSpace: "pre-wrap",
+    whiteSpace:
+      s.textWrap === "nowrap" ||
+      ((node.type === "text" || node.type === "button") &&
+        s.widthMode === "hug" &&
+        !node.text.includes("\n") &&
+        !s.maxLines)
+        ? "nowrap"
+        : "pre-wrap",
     overflowWrap: "break-word",
   };
 }

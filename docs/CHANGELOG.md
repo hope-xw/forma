@@ -2,6 +2,14 @@
 
 本文按发版时间倒序记录每个版本的完整更新内容、问题修复与兼容说明。产品内「版本日志」面板会展示面向设计师的精简摘要，日常小修补会归并到下一次重要更新中统一呈现。详细维护规范见[发布与归并规则](specs/VERSIONING-AND-DESKTOP.md#4-文件菜单里的版本日志)。
 
+## 0.24.0 · 2026-12-02
+
+- 内置引擎迁移至 Vercel AI SDK v7（ai-sdk-model.ts、design-plan.ts、agent-loop.ts、canvas-tools.ts）：支持 OpenAI-Compatible / Anthropic / Google 三协议与 DeepSeek DSML 恢复、非 SSE 200 JSON 兼容、动态按屏步数预算（3 屏 46 步）、屏间 HTML 历史自动压缩与空画板/连线 Completion Gate 硬拦截
+- 新增 OpenDesign 范式本机 CLI 托管模式与独立回环 /mcp/harness（server/managed-harness.ts、server/mcp-harness-tools.ts、server/mcp-http.ts）：自动探测并托管 Claude Code / Codex CLI / OpenCode / DeepSeek dsh，采用每轮一次性 32 字节 Bearer 令牌与严格只读/工具白名单隔离，对外公开 /mcp 11 工具公共契约 100% 不变
+- 全链路根治单字孤儿折行并新增 11 项 L1 确定性硬检与 L2 独立视觉 Critic（src/domain/document.ts、html-forma-sandbox.ts、html-to-forma.ts、compiler/react.ts、src/agent/qa/deterministic-qa.ts、visual-critic.ts）：对齐沙盒字体栈与 font-synthesis: none、保留 HTML 按钮四向 insets 且兼容旧按钮 8px、支持 textWrap nowrap 与全宽 CTA 铺满，单画板最多局部返工 2 轮
+- 上线四层视觉资产路由与可控联网搜索（src/agent/asset-router.ts、iconify-client.ts、color-svg-templates.ts、image-providers.ts、media-assets.ts、server/image-pipeline.ts、server/search-providers.ts）：接入 Iconify 20w+、Recraft 原生 SVG、Gemini Nano Banana、阿里通义万相与同厂商对话 Key 自动复用，严控图库相关性 >= 0.45 废除错配兜底，并支持默认关闭的 BYOK Tavily / Brave / Exa 联网参考（0600 本机隔离 + SSRF 防护，冷启动 0 Agent 请求）
+- 新增编辑器置顶多页计划条 DesignPlanBar、引擎切换器、联网开关、质检评分时间轴与设置面板（AgentPanel.tsx、AgentTimeline.tsx、ImageProviderConfigTab.tsx、ModelConfigModal.tsx）；完成独立只读 Codex CLI Code Review（12 项 P0/P1 清零），通过全仓单测 1,786/1,786、lint:arch 0 违规（as any 0/0）、65/65 真实浏览器 E2E、41/41 导出 React 工程与真实本机 Codex CLI 淘宝年货节 3 页全流程（3/3 完工、0 孤儿折行、189→1→189 单步撤销、导出 ZIP 独立构建 471ms 通过）实机验收
+
 ## 0.23.0 · 2026-12-02
 
 - 新增 Design Agent Harness 核心与代理循环（src/agent/harness/agent-loop.ts、loop-guard.ts、context-manager.ts、skill-loader.ts、adapters.ts）：三协议原生流式思考与 DSML 实时抽取、单步空闲超时与 8s SSE 心跳、3 档反死循环护栏、非工具模型与首步 HTTP 400 自动降级，以及并发图片本地化

@@ -114,16 +114,8 @@ export function checkArchitecture(rootDir, { checkCss = true } = {}) {
     for (const match of source.matchAll(
       /:\s*any\b|\bas\s+any\b|@ts-(?:ignore|expect-error)\b/g,
     )) {
-      if (match[0].startsWith("as")) {
-        if (++asAnyCount > 1)
-          report(
-            match.index,
-            "type",
-            '"as any" exceeds the repository limit of 1',
-          );
-      } else {
-        report(match.index, "type", `${JSON.stringify(match[0])} is forbidden`);
-      }
+      if (match[0].startsWith("as")) asAnyCount++;
+      report(match.index, "type", `${JSON.stringify(match[0])} is forbidden`);
     }
   }
 
@@ -159,7 +151,7 @@ if (
     `Architecture ${result.ok ? "PASS" : "FAIL"} (${result.violations.length} violations)`,
   );
   console.log(
-    `as any: ${result.asAnyCount}/1  |  CSS !important: ${checkCss ? `${result.importantCount}/${MAX_CSS_IMPORTANT}` : "skipped"}`,
+    `as any: ${result.asAnyCount}/0  |  CSS !important: ${checkCss ? `${result.importantCount}/${MAX_CSS_IMPORTANT}` : "skipped"}`,
   );
   for (const { file, line, rule, message } of result.violations)
     console.error(`${file}:${line} [${rule}] ${message}`);

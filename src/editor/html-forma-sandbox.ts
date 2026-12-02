@@ -29,7 +29,12 @@ const spacing = [
   0, 0.5, 1, 1.5, 2, 2.5, 3, 3.5, 4, 5, 6, 7, 8, 9, 10, 12, 14, 16, 20, 24, 32,
 ];
 const utilities = [
-  "*,::before,::after{box-sizing:border-box;animation:none!important;transition:none!important} html,body{margin:0;padding:0} body{font:16px/1.5 system-ui,sans-serif;color:#111827} :where(h1,h2,h3,h4,h5,h6,p,figure,ul,ol){margin:0} :where(button,input){font:inherit;color:inherit;padding:0;border:0;background:transparent} img,svg{vertical-align:middle}",
+  '*,::before,::after{box-sizing:border-box;animation:none!important;transition:none!important} html,body{margin:0;padding:0} body{font:16px/1.5 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC",sans-serif;font-synthesis:none;color:#111827} :where(h1,h2,h3,h4,h5,h6,p,figure,ul,ol){margin:0} :where(button,input){font:inherit;color:inherit;padding:0;border:0;background:transparent} img,svg{vertical-align:middle}',
+  ".whitespace-nowrap{white-space:nowrap}.whitespace-pre-wrap{white-space:pre-wrap}.truncate{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.shrink{flex-shrink:1}.leading-none{line-height:1}.leading-tight{line-height:1.25}.leading-snug{line-height:1.375}.leading-normal{line-height:1.5}",
+  ...[1, 2, 3].map(
+    (n) =>
+      `.line-clamp-${n}{display:-webkit-box;-webkit-box-orient:vertical;overflow:hidden;-webkit-line-clamp:${n}}`,
+  ),
   ".flex{display:flex}.inline-flex{display:inline-flex}.flex-row{flex-direction:row}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.flex-1{flex:1 1 0%}.grow{flex-grow:1}.shrink-0{flex-shrink:0}.grid{display:grid}.block{display:block}.hidden{display:none}",
   ".items-start{align-items:flex-start}.items-center{align-items:center}.items-end{align-items:flex-end}.items-stretch{align-items:stretch}.justify-start{justify-content:flex-start}.justify-center{justify-content:center}.justify-end{justify-content:flex-end}.justify-between{justify-content:space-between}.place-items-center{place-items:center}",
   ".relative{position:relative}.absolute{position:absolute}.fixed{position:fixed}.inset-0{inset:0}.overflow-hidden{overflow:hidden}.w-full{width:100%}.h-full{height:100%}.min-w-0{min-width:0}.object-cover{object-fit:cover}.object-contain{object-fit:contain}",

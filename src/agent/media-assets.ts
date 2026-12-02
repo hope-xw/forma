@@ -1,9 +1,16 @@
+import { lookup } from "node:dns/promises";
+import { request as httpRequest } from "node:http";
+import { request as httpsRequest } from "node:https";
+import { isIP } from "node:net";
+import { Readable } from "node:stream";
+import { validateImageEndpoint, type ImageProviderId } from "./image-providers";
 import { createHash } from "node:crypto";
 import { deflateSync } from "node:zlib";
 import { z } from "zod";
 import { imageId, imageSchema, type ImageAsset } from "../domain/images";
 import { inspectImageBytes } from "../infrastructure/design-import/image";
 
+export const MIN_STOCK_RELEVANCE = 0.45;
 const BYTE_LIMIT = 1_572_864;
 const USER_AGENT = "FormaDesignTool/0.8.4";
 export const ALLOWED_IMAGE_HOSTS = Object.freeze([
@@ -20,7 +27,7 @@ export const ALLOWED_IMAGE_HOSTS = Object.freeze([
 
 type Orientation = "landscape" | "portrait" | "square";
 type Mood = "dark" | "warm" | "light" | "vibrant";
-export interface StockImageCandidate {
+interface StockImageMetadata {
   id: string;
   title: string;
   url: string;
@@ -28,6 +35,9 @@ export interface StockImageCandidate {
   mood?: Mood;
   orientation: Orientation;
   aspectRatio: number;
+}
+export interface StockImageCandidate extends StockImageMetadata {
+  relevanceScore: number;
 }
 type NetworkOptions = {
   allowNetwork?: boolean;
@@ -40,11 +50,14 @@ type SearchOptions = NetworkOptions & {
   orientation?: Orientation;
   mood?: string;
   limit?: number;
+  excludeUrls?: ReadonlySet<string>;
 };
 type AssetEntry = { assetId: string; asset: ImageAsset };
 type Localized = AssetEntry & {
   source: "network" | "cache" | "procedural-fallback";
   sourceUrl?: string;
+  placeholder?: boolean;
+  relevanceScore?: number;
 };
 
 function orientationOf(width: number, height: number): Orientation {
@@ -66,6 +79,103 @@ function safeUrl(input: string, base?: URL) {
   return url;
 }
 
+// Connect to the checked address itself, preserving TLS identity and the HTTP Host.
+// DNS cannot rebind between validation and connection. No automatic redirect handling.
+export async function pinnedAssetRequest(
+  url: URL,
+  init: RequestInit,
+  providerId: ImageProviderId = "openai-image",
+) {
+  validateImageEndpoint(url.href, providerId);
+  init.signal?.throwIfAborted();
+  const hostname = url.hostname.replace(/^\[|\]$/g, "");
+  let address = hostname;
+  if (hostname === "localhost") address = "127.0.0.1";
+  else if (!isIP(hostname)) {
+    const records = await lookup(hostname, { all: true });
+    for (const record of records)
+      validateImageEndpoint(
+        "https://" +
+          (record.family === 6 ? "[" + record.address + "]" : record.address),
+        "openai-image",
+      );
+    if (!records.length) throw Error("地址解析失败");
+    address = records[0].address;
+  }
+  const request = new Request(url, init);
+  const body = request.body
+    ? Buffer.from(await request.arrayBuffer())
+    : undefined;
+  return new Promise<Response>((resolve, reject) => {
+    const send = url.protocol === "https:" ? httpsRequest : httpRequest;
+    const req = send(
+      {
+        hostname: address,
+        servername: isIP(hostname) ? undefined : hostname,
+        port: url.port || undefined,
+        path: url.pathname + url.search,
+        method: request.method,
+        headers: { ...Object.fromEntries(request.headers), host: url.host },
+        signal: request.signal,
+        agent: false,
+      },
+      (res) => {
+        try {
+          const code = res.statusCode;
+          const status =
+            code !== undefined && code >= 200 && code <= 599 ? code : 502;
+          const headers = new Headers();
+          for (const [key, value] of Object.entries(res.headers)) {
+            if (typeof value === "string") headers.set(key, value);
+            else if (value) for (const item of value) headers.append(key, item);
+          }
+          if (
+            request.method === "HEAD" ||
+            status >= 300 ||
+            [204, 205].includes(status)
+          ) {
+            res.destroy();
+            resolve(new Response(null, { status, headers }));
+          } else {
+            resolve(
+              new Response(Readable.toWeb(res) as ReadableStream<Uint8Array>, {
+                status,
+                headers,
+              }),
+            );
+          }
+        } catch (error) {
+          res.destroy();
+          reject(error);
+        }
+      },
+    );
+    req.on("error", reject);
+    req.end(body);
+  });
+}
+export async function readLimited(response: Response, limit: number) {
+  const reader = response.body?.getReader();
+  if (!reader) throw Error("图像服务返回空数据");
+  let size = 0;
+  const chunks: Uint8Array[] = [];
+  try {
+    for (;;) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      size += value.length;
+      if (size > limit) {
+        await reader.cancel();
+        throw Error("图像响应超过大小限制");
+      }
+      chunks.push(value);
+    }
+  } finally {
+    reader.releaseLock();
+  }
+  return Buffer.concat(chunks, size);
+}
+
 // One deadline covers the headers, every redirect, and the final streamed body.
 async function download(
   url: URL,
@@ -76,11 +186,11 @@ async function download(
   const signal = options.signal
     ? AbortSignal.any([timeout, options.signal])
     : timeout;
-  const fetchImpl = options.fetchImpl ?? fetch;
+  const fetchImpl = options.fetchImpl;
   let target = url;
   for (let hop = 0; ; hop++) {
     signal.throwIfAborted();
-    const response = await fetchImpl(target.href, {
+    const init: RequestInit = {
       redirect: "manual",
       credentials: "omit",
       signal,
@@ -88,7 +198,15 @@ async function download(
         "User-Agent": USER_AGENT,
         ...(url.origin === target.origin ? headers : {}),
       },
-    });
+    };
+    const response =
+      fetchImpl && fetchImpl !== globalThis.fetch
+        ? await fetchImpl(target.href, init)
+        : await pinnedAssetRequest(target, init);
+    if (response.redirected) {
+      await response.body?.cancel();
+      throw Error("Unexpected image redirect");
+    }
     if ([301, 302, 303, 307, 308].includes(response.status)) {
       void response.body?.cancel().catch(() => {});
       const location = response.headers.get("location");
@@ -150,10 +268,18 @@ function photo(
     url: `https://images.unsplash.com/photo-${id}?${query}`,
     aspectRatio: width / height,
     orientation: orientationOf(width, height),
-  } satisfies StockImageCandidate;
+  } satisfies StockImageMetadata;
 }
 
 export const CURATED_STOCK_CATALOG = [
+  photo(
+    "1551288049-bebda4e38f71",
+    "Analytics dashboard",
+    "dashboard analytics chart report metrics data",
+    "dark",
+    800,
+    533,
+  ),
   photo(
     "1495474472287-4d71bcdd2085",
     "Morning pour-over",
@@ -546,7 +672,21 @@ const aliases: Record<string, string> = {
   健康: "wellness",
   瑜伽: "yoga",
   时尚: "fashion",
-  护肤: "skincare product",
+  护肤: "skincare",
+  礼盒: "gift box",
+  年货: "lunar new year",
+  灯笼: "lantern",
+  车厘子: "cherries",
+  樱桃: "cherries",
+  坚果: "nuts",
+  糕点: "chinese pastries",
+  京八件: "beijing pastries",
+  千层: "crepe cake",
+  美妆: "cosmetics",
+  仪表盘: "dashboard",
+  红包: "red envelope",
+  物流: "delivery",
+  外卖: "takeaway",
   电商: "ecommerce",
   产品: "product",
   生活方式: "lifestyle",
@@ -613,8 +753,7 @@ type Provider = "unsplash" | "pexels" | "openverse";
 function providerPhoto(
   provider: Provider,
   row: unknown,
-  query: string,
-): StockImageCandidate | undefined {
+): StockImageMetadata | undefined {
   function candidate(
     id: string | number,
     title: string | null | undefined,
@@ -628,7 +767,7 @@ function providerPhoto(
         const url = safeUrl(raw);
         return {
           id: provider + "-" + id,
-          title: title || query,
+          title: title || "",
           url: url.href,
           tags,
           orientation: orientationOf(size.width, size.height),
@@ -702,60 +841,115 @@ async function searchProvider(
       ? photoList.parse(body).photos
       : resultList.parse(body).results;
   return rows
-    .map((row) => providerPhoto(provider, row, query))
+    .map((row) => providerPhoto(provider, row))
     .filter((row) => row !== undefined);
 }
 
+// Each specific subject must have evidence in the candidate's own metadata.
+// Common packaging, mood and layout words cannot satisfy these subject constraints.
+const subjects: [RegExp, RegExp][] = [
+  [/车厘子|樱桃|\bcherr(?:y|ies)\b/i, /车厘子|樱桃|\bcherr(?:y|ies)\b/i],
+  [
+    /坚果|\bnuts?\b/i,
+    /坚果|\b(?:nuts?|walnuts?|pistachios?|cashews?|almonds?)\b/i,
+  ],
+  [
+    /糕点|京八件|chinese pastr/i,
+    /糕点|京八件|中式点心|月饼|\bmooncakes?\b|(?:chinese|beijing|cantonese).{0,32}(?:pastr|cakes?)|pastr.{0,32}(?:chinese|beijing)/i,
+  ],
+  [/千层|crepe cake/i, /千层|crepe|mille.?feuille/i],
+  [/抹茶|matcha/i, /抹茶|matcha/i],
+  [
+    /护肤|美妆|skin.?care|cosmetics/i,
+    /护肤|美妆|skin.?care|cosmetic|serum|moisturi[sz]er/i,
+  ],
+  [/灯笼|lantern/i, /灯笼|lantern/i],
+  [
+    /年货|lunar new year/i,
+    /年货|春节|lunar new year|chinese new year|spring festival/i,
+  ],
+];
+function stockWords(text: string) {
+  return termsOf(text).map(
+    (w) =>
+      ({
+        cherry: "cherries",
+        nut: "nuts",
+        telescope: "observatory",
+        pastry: "pastries",
+      })[w] ?? w,
+  );
+}
 export async function searchStockImages(
   query: string,
   options: SearchOptions = {},
 ): Promise<StockImageCandidate[]> {
   const limit = Math.max(0, Math.min(80, Math.floor(options.limit ?? 6)));
-  if (!limit) return [];
-  const aliasTerms = Object.entries(aliases)
-    .filter(([word]) => query.includes(word))
-    .map(([, english]) => english);
-  const words = new Set(termsOf([query, ...aliasTerms].join(" ")));
-  const topics = [...words].filter(
-    (word) => !searchModifiers.has(word) && !moods.has(word),
+  if (!limit || !query.trim()) return [];
+  const translate = (text: string) =>
+    Object.entries(aliases)
+      .filter(([cn]) => text.includes(cn))
+      .map(([, en]) => en);
+  const aliasesForQuery = translate(query);
+  const words = new Set(stockWords([query, ...aliasesForQuery].join(" ")));
+  const allTopics = [...words].filter(
+    (w) => !searchModifiers.has(w) && !moods.has(w),
   );
-  const mood = options.mood?.toLowerCase();
-  const ranked = CURATED_STOCK_CATALOG.filter(
-    (p) => !options.orientation || options.orientation === p.orientation,
-  )
-    .map((photo) => {
-      const tags = new Set(termsOf([...photo.tags, photo.title].join(" ")));
-      const matches = topics.filter((w) => tags.has(w)).length;
-      return {
-        photo,
-        matches,
-        score:
-          matches * 4 +
-          Number(photo.mood === mood) * 2 +
-          Number(words.has(photo.mood)),
-      };
-    })
-    .filter(
-      (row) =>
-        !query.trim() ||
-        row.matches ||
-        (!topics.length && words.has(row.photo.mood)),
-    )
-    .sort((a, b) => b.score - a.score);
-  const curated = ranked.slice(0, limit).map((row) => row.photo);
-  if (
-    !query.trim() ||
-    options.allowNetwork === false ||
-    options.signal?.aborted
-  )
-    return curated;
+  const specificTopics = allTopics.filter(
+    (w) =>
+      !["product", "ecommerce", "gift", "box", "shop", "studio", "2j"].includes(
+        w,
+      ),
+  );
+  const topics = specificTopics.length ? specificTopics : allTopics;
+  const required = subjects.filter(([subject]) => subject.test(query));
   const minimumMatches = Math.min(topics.length, 2);
-  const results: StockImageCandidate[] = ranked
-    .filter((row) => row.matches >= minimumMatches)
+  function rank(photo: StockImageMetadata) {
+    const metadata = [photo.title, ...photo.tags].join(" ");
+    const tags = new Set(
+      stockWords([metadata, ...translate(metadata)].join(" ")),
+    );
+    const matches = topics.filter((w) => tags.has(w)).length;
+    const moodMatch = !!photo.mood && words.has(photo.mood);
+    const anchored =
+      required.length > 0 &&
+      required.every(([, evidence]) => evidence.test(metadata));
+    let relevanceScore = matches
+      ? 0.25 + (0.75 * matches) / topics.length
+      : Number(!topics.length && moodMatch) * 0.5;
+    if (required.length)
+      relevanceScore = anchored ? Math.max(0.75, relevanceScore) : 0;
+    if (
+      !matches &&
+      !anchored &&
+      /[\u3400-\u9fff]/.test(query) &&
+      metadata.includes(query.trim())
+    )
+      relevanceScore = 1;
+    const score =
+      relevanceScore * 10 +
+      Number(moodMatch) * 0.1 +
+      Number(photo.mood === options.mood && !!options.mood) * 0.2;
+    return { photo: { ...photo, relevanceScore }, score, matches };
+  }
+  const ranked = CURATED_STOCK_CATALOG.filter(
+    (p) =>
+      !options.excludeUrls?.has(p.url) &&
+      (!options.orientation || options.orientation === p.orientation),
+  )
+    .map(rank)
+    .filter((r) => r.photo.relevanceScore >= MIN_STOCK_RELEVANCE)
+    .sort((a, b) => b.score - a.score);
+  const curated = ranked.slice(0, limit).map((r) => r.photo);
+  if (options.allowNetwork === false || options.signal?.aborted) return curated;
+  const results = ranked
+    .filter(
+      (r) => r.matches >= minimumMatches || r.photo.relevanceScore >= 0.75,
+    )
     .slice(0, limit)
-    .map((row) => row.photo);
+    .map((r) => r.photo);
   if (results.length === limit) return results;
-  const seen = new Set(results.map((r) => r.url));
+  const seen = new Set(results.map((p) => p.url));
   const providers: [Provider, string | undefined][] = [
     ["unsplash", process.env.UNSPLASH_ACCESS_KEY],
     ["pexels", process.env.PEXELS_API_KEY],
@@ -766,14 +960,18 @@ export async function searchStockImages(
     try {
       const remote = await searchProvider(
         provider,
-        aliasTerms.length ? [...words].join(" ") : query,
+        aliasesForQuery.length ? [...words].join(" ") : query,
         Math.min(30, limit - results.length),
         options,
         key,
       );
-      for (const photo of remote) {
+      for (const { photo } of remote
+        .map(rank)
+        .sort((a, b) => b.score - a.score)) {
         if (
+          photo.relevanceScore < MIN_STOCK_RELEVANCE ||
           seen.has(photo.url) ||
+          options.excludeUrls?.has(photo.url) ||
           (options.orientation && photo.orientation !== options.orientation)
         )
           continue;
@@ -1012,6 +1210,8 @@ async function resolveImageUrl(
         },
       ),
       source: "procedural-fallback",
+      placeholder: true,
+      relevanceScore: 0,
     };
   }
   return result;
@@ -1136,6 +1336,7 @@ export async function resolveMediaAssetsForHtml(
     : 5_000;
   const waiters: (() => void)[] = [];
   const placements: Promise<Localized>[] = [];
+  const placeholderAssetIds = new Set<string>();
   let active = 0;
 
   async function schedule(work: () => Promise<Localized>) {
@@ -1157,26 +1358,44 @@ export async function resolveMediaAssetsForHtml(
     name: string,
     prompt: string,
   ): Promise<Localized> {
+    async function generate(subject: string) {
+      try {
+        const image = await options.imageGenerator?.(
+          { prompt: subject },
+          { signal: options.signal },
+        );
+        options.signal?.throwIfAborted();
+        return image ? { ...image, source: "cache" as const } : undefined;
+      } catch {
+        options.signal?.throwIfAborted();
+      }
+    }
     if (prompt) {
-      const result = await options.imageGenerator?.(
-        { prompt },
-        { signal: options.signal },
-      );
-      options.signal?.throwIfAborted();
-      if (result) return { ...result, source: "cache" };
+      const generated = await generate(prompt);
+      if (generated) return generated;
       query ||= prompt;
     }
-    if (url.startsWith("forma-asset:")) {
+    if (!query && url.startsWith("forma-asset:")) {
       const assetId = url.slice(12),
         asset = options.registry?.get(assetId);
       if (asset) return { assetId, asset, source: "cache" };
     }
     const deadline = AbortSignal.timeout(perImageTimeoutMs);
     const network = { ...options, deadline };
-    if (query)
-      url =
-        (await searchStockImages(query, { ...network, limit: 1 }))[0]?.url ??
-        url;
+    let relevanceScore: number | undefined;
+    if (query) {
+      const [candidate] = await searchStockImages(query, {
+        ...network,
+        limit: 1,
+      });
+      options.signal?.throwIfAborted();
+      if (!candidate && !prompt && options.imageGenerator) {
+        const generated = await generate(query);
+        if (generated) return generated;
+      }
+      url = candidate?.url ?? "";
+      relevanceScore = candidate?.relevanceScore ?? 0;
+    }
     if (/^data:/i.test(url)) {
       try {
         return {
@@ -1187,12 +1406,13 @@ export async function resolveMediaAssetsForHtml(
         /* Invalid embedded media gets the same offline treatment. */
       }
     }
-    return resolveImageUrl(url, {
+    const result = await resolveImageUrl(url, {
       ...network,
       registry: options.registry ?? registry,
       name: name || query,
       fallbackPrompt: query || name || url || "Editorial backdrop",
     });
+    return result.placeholder ? result : { ...result, relevanceScore };
   }
 
   // resolvedCount counts image placements, including procedural replacements. Excess placements are stripped.
@@ -1308,7 +1528,11 @@ export async function resolveMediaAssetsForHtml(
       firstSrcsetUrl;
     const prompt = image ? get("data-image-prompt").trim() : "";
     const query = image ? get("data-stock-query").trim() : "";
+    const wasPlaceholder =
+      get("data-forma-placeholder") === "true" && !query && !prompt;
     if (image) {
+      remove("data-forma-placeholder");
+      remove("data-forma-relevance-score");
       remove("data-stock-query");
       remove("data-image-prompt");
       remove("data-forma-asset-id");
@@ -1319,7 +1543,18 @@ export async function resolveMediaAssetsForHtml(
       const result = await placement(src, query, get("alt"), prompt);
       if (result) {
         put(mediaKey, result.asset.data);
-        if (image) put("data-forma-asset-id", result.assetId);
+        if (image) {
+          put("data-forma-asset-id", result.assetId);
+          if (
+            result.placeholder ||
+            (wasPlaceholder && marker === result.assetId)
+          ) {
+            placeholderAssetIds.add(result.assetId);
+            put("data-forma-placeholder", "true");
+            put("data-forma-relevance-score", "0");
+          } else if (result.relevanceScore !== undefined)
+            put("data-forma-relevance-score", String(result.relevanceScore));
+        }
       }
     }
     if (css) put("style", await css);
@@ -1356,6 +1591,7 @@ export async function resolveMediaAssetsForHtml(
   for (const result of await Promise.all(placements)) {
     registry.register(result);
     options.registry?.register(result);
+    if (result.placeholder) placeholderAssetIds.add(result.assetId);
     if (result.source === "procedural-fallback") fallbackCount++;
   }
   return {
@@ -1363,5 +1599,6 @@ export async function resolveMediaAssetsForHtml(
     images: registry.toRecord(),
     resolvedCount: placements.length,
     fallbackCount,
+    placeholderAssetIds: [...placeholderAssetIds],
   };
 }

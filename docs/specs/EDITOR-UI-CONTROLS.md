@@ -9,6 +9,17 @@
 
 ---
 
+## 设计助手的引擎、联网参考与多页计划
+
+最近更新于 2026-12-02。已实施并通过工作区集成验收。[面板](../../src/editor/AgentPanel.tsx) · [会话](../../src/editor/agent/useAgentSession.ts) · [模型设置](../../src/editor/ModelConfigModal.tsx) · [实测记录](../evidence/2026-12-02/agent-wave2-integration/REPORT.md)
+
+| 入口 | 状态与操作 | 验收方法 |
+| --- | --- | --- |
+| 助手输入栏「内置引擎」 | 默认使用内置模型。打开选择器才检查四种 CLI 的安装状态，未安装项禁用。选择已安装项后可直接发送文本需求。引擎和 CLI 分别存入 `forma.agent.engineMode` 和 `forma.agent.managedCli`，默认值为 `builtin` 和 `codex`。 | 在无 Forma 模型配置的空白文件打开助手，确认 Agent 请求数为 0。展开引擎列表后出现一次 `GET /api/agent/cli/status`。选择本机 CLI、绘制两个画板，用一次 `⌘Z` 撤回本轮。 |
+| 输入栏「联网参考」 | `forma.agent.webSearchEnabled` 默认为 `false`。在「联网与本机代理」中允许搜索并保存活动供应商后，开启本轮开关即可使用 Harness 的 `web_search` 与 `fetch_reference`。生成中禁用两个输入栏开关。 | 检查总开关和本轮开关的四种组合。关闭任一开关时，内置模型的工具列表不含这两项。打开设置的连接、已保存连接或图像生成页时，CLI / 搜索探测数为 0。 |
+| 模型设置「图像生成」 | 9 个供应商预设，新增 Gemini Image、通义万相、Recraft SVG。「自动复用同厂商对话 API Key」展示可用供应商，独立生图配置优先。 | 切换开关、重读配置并核对供应商徽章。响应中只可出现掩码。 |
+| 对话区「多页计划」 | 收起或展开屏幕列表，点击已有画板可定位。完成数只计入已完成且通过检查的屏幕。时间线展示 L1 建议与阻断数、L2 分数、返工轮次和搜索摘要，跳过的视觉评审单独标识。 | 观察返工前后分数。刷新后重开相同文件与会话，核对计划、定位目标及时间线。 |
+
 ## 0.16.0 画布一线手感直操与百屏小地图入口
 
 - **宽域缩放与视图菜单**：缩放范围扩展为 `2%–6400%`（`MIN_ZOOM = 0.02`，`MAX_ZOOM = 64`）；[ViewOptionsMenu.tsx](../../src/editor/ViewOptionsMenu.tsx) 顶部首项新增「画布小地图（`⇧M`）」复选项，支持方向键/Home/End/Esc 导航。

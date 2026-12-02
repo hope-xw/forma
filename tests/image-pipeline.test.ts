@@ -1,3 +1,4 @@
+import { once } from "node:events";
 import test from "node:test";
 import assert from "node:assert/strict";
 import { tmpdir } from "node:os";
@@ -75,9 +76,9 @@ function profile(providerId: ImageProviderId) {
 const noNetwork: typeof fetch = async () => {
   assert.fail("unexpected network request");
 };
-test("six provider contracts and literal endpoint policy", () => {
+test("nine provider contracts and literal endpoint policy", () => {
   const presets = listPublicImagePresets();
-  assert.equal(presets.length, 6);
+  assert.equal(presets.length, 9);
   assert.deepEqual(
     presets.filter((p) => p.supportsRemoveBg).map((p) => p.id),
     ["openai-image", "comfyui-local", "custom-image"],
@@ -455,11 +456,54 @@ test("generate_image registry and prompt images work in HTML proposals and offli
       { imageGenerator, fetchImpl: noNetwork },
     );
     assert.equal(stock.fallback, "stock-catalog");
-    assert.ok(Array.isArray(stock.images) && stock.images.length > 0);
+    assert.deepEqual(stock.images, []);
+    const matching = await executor.executeAsync(
+      "generate_image",
+      { prompt: "coffee" },
+      { imageGenerator, fetchImpl: noNetwork },
+    );
+    assert.ok(Array.isArray(matching.images) && matching.images.length > 0);
     const fallback = await resolveMediaAssetsForHtml(
       '<img data-image-prompt="coffee">',
       { allowNetwork: false, fetchImpl: noNetwork, imageGenerator },
     );
     assert.equal(fallback.fallbackCount, 1);
   }
+});
+
+test("shared pinned transport maps out-of-range statuses to 502 and remains usable", async (t) => {
+  const { createServer } = await import("node:http");
+
+  const { pinnedAssetRequest } = await import("../src/agent/media-assets");
+  const server = createServer((req, res) => {
+    res.writeHead(Number(req.url?.slice(1))).end("ok");
+  });
+  server.listen(0, "127.0.0.1");
+  await once(server, "listening");
+  t.after(() => server.close());
+  const address = server.address();
+  assert.ok(address && typeof address === "object");
+  const send = (status: number) =>
+    pinnedAssetRequest(
+      new URL("http://127.0.0.1:" + address.port + "/" + status),
+      {},
+      "custom-image",
+    );
+  for (const [upstream, expected] of [
+    [600, 502],
+    [999, 502],
+    [599, 599],
+    [204, 204],
+  ]) {
+    const response = await send(upstream);
+    assert.equal(response.status, expected);
+    assert.equal(response.body, null);
+  }
+  assert.equal(await (await send(200)).text(), "ok");
+  const set = t.mock.method(Headers.prototype, "set", () => {
+    throw new TypeError("invalid header");
+  });
+  await assert.rejects(send(200), /invalid header/);
+  set.mock.restore();
+  assert.equal(await (await send(200)).text(), "ok");
 });

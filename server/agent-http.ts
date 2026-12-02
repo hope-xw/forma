@@ -6,7 +6,25 @@ import {
   resolveHarnessRoute,
   runHarnessDesignChat,
   type HarnessStreamEvent,
+  type HarnessChatResult,
+  type CriticModelConfig,
+  type RunHarnessChatOptions,
 } from "../src/agent/harness";
+import {
+  emptyArtboards,
+  HarnessCanvasToolExecutor,
+} from "../src/agent/harness/canvas-tools";
+import { buildHarnessSystemPrompt } from "../src/agent/harness/context-manager";
+import { ProgressiveSkillLoader } from "../src/agent/harness/skill-loader";
+import { runDeterministicArtboardQa } from "../src/agent/qa/deterministic-qa";
+import { createVisualAssetRouter } from "../src/agent/asset-router";
+import {
+  SearchConfigStore,
+  runWebSearch,
+  fetchReferenceSummary,
+} from "./search-providers";
+import { HarnessMcpSessionRegistry } from "./mcp-harness-tools";
+import { detectManagedClis, runManagedCliHarness } from "./managed-harness";
 import { scanLocalCodebase } from "./code-connect";
 import { runLocalCodex } from "./local-codex";
 import pkg from "../package.json";
@@ -44,12 +62,16 @@ import { ImageConfigStore } from "./image-config-store";
 import {
   editImageAsset,
   generateImageAsset,
+  generateVectorSvg,
   testImageProviderConnection,
 } from "./image-pipeline";
 import { listPublicImagePresets } from "../src/agent/image-providers";
 import type { ImageGeneratorCallback } from "../src/agent/media-assets";
 import { designDirectionSchema } from "../src/domain/design-direction";
-import { AgentConfigStore } from "./agent-config-store";
+import {
+  AgentConfigStore,
+  type ResolvedProviderProfile,
+} from "./agent-config-store";
 import {
   clearSessionProposalByTask,
   getLiveSession,
@@ -62,7 +84,10 @@ import {
   sessionRequest,
   submitSessionProposal,
 } from "./agent-sessions";
-import { createFormaMcpHttpHandler } from "./mcp-http";
+import {
+  createFormaMcpHttpHandler,
+  createHarnessMcpHttpHandler,
+} from "./mcp-http";
 import {
   runDelegatedDesignTask,
   type DelegateDesignRunner,
@@ -331,6 +356,11 @@ const skillIds = z.array(z.string().trim().min(1).max(120)).max(64);
 const chatRequestSchema = chatFields
   .extend({
     harnessMode: z.boolean().optional(),
+    engineMode: z.enum(["builtin", "managed-cli"]).optional(),
+    managedCli: z.enum(["claude", "codex", "opencode", "dsh"]).optional(),
+    webSearchEnabled: z.boolean().optional(),
+    allowNetworkMedia: z.boolean().optional(),
+    criticModel: z.string().trim().min(1).max(160).optional(),
     bridgeRunId: harnessId.optional(),
     supportsClientBridge: z.boolean().optional(),
     sessionId: harnessId.optional(),
@@ -484,6 +514,52 @@ function isLoopbackHost(host: string): boolean {
   return /^(localhost|127\.0\.0\.1|\[::1\])(:\d+)?$/i.test(host);
 }
 
+function hasLocalEditorOrigin(req: IncomingMessage) {
+  const origin = req.headers.origin ?? "";
+  return (
+    origin === "forma://app" ||
+    /^https?:\/\/(localhost|127\.0\.0\.1|\[::1\])(:\d+)?$/.test(origin)
+  );
+}
+
+function chatModelOptions(
+  profile: ResolvedProviderProfile,
+  requested?: string,
+) {
+  const model = requested ?? profile.selectedModel;
+  const capabilities =
+    model === profile.selectedModel
+      ? profile.capabilities
+      : (profile.models.find((entry) => entry.id === model)?.capabilities ??
+        inferModelCapabilities(profile.providerId, profile.protocol, model));
+  return {
+    adapterConfig: {
+      providerId: profile.providerId,
+      baseUrl: profile.baseUrl,
+      apiKey: profile.apiKey,
+      extraHeaders: profile.extraHeaders,
+      model,
+      capabilities,
+    },
+    providerName: profile.providerName,
+  };
+}
+
+export function resolveCritic(
+  profile: ResolvedProviderProfile | null,
+  selectedModel?: string,
+  requested?: string,
+): CriticModelConfig | null {
+  if (!profile) return null;
+  const { adapterConfig } = chatModelOptions(profile, selectedModel);
+  if (!requested && !adapterConfig.capabilities.supportsVision) return null;
+  return {
+    ...adapterConfig,
+    protocol: profile.protocol,
+    model: requested || adapterConfig.model,
+  };
+}
+
 async function hasRequestBody(req: IncomingMessage): Promise<boolean> {
   // Chunked requests may have a body even when Content-Length is absent.
   for await (const chunk of req.iterator({ destroyOnReturn: false })) {
@@ -504,6 +580,27 @@ export function createAgentRequestHandler(options: AgentHttpOptions = {}) {
       configDir: options.configDir,
       env,
     });
+  const searchStore = new SearchConfigStore({ configDir: options.configDir });
+  const harnessMcpRegistry = new HarnessMcpSessionRegistry();
+  const harnessMcpHandler = createHarnessMcpHttpHandler({
+    registry: harnessMcpRegistry,
+  });
+  function resolvedChatProfiles(preferredId?: string) {
+    const { activeProfileId, profiles } = store.getStatus();
+    const ids = new Set([
+      preferredId,
+      activeProfileId,
+      ...profiles.map((p) => p.id),
+    ]);
+    return [...ids].flatMap((id) => {
+      const profile = id && store.getResolvedProfile(id);
+      return profile ? [profile] : [];
+    });
+  }
+  const imageStatus = () => ({
+    presets: listPublicImagePresets(),
+    ...imageStore.getStatus(resolvedChatProfiles()),
+  });
   const skillRegistry =
     options.skillRegistry ??
     new SkillRegistry({
@@ -720,6 +817,10 @@ export function createAgentRequestHandler(options: AgentHttpOptions = {}) {
     const method = (req.method ?? "GET").toUpperCase();
 
     // 0. Zero-config local MCP Streamable HTTP & A2A endpoints
+    if (pathname === "/mcp/harness") {
+      await harnessMcpHandler(req, res);
+      return;
+    }
     if (pathname === "/mcp") {
       await mcpHttpHandler(req, res);
       return;
@@ -783,12 +884,37 @@ export function createAgentRequestHandler(options: AgentHttpOptions = {}) {
     }
 
     const imageCollection = pathname === "/api/agent/image-providers";
+    const cliStatus = pathname === "/api/agent/cli/status";
+    const searchCollection = pathname === "/api/agent/search-providers";
+    const searchProvider = /^\/api\/agent\/search-providers\/([^/]+)$/.exec(
+      pathname,
+    );
+    if (cliStatus || searchCollection || searchProvider) {
+      if (
+        !isBridgeLoopback(req) ||
+        (req.headers.origin &&
+          !(hasLocalEditorOrigin(req) && isAllowedOrigin(req)))
+      ) {
+        sendJson(res, 403, { error: "仅允许本机访问代理配置" });
+        return;
+      }
+      if (method === "GET" && !searchProvider) {
+        try {
+          if (cliStatus) {
+            const detected = await detectManagedClis({ filesystemOnly: true });
+            sendJson(res, 200, {
+              clis: detected.map(({ executablePath: _path, ...info }) => info),
+            });
+          } else sendJson(res, 200, searchStore.getStatus());
+        } catch (err) {
+          sendJson(res, 400, { error: sanitizeError(err, "读取代理配置失败") });
+        }
+        return;
+      }
+    }
     if (imageCollection && method === "GET") {
       try {
-        sendJson(res, 200, {
-          presets: listPublicImagePresets(),
-          ...imageStore.getStatus(),
-        });
+        sendJson(res, 200, imageStatus());
       } catch (error) {
         sendJson(res, 400, { error: sanitizeError(error, "读取图像服务失败") });
       }
@@ -832,12 +958,18 @@ export function createAgentRequestHandler(options: AgentHttpOptions = {}) {
     const importSkill = skillPath === "import" && method === "POST";
     const updateSettings =
       skillPath === "settings" && (method === "POST" || method === "PATCH");
-    const localCodexChat = pathname === "/api/agent/local-codex/chat";
+    const localCodexChat =
+      pathname === "/api/agent/local-codex/chat" ||
+      pathname === "/api/agent/local-codex";
     const imageProfile =
       /^\/api\/agent\/image-providers\/([^/]+)(?:\/(activate|test))?$/.exec(
         pathname,
       );
     const imageAction = imageProfile?.[2];
+    const imageSettings = imageCollection && method === "PATCH";
+    const searchMutation =
+      (searchCollection && method === "PATCH") ||
+      (searchProvider && method === "DELETE");
     const imageMutation =
       (imageCollection && method === "POST") ||
       (imageProfile &&
@@ -850,6 +982,8 @@ export function createAgentRequestHandler(options: AgentHttpOptions = {}) {
     const bridgeResult =
       pathname === "/api/agent/harness/tool-result" && method === "POST";
     const isKnownMutatingRoute =
+      searchMutation ||
+      imageSettings ||
       bridgeResult ||
       imageMutation ||
       imageOperation ||
@@ -927,6 +1061,27 @@ export function createAgentRequestHandler(options: AgentHttpOptions = {}) {
       }
       return;
     }
+    if (searchMutation || imageSettings) {
+      try {
+        if (imageSettings) {
+          const { autoReuseChatKey } = z
+            .strictObject({ autoReuseChatKey: z.boolean() })
+            .parse(await readJsonBody(req, 32768));
+          imageStore.setAutoReuseChatKey(autoReuseChatKey);
+          sendJson(res, 200, imageStatus());
+        } else {
+          const status = searchProvider
+            ? searchStore.deleteProvider(searchProvider[1])
+            : searchStore.patch(await readJsonBody(req, 32768));
+          sendJson(res, 200, status);
+        }
+      } catch {
+        sendJson(res, 400, {
+          error: "服务配置无效，请检查供应商、密钥和接口地址",
+        });
+      }
+      return;
+    }
     if (imageMutation) {
       try {
         const id = decodeURIComponent(imageProfile?.[1] ?? "");
@@ -944,7 +1099,7 @@ export function createAgentRequestHandler(options: AgentHttpOptions = {}) {
           sendJson(res, 200, {
             ok: true,
             deleted: true,
-            ...imageStore.getStatus(),
+            ...imageStatus(),
           });
         } else {
           const profile =
@@ -956,7 +1111,7 @@ export function createAgentRequestHandler(options: AgentHttpOptions = {}) {
                     id,
                     await readJsonBody(req, 1_000_000),
                   );
-          sendJson(res, 200, { ok: true, profile, ...imageStore.getStatus() });
+          sendJson(res, 200, { ok: true, profile, ...imageStatus() });
         }
       } catch (err) {
         sendJson(res, 400, { error: sanitizeError(err, "图像服务配置失败") });
@@ -978,6 +1133,7 @@ export function createAgentRequestHandler(options: AgentHttpOptions = {}) {
           await readJsonBody(req, 17 * 1024 * 1024),
           {
             store: imageStore,
+            chatProfiles: resolvedChatProfiles(),
             fetchImpl: options.fetchImpl,
             signal: controller.signal,
           },
@@ -1282,19 +1438,7 @@ export function createAgentRequestHandler(options: AgentHttpOptions = {}) {
           ? { kind: "critique" as const, ...critiqueRequestSchema.parse(body) }
           : { kind: "chat" as const, ...chatRequestSchema.parse(body) };
         if (input.kind === "chat" && localCodexChat) {
-          const origin = req.headers.origin ?? "";
-          if (
-            !isLoopbackHost(req.headers.host ?? "") ||
-            !["127.0.0.1", "::1", "::ffff:127.0.0.1"].includes(
-              req.socket.remoteAddress ?? "",
-            ) ||
-            !(
-              origin === "forma://app" ||
-              /^https?:\/\/(localhost|127\.0\.0\.1|\[::1\])(:\d+)?$/.test(
-                origin,
-              )
-            )
-          )
+          if (!isBridgeLoopback(req) || !hasLocalEditorOrigin(req))
             throw Error("本机 Codex 仅可从本机编辑器使用");
           if (input.selectionCount !== (input.selection ? 1 : 0))
             throw Error("请单选图层进行改稿，或清空选区生成流程");
@@ -1320,69 +1464,54 @@ export function createAgentRequestHandler(options: AgentHttpOptions = {}) {
           return;
         }
         const profile = store.getResolvedProfile(input.profileId);
-        if (!profile) {
+        const managed =
+          input.kind === "chat" &&
+          input.harnessMode === true &&
+          input.engineMode === "managed-cli" &&
+          wantsSse;
+        if (!profile && !managed) {
           sendJson(res, 503, {
             error: "尚未配置模型供应商，请先点击配置模型连接",
           });
           return;
         }
-        profileApiKey = profile.apiKey;
-
-        const modelId = input.model ?? profile.selectedModel;
-        const capabilities =
-          modelId === profile.selectedModel
-            ? profile.capabilities
-            : (profile.models.find((m) => m.id === modelId)?.capabilities ??
-              inferModelCapabilities(
-                profile.providerId,
-                profile.protocol,
-                modelId,
-              ));
-
+        profileApiKey = profile?.apiKey ?? "";
+        const runTimeoutMs =
+          input.kind === "chat" && input.harnessMode === true
+            ? Math.max(designChatTimeoutMs, 600_000)
+            : designChatTimeoutMs;
         const signal = AbortSignal.any([
           controller.signal,
-          AbortSignal.timeout(designChatTimeoutMs),
+          AbortSignal.timeout(runTimeoutMs),
         ]);
-
-        const resolvedImgProfile = imageStore.getResolvedProfile();
+        const chatProfiles = resolvedChatProfiles(input.profileId);
+        const bitmapProfile = imageStore.resolveEffectiveProfile({
+          preferVector: false,
+          chatProfiles,
+        });
+        const allowNetworkMedia =
+          input.kind !== "chat" || input.allowNetworkMedia !== false;
         const imageGenerator: ImageGeneratorCallback | undefined =
-          resolvedImgProfile
-            ? (args, opts) =>
+          bitmapProfile && allowNetworkMedia
+            ? (args, { signal }) =>
                 generateImageAsset(args, {
-                  profile: resolvedImgProfile,
-                  fetchImpl: options.fetchImpl,
-                  signal: opts.signal,
+                  profile: bitmapProfile,
+                  fetchImpl,
+                  signal,
                 })
             : undefined;
-        const runOptions = {
-          imageGenerator,
-          adapterConfig: {
-            providerId: profile.providerId,
-            baseUrl: profile.baseUrl,
-            apiKey: profile.apiKey,
-            model: modelId,
-            capabilities,
-            extraHeaders: profile.extraHeaders,
-          },
-          providerName: profile.providerName,
-          fetchImpl,
-          signal,
+        const shared = { fetchImpl, signal, imageGenerator, allowNetworkMedia };
+        const modelOptions = profile && {
+          ...chatModelOptions(profile, input.model),
+          ...shared,
+          routingPreference:
+            (input.kind === "chat" ? input.routingPreference : undefined) ??
+            profile.routingPreference,
+          fastModel: profile.fastModel,
+          flagshipModel: profile.flagshipModel,
+          models: profile.models,
         };
-        if (input.kind === "critique") {
-          const result = await runVisualCritique(
-            {
-              ...input,
-              document:
-                input.document === undefined
-                  ? undefined
-                  : parseDocument(input.document),
-            },
-            runOptions,
-          );
-          sendJson(res, 200, { ok: true, ...result });
-          return;
-        }
-        if (!localCodexChat && input.harnessMode === true && wantsSse) {
+        if (input.kind === "chat" && input.harnessMode === true && wantsSse) {
           if (!isBridgeLoopback(req)) {
             sendJson(res, 403, { error: "画布桥接仅限本机" });
             return;
@@ -1394,16 +1523,69 @@ export function createAgentRequestHandler(options: AgentHttpOptions = {}) {
           };
           const onEvent = (event: HarnessStreamEvent) =>
             writeSse(event.type, event);
-          const options = {
-            ...runOptions,
-            routingPreference:
-              input.routingPreference ?? profile.routingPreference,
-            fastModel: profile.fastModel,
-            flagshipModel: profile.flagshipModel,
-            models: profile.models,
-            skillProvider: skillRegistry.asRuntimeProvider(),
+          if (managed && !hasLocalEditorOrigin(req)) {
+            sendJson(res, 403, { error: "本机 CLI 仅可从本机编辑器使用" });
+            return;
+          }
+          if (managed && ctx.supportsClientBridge === false) {
+            sendJson(res, 400, { error: "本机 CLI 需要编辑器画布桥接" });
+            return;
+          }
+          const vectorProfile = imageStore.resolveEffectiveProfile({
+            preferVector: true,
+            chatProfiles,
+          });
+          const usedAssetIds = new Set<string>();
+          const router = createVisualAssetRouter({
+            usedAssetIds,
+            allowNetwork: allowNetworkMedia,
+            fetchImpl,
+            generateBitmap: imageGenerator,
+            generateVector:
+              vectorProfile && allowNetworkMedia
+                ? (args, { signal }) =>
+                    generateVectorSvg(args, {
+                      profile: vectorProfile,
+                      fetchImpl,
+                      signal,
+                    })
+                : undefined,
+          });
+          const search = input.webSearchEnabled
+            ? searchStore.getResolvedConfig()
+            : undefined;
+          const searchReady =
+            search?.enabled &&
+            (search.activeProvider
+              ? search.providers[search.activeProvider]
+              : Object.values(search.providers).some(Boolean));
+          const tools = {
+            ...shared,
             onEvent,
-          };
+            iconResolver: router.resolveIcon,
+            assetResolver: router.resolveAsset,
+            assetBatchResolver: router.resolveBatch,
+            usedAssetIds,
+            deterministicQa: runDeterministicArtboardQa,
+            criticModelConfig: resolveCritic(
+              managed ? null : profile,
+              input.model,
+              input.criticModel,
+            ),
+            webSearch: searchReady
+              ? (query, opts) =>
+                  runWebSearch(query, { ...opts, config: search, fetchImpl })
+              : undefined,
+            fetchReference: searchReady
+              ? (url, signal) =>
+                  fetchReferenceSummary(url, {
+                    signal,
+                    config: search,
+                    fetchImpl,
+                  })
+              : undefined,
+            skillProvider: skillRegistry.asRuntimeProvider(),
+          } satisfies Partial<RunHarnessChatOptions>;
           const run = bridgeHub.registerRun(ctx.runId, (request) =>
             onEvent({ type: "bridge_request", request }),
           );
@@ -1412,20 +1594,160 @@ export function createAgentRequestHandler(options: AgentHttpOptions = {}) {
               res.write(": keepalive\n\n");
           }, 8_000);
           try {
-            onEvent({
-              type: "harness_init",
-              runId: ctx.runId,
-              bridgeToken: run.bridgeToken,
-              sessionId: ctx.sessionId,
-              routeInfo: resolveHarnessRoute(ctx, options).routeInfo,
-            });
-            const result = await runHarnessDesignChat(ctx, {
-              ...options,
-              bridge:
-                input.supportsClientBridge === false
-                  ? undefined
-                  : run.dispatcher,
-            });
+            const start = (
+              routeInfo: NonNullable<HarnessChatResult["routeInfo"]>,
+            ) =>
+              onEvent({
+                type: "harness_init",
+                runId: ctx.runId,
+                bridgeToken: run.bridgeToken,
+                sessionId: ctx.sessionId,
+                routeInfo,
+              });
+            let result: HarnessChatResult;
+            if (managed) {
+              const cliId = input.managedCli ?? "codex";
+              const modelUsed = "cli:" + cliId;
+              const routeInfo = {
+                tier: "balanced" as const,
+                reason: "使用本机 CLI",
+                fastPath: false,
+                modelUsed,
+              };
+              start(routeInfo);
+              const capabilities = {
+                ...inferModelCapabilities(
+                  "managed-cli",
+                  "openai-chat",
+                  modelUsed,
+                ),
+                supportsVision: cliId !== "dsh",
+              };
+              const enableScopePlan =
+                !ctx.selection && !ctx.selectionCount && !ctx.confirmedScope;
+              const skills = new ProgressiveSkillLoader(
+                tools.skillProvider,
+                ctx,
+              );
+              const executor = new HarnessCanvasToolExecutor(
+                ctx,
+                {
+                  ...tools,
+                  bridge: run.dispatcher,
+                  capabilities,
+                  enableScopePlan,
+                },
+                skills,
+              );
+              const system = buildHarnessSystemPrompt({
+                ctx,
+                capabilities,
+                skillCatalogPrompt: skills.buildTier1CatalogPrompt(),
+                preloadedSkills: skills.preloadedSkills,
+                enableScopePlan,
+                supportsClientBridge: true,
+                emptyArtboards: emptyArtboards(ctx.document),
+              });
+              const cli = await runManagedCliHarness({
+                cliId,
+                webSearchEnabled: ctx.webSearchEnabled,
+                mcpBaseUrl: `http://${req.headers.host}`,
+                executor,
+                registry: harnessMcpRegistry,
+                runId: ctx.runId,
+                signal,
+                onEvent,
+                prompt: [
+                  ctx.sessionSummary,
+                  ...(ctx.history ?? []).map(
+                    (turn) => turn.role + ": " + turn.text,
+                  ),
+                  ctx.prompt,
+                ]
+                  .filter(Boolean)
+                  .join("\n\n"),
+                systemPrompt: [
+                  system.fullPrompt,
+                  ...(ctx.explorationCount === 3
+                    ? [
+                        "请使用 propose_html_design 或 propose_design_changes 在同一提案中提交三个不同方向的画板，供设计师比较。",
+                      ]
+                    : []),
+                  ctx.webSearchEnabled === true
+                    ? "Use web_search and fetch_reference for references when available."
+                    : "Web reference search is off for this turn. Do not use native CLI search or browsing tools.",
+                  "Use Forma MCP tools for canvas changes. Be fast and decisive: call set_design_plan once for multiple screens, batch needed icons/assets in 1-2 calls via resolve_icon(items) and resolve_visual_asset(items) (never call resolve_icon one by one), immediately build every planned screen with append_html_section (2-4 rich sections per screen), call finish_artboard on each screen and repair reported QA issues, and wire_prototype between screens.",
+                ].join("\n"),
+              });
+              const gate = executor.evaluateCompletionGate();
+              const warning = !gate.allowStop
+                ? "本轮设计尚未完成。" + gate.reminderMessage
+                : undefined;
+              if (warning) onEvent({ type: "warning", message: warning });
+              const directApplied = executor.hasCanvasProgress();
+              const proposal = !directApplied
+                ? executor.latestLegacyProposal
+                : undefined;
+              const htmlDraft = !directApplied
+                ? executor.latestLegacyHtmlDraft
+                : undefined;
+              const scopeProposal = !directApplied
+                ? executor.latestScopeProposal?.scopeProposal
+                : undefined;
+              result = {
+                ...cli,
+                stoppedReason:
+                  warning && cli.stoppedReason === "completed"
+                    ? "step_budget"
+                    : cli.stoppedReason,
+                reply: [cli.reply, warning].filter(Boolean).join("\n"),
+                summary: [cli.summary, warning].filter(Boolean).join("\n"),
+                transaction: proposal?.transaction,
+                htmlDraft,
+                scopeProposal,
+                directApplied,
+                modelUsed,
+                capabilities,
+                routeInfo,
+                providerId: "managed-cli",
+                providerName: {
+                  codex: "Codex CLI",
+                  claude: "Claude Code",
+                  opencode: "OpenCode",
+                  dsh: "DeepSeek dsh",
+                }[cliId],
+                mode: directApplied
+                  ? executor.createdRootIds.length
+                    ? "generate"
+                    : "edit"
+                  : scopeProposal
+                    ? "clarify"
+                    : htmlDraft
+                      ? "generate"
+                      : (proposal?.mode ?? "answer"),
+                stats: proposal?.stats ?? executor.stats,
+                createdRootIds: directApplied
+                  ? executor.createdRootIds
+                  : (proposal?.createdRootIds ?? []),
+                nodeLedger: executor.nodeLedger,
+                activatedSkills: [...skills.activatedSkills],
+                toolTrace: executor.toolTrace,
+                designPlan: executor.planManager.plan,
+                qaReports: executor.qaReports,
+              };
+            } else {
+              if (!modelOptions) throw Error("尚未配置模型供应商");
+              const harnessOptions = {
+                ...modelOptions,
+                ...tools,
+                bridge:
+                  ctx.supportsClientBridge === false
+                    ? undefined
+                    : run.dispatcher,
+              };
+              start(resolveHarnessRoute(ctx, harnessOptions).routeInfo);
+              result = await runHarnessDesignChat(ctx, harnessOptions);
+            }
             writeSse("result", result);
             res.end();
           } finally {
@@ -1434,15 +1756,25 @@ export function createAgentRequestHandler(options: AgentHttpOptions = {}) {
           }
           return;
         }
+        if (!modelOptions) throw Error("尚未配置模型供应商");
+        if (input.kind === "critique") {
+          const result = await runVisualCritique(
+            {
+              ...input,
+              document:
+                input.document === undefined
+                  ? undefined
+                  : parseDocument(input.document),
+            },
+            modelOptions,
+          );
+          sendJson(res, 200, { ok: true, ...result });
+          return;
+        }
         const result = await runDesignChat(
           { ...input, document: parseDocument(input.document) },
           {
-            ...runOptions,
-            routingPreference:
-              input.routingPreference ?? profile.routingPreference,
-            fastModel: profile.fastModel,
-            flagshipModel: profile.flagshipModel,
-            models: profile.models,
+            ...modelOptions,
             onPartial: wantsSse
               ? (partial) => writeSse("partial", partial)
               : undefined,
@@ -1545,7 +1877,20 @@ export function createAgentRequestHandler(options: AgentHttpOptions = {}) {
     }
   };
 
-  return Object.assign(handler, { store, skillRegistry });
+  function ownsHarnessCallback(
+    pathname: string,
+    headers: IncomingMessage["headers"],
+  ) {
+    if (pathname === "/mcp/harness")
+      return !!harnessMcpRegistry.resolve(headers.authorization);
+    const token = headers["x-forma-bridge-token"];
+    return (
+      pathname === "/api/agent/harness/tool-result" &&
+      typeof token === "string" &&
+      bridgeHub.ownsToken(token)
+    );
+  }
+  return Object.assign(handler, { store, skillRegistry, ownsHarnessCallback });
 }
 
 export { createAgentRequestHandler as createAgentHttpHandler };

@@ -11,6 +11,7 @@ import {
 } from "../adapters";
 import type { ModelCapabilities } from "../capabilities";
 import { compactConversationIfNeeded } from "./context-manager";
+import { compactArtboardHistoryMessages } from "./design-plan";
 import { LoopGuard } from "./loop-guard";
 import type {
   HarnessChatResult,
@@ -30,7 +31,16 @@ export interface HarnessToolExecutionOutcome {
   stopWithClarify?: boolean;
 }
 
-export interface HarnessToolExecutorInterface {
+interface HarnessLoopControls {
+  getMaxSteps?: () => number;
+  evaluateCompletionGate?: (response?: AdapterResponse) => {
+    allowStop: boolean;
+    reminderMessage?: string;
+  };
+  onArtboardCompleted?: (artboardId: string) => void;
+}
+
+export interface HarnessToolExecutorInterface extends HarnessLoopControls {
   listTools(): AdapterToolDefinition[];
   labelForTool(
     name: string,
@@ -47,7 +57,7 @@ export interface HarnessToolExecutorInterface {
   finishRemainingArtboards?(step: number): void;
 }
 
-interface HarnessLoopInput {
+export interface HarnessLoopInput extends HarnessLoopControls {
   adapter: UnifiedModelAdapter;
   executor: HarnessToolExecutorInterface;
   messages: AdapterMessage[];
@@ -160,9 +170,13 @@ export async function runHarnessAgentLoop(input: HarnessLoopInput) {
   const { adapter, executor, signal, capabilities, onEvent } = input;
   const guard = new LoopGuard();
   const timeline: HarnessTimelineItem[] = [];
-  const maxSteps = Number.isFinite(input.maxSteps)
-    ? Math.max(0, Math.floor(input.maxSteps!))
-    : 16;
+  const budget = () => {
+    const value =
+      input.getMaxSteps?.() ?? executor.getMaxSteps?.() ?? input.maxSteps ?? 16;
+    return Number.isFinite(value) ? Math.max(0, Math.floor(value)) : 16;
+  };
+  let maxSteps = budget();
+  let gateRejections = 0;
   let messages = input.messages.slice();
   let sessionSummary = input.sessionSummary;
   if (
@@ -210,7 +224,7 @@ export async function runHarnessAgentLoop(input: HarnessLoopInput) {
     );
   }
   try {
-    for (step = 1; step <= maxSteps; step++) {
+    for (step = 1; step <= (maxSteps = budget()); step++) {
       signal.throwIfAborted();
       const context = await compactConversationIfNeeded({
         messages,
@@ -314,6 +328,22 @@ export async function runHarnessAgentLoop(input: HarnessLoopInput) {
       }
       signal.throwIfAborted();
       if (!response.toolCalls?.length) {
+        const gate =
+          input.evaluateCompletionGate?.(response) ??
+          executor.evaluateCompletionGate?.();
+        if (gate && !gate.allowStop) {
+          const reminder =
+            gate.reminderMessage ??
+            "请继续完成所有画板并调用 finish_artboard。";
+          if (step < maxSteps - 1 && gateRejections < 4) {
+            gateRejections++;
+            if (response.text)
+              messages.push({ role: "assistant", text: response.text });
+            messages.push({ role: "user", text: reminder });
+            continue;
+          }
+          return result("step_budget", progress() + "\n" + reminder);
+        }
         const { reply, summary } = cleanReply(response.text);
         return result(
           "completed",
@@ -372,6 +402,9 @@ export async function runHarnessAgentLoop(input: HarnessLoopInput) {
           durationMs,
         });
         if (outcome.mutatedCanvas) item.kind = "canvas";
+        else if (call.name === "finish_artboard") item.kind = "qa";
+        else if (call.name === "web_search" || call.name === "fetch_reference")
+          item.kind = "search";
         if (typeof outcome.result.artboardId === "string")
           item.artboardId = outcome.result.artboardId;
         if (Array.isArray(outcome.result.createdNodeIds))
@@ -393,6 +426,26 @@ export async function runHarnessAgentLoop(input: HarnessLoopInput) {
           toolName: call.name,
           text: JSON.stringify(outcome.result),
         });
+        if (
+          call.name === "finish_artboard" &&
+          outcome.ok &&
+          item.artboardId &&
+          outcome.result.qaPass !== false
+        ) {
+          const name =
+            executor.getNodeLedger().find((n) => n.nodeId === item.artboardId)
+              ?.name ?? item.artboardId;
+          const nextMessages = compactArtboardHistoryMessages(
+            messages,
+            item.artboardId,
+            name,
+            outcome.summary,
+          );
+          if (nextMessages !== messages) compacted = true;
+          messages = nextMessages;
+          executor.onArtboardCompleted?.(item.artboardId);
+          input.onArtboardCompleted?.(item.artboardId);
+        }
         if (outcome.imageAttachment && capabilities.supportsVision)
           images.push(outcome.imageAttachment);
         if (outcome.stopWithClarify)

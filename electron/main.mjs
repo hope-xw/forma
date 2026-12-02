@@ -506,6 +506,13 @@ async function supportsExternalAgent(base, sessionRoute) {
   }
 }
 
+function isLocalCodexRoute(pathname) {
+  return (
+    pathname === "/api/agent/local-codex" ||
+    pathname === "/api/agent/local-codex/chat"
+  );
+}
+
 async function forwardAgentRequest(request, pathname, search = "") {
   // Electron custom privileged schemes (`forma://app/`) omit Origin, Referer,
   // and Sec-Fetch-Site on legitimate same-origin fetches, while cross-origin
@@ -553,7 +560,7 @@ async function forwardAgentRequest(request, pathname, search = "") {
     const external =
       port > 0 && port <= 65535 ? "http://127.0.0.1:" + port : undefined;
     const base =
-      pathname !== "/api/agent/local-codex/chat" &&
+      !isLocalCodexRoute(pathname) &&
       external &&
       (await supportsExternalAgent(external, sessionRoute))
         ? external
@@ -614,7 +621,11 @@ function registerAppProtocol() {
     }
     if (
       url.pathname === "/mcp" ||
-      url.pathname === "/api/agent/local-codex/chat" ||
+      isLocalCodexRoute(url.pathname) ||
+      url.pathname === "/api/agent/cli/status" ||
+      /^\/api\/agent\/search-providers(?:\/(?:tavily|brave|exa))?$/.test(
+        url.pathname,
+      ) ||
       url.pathname === "/api/a2a" ||
       url.pathname === "/.well-known/agent-card.json" ||
       /^\/api\/agent\/(providers|image-providers(?:\/[^/]+(?:\/(?:activate|test))?)?|images\/(?:generate|edit)|status|detect|profiles(?:\/[^/]+(?:\/refresh)?)?|skills(?:\/[^/]+)?|chat|critique|harness\/tool-result|library-playbook|code-connect\/scan|generate|sessions(?:\/(?:proposal(?:\/ack)?|sync|tabs|render-preview|export-react|delegate-design|context|components|search-nodes|node-details|design-system|lint|tasks\/[^/]+\/(?:complete|reject)))?)$/.test(

@@ -21,6 +21,9 @@ import { prototypeProgram } from "../../compiler/runtime";
 import type { DesignDirectionDraft } from "../DesignDirectionCard";
 import type {
   CanvasWorkingState,
+  DesignTaskPlan,
+  HarnessEngineMode,
+  ManagedCliId,
   HarnessBridgeRequest,
   HarnessBridgeSubmission,
   HarnessChatResult,
@@ -72,6 +75,9 @@ import {
 } from "../CanvasAgentBar";
 import {
   fetchAgentStatus,
+  fetchManagedCliStatus,
+  fetchSearchProviders,
+  type DetectedManagedCliPublic,
   fetchSkills,
   hasConfiguredAgentHint,
   formatContextWindow,
@@ -133,6 +139,20 @@ import {
   staleProposalMessage,
 } from "../../application/agent-session";
 
+function readPreference(key: string) {
+  try {
+    return localStorage.getItem("forma.agent." + key);
+  } catch {
+    return null;
+  }
+}
+function writePreference(key: string, value: string) {
+  try {
+    localStorage.setItem("forma.agent." + key, value);
+  } catch {
+    /* Session settings remain available in memory. */
+  }
+}
 interface StoredSession extends PersistedAgentSession {
   compactedThroughId?: string;
   scopeProjectId?: string;
@@ -345,6 +365,71 @@ export function useAgentSession({
       ? "checking"
       : "idle",
   );
+  const [engineMode, setEngineMode] = useState<HarnessEngineMode>(() =>
+    readPreference("engineMode") === "managed-cli" ? "managed-cli" : "builtin",
+  );
+  const [managedCli, setManagedCli] = useState<ManagedCliId>(() => {
+    const id = readPreference("managedCli");
+    return id === "claude" || id === "opencode" || id === "dsh" ? id : "codex";
+  });
+  const [webSearchEnabled, setWebSearchEnabled] = useState(
+    () => readPreference("webSearchEnabled") === "true",
+  );
+  const [searchNote, setSearchNote] = useState("");
+  const searchCheck = useRef<AbortController | null>(null);
+  const [engineOpen, setEngineOpen] = useState(false);
+  const [detectedClis, setDetectedClis] = useState<
+    DetectedManagedCliPublic[] | null
+  >(null);
+  const [cliError, setCliError] = useState("");
+  useEffect(() => {
+    if (!engineOpen) return;
+    const controller = new AbortController();
+    setCliError("");
+    setDetectedClis(null);
+    void fetchManagedCliStatus(controller.signal)
+      .then((next) => {
+        if (!controller.signal.aborted) setDetectedClis(next.clis);
+      })
+      .catch((err: Error) => {
+        if (!controller.signal.aborted) setCliError(err.message);
+      });
+    return () => controller.abort();
+  }, [engineOpen]);
+  useEffect(() => () => searchCheck.current?.abort(), []);
+  function chooseEngine(cli?: ManagedCliId) {
+    const mode = cli ? "managed-cli" : "builtin";
+    setEngineMode(mode);
+    writePreference("engineMode", mode);
+    if (cli) {
+      setManagedCli(cli);
+      writePreference("managedCli", cli);
+    }
+    setEngineOpen(false);
+  }
+  function toggleWebSearch() {
+    searchCheck.current?.abort();
+    const enabled = !webSearchEnabled;
+    setWebSearchEnabled(enabled);
+    writePreference("webSearchEnabled", String(enabled));
+    setSearchNote("");
+    if (!enabled || engineMode !== "builtin") return;
+    const controller = new AbortController();
+    searchCheck.current = controller;
+    void fetchSearchProviders(controller.signal)
+      .then((status) => {
+        const active = status.activeProvider
+          ? status.providers[status.activeProvider].configured
+          : Object.values(status.providers).some((p) => p.configured);
+        if (!controller.signal.aborted && (!status.enabled || !active))
+          setSearchNote(
+            "在模型设置中启用 Tavily、Brave Search 或 Exa 后即可联网参考。",
+          );
+      })
+      .catch((err: Error) => {
+        if (!controller.signal.aborted) setSearchNote(err.message);
+      });
+  }
   const [localConfigOpen, setLocalConfigOpen] = useState(false);
   const [skillsOpen, setSkillsOpen] = useState(false);
   const [skills, setSkills] = useState<SkillSummary[] | null>(null);
@@ -550,6 +635,9 @@ export function useAgentSession({
   const [busy, setBusy] = useState(false);
   const [committing, setCommitting] = useState(false);
   const committingRef = useRef(false);
+  const [liveDesignPlan, setLiveDesignPlan] = useState<DesignTaskPlan | null>(
+    null,
+  );
   const [liveTimeline, setLiveTimeline] = useState<HarnessTimelineItem[]>([]);
   const [liveThoughtText, setLiveThoughtText] = useState("");
   const [liveText, setLiveText] = useState("");
@@ -637,15 +725,16 @@ export function useAgentSession({
     el.style.height = `${Math.min(Math.max(el.scrollHeight, 38), 120)}px`;
   }, [prompt]);
 
-  const connection: "idle" | "checking" | "ready" | "unavailable" = localCodex
-    ? "ready"
-    : connectionState === "checking"
-      ? "checking"
-      : effectiveStatus?.configured
-        ? "ready"
-        : connectionState === "unavailable"
-          ? "unavailable"
-          : "idle";
+  const connection: "idle" | "checking" | "ready" | "unavailable" =
+    localCodex || engineMode === "managed-cli"
+      ? "ready"
+      : connectionState === "checking"
+        ? "checking"
+        : effectiveStatus?.configured
+          ? "ready"
+          : connectionState === "unavailable"
+            ? "unavailable"
+            : "idle";
 
   const activeProposal =
     pendingProposal !== undefined ? pendingProposal : localProposal;
@@ -836,6 +925,7 @@ export function useAgentSession({
   }
 
   function openModelConfig() {
+    setSearchNote("");
     if (onOpenConfig) {
       onOpenConfig();
     } else {
@@ -1246,6 +1336,7 @@ export function useAgentSession({
     let liveEpisodes: DesignEpisode[];
     let sessionIdentity: SessionIdentity;
     setBusy(true);
+    setLiveDesignPlan(null);
     setLiveTimeline([]);
     setLiveText("");
     setLiveThoughtText("");
@@ -1428,6 +1519,7 @@ export function useAgentSession({
     let focused = false;
     let wrote = false;
     let thought = "";
+    let turnPlan: DesignTaskPlan | undefined;
     let replyText = "";
     let bridgeToken = "";
     let summary = session?.sessionSummary;
@@ -1599,6 +1691,59 @@ export function useAgentSession({
     function onEvent(ev: HarnessStreamEvent) {
       if (!isCurrent()) return;
       switch (ev.type) {
+        case "warning":
+          recordStep({
+            id: "warning-" + timeline.length,
+            step: timeline.at(-1)?.step ?? 0,
+            kind: "warning",
+            title: "本轮设计尚未完成",
+            detail: ev.message,
+            status: "warning",
+          });
+          break;
+        case "plan_updated":
+          turnPlan = ev.plan;
+          setLiveDesignPlan(ev.plan);
+          break;
+        case "qa_result":
+          recordStep({
+            id: "qa-" + timeline.length,
+            step: timeline.at(-1)?.step ?? 0,
+            kind: "qa",
+            title:
+              ev.tier +
+              (ev.tier === "L1" ? " 画板检查" : " 视觉评审") +
+              " · " +
+              ev.artboardName,
+            detail: [
+              ev.round && "第 " + ev.round + " 轮",
+              "P0 " + ev.p0Count + " · P1 " + ev.p1Count,
+              ev.summary,
+            ]
+              .filter(Boolean)
+              .join(" · "),
+            score: ev.score,
+            qaSkipped: ev.tier === "L2" && ev.pass && ev.score === undefined,
+            status:
+              ev.pass && (ev.tier === "L1" || ev.score !== undefined)
+                ? "ok"
+                : "warning",
+            artboardId: ev.artboardId,
+          });
+          break;
+        case "web_search_result":
+          recordStep({
+            id: "search-" + timeline.length,
+            step: timeline.at(-1)?.step ?? 0,
+            kind: "search",
+            title: "联网参考 · " + ev.query,
+            detail: [
+              ev.provider + " · " + ev.count + " 条结果",
+              ...ev.topTitles,
+            ].join(" · "),
+            status: "ok",
+          });
+          break;
         case "harness_init":
           bridgeToken = ev.bridgeToken;
           setLastRouteInfo(ev.routeInfo);
@@ -1745,6 +1890,7 @@ export function useAgentSession({
         ]
           .filter(Boolean)
           .join("\n"),
+        designPlan: turnPlan,
         directApplied: wrote,
         thoughtText: thought,
         timeline: timeline.map((t) =>
@@ -1875,6 +2021,9 @@ export function useAgentSession({
             ...(inputReq.pinContext ? { pinContext: inputReq.pinContext } : {}),
 
             harnessMode: true,
+            engineMode: forceGateway ? "builtin" : engineMode,
+            managedCli,
+            webSearchEnabled,
             supportsClientBridge: true,
             bridgeRunId,
             sessionId: session.id,
@@ -2000,8 +2149,11 @@ export function useAgentSession({
       const assistantMsg: SessionMessage = {
         directApplied,
         timeline: harnessResult ? finalSteps : undefined,
+        designPlan: harnessResult?.designPlan ?? turnPlan,
+        qaReports: harnessResult?.qaReports,
         thoughtText: thought || undefined,
-        createdRootIds: proposal?.createdRootIds,
+        createdRootIds:
+          proposal?.createdRootIds ?? harnessResult?.createdRootIds,
         createdAt: new Date().toISOString(),
         id: assistantMsgId,
         role: "assistant",
@@ -2381,14 +2533,17 @@ export function useAgentSession({
         ? `已选 ${selectionCount} 层`
         : "当前页面";
 
-  const activeModelSummary = activeProfile
-    ? [
-        activeProfile.providerName,
-        activeProfile.selectedModel,
-        activeProfile.capabilities.supportsVision ? "支持识图" : "仅文本",
-        `上下文 ${formatContextWindow(activeProfile.capabilities.maxContextTokens)}`,
-      ].join(" · ")
-    : "";
+  const activeModelSummary =
+    !localCodex && engineMode === "managed-cli"
+      ? "本机 CLI · " + managedCli
+      : activeProfile
+        ? [
+            activeProfile.providerName,
+            activeProfile.selectedModel,
+            activeProfile.capabilities.supportsVision ? "支持识图" : "仅文本",
+            `上下文 ${formatContextWindow(activeProfile.capabilities.maxContextTokens)}`,
+          ].join(" · ")
+        : "";
 
   const isEmptyConversation = messages.length === 0 && !activeProposal && !busy;
 
@@ -2695,6 +2850,18 @@ export function useAgentSession({
     },
     drawer: memoryDrawerOpen ? drawer : null,
     conversation: {
+      designPlan:
+        (busy && liveDesignPlan) ||
+        [...messages]
+          .reverse()
+          .find(
+            (m) =>
+              m.role === "assistant" &&
+              !m.rolledBack &&
+              !m.discarded &&
+              m.designPlan,
+          )?.designPlan ||
+        null,
       localCodex,
       isEmptyConversation,
       selectedNode,
@@ -2750,6 +2917,17 @@ export function useAgentSession({
       error,
     },
     composer: {
+      engineMode,
+      managedCli,
+      engineOpen,
+      setEngineOpen,
+      chooseEngine,
+      detectedClis,
+      cliError,
+      webSearchEnabled,
+      toggleWebSearch,
+      searchNote,
+      openModelConfig,
       localCodex,
       onLocalCodexChange,
       selectionCount,

@@ -1,5 +1,27 @@
 # Forma 手动设计与交付验收
 
+## 2026-12-02 · 0.24.0 Forma Design Agent v2 交付级多页设计代理与开源双轨 Harness 验收
+
+2026-12-02，Forma **`0.24.0`**（在 `0.23.0` 基线上演进），macOS Apple Silicon（`arm64`）、Node `25.8.0`、Electron `45.4.1`、Chrome `158`（`1440×900` 2× Retina 实拍）。以课题 [2026-12-02-design-agent-delivery-v2](initiatives/2026-12-02-design-agent-delivery-v2/PRD.md) 完成 4 路零冲突并行 Codex CLI 施工、Wave 2 全链路服务端与 UI 集成、独立只读 Codex CLI Code Review（12 项高信号 P0/P1 全部清零修复并补齐回归单测），以及实机联调期间的 5 项实战收口（Codex MCP `default_tools_approval_mode="approve"` + `-s read-only` + `model_reasoning_effort="medium"`、`resolve_icon(items)` 批量解析、10 分钟多页超时、置顶 `DesignPlanBar` 与耗时取整）。[实机三屏 2× Retina 验收报告](evidence/2026-12-02/live-3screen-acceptance/REPORT.md) · [Wave 2 联调与短窗双主题实拍](evidence/2026-12-02/agent-wave2-integration/REPORT.md)
+
+- **真实本机 Codex CLI 0.171.0 端到端 3 页中文电商实机交付**：从工作台首页 → 新建移动端设计 → AI 设计助手切换「本机 CLI · Codex CLI」（零 Forma API Key），提交同题「淘宝年货节完整 3 页流程（年货节主会场、年货商品详情、支付成功）」，实测 **3/3 画板全部完工（0 块空板）**、共 189 图层实测 **`orphanWrapCount: 0`**（`888元红包`、`年货礼盒`、`春节包邮`、`食品生鲜`、`坚果零食`、`立减140` 全单行无折行）、10 宫格彩绘金刚区与商品主视觉全采用可编辑多色矢量插画（0 咖啡/牛角包错配图）；L1 硬检首轮捕获 `年货节主会场 P1: 2` 后，Agent 截屏复核并自主返工微调 40 处图层，复检 **3 页全部 `P0: 0 · P1: 0`**；活原型打通 `立即抢购 → 年货商品详情 → 立即购买 → 支付成功 → 返回首页`；单步 `⌘Z / ⇧⌘Z` 实测 **`189 → 1 → 189`**；界面一键导出的 `taobao-new-year-3screen-react.zip`（`69,263` 字节）在独立目录 `npm install && npm run build`（`tsc --noEmit && vite build`）**471ms 通过**。
+- **开源双轨 Harness、四层资产路由与可控联网搜索**：内置引擎迁移至 **Vercel AI SDK v7**（`ai@^7` + `@ai-sdk/openai-compatible` / `@ai-sdk/anthropic` / `@ai-sdk/google`，含 DeepSeek DSML 恢复中间件与非 SSE 200 JSON 兼容）；OpenDesign 范式本机 CLI 支持自动探测与托管 `Claude Code / Codex CLI / OpenCode / DeepSeek dsh`（独立会话隔离回环 `/mcp/harness`，对外公开 `/mcp` 11 工具公共契约 100% 不变）；补齐 Gemini Nano Banana（`gemini-2.5-flash-image`）、阿里通义万相（`wan2.7-image-pro`）、Recraft 原生 SVG 及同厂商对话 Key 自动复用；图库相关性门槛（`>= 0.45`）拦截错配图；默认关闭的 BYOK 联网搜索支持 Tavily / Brave / Exa（`0600` 凭据 + SSRF 防护），Web 与 Electron 冷启动均保持 **0 次 Agent 请求**。
+- **全量门禁与桌面安装包验收**：`npm run format:check`、`npm run lint:arch`（**0 违规、`as any: 0/0`、`CSS !important: 3/25`**）、`npm run build`、`desktop:agent`、全仓单测 **1,786/1,786 通过**（0 失败，1 跳过在 Chromium 14/14 通过）、全量 **65/65 浏览器 E2E** 与 **41/41 `test:exports`** 全部通过；桌面端打包与只读挂载 DMG 实机验签记录见 `docs/evidence/2026-12-02/desktop-0.24.0.json`。
+
+## 2026-12-02 · Design Agent v2 独立评审修复
+
+在 0.23.0 基线工作区、macOS arm64、Node 25.8.0 上验证了本次 12 项修复。6 个相关测试文件共 80 项通过。全仓 `npm test` 共 1,787 项，1,786 项通过，0 项失败。Node 跳过的原生 IndexedDB 用例在 Chromium 158.0.8127.89 单独通过全部 14 个断言。`format`、`format:check`、`lint:arch`、`build`、`desktop:agent` 均成功。架构门禁报告 0 违规，显式 any 断言计数 0/0。
+
+- 生产预览中从设计助手选择 Codex CLI。通过受控子进程调用真实画布截图桥接，MCP 工具结果包含可解码的 PNG。提前结束后，编辑器显示尚未完成的「商品详情」和空画板。另一次从「3方案并排探索」提交设计后，画布包含甲、乙、丙三个方向。
+- 本机 HTTP 集成用例覆盖无关监听器、运行中切换服务、MCP 令牌与截图回传归属、完工提示、草稿、范围提案及文档事务。素材用例实测 8 槽位并发峰值 4，同一轮的后续请求排除已有图片。云端请求使用测试响应。
+- 本机核对 Codex CLI 0.171.0 与 OpenCode 1.19.6 的参数和 stdin 路径。四类 CLI 的标准输入、权限环境及退出清理使用子进程夹具验收。全宽单行 CTA 经浏览器测量、保存重开及 React 导出检查。完整三屏课题与桌面发布按原任务清单继续。
+
+[HTTP 与受管 CLI 的回归用例](../tests/harness-review-integration.test.ts) · [工作区协议](specs/AGENT-PROVIDER-AND-CANVAS-CHAT.md) · [课题进度](initiatives/2026-12-02-design-agent-delivery-v2/TASKS.md)
+
+## 2026-12-02 · Design Agent v2 Track 5 工作区集成
+
+macOS arm64 上使用生产 Web 构建与 Electron 本机协议验证了无 Key 的 CLI 双屏绘制、单步撤销、保存重开、搜索凭据增删与视觉质检返工。CLI、搜索及视觉服务使用受控响应，画布编译、截图、HTTP、MCP、SSE 与存储使用实际实现。[门禁、环境和逐项结果](evidence/2026-12-02/agent-wave2-integration/REPORT.md)
+
 ## 2026-12-02 · 0.23.0 Forma AI Design Agent Harness 与真实渐进式画布生成验收
 
 2026-12-02，Forma **`0.23.0`**（在 `0.22.0` 基线上演进），macOS Apple Silicon（`arm64`）、Node `25.8.0`、Electron `45.4.1`、Playwright Chromium（生产 `vite preview`，`1460×960` 2× Retina 实拍）。以课题 [2026-12-02-design-agent-harness](initiatives/2026-12-02-design-agent-harness/PRD.md) 完成 4 路并行 Codex CLI 零冲突实施、主控集成与 2 轮独立只读 Codex CLI Code Review 务实收口（Round 1 修复 9 项真实 P1 缺陷含 Electron 协议放行与 `X-Forma-Bridge-Token` 透传、Round 2 复验清零并记录 ADR-04；2× Retina 实拍复核后即时修复施工 HUD 避让 `ArtboardLabel` 与左栏顶栏挤压 2 项视觉细节）。[Design Agent Harness 实测报告与 2× Retina 实拍](evidence/2026-12-02/agent-harness/REPORT.md) · [AI 生成 V2 规格](specs/AGENT-GENERATION-V2.md#六design-agent-harness-架构升级v0230已实施并验收) · [协议文档](AGENT-PROTOCOL.md) · [架构增量](ARCHITECTURE.md)

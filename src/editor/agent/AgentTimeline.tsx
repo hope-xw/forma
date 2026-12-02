@@ -7,6 +7,8 @@ import {
   Loader2,
   Minimize2,
   Wrench,
+  ShieldCheck,
+  Globe,
 } from "lucide-react";
 import type { HarnessTimelineItem } from "../../agent/harness/types";
 
@@ -20,6 +22,8 @@ export interface AgentTimelineProps {
 }
 
 const icons = {
+  qa: ShieldCheck,
+  search: Globe,
   tool: Wrench,
   canvas: Layers,
   skill: BookOpen,
@@ -77,6 +81,7 @@ export function AgentTimeline({
                 key={item.id}
                 className="harness-step"
                 data-status={item.status}
+                data-kind={item.kind}
               >
                 <Icon size={13} aria-hidden="true" />
                 <div>
@@ -102,11 +107,23 @@ export function AgentTimeline({
                       item.status === "running" ? "agent-spin" : undefined
                     }
                   />
-                  {statusLabels[item.status]}
+                  {item.kind === "qa"
+                    ? [
+                        item.score !== undefined &&
+                          item.score.toFixed(1) + "分",
+                        item.qaSkipped
+                          ? "已跳过"
+                          : item.status === "ok"
+                            ? "通过"
+                            : "需修复",
+                      ]
+                        .filter(Boolean)
+                        .join(" · ")
+                    : statusLabels[item.status]}
                   {item.durationMs !== undefined && (
                     <small>
                       {item.durationMs < 1000
-                        ? item.durationMs + "ms"
+                        ? Math.round(item.durationMs) + "ms"
                         : (item.durationMs / 1000).toFixed(1) + "s"}
                     </small>
                   )}

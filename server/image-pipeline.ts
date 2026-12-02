@@ -1,9 +1,6 @@
+import { pinnedAssetRequest, readLimited } from "../src/agent/media-assets";
+import { sanitizeSvgMarkup } from "../src/agent/iconify-client";
 import { createHash, randomUUID } from "node:crypto";
-import { lookup } from "node:dns/promises";
-import { request as httpRequest } from "node:http";
-import { request as httpsRequest } from "node:https";
-import { isIP } from "node:net";
-import { Readable } from "node:stream";
 import { setTimeout as delay } from "node:timers/promises";
 import { crc32, deflateSync, inflateSync } from "node:zlib";
 import { z } from "zod";
@@ -22,6 +19,7 @@ import { inspectImageBytes } from "../src/infrastructure/design-import/image";
 import {
   ImageConfigStore,
   type ResolvedImageProviderProfile,
+  type ReusableChatProfile,
 } from "./image-config-store";
 
 export type ImageProviderProfile = Pick<
@@ -31,14 +29,23 @@ export type ImageProviderProfile = Pick<
 export interface ImagePipelineOptions {
   profile?: ImageProviderProfile | null;
   store?: ImageConfigStore;
+  chatProfiles?: ReusableChatProfile[];
   fetchImpl?: typeof fetch;
   signal?: AbortSignal;
 }
 const unconfigured =
   "未配置图像生成插件，请在模型与生图设置中连接生图服务；仍可使用内置 44 张摄影目录与本地导入";
-function resolveProfile(id: string | undefined, options: ImagePipelineOptions) {
+function resolveProfile(
+  id: string | undefined,
+  options: ImagePipelineOptions,
+  preferVector?: boolean,
+) {
   return options.profile === undefined
-    ? (options.store ?? new ImageConfigStore()).getResolvedProfile(id)
+    ? (options.store ?? new ImageConfigStore()).resolveEffectiveProfile({
+        profileId: id,
+        preferVector,
+        chatProfiles: options.chatProfiles,
+      })
     : options.profile;
 }
 function checkedAsset(bytes: Buffer, name: string) {
@@ -69,78 +76,6 @@ function decodeBase64(encoded: string) {
     throw Error("图片 Base64 无效");
   return bytes;
 }
-// Connect to the checked address itself, preserving TLS identity and the HTTP Host.
-// DNS cannot rebind between validation and connection. No automatic redirect handling.
-async function pinnedRequest(url: URL, init: RequestInit) {
-  const hostname = url.hostname.replace(/^\[|\]$/g, "");
-  let address = hostname;
-  if (hostname === "localhost") address = "127.0.0.1";
-  else if (!isIP(hostname)) {
-    const records = await lookup(hostname, { all: true });
-    for (const record of records)
-      validateImageEndpoint(
-        "https://" +
-          (record.family === 6 ? "[" + record.address + "]" : record.address),
-        "openai-image",
-      );
-    address = records[0].address;
-  }
-  const request = new Request(url, init);
-  const body = request.body
-    ? Buffer.from(await request.arrayBuffer())
-    : undefined;
-  return new Promise<Response>((resolve, reject) => {
-    const send = url.protocol === "https:" ? httpsRequest : httpRequest;
-    const req = send(
-      {
-        hostname: address,
-        servername: isIP(hostname) ? undefined : hostname,
-        port: url.port || undefined,
-        path: url.pathname + url.search,
-        method: request.method,
-        headers: { ...Object.fromEntries(request.headers), host: url.host },
-        signal: request.signal,
-        agent: false,
-      },
-      (res) => {
-        const status = res.statusCode ?? 502;
-        if (status < 200 || status >= 300 || [204, 205].includes(status)) {
-          res.destroy();
-          resolve(new Response(null, { status }));
-        } else {
-          resolve(
-            new Response(Readable.toWeb(res) as ReadableStream<Uint8Array>, {
-              status,
-            }),
-          );
-        }
-      },
-    );
-    req.on("error", reject);
-    req.end(body);
-  });
-}
-async function readLimited(response: Response, limit: number) {
-  const reader = response.body?.getReader();
-  if (!reader) throw Error("图像服务返回空数据");
-  let size = 0;
-  const chunks: Uint8Array[] = [];
-  try {
-    for (;;) {
-      const { done, value } = await reader.read();
-      if (done) break;
-      size += value.length;
-      if (size > limit) {
-        await reader.cancel();
-        throw Error("图像响应超过大小限制");
-      }
-      chunks.push(value);
-    }
-  } finally {
-    reader.releaseLock();
-  }
-  return Buffer.concat(chunks, size);
-}
 function transport(p: ImageProviderProfile, options: ImagePipelineOptions) {
   const endpoint = (raw: string) => {
     const url = validateImageEndpoint(raw, p.providerId);
@@ -157,15 +92,18 @@ function transport(p: ImageProviderProfile, options: ImagePipelineOptions) {
     : timeout;
   const auth: Record<string, string> = !p.apiKey
     ? {}
-    : p.providerId === "bfl-flux"
-      ? { "x-key": p.apiKey }
-      : { authorization: "Bearer " + p.apiKey };
+    : p.providerId === "gemini-image"
+      ? { "x-goog-api-key": p.apiKey }
+      : p.providerId === "bfl-flux"
+        ? { "x-key": p.apiKey }
+        : { authorization: "Bearer " + p.apiKey };
   async function read(url: URL, init: RequestInit, limit: number) {
     signal.throwIfAborted();
     const opts = { ...init, redirect: "error" as const, signal };
-    const res = options.fetchImpl
-      ? await options.fetchImpl(url.href, opts)
-      : await pinnedRequest(url, opts);
+    const res =
+      options.fetchImpl && options.fetchImpl !== globalThis.fetch
+        ? await options.fetchImpl(url.href, opts)
+        : await pinnedAssetRequest(url, opts, p.providerId);
     if (!res.ok || res.redirected) {
       await res.body?.cancel();
       throw Error("图像服务 HTTP " + res.status);
@@ -220,9 +158,10 @@ export async function testImageProviderConnection(
   };
   let response: Response;
   try {
-    response = options.fetchImpl
-      ? await options.fetchImpl(url.href, init)
-      : await pinnedRequest(url, init);
+    response =
+      options.fetchImpl && options.fetchImpl !== globalThis.fetch
+        ? await options.fetchImpl(url.href, init)
+        : await pinnedAssetRequest(url, init, p.providerId);
     await response.body?.cancel();
   } catch {
     throw Error("图像服务连接失败或超时");
@@ -394,6 +333,156 @@ async function bfl(
   });
   return t.download(sample);
 }
+async function gemini(
+  t: Transport,
+  model: string,
+  input: ImageGenerationInput,
+) {
+  const route = "models/" + encodeURIComponent(model);
+  if (model.startsWith("imagen-")) {
+    const payload = await t.json(t.path(route + ":predict"), {
+      instances: [{ prompt: input.prompt }],
+      parameters: { sampleCount: 1, aspectRatio: input.aspectRatio ?? "1:1" },
+    });
+    const { predictions } = z
+      .object({
+        predictions: z
+          .array(z.object({ bytesBase64Encoded: z.string() }))
+          .min(1),
+      })
+      .parse(payload);
+    return decodeBase64(predictions[0].bytesBase64Encoded);
+  }
+  if (!model.startsWith("gemini-")) throw Error("不支持此 Gemini 生图模型");
+  const payload = await t.json(t.path(route + ":generateContent"), {
+    contents: [{ parts: [{ text: input.prompt }] }],
+    generationConfig: { responseModalities: ["IMAGE"] },
+  });
+  const part = z.object({
+    inlineData: z
+      .object({
+        data: z.string(),
+        mimeType: z.enum(["image/png", "image/jpeg", "image/webp"]).optional(),
+      })
+      .optional(),
+  });
+  const { candidates } = z
+    .object({
+      candidates: z
+        .array(z.object({ content: z.object({ parts: z.array(part) }) }))
+        .min(1),
+    })
+    .parse(payload);
+  const image = candidates[0].content.parts.find(
+    (p) => p.inlineData,
+  )?.inlineData;
+  if (!image) throw Error("Gemini 未返回图片");
+  const bytes = decodeBase64(image.data);
+  const { mime } = inspectImageBytes(bytes);
+  if (
+    !["png", "jpeg", "webp"].includes(mime) ||
+    (image.mimeType && image.mimeType !== "image/" + mime)
+  )
+    throw Error("Gemini 图片格式无效");
+  return bytes;
+}
+
+async function wanx(t: Transport, model: string, input: ImageGenerationInput) {
+  const payload = await t.json(
+    t.path("services/aigc/multimodal-generation/generation"),
+    {
+      model,
+      input: {
+        messages: [{ role: "user", content: [{ text: input.prompt }] }],
+      },
+      parameters: { size: input.width + "*" + input.height, watermark: false },
+    },
+  );
+  const part = z.object({
+    image: z.string().optional(),
+    url: z.string().optional(),
+    b64_json: z.string().optional(),
+  });
+  const { output } = z
+    .object({
+      output: z.object({
+        choices: z
+          .array(z.object({ message: z.object({ content: z.array(part) }) }))
+          .optional(),
+        results: z.array(part).optional(),
+      }),
+    })
+    .parse(payload);
+  const items = [
+    ...(output.choices?.[0]?.message.content ?? []),
+    ...(output.results ?? []),
+  ];
+  for (const item of items) {
+    if (item.b64_json) return decodeBase64(item.b64_json);
+    if (item.url) return t.download(item.url);
+    if (item.image) {
+      if (
+        /^[a-z][a-z0-9+.-]*:/i.test(item.image) &&
+        !item.image.startsWith("data:")
+      )
+        return t.download(item.image);
+      return decodeBase64(
+        item.image.replace(/^data:image\/(?:png|jpeg|webp);base64,/, ""),
+      );
+    }
+  }
+  throw Error("通义万相未返回图片");
+}
+
+const vectorInput = imageGenerationInputSchema
+  .pick({ prompt: true, profileId: true })
+  .extend({
+    style: z.string().trim().min(1).max(120).default("vector_illustration"),
+  });
+export async function generateVectorSvg(
+  input: unknown,
+  options: ImagePipelineOptions = {},
+) {
+  const req = vectorInput.parse(input);
+  const p = resolveProfile(req.profileId, options, true);
+  if (p?.providerId !== "recraft-vector")
+    throw Error("未配置 Recraft 矢量服务");
+  const t = transport(p, options);
+  const { prompt, style } = req;
+  let payload: unknown;
+  try {
+    payload = await t.json(t.path("vectors/generate"), { prompt, style });
+  } catch (error) {
+    if (!(
+      error instanceof Error && /^图像服务 HTTP (404|405)$/.test(error.message)
+    ))
+      throw error;
+    payload = await t.json(t.path("images/generations"), {
+      prompt,
+      style,
+      model: p.model,
+      response_format: "b64_json",
+    });
+  }
+  const item = z.object({
+    svg: z.string().optional(),
+    b64_json: z.string().optional(),
+    url: z.string().optional(),
+  });
+  const [result] = z.object({ data: z.array(item).min(1) }).parse(payload).data;
+  const svg =
+    result.svg ??
+    (result.b64_json
+      ? decodeBase64(result.b64_json)
+      : await t.download(z.string().parse(result.url))
+    ).toString("utf8");
+  return {
+    svg: sanitizeSvgMarkup(svg),
+    providerId: p.providerId,
+    model: p.model,
+  };
+}
+
 async function plugin(
   input: ImageGenerationInput,
   p: ImageProviderProfile,
@@ -407,7 +496,12 @@ async function plugin(
   const dims = { ...input, width, height };
   let model = p.model,
     bytes: Buffer;
-  if (p.providerId === "comfyui-local") bytes = await comfy(t, p, dims, edit);
+  if (p.providerId === "recraft-vector") throw Error("请使用矢量素材生成入口");
+  if (p.providerId === "gemini-image") bytes = await gemini(t, model, dims);
+  else if (p.providerId === "dashscope-wanx")
+    bytes = await wanx(t, model, dims);
+  else if (p.providerId === "comfyui-local")
+    bytes = await comfy(t, p, dims, edit);
   else if (p.providerId === "bfl-flux") {
     if (edit) model = "flux-kontext-pro";
     bytes = await bfl(t, model, dims, edit);
@@ -485,7 +579,7 @@ export async function generateImageAsset(
   options: ImagePipelineOptions = {},
 ) {
   const req = imageGenerationInputSchema.parse(input);
-  const p = resolveProfile(req.profileId, options);
+  const p = resolveProfile(req.profileId, options, false);
   if (!p) throw Error(unconfigured);
   return runPlugin(req, p, options);
 }

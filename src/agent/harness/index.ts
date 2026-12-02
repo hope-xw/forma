@@ -9,6 +9,8 @@ import {
   assessDesignTaskComplexity,
   selectRoutedModel,
 } from "../model-routing";
+import { runDeterministicArtboardQa } from "../qa/deterministic-qa";
+import { createAiSdkAdapter } from "./ai-sdk-model";
 import { runHarnessAgentLoop } from "./agent-loop";
 import { emptyArtboards, HarnessCanvasToolExecutor } from "./canvas-tools";
 import { buildHarnessSystemPrompt } from "./context-manager";
@@ -62,10 +64,10 @@ export async function runHarnessDesignChat(
   options.signal.throwIfAborted();
   const ctx = { ...rawContext, document: parseDocument(rawContext.document) };
   const { model, capabilities, routeInfo } = resolveHarnessRoute(ctx, options);
-  const adapter = createModelAdapter(
-    { ...options.adapterConfig, model, capabilities },
-    options.fetchImpl,
-  );
+  const adapterConfig = { ...options.adapterConfig, model, capabilities };
+  const adapter = (
+    options.useAiSdk === false ? createModelAdapter : createAiSdkAdapter
+  )(adapterConfig, options.fetchImpl);
   const runStructuredFallback = async (): Promise<HarnessChatResult> => {
     const legacy = await runDesignChat(ctx, {
       adapterConfig: { ...options.adapterConfig, model, capabilities },
@@ -101,7 +103,14 @@ export async function runHarnessDesignChat(
     !hasSelection && !ctx.confirmedScope && options.enableScopePlan !== false;
   const executor = new HarnessCanvasToolExecutor(
     ctx,
-    { ...options, bridge, capabilities, enableScopePlan },
+    {
+      ...options,
+      adapterConfig,
+      bridge,
+      capabilities,
+      enableScopePlan,
+      deterministicQa: options.deterministicQa ?? runDeterministicArtboardQa,
+    },
     skills,
   );
   const prompt = buildHarnessSystemPrompt({
@@ -114,7 +123,15 @@ export async function runHarnessDesignChat(
     emptyArtboards: emptyArtboards(ctx.document),
   });
   const messages: AdapterMessage[] = [
-    { role: "system", text: prompt.fullPrompt },
+    {
+      role: "system",
+      text: [
+        prompt.fullPrompt,
+        "For a request for two or more screens, call set_design_plan FIRST. Use each screen key as create_artboard refId. Build and finish every screen, including details and overlays, and connect the intended flows with wire_prototype before summarizing.",
+        "Prefer resolve_icon (style color-badge for colorful King Kong / festival icons) and resolve_visual_asset with precise Chinese or English subjects. Use returned assets instead of guessing URLs.",
+        "finish_artboard runs L1 deterministic QA and, when available, independent L2 screenshot review. Immediately fix returned P0 issues with targeted append_html_section(..., replaceNodeId), resolve_visual_asset, or mutate_nodes, then finish again.",
+      ].join("\n"),
+    },
     ...(ctx.history ?? []).filter((t) => t.text.trim()),
     {
       role: "user",
@@ -157,9 +174,20 @@ export async function runHarnessDesignChat(
       messages,
       capabilities,
       signal: options.signal,
-      maxSteps:
-        options.maxSteps ??
-        (hasSelection ? 8 : ctx.explorationCount === 3 ? 20 : 16),
+      evaluateCompletionGate: (response) => {
+        if (
+          response?.finishReason === "[DONE]" ||
+          (options.useAiSdk === false && !response?.finishReason)
+        )
+          executor.acknowledgeLegacySectionEdit();
+        return executor.evaluateCompletionGate();
+      },
+      getMaxSteps: () =>
+        executor.planManager.computeDynamicStepBudget({
+          hasSelection,
+          explorationCount: ctx.explorationCount,
+          baseMaxSteps: options.maxSteps,
+        }),
       idleTimeoutMs: options.idleTimeoutMs,
       sessionSummary: ctx.sessionSummary,
       forceCompact: ctx.forceCompact,
@@ -180,6 +208,8 @@ export async function runHarnessDesignChat(
   const htmlDraft =
     !bridge || !directApplied ? executor.latestLegacyHtmlDraft : undefined;
   const scope = executor.latestScopeProposal;
+  const completedProposal =
+    result.stoppedReason === "completed" && !directApplied;
   return {
     ...result,
     mode: scope
@@ -193,11 +223,11 @@ export async function runHarnessDesignChat(
           : (proposal?.mode ?? "answer"),
     reply:
       scope?.reply ??
-      ((!directApplied && (htmlDraft?.reply || proposal?.reply)) ||
+      ((completedProposal && (htmlDraft?.reply || proposal?.reply)) ||
         result.reply),
     summary:
       scope?.scopeProposal.summary ??
-      ((!directApplied && (htmlDraft?.summary || proposal?.summary)) ||
+      ((completedProposal && (htmlDraft?.summary || proposal?.summary)) ||
         result.summary),
     directApplied,
     createdRootIds: executor.createdRootIds.length
@@ -205,6 +235,8 @@ export async function runHarnessDesignChat(
       : (proposal?.createdRootIds ?? []),
     stats: directApplied ? executor.stats : (proposal?.stats ?? executor.stats),
     nodeLedger: executor.nodeLedger,
+    designPlan: executor.planManager.plan,
+    qaReports: executor.qaReports,
     toolTrace: executor.toolTrace,
     activatedSkills: [...skills.activatedSkills],
     scopeProposal: scope?.scopeProposal,

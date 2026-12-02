@@ -1,0 +1,69 @@
+import type { DesignTaskPlan } from "../../agent/harness/types";
+
+const screenIcons = {
+  pending: "○",
+  in_progress: "●",
+  qa_failed: "!",
+  done: "✓",
+  review: "!",
+};
+const screenStates = {
+  pending: "待开始",
+  in_progress: "绘制中",
+  qa_failed: "返工中",
+  done: "已完成",
+  review: "待复核",
+};
+
+export function DesignPlanBar({
+  plan,
+  onFocusNode,
+}: {
+  plan: DesignTaskPlan;
+  onFocusNode?(id: string): void;
+}) {
+  if (!plan.screens.length) return null;
+  const completed = plan.screens.filter(
+    (screen) => screen.status === "done" && screen.qaPass !== false,
+  ).length;
+  return (
+    <details className="harness-plan" open>
+      <summary>
+        多页计划 {completed}/{plan.screens.length}
+      </summary>
+      <div>
+        {plan.screens.map((screen) => {
+          const id = screen.artboardId;
+          const status =
+            screen.status === "done" && screen.qaPass === false
+              ? "review"
+              : screen.status;
+          return (
+            <button
+              key={screen.key}
+              type="button"
+              disabled={!id || !onFocusNode}
+              data-status={status}
+              aria-label={screen.title + " · " + screenStates[status]}
+              data-tip={screen.title}
+              data-tip-desc={id ? "定位画板" : "等待创建画板"}
+              data-tip-side="bottom"
+              onClick={() => {
+                if (id) onFocusNode?.(id);
+              }}
+            >
+              <span aria-hidden="true">{screenIcons[status]}</span>{" "}
+              {screen.title}
+              {screen.qaScore !== undefined && (
+                <small>{screen.qaScore.toFixed(1)}分</small>
+              )}
+              {(status === "qa_failed" || status === "review") && (
+                <small>{screenStates[status]}</small>
+              )}
+            </button>
+          );
+        })}
+      </div>
+    </details>
+  );
+}

@@ -23,6 +23,8 @@ import type { Transaction } from "../agent/provider";
 import type { RouteTier, RoutingPreference } from "../agent/model-routing";
 import type { PartialDesignSnapshot } from "../agent/streaming-parser";
 import type {
+  HarnessEngineMode,
+  ManagedCliId,
   HarnessBridgeSubmission,
   HarnessChatResult,
   HarnessNodeLedgerEntry,
@@ -277,6 +279,11 @@ export interface AgentHistoryTurn {
 
 export interface AgentChatRequest {
   harnessMode?: boolean;
+  engineMode?: HarnessEngineMode;
+  managedCli?: ManagedCliId;
+  webSearchEnabled?: boolean;
+  allowNetworkMedia?: boolean;
+  criticModel?: string;
   bridgeRunId?: string;
   supportsClientBridge?: boolean;
   sessionId?: string;
@@ -882,7 +889,59 @@ export interface MaskedImageProviderProfileView {
   updatedAt?: string;
 }
 
+export type DetectedManagedCliPublic = Omit<
+  import("../../server/managed-harness").DetectedManagedCli,
+  "executablePath"
+>;
+export type SearchProviderId =
+  import("../../server/search-providers").SearchProviderId;
+export type SearchProvidersStatusResponse = ReturnType<
+  import("../../server/search-providers").SearchConfigStore["getStatus"]
+>;
+export interface SearchProviderPatch {
+  enabled?: boolean;
+  activeProvider?: SearchProviderId;
+  provider?: { id: SearchProviderId; apiKey?: string; baseUrl?: string };
+}
+export function fetchManagedCliStatus(signal?: AbortSignal) {
+  return requestAgentJson<{ clis: DetectedManagedCliPublic[] }>(
+    "cli/status",
+    "GET",
+    signal,
+  );
+}
+export function fetchSearchProviders(signal?: AbortSignal) {
+  return requestAgentJson<SearchProvidersStatusResponse>(
+    "search-providers",
+    "GET",
+    signal,
+  );
+}
+export function updateSearchProviders(
+  patch: SearchProviderPatch,
+  signal?: AbortSignal,
+) {
+  return requestAgentJson<SearchProvidersStatusResponse>(
+    "search-providers",
+    "PATCH",
+    signal,
+    patch,
+  );
+}
+export function deleteSearchProvider(
+  id: SearchProviderId,
+  signal?: AbortSignal,
+) {
+  return requestAgentJson<SearchProvidersStatusResponse>(
+    "search-providers/" + encodeURIComponent(id),
+    "DELETE",
+    signal,
+  );
+}
+
 export interface ImageProvidersStatusResponse {
+  autoReuseChatKey: boolean;
+  reusableChatImageProviders: ImageProviderId[];
   configured: boolean;
   activeProfileId: string | null;
   activeProfile: MaskedImageProviderProfileView | null;
@@ -934,12 +993,17 @@ function normalizeImageProfile(
   };
 }
 
-function normalizeImageProvidersStatus(raw: {
+interface RawImageStatus {
+  autoReuseChatKey?: boolean;
+  reusableChatImageProviders?: ImageProviderId[];
   configured?: boolean;
   activeProfileId?: string | null;
   activeProfile?: RawImageProfile | null;
   profiles?: RawImageProfile[];
-}): ImageProvidersStatusResponse {
+}
+function normalizeImageProvidersStatus(
+  raw: RawImageStatus,
+): ImageProvidersStatusResponse {
   const profiles = Array.isArray(raw.profiles)
     ? raw.profiles.map(normalizeImageProfile)
     : [];
@@ -950,6 +1014,8 @@ function normalizeImageProvidersStatus(raw: {
   syncConfiguredImageHint(configured);
   return {
     configured,
+    autoReuseChatKey: raw.autoReuseChatKey ?? false,
+    reusableChatImageProviders: raw.reusableChatImageProviders ?? [],
     activeProfileId: raw.activeProfileId ?? activeProfile?.id ?? null,
     activeProfile,
     profiles,
@@ -959,12 +1025,24 @@ function normalizeImageProvidersStatus(raw: {
 export async function fetchImageProviders(
   signal?: AbortSignal,
 ): Promise<ImageProvidersStatusResponse> {
-  const raw = await requestAgentJson<{
-    configured?: boolean;
-    activeProfileId?: string | null;
-    activeProfile?: RawImageProfile | null;
-    profiles?: RawImageProfile[];
-  }>("image-providers", "GET", signal);
+  const raw = await requestAgentJson<RawImageStatus>(
+    "image-providers",
+    "GET",
+    signal,
+  );
+  return normalizeImageProvidersStatus(raw);
+}
+
+export async function updateImageReuseSetting(
+  autoReuseChatKey: boolean,
+  signal?: AbortSignal,
+) {
+  const raw = await requestAgentJson<RawImageStatus>(
+    "image-providers",
+    "PATCH",
+    signal,
+    { autoReuseChatKey },
+  );
   return normalizeImageProvidersStatus(raw);
 }
 
@@ -972,19 +1050,19 @@ export async function saveImageProvider(
   input: SaveImageProviderPayload,
   signal?: AbortSignal,
 ): Promise<ImageProvidersStatusResponse> {
-  const raw = await requestAgentJson<{
-    configured?: boolean;
-    activeProfileId?: string | null;
-    activeProfile?: RawImageProfile | null;
-    profiles?: RawImageProfile[];
-  }>("image-providers", "POST", signal, {
-    providerId: input.providerId,
-    ...(input.label?.trim() ? { name: input.label.trim() } : {}),
-    baseUrl: input.baseUrl,
-    model: input.model,
-    apiKey: input.apiKey ?? "",
-    ...(input.cutoutUrl?.trim() ? { cutoutUrl: input.cutoutUrl.trim() } : {}),
-  });
+  const raw = await requestAgentJson<RawImageStatus>(
+    "image-providers",
+    "POST",
+    signal,
+    {
+      providerId: input.providerId,
+      ...(input.label?.trim() ? { name: input.label.trim() } : {}),
+      baseUrl: input.baseUrl,
+      model: input.model,
+      apiKey: input.apiKey ?? "",
+      ...(input.cutoutUrl?.trim() ? { cutoutUrl: input.cutoutUrl.trim() } : {}),
+    },
+  );
   return normalizeImageProvidersStatus(raw);
 }
 
@@ -992,12 +1070,12 @@ export async function activateImageProvider(
   id: string,
   signal?: AbortSignal,
 ): Promise<ImageProvidersStatusResponse> {
-  const raw = await requestAgentJson<{
-    configured?: boolean;
-    activeProfileId?: string | null;
-    activeProfile?: RawImageProfile | null;
-    profiles?: RawImageProfile[];
-  }>(`image-providers/${encodeURIComponent(id)}/activate`, "POST", signal, {});
+  const raw = await requestAgentJson<RawImageStatus>(
+    `image-providers/${encodeURIComponent(id)}/activate`,
+    "POST",
+    signal,
+    {},
+  );
   return normalizeImageProvidersStatus(raw);
 }
 
@@ -1014,12 +1092,11 @@ export async function deleteImageProvider(
   id: string,
   signal?: AbortSignal,
 ): Promise<ImageProvidersStatusResponse> {
-  const raw = await requestAgentJson<{
-    configured?: boolean;
-    activeProfileId?: string | null;
-    activeProfile?: RawImageProfile | null;
-    profiles?: RawImageProfile[];
-  }>(`image-providers/${encodeURIComponent(id)}`, "DELETE", signal);
+  const raw = await requestAgentJson<RawImageStatus>(
+    `image-providers/${encodeURIComponent(id)}`,
+    "DELETE",
+    signal,
+  );
   return normalizeImageProvidersStatus(raw);
 }
 
@@ -1143,6 +1220,10 @@ interface HarnessChatCallbacks {
 }
 
 const harnessEvents = {
+  warning: true,
+  plan_updated: true,
+  qa_result: true,
+  web_search_result: true,
   harness_init: true,
   thought_delta: true,
   text_delta: true,

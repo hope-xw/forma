@@ -1054,6 +1054,7 @@ function typography(cs: CSSStyleDeclaration): Partial<NodeStyle> {
   const maxLines = numeric(cs.getPropertyValue("-webkit-line-clamp"));
   return {
     color: ink?.hex ?? "#000000",
+    ...(cs.whiteSpace === "nowrap" ? { textWrap: "nowrap" } : {}),
     colorOpacity: ink?.opacity ?? 1,
     fontSize: size,
     fontFamily: (cs.fontFamily || "sans-serif").slice(0, 200),
@@ -1274,17 +1275,20 @@ function gridColumns(value: string) {
   };
 }
 type Child = { node: Node; box: Box; absolute: boolean };
-function frameLayout(
-  cs: CSSStyleDeclaration,
-  children: Child[],
-  box: Box,
-): Partial<NodeStyle> {
-  const insets = {
+function cssInsets(cs: CSSStyleDeclaration) {
+  return {
     top: pixel(cs.paddingTop),
     right: pixel(cs.paddingRight),
     bottom: pixel(cs.paddingBottom),
     left: pixel(cs.paddingLeft),
   };
+}
+function frameLayout(
+  cs: CSSStyleDeclaration,
+  children: Child[],
+  box: Box,
+): Partial<NodeStyle> {
+  const insets = cssInsets(cs);
   const s: Partial<NodeStyle> = {
     insets,
     padding: insets.top,
@@ -1622,6 +1626,16 @@ function defaultPlacement(doc: DesignDocument): Point {
     : { x: Math.round(right + 80), y: Math.round(top) };
 }
 
+function innerWidth(p: NodeStyle) {
+  return (
+    p.width -
+    (p.insets?.left ?? p.padding) -
+    (p.insets?.right ?? p.padding) -
+    (p.strokeSides?.left ?? p.strokeWidth ?? 0) -
+    (p.strokeSides?.right ?? p.strokeWidth ?? 0)
+  );
+}
+
 function sizing(
   node: DesignNode,
   parent: DesignNode,
@@ -1630,26 +1644,20 @@ function sizing(
 ) {
   const s = node.style,
     p = parent.style;
-  if (s.absolutePosition) return;
-  if (textHug) s.widthMode = "hug";
-  if (p.layout === "free") return;
-  const i = p.insets;
-  const border = (edge: "left" | "right" | "top" | "bottom") =>
-    p.strokeSides?.[edge] ?? p.strokeWidth ?? 0;
-  const innerWidth =
-    p.width -
-    (i?.left ?? p.padding) -
-    (i?.right ?? p.padding) -
-    border("left") -
-    border("right");
+  const grow = numeric(cs.flexGrow) > 0;
+  const fullWidth = Math.abs(s.width - innerWidth(p)) < 0.65;
+  const wantsHug =
+    (textHug || (s.textWrap === "nowrap" && !fullWidth && !grow)) &&
+    (node.type === "text" || node.type === "button");
+  if (wantsHug) s.widthMode = "hug";
+  if (s.absolutePosition || p.layout === "free") return;
   const innerHeight =
     p.height -
-    (i?.top ?? p.padding) -
-    (i?.bottom ?? p.padding) -
-    border("top") -
-    border("bottom");
-  const grow = numeric(cs.flexGrow) > 0;
-  if ((grow && p.layout === "row") || Math.abs(s.width - innerWidth) < 0.65)
+    (p.insets?.top ?? p.padding) -
+    (p.insets?.bottom ?? p.padding) -
+    (p.strokeSides?.top ?? p.strokeWidth ?? 0) -
+    (p.strokeSides?.bottom ?? p.strokeWidth ?? 0);
+  if ((grow && p.layout === "row") || (!wantsHug && fullWidth))
     s.widthMode = "fill";
   if (
     (grow && p.layout === "column") ||
@@ -2235,8 +2243,7 @@ export function compileRenderedDomToForma(
     );
     const button =
       textOnly &&
-      (el.localName === "button" || el.getAttribute("role") === "button") &&
-      hasPaint;
+      (el.localName === "button" || el.getAttribute("role") === "button");
     const zeroInsets = ![
       cs.paddingTop,
       cs.paddingRight,
@@ -2297,10 +2304,11 @@ export function compileRenderedDomToForma(
                   el.hasAttribute("data-forma-bind-text"))
               ? "text"
               : "frame";
-    const range = type === "text" ? textBounds(el, box) : undefined;
+    const range =
+      type === "text" || type === "button" ? textBounds(el, box) : undefined;
     const inline = cs.display === "inline" || cs.display === "contents";
     const measured =
-      range && inline && range.lines === 1
+      type === "text" && range && inline && range.lines === 1
         ? {
             left: range.box.left,
             top: range.box.top,
@@ -2322,15 +2330,21 @@ export function compileRenderedDomToForma(
     attachWiring(el, node);
     Object.assign(node.style, paint);
     if (parent && absolute) node.style.absolutePosition = true;
-    if (parent)
-      sizing(
-        node,
-        parent,
-        cs,
-        !!range &&
-          range.lines === 1 &&
-          Math.abs(measured.width - range.box.width) < 1,
-      );
+    if (range) {
+      assignText(node, text, cs);
+      if (type === "button") node.style.insets = cssInsets(cs);
+    }
+    if (parent) {
+      const textHug =
+        range?.lines === 1 &&
+        (type === "button"
+          ? !numeric(cs.flexGrow) &&
+            Math.abs(measured.width - innerWidth(parent.style)) >= 0.65 &&
+            (cs.whiteSpace === "nowrap" ||
+              Math.abs(innerWidth(node.style) - range.box.width) < 1)
+          : Math.abs(measured.width - range.box.width) < 1);
+      sizing(node, parent, cs, textHug);
+    }
     if (isRoot && options.viewportRanges?.size) {
       node.style.viewportContainer = true;
       node.style.viewportWidth = true;
@@ -2431,9 +2445,19 @@ export function compileRenderedDomToForma(
     }
     attachImage(el, cs, node);
     if (type === "button" || type === "text") {
-      assignText(node, text, cs);
       if (paragraph?.runs.length) node.textRuns = paragraph.runs;
       if (
+        type === "text" &&
+        range?.lines === 1 &&
+        node.style.widthMode === "fixed"
+      ) {
+        const limit =
+          parent && !absolute ? innerWidth(parent.style) : maxLayerDimension;
+        if (node.style.width < limit)
+          node.style.width = Math.min(limit, Math.ceil(node.style.width) + 2);
+      }
+      if (
+        type === "text" &&
         range &&
         !absolute &&
         node.style.heightMode === "fixed" &&
@@ -2465,16 +2489,12 @@ export function compileRenderedDomToForma(
           0,
           maxLayerDimension,
         );
-        run.style.widthMode =
-          textBounds(child.node, box).lines === 1 ? "hug" : "fixed";
-        if (
+        const singleLine = textBounds(child.node, box).lines === 1;
+        if (singleLine || run.style.textWrap === "nowrap")
+          run.style.widthMode = "hug";
+        else if (
           node.style.layout === "column" &&
-          Math.abs(
-            child.box.width -
-              (box.width -
-                (node.style.insets?.left ?? 0) -
-                (node.style.insets?.right ?? 0)),
-          ) < 0.65
+          Math.abs(child.box.width - innerWidth(node.style)) < 0.65
         )
           run.style.widthMode = "fill";
       }
@@ -2484,9 +2504,33 @@ export function compileRenderedDomToForma(
     if (node.style.layout === "row" || node.style.layout === "column") {
       const axis = node.style.layout === "row" ? "width" : "height",
         mode = axis === "width" ? "widthMode" : "heightMode";
-      const flexible = nodes
+      const direct = nodes
         .slice(flowStart)
-        .filter((n) => n.parentId === node.id && n.style[mode] === "fill");
+        .filter((n) => n.parentId === node.id);
+      // getComputedStyle resolves auto to pixels. Typed OM retains the authored
+      // sizing keyword, including when a stylesheet supplies a fixed width.
+      if (
+        parent?.style.layout === "row" &&
+        node.style.layout === "column" &&
+        !absolute &&
+        !numeric(cs.flexGrow) &&
+        direct.length > 0 &&
+        direct.every(
+          (n) =>
+            (n.type === "text" || n.type === "button") &&
+            !n.style.absolutePosition &&
+            n.style.widthMode === "hug",
+        ) &&
+        innerWidth(node.style) <
+          Math.max(...direct.map((n) => n.style.width)) + 1 &&
+        (el.computedStyleMap?.().get("width")?.toString() ??
+          (cs.width || "auto")) === "auto" &&
+        (!cs.flexBasis || cs.flexBasis === "auto") &&
+        (!cs.maxWidth || cs.maxWidth === "none") &&
+        !numeric(cs.minWidth)
+      )
+        node.style.widthMode = "hug";
+      const flexible = direct.filter((n) => n.style[mode] === "fill");
       if (
         flexible.length > 1 &&
         flexible.some(

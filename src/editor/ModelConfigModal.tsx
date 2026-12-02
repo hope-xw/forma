@@ -24,6 +24,14 @@ import {
   detectProvider,
   fetchAgentStatus,
   fetchImageProviders,
+  fetchManagedCliStatus,
+  fetchSearchProviders,
+  updateSearchProviders,
+  deleteSearchProvider,
+  updateImageReuseSetting,
+  type SearchProvidersStatusResponse,
+  type SearchProviderId,
+  type DetectedManagedCliPublic,
   fetchProviders,
   formatCapabilitySourceLabel,
   formatContextWindow,
@@ -55,7 +63,7 @@ export interface ModelConfigModalProps {
   onClose(): void;
   status: AgentStatusResponse | null;
   onStatusChange(status: AgentStatusResponse): void;
-  initialTab?: "connect" | "profiles" | "images";
+  initialTab?: "connect" | "profiles" | "images" | "search";
 }
 
 function ProviderBadge({ id }: { id: string }) {
@@ -855,6 +863,169 @@ function ProfileCard({
   );
 }
 
+function SearchConfigTab({ busy, run }: { busy: boolean; run: RunAction }) {
+  const [status, setStatus] = useState<SearchProvidersStatusResponse | null>(
+    null,
+  );
+  const [clis, setClis] = useState<DetectedManagedCliPublic[] | null>(null);
+  const [id, setId] = useState<SearchProviderId>("tavily");
+  const [key, setKey] = useState("");
+  const [loadError, setLoadError] = useState("");
+  useEffect(() => {
+    const controller = new AbortController();
+    const { signal } = controller;
+    void fetchSearchProviders(signal)
+      .then((next) => {
+        if (signal.aborted) return;
+        setStatus(next);
+        setId(next.activeProvider ?? "tavily");
+      })
+      .catch((err: Error) => {
+        if (!signal.aborted) setLoadError(err.message);
+      });
+    void fetchManagedCliStatus(signal)
+      .then((next) => {
+        if (!signal.aborted) setClis(next.clis);
+      })
+      .catch((err: Error) => {
+        if (!signal.aborted) setLoadError(err.message);
+      });
+    return () => controller.abort();
+  }, []);
+  const current = status?.providers[id];
+  const change = (patch: Parameters<typeof updateSearchProviders>[0]) =>
+    run(async (signal) => {
+      const next = await updateSearchProviders(patch, signal);
+      if (!signal.aborted) {
+        setStatus(next);
+        setKey("");
+      }
+    });
+  return (
+    <div className="agent-config-body harness-config">
+      {loadError && <p role="alert">{loadError}</p>}
+      <fieldset className="agent-step" disabled={busy || !status}>
+        <legend>联网参考</legend>
+        <p>
+          默认关闭。允许服务后，仅开启「联网参考」的对话会发送搜索词或读取参考网页。
+        </p>
+        <label>
+          <input
+            type="checkbox"
+            role="switch"
+            checked={status?.enabled ?? false}
+            onChange={(e) => change({ enabled: e.target.checked })}
+          />
+          允许使用搜索服务
+        </label>
+        <label>
+          搜索供应商
+          <select
+            aria-label="搜索供应商"
+            value={id}
+            onChange={(e) => {
+              const selected = status?.presets.find(
+                (item) => item.id === e.target.value,
+              );
+              if (selected) {
+                setId(selected.id);
+                setKey("");
+              }
+            }}
+          >
+            {status?.presets.map((p) => (
+              <option value={p.id} key={p.id}>
+                {p.name}
+                {p.id === status.activeProvider ? " · 当前" : ""}
+              </option>
+            ))}
+          </select>
+        </label>
+        <label>
+          API Key
+          <input
+            type="password"
+            autoComplete="off"
+            aria-label="搜索 API Key"
+            value={key}
+            placeholder={current?.maskedKey || "输入 API Key"}
+            onChange={(e) => setKey(e.target.value)}
+          />
+        </label>
+        <div className="harness-config-actions">
+          <button
+            type="button"
+            className="agent-btn-primary"
+            disabled={!key.trim()}
+            onClick={() =>
+              change({
+                activeProvider: id,
+                provider: { id, apiKey: key.trim() },
+              })
+            }
+          >
+            保存并使用
+          </button>
+          <button
+            type="button"
+            className="agent-btn-secondary"
+            disabled={!current?.configured || id === status?.activeProvider}
+            onClick={() => change({ activeProvider: id })}
+          >
+            设为当前
+          </button>
+          <button
+            type="button"
+            className="agent-btn-secondary"
+            disabled={!current?.configured}
+            onClick={() =>
+              run(async (signal) => {
+                const next = await deleteSearchProvider(id, signal);
+                if (!signal.aborted) {
+                  setStatus(next);
+                  setKey("");
+                }
+              })
+            }
+          >
+            删除密钥
+          </button>
+        </div>
+      </fieldset>
+      <section aria-label="本机 CLI 代理探测状态">
+        <div className="agent-section-label">
+          <span>本机 CLI 代理探测状态</span>
+          <button
+            type="button"
+            className="icon-btn icon-btn-sm"
+            aria-label="刷新本机 CLI"
+            data-tip="刷新本机 CLI"
+            data-tip-desc="重新检查本机可执行文件"
+            data-tip-side="left"
+            disabled={busy}
+            onClick={() =>
+              run(async (signal) => {
+                const next = await fetchManagedCliStatus(signal);
+                if (!signal.aborted) setClis(next.clis);
+              })
+            }
+          >
+            <RefreshCw size={13} />
+          </button>
+        </div>
+        <ul>
+          {clis?.map((cli) => (
+            <li key={cli.id}>
+              <span>{cli.id === "dsh" ? "DeepSeek dsh" : cli.name}</span>
+              <small>{cli.installed ? "已安装" : "未安装"}</small>
+            </li>
+          ))}
+        </ul>
+      </section>
+    </div>
+  );
+}
+
 export function ModelConfigModal({ open, ...props }: ModelConfigModalProps) {
   return open ? <ModelDialog {...props} /> : null;
 }
@@ -866,7 +1037,7 @@ function ModelDialog({
   initialTab,
 }: Omit<ModelConfigModalProps, "open">) {
   const dialog = useModalDialog(true, onClose);
-  const [tab, setTab] = useState<"connect" | "profiles" | "images">(
+  const [tab, setTab] = useState<"connect" | "profiles" | "images" | "search">(
     initialTab ?? "connect",
   );
   const [providers, setProviders] = useState(FALLBACK_PROVIDERS);
@@ -875,7 +1046,6 @@ function ModelDialog({
   );
   const [imgStatus, setImgStatus] =
     useState<ImageProvidersStatusResponse | null>(null);
-  const imgLoadedRef = useRef(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   const [notice, setNotice] = useState("");
@@ -920,12 +1090,12 @@ function ModelDialog({
   }, []);
 
   useEffect(() => {
-    if (tab !== "images" || imgLoadedRef.current) return;
+    if (tab !== "images") return;
+    setImgStatus(null);
     const controller = new AbortController();
     void fetchImageProviders(controller.signal)
       .then((next) => {
         if (controller.signal.aborted) return;
-        imgLoadedRef.current = true;
         setImgStatus(next);
         syncConfiguredImageHint(next.configured);
       })
@@ -964,7 +1134,6 @@ function ModelDialog({
     next: ImageProvidersStatusResponse,
     statusNotice: string,
   ) => {
-    imgLoadedRef.current = true;
     setImgStatus(next);
     syncConfiguredImageHint(next.configured);
     setNotice(statusNotice);
@@ -996,19 +1165,23 @@ function ModelDialog({
             role="tablist"
             aria-label="模型配置视图"
           >
-            {(["connect", "profiles", "images"] as const).map((t) => {
+            {(["connect", "profiles", "images", "search"] as const).map((t) => {
               const label =
                 t === "connect"
                   ? "连接供应商"
                   : t === "profiles"
                     ? "已保存连接"
-                    : "图像生成";
+                    : t === "images"
+                      ? "图像生成"
+                      : "联网与本机代理";
               const tipDesc =
                 t === "connect"
                   ? "连接新的文本与视觉大模型供应商"
                   : t === "profiles"
                     ? "管理已保存连接、默认模型与分级路由"
-                    : "配置 BYOK 云端生图插件与本机 ComfyUI 服务";
+                    : t === "images"
+                      ? "配置 BYOK 云端生图插件与本机 ComfyUI 服务"
+                      : "管理联网参考密钥并查看本机 CLI";
               return (
                 <button
                   key={t}
@@ -1118,9 +1291,22 @@ function ModelDialog({
               />
             ))}
           </div>
+        ) : tab === "search" ? (
+          <SearchConfigTab busy={busy} run={run} />
         ) : (
           <div className="agent-config-body">
             <ImageProviderConfigTab
+              autoReuseChatKey={imgStatus?.autoReuseChatKey}
+              reusableChatImageProviders={
+                imgStatus?.reusableChatImageProviders ?? []
+              }
+              onReuseChange={(enabled) =>
+                run(async (signal) => {
+                  const next = await updateImageReuseSetting(enabled, signal);
+                  if (!signal.aborted)
+                    applyImageStatus(next, "已更新密钥复用设置");
+                })
+              }
               profiles={imgStatus?.profiles ?? []}
               activeProfileId={imgStatus?.activeProfileId ?? null}
               busy={busy}

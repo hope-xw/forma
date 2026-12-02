@@ -55,6 +55,14 @@ interface Run {
 export class HarnessBridgeHub {
   private readonly runs = new Map<string, Run>();
 
+  ownsToken(token: string) {
+    if (!/^[0-9a-f]{64}$/.test(token)) return false;
+    const received = Buffer.from(token);
+    for (const run of this.runs.values())
+      if (timingSafeEqual(received, run.token)) return true;
+    return false;
+  }
+
   registerRun(runId: string, emit?: (request: HarnessBridgeRequest) => void) {
     if (this.runs.has(runId)) throw Error("画布任务 ID 已在使用");
     const bridgeToken = randomBytes(32).toString("hex");

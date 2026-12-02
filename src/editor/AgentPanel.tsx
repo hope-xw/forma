@@ -1,5 +1,11 @@
+import { useEffect, useId, useRef } from "react";
+import { createPortal } from "react-dom";
+import { useAnchoredPopover } from "./useAnchoredPopover";
+import { DesignPlanBar } from "./agent/DesignPlanBar";
 import {
   ArrowUp,
+  Globe,
+  Cpu,
   AtSign,
   BookOpen,
   Check,
@@ -91,6 +97,14 @@ export function AgentPanel(props: AgentPanelProps) {
             busy={direction.busy}
             onSave={direction.onSave}
             onExtractFromDocument={direction.onExtractFromDocument}
+          />
+        </div>
+      )}
+      {conversation.designPlan && (
+        <div className="wave-agent-direction-slot">
+          <DesignPlanBar
+            plan={conversation.designPlan}
+            onFocusNode={conversation.onFocusNode}
           />
         </div>
       )}
@@ -473,6 +487,106 @@ function Conversation(view: AgentSession["conversation"]) {
   );
 }
 
+function EnginePicker({ view }: { view: AgentSession["composer"] }) {
+  const trigger = useRef<HTMLButtonElement>(null);
+  const popup = useRef<HTMLDivElement>(null);
+  const id = useId();
+  const close = () => view.setEngineOpen(false);
+  useAnchoredPopover({
+    open: view.engineOpen,
+    triggerRef: trigger,
+    popoverRef: popup,
+    preferredSide: "bottom",
+    onClose: close,
+  });
+  useEffect(() => {
+    if (view.engineOpen)
+      popup.current?.querySelector("button")?.focus({ preventScroll: true });
+  }, [view.engineOpen]);
+  return (
+    <>
+      <button
+        ref={trigger}
+        type="button"
+        className="agent-composer-chip wave-composer-pill-btn"
+        aria-label="选择设计引擎"
+        data-tip="选择设计引擎"
+        data-tip-desc="切换内置模型或已安装的本机 CLI"
+        data-tip-side="top"
+        aria-haspopup="dialog"
+        aria-expanded={view.engineOpen}
+        aria-controls={view.engineOpen ? id : undefined}
+        disabled={view.busy}
+        onClick={() => view.setEngineOpen(!view.engineOpen)}
+      >
+        <Cpu size={12} />
+        {view.engineMode === "builtin"
+          ? "内置引擎"
+          : "本机 CLI · " + view.managedCli}
+      </button>
+      {view.engineOpen &&
+        createPortal(
+          <div
+            className="harness-engine-menu"
+            id={id}
+            role="dialog"
+            aria-label="设计引擎"
+            ref={popup}
+            onBlur={(e) => {
+              if (
+                e.relatedTarget &&
+                !e.currentTarget.contains(e.relatedTarget) &&
+                e.relatedTarget !== trigger.current
+              )
+                close();
+            }}
+            onKeyDown={(e) => {
+              if (e.key === "Escape") {
+                e.stopPropagation();
+                close();
+                trigger.current?.focus();
+              }
+            }}
+          >
+            <button
+              type="button"
+              aria-pressed={view.engineMode === "builtin"}
+              onClick={() => view.chooseEngine()}
+            >
+              内置引擎
+            </button>
+            {view.cliError ? (
+              <p role="alert">{view.cliError}</p>
+            ) : (
+              !view.detectedClis && <p role="status">正在检查本机 CLI…</p>
+            )}
+            {view.detectedClis?.map((cli) => (
+              <button
+                type="button"
+                key={cli.id}
+                disabled={!cli.installed}
+                aria-pressed={
+                  view.engineMode === "managed-cli" &&
+                  view.managedCli === cli.id
+                }
+                data-tip={cli.name}
+                data-tip-desc={
+                  cli.installed ? "使用本机登录的 CLI" : cli.installHint
+                }
+                data-tip-side="left"
+                onClick={() => view.chooseEngine(cli.id)}
+              >
+                <span>{cli.id === "dsh" ? "DeepSeek dsh" : cli.name}</span>
+                <small>{cli.installed ? "已安装" : "未安装"}</small>
+              </button>
+            ))}
+          </div>,
+          document.body,
+        )}
+    </>
+  );
+}
+
 function Composer(view: AgentSession["composer"]) {
   return (
     <div className="agent-composer">
@@ -597,6 +711,18 @@ function Composer(view: AgentSession["composer"]) {
           onKeyDown={view.onComposerKeyDown}
         />
 
+        {!view.localCodex &&
+          view.webSearchEnabled &&
+          view.engineMode === "builtin" &&
+          view.searchNote && (
+            <div className="harness-search-note" role="status">
+              {view.searchNote}{" "}
+              <button type="button" onClick={view.openModelConfig}>
+                模型设置
+              </button>
+            </div>
+          )}
+
         <div className="agent-composer-footer agent-composer-actions">
           <div className="agent-composer-tools">
             <CodexSourcePicker
@@ -606,6 +732,21 @@ function Composer(view: AgentSession["composer"]) {
             />
             {!view.localCodex && (
               <>
+                <EnginePicker view={view} />
+                <button
+                  type="button"
+                  className={`agent-composer-chip wave-composer-pill-btn ${view.webSearchEnabled ? "is-active" : ""}`}
+                  aria-label="联网参考"
+                  data-tip="联网参考"
+                  data-tip-desc="允许本轮对话检索网页参考"
+                  data-tip-side="top"
+                  aria-pressed={view.webSearchEnabled}
+                  disabled={view.busy}
+                  onClick={view.toggleWebSearch}
+                >
+                  <Globe size={12} />
+                  联网参考
+                </button>
                 <button
                   type="button"
                   className={`icon-btn icon-btn-sm ${view.mentionOpen ? "active" : ""}`}
@@ -698,36 +839,38 @@ function Composer(view: AgentSession["composer"]) {
                   <span>3方案</span>
                 </button>
 
-                <label
-                  className="wave-composer-route-pill"
-                  data-tip="模型路由策略"
-                  data-tip-desc="默认遵循模型配置中的路由策略，也可为本轮对话临时覆盖"
-                  data-tip-side="top"
-                >
-                  <Zap size={11} aria-hidden="true" />
-                  <select
-                    aria-label="模型路由策略"
+                {view.engineMode === "builtin" && (
+                  <label
+                    className="wave-composer-route-pill"
                     data-tip="模型路由策略"
-                    data-tip-desc="选择遵循配置，或临时切换智能路由、极速、旗舰策略"
+                    data-tip-desc="默认遵循模型配置中的路由策略，也可为本轮对话临时覆盖"
                     data-tip-side="top"
-                    value={view.routingPreference}
-                    disabled={view.busy}
-                    onChange={(ev) =>
-                      view.setRoutingPreference(
-                        ev.target.value as "" | RoutingPreference,
-                      )
-                    }
                   >
-                    <option value="">
-                      {view.activeProfile?.routingPreference
-                        ? `遵循配置 (${ROUTING_PREF_LABELS[view.activeProfile.routingPreference]})`
-                        : "遵循配置"}
-                    </option>
-                    <option value="auto">智能路由</option>
-                    <option value="fast">极速</option>
-                    <option value="flagship">旗舰</option>
-                  </select>
-                </label>
+                    <Zap size={11} aria-hidden="true" />
+                    <select
+                      aria-label="模型路由策略"
+                      data-tip="模型路由策略"
+                      data-tip-desc="选择遵循配置，或临时切换智能路由、极速、旗舰策略"
+                      data-tip-side="top"
+                      value={view.routingPreference}
+                      disabled={view.busy}
+                      onChange={(ev) =>
+                        view.setRoutingPreference(
+                          ev.target.value as "" | RoutingPreference,
+                        )
+                      }
+                    >
+                      <option value="">
+                        {view.activeProfile?.routingPreference
+                          ? `遵循配置 (${ROUTING_PREF_LABELS[view.activeProfile.routingPreference]})`
+                          : "遵循配置"}
+                      </option>
+                      <option value="auto">智能路由</option>
+                      <option value="fast">极速</option>
+                      <option value="flagship">旗舰</option>
+                    </select>
+                  </label>
+                )}
               </>
             )}
             <input
@@ -746,6 +889,7 @@ function Composer(view: AgentSession["composer"]) {
           <div className="agent-composer-submit-group">
             {view.connection === "ready" &&
               !view.localCodex &&
+              view.engineMode === "builtin" &&
               view.activeProfile && (
                 <div
                   className="agent-model-pill"

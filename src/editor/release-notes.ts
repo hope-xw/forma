@@ -372,6 +372,19 @@ export const releaseUpdates: ReleaseUpdate[] = [
       "新增按文件持久化的多轮会话切换与三档上下文自动压缩，每轮携带节点账本与设计师手改差异（ManualEditDiff）保护手动调整，并以 L1/L2/L3 三层按需披露替代常驻技能勾选抽屉。",
     ],
   },
+  {
+    version: "0.24.0",
+    date: "2026-12-02",
+    title: "Design Agent v2：开源双轨引擎、零孤儿折行、多页完工与强制质检",
+    summary:
+      "Forma AI 全面升级为交付级多页设计代理：内置引擎迁移至开源 Vercel AI SDK 并新增本机 CLI（Claude Code / Codex / OpenCode / DeepSeek dsh）直控画布，根治中文单字折行与多页中途停工，上线四层视觉资产路由、可控联网搜索与两级强制质检返工闭环。",
+    highlights: [
+      "开源双轨 Harness 与置顶多页计划条：内置引擎由 Vercel AI SDK 驱动（含 DeepSeek DSML 恢复与动态按屏步数预算、空画板 Completion Gate 硬拦截），并支持在助手底栏一键切换本机已安装的 Codex CLI / Claude Code / OpenCode / dsh 免 Forma API Key 直接实时绘制画布与单步 ⌘Z 撤销。",
+      "全链路根治中文单字孤儿折行：对齐沙盒字体与 font-synthesis: none、保护单行 hug 不被 fill 覆写、保留 HTML 按钮四向内边距并兼容旧按钮 8px、支持 textWrap: nowrap 且全宽 CTA 保持铺满、定宽单行增补亚像素余量，在 61%/65%/100% 缩放与 React 导出中稳定保持零意外换行。",
+      "四层视觉资产路由与可控联网搜索：标准 UI 图标接入 Iconify 20w+（离线降级 369 本地 Lucide）、彩绘专题图标接入 Recraft 原生 SVG 与 16 类多色矢量徽章、生图补齐 Google Gemini Nano Banana 与阿里通义万相并支持自动复用同厂商对话 API Key，图库相关性门槛彻底废除无关配图兜底；新增默认关闭的 Tavily / Brave / Exa 联网参考开关。",
+      "两级强制设计质检闭环：每次画板完工自动运行 0ms L1 程序硬检（空板/孤儿折行/裁切/重叠/重图/对比度/断链）与隔离上下文 L2 独立视觉审稿（5 维打分 + 单板最多 2 轮精准局部返工），端到端实测本机 Codex CLI 一次完成淘宝年货节 3/3 页、0 孤儿折行与可编译 React 工程交付。",
+    ],
+  },
 ];
 
 export function publishedReleaseNotes(updates: readonly ReleaseUpdate[]) {

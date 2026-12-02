@@ -6,29 +6,51 @@ import {
 } from "./asset-bytes";
 import { materializeSlots } from "./component-slots";
 import { fontAssets } from "./fonts";
-import { designSystemSchema } from "./design-system-schema";
+import { designSystemSchema, type ReusableStyle } from "./design-system-schema";
 import { validateDesignSystem } from "./design-system";
 import { designDirectionSchema } from "./design-direction";
 import { z } from "zod";
 import { imageAssets } from "./images";
-import { nodeSchema, validateLayerGeometry } from "./node";
+import {
+  createNode as createBaseNode,
+  nodeSchema as baseNodeSchema,
+  styleSchema as baseStyleSchema,
+  validateLayerGeometry,
+} from "./node";
 import { librarySchema, validateLibrary } from "./library-schema";
 export {
-  nodeSchema,
-  styleSchema,
   layoutGuideSchema,
   exportSettingSchema,
   annotationSchema,
   defaultStyle,
-  createNode,
 } from "./node";
-export type {
-  DesignNode,
-  NodeStyle,
-  LayoutGuide,
-  ExportSetting,
-  Annotation,
-} from "./node";
+export type { LayoutGuide, ExportSetting, Annotation } from "./node";
+export const nodeStyleSchema = baseStyleSchema.extend({
+  textWrap: z.enum(["wrap", "nowrap"]).optional(),
+});
+export { nodeStyleSchema as styleSchema };
+export const nodeSchema = baseNodeSchema.extend({ style: nodeStyleSchema });
+export type NodeStyle = z.infer<typeof nodeStyleSchema>;
+export type DesignNode = z.infer<typeof nodeSchema>;
+
+// Slot styles are partial node styles. A document-only property can be
+// absent when the resolver indexes a reusable style by a document style key.
+declare module "./design-system" {
+  function styleForSlot(
+    source: ReusableStyle,
+    slot: string,
+  ): ReusableStyle & { properties: Partial<NodeStyle> };
+}
+
+export function createNode(
+  type: DesignNode["type"],
+  parentId: string | null = null,
+): DesignNode {
+  const node = createBaseNode(type, parentId);
+  // A new button uses the renderer's historical 8px inset until edited.
+  if (type === "button") node.style.padding = 0;
+  return node;
+}
 const id = z.string().min(1).max(128);
 const guidesSchema = z
   .array(z.object({ id, axis: z.enum(["x", "y"]), value: z.number().finite() }))

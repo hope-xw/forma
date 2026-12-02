@@ -1,6 +1,6 @@
 {
   "name": "design-platform",
-  "version": "0.23.0",
+  "version": "0.24.0",
   "description": "Forma — Web & 移动 H5 设计与 React/TypeScript 工程交付工作台",
   "author": "Forma Team",
   "license": "MIT",
@@ -120,8 +120,12 @@
     }
   },
   "dependencies": {
+    "@ai-sdk/anthropic": "^4.0.113",
+    "@ai-sdk/google": "^4.0.130",
+    "@ai-sdk/openai-compatible": "^3.0.98",
     "@embedpdf/pdfium": "2.15.1",
     "@modelcontextprotocol/server": "^2.4.0",
+    "ai": "^7.0.187",
     "fflate": "^0.8.3",
     "fzstd": "0.1.1",
     "harfbuzzjs": "1.6.4",

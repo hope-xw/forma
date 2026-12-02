@@ -63,7 +63,7 @@ export function wrapInSection(
 
 /**
  * Select matching layers (Figma F12): finds all layers across sibling artboards/sections
- * sharing the same name and type as any of the seed layers.
+ * sharing the name and type of a seed layer.
  */
 export function findMatchingLayers(
   doc: DesignDocument,

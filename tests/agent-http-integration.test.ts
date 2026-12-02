@@ -6,6 +6,7 @@ import {
   mkdtempSync,
   rmSync,
   symlinkSync,
+  statSync,
   writeFileSync,
 } from "node:fs";
 import { createServer, request, type IncomingMessage } from "node:http";
@@ -77,15 +78,19 @@ function fixture(
     route: string,
     body?: string,
     headers: Record<string, string> = {},
+    peerAddress = "127.0.0.1",
   ) {
     const response = await new Promise<IncomingMessage>((resolve, reject) => {
       const req = request(
         {
           method,
-          path: "/api/agent" + route,
+          path: route.startsWith("/mcp") ? route : "/api/agent" + route,
           headers: { origin, connection: "close", ...headers },
           createConnection() {
             const [client, peer] = duplexPair();
+            Object.defineProperty(peer, "remoteAddress", {
+              value: peerAddress,
+            });
             server.emit("connection", peer);
             return client;
           },
@@ -2028,6 +2033,13 @@ test("desktop protocol forwards trusted app requests to its owned listener unles
     ["image-providers/id", "DELETE"],
     ["image-providers/id/activate", "POST"],
     ["image-providers/id/test", "POST"],
+    ["image-providers", "PATCH"],
+    ["cli/status", "GET"],
+    ["search-providers", "GET"],
+    ["search-providers", "PATCH"],
+    ["search-providers/brave", "DELETE"],
+    ["local-codex", "POST"],
+    ["local-codex/chat", "POST"],
     ["images/generate", "POST"],
     ["images/edit", "POST"],
   ]) {
@@ -2615,7 +2627,234 @@ const imageHash = (base64: string) =>
   "img-" +
   createHash("sha256").update(Buffer.from(base64, "base64")).digest("hex");
 
-test("image profiles list six offline presets and image CRUD drives remote and local edits", async (t) => {
+test("search credentials round trip masked, preserve an omitted key, and delete independently", async (t) => {
+  const { json, send, directory } = fixture(t);
+  const initial = await json("GET", "/search-providers");
+  assert.equal(initial.enabled, false);
+  assert.deepEqual(Object.keys(initial.providers), ["tavily", "brave", "exa"]);
+  const saved = await json("PATCH", "/search-providers", {
+    enabled: true,
+    activeProvider: "tavily",
+    provider: { id: "tavily", apiKey },
+  });
+  assert.equal(saved.providers.tavily.maskedKey, "••••5678");
+  assert.equal(
+    statSync(path.join(directory, "config/search-providers.json")).mode & 0o777,
+    0o600,
+  );
+  await json("PATCH", "/search-providers", {
+    provider: { id: "tavily", baseUrl: "https://api.tavily.com" },
+  });
+  await json("PATCH", "/search-providers", {
+    provider: { id: "brave", apiKey },
+  });
+  await json(
+    "PATCH",
+    "/search-providers",
+    { provider: { id: "tavily", baseUrl: "http://localhost" } },
+    400,
+  );
+  await json("PATCH", "/search-providers", { enabled: "yes" }, 400);
+  await json("DELETE", "/search-providers/other", undefined, 400);
+  assert.equal(
+    (
+      await send("DELETE", "/search-providers/tavily", undefined, {
+        origin: "https://other.example",
+      })
+    ).status,
+    403,
+  );
+  const read = await json("GET", "/search-providers");
+  assert.equal(read.providers.tavily.configured, true);
+  assert.equal(read.providers.tavily.baseUrl, "https://api.tavily.com");
+  const remaining = await json("DELETE", "/search-providers/tavily");
+  assert.equal(remaining.providers.tavily.maskedKey, "");
+  assert.equal(remaining.activeProvider, "brave");
+  const empty = await json("DELETE", "/search-providers/brave");
+  assert.equal(empty.enabled, false);
+});
+
+test("CLI status and private Harness MCP enforce loopback and use distinct authentication", async (t) => {
+  const { json, send } = fixture(t);
+  const { clis } = await json("GET", "/cli/status");
+  assert.deepEqual(
+    clis.map((c: { id: string }) => c.id),
+    ["claude", "codex", "opencode", "dsh"],
+  );
+  for (const cli of clis) {
+    assert.equal(typeof cli.installed, "boolean");
+    assert.equal(cli.executablePath, undefined);
+  }
+  for (const route of ["/cli/status", "/mcp/harness", "/search-providers"]) {
+    assert.equal(
+      (await send("GET", route, undefined, { host: "example.org" })).status,
+      403,
+    );
+    assert.equal(
+      (await send("GET", route, undefined, {}, "192.0.2.10")).status,
+      403,
+    );
+  }
+  const privateRoute = await send("POST", "/mcp/harness");
+  assert.equal(privateRoute.status, 401);
+  assert.match(
+    String(privateRoute.headers["www-authenticate"]),
+    /forma-harness/,
+  );
+  const managedChat = JSON.stringify({
+    document: createStarter(),
+    selection: null,
+    prompt: "画板",
+    engineMode: "managed-cli",
+    harnessMode: true,
+  });
+  const headers = {
+    accept: "text/event-stream",
+    "content-type": "application/json",
+  };
+  assert.equal(
+    (await send("POST", "/chat", managedChat, headers, "192.0.2.10")).status,
+    403,
+  );
+  assert.equal(
+    (
+      await send("POST", "/chat", managedChat, {
+        ...headers,
+        origin: "https://external.example",
+      })
+    ).status,
+    403,
+  );
+});
+
+test("managed Harness chat streams a CLI result with no Forma chat profile", async (t) => {
+  const { json, send, directory } = fixture(t);
+  const bin = path.join(directory, "bin");
+  mkdirSync(bin);
+  writeFileSync(
+    path.join(bin, "codex"),
+    [
+      "#!/usr/bin/env node",
+      "if (process.argv.includes('--version')) console.log('codex-cli fixture');",
+      "else if (!process.env.FORMA_HARNESS_TOKEN || !process.argv.some(v => v.includes('/mcp/harness'))) process.exitCode = 1;",
+      "else console.log(JSON.stringify({type:'item.completed',item:{type:'agent_message',text:'本机就绪'}}));",
+    ].join("\n"),
+    { mode: 0o700 },
+  );
+  const previous = process.env.PATH;
+  process.env.PATH = bin + path.delimiter + (previous ?? "");
+  t.after(() => {
+    if (previous === undefined) delete process.env.PATH;
+    else process.env.PATH = previous;
+  });
+  assert.equal((await json("GET", "/status")).configured, false);
+  const response = await send(
+    "POST",
+    "/chat",
+    JSON.stringify({
+      document: createStarter(),
+      selection: null,
+      prompt: "检查画布",
+      harnessMode: true,
+      engineMode: "managed-cli",
+      supportsClientBridge: true,
+    }),
+    { accept: "text/event-stream", "content-type": "application/json" },
+  );
+  assert.equal(response.status, 200);
+  assert.match(response.text, /event: harness_init/);
+  const data = response.text.split("event: result\ndata: ")[1]?.split("\n")[0];
+  assert.ok(data, response.text);
+  const result = JSON.parse(data);
+  assert.equal(result.modelUsed, "cli:codex");
+  assert.equal(result.reply, "本机就绪");
+  assert.equal(result.directApplied, false);
+  assert.deepEqual(result.createdRootIds, []);
+  assert.deepEqual(result.qaReports, { l1: [], l2: [] });
+});
+
+test("built-in Harness offers web reference tools only with both search switches enabled", async (t) => {
+  let names: string[] = [];
+  const { json, send } = fixture(
+    t,
+    async (url, init) => {
+      assert.ok(String(url).endsWith("/chat/completions"));
+      const body = JSON.parse(String(init?.body));
+      names = body.tools.map(
+        (tool: { function: { name: string } }) => tool.function.name,
+      );
+      return streamedDelta({ content: "就绪" });
+    },
+    {
+      MODEL_BASE_URL: "https://api.openai.com/v1",
+      MODEL_ID: "gpt-4.1",
+      MODEL_API_KEY: apiKey,
+    },
+  );
+  const body = {
+    document: createStarter(),
+    selection: null,
+    prompt: "检查画布",
+    harnessMode: true,
+    engineMode: "builtin",
+  };
+  const headers = {
+    accept: "text/event-stream",
+    "content-type": "application/json",
+  };
+  await json("PATCH", "/search-providers", {
+    provider: { id: "brave", apiKey },
+  });
+  for (const [enabled, turnEnabled, expected] of [
+    [false, true, false],
+    [true, false, false],
+    [true, undefined, false],
+    [true, true, true],
+  ] as const) {
+    await json("PATCH", "/search-providers", { enabled });
+    names = [];
+    const response = await send(
+      "POST",
+      "/chat",
+      JSON.stringify({ ...body, webSearchEnabled: turnEnabled }),
+      headers,
+    );
+    assert.match(response.text, /event: result/);
+    assert.ok(names.includes("resolve_icon"));
+    assert.ok(names.includes("resolve_visual_asset"));
+    assert.equal(names.includes("web_search"), expected);
+    assert.equal(names.includes("fetch_reference"), expected);
+  }
+});
+
+test("image status reuses the injected chat store and persists the reuse switch without exposing keys", async (t) => {
+  const { json } = fixture(t, noUpstream, {
+    MODEL_BASE_URL: "https://api.openai.com/v1",
+    MODEL_API_KEY: apiKey,
+    MODEL_ID: "gpt-4.1",
+  });
+  const read = await json("GET", "/image-providers");
+  assert.equal(read.autoReuseChatKey, true);
+  assert.deepEqual(read.reusableChatImageProviders, ["openai-image"]);
+  assert.equal(read.activeProfile.maskedKey, "••••5678");
+  assert.equal(
+    (await json("PATCH", "/image-providers", { autoReuseChatKey: false }))
+      .configured,
+    false,
+  );
+  assert.deepEqual(
+    (await json("GET", "/image-providers")).reusableChatImageProviders,
+    [],
+  );
+  assert.equal(
+    (await json("PATCH", "/image-providers", { autoReuseChatKey: true }))
+      .activeProfile.providerId,
+    "openai-image",
+  );
+  await json("PATCH", "/image-providers", { autoReuseChatKey: "yes" }, 400);
+});
+
+test("image profiles list nine offline presets and image CRUD drives remote and local edits", async (t) => {
   const calls: string[] = [];
   const { json, send } = fixture(t, async (url, init) => {
     calls.push(String(url));
@@ -2637,7 +2876,7 @@ test("image profiles list six offline presets and image CRUD drives remote and l
     return Response.json({ data: [{ b64_json: imageBytes }] });
   });
   const status = await json("GET", "/image-providers");
-  assert.equal(status.presets.length, 6);
+  assert.equal(status.presets.length, 9);
   assert.equal(status.configured, false);
   assert.deepEqual(status.profiles, []);
   await json("POST", "/images/generate", { prompt: "poster" }, 503);

@@ -10,13 +10,11 @@ import {
 } from "lucide-react";
 import "./agent-wave-a.css";
 
-export type ImageProviderId =
-  | "openai-image"
-  | "bfl-flux"
-  | "volc-doubao"
-  | "siliconflow-image"
-  | "comfyui-local"
-  | "custom-image";
+import {
+  IMAGE_PROVIDER_PRESETS as providerCatalog,
+  type ImageProviderId,
+} from "../agent/image-providers";
+export type { ImageProviderId } from "../agent/image-providers";
 
 export interface ImageProviderPreset {
   id: ImageProviderId;
@@ -90,6 +88,33 @@ export const IMAGE_PROVIDER_PRESETS: readonly ImageProviderPreset[] = [
       "Qwen/Qwen-Image",
     ],
   },
+  ...(
+    [
+      ["gemini-image", "Gemini", "G", "生成人物、产品和场景位图", "#4266ae"],
+      ["dashscope-wanx", "通义万相", "万", "中文提示词与电商商品图", "#6b49bb"],
+      [
+        "recraft-vector",
+        "原生 SVG",
+        "R",
+        "生成可缩放的矢量插画与图标",
+        "#455b41",
+      ],
+    ] as const
+  ).map(([id, shortName, monogram, description, accent]) => {
+    const preset = providerCatalog[id];
+    return {
+      id,
+      shortName,
+      monogram,
+      description,
+      accent,
+      name: preset.name,
+      models: preset.models,
+      requiresKey: preset.requiresKey,
+      defaultModel: preset.models[0],
+      defaultBaseUrl: preset.baseUrl,
+    };
+  }),
   {
     id: "comfyui-local",
     name: "本机 ComfyUI",
@@ -140,6 +165,9 @@ export interface SaveImageProviderInput {
 }
 
 export interface ImageProviderConfigTabProps {
+  autoReuseChatKey?: boolean;
+  reusableChatImageProviders: ImageProviderId[];
+  onReuseChange(enabled: boolean): void;
   profiles: MaskedImageProviderProfile[];
   activeProfileId: string | null;
   busy?: boolean;
@@ -156,6 +184,9 @@ const CUSTOM_MODEL_SENTINEL = "__custom__";
 
 /** UI3 BYOK image provider configuration panel matching ModelConfigModal. */
 export function ImageProviderConfigTab({
+  autoReuseChatKey,
+  reusableChatImageProviders,
+  onReuseChange,
   profiles,
   activeProfileId,
   busy = false,
@@ -222,6 +253,27 @@ export function ImageProviderConfigTab({
         <span>密钥仅存本机 0600 文件，不随设计稿导出</span>
       </div>
 
+      <div className="harness-image-reuse">
+        <label>
+          <input
+            type="checkbox"
+            role="switch"
+            aria-label="自动复用同厂商对话 API Key"
+            data-tip="自动复用对话密钥"
+            data-tip-desc="使用同厂商已保存的对话连接生成图片"
+            data-tip-side="bottom"
+            disabled={busy || autoReuseChatKey === undefined}
+            checked={autoReuseChatKey ?? false}
+            onChange={(event) => onReuseChange(event.target.checked)}
+          />
+          自动复用同厂商对话 API Key
+        </label>
+        {reusableChatImageProviders.map((id) => (
+          <span className="harness-reuse-badge" key={id}>
+            {providerCatalog[id].name}
+          </span>
+        ))}
+      </div>
       {error && (
         <p className="wave-image-studio-error" role="alert">
           {error}

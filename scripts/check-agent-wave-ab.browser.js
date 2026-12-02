@@ -952,8 +952,7 @@ async (launcherPage) => {
       .click();
     await modelModal.getByLabel("生图服务 Base URL").fill(mockBaseUrl);
     await modelModal
-      .getByLabel(/API Key/)
-      .first()
+      .getByLabel("生图 API Key", { exact: true })
       .fill("sk-img-wave-e2e");
     await modelModal.getByLabel("输入自定义生图模型 ID").fill("wave-image-v1");
     const [imgSaveRes] = await Promise.all([

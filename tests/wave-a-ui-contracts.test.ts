@@ -308,8 +308,8 @@ test("ImageStudioSection renders actions, aspect ratios, offline cutout availabi
   );
 });
 
-test("ImageProviderConfigTab renders 6 presets, masked key input, privacy notice, and saved profiles", () => {
-  assert.equal(IMAGE_PROVIDER_PRESETS.length, 6);
+test("ImageProviderConfigTab renders 9 presets, masked key input, privacy notice, and saved profiles", () => {
+  assert.equal(IMAGE_PROVIDER_PRESETS.length, 9);
   const markup = renderToStaticMarkup(
     createElement(ImageProviderConfigTab, {
       profiles: [
@@ -332,6 +332,9 @@ test("ImageProviderConfigTab renders 6 presets, masked key input, privacy notice
         },
       ],
       activeProfileId: "img-prof-1",
+      autoReuseChatKey: true,
+      reusableChatImageProviders: ["openai-image"],
+      onReuseChange: noop,
       onSave: noop,
       onActivate: noop,
       onTest: noop,
@@ -675,6 +678,13 @@ test("ModelConfigModal exposes 图像生成 tab, lazily fetches image-providers 
         method,
         body: typeof init?.body === "string" ? init.body : undefined,
       });
+      if (url === "/api/agent/search-providers")
+        return Response.json({
+          enabled: false,
+          presets: [{ id: "tavily", name: "Tavily" }],
+          providers: { tavily: { configured: false, maskedKey: "" } },
+        });
+      if (url === "/api/agent/cli/status") return Response.json({ clis: [] });
       if (url === "/api/agent/providers") {
         return new Response(JSON.stringify({ providers: [] }), { status: 200 });
       }
@@ -735,7 +745,7 @@ test("ModelConfigModal exposes 图像生成 tab, lazily fetches image-providers 
   });
 
   const tabs = ui.all("button").filter((b) => b.getAttribute("role") === "tab");
-  assert.equal(tabs.length, 3);
+  assert.equal(tabs.length, 4);
   assert.ok(tabs.some((b) => b.textContent?.trim() === "图像生成"));
   assert.equal(
     fetchCalls.filter((c) => c.url === "/api/agent/image-providers").length,
@@ -822,6 +832,15 @@ test("ModelConfigModal exposes 图像生成 tab, lazily fetches image-providers 
     ui.all("div").some((d) => d.textContent?.includes("gpt-image-1")),
     "Expected loaded image provider profile in 图像生成 tab",
   );
+  for (const url of ["/api/agent/search-providers", "/api/agent/cli/status"])
+    assert.equal(fetchCalls.filter((c) => c.url === url).length, 0);
+  const searchTab = tabs.find(
+    (b) => b.textContent?.trim() === "联网与本机代理",
+  );
+  assert.ok(searchTab);
+  await ui.click(searchTab);
+  for (const url of ["/api/agent/search-providers", "/api/agent/cli/status"])
+    assert.equal(fetchCalls.filter((c) => c.url === url).length, 1);
   await ui.close();
 });
 

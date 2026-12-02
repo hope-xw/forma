@@ -16,6 +16,55 @@ import type { RouteTier, RoutingPreference } from "../model-routing";
 import type { Transaction } from "../provider";
 import type { DiscoveredModel } from "../capabilities";
 
+import type {
+  DeterministicQaReport,
+  VisualCriticReport,
+  IconResolverFn,
+  VisualAssetResolverFn,
+  VisualAssetResolveRequest,
+  VisualAssetResolveResult,
+  WebSearchFn,
+  FetchReferenceFn,
+} from "../qa/types";
+export type * from "../qa/types";
+
+export type DesignPlanScreenStatus =
+  "pending" | "in_progress" | "qa_failed" | "done";
+export interface DesignPlanScreen {
+  key: string;
+  title: string;
+  width: number;
+  height: number;
+  role: "primary" | "detail" | "overlay" | "exception";
+  status: DesignPlanScreenStatus;
+  artboardId?: string;
+  sectionsBuilt: number;
+  qaScore?: number;
+  qaPass?: boolean;
+  repairRounds: number;
+}
+export interface DesignTaskPlan {
+  summary: string;
+  screens: DesignPlanScreen[];
+  flows: { from: string; to: string; trigger: string }[];
+  updatedAt: string;
+}
+export type HarnessEngineMode = "builtin" | "managed-cli";
+export type ManagedCliId = "claude" | "codex" | "opencode" | "dsh";
+export interface HarnessQaReports {
+  l1: DeterministicQaReport[];
+  l2: VisualCriticReport[];
+}
+
+export interface CriticModelConfig {
+  providerId: string;
+  baseUrl: string;
+  apiKey: string;
+  model: string;
+  protocol: ModelCapabilities["protocol"];
+  extraHeaders?: Record<string, string>;
+}
+
 /** Compact record of artboards/sections created or edited in the current session. */
 export interface HarnessNodeLedgerEntry {
   nodeId: string;
@@ -40,11 +89,21 @@ export interface ManualEditSummary {
 export interface HarnessTimelineItem {
   id: string;
   step: number;
-  kind: "thought" | "tool" | "canvas" | "skill" | "compaction" | "warning";
+  kind:
+    | "thought"
+    | "tool"
+    | "canvas"
+    | "skill"
+    | "compaction"
+    | "warning"
+    | "qa"
+    | "search";
   title: string;
   detail?: string;
   toolName?: string;
   status: "running" | "ok" | "warning" | "error";
+  score?: number;
+  qaSkipped?: boolean;
   durationMs?: number;
   createdNodeIds?: string[];
   artboardId?: string;
@@ -136,6 +195,27 @@ export interface HarnessBridgeSubmission {
 
 /** Unified SSE event union emitted by POST /api/agent/chat when harnessMode is enabled. */
 export type HarnessStreamEvent =
+  | { type: "warning"; message: string }
+  | { type: "plan_updated"; plan: DesignTaskPlan }
+  | {
+      type: "qa_result";
+      tier: "L1" | "L2";
+      artboardId: string;
+      artboardName: string;
+      pass: boolean;
+      score?: number;
+      p0Count: number;
+      p1Count: number;
+      summary: string;
+      round?: number;
+    }
+  | {
+      type: "web_search_result";
+      query: string;
+      provider: string;
+      count: number;
+      topTitles: string[];
+    }
   | {
       type: "harness_init";
       runId: string;
@@ -210,6 +290,10 @@ export type HarnessStreamEvent =
 
 /** Extended input context for Harness runs (backward-compatible superset of DesignChatContext). */
 export interface HarnessChatContext extends DesignChatContext {
+  engineMode?: HarnessEngineMode;
+  managedCli?: ManagedCliId;
+  webSearchEnabled?: boolean;
+  criticModel?: string;
   harnessMode?: boolean;
   runId?: string;
   sessionId?: string;
@@ -250,6 +334,8 @@ export interface HarnessChatResult {
   /** Updated session artifacts persisted by client for subsequent turns. */
   sessionSummary?: string;
   nodeLedger?: HarnessNodeLedgerEntry[];
+  designPlan?: DesignTaskPlan;
+  qaReports?: HarnessQaReports;
   timeline?: HarnessTimelineItem[];
   compacted?: boolean;
   stoppedReason?:
@@ -275,6 +361,25 @@ export interface ClientBridgeDispatcher {
 
 /** Harness runtime options passed into runHarnessDesignChat. */
 export interface RunHarnessChatOptions {
+  iconResolver?: IconResolverFn;
+  assetResolver?: VisualAssetResolverFn;
+  assetBatchResolver?: (
+    items: VisualAssetResolveRequest[],
+    signal: AbortSignal,
+  ) => Promise<VisualAssetResolveResult[]>;
+  usedAssetIds?: Set<string>;
+  webSearch?: WebSearchFn;
+  fetchReference?: FetchReferenceFn;
+  deterministicQa?: (
+    doc: DesignDocument,
+    artboardId: string,
+    options?: {
+      placeholderAssetIds?: ReadonlySet<string>;
+      layoutWarnings?: string[];
+    },
+  ) => DeterministicQaReport;
+  criticModelConfig?: CriticModelConfig | null;
+  useAiSdk?: boolean;
   adapterConfig: {
     providerId: string;
     baseUrl: string;
@@ -315,6 +420,8 @@ export interface PersistedAgentTurn {
   modelUsed?: string;
   providerName?: string;
   activatedSkills?: string[];
+  designPlan?: DesignTaskPlan;
+  qaReports?: HarnessQaReports;
   timeline?: HarnessTimelineItem[];
   thoughtText?: string;
   scopeProposal?: ScopeProposal;

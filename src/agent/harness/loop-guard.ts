@@ -37,7 +37,7 @@ export class LoopGuard {
     ok: boolean;
     mutatedCanvas: boolean;
   }[] = [];
-  private wrapUpSent = false;
+  private wrapUpBudget?: number;
 
   recordToolOutcome(input: ToolOutcome): {
     action: "continue" | "steer" | "abort_doom_loop";
@@ -79,8 +79,13 @@ export class LoopGuard {
   }
 
   shouldInjectSoftWrapUp(step: number, maxSteps: number) {
-    if (this.wrapUpSent || maxSteps < 4 || step !== maxSteps - 2) return false;
-    this.wrapUpSent = true;
+    if (
+      this.wrapUpBudget === maxSteps ||
+      maxSteps < 4 ||
+      step !== maxSteps - (maxSteps >= 6 ? 3 : 2)
+    )
+      return false;
+    this.wrapUpBudget = maxSteps;
     return true;
   }
 

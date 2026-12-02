@@ -144,6 +144,7 @@ test("type budgets span renderer, server and Electron sources even with --skip-c
     [
       ["electron/main.mjs", 1, "type"],
       ["electron/preload.cjs", 1, "type"],
+      ["server/api.ts", 1, "type"],
       ["src/editor/view.tsx", 1, "type"],
       ["src/editor/view.tsx", 2, "type"],
     ],
@@ -165,7 +166,7 @@ test("CSS budget accepts 25 across stylesheets, rejects 26, and is optional only
     "src/editor/b.css": declaration,
     "src/editor/nested/other.css": declaration,
     "src/other.css": declaration,
-    "src/example.ts": "const a = input as any;",
+    "src/example.ts": "const a: unknown = input;",
   });
   assert.equal(checkArchitecture(root).ok, true);
   writeFileSync(path.join(root, "src/editor/b.css"), declaration.repeat(2));

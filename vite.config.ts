@@ -9,13 +9,15 @@ import {
 } from "vite";
 import http from "node:http";
 import { readFile } from "node:fs/promises";
-import net from "node:net";
 import path from "node:path";
 import {
   libraryRequest,
   localLibraryDirectory,
 } from "./server/library-service";
-import { createAgentRequestHandler } from "./server/agent-http";
+import {
+  createAgentRequestHandler,
+  type AgentHttpOptions,
+} from "./server/agent-http";
 import react from "@vitejs/plugin-react";
 
 function isLoopbackRequest(req: http.IncomingMessage): boolean {
@@ -144,21 +146,6 @@ function serveLocalFonts(server: ViteDevServer | PreviewServer) {
   server.middlewares.use(localFontRequest);
 }
 
-function isLoopbackPortListening(port: number): Promise<boolean> {
-  return new Promise((resolve) => {
-    const socket = net.createConnection({ host: "127.0.0.1", port });
-    const done = (result: boolean) => {
-      socket.removeAllListeners();
-      socket.destroy();
-      resolve(result);
-    };
-    socket.setTimeout(150);
-    socket.once("connect", () => done(true));
-    socket.once("error", () => done(false));
-    socket.once("timeout", () => done(false));
-  });
-}
-
 function proxyToStandaloneAgent(
   req: http.IncomingMessage,
   res: http.ServerResponse,
@@ -220,40 +207,69 @@ function serveLocalLibraries(server: ViteDevServer | PreviewServer) {
   server.middlewares.use(middleware);
 }
 
-function isModernExternalAgent(port: number): Promise<boolean> {
+function isExternalAgent(
+  port: number,
+  sessionRoute: boolean,
+): Promise<boolean> {
   return new Promise((resolve) => {
     const req = http.request(
       {
         hostname: "127.0.0.1",
         port,
-        path: "/api/agent/providers",
+        path: sessionRoute
+          ? "/api/agent/sessions/context"
+          : "/api/agent/providers",
         method: "GET",
-        timeout: 200,
+        signal: AbortSignal.timeout(500),
       },
       (res) => {
-        res.resume();
-        resolve(res.statusCode === 200);
+        if (res.statusCode !== (sessionRoute ? 400 : 200)) {
+          res.destroy();
+          resolve(false);
+          return;
+        }
+        const chunks: Buffer[] = [];
+        let bytes = 0;
+        res.on("error", () => resolve(false));
+        res.on("data", (chunk: Buffer) => {
+          bytes += chunk.length;
+          if (bytes > 1024 * 1024) {
+            res.destroy();
+            resolve(false);
+          } else chunks.push(chunk);
+        });
+        res.on("end", () => {
+          try {
+            const body = JSON.parse(Buffer.concat(chunks).toString("utf8"));
+            resolve(
+              sessionRoute
+                ? body?.error === "外部 Agent 会话已结束"
+                : Array.isArray(body?.providers),
+            );
+          } catch {
+            resolve(false);
+          }
+        });
       },
     );
     req.on("error", () => resolve(false));
-    req.on("timeout", () => {
-      req.destroy();
-      resolve(false);
-    });
     req.end();
   });
 }
 
-function serveLocalAgent(server: ViteDevServer | PreviewServer) {
-  const agentPort = Number(process.env.AGENT_PORT ?? 5174);
+export function localAgentMiddleware(
+  agentPort: number,
+  options: AgentHttpOptions = {},
+): Connect.NextHandleFunction {
   const inProcessHandler = createAgentRequestHandler({
+    ...options,
     allowSameHostLoopback: true,
   });
-
-  const middleware: Connect.NextHandleFunction = (req, res, next) => {
+  return (req, res, next) => {
     const url = req.url ?? "";
     const isAgentApi = url.startsWith("/api/agent/");
-    const isMcp = url === "/mcp" || url.startsWith("/mcp?");
+    const pathname = url.split("?")[0];
+    const isMcp = pathname === "/mcp" || pathname === "/mcp/harness";
     const isA2a =
       url === "/.well-known/agent-card.json" ||
       url === "/api/a2a" ||
@@ -267,19 +283,21 @@ function serveLocalAgent(server: ViteDevServer | PreviewServer) {
       return;
     }
 
-    if (url.split("?")[0] === "/api/agent/local-codex/chat") {
+    if (
+      // Keep an already-issued bearer with its owner even if a standalone
+      // service starts between the chat request and the first MCP callback.
+      inProcessHandler.ownsHarnessCallback(pathname, req.headers) ||
+      ["/api/agent/local-codex/chat", "/api/agent/local-codex"].includes(
+        pathname,
+      )
+    ) {
       void inProcessHandler(req, res);
       return;
     }
-    const isSessionRoute =
-      url.startsWith("/api/agent/sessions") || isMcp || isA2a;
-    const checkExternal = isSessionRoute
-      ? isLoopbackPortListening(agentPort)
-      : isModernExternalAgent(agentPort);
-
-    // Proxy to standalone `dev:agent` when running (for MCP session sharing or
-    // explicit modern external agent); otherwise handle in-process seamlessly.
-    void checkExternal.then((hasExternal) => {
+    // Older public session services can identify themselves via their session challenge.
+    const legacySessionRoute =
+      url.startsWith("/api/agent/sessions") || pathname === "/mcp" || isA2a;
+    void isExternalAgent(agentPort, legacySessionRoute).then((hasExternal) => {
       if (hasExternal) {
         proxyToStandaloneAgent(req, res, agentPort, () => {
           void inProcessHandler(req, res);
@@ -289,7 +307,12 @@ function serveLocalAgent(server: ViteDevServer | PreviewServer) {
       }
     });
   };
-  server.middlewares.use(middleware);
+}
+
+function serveLocalAgent(server: ViteDevServer | PreviewServer) {
+  server.middlewares.use(
+    localAgentMiddleware(Number(process.env.AGENT_PORT ?? 5174)),
+  );
 }
 
 // wawoff2 2.0.1 exports its Emscripten Module only in its Node branch.
