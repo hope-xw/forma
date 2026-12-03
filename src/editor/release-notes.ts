@@ -385,6 +385,17 @@ export const releaseUpdates: ReleaseUpdate[] = [
       "两级强制设计质检闭环：每次画板完工自动运行 0ms L1 程序硬检（空板/孤儿折行/裁切/重叠/重图/对比度/断链）与隔离上下文 L2 独立视觉审稿（5 维打分 + 单板最多 2 轮精准局部返工），端到端实测本机 Codex CLI 一次完成淘宝年货节 3/3 页、0 孤儿折行与可编译 React 工程交付。",
     ],
   },
+  {
+    version: "0.24.1",
+    date: "2026-12-03",
+    title: "多页设计可接着画",
+    summary:
+      "选中新建画板也能完成多页设计。中断时会显示剩余页数，一键续画会保留已完成的画板。",
+    highlights: [
+      "多页流程按页数分配绘制轮次，连续空转时自动停止。",
+      "中断后可继续完成剩余页面，也可撤回本轮修改。",
+    ],
+  },
 ];
 
 export function publishedReleaseNotes(updates: readonly ReleaseUpdate[]) {

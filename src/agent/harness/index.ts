@@ -99,8 +99,15 @@ export async function runHarnessDesignChat(
   const bridge =
     ctx.supportsClientBridge === false ? undefined : options.bridge;
   const hasSelection = Boolean(ctx.selection || ctx.selectionCount);
+  const emptyBoards = emptyArtboards(ctx.document);
+  const selectedIsEmptyRoot =
+    (ctx.selectionCount ?? 1) === 1 &&
+    emptyBoards.some((board) => board.id === ctx.selection);
   const enableScopePlan =
-    !hasSelection && !ctx.confirmedScope && options.enableScopePlan !== false;
+    !hasSelection &&
+    !ctx.resumeDesignPlan &&
+    !ctx.confirmedScope &&
+    options.enableScopePlan !== false;
   const executor = new HarnessCanvasToolExecutor(
     ctx,
     {
@@ -120,14 +127,17 @@ export async function runHarnessDesignChat(
     preloadedSkills: skills.preloadedSkills,
     enableScopePlan,
     supportsClientBridge: !!bridge,
-    emptyArtboards: emptyArtboards(ctx.document),
+    emptyArtboards: emptyBoards,
+    resumeDesignPlan: executor.planManager.plan,
   });
   const messages: AdapterMessage[] = [
     {
       role: "system",
       text: [
         prompt.fullPrompt,
-        "For a request for two or more screens, call set_design_plan FIRST. Use each screen key as create_artboard refId. Build and finish every screen, including details and overlays, and connect the intended flows with wire_prototype before summarizing.",
+        ctx.resumeDesignPlan
+          ? "Continue the existing plan using its screen keys and bound artboard IDs."
+          : "For a request for two or more screens, call set_design_plan FIRST. Use each screen key as create_artboard refId. Build and finish every screen, including details and overlays, and connect the intended flows with wire_prototype before summarizing.",
         "Prefer resolve_icon (style color-badge for colorful King Kong / festival icons) and resolve_visual_asset with precise Chinese or English subjects. Use returned assets instead of guessing URLs.",
         "finish_artboard runs L1 deterministic QA and, when available, independent L2 screenshot review. Immediately fix returned P0 issues with targeted append_html_section(..., replaceNodeId), resolve_visual_asset, or mutate_nodes, then finish again.",
       ].join("\n"),
@@ -184,7 +194,7 @@ export async function runHarnessDesignChat(
       },
       getMaxSteps: () =>
         executor.planManager.computeDynamicStepBudget({
-          hasSelection,
+          hasSelection: hasSelection && !selectedIsEmptyRoot,
           explorationCount: ctx.explorationCount,
           baseMaxSteps: options.maxSteps,
         }),

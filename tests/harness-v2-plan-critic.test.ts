@@ -294,14 +294,14 @@ function l1(_doc: DesignDocument, artboardId: string): DeterministicQaReport {
 }
 test("completion gate names each empty, active and pending board, including unplanned roots and hidden children", () => {
   const manager = new DesignPlanManager();
-  assert.equal(manager.computeDynamicStepBudget({ hasSelection: false }), 22);
+  assert.equal(manager.computeDynamicStepBudget({ hasSelection: false }), 48);
   manager.setPlan(plan);
-  assert.equal(manager.computeDynamicStepBudget({ hasSelection: false }), 46);
+  assert.equal(manager.computeDynamicStepBudget({ hasSelection: false }), 90);
   assert.equal(
     manager.computeDynamicStepBudget({ hasSelection: false, baseMaxSteps: 52 }),
-    52,
+    90,
   );
-  assert.equal(manager.computeDynamicStepBudget({ hasSelection: true }), 10);
+  assert.equal(manager.computeDynamicStepBudget({ hasSelection: true }), 90);
   const doc = emptyDoc();
   plan.screens.forEach((screen) => {
     const board = createNode("frame");
@@ -1278,4 +1278,271 @@ test("an explicitly disabled critic never captures via a vision-capable routed f
   );
   assert.ok((await call("finish_artboard", { artboardId })).ok);
   assert.equal(captures, 0);
+});
+
+test("step budgets respect declared screens with or without a selection, including explicit ceilings", () => {
+  const manager = new DesignPlanManager();
+  for (const count of [0, 1, 2, 3, 4, 6, 7, 32]) {
+    if (count)
+      manager.setPlan({
+        summary: "春节",
+        flows: [],
+        screens: Array.from({ length: count }, (_, i) => ({
+          ...plan.screens[0],
+          key: String(i),
+        })),
+      });
+    for (const hasSelection of [false, true]) {
+      const multi = Math.min(200, Math.max(80, 30 * count));
+      assert.equal(
+        manager.computeDynamicStepBudget({ hasSelection }),
+        count > 1 ? multi : hasSelection ? 24 : 48,
+      );
+      assert.equal(
+        manager.computeDynamicStepBudget({ hasSelection, explorationCount: 3 }),
+        count > 1 ? multi : 60,
+      );
+      assert.equal(
+        manager.computeDynamicStepBudget({ hasSelection, baseMaxSteps: 0 }),
+        count > 1 ? multi : 0,
+      );
+      assert.equal(
+        manager.computeDynamicStepBudget({ hasSelection, baseMaxSteps: 220 }),
+        220,
+      );
+    }
+  }
+});
+
+test("default selected iPhone 16 runs the full four-screen plan through 28 healthy model turns", async () => {
+  const document = emptyDoc();
+  const initial = createNode("frame");
+  initial.name = "iPhone 16";
+  document.nodes.push(initial);
+  const screens = ["春节首页", "年货详情", "订单确认", "支付成功"].map(
+    (title, i) => ({ ...plan.screens[0], title, key: "s" + i }),
+  );
+  const boards: string[] = [];
+  let step = 0;
+  const result = await runHarnessDesignChat(
+    { document, selection: initial.id, selectionCount: 1, prompt: "春节四页" },
+    {
+      providerName: "Fixture",
+      adapterConfig: config,
+      signal,
+      deterministicQa: l1,
+      fetchImpl: async (_url, init) => {
+        const body = bodyOf(init);
+        assert.doesNotMatch(
+          JSON.stringify(body.messages),
+          /已连续多轮未产生|本轮即将达到步数上限/,
+        );
+        const act = (name: string, args: unknown) =>
+          sse([toolPacket(name, args, "t" + step)], "tool_calls");
+        step++;
+        const last = body.messages.at(-1)!;
+        const previous =
+          last.role === "tool"
+            ? z
+                .record(z.string(), z.unknown())
+                .parse(JSON.parse(String(last.content)))
+            : undefined;
+        if (previous) assert.equal(previous.ok, true, JSON.stringify(previous));
+        if (step === 1)
+          return act("set_design_plan", {
+            summary: "春节四页",
+            screens,
+            flows: [{ from: "s0", to: "s1", trigger: "点击" }],
+          });
+        const i = Math.floor((step - 2) / 6);
+        if (i < 4) {
+          const phase = (step - 2) % 6;
+          if (phase === 0)
+            return act("create_artboard", {
+              name: screens[i].title,
+              refId: screens[i].key,
+              ...dimensions,
+            });
+          if (phase === 1) boards.push(z.string().parse(previous?.artboardId));
+          if (phase === 5)
+            return act("finish_artboard", { artboardId: boards[i] });
+          return act("append_html_section", {
+            artboardId: boards[i],
+            sectionName: "区块" + phase,
+            html: "<section>新春好礼</section>",
+          });
+        }
+        if (step === 26)
+          return act("wire_prototype", {
+            links: boards.slice(1).map((id, i) => ({
+              sourceNodeId: boards[i],
+              targetArtboardId: id,
+            })),
+          });
+        if (step === 27) return act("inspect_layout", { rootId: boards[3] });
+        assert.equal(step, 28);
+        return sse([{ content: "四页已完成" }]);
+      },
+    },
+  );
+  assert.equal(result.stoppedReason, "completed");
+  assert.equal(boards[0], initial.id);
+  assert.equal(new Set(boards).size, 4);
+  assert.deepEqual(
+    result.designPlan?.screens.map((s) => [
+      s.status,
+      s.qaPass,
+      s.sectionsBuilt,
+    ]),
+    Array(4).fill(["done", true, 4]),
+  );
+  assert.equal(result.timeline?.filter((t) => t.kind === "warning").length, 0);
+});
+
+test("a selected empty root receives all 48 steps before declaring a plan", async () => {
+  const document = emptyDoc();
+  const board = createNode("frame");
+  document.nodes.push(board);
+  let steps = 0;
+  const result = await runHarnessDesignChat(
+    { document, selection: board.id, selectionCount: 1, prompt: "绘制首页" },
+    {
+      providerName: "Fixture",
+      adapterConfig: config,
+      signal,
+      fetchImpl: async (_url, init) => {
+        steps++;
+        const body = bodyOf(init);
+        assert.equal(
+          body.messages.some(
+            (m) =>
+              m.role === "user" &&
+              String(m.content).includes("本轮即将达到步数上限"),
+          ),
+          steps >= 45,
+        );
+        return sse(
+          [
+            toolPacket(
+              "append_html_section",
+              {
+                artboardId: board.id,
+                sectionName: "区块" + steps,
+                html: "<section>商品</section>",
+              },
+              "t" + steps,
+            ),
+          ],
+          "tool_calls",
+        );
+      },
+    },
+  );
+  assert.equal(steps, 48);
+  assert.equal(result.stoppedReason, "step_budget");
+});
+
+test("partial turns include QA failures, prior-format plans and interruptions without a plan", async () => {
+  const { incompleteTurnSummary, buildResumePrompt } =
+    await import("../src/editor/agent/incomplete-turn");
+  const manager = new DesignPlanManager();
+  manager.setPlan(plan);
+  manager.bindArtboard("s0", "root");
+  manager.recordQaOutcome("root", { pass: true });
+  manager.bindArtboard("s1", "detail");
+  manager.recordQaOutcome("detail", { pass: false });
+  manager.markDone("detail");
+  const remaining = incompleteTurnSummary({ designPlan: manager.plan });
+  assert.deepEqual(remaining, {
+    completedScreens: 1,
+    totalScreens: 3,
+    remainingScreenTitles: ["详情", "支付"],
+  });
+  assert.equal(
+    buildResumePrompt(remaining!.remainingScreenTitles),
+    "请接着刚才的多页计划，继续完成剩余未画完的画板（详情、支付），保留画布上已完成的内容不要重画，完成后对每页调用 finish_artboard 质检并连好原型。",
+  );
+  for (const stoppedReason of [
+    "step_budget",
+    "idle_timeout",
+    "doom_loop",
+    "aborted",
+  ] as const)
+    assert.deepEqual(incompleteTurnSummary({ stoppedReason }), {
+      completedScreens: 0,
+      totalScreens: 0,
+      remainingScreenTitles: [],
+    });
+  assert.equal(
+    buildResumePrompt([]),
+    "请继续完成刚才未结束的设计任务，补齐剩余区块并调用 finish_artboard 完成质检。",
+  );
+  assert.equal(
+    incompleteTurnSummary({ designPlan: manager.plan, rolledBack: true }),
+    null,
+  );
+  for (const stoppedReason of [
+    undefined,
+    "completed",
+    "scope_clarify",
+  ] as const)
+    assert.equal(incompleteTurnSummary({ stoppedReason }), null);
+});
+
+test("resuming reuses a partial board, retains finished pages on re-planning and unbinds deleted boards", async () => {
+  const document = emptyDoc();
+  const board = createNode("frame");
+  document.nodes.push(board, createNode("text", board.id));
+  const manager = new DesignPlanManager();
+  manager.setPlan(plan);
+  manager.bindArtboard("s0", "deleted");
+  manager.recordQaOutcome("deleted", { pass: true });
+  manager.bindArtboard("s1", board.id);
+  manager.recordSectionBuilt(board.id);
+  const last = createNode("frame");
+  document.nodes.push(last, createNode("text", last.id));
+  manager.bindArtboard("s2", last.id);
+  manager.recordQaOutcome(last.id, { pass: true });
+  const executor = new HarnessCanvasToolExecutor(
+    {
+      document,
+      selection: null,
+      prompt: "继续",
+      resumeDesignPlan: manager.plan,
+    },
+    { capabilities },
+  );
+  const invoke = (name: string, args: unknown) =>
+    executor.executeTool(
+      { id: crypto.randomUUID(), name, arguments: JSON.stringify(args) },
+      1,
+      signal,
+    );
+  assert.ok(
+    (
+      await invoke("set_design_plan", {
+        ...plan,
+        screens: plan.screens.slice(0, 2),
+        flows: [],
+      })
+    ).ok,
+  );
+  const state = executor.planManager.plan!;
+  assert.deepEqual(
+    state.screens.map((s) => [s.status, s.artboardId]),
+    [
+      ["pending", undefined],
+      ["in_progress", board.id],
+      ["done", last.id],
+    ],
+  );
+  assert.deepEqual(state.flows, plan.flows);
+  const reused = await invoke("create_artboard", {
+    refId: "s1",
+    name: "详情",
+    ...dimensions,
+  });
+  assert.equal(reused.result.artboardId, board.id);
+  assert.equal(reused.mutatedCanvas, false);
+  assert.deepEqual(executor.workingDocument.nodes, document.nodes);
 });

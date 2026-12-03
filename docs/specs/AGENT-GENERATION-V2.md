@@ -1,7 +1,7 @@
 # Forma Agent 生成引擎 V2 规格（现代视觉资产、HTML-to-Forma 编译与视觉自审）
 
-- **最近更新日期**：2026-12-02
-- **状态**：已实施并验收（Wave 1 + Wave A & Wave B + Design Agent Harness，随 `v0.23.0` 发布；见课题 [2026-12-02-design-agent-harness](../initiatives/2026-12-02-design-agent-harness/PRD.md)）
+- **最近更新日期**：2026-12-03
+- **状态**：已实施并验收。多页预算和续画见 [v0.24.1 实测](../evidence/2026-12-03/agent-progress/REPORT.md)。
 - **关联源码**：
   - Design Agent Harness 核心与增量直落工具：[types.ts](../../src/agent/harness/types.ts)、[agent-loop.ts](../../src/agent/harness/agent-loop.ts)、[loop-guard.ts](../../src/agent/harness/loop-guard.ts)、[context-manager.ts](../../src/agent/harness/context-manager.ts)、[skill-loader.ts](../../src/agent/harness/skill-loader.ts)、[canvas-tools.ts](../../src/agent/harness/canvas-tools.ts)、[index.ts](../../src/agent/harness/index.ts)、[agent-bridge.ts](../../server/agent-bridge.ts)
   - 单步撤销检查点与多轮持久化：[agent-turn-history.ts](../../src/application/agent-turn-history.ts)、[agent-session-store.ts](../../src/infrastructure/agent-session-store.ts)、[AgentTimeline.tsx](../../src/editor/agent/AgentTimeline.tsx)、[SessionSwitcher.tsx](../../src/editor/agent/SessionSwitcher.tsx)、[CanvasWorkingHud.tsx](../../src/editor/CanvasWorkingHud.tsx)
@@ -91,3 +91,9 @@
 - **透明执行 UI**：[AgentTimeline.tsx](../../src/editor/agent/AgentTimeline.tsx) 实时展示可折叠流式思考抽屉与每个工具/落画布步骤的耗时、状态与「定位图层」按钮；[CanvasWorkingHud.tsx](../../src/editor/CanvasWorkingHud.tsx) 在施工画板上方渲染 Paper 风格蓝色动态圆点状态条（避让 `ArtboardLabel`）与剩余区域骨架占位条及停止按钮。
 - **上下文工程与持久化多轮对话（[context-manager.ts](../../src/agent/harness/context-manager.ts) + [agent-session-store.ts](../../src/infrastructure/agent-session-store.ts)）**：按文件持久化多会话于独立 IndexedDB（`forma-agent-sessions-v1`，多窗口写入按轮次 ID 合并防覆盖），支持 [SessionSwitcher.tsx](../../src/editor/agent/SessionSwitcher.tsx) 切换/新建/删除/手动整理上下文；每轮自动附带 `Node Ledger` 与 `ManualEditDiff`（保护设计师手改图层），并在上下文达到 `60%` / `78%` 预算时自动执行工具观测折叠与有界摘要压缩（≤ 11.8K 字符、≤ 24 条最近节点账本）。
 - **Skill 三层渐进式披露（[skill-loader.ts](../../src/agent/harness/skill-loader.ts)）**：移除底部常驻「本轮技能」勾选抽屉，L1 紧凑目录随动态状态注入，L2 正文按需激活（修复旧版 `buildFormaSkillAdaptationNote` 中禁止 HTML 输出与 HTML-First 工具的冲突），L3 参考文档按需分页检索/读取并在超预算时淘汰最旧 L3 片段。
+
+### 多页预算、中断与续画（v0.24.1）
+
+- 内置 Harness 按模型工具轮次计算预算。普通单页 48 轮，选区编辑 24 轮，三方向探索 60 轮。显式单页预算优先。单选无子层的根 frame 取得 48 轮。声明两页以上后，安全上限取显式预算与 `min(200, max(80, 30 × 页数))` 中的较大值。距上限还剩三轮时提醒收尾。
+- 同轮内的任意画布变更或成功的 `set_design_plan`、`finish_artboard`、`wire_prototype`、`set_design_tokens` 清零停滞计数。连续五个工具轮次都无进展时发出引导，八轮时停止并记录 `doom_loop`。连续三次工具失败或同一签名失败三次的保护继续独立生效。
+- 已完成页需要 `status === "done" && qaPass !== false`。最新有效轮次有未完成页，或以 `step_budget / idle_timeout / doom_loop / aborted` 停止时，面板在空闲后展示琥珀色状态。点击「继续完成剩余页面」立即带原计划、画板 ID 与节点账本提交；多页续画清空请求中的选区。已有可撤销检查点时可撤回本轮；刷新后仍可续画。

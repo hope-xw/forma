@@ -1,5 +1,9 @@
 # Forma 手动设计与交付验收
 
+## 2026-12-03 · 0.24.1 多页预算、停滞检测与续画
+
+在 macOS arm64 的 Chromium 158 生产预览，受控 DeepSeek 兼容响应经真实画布工具与 IndexedDB 完成 1/4 中断、续画至 4/4 和单步撤回。1200×600 明暗主题均检查按钮同排且完整可见，深色在会话重开后复验。独立 SDK 用例验证选中空板 48 轮、四页 120 轮预算及 28 轮健康绘制。[双主题实拍、测试范围与结果](evidence/2026-12-03/agent-progress/REPORT.md)
+
 ## 2026-12-02 · 0.24.0 Forma Design Agent v2 交付级多页设计代理与开源双轨 Harness 验收
 
 2026-12-02，Forma **`0.24.0`**（在 `0.23.0` 基线上演进），macOS Apple Silicon（`arm64`）、Node `25.8.0`、Electron `45.4.1`、Chrome `158`（`1440×900` 2× Retina 实拍）。以课题 [2026-12-02-design-agent-delivery-v2](initiatives/2026-12-02-design-agent-delivery-v2/PRD.md) 完成 4 路零冲突并行 Codex CLI 施工、Wave 2 全链路服务端与 UI 集成、独立只读 Codex CLI Code Review（12 项高信号 P0/P1 全部清零修复并补齐回归单测），以及实机联调期间的 5 项实战收口（Codex MCP `default_tools_approval_mode="approve"` + `-s read-only` + `model_reasoning_effort="medium"`、`resolve_icon(items)` 批量解析、10 分钟多页超时、置顶 `DesignPlanBar` 与耗时取整）。[实机三屏 2× Retina 验收报告](evidence/2026-12-02/live-3screen-acceptance/REPORT.md) · [Wave 2 联调与短窗双主题实拍](evidence/2026-12-02/agent-wave2-integration/REPORT.md)

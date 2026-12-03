@@ -2,6 +2,11 @@
 
 本文按发版时间倒序记录每个版本的完整更新内容、问题修复与兼容说明。产品内「版本日志」面板会展示面向设计师的精简摘要，日常小修补会归并到下一次重要更新中统一呈现。详细维护规范见[发布与归并规则](specs/VERSIONING-AND-DESKTOP.md#4-文件菜单里的版本日志)。
 
+## 0.24.1 · 2026-12-03
+
+- 修复选中空白 iPhone 16 后多页流程被限制为 10 轮且无法继续创建画板的问题。
+- 连续 5 轮无进展时提醒模型，连续 8 轮自动停止。会话保存停止原因、质检状态和画板 ID，支持一键续画。
+
 ## 0.24.0 · 2026-12-02
 
 - 内置引擎迁移至 Vercel AI SDK v7（ai-sdk-model.ts、design-plan.ts、agent-loop.ts、canvas-tools.ts）：支持 OpenAI-Compatible / Anthropic / Google 三协议与 DeepSeek DSML 恢复、非 SSE 200 JSON 兼容、动态按屏步数预算（3 屏 46 步）、屏间 HTML 历史自动压缩与空画板/连线 Completion Gate 硬拦截

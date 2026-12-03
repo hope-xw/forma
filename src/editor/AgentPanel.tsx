@@ -3,6 +3,7 @@ import { createPortal } from "react-dom";
 import { useAnchoredPopover } from "./useAnchoredPopover";
 import { DesignPlanBar } from "./agent/DesignPlanBar";
 import {
+  AlertTriangle,
   ArrowUp,
   Globe,
   Cpu,
@@ -89,27 +90,35 @@ export function AgentPanel(props: AgentPanelProps) {
   return (
     <div className="panel-body agent-panel-root">
       <PanelHeader {...header} />
-      {direction.visible && (
-        <div className="wave-agent-direction-slot">
-          <DesignDirectionCard
-            value={direction.value}
-            disabled={direction.disabled}
-            busy={direction.busy}
-            onSave={direction.onSave}
-            onExtractFromDocument={direction.onExtractFromDocument}
-          />
-        </div>
+      <div className="agent-session-body">
+        {direction.visible && (
+          <div className="wave-agent-direction-slot">
+            <DesignDirectionCard
+              value={direction.value}
+              disabled={direction.disabled}
+              busy={direction.busy}
+              onSave={direction.onSave}
+              onExtractFromDocument={direction.onExtractFromDocument}
+            />
+          </div>
+        )}
+        {conversation.designPlan && (
+          <div className="wave-agent-direction-slot">
+            <DesignPlanBar
+              plan={conversation.designPlan}
+              onFocusNode={conversation.onFocusNode}
+            />
+          </div>
+        )}
+        {drawer && <EpisodeDrawer key={drawer.scopeProjectId} {...drawer} />}
+        <Conversation {...conversation} />
+      </div>
+      {conversation.incompleteTurn && (
+        <IncompleteBar
+          view={conversation}
+          summary={conversation.incompleteTurn}
+        />
       )}
-      {conversation.designPlan && (
-        <div className="wave-agent-direction-slot">
-          <DesignPlanBar
-            plan={conversation.designPlan}
-            onFocusNode={conversation.onFocusNode}
-          />
-        </div>
-      )}
-      {drawer && <EpisodeDrawer key={drawer.scopeProjectId} {...drawer} />}
-      <Conversation {...conversation} />
       <Composer {...composer} />
       {skillsModal && <SkillsModal {...skillsModal} />}
       {modelConfig && <ModelConfigModal {...modelConfig} />}
@@ -259,6 +268,61 @@ function PanelHeader(view: AgentSession["header"]) {
   );
 }
 
+function UndoTurnButton({ onUndo }: { onUndo?: () => void }) {
+  return (
+    <button
+      type="button"
+      aria-label="撤回本轮"
+      data-tip="撤回本轮"
+      data-tip-kbd="⌘Z"
+      data-tip-side="top"
+      disabled={!onUndo}
+      onClick={onUndo}
+    >
+      <Undo2 size={12} />
+      撤回本轮 (⌘Z)
+    </button>
+  );
+}
+
+function IncompleteBar({
+  view,
+  summary,
+}: {
+  view: AgentSession["conversation"];
+  summary: NonNullable<AgentSession["conversation"]["incompleteTurn"]>;
+}) {
+  return (
+    <div className="agent-undo-bar harness-incomplete-bar" role="status">
+      <span className="agent-undo-msg">
+        <AlertTriangle size={13} aria-hidden="true" />
+        {summary.remainingScreenTitles.length
+          ? `已完成 ${summary.completedScreens}/${summary.totalScreens} 页，剩余 ${summary.remainingScreenTitles.length} 页未画完`
+          : view.incompleteWrote
+            ? "本轮中途停止，已保留当前画布修改"
+            : "本轮中途停止，可继续完成设计"}
+      </span>
+      <div className="agent-undo-actions">
+        <button
+          type="button"
+          className="harness-resume"
+          aria-label="继续完成剩余页面"
+          data-tip="继续完成剩余页面"
+          data-tip-desc="保留已完成画板，自动续画剩余未完成页面"
+          data-tip-side="top"
+          disabled={view.busy}
+          onClick={view.onResumeIncomplete}
+        >
+          继续完成剩余页面
+        </button>
+        <UndoTurnButton
+          onUndo={view.canUndoIncomplete ? view.onUndo : undefined}
+        />
+      </div>
+    </div>
+  );
+}
+
 function Conversation(view: AgentSession["conversation"]) {
   return (
     <div className="agent-workspace-scroll">
@@ -380,7 +444,7 @@ function Conversation(view: AgentSession["conversation"]) {
           {view.preview && <ProposalPreviewCard {...view.preview} />}
 
           {/* Post-Apply Confirmation & Quick Actions */}
-          {view.showApplied && (
+          {!view.incompleteTurn && view.showApplied && (
             <div className="agent-undo-bar harness-direct-bar" role="status">
               <span className="agent-undo-msg">
                 <Check size={13} />
@@ -413,17 +477,7 @@ function Conversation(view: AgentSession["conversation"]) {
                   </button>
                 )}
                 {view.onUndo ? (
-                  <button
-                    type="button"
-                    aria-label="撤回本轮"
-                    data-tip="撤回本轮"
-                    data-tip-kbd="⌘Z"
-                    data-tip-side="top"
-                    onClick={view.onUndo}
-                  >
-                    <Undo2 size={12} />
-                    撤回本轮 (⌘Z)
-                  </button>
+                  <UndoTurnButton onUndo={view.onUndo} />
                 ) : (
                   <span className="agent-undo-hint">⌘Z 可撤回</span>
                 )}

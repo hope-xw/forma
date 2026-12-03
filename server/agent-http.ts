@@ -1,3 +1,4 @@
+import { resumeDesignPlanSchema } from "../src/agent/harness/design-plan-schema";
 import type { IncomingMessage, ServerResponse } from "node:http";
 import { z } from "zod";
 import { randomUUID } from "node:crypto";
@@ -355,6 +356,7 @@ const harnessId = z.string().trim().min(1).max(256);
 const skillIds = z.array(z.string().trim().min(1).max(120)).max(64);
 const chatRequestSchema = chatFields
   .extend({
+    resumeDesignPlan: resumeDesignPlanSchema.optional(),
     harnessMode: z.boolean().optional(),
     engineMode: z.enum(["builtin", "managed-cli"]).optional(),
     managedCli: z.enum(["claude", "codex", "opencode", "dsh"]).optional(),
@@ -1624,7 +1626,10 @@ export function createAgentRequestHandler(options: AgentHttpOptions = {}) {
                 supportsVision: cliId !== "dsh",
               };
               const enableScopePlan =
-                !ctx.selection && !ctx.selectionCount && !ctx.confirmedScope;
+                !ctx.selection &&
+                !ctx.selectionCount &&
+                !ctx.resumeDesignPlan &&
+                !ctx.confirmedScope;
               const skills = new ProgressiveSkillLoader(
                 tools.skillProvider,
                 ctx,
@@ -1647,6 +1652,7 @@ export function createAgentRequestHandler(options: AgentHttpOptions = {}) {
                 enableScopePlan,
                 supportsClientBridge: true,
                 emptyArtboards: emptyArtboards(ctx.document),
+                resumeDesignPlan: executor.planManager.plan,
               });
               const cli = await runManagedCliHarness({
                 cliId,

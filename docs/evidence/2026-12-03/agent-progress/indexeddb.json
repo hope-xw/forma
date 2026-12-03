@@ -1,0 +1,1 @@
+{"name":"IndexedDB transactions coordinate independent connections, ignore corrupt records and persist after reopen","browser":"158.0.8127.89","assertions":14,"result":"pass"}

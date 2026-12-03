@@ -42,6 +42,7 @@ import {
   deleteAgentSession,
 } from "../../infrastructure/agent-session-store";
 import { compactConversationIfNeeded } from "../../agent/harness/context-manager";
+import { incompleteTurnSummary, buildResumePrompt } from "./incomplete-turn";
 import type { SessionMessage } from "./ChatMessageItem";
 import {
   buildManualEpisodeFromSelection,
@@ -1219,6 +1220,7 @@ export function useAgentSession({
   }
 
   async function runChat(inputReq: {
+    resumeDesignPlan?: DesignTaskPlan;
     prompt: string;
     mentions: ComposerMention[];
     attachments?: AgentAttachment[];
@@ -1255,14 +1257,19 @@ export function useAgentSession({
     }
     const {
       document: renderedDocument,
-      selection: sel,
-      selectionCount: count,
-      hasSelection: selected,
+      selection: currentSelection,
+      selectionCount: currentCount,
+      hasSelection: currentHasSelection,
       viewportCenter: center,
       effectiveStatus: currentStatus,
       messages: currentMessages,
     } = latestRef.current;
 
+    const resumeMultiScreen =
+      (inputReq.resumeDesignPlan?.screens.length ?? 0) > 1;
+    const sel = resumeMultiScreen ? null : currentSelection;
+    const count = resumeMultiScreen ? 0 : currentCount;
+    const selected = !resumeMultiScreen && currentHasSelection;
     const doc = getLatestDocument?.() ?? renderedDocument;
     const forceGateway = Boolean(
       inputReq.forceGateway ||
@@ -1336,7 +1343,7 @@ export function useAgentSession({
     let liveEpisodes: DesignEpisode[];
     let sessionIdentity: SessionIdentity;
     setBusy(true);
-    setLiveDesignPlan(null);
+    setLiveDesignPlan(inputReq.resumeDesignPlan ?? null);
     setLiveTimeline([]);
     setLiveText("");
     setLiveThoughtText("");
@@ -1519,7 +1526,7 @@ export function useAgentSession({
     let focused = false;
     let wrote = false;
     let thought = "";
-    let turnPlan: DesignTaskPlan | undefined;
+    let turnPlan = inputReq.resumeDesignPlan;
     let replyText = "";
     let bridgeToken = "";
     let summary = session?.sessionSummary;
@@ -1891,6 +1898,7 @@ export function useAgentSession({
           .filter(Boolean)
           .join("\n"),
         designPlan: turnPlan,
+        stoppedReason: "aborted",
         directApplied: wrote,
         thoughtText: thought,
         timeline: timeline.map((t) =>
@@ -2021,6 +2029,7 @@ export function useAgentSession({
             ...(inputReq.pinContext ? { pinContext: inputReq.pinContext } : {}),
 
             harnessMode: true,
+            resumeDesignPlan: inputReq.resumeDesignPlan,
             engineMode: forceGateway ? "builtin" : engineMode,
             managedCli,
             webSearchEnabled,
@@ -2150,6 +2159,7 @@ export function useAgentSession({
         directApplied,
         timeline: harnessResult ? finalSteps : undefined,
         designPlan: harnessResult?.designPlan ?? turnPlan,
+        stoppedReason: harnessResult?.stoppedReason,
         qaReports: harnessResult?.qaReports,
         thoughtText: thought || undefined,
         createdRootIds:
@@ -2247,6 +2257,20 @@ export function useAgentSession({
         abort.current = null;
       }
     }
+  }
+
+  const latestTurn = [...messages]
+    .reverse()
+    .find((m) => m.role === "assistant" && !m.rolledBack && !m.discarded);
+  const incompleteSummary = busy ? null : incompleteTurnSummary(latestTurn);
+  function resumeRemainingScreens() {
+    if (!incompleteSummary || busy) return;
+    void runChat({
+      prompt: buildResumePrompt(incompleteSummary.remainingScreenTitles),
+      mentions: [],
+      resumeDesignPlan: latestTurn?.designPlan,
+      explorationCount: 1,
+    });
   }
 
   function submitComposer(
@@ -2850,18 +2874,11 @@ export function useAgentSession({
     },
     drawer: memoryDrawerOpen ? drawer : null,
     conversation: {
-      designPlan:
-        (busy && liveDesignPlan) ||
-        [...messages]
-          .reverse()
-          .find(
-            (m) =>
-              m.role === "assistant" &&
-              !m.rolledBack &&
-              !m.discarded &&
-              m.designPlan,
-          )?.designPlan ||
-        null,
+      designPlan: (busy ? liveDesignPlan : latestTurn?.designPlan) ?? null,
+      incompleteTurn: incompleteSummary,
+      incompleteWrote: latestTurn?.directApplied,
+      canUndoIncomplete: canRollback && latestTurn?.id === undoableTurn,
+      onResumeIncomplete: resumeRemainingScreens,
       localCodex,
       isEmptyConversation,
       selectedNode,

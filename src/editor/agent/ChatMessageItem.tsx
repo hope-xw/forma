@@ -1,3 +1,4 @@
+import { incompleteTurnSummary } from "./incomplete-turn";
 import {
   AlertTriangle,
   BookOpen,
@@ -380,6 +381,13 @@ export function ChatMessageItem({
   onScopeChoice(index: number, choice: string): void;
   onScopeConfirm(): void;
 }) {
+  const partial =
+    msg.directApplied &&
+    !msg.rolledBack &&
+    Boolean(
+      (msg.stoppedReason && msg.stoppedReason !== "completed") ||
+      incompleteTurnSummary(msg),
+    );
   return (
     <div
       className={`agent-msg ${msg.role === "user" ? "agent-msg-user" : "agent-msg-assistant"}`}
@@ -405,8 +413,11 @@ export function ChatMessageItem({
         )}
         {(msg.directApplied || msg.rolledBack) && (
           <div className="harness-direct-bar">
-            <span className="agent-msg-badge">
-              {msg.rolledBack ? "已撤回" : "已写入画布"}
+            <span
+              className="agent-msg-badge"
+              data-incomplete={partial || undefined}
+            >
+              {msg.rolledBack ? "已撤回" : partial ? "部分完成" : "已写入画布"}
             </span>
             {canRollbackTurn && !msg.rolledBack && (
               <button

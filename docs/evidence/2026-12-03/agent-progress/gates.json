@@ -1,0 +1,135 @@
+{
+  "version": "0.24.1",
+  "platform": "macOS arm64",
+  "chromium": "158.0.8127.89",
+  "nodeSuite": {
+    "total": 1795,
+    "passed": 1794,
+    "failed": 0,
+    "skipped": 1
+  },
+  "browserIndexedDB": {
+    "name": "IndexedDB transactions coordinate independent connections, ignore corrupt records and persist after reopen",
+    "browser": "158.0.8127.89",
+    "assertions": 14,
+    "result": "pass"
+  },
+  "architecture": {
+    "violations": 0,
+    "asAny": 0,
+    "cssImportant": 3,
+    "cssImportantLimit": 25
+  },
+  "browserChecks": {
+    "agent-harness": {
+      "coldAgentRequests": 0,
+      "reusedEmptyIphone16": true,
+      "midStreamProgressiveObserved": true,
+      "workingHudObserved": true,
+      "noLegacyAcceptGate": true,
+      "noPermanentSkillDrawer": true,
+      "singleStepUndoAndRedoVerified": true,
+      "turn2ManualDiffPreserved": true,
+      "reloadSessionPersisted": true,
+      "darkThemeOverflowFree": true,
+      "exportZipBytes": 36062
+    },
+    "agent-canvas-chat": {
+      "projectMemory": {
+        "migratedEpisodes": 6,
+        "selectedBoardsArchived": 2,
+        "durableCommittedRoots": 2,
+        "promotionRetriedAfterQuotaError": true,
+        "crossFileTools": [
+          "search_project_episodes",
+          "get_episode_details"
+        ]
+      },
+      "guideContrast": {
+        "light": {
+          "status": 6.406530849084771,
+          "error": 6.4700447145121895
+        },
+        "dark": {
+          "status": 7.310717861923301,
+          "error": 7.357978071216264
+        }
+      },
+      "officialGuideAndAnnotationsPreserved": true,
+      "compiledCampaignArtboards": 2,
+      "exportedProject": {
+        "path": "output/playwright/agent-canvas-chat-check.zip",
+        "bytes": 85991
+      },
+      "editedInstanceTextAndVariant": true,
+      "reopenedExportedDesign": true,
+      "libraryPlaybookEdited": true,
+      "assetAnnotationsUndoable": true,
+      "scopeConfirmOneShot": true,
+      "hybridMultiArtboardVerified": true,
+      "hybridTokenBindings": 2,
+      "startupAgentRequests": 0,
+      "explicitProvider": true,
+      "prefixConflict": true,
+      "metadataSource": "provider-api",
+      "refreshPreservedOverrides": true,
+      "importedSkill": true,
+      "loginToolCallsPerPrompt": [
+        4,
+        3
+      ],
+      "activatedSkillsPerPrompt": [
+        2,
+        1
+      ],
+      "appliedNodes": 5,
+      "singleStepUndo": true,
+      "htmlFirstCompiled": true,
+      "htmlFirstLayers": 5,
+      "automaticCritiqueRequests": 0,
+      "staleConfirmationStopped": true
+    },
+    "agent-incomplete": [
+      {
+        "theme": "light",
+        "viewport": [
+          1200,
+          600
+        ],
+        "coldRequests": 0,
+        "stalledAfter": 8,
+        "steeredAfter": 5,
+        "remaining": 3,
+        "resumed": 4,
+        "afterUndo": 1,
+        "preservedNodes": 4,
+        "colors": {
+          "background": "rgb(255, 244, 221)",
+          "foreground": "rgb(112, 64, 0)"
+        }
+      },
+      {
+        "theme": "dark",
+        "viewport": [
+          1200,
+          600
+        ],
+        "coldRequests": 0,
+        "stalledAfter": 8,
+        "steeredAfter": 5,
+        "remaining": 3,
+        "resumed": 4,
+        "afterUndo": 1,
+        "preservedNodes": 4,
+        "colors": {
+          "background": "rgb(54, 42, 28)",
+          "foreground": "rgb(255, 212, 139)"
+        }
+      }
+    ]
+  },
+  "verifiedExports": [
+    "agent-harness",
+    "agent-canvas-chat"
+  ]
+}

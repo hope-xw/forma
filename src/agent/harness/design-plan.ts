@@ -27,6 +27,29 @@ export class DesignPlanManager {
     return this.current;
   }
 
+  restorePlan(plan: DesignTaskPlan, doc: DesignDocument) {
+    const boards = new Set(
+      doc.nodes
+        .filter((n) => n.type === "frame" && n.parentId === null)
+        .map((n) => n.id),
+    );
+    const screens = plan.screens.map((s) =>
+      s.artboardId && !boards.has(s.artboardId)
+        ? {
+            key: s.key,
+            title: s.title,
+            width: s.width,
+            height: s.height,
+            role: s.role,
+            status: "pending" as const,
+            sectionsBuilt: 0,
+            repairRounds: 0,
+          }
+        : s,
+    );
+    return this.publish({ ...plan, screens });
+  }
+
   setPlan(input: PlanInput) {
     const keys = new Set(input.screens.map((s) => s.key));
     if (!keys.size || keys.size !== input.screens.length)
@@ -124,11 +147,14 @@ export class DesignPlanManager {
     baseMaxSteps?: number;
   }) {
     const count = this.current?.screens.length ?? 0;
-    if (!options.hasSelection && count > 1)
-      return Math.max(options.baseMaxSteps ?? 0, Math.min(56, 10 + 12 * count));
+    if (count > 1)
+      return Math.max(
+        options.baseMaxSteps ?? 0,
+        Math.min(200, Math.max(80, 30 * count)),
+      );
     return (
       options.baseMaxSteps ??
-      (options.hasSelection ? 10 : options.explorationCount === 3 ? 36 : 22)
+      (options.explorationCount === 3 ? 60 : options.hasSelection ? 24 : 48)
     );
   }
 

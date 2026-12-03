@@ -39,6 +39,7 @@ import type {
   HarnessToolExecutorInterface,
 } from "./agent-loop";
 import { createAiSdkLanguageModel } from "./ai-sdk-model";
+import { designPlanInputSchema } from "./design-plan-schema";
 import { DesignPlanManager } from "./design-plan";
 import {
   MAX_CRITIC_REPAIR_ROUNDS,
@@ -97,24 +98,7 @@ const iconQuery = z.strictObject({
   count: z.number().int().min(1).max(24).optional(),
 });
 const schemas = {
-  set_design_plan: z.strictObject({
-    summary: z.string().min(1).max(4000),
-    screens: z
-      .array(
-        z.strictObject({
-          key: id,
-          title,
-          width: z.number().min(120).max(4096),
-          height: z.number().min(120).max(12000),
-          role: z.enum(["primary", "detail", "overlay", "exception"]),
-        }),
-      )
-      .min(1)
-      .max(32),
-    flows: z
-      .array(z.strictObject({ from: id, to: id, trigger: title }))
-      .max(128),
-  }),
+  set_design_plan: designPlanInputSchema,
   resolve_icon: iconQuery
     .partial()
     .extend({ items: z.array(iconQuery).min(1).max(16).optional() }),
@@ -457,6 +441,7 @@ export class HarnessCanvasToolExecutor implements HarnessToolExecutorInterface {
     string,
     Pick<HtmlArtboardSpec, "role" | "parentRef" | "refId">
   >();
+  private readonly selectedBlankBoardId?: string;
   private reusedArtboardId?: string;
   private changes = 0;
   readonly planManager: DesignPlanManager;
@@ -493,6 +478,12 @@ export class HarnessCanvasToolExecutor implements HarnessToolExecutorInterface {
       runId: ctx.runId ?? crypto.randomUUID(),
       document: structuredClone(ctx.document),
     };
+    if (ctx.selection && (ctx.selectionCount ?? 1) === 1)
+      this.selectedBlankBoardId = emptyFrames(ctx.document).find(
+        (n) => n.id === ctx.selection && !n.locked && !n.instance,
+      )?.id;
+    if (ctx.resumeDesignPlan)
+      this.planManager.restorePlan(ctx.resumeDesignPlan, ctx.document);
     indexPublishedScene(this.workingDocument);
     this.nodeLedger = structuredClone(ctx.nodeLedger ?? []);
     this.legacy = new FormaToolExecutor(this.ctx);
@@ -696,13 +687,21 @@ export class HarnessCanvasToolExecutor implements HarnessToolExecutorInterface {
   private create(raw: unknown, step: number) {
     const args = schemas.create_artboard.parse(raw);
     const doc = this.workingDocument;
-    const selected = doc.nodes.find((n) => n.id === this.ctx.selection);
+    const selectedId =
+      this.ctx.selection ??
+      (!this.createdRootIds.length && this.selectedBlankBoardId);
+    const selected = doc.nodes.find((n) => n.id === selectedId);
     if (
       (this.ctx.selection && (!selected || selected.parentId)) ||
       (!selected && this.ctx.selectionCount)
     )
       throw Error("当前选区限定在图层，请使用 mutate_nodes");
-    const candidates = emptyFrames(doc).filter((n) => !n.locked && !n.instance);
+    const boundIds = new Set(
+      this.planManager.plan?.screens.map((screen) => screen.artboardId),
+    );
+    const candidates = emptyFrames(doc).filter(
+      (n) => !n.locked && !n.instance && !boundIds.has(n.id),
+    );
     const selectedEmpty = selected
       ? candidates.find((n) => n.id === selected.id)
       : undefined;
@@ -714,6 +713,23 @@ export class HarnessCanvasToolExecutor implements HarnessToolExecutorInterface {
         throw Error(
           "当前选区限定在已有画板，无法在选区外创建或改写其他画板，请使用 append_html_section 或 mutate_nodes",
         );
+    }
+    const resumedScreen =
+      this.ctx.resumeDesignPlan &&
+      this.planManager.plan?.screens.find((s) =>
+        args.refId ? s.key === args.refId : s.title === args.name,
+      );
+    if (resumedScreen?.artboardId) {
+      const board = this.board(resumedScreen.artboardId);
+      return {
+        ok: true,
+        artboardId: board.id,
+        reused: true,
+        status: resumedScreen.status,
+        width: board.style.width,
+        height: board.style.height,
+        summary: "画板已存在，请保留已有内容。",
+      };
     }
     const candidate = candidates[0];
     const reuse = selectedEmpty
@@ -1633,12 +1649,24 @@ export class HarnessCanvasToolExecutor implements HarnessToolExecutorInterface {
         case "finish_artboard":
           result = await this.finish(raw, signal);
           break;
-        case "set_design_plan":
+        case "set_design_plan": {
+          const declaration = schemas.set_design_plan.parse(raw);
           result = {
             ok: true,
-            plan: this.planManager.setPlan(schemas.set_design_plan.parse(raw)),
+            plan:
+              (this.ctx.resumeDesignPlan && this.planManager.plan) ??
+              this.planManager.setPlan(declaration),
           };
+          // A declared multi-screen flow may grow beyond its initially blank canvas.
+          if (
+            this.selectedBlankBoardId &&
+            (this.planManager.plan?.screens.length ?? 0) > 1
+          ) {
+            this.ctx.selection = null;
+            this.ctx.selectionCount = 0;
+          }
           break;
+        }
         case "resolve_icon":
           result = await this.resolveIcon(raw, signal);
           break;

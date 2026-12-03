@@ -304,6 +304,7 @@ export function buildHarnessSystemPrompt(input: {
   preloadedSkills: ActivatedSkillPayload[];
   enableScopePlan: boolean;
   supportsClientBridge: boolean;
+  resumeDesignPlan?: HarnessChatContext["resumeDesignPlan"];
   emptyArtboards: Array<{
     id: string;
     name: string;
@@ -345,6 +346,9 @@ export function buildHarnessSystemPrompt(input: {
       ? "Confirmed scope: " + JSON.stringify(ctx.confirmedScope)
       : input.enableScopePlan &&
         "Use propose_scope_plan only for unclear multi-screen scope.",
+    input.resumeDesignPlan &&
+      "Continue this existing plan. Preserve completed artboards. Use the existing artboardId for each bound screen and create only unbound screens.\n" +
+        JSON.stringify(input.resumeDesignPlan),
     ctx.selection && "Selected node: " + ctx.selection,
     ctx.pinContext && "Local edit targets: " + JSON.stringify(ctx.pinContext),
     formatNodeLedgerBlock(ctx.nodeLedger),

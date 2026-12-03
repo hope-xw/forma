@@ -37,6 +37,31 @@ export class LoopGuard {
     ok: boolean;
     mutatedCanvas: boolean;
   }[] = [];
+  private consecutiveNoProgressTurns = 0;
+
+  recordTurnProgress(input: {
+    madeCanvasOrPlanProgress: boolean;
+    completedArtboard?: boolean;
+  }):
+    | { action: "continue" }
+    | { action: "steer"; steeringMessage: string }
+    | { action: "abort_stalled"; reason: string } {
+    if (input.madeCanvasOrPlanProgress) this.consecutiveNoProgressTurns = 0;
+    else this.consecutiveNoProgressTurns++;
+    if (this.consecutiveNoProgressTurns >= 8)
+      return {
+        action: "abort_stalled",
+        reason: "连续 8 轮未产生新的画布绘制或计划推进，已自动停止以避免空转。",
+      };
+    if (this.consecutiveNoProgressTurns === 5)
+      return {
+        action: "steer",
+        steeringMessage:
+          "已连续多轮未产生新的画布绘制或计划推进。请停止重复查询，立即调用 create_artboard / append_html_section / mutate_nodes / finish_artboard 推进当前未完成画板。",
+      };
+    return { action: "continue" };
+  }
+
   private wrapUpBudget?: number;
 
   recordToolOutcome(input: ToolOutcome): {
@@ -79,11 +104,7 @@ export class LoopGuard {
   }
 
   shouldInjectSoftWrapUp(step: number, maxSteps: number) {
-    if (
-      this.wrapUpBudget === maxSteps ||
-      maxSteps < 4 ||
-      step !== maxSteps - (maxSteps >= 6 ? 3 : 2)
-    )
+    if (this.wrapUpBudget === maxSteps || maxSteps < 4 || step !== maxSteps - 3)
       return false;
     this.wrapUpBudget = maxSteps;
     return true;

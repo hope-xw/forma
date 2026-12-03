@@ -290,6 +290,7 @@ export type HarnessStreamEvent =
 
 /** Extended input context for Harness runs (backward-compatible superset of DesignChatContext). */
 export interface HarnessChatContext extends DesignChatContext {
+  resumeDesignPlan?: DesignTaskPlan;
   engineMode?: HarnessEngineMode;
   managedCli?: ManagedCliId;
   webSearchEnabled?: boolean;
@@ -413,6 +414,7 @@ export interface PersistedAgentTurn {
   text: string;
   summary?: string;
   mode?: HarnessChatResult["mode"];
+  stoppedReason?: HarnessChatResult["stoppedReason"];
   directApplied?: boolean;
   rolledBack?: boolean;
   createdRootIds?: string[];

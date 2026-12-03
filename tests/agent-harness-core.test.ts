@@ -358,8 +358,8 @@ test("LoopGuard normalizes nested argument order, steers on repeat, breaks on th
   );
   assert.equal(fail('{"x":2,"a":{"b":1,"a":2}}').action, "continue");
   assert.equal(guard.shouldInjectSoftWrapUp(1, 3), false);
-  assert.equal(guard.shouldInjectSoftWrapUp(2, 4), true);
-  assert.equal(guard.shouldInjectSoftWrapUp(2, 4), false);
+  assert.equal(guard.shouldInjectSoftWrapUp(2, 5), true);
+  assert.equal(guard.shouldInjectSoftWrapUp(2, 5), false);
   assert.match(guard.softWrapUpMessage(), /finish_artboard/);
 });
 
@@ -953,7 +953,7 @@ test("manual compaction emits once; scope clarification stops the batch immediat
   );
 });
 
-test("loop injects wrap-up once at maxSteps - 2 and stops at the exact step budget", async () => {
+test("loop injects wrap-up once at maxSteps - 3 and stops at the exact step budget", async () => {
   let turns = 0;
   const tools = executor(() => ok("检查完毕"));
   const adapter = mockAdapter(async (req) => {
@@ -974,11 +974,11 @@ test("loop injects wrap-up once at maxSteps - 2 and stops at the exact step budg
     capabilities,
     signal,
     messages: [user("检查")],
-    maxSteps: 4,
+    maxSteps: 5,
   });
   assert.equal(res.stoppedReason, "step_budget");
-  assert.equal(turns, 4);
-  assert.deepEqual(tools.finished, [4]);
+  assert.equal(turns, 5);
+  assert.deepEqual(tools.finished, [5]);
 });
 
 test("manual checkpoint with exactly four messages preserves their full working context", async () => {
@@ -1043,4 +1043,103 @@ test("loop preserves Markdown links while suppressing a split JSON block after v
   });
   assert.equal(output.join("").trim(), "[首页](forma://board)");
   assert.equal(result.reply, output.join("").trim());
+});
+
+test("stall watchdog steers on the fifth tool turn and stops on the eighth, counting each batch once", async () => {
+  let turns = 0;
+  const tools = executor(() => ok("检查完毕"));
+  const adapter = mockAdapter(async (req) => {
+    turns++;
+    assert.equal(
+      req.messages.filter((m) => m.text.includes("已连续多轮未产生")).length,
+      turns >= 6 ? 1 : 0,
+    );
+    return {
+      text: "",
+      structuredModeUsed: "tool_call",
+      toolCalls: [
+        call("inspect_layout", "a" + turns),
+        call("search_nodes", "b" + turns),
+      ],
+    };
+  });
+  const result = await runHarnessAgentLoop({
+    adapter,
+    executor: tools,
+    capabilities,
+    signal,
+    messages: [user("设计")],
+    maxSteps: 120,
+  });
+  assert.equal(turns, 8);
+  assert.equal(result.stoppedReason, "doom_loop");
+  assert.match(result.reply, /连续 8 轮/);
+  assert.equal(
+    result.timeline.filter(
+      (item) =>
+        item.kind === "warning" &&
+        item.title === "长时间无画布进展，已自动停止",
+    ).length,
+    1,
+  );
+});
+
+test("watchdog resets its streak when any tool records progress", () => {
+  const guard = new LoopGuard();
+  const idle = () =>
+    guard.recordTurnProgress({ madeCanvasOrPlanProgress: false }).action;
+  for (let cycle = 0; cycle < 2; cycle++) {
+    assert.deepEqual(Array.from({ length: 7 }, idle), [
+      "continue",
+      "continue",
+      "continue",
+      "continue",
+      "steer",
+      "continue",
+      "continue",
+    ]);
+    assert.equal(
+      guard.recordTurnProgress({ madeCanvasOrPlanProgress: true }).action,
+      "continue",
+    );
+  }
+  assert.equal(Array.from({ length: 8 }, idle)[7], "abort_stalled");
+});
+
+test("successful plan, QA, prototype and token tools each reset read-only rounds without a canvas mutation", async () => {
+  for (const name of [
+    "set_design_plan",
+    "finish_artboard",
+    "wire_prototype",
+    "set_design_tokens",
+    "draw",
+  ]) {
+    let turns = 0;
+    const tools = executor((c) => ok("已执行", c.name === "draw"));
+    const adapter = mockAdapter(async (req) => {
+      turns++;
+      if (turns === 14)
+        return { text: "完成", structuredModeUsed: "tool_call" };
+      const action = turns === 7 ? name : "inspect_layout";
+      assert.equal(
+        req.messages.filter((m) => m.text.includes("已连续多轮未产生")).length,
+        Number(turns > 5) + Number(turns > 12),
+      );
+      return {
+        text: "",
+        structuredModeUsed: "tool_call",
+        toolCalls: [call(action, String(turns))],
+      };
+    });
+    const result = await runHarnessAgentLoop({
+      adapter,
+      executor: tools,
+      capabilities,
+      signal,
+      messages: [user("继续")],
+      maxSteps: 80,
+    });
+    assert.equal(result.stoppedReason, "completed", name);
+    assert.equal(turns, 14);
+  }
 });

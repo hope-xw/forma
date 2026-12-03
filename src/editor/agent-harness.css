@@ -289,6 +289,58 @@
   .harness-direct-bar .agent-msg-badge {
     color: var(--figma-green);
   }
+  .agent-panel-root {
+    --harness-amber-text: #704000;
+    --harness-amber-bg: #fff4dd;
+    --harness-amber-border: #d5ac66;
+  }
+  [data-theme="dark"] .agent-panel-root {
+    --harness-amber-text: #ffd48b;
+    --harness-amber-bg: #362a1c;
+    --harness-amber-border: #80633b;
+  }
+  .agent-undo-bar.harness-incomplete-bar,
+  .harness-direct-bar .agent-msg-badge[data-incomplete="true"] {
+    color: var(--harness-amber-text);
+    background: var(--harness-amber-bg);
+    border-color: var(--harness-amber-border);
+  }
+  .agent-session-body {
+    display: contents;
+  }
+  .agent-undo-bar.harness-incomplete-bar {
+    flex: none;
+    margin: 4px 10px;
+    padding: 6px;
+  }
+  .harness-incomplete-bar .agent-undo-actions {
+    gap: 4px;
+  }
+  .harness-incomplete-bar .agent-undo-actions button {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    padding-inline: 5px;
+  }
+  @media (max-height: 680px) {
+    .agent-session-body:has(+ .harness-incomplete-bar) {
+      display: block;
+      flex: 1;
+      min-height: 0;
+      overflow-y: auto;
+    }
+    .agent-session-body:has(+ .harness-incomplete-bar) .agent-workspace-scroll {
+      overflow: visible;
+    }
+  }
+  .harness-incomplete-bar .agent-undo-msg svg {
+    color: var(--harness-amber-text);
+  }
+  .harness-incomplete-bar button.harness-resume {
+    color: var(--harness-amber-bg);
+    background: var(--harness-amber-text);
+    border-color: var(--harness-amber-text);
+  }
   .harness-mention-options {
     position: absolute;
     inset: auto 0 100%;

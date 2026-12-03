@@ -361,6 +361,8 @@ export async function runHarnessAgentLoop(input: HarnessLoopInput) {
       });
       const images: AdapterImageAttachment[] = [],
         steering: string[] = [];
+      let madeCanvasOrPlanProgress = false;
+      let completedArtboard = false;
       for (const [index, call] of response.toolCalls.entries()) {
         signal.throwIfAborted();
         const { label, targetSummary } = executor.labelForTool(
@@ -395,6 +397,15 @@ export async function runHarnessAgentLoop(input: HarnessLoopInput) {
             result: { ok: false, error: reason },
           };
         }
+        madeCanvasOrPlanProgress ||=
+          outcome.mutatedCanvas ||
+          (outcome.ok &&
+            [
+              "set_design_plan",
+              "finish_artboard",
+              "wire_prototype",
+              "set_design_tokens",
+            ].includes(call.name));
         const durationMs = Math.round(performance.now() - start);
         Object.assign(item, {
           detail: outcome.summary,
@@ -432,6 +443,7 @@ export async function runHarnessAgentLoop(input: HarnessLoopInput) {
           item.artboardId &&
           outcome.result.qaPass !== false
         ) {
+          completedArtboard = true;
           const name =
             executor.getNodeLedger().find((n) => n.nodeId === item.artboardId)
               ?.name ?? item.artboardId;
@@ -471,6 +483,23 @@ export async function runHarnessAgentLoop(input: HarnessLoopInput) {
           );
         }
         if (next.steeringMessage) steering.push(next.steeringMessage);
+      }
+      const stall = guard.recordTurnProgress({
+        madeCanvasOrPlanProgress,
+        completedArtboard,
+      });
+      if (madeCanvasOrPlanProgress) gateRejections = 0;
+      if (stall.action === "steer") steering.push(stall.steeringMessage);
+      if (stall.action === "abort_stalled") {
+        timeline.push({
+          id: "stall-" + step,
+          kind: "warning",
+          step,
+          title: "长时间无画布进展，已自动停止",
+          detail: stall.reason,
+          status: "warning",
+        });
+        return result("doom_loop", progress() + "\n" + stall.reason);
       }
       if (images.length)
         messages.push({
