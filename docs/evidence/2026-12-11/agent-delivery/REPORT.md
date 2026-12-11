@@ -35,3 +35,5 @@
 发布测试 1,824 项，1,823 项通过、0 项失败、1 项跳过（Node 内的原生 IndexedDB 用例）。格式、类型、生产构建以及[桌面只读安装包验收](../desktop-0.25.0.json)通过。随后再次只读挂载同一 DMG，从其中运行 Forma 0.25.0；测试使用隔离的用户目录与回放模型。浅色串行自动续做一次，深色同时调起两个模型请求并停止详情页起稿。两种模式各一次需求得到四页，实际保存两种文件并撤回。另将桌面端结果卡保存的 React ZIP 在空目录安装、构建，并独立打开点击购物流程。[桌面分工截图](desktop/parallel.png) · [桌面交付的 .forma](desktop/dark.forma) · [结果与 ZIP 校验值](desktop/result.json)。
 
 可以用 `node scripts/check-desktop-delivery.mjs "/挂载位置/Forma.app/Contents/MacOS/Forma"` 复验应用内生成、分工与下载。用例通过实际 Electron DownloadItem 指定 QA 保存目录。
+
+[GitHub 正式版 v0.25.0](https://github.com/hope-xw/forma/releases/tag/v0.25.0) 已设为 Latest。公开下载最新四个附件的全部字节，逐件重算 SHA-256，与安装包验收记录一致。原本地 0.24.1 的四个附件经远端复核后清理，`release/` 仅保留 0.25.0。[发布与匿名下载记录](publication.json)
