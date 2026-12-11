@@ -50,3 +50,7 @@ npm run test:exports -- agent-harness agent-delivery agent-canvas-chat
 # 本机已登录 Codex 且明确要调用真实模型时使用
 npm run test:browser -- agent-stream-codex
 ```
+
+## 公开下载验证
+
+[Forma v0.26.0](https://github.com/hope-xw/forma/releases/tag/v0.26.0) 已设为 Latest，源码标签对应 `66c22f7`。先核对两个版本共 8 个附件，再从公开地址匿名分段下载新版 DMG、ZIP 及两个更新索引，按顺序拼接后逐个核对完整文件的 SHA-256，全部与只读挂载验收记录一致。本地已移除 0.25.0 的四个附件，仅保留 0.26.0。临时传输草稿和分支已清除。[文件大小、校验值与本地清理记录](publication.json)

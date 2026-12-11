@@ -9,7 +9,7 @@
 - [x] 托管引擎尽早传输真实可用的增量，避免完整消息重复。
 - [x] 集成层修复正文与可见性，补齐产品入口分段验证、真实 Codex 与[验收记录](../../evidence/2026-12-11/live-generation/REPORT.md)。
 - [x] 版本 0.26.0 全量门禁、安装包与只读挂载流式操作验证。
-- [ ] GitHub 源码、标签和公开下载验证。
+- [x] GitHub 源码、标签和[公开下载验证](../../evidence/2026-12-11/live-generation/publication.json)。
 
 ## 任务归属和决策
 
