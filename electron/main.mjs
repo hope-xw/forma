@@ -628,7 +628,7 @@ function registerAppProtocol() {
       ) ||
       url.pathname === "/api/a2a" ||
       url.pathname === "/.well-known/agent-card.json" ||
-      /^\/api\/agent\/(providers|image-providers(?:\/[^/]+(?:\/(?:activate|test))?)?|images\/(?:generate|edit)|status|detect|profiles(?:\/[^/]+(?:\/refresh)?)?|skills(?:\/[^/]+)?|chat|critique|harness\/tool-result|library-playbook|code-connect\/scan|generate|sessions(?:\/(?:proposal(?:\/ack)?|sync|tabs|render-preview|export-react|delegate-design|context|components|search-nodes|node-details|design-system|lint|tasks\/[^/]+\/(?:complete|reject)))?)$/.test(
+      /^\/api\/agent\/(providers|image-providers(?:\/[^/]+(?:\/(?:activate|test))?)?|images\/(?:generate|edit)|status|detect|profiles(?:\/[^/]+(?:\/refresh)?)?|skills(?:\/[^/]+)?|chat|critique|harness\/tool-result|harness\/cancel-page-draft|library-playbook|code-connect\/scan|generate|sessions(?:\/(?:proposal(?:\/ack)?|sync|tabs|render-preview|export-react|delegate-design|context|components|search-nodes|node-details|design-system|lint|tasks\/[^/]+\/(?:complete|reject)))?)$/.test(
         url.pathname,
       )
     )

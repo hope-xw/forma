@@ -288,6 +288,8 @@ export interface AgentChatRequest {
   supportsClientBridge?: boolean;
   sessionId?: string;
   sessionSummary?: string;
+  parallelPages?: boolean;
+  maxModelRequests?: number;
   resumeDesignPlan?: HarnessChatResult["designPlan"];
   nodeLedger?: HarnessNodeLedgerEntry[];
   manualEditDiff?: ManualEditSummary[];

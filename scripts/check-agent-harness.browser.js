@@ -7,10 +7,7 @@ async (launcherPage) => {
 
   const repoRoot =
     process.env.FORMA_REPO_ROOT ?? process.env.INIT_CWD ?? process.cwd();
-  const evidenceDir = path.join(
-    repoRoot,
-    "docs/evidence/2026-12-02/agent-harness",
-  );
+  const evidenceDir = path.join(repoRoot, "output/playwright/agent-harness");
   await fs.mkdir(evidenceDir, { recursive: true });
 
   const retinaCtx = await launcherPage

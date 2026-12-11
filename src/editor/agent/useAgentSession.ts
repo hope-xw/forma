@@ -1,4 +1,16 @@
 import {
+  matchesConfirmedDraft,
+  verifyCompiledDraft,
+} from "../../agent/harness/confirmed-draft";
+import {
+  initialReloadDelivery,
+  consumeReloadDelivery,
+  armReloadDelivery,
+  reloadPolicy,
+  matchesReloadDelivery,
+} from "./reload-delivery";
+import { cancelDraftRequest } from "./PageTaskControls";
+import {
   useCallback,
   useEffect,
   useEffectEvent,
@@ -42,6 +54,8 @@ import {
   deleteAgentSession,
 } from "../../infrastructure/agent-session-store";
 import { compactConversationIfNeeded } from "../../agent/harness/context-manager";
+import { prepareTurnDelivery, requestedDeliveryFiles } from "./delivery-files";
+import type { DeliveryFileKind } from "../../agent/harness/types";
 import { incompleteTurnSummary, buildResumePrompt } from "./incomplete-turn";
 import type { SessionMessage } from "./ChatMessageItem";
 import {
@@ -196,7 +210,8 @@ export interface AgentPanelProps {
   onOpenFileBrowser?(): void;
   onOpenPromoteModule?(): void;
   onOpenSketchReconstruct?(): void;
-  onOpenPrototypePreview?(): void;
+  appVersion?: string;
+  onOpenPrototypePreview?(startFrameId?: string): void;
   canPromoteSelection?: boolean;
   onInstallProjectLibrary?(libraryId: string): Promise<void> | void;
   selection: string | null;
@@ -318,6 +333,7 @@ export function useAgentSession({
   onOpenPromoteModule,
   onOpenSketchReconstruct,
   onOpenPrototypePreview,
+  appVersion,
   canPromoteSelection,
   onInstallProjectLibrary,
   selection,
@@ -369,6 +385,17 @@ export function useAgentSession({
   const [engineMode, setEngineMode] = useState<HarnessEngineMode>(() =>
     readPreference("engineMode") === "managed-cli" ? "managed-cli" : "builtin",
   );
+  const [parallelPages, setParallelPages] = useState(
+    () => readPreference("parallelPages") === "true",
+  );
+  const [requestCap, setRequestCap] = useState(() => {
+    const n = Number(readPreference("requestCap"));
+    return Number.isSafeInteger(n) && n >= 1 && n <= 100000 ? String(n) : "";
+  });
+  const stopDraftRef = useRef<((taskId: string) => Promise<void>) | null>(null);
+  const [activePageTasks, setActivePageTasks] = useState<
+    CanvasWorkingState["tasks"]
+  >([]);
   const [managedCli, setManagedCli] = useState<ManagedCliId>(() => {
     const id = readPreference("managedCli");
     return id === "claude" || id === "opencode" || id === "dsh" ? id : "codex";
@@ -647,6 +674,7 @@ export function useAgentSession({
   const stopHarness = useRef<((message: string) => void) | null>(null);
   const [sessions, setSessions] = useState<PersistedAgentSession[]>([]);
   const activeSession = useRef<StoredSession | null>(null);
+  const reloadConsumed = useRef(false);
   const loadingSessions = useRef<Promise<void> | null>(null);
   const [compacting, setCompacting] = useState(false);
   const compactLock = useRef(false);
@@ -866,6 +894,45 @@ export function useAgentSession({
     });
   }
 
+  async function attachAcceptedDelivery(
+    messageId: string,
+    afterDoc: DesignDocument,
+  ) {
+    const message = latestRef.current.messages.find((m) => m.id === messageId);
+    if (
+      !message?.requestedFiles?.length ||
+      message.directApplied ||
+      message.delivery ||
+      incompleteTurnSummary(message)
+    )
+      return;
+    const delivery = await prepareTurnDelivery({
+      doc: afterDoc,
+      kinds: message.requestedFiles,
+      plan: message.designPlan,
+      rootIds: message.createdRootIds,
+      selection: latestRef.current.selection,
+      appVersion,
+    });
+    if (!panelMounted.current) return;
+    setMessages((turns) =>
+      turns.map((m) =>
+        m.id === messageId && !m.rolledBack && !m.discarded
+          ? { ...m, applied: true, delivery }
+          : m,
+      ),
+    );
+    const session = activeSession.current;
+    if (session?.turns.some((m) => m.id === messageId)) {
+      persistSession({
+        ...session,
+        turns: session.turns.map((m) =>
+          m.id === messageId ? { ...m, applied: true, delivery } : m,
+        ),
+      });
+    }
+  }
+
   useEffect(() => {
     const previous = prevProposalRef.current;
     prevProposalRef.current = activeProposal;
@@ -875,8 +942,11 @@ export function useAgentSession({
       event?.proposal === previous &&
       event.scopeProjectId === scopeId &&
       event.fileKey === effectiveFileKey;
-    if (accepted)
+    if (accepted) {
       markApplied(previous, event.afterDoc.revision, event.archiveNote);
+      if (activeProposalMsgId)
+        void attachAcceptedDelivery(activeProposalMsgId, event.afterDoc);
+    }
     if (activeProposalMsgId) {
       setMessages((messages) =>
         messages.map((m) =>
@@ -1004,6 +1074,7 @@ export function useAgentSession({
     const controller = abort.current;
     if (!controller) return;
     controller.abort();
+    stopDraftRef.current = null;
     if (stopHarness.current) {
       stopHarness.current("已停止生成");
     } else if (reportCancellation) {
@@ -1221,6 +1292,8 @@ export function useAgentSession({
 
   async function runChat(inputReq: {
     resumeDesignPlan?: DesignTaskPlan;
+    restoredTurn?: { userId: string; assistantId: string; createdAt: string };
+    requestedFiles?: DeliveryFileKind[];
     prompt: string;
     mentions: ComposerMention[];
     attachments?: AgentAttachment[];
@@ -1320,8 +1393,11 @@ export function useAgentSession({
 
     const baseRevision = doc.revision;
     const baseScopeId = memoryScope.scopeProjectId;
-    const userMsgId = `u-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`;
-    const assistantMsgId = `a-${userMsgId}`;
+    const userMsgId =
+      inputReq.restoredTurn?.userId ??
+      `u-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`;
+    const assistantMsgId =
+      inputReq.restoredTurn?.assistantId ?? `a-${userMsgId}`;
     let completed = false;
     const wireMentions: AgentMention[] = [];
     const explicitEpisodeIds: string[] = [];
@@ -1343,6 +1419,8 @@ export function useAgentSession({
     let liveEpisodes: DesignEpisode[];
     let sessionIdentity: SessionIdentity;
     setBusy(true);
+    stopDraftRef.current = null;
+    setActivePageTasks([]);
     setLiveDesignPlan(inputReq.resumeDesignPlan ?? null);
     setLiveTimeline([]);
     setLiveText("");
@@ -1455,7 +1533,7 @@ export function useAgentSession({
     setLastRouteInfo(null);
     const session = activeSession.current;
     const userMsg: SessionMessage = {
-      createdAt: new Date().toISOString(),
+      createdAt: inputReq.restoredTurn?.createdAt ?? new Date().toISOString(),
       id: userMsgId,
       role: "user",
       text: trimmed,
@@ -1467,14 +1545,19 @@ export function useAgentSession({
     };
 
     const displayed = latestRef.current.messages;
-    const priorMessages = effectiveLocalCodex
+    const priorCandidates = effectiveLocalCodex
       ? currentMessages
       : !localCodex &&
           displayed.length &&
           displayed.at(-1)?.id === session?.turns.at(-1)?.id
         ? displayed
         : (session?.turns ?? []);
-    const historyTurns = session ? contextTurns(session) : priorMessages;
+    const keepPriorTurn = (m: { id: string }) =>
+      !inputReq.restoredTurn || (m.id !== userMsgId && m.id !== assistantMsgId);
+    const priorMessages = priorCandidates.filter(keepPriorTurn);
+    const historyTurns = session
+      ? contextTurns(session).filter(keepPriorTurn)
+      : priorMessages;
 
     setMessages([
       ...priorMessages.map((m) =>
@@ -1537,6 +1620,59 @@ export function useAgentSession({
     const rootIds = new Set<string>();
     const sectionIds = new Set<string>();
     const bridgeRunId = crypto.randomUUID();
+    let checkpointRevision = -1;
+    const initialBlankBoard =
+      !!sel &&
+      doc.nodes.some(
+        (n) => n.id === sel && n.type === "frame" && n.parentId === null,
+      ) &&
+      !doc.nodes.some((n) => n.parentId === sel);
+    const disarmReload =
+      !effectiveLocalCodex &&
+      engineMode === "builtin" &&
+      session &&
+      profile &&
+      // A finite quota cannot be re-issued after a reload without a server usage receipt.
+      !requestCap &&
+      !inputReq.attachments?.length &&
+      !inputReq.mentions.length &&
+      !inputReq.pinContext &&
+      roundExplorationCount === 1
+        ? armReloadDelivery(() => {
+            if (
+              controller.signal.aborted ||
+              !turnPlan ||
+              turnPlan.screens.length < 2 ||
+              (count !== 0 &&
+                !(
+                  count === 1 &&
+                  initialBlankBoard &&
+                  turnPlan.screens.some((s) => s.artboardId === sel)
+                )) ||
+              !isCurrent() ||
+              !sessionIdentity.expectedLifetimeToken ||
+              sessionIdentity.expectedDocumentEpoch === undefined ||
+              liveDoc.revision !== checkpointRevision
+            )
+              return null;
+            return {
+              fileKey: effectiveFileKey,
+              documentId: doc.id,
+              sessionId: session.id,
+              turnId: assistantMsgId,
+              scopeId: baseScopeId,
+              planVersion: turnPlan.updatedAt,
+              revision: checkpointRevision,
+              policy: reloadPolicy(profile, webSearchEnabled, parallelPages),
+              lifetime: sessionIdentity.expectedLifetimeToken,
+              epoch: sessionIdentity.expectedDocumentEpoch,
+              library: libraryId ?? "",
+              skills: roundSkills,
+              routing: roundRouting,
+              generationMode: inputReq.generationMode ?? generationMode,
+            };
+          })
+        : undefined;
 
     function isCurrent() {
       if (abort.current !== controller || controller.signal.aborted)
@@ -1710,7 +1846,40 @@ export function useAgentSession({
           break;
         case "plan_updated":
           turnPlan = ev.plan;
+          checkpointRevision = liveDoc.revision;
           setLiveDesignPlan(ev.plan);
+          // Save a resumable assistant turn during generation. Its stable id lets
+          // the final answer replace this checkpoint after success or cancellation.
+          if (session) {
+            const now = new Date().toISOString();
+            persistSession({
+              ...session,
+              scopeProjectId: baseScopeId,
+              updatedAt: now,
+              title: session.turns.length
+                ? session.title
+                : trimmed.slice(0, 48),
+              lastRevision: liveDoc.revision,
+              turns: [...priorMessages, userMsg]
+                .map((m) => ({ ...m, createdAt: m.createdAt ?? now }))
+                .concat([
+                  {
+                    role: "assistant",
+                    id: assistantMsgId,
+                    createdAt: now,
+                    sourcePrompt: trimmed,
+                    text: "已保存任务进度。如生成已中断，可从当前画布继续。",
+                    designPlan: ev.plan,
+                    requestedFiles: requestedDeliveryFiles(
+                      trimmed,
+                      inputReq.requestedFiles ?? ev.plan.deliverables,
+                    ),
+                    stoppedReason: "aborted",
+                    directApplied: wrote,
+                  },
+                ]),
+            });
+          }
           break;
         case "qa_result":
           recordStep({
@@ -1724,13 +1893,18 @@ export function useAgentSession({
               ev.artboardName,
             detail: [
               ev.round && "第 " + ev.round + " 轮",
-              "P0 " + ev.p0Count + " · P1 " + ev.p1Count,
+              ev.skippedReason
+                ? "视觉未复核"
+                : "P0 " + ev.p0Count + " · P1 " + ev.p1Count,
               ev.summary,
             ]
               .filter(Boolean)
               .join(" · "),
             score: ev.score,
-            qaSkipped: ev.tier === "L2" && ev.pass && ev.score === undefined,
+            qaSkipped:
+              ev.tier === "L2" &&
+              (Boolean(ev.skippedReason) ||
+                (ev.pass && ev.score === undefined)),
             status:
               ev.pass && (ev.tier === "L1" || ev.score !== undefined)
                 ? "ok"
@@ -1753,6 +1927,16 @@ export function useAgentSession({
           break;
         case "harness_init":
           bridgeToken = ev.bridgeToken;
+          stopDraftRef.current = async (taskId) => {
+            if (!isCurrent() || ev.runId !== bridgeRunId)
+              throw Error("本次设计已结束");
+            await cancelDraftRequest(
+              bridgeRunId,
+              bridgeToken,
+              taskId,
+              controller.signal,
+            );
+          };
           setLastRouteInfo(ev.routeInfo);
           break;
         case "thought_delta":
@@ -1789,6 +1973,7 @@ export function useAgentSession({
           });
           break;
         case "working_state":
+          setActivePageTasks(ev.state.tasks ?? []);
           onWorkingStateChange?.(ev.state);
           break;
         case "canvas_op":
@@ -1848,6 +2033,7 @@ export function useAgentSession({
         )
           liveDoc = finished;
       }
+      setActivePageTasks([]);
       onWorkingStateChange?.(null);
     }
 
@@ -1897,7 +2083,12 @@ export function useAgentSession({
         ]
           .filter(Boolean)
           .join("\n"),
+        sourcePrompt: trimmed,
         designPlan: turnPlan,
+        requestedFiles: requestedDeliveryFiles(
+          trimmed,
+          inputReq.requestedFiles ?? turnPlan?.deliverables,
+        ),
         stoppedReason: "aborted",
         directApplied: wrote,
         thoughtText: thought,
@@ -2025,6 +2216,10 @@ export function useAgentSession({
             activeSkills: roundSkills.length ? roundSkills : undefined,
             ...(roundRouting ? { routingPreference: roundRouting } : {}),
             explorationCount: roundExplorationCount,
+            ...((forceGateway || engineMode === "builtin") && {
+              parallelPages: parallelPages && roundExplorationCount === 1,
+              maxModelRequests: Number(requestCap) || undefined,
+            }),
             designDirection: doc.designDirection,
             ...(inputReq.pinContext ? { pinContext: inputReq.pinContext } : {}),
 
@@ -2112,6 +2307,27 @@ export function useAgentSession({
         applyStep(proposal.transaction.operations, true);
         focusOnce(proposal.createdRootIds);
       }
+      if (
+        harnessResult?.stoppedReason === "completed" &&
+        !harnessResult.directApplied &&
+        result.htmlDraft &&
+        proposal &&
+        generation.confirmedScope &&
+        harnessResult.designPlan &&
+        matchesConfirmedDraft(harnessResult.designPlan, result.htmlDraft)
+      ) {
+        const checked = verifyCompiledDraft(
+          harnessResult.designPlan,
+          result.htmlDraft,
+          wrote ? liveDoc : transact(context.document, proposal.transaction),
+          proposal.createdRootIds ?? [],
+        );
+        harnessResult.designPlan = checked.plan;
+        harnessResult.qaReports = {
+          l1: [...(harnessResult.qaReports?.l1 ?? []), ...checked.reports],
+          l2: harnessResult.qaReports?.l2 ?? [],
+        };
+      }
       const directApplied = Boolean(
         harnessResult && (wrote || harnessResult.directApplied),
       );
@@ -2161,6 +2377,7 @@ export function useAgentSession({
         designPlan: harnessResult?.designPlan ?? turnPlan,
         stoppedReason: harnessResult?.stoppedReason,
         qaReports: harnessResult?.qaReports,
+        modelRequests: harnessResult?.modelRequests,
         thoughtText: thought || undefined,
         createdRootIds:
           proposal?.createdRootIds ?? harnessResult?.createdRootIds,
@@ -2205,6 +2422,29 @@ export function useAgentSession({
         recalledEpisodeIds: referencedIds,
         proposalId: proposal ? assistantMsgId : undefined,
       };
+      const requested = requestedDeliveryFiles(trimmed, [
+        ...(inputReq.requestedFiles ?? []),
+        ...(assistantMsg.designPlan?.deliverables ?? []),
+      ]);
+      if (requested.length) assistantMsg.requestedFiles = requested;
+      if (
+        requested.length &&
+        directApplied &&
+        assistantMsg.stoppedReason === "completed" &&
+        !incompleteTurnSummary(assistantMsg)
+      ) {
+        setStatusNote("正在打包本轮设计交付物…");
+        assistantMsg.delivery = await prepareTurnDelivery({
+          doc: liveDoc,
+          kinds: requested,
+          plan: assistantMsg.designPlan,
+          rootIds: assistantMsg.createdRootIds,
+          selection: sel,
+          appVersion,
+        });
+        if (!isCurrent()) return;
+        setStatusNote("");
+      }
       setMessages((prev) => [...prev, assistantMsg]);
       if (
         inputReq.fromCanvas &&
@@ -2248,8 +2488,10 @@ export function useAgentSession({
       setError(message);
       notifyRejected("stream-error", message);
     } finally {
+      disarmReload?.();
       if (abort.current === controller) {
         stopHarness.current = null;
+        stopDraftRef.current = null;
         if (checkpoint) finishCheckpoint();
         if (!completed) restoreScope();
         checkRunRevision.current = null;
@@ -2263,12 +2505,93 @@ export function useAgentSession({
     .reverse()
     .find((m) => m.role === "assistant" && !m.rolledBack && !m.discarded);
   const incompleteSummary = busy ? null : incompleteTurnSummary(latestTurn);
+  const recoveryPolicy =
+    !localCodex && engineMode === "builtin" && !requestCap
+      ? reloadPolicy(activeProfile, webSearchEnabled, parallelPages)
+      : "";
+  const liveRecoveryPolicy = useRef(recoveryPolicy);
+  liveRecoveryPolicy.current = recoveryPolicy;
+  const onRestoredFile = useEffectEvent(async () => {
+    const marker = initialReloadDelivery,
+      session = activeSession.current,
+      turn = latestTurn;
+    if (
+      !marker ||
+      reloadConsumed.current ||
+      !tabActive ||
+      busy ||
+      !activeProfile ||
+      !session ||
+      !turn ||
+      marker.fileKey !== effectiveFileKey ||
+      marker.sessionId !== session.id ||
+      marker.turnId !== turn.id
+    )
+      return;
+    reloadConsumed.current = true;
+    consumeReloadDelivery();
+    const original =
+      session.turns[session.turns.findIndex((m) => m.id === turn.id) - 1];
+    const doc = getLatestDocument?.() ?? document;
+    if (
+      original?.role !== "user" ||
+      `a-${original.id}` !== turn.id ||
+      original.text !== turn.sourcePrompt ||
+      !matchesReloadDelivery(marker, doc, session, turn, turn.designPlan) ||
+      marker.scopeId !== scopeId ||
+      liveRecoveryPolicy.current !== marker.policy
+    )
+      return;
+    try {
+      const identity = await resolveSessionIdentity();
+      if (
+        liveRecoveryPolicy.current !== marker.policy ||
+        identity.expectedLifetimeToken !== marker.lifetime ||
+        identity.expectedDocumentEpoch !== marker.epoch ||
+        activeSession.current?.id !== session.id ||
+        !latestRef.current.tabActive ||
+        !panelMounted.current ||
+        latestRef.current.document.id !== doc.id ||
+        (getLatestDocument?.() ?? latestRef.current.document).revision !==
+          doc.revision ||
+        abort.current
+      )
+        return;
+      void runChat({
+        prompt: turn.sourcePrompt!,
+        restoredTurn: {
+          userId: original.id,
+          assistantId: turn.id,
+          createdAt: original.createdAt,
+        },
+        generationMode: marker.generationMode,
+        mentions: [],
+        resumeDesignPlan: turn.designPlan,
+        requestedFiles: turn.requestedFiles,
+        targetLibraryId: marker.library,
+        sourceSkills: marker.skills,
+        routingPreference: marker.routing,
+        explorationCount: 1,
+      });
+    } catch {
+      /* Leave the saved partial result and explicit resume action in place. */
+    }
+  });
+  useEffect(() => {
+    void onRestoredFile();
+  }, [sessions, latestTurn?.id, activeProfile, tabActive, busy, scopeId]);
   function resumeRemainingScreens() {
     if (!incompleteSummary || busy) return;
     void runChat({
-      prompt: buildResumePrompt(incompleteSummary.remainingScreenTitles),
+      prompt: [
+        latestTurn?.sourcePrompt,
+        buildResumePrompt(incompleteSummary.remainingScreenTitles),
+      ]
+        .filter(Boolean)
+        .join("\n\n"),
       mentions: [],
       resumeDesignPlan: latestTurn?.designPlan,
+      requestedFiles: latestTurn?.requestedFiles,
       explorationCount: 1,
     });
   }
@@ -2429,6 +2752,8 @@ export function useAgentSession({
         throw new Error("画布已有变动，请重新生成");
       const afterDoc = apply(activeProposal.transaction);
       if (afterDoc) {
+        if (activeProposalMsgId)
+          void attachAcceptedDelivery(activeProposalMsgId, afterDoc);
         if (activeProposal.createdRootIds.length > 0) {
           onFocusNodes?.(activeProposal.createdRootIds);
         }
@@ -2721,6 +3046,12 @@ export function useAgentSession({
   function messageProps(msg: SessionMessage) {
     return {
       msg,
+      canLocateDelivery:
+        !busy &&
+        !lifetimeInvalid &&
+        !!msg.delivery?.startId &&
+        document.nodes.some((n) => n.id === msg.delivery?.startId),
+      onPreviewDelivery: onOpenPrototypePreview,
       isLatestAssistant: msg === latestAssistant,
       canRollbackTurn: canRollback && msg.id === undoableTurn,
       onRollbackTurn: rollbackLatest,
@@ -2874,9 +3205,15 @@ export function useAgentSession({
     },
     drawer: memoryDrawerOpen ? drawer : null,
     conversation: {
+      activePageTasks: busy ? activePageTasks : [],
+      async onStopPageDraft(taskId: string) {
+        if (!stopDraftRef.current) throw Error("本次设计已结束");
+        await stopDraftRef.current(taskId);
+      },
       designPlan: (busy ? liveDesignPlan : latestTurn?.designPlan) ?? null,
       incompleteTurn: incompleteSummary,
       incompleteWrote: latestTurn?.directApplied,
+      requestLimitReached: latestTurn?.stoppedReason === "request_limit",
       canUndoIncomplete: canRollback && latestTurn?.id === undoableTurn,
       onResumeIncomplete: resumeRemainingScreens,
       localCodex,
@@ -2934,6 +3271,17 @@ export function useAgentSession({
       error,
     },
     composer: {
+      parallelPages,
+      toggleParallelPages() {
+        setParallelPages(!parallelPages);
+        writePreference("parallelPages", String(!parallelPages));
+      },
+      requestCap,
+      updateRequestCap(raw: string) {
+        if (raw !== "" && !/^[1-9]\d{0,4}$|^100000$/.test(raw)) return;
+        setRequestCap(raw);
+        writePreference("requestCap", raw);
+      },
       engineMode,
       managedCli,
       engineOpen,

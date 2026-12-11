@@ -133,9 +133,13 @@ function InboxTaskCard({
   const [busy, setBusy] = useState<"complete" | "reject" | null>(null);
   const [error, setError] = useState("");
   const time = Date.parse(task.updatedAt);
+  const card = useRef<HTMLElement>(null);
 
   async function respond(action: "complete" | "reject") {
     if (busy || !connected) return;
+    // The action button disappears when the response is acknowledged. Keep
+    // keyboard focus in this popover so Escape still closes it.
+    card.current?.focus({ preventScroll: true });
     setBusy(action);
     setError("");
     try {
@@ -149,7 +153,12 @@ function InboxTaskCard({
   }
 
   return (
-    <article className="bridge-task" aria-busy={Boolean(busy)}>
+    <article
+      ref={card}
+      tabIndex={-1}
+      className="bridge-task"
+      aria-busy={Boolean(busy)}
+    >
       <div className="bridge-row">
         <span className="bridge-skill">{formatSkillLabel(task.skill)}</span>
         <span className="bridge-state" data-state={task.state}>

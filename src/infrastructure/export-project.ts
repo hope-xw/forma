@@ -81,7 +81,7 @@ async function projectArchive(
 }
 // Stream one entry at a time so exporting an embedded design and its original
 // images does not require a second contiguous buffer as large as the entire ZIP.
-async function saveArchive(entries: Record<string, Uint8Array>, name: string) {
+async function archiveBlob(entries: Record<string, Uint8Array>) {
   const parts: Blob[] = [];
   const archive = new Zip((error, bytes) => {
     if (error) throw error;
@@ -104,13 +104,34 @@ async function saveArchive(entries: Record<string, Uint8Array>, name: string) {
     if (!bytes.length) file.push(bytes, true);
   }
   archive.end();
-  const blob = new Blob(parts, { type: "application/zip" });
+  return new Blob(parts, { type: "application/zip" });
+}
+async function saveArchive(entries: Record<string, Uint8Array>, name: string) {
+  const blob = await archiveBlob(entries);
   const url = URL.createObjectURL(blob),
     anchor = globalThis.document.createElement("a");
   anchor.href = url;
   anchor.download = name;
   anchor.click();
   setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
+/** Prepare the same source archive as the file menu without triggering a download. */
+export async function prepareReactProjectBlob(
+  document: DesignDocument,
+  selection: string[] = [],
+  scope: "selection" | "file" = "selection",
+) {
+  const entries = await projectArchive(document, selection, scope);
+  for (const required of [
+    "package.json",
+    "src/main.tsx",
+    "design.forma.json",
+    "forma-project.json",
+  ]) {
+    if (!entries[required]?.length) throw Error("工程缺少 " + required);
+  }
+  return archiveBlob(entries);
 }
 
 export async function downloadReactProject(

@@ -41,12 +41,21 @@ export interface DesignPlanScreen {
   sectionsBuilt: number;
   qaScore?: number;
   qaPass?: boolean;
+  visualReview?: "passed" | "failed" | "skipped";
   repairRounds: number;
 }
+export type DeliveryFileKind = "react_project" | "editable_design";
+export interface TurnDeliveryFile {
+  kind: DeliveryFileKind;
+  filename: string;
+  blob?: Blob;
+  error?: string;
+}
 export interface DesignTaskPlan {
+  deliverables?: DeliveryFileKind[];
   summary: string;
   screens: DesignPlanScreen[];
-  flows: { from: string; to: string; trigger: string }[];
+  flows: { from: string; to: string; trigger: string; sourceLabel?: string }[];
   updatedAt: string;
 }
 export type HarnessEngineMode = "builtin" | "managed-cli";
@@ -113,6 +122,13 @@ export interface HarnessTimelineItem {
 export interface CanvasWorkingState {
   runId: string;
   activeArtboardIds: string[];
+  tasks?: {
+    taskId: string;
+    artboardId: string;
+    title: string;
+    phase: "preparing" | "applying" | "checking";
+    lane: 1 | 2;
+  }[];
   currentLabel: string;
   completedSections: number;
   estimatedSections?: number;
@@ -200,6 +216,7 @@ export type HarnessStreamEvent =
   | {
       type: "qa_result";
       tier: "L1" | "L2";
+      skippedReason?: string;
       artboardId: string;
       artboardName: string;
       pass: boolean;
@@ -290,6 +307,8 @@ export type HarnessStreamEvent =
 
 /** Extended input context for Harness runs (backward-compatible superset of DesignChatContext). */
 export interface HarnessChatContext extends DesignChatContext {
+  parallelPages?: boolean;
+  maxModelRequests?: number;
   resumeDesignPlan?: DesignTaskPlan;
   engineMode?: HarnessEngineMode;
   managedCli?: ManagedCliId;
@@ -339,17 +358,27 @@ export interface HarnessChatResult {
   qaReports?: HarnessQaReports;
   timeline?: HarnessTimelineItem[];
   compacted?: boolean;
+  modelRequests?: number;
   stoppedReason?:
     | "completed"
     | "aborted"
     | "doom_loop"
     | "step_budget"
+    | "request_limit"
     | "idle_timeout"
     | "scope_clarify";
 }
 
 /** Client-side bridge executor invoked by the Harness server when a browser tab is attached. */
 export interface ClientBridgeDispatcher {
+  openPageDraftAttempt?(
+    taskId: string,
+    parent: AbortSignal,
+  ): {
+    signal: AbortSignal;
+    close(): void;
+    seal(): void;
+  };
   requestCompileHtmlSection(
     payload: CompileHtmlSectionBridgePayload,
     signal: AbortSignal,
@@ -409,6 +438,10 @@ export interface RunHarnessChatOptions {
 
 /** Structure of a persisted multi-turn session stored in IndexedDB per fileKey. */
 export interface PersistedAgentTurn {
+  /** Local IndexedDB blobs, retained with the turn and never part of model requests. */
+  delivery?: { files: TurnDeliveryFile[]; revision: number; startId?: string };
+  requestedFiles?: DeliveryFileKind[];
+  modelRequests?: number;
   id: string;
   role: "user" | "assistant";
   text: string;

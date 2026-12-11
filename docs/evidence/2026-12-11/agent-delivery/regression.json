@@ -1,0 +1,585 @@
+{
+  "date": "2026-12-11",
+  "milestone": "0.25.0 release candidate, tested before version metadata bump",
+  "environment": {
+    "os": "macOS 27.2.1 arm64",
+    "browser": "headless Google Chrome 158.0.8127.108",
+    "node": "25.8.0",
+    "preview": "Production Vite preview on 4815 with separate provider directories on 4896; final compatibility fix rebuilt and rerun on 4898."
+  },
+  "coverage": {
+    "defaultCases": 67,
+    "defaultCasesInThisRun": 66,
+    "separatelyCoveredByExecutionTeam": [
+      "agent-reload"
+    ],
+    "extraHistoricalExportCase": "agent-wave-ab",
+    "exportsDefaultCount": 41,
+    "exportsPassed": 41,
+    "defaultExportCommandCompleted": true
+  },
+  "browserCases": [
+    {
+      "test": "agent-canvas-chat",
+      "sha256OfPassingLog": "c38d6a5acaf207fc1c3a4dd50010e9c1601b0e3cedadcf0a403ef5e6d3c83b0b"
+    },
+    {
+      "test": "agent-delivery",
+      "sha256OfPassingLog": "d786fbdd64bd55187e016beb0becaa7c19b53dc64fd5f039d08ba7e67b2892b2",
+      "seconds": 9.25
+    },
+    {
+      "test": "agent-harness",
+      "sha256OfPassingLog": "6dbf6d73b637f73de6d6ceb43f35313feeb43a597c650fd025b834f64e2d2ddc",
+      "seconds": 11.9
+    },
+    {
+      "test": "agent-wave-ab",
+      "sha256OfPassingLog": "5387d2f49005e0abe51d7757aa7054d0add3dbd6fd9dea0b45895d6aab35563f",
+      "seconds": 12.74
+    },
+    {
+      "test": "asset-import",
+      "sha256OfPassingLog": "12284cca39d7e86ec050ce17b0f07631ea92dcb818bf031516116aea1b7f7892",
+      "seconds": 3.02
+    },
+    {
+      "test": "assets-libraries",
+      "sha256OfPassingLog": "5406c1f837f348275f5bb69a08f0f73b3ed4fe897d141d1c34689d2b7d231eeb",
+      "seconds": 8.43
+    },
+    {
+      "test": "atlas",
+      "sha256OfPassingLog": "43ca8276365fc735e44e29377d030a50a9ade7d6beb7241286166e2f5e2c3ec2",
+      "seconds": 4.87
+    },
+    {
+      "test": "aura",
+      "sha256OfPassingLog": "45d5210274d959b039d612f0104554ce33de66814f4fdb45f93c378e2629e2c2",
+      "seconds": 6.84
+    },
+    {
+      "test": "booleans",
+      "sha256OfPassingLog": "96c025f96600bf586f4baeb28705ff7112ba011f80d9015900d8cccf56e6f3a2",
+      "seconds": 3.47
+    },
+    {
+      "test": "canvas-component-set",
+      "sha256OfPassingLog": "c55f66fc123ba30936fbd8299bcf0441018db4e324d41dc7d9ddb52e2fb86030",
+      "seconds": 7.51
+    },
+    {
+      "test": "canvas-phase2",
+      "sha256OfPassingLog": "a77ea0025464910a19e361506752b46e10b32b3853d9788745f5a006cc2a59bc",
+      "seconds": 11.52
+    },
+    {
+      "test": "canvas-pro-feel",
+      "sha256OfPassingLog": "71f5f361fea93791370730599496d476c58d62f6daa6f36e1c4c047589cbc609",
+      "seconds": 13.57
+    },
+    {
+      "test": "color-profile",
+      "sha256OfPassingLog": "157168e52580fe38ff0e3474a4eefe3575315d99579d0282fbb15c9d8abf660c",
+      "seconds": 5.5
+    },
+    {
+      "test": "component-properties",
+      "sha256OfPassingLog": "081808809ccffcbfbf9dcba6f430f38c8958ea44dbc321980c03c51fb2e5efa8",
+      "seconds": 6.42
+    },
+    {
+      "test": "container-rules",
+      "sha256OfPassingLog": "372d1b8cb2c7c929a9eb421da14bc55710c3020d9c8087b7cb0d880c39a60b40",
+      "seconds": 5.09
+    },
+    {
+      "test": "cross-page",
+      "sha256OfPassingLog": "3ef5a5b88c07e6f545dfce13d3886c49dc22fbc6739b02f835d1841b111a2fcb",
+      "seconds": 3.56
+    },
+    {
+      "test": "designer-delivery",
+      "sha256OfPassingLog": "10e0aabc72624d0ebafd0505c5c0471f7598ad56d28115f40853db1e9f91e776",
+      "seconds": 6.06
+    },
+    {
+      "test": "editing-workflow",
+      "sha256OfPassingLog": "2932b4c7473de331e320b1faadf5de700a6964785fac4c3a49b9916f4571b14f",
+      "seconds": 5.28
+    },
+    {
+      "test": "editor-panels",
+      "sha256OfPassingLog": "bfc6787c0b5234a323b32ceca9e91f8200509f4570f35e4ddf3db0278b59662d",
+      "seconds": 7.76
+    },
+    {
+      "test": "figma-capsule",
+      "sha256OfPassingLog": "633d808c28bc606a39b0bcd68cd2136878e0a720b8b9a0729bce61a89f6301eb",
+      "seconds": 3.42
+    },
+    {
+      "test": "figma-new-panels",
+      "sha256OfPassingLog": "c22df2c3cf2aa5135dc7d4cef5cff2e9d934c44f85e865385e14f83bec133cda",
+      "seconds": 4.61
+    },
+    {
+      "test": "files",
+      "sha256OfPassingLog": "bd79d0d11fa7675e0e311c63edd633fb9218602be5dce256d8d0e888a5173b29",
+      "seconds": 3.52
+    },
+    {
+      "test": "group-tint",
+      "sha256OfPassingLog": "8e40a4b1951e57a90517eaedbe0fab32963c9b0b8c4cb996a95f3abed8711617",
+      "seconds": 4.92
+    },
+    {
+      "test": "guides",
+      "sha256OfPassingLog": "0f1182d03e8e49fb73caf5588cfc7ec3ef4f59ff4c7ee72ca41a540356b7f5ad",
+      "seconds": 3.71
+    },
+    {
+      "test": "image-paint",
+      "sha256OfPassingLog": "3b60d11c2be67860364d2b6a933198bcaee7e62a1d385df3654175f9c8101f65",
+      "seconds": 5.66
+    },
+    {
+      "test": "images",
+      "sha256OfPassingLog": "de63117dc4360fa16efe966f885b37318d65496b21465896fc8decd7952dd20c",
+      "seconds": 4.23
+    },
+    {
+      "test": "inspector-layout",
+      "sha256OfPassingLog": "f113376bbfb4466daa6ad9a5eecb894e635ae7835dc6a537dd15af0892d7688b",
+      "seconds": 7.62
+    },
+    {
+      "test": "inspector-ux",
+      "sha256OfPassingLog": "1aa427eaac5a72e137be19a62f663a364abd8f3126e13b97ff4fab0549d4c1ae",
+      "seconds": 20.73
+    },
+    {
+      "test": "keyboard-authoring",
+      "sha256OfPassingLog": "5ae5bd5b5bd8b870c1d1ece62f65e9ee7b4b5c941814ad33d6e77b0b935687f3",
+      "seconds": 3.19
+    },
+    {
+      "test": "library-publish",
+      "sha256OfPassingLog": "c5a481fa4377a964efa27699cb236006ac1e96bd16ed89aae69375f7ac926dd5",
+      "seconds": 10.02
+    },
+    {
+      "test": "library-subscription",
+      "sha256OfPassingLog": "4fde81119d02fbcdffe3f19e70cb1022f757bb09d43c599d32507bfb1b564322",
+      "seconds": 5.96
+    },
+    {
+      "test": "library-tokens",
+      "sha256OfPassingLog": "0278d50a581a4893e761ecf1b836ca93734861fa78821ab52397b9a7d817fca6",
+      "seconds": 5.6
+    },
+    {
+      "test": "local-codex",
+      "sha256OfPassingLog": "b15411324e3382bb501600ee298e91a62172584a9e9052d93c19be8c00713fcc",
+      "seconds": 7.6
+    },
+    {
+      "test": "mask",
+      "sha256OfPassingLog": "05df104c7f393a72047ae2a3757b81ed9eb5d11ffbce7e3533444729a3f6880d",
+      "seconds": 3.4
+    },
+    {
+      "test": "mcp-agent-runtime",
+      "sha256OfPassingLog": "17029432fa3dfcf987ac5e550a505046fa55a41dee2b2ff2342ff7179ea928ba",
+      "seconds": 8.49
+    },
+    {
+      "test": "mixed-instances",
+      "sha256OfPassingLog": "e80cd52d97127194d10ae34aa5568c28e750079634fa08fa7093c2a1de586026",
+      "seconds": 4.9
+    },
+    {
+      "test": "mixed-materials",
+      "sha256OfPassingLog": "81fdc2e4d6da26c446de7ca95f4b84c9f246ffaac3d312ea763d0630bc9079b2",
+      "seconds": 2.64
+    },
+    {
+      "test": "multi-tab",
+      "sha256OfPassingLog": "067cb6c720488bbfd2bf2d98777b6feee1c3a3d8268c9bfab2aa1e9f5144738a",
+      "seconds": 9.71
+    },
+    {
+      "test": "nested-instances",
+      "sha256OfPassingLog": "ff78bdc4a970bf584df742392a35a40b6beaad0b18e9e71516396e36aae05ce7",
+      "seconds": 9.24
+    },
+    {
+      "test": "optional-gateway",
+      "sha256OfPassingLog": "b6c96413abbfd7a057d5b49ce1578f58dae29610d2ebffe96f39656bfba352d2",
+      "seconds": 2.79
+    },
+    {
+      "test": "panel-data-safety",
+      "sha256OfPassingLog": "0c2968be2f821c9a132d4f3a874065ce279099d2de9555edbad9dac7c7da4546",
+      "seconds": 2.64
+    },
+    {
+      "test": "panel-dialogs",
+      "sha256OfPassingLog": "a510f5695ed7a0b7cc4532e1c2391806b01be3316f8c984ff97995387416ea6d",
+      "seconds": 4.67
+    },
+    {
+      "test": "panel-gestures",
+      "sha256OfPassingLog": "8e0ba9757d76fa78f25da9d7ac54f897207104c5a002f054cecbc61d1e9070d5",
+      "seconds": 6.62
+    },
+    {
+      "test": "panel-parity",
+      "sha256OfPassingLog": "2eb2a976465fabceb9a3f7d38ab507f3d3f6e4e696c2b477e00e416b5a56ca72",
+      "seconds": 7.96
+    },
+    {
+      "test": "professional-editor",
+      "sha256OfPassingLog": "2cbe8e7a5e32cc26cf9eadad21c0e2d9d6a844db26c9d783a474c8df3d11a919",
+      "seconds": 7.17
+    },
+    {
+      "test": "prototype",
+      "sha256OfPassingLog": "6df11e0b014f59ccb6d02cb912e6c540b95644e611f8914d6c80660a87626fbf",
+      "seconds": 5.25
+    },
+    {
+      "test": "prototype-input",
+      "sha256OfPassingLog": "0b95188b9d675f1e6669ee10c521a663808f2a8c295ff2bbeb94a10c5891fdbb",
+      "seconds": 3.56
+    },
+    {
+      "test": "release-notes",
+      "sha256OfPassingLog": "7a3eb1b008571991473e855cac58481518d2ab658e371db6ff042f3780527ef4",
+      "seconds": 4.61
+    },
+    {
+      "test": "responsive",
+      "sha256OfPassingLog": "ac35126eb863da1b4e347c2fb3a7bcc98d77abb0d24674acde2d1e5a4d1fa060",
+      "seconds": 2.88
+    },
+    {
+      "test": "responsive-player",
+      "sha256OfPassingLog": "fc800b9e51e700484de5df9a127e000f7e0d2fc3221a87970dcd57f6f86ecf0a",
+      "seconds": 3.51
+    },
+    {
+      "test": "rich-text",
+      "sha256OfPassingLog": "efa6884b90666b0b9001b75c01ae9fa7028afe4093b74859c2aa6f995c089e75",
+      "seconds": 3.7
+    },
+    {
+      "test": "shapes",
+      "sha256OfPassingLog": "9f00bff448354af9cd2933e159a66b31ddfdfbad2b5f48ec958a3c2bf241968f",
+      "seconds": 3.74
+    },
+    {
+      "test": "size-limits",
+      "sha256OfPassingLog": "1a698391bd51eab81de8b1f1b44f47ccb38e425226c9e3452ee089931c4a2dea",
+      "seconds": 3.52
+    },
+    {
+      "test": "sizing",
+      "sha256OfPassingLog": "c34835f3e4e4b368c1672c800cb94ef553324d8e669781848fdb3c8554b41b11",
+      "seconds": 3.51
+    },
+    {
+      "test": "smart-selection",
+      "sha256OfPassingLog": "e86be3a3e6f8d20167a54c2c82c1421c637ac2e6fe7c2a64b6d673089d4766ed",
+      "seconds": 3.07
+    },
+    {
+      "test": "source-layout",
+      "sha256OfPassingLog": "82a018d45d875e649ea5928ceba09ff1441c65169fadb02cbb7e25037c966a2d",
+      "seconds": 3.27
+    },
+    {
+      "test": "storage",
+      "sha256OfPassingLog": "cdfede326c70ebc363b24fd241045c55d8a95050a70f32e432a3085bdfd2a963",
+      "seconds": 4.95
+    },
+    {
+      "test": "stroke-paints",
+      "sha256OfPassingLog": "feb352c701edc10283d576ef6c19b599c685ae0a3d7d57a14953883a05b6ff0d",
+      "seconds": 4.43
+    },
+    {
+      "test": "strokes",
+      "sha256OfPassingLog": "e8a6cd4419b9bd2a8d98b576c2b6b790da7c5b374c888cc5c578d24239374e59",
+      "seconds": 3.92
+    },
+    {
+      "test": "studio",
+      "sha256OfPassingLog": "77a5a00743ec24b034e46a38ba6772f9e83d94f3b5d1833804fd3ef9f338b214",
+      "seconds": 8.95
+    },
+    {
+      "test": "text-position",
+      "sha256OfPassingLog": "4a79af2883380ac0a5c716bfc323a3d145d3abe668c2d9f271007a5862c69305",
+      "seconds": 7.71
+    },
+    {
+      "test": "variant-authoring",
+      "sha256OfPassingLog": "48d2554052fde6a6e6efc33e3618fb87ee86dc79fd1a5e67e3ef2026ea3f0e7a",
+      "seconds": 6.62
+    },
+    {
+      "test": "vector",
+      "sha256OfPassingLog": "cb94488514d32fbe43a3fae4cf8d4deda54b31c70def69abdf9f659547d019f2",
+      "seconds": 3.58
+    },
+    {
+      "test": "vector-network",
+      "sha256OfPassingLog": "04ae86f0c9396f06e138e44ef3677bc162ca2f1528b3e015180e7495c0e8f48a",
+      "seconds": 4.78
+    },
+    {
+      "test": "wires",
+      "sha256OfPassingLog": "227c698ebae5c787fbcef699533b85867a0891f1397ed469672081fa1833f1e0",
+      "seconds": 5.26
+    },
+    {
+      "test": "workspace-home",
+      "sha256OfPassingLog": "44f3416038176ddd14f2d119195e67922c4fda39ca6e32e9158b2e7821a9dab5",
+      "seconds": 8.29
+    },
+    {
+      "test": "wrap",
+      "sha256OfPassingLog": "2752d00e3b397815019f693c790e81f48cf0598ef1e7e9411409c72191c646be",
+      "seconds": 4.01
+    }
+  ],
+  "exports": [
+    {
+      "project": "canvas-phase2",
+      "downloadedZipSha256": "3c2a9a243221dd1a93f97354148524802cefe90c66c8df01a49abeaf957a20e5"
+    },
+    {
+      "project": "canvas-pro-feel",
+      "downloadedZipSha256": "d84eddae830adf5e14bfb13c83d3d8d63b8ecff0c80a798667a57e70564900ac"
+    },
+    {
+      "project": "agent-canvas-chat",
+      "downloadedZipSha256": "bb8cd37c4f718ff4bda6d9dee6a6aec2fd1bfbb10540f15f135a7941eccba90e"
+    },
+    {
+      "project": "agent-wave-ab",
+      "downloadedZipSha256": "0c5ad15c64c636e01fb2a4011fdd559b093f78b3683931c38a1f3991c5e91ae4"
+    },
+    {
+      "project": "agent-delivery",
+      "downloadedZipSha256": "6bb085fe28eb0d845b347102a3a5d7077a55bb8eca1d86a983f04cd7c61affc6"
+    },
+    {
+      "project": "agent-harness",
+      "downloadedZipSha256": "43e9267b2035426e732fe3d902bf3eb5d11836c8da6c87146e49e7e404d3814d"
+    },
+    {
+      "project": "color-profile",
+      "downloadedZipSha256": "4bbaf3541968030b2649ff143695d88d4bf060039ac995185f217b4ec265793d"
+    },
+    {
+      "project": "color-profile-srgb",
+      "downloadedZipSha256": "241ae773b29e7d09afd6e6b2c1fda9f5752d8e4bb4d9e5c7fd4af55a2ac288fd"
+    },
+    {
+      "project": "vector-network",
+      "downloadedZipSha256": "a542404b81bfa80071df8f877b0539e3f43855158688d8c2af8fe88ac48daf5b"
+    },
+    {
+      "project": "variant-authoring",
+      "downloadedZipSha256": "3d55a47440de08a8d17540113ccfc74c2a75b94f1571eb4ebace8c0060cacdc9"
+    },
+    {
+      "project": "forwarded-instances",
+      "downloadedZipSha256": "c2cbc706478d6129d2c48632d8add2474899b5c3bef51cf53f8e5eb91ecb9c8b"
+    },
+    {
+      "project": "nested-instances",
+      "downloadedZipSha256": "42282e8d94b16ab04e9c43cf35a8e62bb0096f14ba28fde848fe7f0beaa076de"
+    },
+    {
+      "project": "component-properties",
+      "downloadedZipSha256": "c305ff158c90ec324c13059e3f44ab8742c95f84952292ad009837ff1a0e0d45"
+    },
+    {
+      "project": "container-rules",
+      "downloadedZipSha256": "f0a822e42390705411f9b3edc69173ac8913849af6f9b34bed8941410cccb035"
+    },
+    {
+      "project": "image-paint",
+      "downloadedZipSha256": "042f9c8b973e05f2f83814c801e394c7575c21b92270c0087be908cd7c46e9fb"
+    },
+    {
+      "project": "text-position",
+      "downloadedZipSha256": "743b3b53a31a8c93d664eae9372bdfcbca8c75440f1fe70e4e4d2ebbd4712562"
+    },
+    {
+      "project": "professional-editor",
+      "downloadedZipSha256": "abc0af6981e0a3859e9ba1155f260124e277f0d2a6b20ddd7496b6b18b9e07b3"
+    },
+    {
+      "project": "designer-delivery",
+      "downloadedZipSha256": "a7544c8dbee7c9963f5d233aee8b0a00aacfa37d7c73033483f8f5078daa81b8"
+    },
+    {
+      "project": "span",
+      "downloadedZipSha256": "3937cea0ed94c4bbdbff41ee79a0ba065b3073cf96330670cf8ceebd67cb5a2c"
+    },
+    {
+      "project": "atlas",
+      "downloadedZipSha256": "efe43553d9766a2b7a60a585d4796eea57b79d4a564f5ae685514e2adde6d6b0"
+    },
+    {
+      "project": "studio-file",
+      "downloadedZipSha256": "96354793233d59a87117185c069a22d0862ce11086e7b848eff2d8ab7fac2d63"
+    },
+    {
+      "project": "renamed-library",
+      "downloadedZipSha256": "490d483ec2dbc245814231e718c65e719646298a9d7e4ed493523275dfcb49dc"
+    },
+    {
+      "project": "route-upgrade",
+      "downloadedZipSha256": "03c221ba5cc9fdb4b9c64eac3d8fdcaa812825eb168cac3d68b1d52b94fabd4d"
+    },
+    {
+      "project": "file",
+      "downloadedZipSha256": "08b182868dba4f0a01c09a317d0d03c5c1bd42f3654928100a47b4118a159012"
+    },
+    {
+      "project": "shapes",
+      "downloadedZipSha256": "3b835546eea548402fe3babe975cf6bbf1feef2bf9971d719d2f7c1a19964a05"
+    },
+    {
+      "project": "limits",
+      "downloadedZipSha256": "3ccea212107f9839910bc81a94872bf1b27f8fd42a4083c6c64d70a2dc643054"
+    },
+    {
+      "project": "sizing",
+      "downloadedZipSha256": "bda68f9e01d4943c876adb87a22bea1cae37d01821a9ed956430fd68d768fa67"
+    },
+    {
+      "project": "wrap",
+      "downloadedZipSha256": "be1c541a668a379aad291ed16afe784ba55dfdf0e1b39aa1eea6e0d7bb6309c6"
+    },
+    {
+      "project": "rich",
+      "downloadedZipSha256": "ff57945f1b77e12537a6b2dfe4e0d381c88e015c5218976ab4e34ae6cf4c3b27"
+    },
+    {
+      "project": "image",
+      "downloadedZipSha256": "65aa56023ee4df87751bdd616e9d7ce5d00853a87b3662ceaf5e6555cb65d993"
+    },
+    {
+      "project": "stroke-paints",
+      "downloadedZipSha256": "ed217ff2039d31577ec688cbf4554012e6a9be02ba070bdec7e8fad1ffd083c3"
+    },
+    {
+      "project": "stroke",
+      "downloadedZipSha256": "4eca84583ce431f77cadf1f473a899acc7193c00aa89ed998b31f7a9ef6e1e2f"
+    },
+    {
+      "project": "mask",
+      "downloadedZipSha256": "57926f77e14e2216514b3643e9175edbcb05bd5151a9b179b44d3a061956ed36"
+    },
+    {
+      "project": "vector",
+      "downloadedZipSha256": "8eb6ef07635dd29b73438c77a66d4a6418a7381d5919627f1d04d9780231d04e"
+    },
+    {
+      "project": "boolean",
+      "downloadedZipSha256": "449e64ac9d948e02f9adc128567a3cf1cf8da0ca295c3bbf019a3853da7ef4e0"
+    },
+    {
+      "project": "responsive",
+      "downloadedZipSha256": "c220441ae80973e3dbe9fe655fdf0e42ba9fd622db23140776d083f3bf51e5dd"
+    },
+    {
+      "project": "responsive-player",
+      "downloadedZipSha256": "60b436c8961ab600007e52b4a68c0b200b3e6d1bd7d424ff6d2f15b01dc0cc1a"
+    },
+    {
+      "project": "prototype",
+      "downloadedZipSha256": "2ecaf09932cc974cc7a23de6c8f3ea09842c21e9cd625f9cb9b75d091ff952ae"
+    },
+    {
+      "project": "prototype-input",
+      "downloadedZipSha256": "602740446ffc34d5a81e37d5c554a843be8d4d9c98f2e5b1ef3035c03ee933b6"
+    },
+    {
+      "project": "cross",
+      "downloadedZipSha256": "2841fc566c81073d00d9752b6a6a27868240797a7efbd15246994528671f5902"
+    },
+    {
+      "project": "aura",
+      "downloadedZipSha256": "a19d3afc2176bc50ac0c6794a6bbb31d899ca26a4f68525a4da4117c8da60ba2"
+    }
+  ],
+  "compatibilityCase": {
+    "projectMemory": {
+      "migratedEpisodes": 6,
+      "selectedBoardsArchived": 2,
+      "durableCommittedRoots": 2,
+      "promotionRetriedAfterQuotaError": true,
+      "crossFileTools": [
+        "search_project_episodes",
+        "get_episode_details"
+      ]
+    },
+    "guideContrast": {
+      "light": {
+        "status": 6.406530849084771,
+        "error": 6.4700447145121895
+      },
+      "dark": {
+        "status": 7.310717861923301,
+        "error": 7.357978071216264
+      }
+    },
+    "officialGuideAndAnnotationsPreserved": true,
+    "compiledCampaignArtboards": 2,
+    "exportedProject": {
+      "path": "output/playwright/agent-canvas-chat-check.zip",
+      "bytes": 85977
+    },
+    "editedInstanceTextAndVariant": true,
+    "reopenedExportedDesign": true,
+    "libraryPlaybookEdited": true,
+    "assetAnnotationsUndoable": true,
+    "scopeConfirmOneShot": true,
+    "hybridMultiArtboardVerified": true,
+    "hybridTokenBindings": 2,
+    "startupAgentRequests": 0,
+    "explicitProvider": true,
+    "prefixConflict": true,
+    "metadataSource": "provider-api",
+    "refreshPreservedOverrides": true,
+    "importedSkill": true,
+    "loginToolCallsPerPrompt": [
+      4,
+      3
+    ],
+    "activatedSkillsPerPrompt": [
+      2,
+      1
+    ],
+    "appliedNodes": 5,
+    "singleStepUndo": true,
+    "htmlFirstCompiled": true,
+    "htmlFirstLayers": 5,
+    "automaticCritiqueRequests": 0,
+    "staleConfirmationStopped": true
+  },
+  "initialIssuesAndRetests": [
+    "agent-canvas-chat: validated confirmed-scope whole drafts were incorrectly retried before client compilation. Reran after checking the compiled board identity, dimensions and layout QA. The invalid.fig transient status observer is armed before selection; both themes retained actual WCAG contrast checks.",
+    "canvas-pro-feel: first concurrent VSync sample observed 29/30 updates. Repeat observed all 30 with zero rerenders.",
+    "canvas-phase2: temporary test directory lacked the font fixture on its first run; repeated with the same repo fixture present.",
+    "local mock gateway was initially on a stale build and temporarily unavailable as it restarted; mcp-agent-runtime, agent-delivery, agent-harness, local-codex, optional-gateway and library-publish repeated against the matching candidate."
+  ],
+  "scope": "Does not measure all providers, visual aesthetics, all possible user designs, or desktop packaging. Separate evidence covers agent-reload, model-driven end-to-end and mounted DMG."
+}

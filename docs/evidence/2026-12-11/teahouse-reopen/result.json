@@ -1,0 +1,25 @@
+{
+  "source": "teahouse.forma",
+  "sourceKind": "teahouse",
+  "before": "茶单首页",
+  "after": "茶单首页 · 人工复核",
+  "boardIds": [
+    "a6e0f903-3dc7-4264-ab0d-d2e700f85ba6",
+    "d47a3b97-6527-4925-aacd-9f10c8366137",
+    "f10f85da-14bc-4426-b57f-1873d369aad0",
+    "ea5dbff0-6f42-4a4b-9029-709bba661678"
+  ],
+  "totalNodes": 127,
+  "updatedIds": [
+    "a6e0f903-3dc7-4264-ab0d-d2e700f85ba6"
+  ],
+  "freshBrowserContext": true,
+  "verifiedNavigation": [
+    "茶单首页 · 人工复核",
+    "茶品详情",
+    "确认订单",
+    "下单成功",
+    "茶单首页 · 人工复核"
+  ],
+  "pageErrors": []
+}

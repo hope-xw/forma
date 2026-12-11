@@ -3018,10 +3018,11 @@ export function App(options: AppProps) {
                   onOpenFileBrowser={() => setFilesOpen(true)}
                   onOpenPromoteModule={() => setPromoteModalOpen(true)}
                   onOpenSketchReconstruct={() => openSketchReconstructModal()}
-                  onOpenPrototypePreview={() =>
+                  appVersion={appVersion}
+                  onOpenPrototypePreview={(startFrameId) =>
                     editor.attempt(() => {
                       prototypeProgram(linkedPrototypeScene(doc));
-                      setPreview({ open: true });
+                      setPreview({ open: true, startFrameId });
                     })
                   }
                   canPromoteSelection={!editor.componentUnavailable}

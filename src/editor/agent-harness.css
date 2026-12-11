@@ -354,6 +354,38 @@
   .harness-mention-options select {
     width: 100%;
   }
+  .harness-delivery-options {
+    display: grid;
+    gap: 5px;
+    min-width: 0;
+    margin: 4px 0;
+    padding: 6px;
+    border: 1px solid var(--border-subtle);
+    border-radius: 4px;
+  }
+  .harness-delivery-options small {
+    color: var(--text-secondary);
+    font-size: 10px;
+  }
+  .harness-delivery-options label {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 11px;
+  }
+  .harness-delivery-options input[type="number"] {
+    width: 62px;
+  }
+  .harness-engine-menu {
+    max-height: min(380px, 65vh);
+    overflow-y: auto;
+  }
+  [data-working-artboard-id] {
+    --work-color: var(--figma-blue);
+  }
+  [data-working-artboard-id][data-lane="2"] {
+    --work-color: var(--figma-purple, var(--figma-blue));
+  }
   .canvas-working-hud {
     position: absolute;
     inset: 0;
@@ -400,24 +432,24 @@
     width: 3px;
     height: 3px;
     border-radius: 50%;
-    background: var(--figma-blue);
+    background: var(--work-color);
     animation: harness-pulse 1.2s ease-in-out infinite alternate;
   }
   .canvas-working-frame {
     pointer-events: none;
-    outline: 1px solid var(--figma-blue);
-    box-shadow: 0 0 9px color-mix(in srgb, var(--figma-blue) 35%, transparent);
+    outline: 1px solid var(--work-color);
+    box-shadow: 0 0 9px color-mix(in srgb, var(--work-color) 35%, transparent);
     overflow: hidden;
   }
   .canvas-working-skeleton {
     inset: auto 0 0;
     margin: 6px;
-    border: 1px dashed var(--figma-blue);
+    border: 1px dashed var(--work-color);
     border-radius: 4px;
     background: repeating-linear-gradient(
       0deg,
       transparent 0 19px,
-      color-mix(in srgb, var(--figma-blue) 14%, transparent) 20px 28px
+      color-mix(in srgb, var(--work-color) 14%, transparent) 20px 28px
     );
     animation: harness-pulse 2s ease-in-out infinite alternate;
   }
@@ -435,5 +467,31 @@
     .harness-timeline .agent-spin {
       animation: none;
     }
+  }
+
+  .agent-page-draft-controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    margin: 4px 0;
+  }
+  .agent-page-draft-stop {
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font: inherit;
+    font-size: 11px;
+    color: inherit;
+    background: transparent;
+    border: 1px solid currentColor;
+    border-radius: 5px;
+    padding: 2px 5px;
+    cursor: pointer;
+  }
+
+  .agent-delivery-explanation > summary {
+    cursor: pointer;
+    font-size: 12px;
   }
 }

@@ -15,9 +15,13 @@ export function incompleteTurnSummary(turn?: TurnOutcome) {
     !remainingScreenTitles.length &&
     !(
       turn.stoppedReason &&
-      ["step_budget", "idle_timeout", "doom_loop", "aborted"].includes(
-        turn.stoppedReason,
-      )
+      [
+        "step_budget",
+        "idle_timeout",
+        "doom_loop",
+        "aborted",
+        "request_limit",
+      ].includes(turn.stoppedReason)
     )
   )
     return null;

@@ -1,6 +1,6 @@
 # Forma Agent 生成引擎 V2 规格（现代视觉资产、HTML-to-Forma 编译与视觉自审）
 
-- **最近更新日期**：2026-12-03
+- **最近更新日期**：2026-12-11
 - **状态**：已实施并验收。多页预算和续画见 [v0.24.1 实测](../evidence/2026-12-03/agent-progress/REPORT.md)。
 - **关联源码**：
   - Design Agent Harness 核心与增量直落工具：[types.ts](../../src/agent/harness/types.ts)、[agent-loop.ts](../../src/agent/harness/agent-loop.ts)、[loop-guard.ts](../../src/agent/harness/loop-guard.ts)、[context-manager.ts](../../src/agent/harness/context-manager.ts)、[skill-loader.ts](../../src/agent/harness/skill-loader.ts)、[canvas-tools.ts](../../src/agent/harness/canvas-tools.ts)、[index.ts](../../src/agent/harness/index.ts)、[agent-bridge.ts](../../server/agent-bridge.ts)
@@ -14,6 +14,8 @@
   - 截图/草图逆向重构与画布 Pin 局改：[vision-reconstruct.ts](../../src/agent/vision-reconstruct.ts)、[canvas-pins.ts](../../src/application/canvas-pins.ts)、[CanvasPinOverlay.tsx](../../src/editor/CanvasPinOverlay.tsx)、[SketchReconstructModal.tsx](../../src/editor/SketchReconstructModal.tsx)
   - 编辑器界面与服务端：[AgentPanel.tsx](../../src/editor/AgentPanel.tsx)、[CanvasAgentBar.tsx](../../src/editor/CanvasAgentBar.tsx)、[agent-client.ts](../../src/editor/agent-client.ts)、[agent-http.ts](../../server/agent-http.ts)
 - **验收方式**：`tests/agent-streaming-routing.test.ts`、`tests/image-pipeline.test.ts`、`tests/design-direction-sliders.test.ts`、`tests/interactive-app-wiring.test.ts`、`tests/canvas-pins-and-reconstruct.test.ts`、`tests/wave-a-ui-contracts.test.ts`、`tests/wave-b-ui-contracts.test.ts`、`tests/agent-http-integration.test.ts`、`npm run test:browser -- agent-wave-ab agent-canvas-chat`、`npm run test:exports -- agent-wave-ab` 及 [Wave A + Wave B 验收报告](../evidence/2026-12-01/ai-wave-ab/REPORT.md)。
+
+**0.25.0 生效的多页行为**见[多页设计任务的执行与交付](AGENT-DESIGN-DELIVERY.md)。下文早期版本中的步数终止与连接描述仅用于历史对照。
 
 ---
 

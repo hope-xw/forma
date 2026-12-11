@@ -1,0 +1,9 @@
+Forma visual design guidance
+
+The text-only guidance in src/agent/qa/design-craft.ts adapts the design process
+described by Anthropic's frontend-design skill. Forma's adaptation adds
+editable-layer and evidence-based multi-screen review steps. It does not ship
+or execute external skill scripts.
+
+Upstream: https://github.com/anthropics/skills/tree/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/frontend-design
+Upstream license: Apache License 2.0, provided alongside this notice.

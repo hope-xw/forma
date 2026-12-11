@@ -1,5 +1,4 @@
-import type { DesignDocument } from "../../domain/document";
-import { ancestors } from "../../domain/tree";
+import type { DesignDocument, DesignNode } from "../../domain/document";
 import { nodeInteractions } from "../../domain/prototype";
 import type { AdapterMessage } from "../adapters";
 import type { DesignPlanScreen, DesignTaskPlan } from "./types";
@@ -8,7 +7,7 @@ type ScreenInput = Pick<
   DesignPlanScreen,
   "key" | "title" | "width" | "height" | "role"
 >;
-type PlanInput = Pick<DesignTaskPlan, "summary" | "flows"> & {
+type PlanInput = Pick<DesignTaskPlan, "summary" | "flows" | "deliverables"> & {
   screens: ScreenInput[];
 };
 
@@ -56,6 +55,33 @@ export class DesignPlanManager {
       throw Error("画板计划需要唯一的 screen key");
     if (input.flows.some((flow) => !keys.has(flow.from) || !keys.has(flow.to)))
       throw Error("流程的 from 和 to 必须引用计划中的 screen key");
+    if (
+      this.current?.screens.some(
+        (s) =>
+          !input.screens.some(
+            (n) =>
+              n.key === s.key &&
+              n.title === s.title &&
+              n.role === s.role &&
+              n.width === s.width &&
+              n.height === s.height,
+          ),
+      ) ||
+      this.current?.flows.some(
+        (f) =>
+          !input.flows.some(
+            (next) =>
+              f.from === next.from &&
+              f.to === next.to &&
+              f.trigger === next.trigger &&
+              (!f.sourceLabel || next.sourceLabel === f.sourceLabel),
+          ),
+      )
+    ) {
+      throw Error(
+        "当前需求还有已声明的画板或连接，不能通过缩减计划结项。请保留原项目并继续完成。",
+      );
+    }
     const screens = input.screens.map((screen) => {
       const previous = this.current?.screens.find((s) => s.key === screen.key);
       return {
@@ -68,6 +94,16 @@ export class DesignPlanManager {
     });
     return this.publish({
       summary: input.summary,
+      ...(input.deliverables || this.current?.deliverables
+        ? {
+            deliverables: [
+              ...new Set([
+                ...(this.current?.deliverables ?? []),
+                ...(input.deliverables ?? []),
+              ]),
+            ],
+          }
+        : {}),
       flows: input.flows.map((flow) => ({ ...flow })),
       screens,
     });
@@ -115,12 +151,31 @@ export class DesignPlanManager {
         status: "in_progress",
         qaPass: undefined,
         qaScore: undefined,
+        visualReview: screen.visualReview === "failed" ? "failed" : undefined,
+      });
+  }
+
+  invalidateQa(artboardId: string) {
+    const screen = this.current?.screens.find(
+      (s) => s.artboardId === artboardId,
+    );
+    if (screen && (screen.status === "done" || screen.status === "qa_failed"))
+      this.update(screen, {
+        status: "in_progress",
+        qaScore: undefined,
+        qaPass: undefined,
+        visualReview: screen.visualReview === "failed" ? "failed" : undefined,
       });
   }
 
   recordQaOutcome(
     artboardId: string,
-    outcome: { pass: boolean; score?: number; incrementRepair?: boolean },
+    outcome: {
+      pass: boolean;
+      score?: number;
+      incrementRepair?: boolean;
+      visualReview?: DesignPlanScreen["visualReview"];
+    },
   ) {
     const screen = this.current?.screens.find(
       (s) => s.artboardId === artboardId,
@@ -128,6 +183,7 @@ export class DesignPlanManager {
     if (screen)
       this.update(screen, {
         qaPass: outcome.pass,
+        ...(outcome.visualReview && { visualReview: outcome.visualReview }),
         qaScore: outcome.score,
         repairRounds: screen.repairRounds + Number(!!outcome.incrementRepair),
         status: outcome.pass ? "done" : "qa_failed",
@@ -138,7 +194,8 @@ export class DesignPlanManager {
     const screen = this.current?.screens.find(
       (s) => s.artboardId === artboardId,
     );
-    if (screen?.status !== "done") this.update(screen, { status: "done" });
+    if (screen?.qaPass === true && screen.status !== "done")
+      this.update(screen, { status: "done" });
   }
 
   computeDynamicStepBudget(options: {
@@ -177,23 +234,37 @@ export class DesignPlanManager {
     const unfinishedScreens = screens
       .filter(
         (s) =>
-          s.status === "pending" ||
-          s.status === "in_progress" ||
-          (s.status === "qa_failed" && s.repairRounds < 2),
+          !s.artboardId ||
+          s.status !== "done" ||
+          s.qaPass === false ||
+          s.visualReview === "failed",
       )
       .map((s) => s.title);
     const screensFinished =
       !emptyArtboardIds.length &&
       !unfinishedScreens.length &&
       !workingArtboardIds.size;
-    const missingFlow =
-      screensFinished &&
-      !!this.current?.flows.length &&
-      !hasPlannedLink(doc, screens);
-    const allowStop = screensFinished && !missingFlow;
+    const missingFlows = findMissingFlows(
+      doc,
+      screens,
+      this.current?.flows ?? [],
+    );
+    const allowStop = screensFinished && !missingFlows.length;
     const tasks = [
-      missingFlow &&
-        "计划中的画板之间还没有原型跳转或浮层连接，请调用 wire_prototype",
+      missingFlows.length &&
+        "缺少计划连接，请调用 wire_prototype：" +
+          missingFlows
+            .map(
+              (flow) =>
+                (screens.find((s) => s.key === flow.from)?.title ?? flow.from) +
+                " → " +
+                (screens.find((s) => s.key === flow.to)?.title ?? flow.to) +
+                "（" +
+                (flow.sourceLabel ? flow.sourceLabel + " · " : "") +
+                flow.trigger +
+                "）",
+            )
+            .join("、"),
       unfinishedScreens.length &&
         "未完成的计划屏幕：" + unfinishedScreens.join("、"),
       emptyArtboardIds.length && "空画板：" + emptyArtboardIds.join("、"),
@@ -202,6 +273,7 @@ export class DesignPlanManager {
     ].filter(Boolean);
     return {
       allowStop,
+      missingFlows,
       unfinishedScreens,
       emptyArtboardIds,
       reminderMessage: allowStop
@@ -212,25 +284,147 @@ export class DesignPlanManager {
   }
 }
 
-function hasPlannedLink(doc: DesignDocument, screens: DesignPlanScreen[]) {
-  const boards = new Set(
-    screens.flatMap((s) => (s.artboardId ? [s.artboardId] : [])),
+type PlannedFlow = DesignTaskPlan["flows"][number];
+type PlannedTrigger = "click" | "hover" | "delay";
+
+function plannedTrigger(trigger: string): PlannedTrigger {
+  if (/hover|mouse.?enter|悬[浮停]|鼠标移入/i.test(trigger)) return "hover";
+  if (/delay|timeout|after delay|延[迟时]|计时|自动跳转/i.test(trigger))
+    return "delay";
+  // Earlier plans used natural-language action names such as “支付” for a click.
+  return "click";
+}
+
+function findMissingFlows(
+  doc: DesignDocument,
+  screens: DesignPlanScreen[],
+  flows: PlannedFlow[],
+) {
+  if (!flows.length) return [];
+  const boardKeys = new Map(
+    screens.flatMap((s) =>
+      s.artboardId ? [[s.artboardId, s.key] as const] : [],
+    ),
   );
-  return doc.nodes.some((node) => {
+  const byId = new Map(doc.nodes.map((n) => [n.id, n]));
+  const children = new Map<string, DesignNode[]>();
+  for (const n of doc.nodes) {
+    if (!n.parentId) continue;
+    let siblings = children.get(n.parentId);
+    if (!siblings) children.set(n.parentId, (siblings = []));
+    siblings.push(n);
+  }
+  const visible = (n: DesignNode) => !n.hidden && n.style.opacity !== 0;
+  const named = (node: DesignNode, label: string) => {
+    const expected = label.trim().toLocaleLowerCase();
+    if (
+      node.name.trim().toLocaleLowerCase() === expected ||
+      node.text.trim().toLocaleLowerCase() === expected
+    )
+      return true;
+    // A button can keep its label in a child text layer. A root-wide hotspot
+    // cannot stand in for whichever named button happens to be somewhere below it.
+    if (boardKeys.has(node.id)) return false;
+    const pending = [...(children.get(node.id) ?? [])];
+    while (pending.length) {
+      const child = pending.pop()!;
+      if (!visible(child)) continue;
+      if (
+        child.type === "text" &&
+        child.text.trim().toLocaleLowerCase() === expected
+      )
+        return true;
+      pending.push(...(children.get(child.id) ?? []));
+    }
+    return false;
+  };
+  const destinations = new Map<string, DesignNode[]>();
+  const entries: { from: string; to: string; overlay: boolean }[] = [];
+  const returns: {
+    from: string;
+    action: "back" | "close" | "reset";
+    trigger: PlannedTrigger;
+    node: DesignNode;
+  }[] = [];
+  const record = (
+    from: string,
+    to: string,
+    trigger: PlannedTrigger,
+    node: DesignNode,
+  ) => {
+    const key = JSON.stringify([from, to, trigger]);
+    let nodes = destinations.get(key);
+    if (!nodes) destinations.set(key, (nodes = []));
+    nodes.push(node);
+  };
+  for (const node of doc.nodes) {
     const rules = nodeInteractions(node);
-    if (!rules.length) return false;
-    const owner = boards.has(node.id)
-      ? node
-      : ancestors(doc, node.id).find((parent) => boards.has(parent.id));
-    if (!owner) return false;
-    return rules.some((rule) =>
-      [...(rule.actions ?? []), ...(rule.otherwise ?? [])].some(
-        (action) =>
-          (action.kind === "navigate" || action.kind === "overlay") &&
-          boards.has(action.target) &&
-          action.target !== owner.id,
-      ),
+    if (!rules.length || !visible(node)) continue;
+    let owner: DesignNode | undefined = node;
+    while (owner && visible(owner) && !boardKeys.has(owner.id))
+      owner = owner.parentId ? byId.get(owner.parentId) : undefined;
+    if (!owner || !visible(owner) || !boardKeys.has(owner.id)) continue;
+    for (const rule of rules) {
+      const from = boardKeys.get(owner.id)!,
+        trigger = rule.trigger ?? "click";
+      // A conditional otherwise branch is possible. An otherwise branch
+      // without a condition or online requirement is never run by the player.
+      const branches = [
+        rule.actions ?? [],
+        ...(rule.condition || rule.requiresOnline
+          ? [rule.otherwise ?? []]
+          : []),
+      ];
+      for (const branch of branches) {
+        const a = [...branch]
+          .reverse()
+          .find(
+            (a) =>
+              a.kind === "navigate" ||
+              a.kind === "overlay" ||
+              a.kind === "back" ||
+              a.kind === "close" ||
+              a.kind === "reset",
+          );
+        if (!a) continue;
+        if (a.kind === "back" || a.kind === "close" || a.kind === "reset") {
+          returns.push({ from, action: a.kind, trigger, node });
+          continue;
+        }
+        if (a.kind !== "navigate" && a.kind !== "overlay") continue;
+        const dest = byId.get(a.target),
+          target = boardKeys.get(a.target);
+        if (!target || !dest || !visible(dest)) continue;
+        record(from, target, trigger, node);
+        entries.push({ from, to: target, overlay: a.kind === "overlay" });
+      }
+    }
+  }
+  const starts = doc.nodes.filter(
+    (n) => boardKeys.has(n.id) && nodeInteractions(n).some((r) => r.flow),
+  );
+  const start = boardKeys.get(
+    (
+      starts[0] ??
+      doc.nodes.find((n) => n.parentId === null && n.type === "frame")
+    )?.id ?? "",
+  );
+  for (const ret of returns) {
+    if (ret.action === "reset") {
+      if (start) record(ret.from, start, ret.trigger, ret.node);
+      continue;
+    }
+    // Back and close are meaningful only with a real incoming route;
+    // close cannot leave a normal page. This checks each possible return in context.
+    for (const edge of entries)
+      if (edge.to === ret.from && (ret.action === "back" || edge.overlay))
+        record(ret.from, edge.from, ret.trigger, ret.node);
+  }
+  return flows.filter((f) => {
+    const nodes = destinations.get(
+      JSON.stringify([f.from, f.to, plannedTrigger(f.trigger)]),
     );
+    return !nodes?.some((n) => !f.sourceLabel || named(n, f.sourceLabel));
   });
 }
 

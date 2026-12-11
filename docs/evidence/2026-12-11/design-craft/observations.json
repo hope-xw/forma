@@ -1,0 +1,84 @@
+{
+  "A": [
+    {
+      "width": 390,
+      "height": 844,
+      "scrollHeight": 844,
+      "visibleText": "春芽绿\n焙香乌龙\n雨后山茶\n新品上市　/　COLD BREW\n把四季，\n泡进一杯茶。\n\n一袋茶，一杯冷水。\n给忙碌的办公桌，留一点山间清凉。\n\n四季冷泡试饮装\n¥76\n\n四款茶香　·　各 2 袋　·　净含量 32 克\n\n探索四季茶香",
+      "requiredFacts": [
+        "春芽绿",
+        "焙香乌龙",
+        "76",
+        "32"
+      ],
+      "links": [
+        {
+          "label": "探索四季茶香",
+          "destinationExists": true
+        }
+      ]
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "scrollHeight": 844,
+      "visibleText": "雨后山茶\n春芽绿\n焙香乌龙\n白牡丹\n桂花红\n1 / 3\n四季冷泡试饮装\n¥76\n\n四种风味轮换，办公室里也能轻松冷泡。\n\n4 款茶\n8 袋独立装\n净含量 32 克\n一盒尝遍四季\n每款 2 袋\n春芽绿\n鲜爽 · 嫩芽清香\n焙香乌龙\n醇厚 · 温润焙香\n白牡丹\n柔和 · 清雅花香\n桂花红\n甘甜 · 桂花蜜香\n冷泡建议　1 袋加 400 mL 水，冷藏 4–6 小时\n1\n立即购买\n¥76",
+      "requiredFacts": [
+        "春芽绿",
+        "焙香乌龙",
+        "白牡丹",
+        "桂花红",
+        "76",
+        "32"
+      ],
+      "links": [
+        {
+          "label": "",
+          "destinationExists": true
+        }
+      ]
+    }
+  ],
+  "B": [
+    {
+      "width": 390,
+      "height": 844,
+      "scrollHeight": 844,
+      "visibleText": "雨后山茶\nYU HOU SHAN CHA\n新品上市\n四季冷泡系列\n一杯冷泡，\n尝遍四季。\n\n让山里的茶香，落在办公桌上。\n\n山茶入水　清凉入夏\n四季冷泡试饮装\n¥76\n\n4 款茶 × 各 2 袋　·　净含量 32 克\n\n春芽绿\n焙香乌龙\n白牡丹\n桂花红\n查看详情并购买",
+      "requiredFacts": [
+        "春芽绿",
+        "焙香乌龙",
+        "白牡丹",
+        "桂花红",
+        "76",
+        "32"
+      ],
+      "links": [
+        {
+          "label": "查看详情并购买",
+          "destinationExists": true
+        }
+      ]
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "scrollHeight": 844,
+      "visibleText": "雨后山茶\n02 / 02\nFour Seasons\n四款茶 · 一盒尝遍\n× 8\n四季冷泡系列\n四季冷泡试饮装\n¥76\n\n从春芽绿到桂花红，给每个工作日换一种茶香。\n\n盒内有什么\n共 8 袋 · 净含量 32 克\n春芽绿\n2 袋\n焙香乌龙\n2 袋\n白牡丹\n2 袋\n桂花红\n2 袋\n办公室里，随手冷泡\n\n取一袋茶，加入冷水，静待茶香慢慢释出。\n\n一盒 / 8 袋\n¥76\n立即购买",
+      "requiredFacts": [
+        "春芽绿",
+        "焙香乌龙",
+        "白牡丹",
+        "桂花红",
+        "76",
+        "32"
+      ],
+      "links": [
+        {
+          "label": "",
+          "destinationExists": true
+        }
+      ]
+    }
+  ]
+}

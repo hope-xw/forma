@@ -11,8 +11,21 @@ const screen = z.strictObject({
 });
 export const designPlanInputSchema = z.strictObject({
   summary: z.string().min(1).max(4000),
+  deliverables: z
+    .array(z.enum(["react_project", "editable_design"]))
+    .max(2)
+    .optional(),
   screens: z.array(screen).min(1).max(32),
-  flows: z.array(z.strictObject({ from: id, to: id, trigger: title })).max(128),
+  flows: z
+    .array(
+      z.strictObject({
+        from: id,
+        to: id,
+        trigger: title,
+        sourceLabel: title.optional(),
+      }),
+    )
+    .max(128),
 });
 export const resumeDesignPlanSchema = designPlanInputSchema.extend({
   screens: z
@@ -23,6 +36,7 @@ export const resumeDesignPlanSchema = designPlanInputSchema.extend({
         sectionsBuilt: z.number().int().nonnegative(),
         repairRounds: z.number().int().nonnegative(),
         qaPass: z.boolean().optional(),
+        visualReview: z.enum(["passed", "failed", "skipped"]).optional(),
         qaScore: z.number().optional(),
       }),
     )

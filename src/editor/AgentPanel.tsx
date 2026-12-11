@@ -1,6 +1,7 @@
 import { useEffect, useId, useRef } from "react";
 import { createPortal } from "react-dom";
 import { useAnchoredPopover } from "./useAnchoredPopover";
+import { PageTaskControls } from "./agent/PageTaskControls";
 import { DesignPlanBar } from "./agent/DesignPlanBar";
 import {
   AlertTriangle,
@@ -106,7 +107,12 @@ export function AgentPanel(props: AgentPanelProps) {
           <div className="wave-agent-direction-slot">
             <DesignPlanBar
               plan={conversation.designPlan}
+              tasks={conversation.activePageTasks}
               onFocusNode={conversation.onFocusNode}
+            />
+            <PageTaskControls
+              tasks={conversation.activePageTasks}
+              onStop={conversation.onStopPageDraft}
             />
           </div>
         )}
@@ -296,6 +302,7 @@ function IncompleteBar({
     <div className="agent-undo-bar harness-incomplete-bar" role="status">
       <span className="agent-undo-msg">
         <AlertTriangle size={13} aria-hidden="true" />
+        {view.requestLimitReached && "已达请求上限。"}
         {summary.remainingScreenTitles.length
           ? `已完成 ${summary.completedScreens}/${summary.totalScreens} 页，剩余 ${summary.remainingScreenTitles.length} 页未画完`
           : view.incompleteWrote
@@ -459,7 +466,7 @@ function Conversation(view: AgentSession["conversation"]) {
                     data-tip="点击试玩活原型"
                     data-tip-desc="打开交互原型播放器，立即体验已生成的页面跳转与交互状态"
                     data-tip-side="top"
-                    onClick={view.onOpenPrototypePreview}
+                    onClick={() => view.onOpenPrototypePreview?.()}
                   >
                     <Play size={12} aria-hidden="true" />
                     点击试玩活原型
@@ -609,6 +616,34 @@ function EnginePicker({ view }: { view: AgentSession["composer"] }) {
             >
               内置引擎
             </button>
+            {view.engineMode === "builtin" && (
+              <fieldset className="harness-delivery-options">
+                <legend>多页任务</legend>
+                <label>
+                  <input
+                    type="checkbox"
+                    checked={view.parallelPages}
+                    onChange={view.toggleParallelPages}
+                  />{" "}
+                  两页并行起稿
+                </label>
+                <small>使用当前模型，会增加生成请求。</small>
+                <label>
+                  每次任务的生成请求上限
+                  <input
+                    type="number"
+                    aria-label="生成请求上限"
+                    min={1}
+                    max={100000}
+                    step={1}
+                    placeholder="自动"
+                    value={view.requestCap}
+                    onChange={(e) => view.updateRequestCap(e.target.value)}
+                  />
+                </label>
+                <small>包含分工与自动续做，不含视觉评审、素材费用。</small>
+              </fieldset>
+            )}
             {view.cliError ? (
               <p role="alert">{view.cliError}</p>
             ) : (

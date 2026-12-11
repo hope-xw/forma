@@ -1,10 +1,21 @@
-async (page) => {
+async (
+  page,
+  { delivery = false, reload = false, scenarios, captureDownload } = {},
+) => {
   const assert = (await import("node:assert/strict")).default;
   const http = await import("node:http");
   const fs = await import("node:fs/promises");
   const path = await import("node:path");
-  const origin = new URL(page.url()).origin;
-  const evidenceDir = path.resolve("output/playwright/agent-incomplete");
+  const cancelDraft = delivery && process.env.FORMA_TEST_CANCEL_DRAFT === "1";
+  const entry = new URL(page.url());
+  const origin = entry.protocol === "forma:" ? "forma://app" : entry.origin;
+  const evidenceDir = path.resolve(
+    reload
+      ? "output/playwright/agent-reload"
+      : delivery
+        ? "output/playwright/agent-delivery"
+        : "output/playwright/agent-incomplete",
+  );
   await fs.mkdir(evidenceDir, { recursive: true });
   const screens = ["新春首页", "年货详情", "订单确认", "支付成功"].map(
     (title, i) => ({
@@ -31,7 +42,17 @@ async (page) => {
     resuming = false,
     sawSteer = false;
   let boards = [];
+  let dual = false,
+    activeWorkers = 0,
+    peak = 0,
+    autoResumes = 0;
+  const section = (title) =>
+    '<section style="width:393px;height:440px;padding:24px;background:#fbe9d7;color:#492313"><h1>' +
+    title +
+    "</h1><p>新春年货礼遇</p></section>";
   const errors = [];
+  let onHeld;
+  let held;
   const provider = http.createServer(async (req, res) => {
     try {
       if (req.url === "/v1/models") {
@@ -89,6 +110,45 @@ async (page) => {
           }),
         );
       }
+      if (
+        messages.some((m) => String(m.content).includes("[FORMA_PAGE_DRAFT]"))
+      ) {
+        const input = JSON.parse(messages.at(-1).content);
+        activeWorkers++;
+        peak = Math.max(peak, activeWorkers);
+        await new Promise((r) => setTimeout(r, cancelDraft ? 5000 : 1500));
+        activeWorkers--;
+        const txt = JSON.stringify({
+          sections: [
+            { name: input.assigned.title, html: section(input.assigned.title) },
+          ],
+        });
+        res.writeHead(200, { "Content-Type": "text/event-stream" });
+        return res.end(
+          "data: " +
+            JSON.stringify({
+              choices: [
+                { index: 0, delta: { content: txt }, finish_reason: null },
+              ],
+            }) +
+            "\n\ndata: " +
+            JSON.stringify({
+              choices: [{ index: 0, delta: {}, finish_reason: "stop" }],
+            }) +
+            "\n\ndata: [DONE]\n\n",
+        );
+      }
+      if (
+        delivery &&
+        !resuming &&
+        messages.some((m) =>
+          String(m.content).includes("[FORMA_DELIVERY_RESUME]"),
+        )
+      ) {
+        resuming = true;
+        turnStep = 0;
+        autoResumes++;
+      }
       const lastTool = messages.filter((m) => m.role === "tool").at(-1);
       const last = lastTool && JSON.parse(lastTool.content);
       if (last) assert.equal(last.ok, true, JSON.stringify(last));
@@ -96,11 +156,71 @@ async (page) => {
         (m) =>
           m.role === "user" && String(m.content).includes("已连续多轮未产生"),
       );
-      const at = turnStep++;
+      let at = turnStep++;
+      if (reload && !resuming && at === 4) {
+        onHeld?.(res);
+        return; // Refresh while this actual request is in flight.
+      }
       let name, args;
       if (!resuming && at === 0) {
         name = "set_design_plan";
         args = plan;
+      } else if (dual && at >= 4) {
+        const receipt = messages
+          .map((m) => String(m.content))
+          .findLast((m) => m.includes("双路绘制结果"));
+        for (const j of [1, 2]) {
+          if (receipt)
+            boards[j] = receipt
+              .split(screens[j].title + " (")[1]
+              ?.split(")")[0];
+        }
+        if (cancelDraft && at === 4) {
+          assert.match(receipt, /年货详情[^\n]*未完成/);
+          assert.match(receipt, /订单确认[^\n]*已写入/);
+          name = "append_html_section";
+          args = {
+            artboardId: boards[1],
+            sectionName: screens[1].title,
+            html: section(screens[1].title),
+          };
+          at = -1;
+        } else if (cancelDraft && at > 4) at--;
+        if (at === 4 || at === 5) {
+          name = "finish_artboard";
+          args = { artboardId: boards[at - 3] };
+        }
+        if (at === 6) {
+          name = "create_artboard";
+          args = {
+            refId: "s3",
+            name: screens[3].title,
+            width: 393,
+            height: 852,
+          };
+        }
+        if (at === 7) {
+          boards[3] = last.artboardId;
+          name = "append_html_section";
+          args = {
+            artboardId: boards[3],
+            sectionName: screens[3].title,
+            html: section(screens[3].title),
+          };
+        }
+        if (at === 8) {
+          name = "finish_artboard";
+          args = { artboardId: boards[3] };
+        }
+        if (at === 9) {
+          name = "wire_prototype";
+          args = {
+            links: boards.slice(1).map((id, i) => ({
+              sourceNodeId: boards[i],
+              targetArtboardId: id,
+            })),
+          };
+        }
       } else if (!resuming && at >= 4) {
         name = "inspect_layout";
         args = { rootId: boards[0] };
@@ -192,8 +312,12 @@ async (page) => {
     await canvas.waitFor();
     assert.deepEqual(cold, []);
     page.off("request", observe);
-    for (const theme of ["light", "dark"]) {
-      if (theme === "dark") {
+    for (const [scenarioIndex, scenario] of (
+      scenarios ?? (reload ? ["light", "dark", "limited"] : ["light", "dark"])
+    ).entries()) {
+      const limited = scenario === "limited";
+      const theme = limited ? "light" : scenario;
+      if (scenarioIndex > 0) {
         await page.goto(origin);
         await btn("新建移动端设计").click();
         await canvas.waitFor();
@@ -243,6 +367,18 @@ async (page) => {
         .filter({ has: layer })
         .waitFor();
       await btn("AI 设计助手").click();
+      dual = delivery && theme === "dark";
+      autoResumes = 0;
+      peak = 0;
+      await btn("选择设计引擎").click();
+      const eng = page.getByRole("dialog", { name: "设计引擎" });
+      await eng
+        .getByLabel("生成请求上限")
+        .fill(!limited && (delivery || reload) ? "" : "12");
+      await eng
+        .getByRole("checkbox", { name: "两页并行起稿" })
+        .setChecked(dual);
+      await page.keyboard.press("Escape");
       turnStep = 0;
       resuming = false;
       sawSteer = false;
@@ -255,9 +391,191 @@ async (page) => {
       page.on("request", record);
       await page
         .getByRole("textbox", { name: "设计需求", exact: true })
-        .fill("绘制四页春节年货流程");
+        .fill(
+          delivery
+            ? "绘制四页春节年货流程，交付可编辑设计稿和 React 工程"
+            : "绘制四页春节年货流程",
+        );
+      if (reload)
+        held = new Promise((r) => {
+          onHeld = r;
+        });
       await btn("生成设计").click();
       const bar = page.locator(".harness-incomplete-bar:visible");
+      if (reload) {
+        const waiting = AbortSignal.timeout(25000);
+        const deadline = new Promise((_, reject) =>
+          waiting.addEventListener(
+            "abort",
+            () => reject(new Error("等待模型请求进入断点或断开超时")),
+            { once: true },
+          ),
+        );
+        const heldResponse = await Promise.race([held, deadline]);
+        const closed = new Promise((r) => heldResponse.once("close", r));
+        await page
+          .getByText("多页计划 1/4", { exact: true })
+          .waitFor({ timeout: 25000 });
+        const children = root.locator("[data-node-id]");
+        const before = await children.evaluateAll((nodes) =>
+          nodes.map((n) => n.dataset.nodeId),
+        );
+        assert.ok(before.length);
+        if (theme === "dark") {
+          await btn("停止生成").click();
+          await bar.waitFor();
+        }
+        resuming = true;
+        turnStep = 0;
+        const autoRequest =
+          scenario === "light"
+            ? page.waitForRequest(
+                (r) => new URL(r.url()).pathname === "/api/agent/chat",
+                { timeout: 25000 },
+              )
+            : null;
+        await page.reload();
+        await Promise.race([closed, deadline]);
+        await canvas.waitFor();
+        if (autoRequest) await autoRequest;
+        await btn("AI 设计助手").click();
+        if (scenario === "light") {
+          await page
+            .getByText("多页计划 4/4", { exact: true })
+            .waitFor({ timeout: 25000 });
+          await page
+            .getByText("春节四页已完成", { exact: true })
+            .last()
+            .waitFor({ timeout: 25000 });
+          assert.equal(
+            await page.locator(".agent-msg-user:visible").count(),
+            1,
+          );
+          assert.equal(requests.length, 2);
+          assert.equal(requests[1].sessionId, requests[0].sessionId);
+          assert.equal(requests[1].prompt, requests[0].prompt);
+          assert.equal(requests[1].resumeDesignPlan.screens[0].artboardId, id);
+        } else {
+          await bar.waitFor({ timeout: 8000 });
+          assert.match(await bar.innerText(), /已完成 1\/4 页/);
+          assert.equal(requests.length, 1);
+          assert.equal(
+            await bar.getByRole("button", { name: "继续完成剩余页面" }).count(),
+            1,
+          );
+          if (limited) assert.equal(requests[0].maxModelRequests, 12);
+        }
+        assert.deepEqual(
+          await canvas
+            .locator('[data-node-id="' + id + '"] [data-node-id]')
+            .evaluateAll((nodes) => nodes.map((n) => n.dataset.nodeId)),
+          before,
+        );
+        await page.screenshot({
+          path: path.join(evidenceDir, scenario + ".png"),
+        });
+        page.off("request", record);
+        results.push({
+          theme,
+          finiteRequestCap: limited ? 12 : null,
+          explicitStop: theme === "dark",
+          interruptedModelRequestClosed: true,
+          userSubmissions: 1,
+          generationRequests: requests.length,
+          finished: scenario === "light" ? 4 : 1,
+          preservedFirstPageNodes: before.length,
+          visibleUserTurns: await page
+            .locator(".agent-msg-user:visible")
+            .count(),
+        });
+        continue;
+      }
+      if (delivery) {
+        if (dual) {
+          await page
+            .locator('[data-task-lane="2"]')
+            .waitFor({ timeout: 30000 });
+          await page
+            .getByRole("button", { name: "订单确认 · 正在起稿", exact: true })
+            .click();
+          await page
+            .locator(
+              '[data-working-artboard-id][data-lane="2"] .canvas-working-bar',
+            )
+            .waitFor();
+          await page.screenshot({
+            path: path.join(evidenceDir, "parallel.png"),
+          });
+          if (cancelDraft) {
+            const response = page.waitForResponse((r) =>
+              r.url().endsWith("/api/agent/harness/cancel-page-draft"),
+            );
+            await btn("停止年货详情的并行起稿").click();
+            assert.equal((await response).status(), 200);
+          }
+        }
+        await page
+          .getByText("多页计划 4/4", { exact: true })
+          .waitFor({ timeout: 45000 });
+        assert.deepEqual(errors, []);
+        assert.equal(requests.length, 1);
+        assert.equal(requests[0].parallelPages, dual);
+        assert.equal(new Set(boards).size, 4);
+        assert.ok(boards.every(Boolean));
+        assert.equal(await bar.count(), 0);
+        assert.equal(dual ? peak : autoResumes, dual ? 2 : 1);
+        await page.screenshot({ path: path.join(evidenceDir, theme + ".png") });
+        const bundle = page.getByRole("group", { name: "本轮交付物" });
+        await bundle.waitFor();
+        const explanation = bundle.locator(
+          "xpath=following-sibling::details[1]",
+        );
+        assert.equal(await explanation.evaluate((el) => el.open), false);
+        await explanation.locator("summary").click();
+        assert.equal(await explanation.evaluate((el) => el.open), true);
+        await page
+          .getByText("春节四页已完成", { exact: true })
+          .last()
+          .waitFor();
+        await explanation.locator("summary").click();
+        const save =
+          captureDownload ??
+          (async (button, target) => {
+            const [file] = await Promise.all([
+              page.waitForEvent("download"),
+              button.click(),
+            ]);
+            await file.saveAs(target);
+          });
+        await save(
+          bundle.getByRole("button", { name: "下载可编辑设计稿" }),
+          path.join(evidenceDir, theme + ".forma"),
+        );
+        await save(
+          bundle.getByRole("button", { name: "下载 React 工程" }),
+          path.resolve("output/playwright/agent-delivery-check.zip"),
+        );
+        await page
+          .locator(".agent-undo-bar.harness-direct-bar:visible")
+          .getByRole("button", { name: "撤回本轮", exact: true })
+          .click();
+        assert.equal(
+          await canvas.locator('.design-node[data-node-type="frame"]').count(),
+          1,
+        );
+        page.off("request", record);
+        results.push({
+          theme,
+          dual,
+          peak,
+          autoResumes,
+          canceledDetailDraft: dual && cancelDraft,
+          finished: 4,
+          submitted: requests.length,
+          undoFrames: 1,
+        });
+        continue;
+      }
       await bar.waitFor({ timeout: 25000 });
       assert.deepEqual(errors, []);
       assert.equal(requests[0].selection, id);
@@ -407,8 +725,18 @@ async (page) => {
     );
     return results;
   } finally {
-    if (profileId)
-      await page.request.delete(origin + "/api/agent/profiles/" + profileId);
+    if (profileId) {
+      if (entry.protocol === "forma:")
+        await page.evaluate(
+          (id) =>
+            fetch("/api/agent/profiles/" + encodeURIComponent(id), {
+              method: "DELETE",
+            }).then((r) => r.status),
+          profileId,
+        );
+      else
+        await page.request.delete(origin + "/api/agent/profiles/" + profileId);
+    }
     provider.closeAllConnections();
     await new Promise((resolve) => provider.close(resolve));
   }

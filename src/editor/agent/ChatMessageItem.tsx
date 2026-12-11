@@ -1,3 +1,5 @@
+import { AssistantReply } from "./AssistantReply";
+import { DeliveryFilesCard } from "./DeliveryFilesCard";
 import { incompleteTurnSummary } from "./incomplete-turn";
 import {
   AlertTriangle,
@@ -362,6 +364,8 @@ export function ProposalPreviewCard({
 
 export function ChatMessageItem({
   msg,
+  canLocateDelivery,
+  onPreviewDelivery,
   canRollbackTurn,
   onRollbackTurn,
   onFocusNode,
@@ -372,6 +376,8 @@ export function ChatMessageItem({
   onScopeConfirm,
 }: {
   msg: SessionMessage;
+  canLocateDelivery?: boolean;
+  onPreviewDelivery?(id: string): void;
   canRollbackTurn?: boolean;
   onRollbackTurn?(): void;
   onFocusNode?(id: string): void;
@@ -388,6 +394,8 @@ export function ChatMessageItem({
       (msg.stoppedReason && msg.stoppedReason !== "completed") ||
       incompleteTurnSummary(msg),
     );
+  const delivery =
+    !partial && !msg.rolledBack && !msg.discarded ? msg.delivery : undefined;
   return (
     <div
       className={`agent-msg ${msg.role === "user" ? "agent-msg-user" : "agent-msg-assistant"}`}
@@ -400,6 +408,14 @@ export function ChatMessageItem({
               ? msg.providerName
               : "Forma AI"}
         </span>
+        {msg.modelRequests !== undefined && (
+          <small
+            data-tip="主模型生成请求，含并行起稿与自动续做"
+            data-tip-side="top"
+          >
+            {msg.modelRequests} 次生成请求
+          </small>
+        )}
         {!!msg.recalledEpisodes?.length && (
           <span
             className="agent-memory-recall-pill"
@@ -468,8 +484,33 @@ export function ChatMessageItem({
         </div>
       )}
 
-      <div className="agent-msg-text">{msg.text}</div>
-
+      {delivery && (
+        <DeliveryFilesCard
+          delivery={delivery}
+          locate={canLocateDelivery ? onFocusNode : undefined}
+          preview={
+            canLocateDelivery && msg.designPlan?.flows.length
+              ? onPreviewDelivery
+              : undefined
+          }
+        />
+      )}
+      {delivery ? (
+        <details className="agent-delivery-explanation">
+          <summary>查看生成说明</summary>
+          <div className="agent-msg-text">
+            <AssistantReply text={msg.text} />
+          </div>
+        </details>
+      ) : (
+        <div className="agent-msg-text">
+          {msg.role === "assistant" ? (
+            <AssistantReply text={msg.text} />
+          ) : (
+            msg.text
+          )}
+        </div>
+      )}
       {msg.scopeProposal && (
         <ScopeProposalCard
           scope={msg.scopeProposal}

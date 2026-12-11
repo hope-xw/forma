@@ -396,6 +396,17 @@ export const releaseUpdates: ReleaseUpdate[] = [
       "中断后可继续完成剩余页面，也可撤回本轮修改。",
     ],
   },
+  {
+    version: "0.25.0",
+    date: "2026-12-11",
+    title: "一次需求完成多页设计",
+    summary:
+      "多页设计会沿用已有画板继续完成。在内置引擎中可让两页同时起稿，按页查看进度。",
+    highlights: [
+      "要求交稿时，可直接在对话中下载可编辑设计稿和 React 工程。",
+      "按计划逐条检查按钮跳转，并标明哪些页面还没有视觉复核。",
+    ],
+  },
 ];
 
 export function publishedReleaseNotes(updates: readonly ReleaseUpdate[]) {

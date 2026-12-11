@@ -74,6 +74,8 @@ const names = chosen.length
       "figma-new-panels",
       "agent-canvas-chat",
       "agent-harness",
+      "agent-delivery",
+      "agent-reload",
     ];
 const engine = process.env.BROWSER_ENGINE || "chromium";
 const browser = await launchQaBrowser(engine);
@@ -88,11 +90,13 @@ try {
   for (const name of names) {
     if (!/^[a-z][a-z0-9-]*$/.test(name)) throw new Error("Invalid check name");
     const file =
-      name === "layer-tree" || name === "complex"
-        ? "bench-" + name + ".browser.js"
-        : name === "assets-libraries"
-          ? "check-assets-and-libraries.browser.js"
-          : "check-" + name + ".browser.js";
+      name === "agent-delivery" || name === "agent-reload"
+        ? "check-agent-incomplete.browser.js"
+        : name === "layer-tree" || name === "complex"
+          ? "bench-" + name + ".browser.js"
+          : name === "assets-libraries"
+            ? "check-assets-and-libraries.browser.js"
+            : "check-" + name + ".browser.js";
     const source = await readFile(path.join(dir, file), "utf8");
     const run = runInThisContext(source, {
       filename: file,
@@ -130,7 +134,10 @@ try {
           result:
             name === "prototype-input"
               ? await run(page, { touch: true })
-              : await run(page),
+              : await run(page, {
+                  delivery: name === "agent-delivery",
+                  reload: name === "agent-reload",
+                }),
         }),
       );
     } finally {

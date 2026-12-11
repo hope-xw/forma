@@ -27,6 +27,11 @@ async function replay(name, page) {
     importModuleDynamically: constants.USE_MAIN_CONTEXT_DEFAULT_LOADER,
   })(page, name === "prototype-input" ? { touch: true } : undefined);
 }
+function deliveryNodes(doc) {
+  return doc.format === "forma/design-parts"
+    ? doc.records.filter((r) => r.kind === "page").flatMap((r) => r.nodes)
+    : [...doc.nodes, ...(doc.pages ?? []).flatMap((p) => p.nodes ?? [])];
+}
 const checks = {
   async "canvas-phase2"(page, doc) {
     const nodes =
@@ -183,6 +188,42 @@ const checks = {
     await page.getByText("耶加雪菲详情页", { exact: true }).waitFor();
     await page.getByText("返回列表", { exact: true }).click();
     await page.getByText("精品咖啡豆精选", { exact: true }).waitFor();
+  },
+  async "agent-delivery"(page, doc) {
+    const titles = ["新春首页", "年货详情", "订单确认", "支付成功"];
+    for (const [i, title] of titles.entries()) {
+      const board = deliveryNodes(doc).find(
+        (n) => !n.parentId && n.name === title,
+      );
+      assert.ok(board, title);
+      const root = page.locator('[data-design-id="' + board.id + '"]');
+      await root.waitFor();
+      if (i < 3) await root.click({ position: { x: 12, y: 12 } });
+    }
+  },
+  async "agent-delivery-live"(page, doc) {
+    const steps = [
+      ["茶单首页", "查看茶品"],
+      ["茶品详情", "加入订单"],
+      ["确认订单", "确认下单"],
+      ["下单成功", "返回茶单"],
+    ];
+    for (const [name, cta] of steps) {
+      const board = deliveryNodes(doc).find(
+        (n) => !n.parentId && n.name.includes(name),
+      );
+      assert.ok(board, name);
+      const root = page.locator('[data-design-id="' + board.id + '"]');
+      await root.waitFor();
+      await root.screenshot({
+        path: path.resolve(
+          "output/playwright/agent-delivery-live",
+          "screen-" + name + ".png",
+        ),
+      });
+      await root.getByText(cta, { exact: true }).last().click();
+    }
+    await page.getByText("查看茶品", { exact: true }).last().waitFor();
   },
   async "agent-harness"(page, doc) {
     const nodes =
@@ -563,7 +604,7 @@ const browser = await launchQaBrowser(engine);
 try {
   for (const name of process.argv.length > 2
     ? process.argv.slice(2)
-    : Object.keys(checks)) {
+    : Object.keys(checks).filter((k) => k !== "agent-delivery-live")) {
     if (!Object.hasOwn(checks, name))
       throw Error("Unknown export fixture " + name);
     const dir = await mkdtemp(path.join(tmpdir(), "forma-verify-"));

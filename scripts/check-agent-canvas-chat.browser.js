@@ -272,14 +272,16 @@ async (page) => {
       await button("组件库管理").click();
       const manager = page.getByRole("dialog", { name: "组件库管理" });
       await manager.getByRole("tab", { name: "本文件与自定义" }).click();
-      const [status] = await Promise.all([
-        contrastWhenVisible(manager, ".library-quick-card small"),
-        manager.locator('input[accept=".fig,.sketch"]').setInputFiles({
-          name: "invalid.fig",
-          mimeType: "application/octet-stream",
-          buffer: Buffer.from("invalid fixture"),
-        }),
-      ]);
+      const status = await contrastWhenVisible(
+        manager,
+        ".library-quick-card small",
+        () =>
+          manager.locator('input[accept=".fig,.sketch"]').setInputFiles({
+            name: "invalid.fig",
+            mimeType: "application/octet-stream",
+            buffer: Buffer.from("invalid fixture"),
+          }),
+      );
       await manager.getByRole("alert").waitFor();
       await manager
         .getByRole("button", {

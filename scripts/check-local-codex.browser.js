@@ -15,7 +15,8 @@ async (page) => {
     label = "mkt-tier-btn-t-starter",
     text = "体验移动 H5 →";
   const prompt =
-    "把选中按钮的文案改为「体验移动 H5 →」，点击时跳转到移动 H5 官网画板。";
+    "把选中按钮的文案改为「体验移动 H5 →」，点击时跳转到移动 H5 官网画板。" +
+    (real ? "" : "请交付可编辑设计稿。");
   const url = new URL("?example=aura-showcase", page.url()).href;
   const out = process.env.FORMA_CODEX_EVIDENCE;
   const button = (name) =>
@@ -192,6 +193,10 @@ async (page) => {
   assert.deepEqual(rows((await save()).doc), original);
   await proposal.getByRole("button", { name: /丢弃|放弃|取消/ }).click();
   await proposal.waitFor({ state: "hidden" });
+  assert.equal(
+    await page.getByRole("group", { name: "本轮交付物" }).count(),
+    0,
+  );
   assert.deepEqual(rows((await save()).doc), original);
   await button("用 AI 生成或编辑选中图层").click();
   const bar = page.getByRole("region", { name: "画布 AI 快捷对话栏" });
@@ -209,6 +214,21 @@ async (page) => {
   }
   await proposal.getByRole("button", { name: /采纳到画布/ }).click();
   await proposal.waitFor({ state: "hidden" });
+  if (!real) {
+    if (!(await panel.isVisible())) await button("AI 设计助手").click();
+    const [delivery] = await Promise.all([
+      page.waitForEvent("download"),
+      panel
+        .getByRole("group", { name: "本轮交付物" })
+        .getByRole("button", { name: "下载可编辑设计稿" })
+        .click(),
+    ]);
+    const saved = unzipSync(await fs.readFile(await delivery.path()));
+    assert.equal(
+      rows(JSON.parse(strFromU8(saved["document.json"]))).get(label).text,
+      text,
+    );
+  }
   const applied = await save(),
     after = rows(applied.doc);
   assert.equal(after.size, original.size);

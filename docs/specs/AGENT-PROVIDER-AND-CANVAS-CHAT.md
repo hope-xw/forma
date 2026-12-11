@@ -1,6 +1,6 @@
 # Forma 多模型配置、能力识别与画布对话设计规格
 
-- **最近更新日期**：2026-12-02
+- **最近更新日期**：2026-12-11
 - **状态**：已实施并验收（v2.4：Design Agent Harness 实时流式架构、Direct-to-Canvas 单步撤销、透明时间轴与施工 HUD、多会话持久化与自动压缩；单测 + HTTP/Bridge 集成测试 + 生产构建 + 真实浏览器端到端验收）
 - **关联源码**：
   - Design Agent Harness：[src/agent/harness/](../../src/agent/harness/index.ts)、[agent-bridge.ts](../../server/agent-bridge.ts)、[agent-turn-history.ts](../../src/application/agent-turn-history.ts)、[agent-session-store.ts](../../src/infrastructure/agent-session-store.ts)
@@ -11,6 +11,8 @@
 - **相关规格**：[Forma Agent 原生工具调用与第三方 Skill 生态规格](AGENT-TOOLS-AND-SKILLS.md) · [Agent 事务协议](../AGENT-PROTOCOL.md)
 - **验收脚本**：[tests/agent-providers.test.ts](../../tests/agent-providers.test.ts)、[tests/agent-blueprint.test.ts](../../tests/agent-blueprint.test.ts)、[tests/agent-tools.test.ts](../../tests/agent-tools.test.ts)、[tests/agent-skills.test.ts](../../tests/agent-skills.test.ts)、[scripts/check-agent-canvas-chat.browser.js](../../scripts/check-agent-canvas-chat.browser.js)
 
+**0.25.0 生效的多页行为**见[多页设计任务的执行与交付](AGENT-DESIGN-DELIVERY.md)。下文早期版本中的步数终止与连接描述仅用于历史对照。
+
 ---
 
 ## 受管 CLI 与视觉评审（2026-12-02 工作区）
@@ -18,7 +20,7 @@
 - 每轮 CLI 从标准输入接收对话。Claude 使用 `dontAsk`、本轮的 Forma MCP 配置和工具白名单。原生网页工具需要本轮开启联网参考。运行及版本探测使用同一环境变量白名单。
 - 内置视觉评审只使用当前对话配置的模型和服务地址。所选模型支持视觉，或设计师显式指定该服务上的评审模型时，才可发送评审截图。受管 CLI 可通过自己的 MCP 会话显式调用 `capture_screenshot`。Claude、Codex 和 OpenCode 收到 JSON 元数据及 PNG 图像。
 - Vite 在代理聊天及私有 MCP 前要求 `GET /api/agent/providers` 返回 HTTP 200 且 `providers` 为数组。已在内置服务注册的 MCP 和画布回传凭据固定交给该服务，直至该轮结束。
-- CLI 正常退出后仍检查空画板、待质检屏幕和计划流程。有缺项时，返回 `stoppedReason: "step_budget"`，时间轴、回复和摘要列出待完成工作。计划包含流程时，已完成的画板之间至少需要一条跳转或浮层连接。未直写画布的三方案通过提案返回编辑器。
+- CLI 正常退出后仍检查空画板、待质检屏幕和计划流程。有缺项时，返回 `stoppedReason: "step_budget"`，时间轴、回复和摘要列出待完成工作。0.25.0 按每条计划连接核对方向、触发及可选来源按钮。未直写画布的三方案通过提案返回编辑器。
 - 同一轮素材请求共享已用资源 ID，每批最多同时处理 4 个槽位。L1 使用裁剪后可见内容的矩形并集衡量覆盖率。宽高均达到 200px 且已有子层的画板，覆盖不足 20% 时报告 `underfilled_artboard`。
 
 ## 本机 Codex 生成流程（0.21.0）

@@ -1,4 +1,5 @@
 import { randomBytes, randomUUID, timingSafeEqual } from "node:crypto";
+import { PageDraftControls } from "./page-task-controls";
 import { z } from "zod";
 import { documentTransactionSchema } from "../src/domain/commands";
 import type {
@@ -48,6 +49,7 @@ interface PendingCall {
   reject(error: Error): void;
 }
 interface Run {
+  drafts: PageDraftControls;
   token: Buffer;
   pendingCalls: Map<string, PendingCall>;
 }
@@ -67,6 +69,7 @@ export class HarnessBridgeHub {
     if (this.runs.has(runId)) throw Error("画布任务 ID 已在使用");
     const bridgeToken = randomBytes(32).toString("hex");
     const run: Run = {
+      drafts: new PageDraftControls(),
       token: Buffer.from(bridgeToken),
       pendingCalls: new Map(),
     };
@@ -110,6 +113,7 @@ export class HarnessBridgeHub {
         }
       });
     const dispatcher: ClientBridgeDispatcher = {
+      openPageDraftAttempt: run.drafts.open,
       requestCompileHtmlSection: (payload, signal) =>
         request(
           {
@@ -138,11 +142,11 @@ export class HarnessBridgeHub {
     };
   }
 
-  submitResult(
+  private authorizeRun(
     token: string,
-    submission: z.infer<typeof bridgeSubmissionSchema>,
-  ): { ok: true } | { ok: false; status: number; error: string } {
-    const run = this.runs.get(submission.runId);
+    runId: string,
+  ): { ok: true; run: Run } | { ok: false; status: number; error: string } {
+    const run = this.runs.get(runId);
     if (!run) return { ok: false, status: 404, error: "画布任务不存在" };
     const received = Buffer.from(token);
     if (
@@ -150,6 +154,27 @@ export class HarnessBridgeHub {
       !timingSafeEqual(received, run.token)
     )
       return { ok: false, status: 403, error: "画布桥接凭据无效" };
+    return { ok: true, run };
+  }
+
+  cancelPageDraft(token: string, runId: string, taskId: string) {
+    const checked = this.authorizeRun(token, runId);
+    if (!checked.ok) return checked;
+    return checked.run.drafts.cancel(taskId)
+      ? { ok: true as const }
+      : {
+          ok: false as const,
+          status: 409,
+          error: "该页已开始写入画布或起稿已结束",
+        };
+  }
+  submitResult(
+    token: string,
+    submission: z.infer<typeof bridgeSubmissionSchema>,
+  ): { ok: true } | { ok: false; status: number; error: string } {
+    const checked = this.authorizeRun(token, submission.runId);
+    if (!checked.ok) return checked;
+    const run = checked.run;
     const pending = run.pendingCalls.get(submission.callId);
     if (!pending)
       return { ok: false, status: 404, error: "画布请求已结束或不存在" };
@@ -165,6 +190,7 @@ export class HarnessBridgeHub {
   cleanupRun(runId: string) {
     const run = this.runs.get(runId);
     this.runs.delete(runId);
+    run?.drafts.end();
     for (const call of run?.pendingCalls.values() ?? [])
       call.reject(Error("画布任务已结束"));
   }

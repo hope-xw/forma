@@ -1,3 +1,4 @@
+import { matchesConfirmedDraft } from "./confirmed-draft";
 import { DOMParser, XMLSerializer } from "@xmldom/xmldom";
 import { z } from "zod";
 import { transact, type Operation } from "../../domain/commands";
@@ -8,7 +9,11 @@ import {
 } from "../../domain/document";
 import { emptyDesignSystem } from "../../domain/design-system-schema";
 import { layoutBounds } from "../../domain/geometry";
-import type { PrototypeAction } from "../../domain/prototype";
+import {
+  nodeInteractions,
+  type Interaction,
+  type PrototypeAction,
+} from "../../domain/prototype";
 import { isLocked } from "../../domain/tree";
 import { indexPublishedScene } from "../../domain/scene-index";
 import { instantiateComponent } from "../../domain/library";
@@ -62,6 +67,8 @@ const id = z.string().min(1).max(256);
 const title = z.string().trim().min(1).max(120);
 const link = z.strictObject({
   sourceNodeId: id,
+  trigger: z.enum(["click", "hover", "delay"]).optional(),
+  delayMs: z.number().int().nonnegative().max(2147483647).optional(),
   targetArtboardId: id.optional(),
   overlayArtboardId: id.optional(),
   overlayPosition: z.enum(["center", "bottom", "top"]).optional(),
@@ -183,7 +190,7 @@ const labels: Record<keyof typeof schemas, string> = {
 };
 const descriptions: Record<keyof typeof schemas, string> = {
   set_design_plan:
-    "Declare all screens and flows first. Use screen keys as create_artboard refId, and flow from/to keys.",
+    "Declare all screens and flows first. Use screen keys as create_artboard refId, and flow from/to keys. Use click, hover or delay for trigger. When a specific reachable control is required, set sourceLabel to its exact displayed label. Keep all mandatory screens and flows when updating a plan. In deliverables, list only user-requested files (react_project and/or editable_design) in their language; omit when only canvas changes are requested.",
   resolve_icon:
     "Resolve inline SVGs for one icon subject (query) or up to 16 icons in one batch (items) in outline, duotone or color-badge style.",
   resolve_visual_asset:
@@ -201,7 +208,7 @@ const descriptions: Record<keyof typeof schemas, string> = {
   set_design_tokens:
     "Set document color and numeric design variables and DESIGN.md direction.",
   wire_prototype:
-    "Attach click actions to existing layers. Specify exactly one destination or action per link.",
+    "Attach click (default), hover, or delay actions to existing layers. Use the precise source control named in the plan. Specify exactly one destination or action per link.",
   inspect_layout:
     "Check contrast, overflow, overlap, empty text and artboard content height.",
   capture_screenshot:
@@ -450,6 +457,8 @@ export class HarnessCanvasToolExecutor implements HarnessToolExecutorInterface {
   private readonly usedAssetIds: Set<string>;
   private readonly placeholderAssetIds = new Set<string>();
   private readonly sectionWarnings = new Map<string, Map<string, string[]>>();
+  private readonly lastReviewedRevision = new Map<string, number>();
+  private readonly boardEdits = new Map<string, number>();
   readonly workingArtboardIds = new Set<string>();
   readonly nodeLedger: HarnessNodeLedgerEntry[];
   readonly createdRootIds: string[] = [];
@@ -537,6 +546,21 @@ export class HarnessCanvasToolExecutor implements HarnessToolExecutorInterface {
     }
   }
   evaluateCompletionGate() {
+    if (
+      this.ctx.confirmedScope &&
+      !this.ctx.resumeDesignPlan &&
+      !this.hasCanvasProgress() &&
+      !this.createdRootIds.length &&
+      !this.workingArtboardIds.size &&
+      matchesConfirmedDraft(this.planManager.plan, this.legacy.latestHtmlDraft)
+    )
+      return {
+        allowStop: true,
+        missingFlows: [],
+        unfinishedScreens: [],
+        emptyArtboardIds: [],
+        reminderMessage: undefined,
+      };
     return this.planManager.evaluateCompletionGate(
       this.workingDocument,
       this.createdRootIds,
@@ -714,11 +738,9 @@ export class HarnessCanvasToolExecutor implements HarnessToolExecutorInterface {
           "当前选区限定在已有画板，无法在选区外创建或改写其他画板，请使用 append_html_section 或 mutate_nodes",
         );
     }
-    const resumedScreen =
-      this.ctx.resumeDesignPlan &&
-      this.planManager.plan?.screens.find((s) =>
-        args.refId ? s.key === args.refId : s.title === args.name,
-      );
+    const resumedScreen = this.planManager.plan?.screens.find((s) =>
+      args.refId ? s.key === args.refId : s.title === args.name,
+    );
     if (resumedScreen?.artboardId) {
       const board = this.board(resumedScreen.artboardId);
       return {
@@ -762,13 +784,27 @@ export class HarnessCanvasToolExecutor implements HarnessToolExecutorInterface {
       gap: args.gap ?? 0,
       fill: args.fill ?? node.style.fill,
     } as const;
+    const plan = this.planManager.plan;
+    const start =
+      plan?.screens.find((s) => s.role === "primary") ?? plan?.screens[0];
+    const isStart =
+      !!plan?.flows.length &&
+      !!start &&
+      (args.refId ? args.refId === start.key : args.name === start.title);
+    const identity = {
+      name: args.name,
+      ...(isStart &&
+        !nodeInteractions(node).some((r) => r.flow) && {
+          interaction: { ...node.interaction, flow: args.name.slice(0, 100) },
+        }),
+    };
     const op: Operation = reuse
-      ? { type: "update", id: node.id, patch: { name: args.name }, style }
+      ? { type: "update", id: node.id, patch: identity, style }
       : {
           type: "create",
           node: {
             ...node,
-            name: args.name,
+            ...identity,
             style: { ...node.style, ...style },
           },
         };
@@ -900,6 +936,7 @@ export class HarnessCanvasToolExecutor implements HarnessToolExecutorInterface {
     if (args.replaceNodeId) warnings.delete(args.replaceNodeId);
     warnings.set(res.sectionNodeId, res.layoutWarnings);
     this.sectionWarnings.set(board.id, warnings);
+    this.boardEdits.set(board.id, (this.boardEdits.get(board.id) ?? 0) + 1);
     this.planManager.recordSectionBuilt(board.id);
     this.completedSections++;
     this.state("已绘制：" + args.sectionName, {
@@ -1099,6 +1136,19 @@ export class HarnessCanvasToolExecutor implements HarnessToolExecutorInterface {
       }
     }
     this.commit(operations, step, { createdNodeIds }, validated.document);
+    const after = new Map(validated.document.nodes.map((n) => [n.id, n]));
+    const affected = new Set<string>();
+    for (const id of touched) {
+      for (const map of [before, after]) {
+        let node = map.get(id);
+        while (node?.parentId) node = map.get(node.parentId);
+        if (node) affected.add(node.id);
+      }
+    }
+    for (const id of affected) {
+      this.boardEdits.set(id, (this.boardEdits.get(id) ?? 0) + 1);
+      this.planManager.invalidateQa(id);
+    }
     for (const node of validated.document.nodes)
       if (!node.parentId && node.type === "frame" && !before.has(node.id))
         this.createdRootIds.push(node.id);
@@ -1212,7 +1262,9 @@ export class HarnessCanvasToolExecutor implements HarnessToolExecutorInterface {
   }
   private wire(raw: unknown, step: number) {
     const { links } = schemas.wire_prototype.parse(raw);
-    const operations: Operation[] = links.map((l) => {
+    const staged = new Map<string, Interaction[]>();
+    const touched = new Set<string>();
+    for (const l of links) {
       if (
         [l.action, l.targetArtboardId, l.overlayArtboardId].filter(Boolean)
           .length !== 1
@@ -1245,12 +1297,45 @@ export class HarnessCanvasToolExecutor implements HarnessToolExecutorInterface {
           target: this.board(l.targetArtboardId!).id,
           transition,
         };
-      return {
+      const source = this.workingDocument.nodes.find(
+        (n) => n.id === l.sourceNodeId,
+      );
+      if (!source) throw Error("找不到原型入口：" + l.sourceNodeId);
+      const trigger = l.trigger ?? "click";
+      if (l.delayMs !== undefined && trigger !== "delay")
+        throw Error("delayMs 仅适用于 delay 触发");
+      const key = JSON.stringify([l.sourceNodeId, trigger]);
+      if (touched.has(key)) throw Error("同一控件的同一触发只能设置一次");
+      touched.add(key);
+      const current = staged.get(source.id) ?? nodeInteractions(source);
+      const old = current.find(
+        (r) =>
+          (r.trigger ?? "click") === trigger &&
+          !r.condition &&
+          !r.requiresOnline,
+      );
+      staged.set(source.id, [
+        ...current.filter(
+          (r) =>
+            (r.trigger ?? "click") !== trigger ||
+            r.condition ||
+            r.requiresOnline,
+        ),
+        {
+          ...old,
+          trigger,
+          ...(l.delayMs !== undefined && { delayMs: l.delayMs }),
+          actions: [action],
+        },
+      ]);
+    }
+    const operations: Operation[] = [...staged].map(
+      ([id, [interaction, ...interactions]]) => ({
         type: "update",
-        id: l.sourceNodeId,
-        patch: { interaction: { trigger: "click", actions: [action] } },
-      };
-    });
+        id,
+        patch: { interaction, interactions },
+      }),
+    );
     const validated = validateProposalSnapshot(this.ctx, {
       baseRevision: this.workingDocument.revision,
       operations,
@@ -1403,8 +1488,19 @@ export class HarnessCanvasToolExecutor implements HarnessToolExecutorInterface {
   private async finish(raw: unknown, signal: AbortSignal): Promise<ToolResult> {
     const { artboardId, summary } = schemas.finish_artboard.parse(raw);
     const board = this.board(artboardId);
-    const repairs = this.repairs.get(artboardId) ?? 0;
+    const screen = this.planManager.plan?.screens.find(
+      (s) => s.artboardId === artboardId,
+    );
+    let visualReview = screen?.visualReview;
+    const repairs = this.repairs.get(artboardId) ?? screen?.repairRounds ?? 0;
     const canRepair = repairs < MAX_CRITIC_REPAIR_ROUNDS;
+    const previousReview = [...this.qaReports.l2]
+      .reverse()
+      .find((r) => r.artboardId === artboardId && !r.skippedReason);
+    const lastReviewedRevision = this.lastReviewedRevision.get(artboardId);
+    const recheckFinalEdit =
+      repairs >= MAX_CRITIC_REPAIR_ROUNDS &&
+      (lastReviewedRevision ?? -1) !== (this.boardEdits.get(artboardId) ?? 0);
     const identity = {
       artboardId,
       artboardName: board.name,
@@ -1422,6 +1518,7 @@ export class HarnessCanvasToolExecutor implements HarnessToolExecutorInterface {
         pass: false,
         score,
         incrementRepair: true,
+        visualReview: tier === "L2" ? "failed" : undefined,
       });
       this.state("待修复：" + board.name);
       return {
@@ -1461,7 +1558,7 @@ export class HarnessCanvasToolExecutor implements HarnessToolExecutorInterface {
     } = this.options;
     if (
       l1.pass &&
-      canRepair &&
+      (canRepair || recheckFinalEdit) &&
       bridge &&
       criticModelConfig !== null &&
       (criticModelConfig ||
@@ -1490,6 +1587,9 @@ export class HarnessCanvasToolExecutor implements HarnessToolExecutorInterface {
           userPrompt: this.ctx.prompt,
           expectedSummary: this.planManager.plan?.summary ?? summary,
           l1Report: l1,
+          document: this.workingDocument,
+          plan: this.planManager.plan,
+          previousDefects: previousReview?.defects,
           signal,
         });
       } catch {
@@ -1499,6 +1599,10 @@ export class HarnessCanvasToolExecutor implements HarnessToolExecutorInterface {
           "截图或视觉模型不可用，已跳过独立评审",
         );
       }
+      this.lastReviewedRevision.set(
+        artboardId,
+        this.boardEdits.get(artboardId) ?? 0,
+      );
       this.qaReports.l2.push(l2);
       score = l2.skippedReason ? undefined : l2.overallScore;
       const p0Count = l2.defects.filter((d) => d.severity === "p0").length;
@@ -1507,34 +1611,70 @@ export class HarnessCanvasToolExecutor implements HarnessToolExecutorInterface {
         tier: "L2",
         ...identity,
         pass: l2.pass,
+        skippedReason: l2.skippedReason,
         score,
         p0Count,
         p1Count: l2.defects.length - p0Count,
         summary: l2.summary,
       });
-      if (!l2.pass)
+      if (l2.skippedReason) {
+        visualReview =
+          visualReview === "failed" || previousReview?.pass === false
+            ? "failed"
+            : "skipped";
+        if (visualReview === "failed") qaPass = false;
+      } else visualReview = l2.pass ? "passed" : "failed";
+      if (!l2.pass && !l2.skippedReason && !canRepair) qaPass = false;
+      if (!l2.pass && !l2.skippedReason && canRepair)
         return reject(
           "L2",
           { score, defects: l2.defects },
           "按缺陷指令使用 append_html_section 的 replaceNodeId、resolve_visual_asset 或 mutate_nodes 定点修复，再次 finish_artboard。",
           score,
         );
-    } else if (!canRepair) {
-      const last = [...this.qaReports.l2]
-        .reverse()
-        .find((r) => r.artboardId === artboardId);
-      if (last && !last.pass) {
-        qaPass = false;
-        score = last.overallScore;
-      }
+    } else if (!canRepair && previousReview && !previousReview.pass) {
+      qaPass = false;
+      score = previousReview.overallScore;
+      visualReview = "failed";
+    } else if (l1.pass && !previousReview) {
+      const reason = !bridge
+        ? "画布截图不可用，视觉未复核"
+        : criticModelConfig === null
+          ? "独立视觉评审已关闭，视觉未复核"
+          : "未配置可用的视觉模型，视觉未复核";
+      if (visualReview === "failed") qaPass = false;
+      else visualReview = "skipped";
+      const report = skippedCriticReport(identity, reason);
+      this.qaReports.l2.push(report);
+      this.options.onEvent?.({
+        type: "qa_result",
+        tier: "L2",
+        ...identity,
+        pass: false,
+        skippedReason: reason,
+        p0Count: 0,
+        p1Count: 0,
+        summary: reason,
+      });
     }
     const lint = this.inspect({ rootId: artboardId });
-    this.planManager.recordQaOutcome(artboardId, { pass: qaPass, score });
-    this.planManager.markDone(artboardId);
-    this.workingArtboardIds.delete(artboardId);
-    this.state(summary ?? "已完成画板");
+    this.planManager.recordQaOutcome(artboardId, {
+      pass: qaPass,
+      score,
+      visualReview,
+    });
+    if (qaPass) this.workingArtboardIds.delete(artboardId);
+    else this.workingArtboardIds.add(artboardId);
+    this.state(
+      qaPass ? (summary ?? "已完成画板") : "质检仍有缺陷：" + board.name,
+    );
     return {
-      ok: true,
+      ok: qaPass,
+      ...(!qaPass && {
+        qaFailed: true,
+        error:
+          "画板仍有未修复的质检问题。请保留现有成果并报告阻塞，不能标记完成。",
+      }),
       artboardId,
       qaPass,
       repairLimitReached: !canRepair,
@@ -1651,11 +1791,26 @@ export class HarnessCanvasToolExecutor implements HarnessToolExecutorInterface {
           break;
         case "set_design_plan": {
           const declaration = schemas.set_design_plan.parse(raw);
+          if (
+            this.ctx.confirmedScope?.screens.some(
+              (required) =>
+                !declaration.screens.some(
+                  (s) =>
+                    required.refId === s.key &&
+                    required.name === s.title &&
+                    required.width === s.width &&
+                    required.height === s.height &&
+                    required.role === s.role,
+                ),
+            )
+          ) {
+            throw Error(
+              "计划缺少已确认的画板或更改了画板规格，请保留原范围中的 refId、名称、尺寸和角色。",
+            );
+          }
           result = {
             ok: true,
-            plan:
-              (this.ctx.resumeDesignPlan && this.planManager.plan) ??
-              this.planManager.setPlan(declaration),
+            plan: this.planManager.setPlan(declaration),
           };
           // A declared multi-screen flow may grow beyond its initially blank canvas.
           if (

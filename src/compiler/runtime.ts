@@ -155,8 +155,13 @@ export function prototypeProgram(doc: DesignDocument): Program | null {
       (r) => r.actions?.length || r.otherwise?.length,
     );
     if (!active.length) continue;
-    rules[n.id] = active[0];
-    if (active.length > 1) multiRules[n.id] = active;
+    // Flow labels and scrolling presentation belong to the design document.
+    // Keep executable rules valid as standalone TypeScript object literals.
+    const executable = active.map(
+      ({ flow: _flow, scroll: _scroll, ...rule }) => rule,
+    );
+    rules[n.id] = executable[0];
+    if (executable.length > 1) multiRules[n.id] = executable;
   }
 
   return {

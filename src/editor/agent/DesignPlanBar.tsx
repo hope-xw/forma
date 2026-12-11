@@ -1,5 +1,7 @@
 import type { DesignTaskPlan } from "../../agent/harness/types";
 
+import { pageTaskPhase, type PageTask } from "./page-task-copy";
+
 const screenIcons = {
   pending: "○",
   in_progress: "●",
@@ -17,9 +19,11 @@ const screenStates = {
 
 export function DesignPlanBar({
   plan,
+  tasks,
   onFocusNode,
 }: {
   plan: DesignTaskPlan;
+  tasks?: PageTask[];
   onFocusNode?(id: string): void;
 }) {
   if (!plan.screens.length) return null;
@@ -34,6 +38,7 @@ export function DesignPlanBar({
       <div>
         {plan.screens.map((screen) => {
           const id = screen.artboardId;
+          const task = tasks?.find((t) => t.artboardId === id);
           const status =
             screen.status === "done" && screen.qaPass === false
               ? "review"
@@ -44,7 +49,11 @@ export function DesignPlanBar({
               type="button"
               disabled={!id || !onFocusNode}
               data-status={status}
-              aria-label={screen.title + " · " + screenStates[status]}
+              aria-label={
+                screen.title +
+                " · " +
+                (task ? pageTaskPhase[task.phase] : screenStates[status])
+              }
               data-tip={screen.title}
               data-tip-desc={id ? "定位画板" : "等待创建画板"}
               data-tip-side="bottom"
@@ -54,6 +63,12 @@ export function DesignPlanBar({
             >
               <span aria-hidden="true">{screenIcons[status]}</span>{" "}
               {screen.title}
+              {task && (
+                <small data-task-lane={task.lane}>
+                  {pageTaskPhase[task.phase]}
+                </small>
+              )}
+              {screen.visualReview === "skipped" && <small>视觉未复核</small>}
               {screen.qaScore !== undefined && (
                 <small>{screen.qaScore.toFixed(1)}分</small>
               )}

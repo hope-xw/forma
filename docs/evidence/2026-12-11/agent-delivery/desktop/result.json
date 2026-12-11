@@ -1,0 +1,29 @@
+{
+  "version": "0.25.0",
+  "protocol": "forma:",
+  "result": [
+    {
+      "theme": "light",
+      "dual": false,
+      "peak": 0,
+      "autoResumes": 1,
+      "canceledDetailDraft": false,
+      "finished": 4,
+      "submitted": 1,
+      "undoFrames": 1
+    },
+    {
+      "theme": "dark",
+      "dual": true,
+      "peak": 2,
+      "autoResumes": 0,
+      "canceledDetailDraft": true,
+      "finished": 4,
+      "submitted": 1,
+      "undoFrames": 1
+    }
+  ],
+  "readOnlyMount": true,
+  "reactExportCheck": "agent-delivery · install, build and browser passed",
+  "zipSha256": "d92e581bcc532f70ca3af118efd7b9ac5b864d7ab962e6d706d31eb2f8bf6573"
+}

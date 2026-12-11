@@ -328,7 +328,7 @@ test("completion gate names each empty, active and pending board, including unpl
     manager.bindArtboard(key, key);
     manager.recordSectionBuilt(key);
     doc.nodes.push(createNode("text", key));
-    manager.markDone(key);
+    manager.recordQaOutcome(key, { pass: true });
   }
   assert.match(
     manager.evaluateCompletionGate(doc, roots, new Set()).reminderMessage!,
@@ -340,8 +340,15 @@ test("completion gate names each empty, active and pending board, including unpl
     false,
   );
   visible.interactions = [
-    { otherwise: [{ kind: "overlay", target: "s1", position: "center" }] },
+    { actions: [{ kind: "overlay", target: "s1", position: "center" }] },
   ];
+  assert.deepEqual(
+    manager.evaluateCompletionGate(doc, roots, new Set()).missingFlows,
+    [plan.flows[1]],
+  );
+  doc.nodes.find((n) => n.id === "s1")!.interaction = {
+    actions: [{ kind: "navigate", target: "s2" }],
+  };
   assert.ok(manager.evaluateCompletionGate(doc, roots, new Set()).allowStop);
   assert.equal(
     manager.evaluateCompletionGate(doc, roots, new Set(["s1"])).allowStop,
@@ -600,7 +607,9 @@ test("finish_artboard enforces the empty-board baseline even with an injected pa
   assert.equal(executor.planManager.plan?.screens[0].status, "done");
   assert.equal(executor.planManager.plan?.screens[0].repairRounds, 1);
   assert.deepEqual(
-    events.flatMap((e) => (e.type === "qa_result" ? [e.round] : [])),
+    events.flatMap((e) =>
+      e.type === "qa_result" && e.tier === "L1" ? [e.round] : [],
+    ),
     [1, 2],
   );
 });
@@ -734,12 +743,16 @@ for (const repairPasses of [true, false])
       assert.equal(second.ok, repairPasses);
       if (!repairPasses) {
         const capped = await finish();
-        assert.ok(capped.ok);
+        assert.equal(capped.ok, false);
+        assert.equal(executor.evaluateCompletionGate().allowStop, false);
         assert.equal(capped.result.qaPass, false);
         assert.ok(capped.result.repairLimitReached);
       }
       assert.deepEqual([captures, reviews], [2, 2]);
-      assert.equal(executor.planManager.plan?.screens[0].status, "done");
+      assert.equal(
+        executor.planManager.plan?.screens[0].status,
+        repairPasses ? "done" : "qa_failed",
+      );
       assert.equal(executor.planManager.plan?.screens[0].qaPass, repairPasses);
       assert.equal(
         executor.planManager.plan?.screens[0].repairRounds,
@@ -786,7 +799,7 @@ test("critic derives weighted pass independently, skips malformed output and pro
   assert.equal((await runVisualDesignCritic(input)).pass, false);
   report.scores.flowCompleteness = 11;
   const skipped = await runVisualDesignCritic(input);
-  assert.ok(skipped.pass);
+  assert.equal(skipped.pass, false);
   assert.ok(skipped.skippedReason);
   const controller = new AbortController();
   controller.abort();
@@ -1231,7 +1244,7 @@ test("the canvas tool routes eight slots through the real batch resolver and exc
 });
 
 test("an explicitly disabled critic never captures via a vision-capable routed fallback", async () => {
-  const { call } = startExecutor({
+  const { call, executor, events } = startExecutor({
     capabilities: { ...capabilities, supportsVision: true },
     adapterConfig: config,
     criticModelConfig: null,
@@ -1278,6 +1291,16 @@ test("an explicitly disabled critic never captures via a vision-capable routed f
   );
   assert.ok((await call("finish_artboard", { artboardId })).ok);
   assert.equal(captures, 0);
+  assert.ok(executor.qaReports.l2.at(-1)?.skippedReason);
+  assert.ok(
+    events.some(
+      (e) =>
+        e.type === "qa_result" &&
+        e.tier === "L2" &&
+        !e.pass &&
+        !!e.skippedReason,
+    ),
+  );
 });
 
 test("step budgets respect declared screens with or without a selection, including explicit ceilings", () => {
@@ -1518,15 +1541,13 @@ test("resuming reuses a partial board, retains finished pages on re-planning and
       1,
       signal,
     );
-  assert.ok(
-    (
-      await invoke("set_design_plan", {
-        ...plan,
-        screens: plan.screens.slice(0, 2),
-        flows: [],
-      })
-    ).ok,
-  );
+  const rejected = await invoke("set_design_plan", {
+    ...plan,
+    screens: plan.screens.slice(0, 2),
+    flows: [],
+  });
+  assert.equal(rejected.ok, false);
+  assert.match(String(rejected.error), /缩减计划/);
   const state = executor.planManager.plan!;
   assert.deepEqual(
     state.screens.map((s) => [s.status, s.artboardId]),
@@ -1545,4 +1566,168 @@ test("resuming reuses a partial board, retains finished pages on re-planning and
   assert.equal(reused.result.artboardId, board.id);
   assert.equal(reused.mutatedCanvas, false);
   assert.deepEqual(executor.workingDocument.nodes, document.nodes);
+});
+
+test("delivery verifies exact interaction direction, source label, visible ancestors, trigger and actual overlay return", () => {
+  const doc = emptyDoc(),
+    manager = new DesignPlanManager();
+  const [home, detail, overlay] = plan.screens.map((screen) => ({
+    ...createNode("frame"),
+    id: screen.key,
+  }));
+  const group = createNode("frame", home.id),
+    buy = createNode("frame", group.id),
+    label = createNode("text", buy.id);
+  label.text = "立即购买";
+  const product = createNode("text", detail.id),
+    close = createNode("text", overlay.id);
+  product.text = "规格";
+  close.text = "关闭";
+  doc.nodes.push(home, detail, overlay, group, buy, label, product, close);
+  const flows = [
+    { from: "s0", to: "s1", trigger: "click", sourceLabel: "立即购买" },
+    { from: "s1", to: "s2", trigger: "hover", sourceLabel: "规格" },
+    { from: "s2", to: "s1", trigger: "click", sourceLabel: "关闭" },
+  ];
+  manager.setPlan({ ...plan, flows });
+  for (const s of plan.screens) {
+    manager.bindArtboard(s.key, s.key);
+    manager.recordQaOutcome(s.key, { pass: true });
+  }
+  const gate = () => manager.evaluateCompletionGate(doc, [], new Set());
+  buy.interaction = {
+    trigger: "click",
+    actions: [{ kind: "navigate", target: detail.id }],
+  };
+  product.interaction = {
+    trigger: "hover",
+    actions: [{ kind: "overlay", target: overlay.id, position: "center" }],
+  };
+  close.interaction = { actions: [{ kind: "close" }] };
+  assert.equal(gate().allowStop, true);
+  group.hidden = true;
+  assert.deepEqual(gate().missingFlows, [flows[0]]);
+  group.hidden = false;
+  label.text = "加入购物车";
+  assert.deepEqual(gate().missingFlows, [flows[0]]);
+  label.text = "立即购买";
+  buy.interaction.trigger = "delay";
+  assert.deepEqual(gate().missingFlows, [flows[0]]);
+  buy.interaction.trigger = "click";
+  buy.interaction.actions = [{ kind: "navigate", target: overlay.id }];
+  assert.deepEqual(gate().missingFlows, [flows[0]]);
+  buy.interaction = { otherwise: [{ kind: "navigate", target: detail.id }] };
+  assert.deepEqual(gate().missingFlows, [flows[0]]);
+  delete buy.interaction;
+  home.interaction = { actions: [{ kind: "navigate", target: detail.id }] };
+  assert.deepEqual(gate().missingFlows, [flows[0]]);
+  product.interaction.actions = [{ kind: "navigate", target: overlay.id }];
+  assert.deepEqual(gate().missingFlows, [flows[0], flows[2]]);
+});
+
+test("updating a plan cannot silently rename a deliverable, drop an edge, or reset known QA failure", () => {
+  const manager = new DesignPlanManager();
+  manager.setPlan(plan);
+  manager.bindArtboard("s1", "b");
+  manager.recordQaOutcome("b", {
+    pass: false,
+    incrementRepair: true,
+    visualReview: "failed",
+  });
+  assert.throws(
+    () => manager.setPlan({ ...plan, flows: plan.flows.slice(0, 1) }),
+    /缩减/,
+  );
+  assert.throws(
+    () =>
+      manager.setPlan({
+        ...plan,
+        screens: plan.screens.map((s) => ({ ...s, title: "已完成" })),
+      }),
+    /缩减/,
+  );
+  manager.setPlan(plan);
+  manager.markDone("b");
+  assert.equal(manager.plan!.screens[1].status, "qa_failed");
+  assert.equal(manager.plan!.screens[1].visualReview, "failed");
+});
+
+test("declared primary frame stays the export start even when detail was built first; other prototype triggers survive rewiring", async () => {
+  const { executor, call } = startExecutor({ deterministicQa: l1 });
+  assert.ok((await call("set_design_plan", plan)).ok);
+  const create = async (i: number) =>
+    z.string().parse(
+      (
+        await call("create_artboard", {
+          refId: plan.screens[i].key,
+          name: plan.screens[i].title,
+          ...dimensions,
+        })
+      ).result.artboardId,
+    );
+  const detail = await create(1),
+    home = await create(0),
+    pay = await create(2);
+  assert.equal(await create(0), home);
+  assert.equal(executor.createdRootIds.length, 3);
+  const linked = await call("wire_prototype", {
+    links: [
+      { sourceNodeId: home, targetArtboardId: detail },
+      {
+        sourceNodeId: home,
+        targetArtboardId: pay,
+        trigger: "delay",
+        delayMs: 800,
+      },
+      { sourceNodeId: detail, targetArtboardId: pay, trigger: "hover" },
+    ],
+  });
+  assert.ok(linked.ok, linked.error);
+  const { pageForExport, prototypeProgram } =
+    await import("../src/compiler/runtime");
+  const program = prototypeProgram(pageForExport(executor.workingDocument));
+  assert.ok(program);
+  assert.equal(program.flows[0].id, home);
+  assert.equal(program.multiRules?.[home].length, 2);
+  assert.equal(
+    program.multiRules?.[home].find((r) => r.trigger === "delay")?.delayMs,
+    800,
+  );
+  assert.equal(program.rules[detail].trigger, "hover");
+});
+
+test("resuming a failed visual review with the critic disabled keeps the defect open", async () => {
+  const doc = emptyDoc(),
+    board = createNode("frame"),
+    child = createNode("text", board.id);
+  doc.nodes.push(board, child);
+  const manager = new DesignPlanManager();
+  manager.setPlan({ ...plan, screens: [plan.screens[0]], flows: [] });
+  manager.bindArtboard("s0", board.id);
+  manager.recordQaOutcome(board.id, {
+    pass: false,
+    visualReview: "failed",
+    incrementRepair: true,
+  });
+  const executor = new HarnessCanvasToolExecutor(
+    {
+      document: doc,
+      selection: null,
+      prompt: "继续",
+      resumeDesignPlan: manager.plan,
+    },
+    { capabilities, deterministicQa: l1, criticModelConfig: null },
+  );
+  const out = await executor.executeTool(
+    {
+      name: "finish_artboard",
+      id: "r",
+      arguments: JSON.stringify({ artboardId: board.id }),
+    },
+    1,
+    signal,
+  );
+  assert.equal(out.ok, false);
+  assert.equal(executor.planManager.plan?.screens[0].visualReview, "failed");
+  assert.equal(executor.evaluateCompletionGate().allowStop, false);
 });

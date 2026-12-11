@@ -229,49 +229,60 @@ export function shoppingLibrary() {
   };
 }
 
-export async function contrastWhenVisible(container, selector) {
-  return container.evaluate(async (root, selector) => {
-    // Observe the actual extraction status: a tiny invalid input can finish within a frame.
-    const element =
-      root.querySelector(selector) ??
-      (await new Promise((resolve, reject) => {
-        const observer = new MutationObserver(() => {
-          const found = root.querySelector(selector);
-          if (found) {
-            clearTimeout(timer);
-            observer.disconnect();
-            resolve(found);
-          }
-        });
-        const timer = setTimeout(() => {
-          observer.disconnect();
-          reject(Error("Missing contrast sample " + selector));
-        }, 8000);
-        observer.observe(root, { childList: true, subtree: true });
-      }));
-    const rgb = (css) => css.match(/[.\d]+/g).map(Number);
-    let bg;
-    for (let node = element; node; node = node.parentElement) {
-      const color = rgb(getComputedStyle(node).backgroundColor);
-      if (color[3] === 0) continue;
-      if ((color[3] ?? 1) !== 1)
-        throw Error("Expected opaque status background");
-      bg = color;
-      break;
-    }
-    const luminance = (color) =>
-      color.slice(0, 3).reduce((sum, channel, i) => {
-        const c = channel / 255;
-        return (
-          sum +
-          [0.2126, 0.7152, 0.0722][i] *
-            (c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4)
-        );
-      }, 0);
-    const fg = luminance(rgb(getComputedStyle(element).color)),
-      back = luminance(bg);
-    return (Math.max(fg, back) + 0.05) / (Math.min(fg, back) + 0.05);
-  }, selector);
+export async function contrastWhenVisible(container, selector, trigger) {
+  const observer = await container.evaluateHandle(
+    (root, selector) => ({
+      result: (async () => {
+        // Observe the actual extraction status: a tiny invalid input can finish within a frame.
+        const element =
+          root.querySelector(selector) ??
+          (await new Promise((resolve, reject) => {
+            const observer = new MutationObserver(() => {
+              const found = root.querySelector(selector);
+              if (found) {
+                clearTimeout(timer);
+                observer.disconnect();
+                resolve(found);
+              }
+            });
+            const timer = setTimeout(() => {
+              observer.disconnect();
+              reject(Error("Missing contrast sample " + selector));
+            }, 8000);
+            observer.observe(root, { childList: true, subtree: true });
+          }));
+        const rgb = (css) => css.match(/[.\d]+/g).map(Number);
+        let bg;
+        for (let node = element; node; node = node.parentElement) {
+          const color = rgb(getComputedStyle(node).backgroundColor);
+          if (color[3] === 0) continue;
+          if ((color[3] ?? 1) !== 1)
+            throw Error("Expected opaque status background");
+          bg = color;
+          break;
+        }
+        const luminance = (color) =>
+          color.slice(0, 3).reduce((sum, channel, i) => {
+            const c = channel / 255;
+            return (
+              sum +
+              [0.2126, 0.7152, 0.0722][i] *
+                (c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4)
+            );
+          }, 0);
+        const fg = luminance(rgb(getComputedStyle(element).color)),
+          back = luminance(bg);
+        return (Math.max(fg, back) + 0.05) / (Math.min(fg, back) + 0.05);
+      })(),
+    }),
+    selector,
+  );
+  try {
+    if (trigger) await trigger();
+    return await observer.evaluate(({ result }) => result);
+  } finally {
+    await observer.dispose();
+  }
 }
 
 function coffeeDesign() {

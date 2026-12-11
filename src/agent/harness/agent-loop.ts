@@ -1,4 +1,5 @@
 import {
+  AdapterHttpError,
   AdapterIdleTimeoutError,
   extractJsonPayload,
   stripThinkingTags,
@@ -12,6 +13,7 @@ import {
 import type { ModelCapabilities } from "../capabilities";
 import { compactConversationIfNeeded } from "./context-manager";
 import { compactArtboardHistoryMessages } from "./design-plan";
+import { resumeMessages } from "./delivery-checkpoint";
 import { LoopGuard } from "./loop-guard";
 import type {
   HarnessChatResult,
@@ -67,6 +69,13 @@ export interface HarnessLoopInput extends HarnessLoopControls {
   idleTimeoutMs?: number;
   sessionSummary?: string;
   forceCompact?: boolean;
+  checkpoint?: () => { milestone: number; text: string } | undefined;
+  requestBudget?: { denied: boolean };
+  holdTextForDelivery?: boolean;
+  afterToolBatch?: (
+    step: number,
+    signal: AbortSignal,
+  ) => Promise<string | undefined>;
   summarize?: (transcript: string) => Promise<string>;
   onEvent?: (event: HarnessStreamEvent) => void;
 }
@@ -168,7 +177,7 @@ function publicTextStream(emit: (piece: string) => void) {
 
 export async function runHarnessAgentLoop(input: HarnessLoopInput) {
   const { adapter, executor, signal, capabilities, onEvent } = input;
-  const guard = new LoopGuard();
+  let guard = new LoopGuard();
   const timeline: HarnessTimelineItem[] = [];
   const budget = () => {
     const value =
@@ -223,8 +232,45 @@ export async function runHarnessAgentLoop(input: HarnessLoopInput) {
         : "。")
     );
   }
+  let start = 0,
+    lastRecoveryMilestone = -1;
+  function recover(reason: string) {
+    signal.throwIfAborted();
+    const checkpoint = input.checkpoint?.();
+    if (
+      !checkpoint ||
+      checkpoint.milestone <= lastRecoveryMilestone ||
+      input.requestBudget?.denied
+    )
+      return false;
+    lastRecoveryMilestone = checkpoint.milestone;
+    messages = resumeMessages(input.messages, checkpoint.text);
+    guard = new LoopGuard();
+    gateRejections = 0;
+    start = step;
+    const detail = reason + "，正在依据画布记录继续剩余设计。";
+    timeline.push({
+      id: "resume-" + step,
+      step,
+      kind: "compaction",
+      title: "继续剩余设计",
+      detail,
+      status: "ok",
+    });
+    onEvent?.({ type: "warning", message: detail });
+    return true;
+  }
   try {
-    for (step = 1; step <= (maxSteps = budget()); step++) {
+    for (step = 1; ; step++) {
+      maxSteps = start + budget();
+      if (step > maxSteps) {
+        step--;
+        if (recover("本段已用完绘制步数")) continue;
+        return result(
+          "step_budget",
+          "本段预算用尽，当前没有可自动恢复的新进展。" + progress(),
+        );
+      }
       signal.throwIfAborted();
       const context = await compactConversationIfNeeded({
         messages,
@@ -283,9 +329,11 @@ export async function runHarnessAgentLoop(input: HarnessLoopInput) {
         pending = "";
         lastThought = performance.now();
       };
-      const textStream = publicTextStream((delta) =>
-        onEvent?.({ type: "text_delta", step, delta }),
-      );
+      let pendingReply = "";
+      const textStream = publicTextStream((delta) => {
+        if (input.holdTextForDelivery) pendingReply += delta;
+        else onEvent?.({ type: "text_delta", step, delta });
+      });
       let response: AdapterResponse;
       try {
         signal.throwIfAborted();
@@ -307,7 +355,22 @@ export async function runHarnessAgentLoop(input: HarnessLoopInput) {
         textStream.finish();
       } catch (error) {
         signal.throwIfAborted();
+        if (input.requestBudget?.denied)
+          return result(
+            "request_limit",
+            "已达到本次生成请求上限。" + progress(),
+          );
+        if (
+          error instanceof AdapterHttpError &&
+          [429, 503].includes(error.status) &&
+          recover("模型服务暂时繁忙")
+        ) {
+          const { setTimeout: sleep } = await import("node:timers/promises");
+          await sleep(1000, undefined, { signal });
+          continue;
+        }
         if (!(error instanceof AdapterIdleTimeoutError)) throw error;
+        if (recover("模型响应超时")) continue;
         if (!executor.hasCanvasProgress())
           throw new Error(
             "模型长时间未返回数据，尚未绘制画板。请检查模型服务，或缩小到一个区块后重试。",
@@ -342,8 +405,11 @@ export async function runHarnessAgentLoop(input: HarnessLoopInput) {
             messages.push({ role: "user", text: reminder });
             continue;
           }
+          if (recover("尚有未完成的交付项")) continue;
           return result("step_budget", progress() + "\n" + reminder);
         }
+        if (pendingReply)
+          onEvent?.({ type: "text_delta", step, delta: pendingReply });
         const { reply, summary } = cleanReply(response.text);
         return result(
           "completed",
@@ -477,12 +543,19 @@ export async function runHarnessAgentLoop(input: HarnessLoopInput) {
             detail,
             status: "warning",
           });
+          if (recover("工具连续失败")) break;
           return result(
             "doom_loop",
             progress() + "\n已停止重复尝试。" + detail,
           );
         }
         if (next.steeringMessage) steering.push(next.steeringMessage);
+      }
+      if (start === step) continue;
+      const batchSummary = await input.afterToolBatch?.(step, signal);
+      if (batchSummary) {
+        steering.push(batchSummary);
+        madeCanvasOrPlanProgress = true;
       }
       const stall = guard.recordTurnProgress({
         madeCanvasOrPlanProgress,
@@ -499,6 +572,7 @@ export async function runHarnessAgentLoop(input: HarnessLoopInput) {
           detail: stall.reason,
           status: "warning",
         });
+        if (recover("原执行方式没有取得进展")) continue;
         return result("doom_loop", progress() + "\n" + stall.reason);
       }
       if (images.length)
@@ -510,7 +584,6 @@ export async function runHarnessAgentLoop(input: HarnessLoopInput) {
       if (steering.length)
         messages.push({ role: "user", text: steering.join("\n") });
     }
-    return result("step_budget", "已达到本轮步数上限。" + progress());
   } finally {
     executor.finishRemainingArtboards?.(Math.min(step, maxSteps));
   }

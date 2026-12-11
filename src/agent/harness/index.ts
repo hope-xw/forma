@@ -11,6 +11,14 @@ import {
 } from "../model-routing";
 import { runDeterministicArtboardQa } from "../qa/deterministic-qa";
 import { createAiSdkAdapter } from "./ai-sdk-model";
+import {
+  ModelRequestBudget,
+  deliveryCheckpoint,
+  requestedPages,
+  seedConfirmedScope,
+  missingDeliverable,
+} from "./delivery-checkpoint";
+import { ParallelPages } from "./parallel-pages";
 import { runHarnessAgentLoop } from "./agent-loop";
 import { emptyArtboards, HarnessCanvasToolExecutor } from "./canvas-tools";
 import { buildHarnessSystemPrompt } from "./context-manager";
@@ -65,34 +73,79 @@ export async function runHarnessDesignChat(
   const ctx = { ...rawContext, document: parseDocument(rawContext.document) };
   const { model, capabilities, routeInfo } = resolveHarnessRoute(ctx, options);
   const adapterConfig = { ...options.adapterConfig, model, capabilities };
+  const requestBudget = new ModelRequestBudget(ctx.maxModelRequests);
+  const modelFetch = requestBudget.transport(options.fetchImpl);
   const adapter = (
     options.useAiSdk === false ? createModelAdapter : createAiSdkAdapter
-  )(adapterConfig, options.fetchImpl);
+  )(adapterConfig, modelFetch);
+  const requiredPageCount =
+    ctx.confirmedScope?.screens.length || requestedPages(ctx.prompt);
   const runStructuredFallback = async (): Promise<HarnessChatResult> => {
-    const legacy = await runDesignChat(ctx, {
-      adapterConfig: { ...options.adapterConfig, model, capabilities },
-      models: options.models,
-      routingPreference: options.routingPreference,
-      fastModel: options.fastModel,
-      flagshipModel: options.flagshipModel,
-      providerName: options.providerName,
-      fetchImpl: options.fetchImpl,
-      signal: options.signal,
-      skillProvider: options.skillProvider,
-      enableTools: false,
-      enableScopePlan: false,
-      allowNetworkMedia: options.allowNetworkMedia,
-      imageGenerator: options.imageGenerator,
-    });
-    return {
-      ...legacy,
-      directApplied: false,
-      nodeLedger: ctx.nodeLedger ?? [],
-      sessionSummary: ctx.sessionSummary,
-      timeline: [],
-      compacted: false,
-      stoppedReason: "completed",
-    };
+    try {
+      const legacy = await runDesignChat(ctx, {
+        adapterConfig: { ...options.adapterConfig, model, capabilities },
+        models: options.models,
+        routingPreference: options.routingPreference,
+        fastModel: options.fastModel,
+        flagshipModel: options.flagshipModel,
+        providerName: options.providerName,
+        fetchImpl: modelFetch,
+        signal: options.signal,
+        skillProvider: options.skillProvider,
+        enableTools: false,
+        enableScopePlan: false,
+        allowNetworkMedia: options.allowNetworkMedia,
+        imageGenerator: options.imageGenerator,
+      });
+      const outputs = legacy.htmlDraft
+        ? legacy.htmlDraft.artboards?.length || 1
+        : legacy.createdRootIds.length ||
+          (legacy.transaction?.operations.length ? 1 : 0);
+      const shortfall =
+        requiredPageCount > outputs && legacy.mode !== "clarify";
+      const message =
+        "需求要求 " +
+        requiredPageCount +
+        " 个页面，当前仅形成 " +
+        outputs +
+        " 个。可保留已有提案，继续补齐剩余内容。";
+      return {
+        ...legacy,
+        ...(shortfall ? { reply: message, summary: message } : {}),
+        modelRequests: requestBudget.used,
+        directApplied: false,
+        nodeLedger: ctx.nodeLedger ?? [],
+        sessionSummary: ctx.sessionSummary,
+        timeline: [],
+        compacted: false,
+        stoppedReason: shortfall ? "step_budget" : "completed",
+      };
+    } catch (error) {
+      options.signal.throwIfAborted();
+      if (!requestBudget.denied) throw error;
+      const message = "已达到本次生成请求上限，尚未生成可用的方案。";
+      return {
+        mode: "answer",
+        reply: message,
+        summary: message,
+        directApplied: false,
+        createdRootIds: [],
+        stats: {
+          created: 0,
+          updated: 0,
+          removed: 0,
+          componentsInserted: 0,
+          tokensBound: 0,
+        },
+        modelUsed: model,
+        providerId: adapterConfig.providerId,
+        providerName: options.providerName,
+        capabilities,
+        nodeLedger: ctx.nodeLedger ?? [],
+        stoppedReason: "request_limit",
+        modelRequests: requestBudget.used,
+      };
+    }
   };
   if (capabilities.supportsTools === false) return runStructuredFallback();
   const skills = new ProgressiveSkillLoader(options.skillProvider, ctx);
@@ -108,10 +161,24 @@ export async function runHarnessDesignChat(
     !ctx.resumeDesignPlan &&
     !ctx.confirmedScope &&
     options.enableScopePlan !== false;
+  const parallel =
+    ctx.parallelPages &&
+    bridge &&
+    ctx.explorationCount !== 3 &&
+    (!hasSelection || selectedIsEmptyRoot)
+      ? new ParallelPages(
+          ctx,
+          adapter,
+          requestBudget,
+          options.onEvent,
+          bridge.openPageDraftAttempt,
+        )
+      : undefined;
   const executor = new HarnessCanvasToolExecutor(
     ctx,
     {
       ...options,
+      onEvent: parallel?.onEvent ?? options.onEvent,
       adapterConfig,
       bridge,
       capabilities,
@@ -120,6 +187,8 @@ export async function runHarnessDesignChat(
     },
     skills,
   );
+  if (bridge && !ctx.resumeDesignPlan)
+    await seedConfirmedScope(executor, ctx.confirmedScope, options.signal);
   const prompt = buildHarnessSystemPrompt({
     ctx,
     capabilities,
@@ -190,8 +259,19 @@ export async function runHarnessDesignChat(
           (options.useAiSdk === false && !response?.finishReason)
         )
           executor.acknowledgeLegacySectionEdit();
-        return executor.evaluateCompletionGate();
+        const gate = executor.evaluateCompletionGate();
+        const remaining = missingDeliverable(executor, requiredPageCount);
+        if (gate.allowStop && remaining)
+          return { allowStop: false, reminderMessage: remaining };
+        return gate;
       },
+      checkpoint: bridge ? () => deliveryCheckpoint(executor) : undefined,
+      requestBudget,
+      holdTextForDelivery: !!(requiredPageCount || ctx.resumeDesignPlan),
+      afterToolBatch: parallel
+        ? (step, signal) =>
+            parallel.run(executor, step, signal, options.idleTimeoutMs)
+        : undefined,
       getMaxSteps: () =>
         executor.planManager.computeDynamicStepBudget({
           hasSelection: hasSelection && !selectedIsEmptyRoot,
@@ -222,6 +302,7 @@ export async function runHarnessDesignChat(
     result.stoppedReason === "completed" && !directApplied;
   return {
     ...result,
+    modelRequests: requestBudget.used,
     mode: scope
       ? "clarify"
       : directApplied

@@ -1,3 +1,13 @@
+import {
+  missingDeliverable,
+  requestedPages,
+  seedConfirmedScope,
+} from "../src/agent/harness/delivery-checkpoint";
+import {
+  cancelPageDraftPath,
+  cancelPageDraftSchema,
+} from "./page-task-controls";
+import { runManagedDelivery } from "./managed-delivery";
 import { resumeDesignPlanSchema } from "../src/agent/harness/design-plan-schema";
 import type { IncomingMessage, ServerResponse } from "node:http";
 import { z } from "zod";
@@ -357,6 +367,8 @@ const skillIds = z.array(z.string().trim().min(1).max(120)).max(64);
 const chatRequestSchema = chatFields
   .extend({
     resumeDesignPlan: resumeDesignPlanSchema.optional(),
+    parallelPages: z.boolean().optional(),
+    maxModelRequests: z.number().int().positive().max(100000).optional(),
     harnessMode: z.boolean().optional(),
     engineMode: z.enum(["builtin", "managed-cli"]).optional(),
     managedCli: z.enum(["claude", "codex", "opencode", "dsh"]).optional(),
@@ -983,7 +995,9 @@ export function createAgentRequestHandler(options: AgentHttpOptions = {}) {
       /^\/api\/agent\/images\/(generate|edit)$/.exec(pathname);
     const bridgeResult =
       pathname === "/api/agent/harness/tool-result" && method === "POST";
+    const cancelDraft = pathname === cancelPageDraftPath && method === "POST";
     const isKnownMutatingRoute =
+      cancelDraft ||
       searchMutation ||
       imageSettings ||
       bridgeResult ||
@@ -1038,7 +1052,7 @@ export function createAgentRequestHandler(options: AgentHttpOptions = {}) {
       }
     }
 
-    if (bridgeResult) {
+    if (bridgeResult || cancelDraft) {
       if (!isBridgeLoopback(req)) {
         sendJson(res, 403, { error: "画布桥接仅限本机" });
         return;
@@ -1049,6 +1063,18 @@ export function createAgentRequestHandler(options: AgentHttpOptions = {}) {
         return;
       }
       try {
+        if (cancelDraft) {
+          const { runId, taskId } = cancelPageDraftSchema.parse(
+            await readJsonBody(req, 4096),
+          );
+          const result = bridgeHub.cancelPageDraft(token, runId, taskId);
+          sendJson(
+            res,
+            result.ok ? 200 : result.status,
+            result.ok ? result : { error: result.error },
+          );
+          return;
+        }
         const submission = bridgeSubmissionSchema.parse(
           await readJsonBody(req),
         );
@@ -1478,14 +1504,15 @@ export function createAgentRequestHandler(options: AgentHttpOptions = {}) {
           return;
         }
         profileApiKey = profile?.apiKey ?? "";
-        const runTimeoutMs =
-          input.kind === "chat" && input.harnessMode === true
-            ? Math.max(designChatTimeoutMs, 600_000)
-            : designChatTimeoutMs;
-        const signal = AbortSignal.any([
-          controller.signal,
-          AbortSignal.timeout(runTimeoutMs),
-        ]);
+        // Streaming harnesses have per-provider idle guards and a client disconnect
+        // signal. An active design should not be cut off by a total wall clock.
+        const signal =
+          input.kind === "chat" && input.harnessMode === true && wantsSse
+            ? controller.signal
+            : AbortSignal.any([
+                controller.signal,
+                AbortSignal.timeout(designChatTimeoutMs),
+              ]);
         const chatProfiles = resolvedChatProfiles(input.profileId);
         const bitmapProfile = imageStore.resolveEffectiveProfile({
           preferVector: false,
@@ -1644,6 +1671,26 @@ export function createAgentRequestHandler(options: AgentHttpOptions = {}) {
                 },
                 skills,
               );
+              if (!ctx.resumeDesignPlan)
+                await seedConfirmedScope(executor, ctx.confirmedScope, signal);
+              const required =
+                ctx.confirmedScope?.screens.length ||
+                requestedPages(ctx.prompt);
+              const inspect = () => {
+                const plan = executor.planManager.plan;
+                const gate = executor.evaluateCompletionGate();
+                const missing = gate.allowStop
+                  ? missingDeliverable(executor, required)
+                  : undefined;
+                return {
+                  plan,
+                  verifiedFlows:
+                    (plan?.flows.length ?? 0) - gate.missingFlows.length,
+                  ...(missing
+                    ? { allowStop: false, reminderMessage: missing }
+                    : gate),
+                };
+              };
               const system = buildHarnessSystemPrompt({
                 ctx,
                 capabilities,
@@ -1654,38 +1701,54 @@ export function createAgentRequestHandler(options: AgentHttpOptions = {}) {
                 emptyArtboards: emptyArtboards(ctx.document),
                 resumeDesignPlan: executor.planManager.plan,
               });
-              const cli = await runManagedCliHarness({
-                cliId,
-                webSearchEnabled: ctx.webSearchEnabled,
-                mcpBaseUrl: `http://${req.headers.host}`,
-                executor,
-                registry: harnessMcpRegistry,
-                runId: ctx.runId,
+              const cli = await runManagedDelivery({
                 signal,
-                onEvent,
-                prompt: [
-                  ctx.sessionSummary,
-                  ...(ctx.history ?? []).map(
-                    (turn) => turn.role + ": " + turn.text,
-                  ),
-                  ctx.prompt,
-                ]
-                  .filter(Boolean)
-                  .join("\n\n"),
-                systemPrompt: [
-                  system.fullPrompt,
-                  ...(ctx.explorationCount === 3
-                    ? [
-                        "请使用 propose_html_design 或 propose_design_changes 在同一提案中提交三个不同方向的画板，供设计师比较。",
-                      ]
-                    : []),
-                  ctx.webSearchEnabled === true
-                    ? "Use web_search and fetch_reference for references when available."
-                    : "Web reference search is off for this turn. Do not use native CLI search or browsing tools.",
-                  "Use Forma MCP tools for canvas changes. Be fast and decisive: call set_design_plan once for multiple screens, batch needed icons/assets in 1-2 calls via resolve_icon(items) and resolve_visual_asset(items) (never call resolve_icon one by one), immediately build every planned screen with append_html_section (2-4 rich sections per screen), call finish_artboard on each screen and repair reported QA issues, and wire_prototype between screens.",
-                ].join("\n"),
+                inspect,
+                onContinue: () =>
+                  onEvent({
+                    type: "working_state",
+                    state: {
+                      runId: ctx.runId,
+                      activeArtboardIds: executor.getActiveArtboardIds(),
+                      currentLabel: "接续未完成的设计",
+                      completedSections: executor.completedSections,
+                    },
+                  }),
+                invoke: (continuation) =>
+                  runManagedCliHarness({
+                    cliId,
+                    webSearchEnabled: ctx.webSearchEnabled,
+                    mcpBaseUrl: `http://${req.headers.host}`,
+                    executor,
+                    registry: harnessMcpRegistry,
+                    runId: ctx.runId,
+                    signal,
+                    onEvent,
+                    prompt: [
+                      ctx.sessionSummary,
+                      ...(ctx.history ?? []).map(
+                        (turn) => turn.role + ": " + turn.text,
+                      ),
+                      ctx.prompt,
+                      continuation,
+                    ]
+                      .filter(Boolean)
+                      .join("\n\n"),
+                    systemPrompt: [
+                      system.fullPrompt,
+                      ...(ctx.explorationCount === 3
+                        ? [
+                            "请使用 propose_html_design 或 propose_design_changes 在同一提案中提交三个不同方向的画板，供设计师比较。",
+                          ]
+                        : []),
+                      ctx.webSearchEnabled === true
+                        ? "Use web_search and fetch_reference for references when available."
+                        : "Web reference search is off for this turn. Do not use native CLI search or browsing tools.",
+                      "Use Forma MCP tools for canvas changes. Set a design plan for multiple screens, batch related icons or assets when needed, and build each required screen with append_html_section. Choose sections to fit its content and purpose. Finish and repair each artboard, then verify every required prototype connection.",
+                    ].join("\n"),
+                  }),
               });
-              const gate = executor.evaluateCompletionGate();
+              const gate = inspect();
               const warning = !gate.allowStop
                 ? "本轮设计尚未完成。" + gate.reminderMessage
                 : undefined;
@@ -1891,7 +1954,8 @@ export function createAgentRequestHandler(options: AgentHttpOptions = {}) {
       return !!harnessMcpRegistry.resolve(headers.authorization);
     const token = headers["x-forma-bridge-token"];
     return (
-      pathname === "/api/agent/harness/tool-result" &&
+      (pathname === "/api/agent/harness/tool-result" ||
+        pathname === cancelPageDraftPath) &&
       typeof token === "string" &&
       bridgeHub.ownsToken(token)
     );

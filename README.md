@@ -2,7 +2,7 @@
 
 Forma 是面向设计师的本地设计工具。你可以从空白画板开始，也可以导入 Sketch 或 Figma 文件，编辑图层和组件、预览交互，再导出可运行的 React + TypeScript 工程。手动编辑、组件库、原型预览和工程导出都可以离线使用。
 
-**[下载 Forma 0.21.0 · macOS Apple Silicon（DMG）](https://github.com/hope-xw/forma/releases/download/v0.21.0/Forma-0.21.0-arm64.dmg)** · [最新发布与 ZIP 下载](https://github.com/hope-xw/forma/releases/latest) · [版本日志](docs/CHANGELOG.md)
+**[下载最新版 Forma · macOS Apple Silicon（DMG / ZIP）](https://github.com/hope-xw/forma/releases/latest)** · [版本日志](docs/CHANGELOG.md)
 
 打开 DMG，把 Forma 拖入「应用程序」。此安装包使用本地 ad-hoc 签名，尚未经过 Apple 公证，macOS 首次打开时可能显示安全提示。
 
@@ -15,7 +15,7 @@ Forma 是面向设计师的本地设计工具。你可以从空白画板开始�
 
 ## 使用 Forma AI
 
-在 Forma AI 面板选择模型供应商，按提示填写凭据并连接，然后选择模型和目标组件库。你可以让 AI 生成整屏，也可以选中已有图层提出局部修改。对于多页需求，先确认生成范围，再预览生成的画板并决定是否采纳。[模型配置](docs/specs/AGENT-PROVIDER-AND-CANVAS-CHAT.md) · [使用组件库生成设计](docs/specs/FORMA-AI-LIBRARY-AND-MEMORY.md)
+打开「AI 设计助手」，选择已连接的模型或本机已登录的 Codex CLI。可以在空白画板输入完整流程，也可以选中图层改一个细节。多页任务会沿用已有画板继续绘制，按计划逐条检查跳转。需要源文件和工程时，在需求中写明「交付可编辑设计稿和 React 工程」，即可从结果卡下载。内置引擎支持在「选择设计引擎」中开启「两页并行起稿」。[使用说明与边界](docs/specs/AGENT-DESIGN-DELIVERY.md) · [可编辑茶室样例和 React 工程](docs/evidence/2026-12-11/agent-delivery/REPORT.md) · [模型配置](docs/specs/AGENT-PROVIDER-AND-CANVAS-CHAT.md) · [使用组件库生成设计](docs/specs/FORMA-AI-LIBRARY-AND-MEMORY.md)
 
 ## 从源码运行 Web 编辑器
 

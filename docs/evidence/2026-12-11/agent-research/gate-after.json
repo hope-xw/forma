@@ -1,0 +1,17 @@
+{
+  "plannedLinks": 3,
+  "observed": [
+    {
+      "links": 3,
+      "allowStop": true
+    },
+    {
+      "links": 1,
+      "allowStop": false
+    },
+    {
+      "links": 0,
+      "allowStop": false
+    }
+  ]
+}

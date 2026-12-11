@@ -1,0 +1,35 @@
+[
+  {
+    "theme": "light",
+    "finiteRequestCap": null,
+    "explicitStop": false,
+    "interruptedModelRequestClosed": true,
+    "userSubmissions": 1,
+    "generationRequests": 2,
+    "finished": 4,
+    "preservedFirstPageNodes": 4,
+    "visibleUserTurns": 1
+  },
+  {
+    "theme": "dark",
+    "finiteRequestCap": null,
+    "explicitStop": true,
+    "interruptedModelRequestClosed": true,
+    "userSubmissions": 1,
+    "generationRequests": 1,
+    "finished": 1,
+    "preservedFirstPageNodes": 4,
+    "visibleUserTurns": 1
+  },
+  {
+    "theme": "light",
+    "finiteRequestCap": 12,
+    "explicitStop": false,
+    "interruptedModelRequestClosed": true,
+    "userSubmissions": 1,
+    "generationRequests": 1,
+    "finished": 1,
+    "preservedFirstPageNodes": 4,
+    "visibleUserTurns": 1
+  }
+]

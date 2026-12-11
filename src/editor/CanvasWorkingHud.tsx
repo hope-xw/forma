@@ -1,4 +1,5 @@
 import { useMemo } from "react";
+import { pageTaskPhase } from "./agent/page-task-copy";
 import { Square } from "lucide-react";
 import type { CanvasWorkingState } from "../agent/harness/types";
 import type { DesignDocument } from "../domain/document";
@@ -30,12 +31,18 @@ export function CanvasWorkingHud({
       {workingState.activeArtboardIds.map((id) => {
         const rect = bounds.get(id);
         if (!rect) return null;
+        const task = workingState.tasks?.find((t) => t.artboardId === id);
         const left = viewport.x + rect.x * viewport.zoom;
         const top = viewport.y + rect.y * viewport.zoom;
         const width = rect.width * viewport.zoom;
         const height = rect.height * viewport.zoom;
         return (
-          <div key={id} data-working-artboard-id={id}>
+          <div
+            key={id}
+            data-working-artboard-id={id}
+            data-lane={task?.lane}
+            data-phase={task?.phase}
+          >
             <div
               className="canvas-working-bar"
               style={{ left, top: Math.max(8, top - 52) }}
@@ -47,15 +54,18 @@ export function CanvasWorkingHud({
                 ))}
               </span>
               <span>
-                Forma AI · {workingState.currentLabel}
-                {workingState.estimatedSections !== undefined &&
+                {task
+                  ? task.title + " · " + pageTaskPhase[task.phase]
+                  : "Forma AI · " + workingState.currentLabel}
+                {!task &&
+                  workingState.estimatedSections !== undefined &&
                   ` (${workingState.completedSections}/${workingState.estimatedSections})`}
               </span>
-              {onStop && (
+              {onStop && !task && (
                 <button
                   type="button"
                   aria-label="停止当前绘制"
-                  data-tip="停止当前绘制"
+                  data-tip="停止本次任务的全部绘制"
                   data-tip-side="top"
                   onPointerDown={(e) => e.stopPropagation()}
                   onClick={(e) => {
@@ -72,7 +82,7 @@ export function CanvasWorkingHud({
               aria-hidden="true"
               style={{ left, top, width, height }}
             >
-              {used !== undefined && used < rect.height - 48 && (
+              {!task && used !== undefined && used < rect.height - 48 && (
                 <div
                   className="canvas-working-skeleton"
                   style={{ top: Math.max(0, used) * viewport.zoom }}

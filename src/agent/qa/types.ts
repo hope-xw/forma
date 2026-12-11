@@ -68,18 +68,22 @@ export interface VisualCriticScores {
   flowCompleteness: number;
 }
 
-export interface VisualCriticReport {
+interface VisualCriticResult {
   artboardId: string;
   artboardName: string;
   round: number;
   overallScore: number;
   scores: VisualCriticScores;
-  pass: boolean;
   summary: string;
   defects: VisualCriticDefect[];
   modelUsed?: string;
-  skippedReason?: string;
 }
+export type VisualCriticReport = VisualCriticResult &
+  (
+    | { status: "passed"; pass: true; skippedReason?: never }
+    | { status: "failed"; pass: false; skippedReason?: never }
+    | { status: "skipped"; pass: false; skippedReason: string }
+  );
 
 export type IconStyleKind = "outline" | "duotone" | "color-badge";
 
