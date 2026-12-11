@@ -31,6 +31,7 @@ import { extractDesignDirectionFromDocument } from "../../domain/design-directio
 import { linkedPrototypeScene, nodeInteractions } from "../../domain/prototype";
 import { prototypeProgram } from "../../compiler/runtime";
 import type { DesignDirectionDraft } from "../DesignDirectionCard";
+import type { SectionPreviewStore } from "./section-preview-store";
 import type {
   CanvasWorkingState,
   DesignTaskPlan,
@@ -222,6 +223,7 @@ export interface AgentPanelProps {
   onApplyAgentTurnStep?(ops: Operation[]): DesignDocument | null;
   onFinishAgentTurn?(): DesignDocument | void;
   onRollbackAgentTurn?(): DesignDocument | null;
+  sectionPreviews?: SectionPreviewStore;
   onWorkingStateChange?(state: CanvasWorkingState | null): void;
   onExplorationReady?(ids: string[]): void;
   apply?(transaction: Transaction): DesignDocument | void;
@@ -254,6 +256,7 @@ export interface AgentPanelProps {
       })
     | null;
   cancelToken?: number;
+  inlineAgentOpen?: boolean;
   onBusyChange?(busy: boolean, progressText: string, error: string): void;
   onUndoLastApply?(): void;
 }
@@ -345,6 +348,7 @@ export function useAgentSession({
   onApplyAgentTurnStep,
   onFinishAgentTurn,
   onRollbackAgentTurn,
+  sectionPreviews,
   onWorkingStateChange,
   onExplorationReady,
   onApplyOperations,
@@ -363,6 +367,7 @@ export function useAgentSession({
   externalChatRequest,
   cancelToken,
   onBusyChange,
+  inlineAgentOpen = false,
   onUndoLastApply,
 }: AgentPanelProps) {
   const hasSelection = hasAgentSelection(selection, selectionCount);
@@ -667,6 +672,7 @@ export function useAgentSession({
     null,
   );
   const [liveTimeline, setLiveTimeline] = useState<HarnessTimelineItem[]>([]);
+  const [liveStatus, setLiveStatus] = useState("");
   const [liveThoughtText, setLiveThoughtText] = useState("");
   const [liveText, setLiveText] = useState("");
   const [elapsedSec, setElapsedSec] = useState(0);
@@ -702,7 +708,6 @@ export function useAgentSession({
   const abort = useRef<AbortController | null>(null);
 
   const statusRequest = useRef<AbortController | null>(null);
-  const threadEndRef = useRef<HTMLDivElement>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
   const lastExternalId = useRef<number | null>(null);
   const lastCancelToken = useRef<number>(cancelToken ?? 0);
@@ -866,18 +871,23 @@ export function useAgentSession({
     };
   }, []);
 
-  const latestProgressText =
-    liveTimeline.at(-1)?.title ?? (busy ? "正在连接设计 Agent…" : "");
+  const latestStep = liveTimeline.at(-1);
+  const excerpt = inlineAgentOpen
+    ? liveText.slice(-80).replace(/\s+/g, " ").trim()
+    : "";
+  const latestProgressText = !busy
+    ? ""
+    : latestStep?.status === "running"
+      ? latestStep.title
+      : excerpt ||
+        latestStep?.title ||
+        (liveThoughtText ? "正在思考…" : liveStatus || "正在连接设计 Agent…");
   const onBusyChangeRef = useRef(onBusyChange);
   onBusyChangeRef.current = onBusyChange;
 
   useEffect(() => {
     onBusyChangeRef.current?.(busy, latestProgressText, error);
   }, [busy, latestProgressText, error]);
-
-  useEffect(() => {
-    threadEndRef.current?.scrollIntoView({ block: "nearest" });
-  }, [messages.length, liveTimeline.length, activeProposal]);
 
   function markApplied(
     proposal: PendingAgentProposal,
@@ -1425,6 +1435,7 @@ export function useAgentSession({
     setLiveTimeline([]);
     setLiveText("");
     setLiveThoughtText("");
+    setLiveStatus("");
     setElapsedSec(0);
     try {
       await loadingSessions.current;
@@ -1611,6 +1622,8 @@ export function useAgentSession({
     let thought = "";
     let turnPlan = inputReq.resumeDesignPlan;
     let replyText = "";
+    let replyStep: number | undefined;
+    let replyStepStart = 0;
     let bridgeToken = "";
     let summary = session?.sessionSummary;
     let compactedThroughId = session?.compactedThroughId;
@@ -1620,6 +1633,7 @@ export function useAgentSession({
     const rootIds = new Set<string>();
     const sectionIds = new Set<string>();
     const bridgeRunId = crypto.randomUUID();
+    const previewTurn = sectionPreviews?.open(controller.signal);
     let checkpointRevision = -1;
     const initialBlankBoard =
       !!sel &&
@@ -1926,6 +1940,7 @@ export function useAgentSession({
           });
           break;
         case "harness_init":
+          setLiveStatus("正在读取设计需求…");
           bridgeToken = ev.bridgeToken;
           stopDraftRef.current = async (taskId) => {
             if (!isCurrent() || ev.runId !== bridgeRunId)
@@ -1944,7 +1959,19 @@ export function useAgentSession({
           setLiveThoughtText(thought);
           break;
         case "text_delta":
-          replyText += ev.delta;
+          if (ev.discardStep) {
+            if (ev.step !== replyStep) break;
+            replyText = replyText.slice(0, replyStepStart);
+            replyStep = undefined;
+          } else {
+            if (!ev.delta) break;
+            if (replyStep !== ev.step) {
+              replyStepStart = replyText.length;
+              if (replyText) replyText += "\n\n";
+              replyStep = ev.step;
+            }
+            replyText += ev.delta;
+          }
           setLiveText(replyText);
           break;
         case "tool_start":
@@ -1972,7 +1999,11 @@ export function useAgentSession({
             durationMs: ev.durationMs,
           });
           break;
+        case "section_preview":
+          previewTurn?.update(ev);
+          break;
         case "working_state":
+          setLiveStatus(ev.state.currentLabel);
           setActivePageTasks(ev.state.tasks ?? []);
           onWorkingStateChange?.(ev.state);
           break;
@@ -2024,6 +2055,7 @@ export function useAgentSession({
     }
 
     function finishCheckpoint() {
+      previewTurn?.close();
       if (checkpoint) {
         checkpoint = false;
         const finished = onFinishAgentTurn?.();
@@ -2488,6 +2520,7 @@ export function useAgentSession({
       setError(message);
       notifyRejected("stream-error", message);
     } finally {
+      previewTurn?.close();
       disarmReload?.();
       if (abort.current === controller) {
         stopHarness.current = null;
@@ -3235,6 +3268,7 @@ export function useAgentSession({
       messageProps,
       busy,
       liveTimeline,
+      liveStatus,
       liveThoughtText,
       liveText,
       elapsedSec,
@@ -3267,7 +3301,6 @@ export function useAgentSession({
               setAppliedRevision(null);
             }
           : undefined,
-      threadEndRef,
       error,
     },
     composer: {

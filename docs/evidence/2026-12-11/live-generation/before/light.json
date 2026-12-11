@@ -1,0 +1,31 @@
+{
+  "theme": "light",
+  "viewport": {
+    "width": 1460,
+    "height": 960
+  },
+  "measurements": [
+    {
+      "phase": "intro",
+      "visibleBeforeRelease": false,
+      "observedMs": 951
+    },
+    {
+      "phase": "header",
+      "visibleBeforeRelease": false,
+      "observedMs": 951
+    },
+    {
+      "phase": "tea",
+      "visibleBeforeRelease": false,
+      "observedMs": 951
+    },
+    {
+      "phase": "outro",
+      "visibleBeforeRelease": false,
+      "observedMs": 952
+    }
+  ],
+  "undoRestoredEmptyBoard": true,
+  "stopAbortedUpstream": false
+}

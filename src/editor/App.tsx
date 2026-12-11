@@ -12,6 +12,7 @@ import {
   resolveProjectMemoryScope,
   type ProjectSpace,
 } from "../agent/project-memory";
+import { SectionPreviewStore } from "./agent/section-preview-store";
 import type { CanvasWorkingState } from "../agent/harness/types";
 import {
   getFileProjectSpace,
@@ -950,6 +951,10 @@ export function App(options: AppProps) {
     doc.activePage,
     currentScopeId,
   ]);
+  const sectionPreviews = useMemo(
+    () => new SectionPreviewStore(),
+    [chatSessionKey],
+  );
   const codexSelection =
     tabActive && editor.selection.length <= 1
       ? (editor.selection[0] ?? null)
@@ -3037,6 +3042,8 @@ export function App(options: AppProps) {
                   onApplyAgentTurnStep={editor.applyAgentTurnStep}
                   onFinishAgentTurn={editor.finishAgentTurn}
                   onRollbackAgentTurn={editor.rollbackAgentTurn}
+                  sectionPreviews={sectionPreviews}
+                  inlineAgentOpen={inlineAgentOpen}
                   onWorkingStateChange={setAgentWorkingState}
                   onExplorationReady={(ids) => {
                     const liveDoc = editor.historyRef.current.present;
@@ -3175,6 +3182,7 @@ export function App(options: AppProps) {
             onOpenSketchReconstruct={() => openSketchReconstructModal()}
             onDropPinAtNode={handleDropPinAtNode}
             aiPreviewNodeIds={aiPreviewState?.changedIds}
+            sectionPreviews={sectionPreviews}
             agentWorkingState={agentWorkingState}
             onCancelAgent={() => setAgentCancelToken((n) => n + 1)}
             exploration={

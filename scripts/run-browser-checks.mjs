@@ -74,6 +74,7 @@ const names = chosen.length
       "figma-new-panels",
       "agent-canvas-chat",
       "agent-harness",
+      "agent-live-stream",
       "agent-delivery",
       "agent-reload",
     ];

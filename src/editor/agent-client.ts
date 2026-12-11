@@ -1223,6 +1223,7 @@ interface HarnessChatCallbacks {
 }
 
 const harnessEvents = {
+  section_preview: true,
   warning: true,
   plan_updated: true,
   qa_result: true,

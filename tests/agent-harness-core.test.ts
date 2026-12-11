@@ -1143,3 +1143,63 @@ test("successful plan, QA, prototype and token tools each reset read-only rounds
     assert.equal(turns, 14);
   }
 });
+
+test("live prose precedes tool execution, hides split private tags, and retracts just a failed completion", async () => {
+  const events: Extract<HarnessStreamEvent, { type: "text_delta" }>[] = [];
+  let turn = 0;
+  const adapter = mockAdapter(async (_req, emit) => {
+    turn++;
+    if (turn === 1) {
+      emit("先看茶单。<th");
+      assert.equal(events.map((e) => e.delta).join(""), "先看茶单。");
+      for (const chunk of [
+        "ink>秘密</th",
+        "ink><Rea",
+        "soning>不可见</rea",
+        "soning>选取标题。",
+      ])
+        emit(chunk);
+      assert.equal(events.map((e) => e.delta).join(""), "先看茶单。选取标题。");
+      return {
+        text: "先看茶单。选取标题。",
+        structuredModeUsed: "tool_call",
+        toolCalls: [call("inspect_layout", "a")],
+      };
+    }
+    if (turn === 2) {
+      emit("全部完成");
+      assert.equal(events.at(-1)?.delta, "全部完成");
+      return { text: "全部完成", structuredModeUsed: "tool_call" };
+    }
+    assert.deepEqual(events.at(-1), {
+      type: "text_delta",
+      step: 2,
+      discardStep: true,
+      delta: "",
+    });
+    emit("补好");
+    assert.equal(events.at(-1)?.delta, "补好");
+    emit("了。<think>不要显示");
+    return { text: "补好了。<think>不要显示", structuredModeUsed: "tool_call" };
+  });
+  const result = await runHarnessAgentLoop({
+    adapter,
+    executor: executor(() => ok("已检查")),
+    messages: [user("设计一页茶单")],
+    capabilities,
+    signal,
+    evaluateCompletionGate: () => ({ allowStop: turn === 3 }),
+    onEvent: (e) => {
+      if (e.type === "text_delta") events.push(e);
+    },
+  });
+  assert.equal(result.reply, "补好了。");
+  assert.equal(result.stoppedReason, "completed");
+  assert.equal(
+    events
+      .filter((e) => e.step === 3)
+      .map((e) => e.delta)
+      .join(""),
+    result.reply,
+  );
+});

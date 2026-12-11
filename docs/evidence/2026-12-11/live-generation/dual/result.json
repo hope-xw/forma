@@ -1,0 +1,22 @@
+[
+  {
+    "theme": "light",
+    "dual": false,
+    "peak": 0,
+    "autoResumes": 1,
+    "canceledDetailDraft": false,
+    "finished": 4,
+    "submitted": 1,
+    "undoFrames": 1
+  },
+  {
+    "theme": "dark",
+    "dual": true,
+    "peak": 2,
+    "autoResumes": 0,
+    "canceledDetailDraft": true,
+    "finished": 4,
+    "submitted": 1,
+    "undoFrames": 1
+  }
+]

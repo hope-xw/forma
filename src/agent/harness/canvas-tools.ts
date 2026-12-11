@@ -136,9 +136,9 @@ const schemas = {
   append_html_section: z.strictObject({
     artboardId: id,
     sectionName: title,
-    html: z.string().min(1).max(60_000),
-    css: z.string().max(40_000).optional(),
     replaceNodeId: id.optional(),
+    css: z.string().max(40_000).optional(),
+    html: z.string().min(1).max(60_000),
     targetLibraryId: id.optional(),
     snapLibraryTokens: z.boolean().optional(),
   }),
@@ -202,7 +202,7 @@ const descriptions: Record<keyof typeof schemas, string> = {
   create_artboard:
     "Start a root frame. Pass reuseArtboardId to build on an existing empty frame.",
   append_html_section:
-    "Compile one HTML/CSS section into editable layers. Reuse the returned artboardId. Returns measured height and remaining space.",
+    "Compile one HTML/CSS section into editable layers. For live preview, send the returned artboardId and sectionName first, then replaceNodeId and css if used, then html. Close each meaningful block as you write it. Returns measured height and remaining space.",
   mutate_nodes:
     "Apply up to 25 Blueprint edits atomically. Use op, id, patch and style for updates.",
   set_design_tokens:
@@ -839,8 +839,15 @@ export class HarnessCanvasToolExecutor implements HarnessToolExecutorInterface {
       remainingHeight: args.height,
     };
   }
-  private async append(raw: unknown, step: number, signal: AbortSignal) {
-    const args = schemas.append_html_section.parse(raw);
+  canPreviewSection(artboardId: string, replaceNodeId?: string) {
+    try {
+      this.appendTarget({ artboardId, replaceNodeId });
+      return true;
+    } catch {
+      return false;
+    }
+  }
+  private appendTarget(args: { artboardId: string; replaceNodeId?: string }) {
     const board = this.board(args.artboardId);
     if (
       (this.ctx.selection && this.ctx.selection !== board.id) ||
@@ -858,6 +865,11 @@ export class HarnessCanvasToolExecutor implements HarnessToolExecutorInterface {
       )
         throw Error("替换目标必须是画板内未锁定的直接子层");
     }
+    return board;
+  }
+  private async append(raw: unknown, step: number, signal: AbortSignal) {
+    const args = schemas.append_html_section.parse(raw);
+    const board = this.appendTarget(args);
     this.workingArtboardIds.add(board.id);
     this.state("正在绘制：" + args.sectionName);
     const targetLibraryId =

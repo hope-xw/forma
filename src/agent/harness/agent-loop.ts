@@ -14,6 +14,7 @@ import type { ModelCapabilities } from "../capabilities";
 import { compactConversationIfNeeded } from "./context-manager";
 import { compactArtboardHistoryMessages } from "./design-plan";
 import { resumeMessages } from "./delivery-checkpoint";
+import { ToolSectionPreviews } from "./section-preview";
 import { LoopGuard } from "./loop-guard";
 import type {
   HarnessChatResult,
@@ -56,6 +57,7 @@ export interface HarnessToolExecutorInterface extends HarnessLoopControls {
   hasCanvasProgress(): boolean;
   getNodeLedger(): HarnessNodeLedgerEntry[];
   getActiveArtboardIds(): string[];
+  canPreviewSection?(artboardId: string, replaceNodeId?: string): boolean;
   finishRemainingArtboards?(step: number): void;
 }
 
@@ -71,7 +73,6 @@ export interface HarnessLoopInput extends HarnessLoopControls {
   forceCompact?: boolean;
   checkpoint?: () => { milestone: number; text: string } | undefined;
   requestBudget?: { denied: boolean };
-  holdTextForDelivery?: boolean;
   afterToolBatch?: (
     step: number,
     signal: AbortSignal,
@@ -137,6 +138,9 @@ function publicTextStream(emit: (piece: string) => void) {
   let pending = "",
     started = false,
     hidden = false;
+  let tagPrefix = "";
+  const privateTags = ["<think>", "<reasoning>"];
+  const closing: string[] = [];
   function feedLine(piece: string) {
     pending += piece;
     if (!started) {
@@ -161,14 +165,45 @@ function publicTextStream(emit: (piece: string) => void) {
     pending = tail;
     if (piece.endsWith("\n")) started = false;
   }
+  function prose(piece: string) {
+    if (closing.length || !piece) return;
+    for (const line of piece.split(/(?<=\n)/)) {
+      if (hidden) break;
+      feedLine(line);
+    }
+  }
   return {
     feed(piece: string) {
-      for (const line of piece.split(/(?<=\n)/)) {
-        if (hidden) break;
-        feedLine(line);
+      if (hidden) return;
+      // Only retain an ambiguous tag prefix. In particular, don't accumulate
+      // hidden text while waiting for its closing tag across network chunks.
+      const input = tagPrefix + piece;
+      tagPrefix = "";
+      let start = 0;
+      for (
+        let i = input.indexOf("<");
+        i !== -1;
+        i = input.indexOf("<", i + 1)
+      ) {
+        const candidate = input.slice(i, i + 12).toLowerCase();
+        const end = closing.at(-1);
+        const options = end ? [...privateTags, end] : privateTags;
+        const tag = options.find((t) => candidate.startsWith(t));
+        if (tag) {
+          prose(input.slice(start, i));
+          if (tag === end) closing.pop();
+          else closing.push("</" + tag.slice(1));
+          start = i + tag.length;
+        } else if (options.some((t) => t.startsWith(candidate))) {
+          prose(input.slice(start, i));
+          tagPrefix = input.slice(i);
+          return;
+        }
       }
+      prose(input.slice(start));
     },
     finish() {
+      prose(tagPrefix);
       if (!hidden && pending.trim() && !/^<\/?[|｜]/.test(pending))
         emit(pending);
     },
@@ -177,6 +212,11 @@ function publicTextStream(emit: (piece: string) => void) {
 
 export async function runHarnessAgentLoop(input: HarnessLoopInput) {
   const { adapter, executor, signal, capabilities, onEvent } = input;
+  const previews = new ToolSectionPreviews(
+    onEvent,
+    executor.canPreviewSection?.bind(executor),
+  );
+  signal.addEventListener("abort", previews.clear, { once: true });
   let guard = new LoopGuard();
   const timeline: HarnessTimelineItem[] = [];
   const budget = () => {
@@ -329,19 +369,26 @@ export async function runHarnessAgentLoop(input: HarnessLoopInput) {
         pending = "";
         lastThought = performance.now();
       };
-      let pendingReply = "";
+      let emittedText = false;
       const textStream = publicTextStream((delta) => {
-        if (input.holdTextForDelivery) pendingReply += delta;
-        else onEvent?.({ type: "text_delta", step, delta });
+        emittedText = true;
+        onEvent?.({ type: "text_delta", step, delta });
       });
+      const discardReply = () => {
+        if (emittedText)
+          onEvent?.({ type: "text_delta", step, delta: "", discardStep: true });
+      };
       let response: AdapterResponse;
+      let readingInput = true;
       try {
         signal.throwIfAborted();
         response = await adapter.stream(
           { messages: messages.slice(), tools: executor.listTools() },
           textStream.feed,
           signal,
-          undefined,
+          (index, call) => {
+            if (readingInput && !signal.aborted) previews.receive(index, call);
+          },
           {
             idleTimeoutMs: input.idleTimeoutMs ?? 45_000,
             onReasoningDelta(delta) {
@@ -354,7 +401,10 @@ export async function runHarnessAgentLoop(input: HarnessLoopInput) {
         );
         textStream.finish();
       } catch (error) {
+        readingInput = false;
+        previews.clear();
         signal.throwIfAborted();
+        discardReply();
         if (input.requestBudget?.denied)
           return result(
             "request_limit",
@@ -386,15 +436,18 @@ export async function runHarnessAgentLoop(input: HarnessLoopInput) {
         });
         return result("idle_timeout", "模型长时间未返回数据。" + progress());
       } finally {
+        readingInput = false;
         flushThought();
         if (thought) thought.status = "ok";
       }
       signal.throwIfAborted();
       if (!response.toolCalls?.length) {
+        previews.clear();
         const gate =
           input.evaluateCompletionGate?.(response) ??
           executor.evaluateCompletionGate?.();
         if (gate && !gate.allowStop) {
+          discardReply();
           const reminder =
             gate.reminderMessage ??
             "请继续完成所有画板并调用 finish_artboard。";
@@ -408,8 +461,6 @@ export async function runHarnessAgentLoop(input: HarnessLoopInput) {
           if (recover("尚有未完成的交付项")) continue;
           return result("step_budget", progress() + "\n" + reminder);
         }
-        if (pendingReply)
-          onEvent?.({ type: "text_delta", step, delta: pendingReply });
         const { reply, summary } = cleanReply(response.text);
         return result(
           "completed",
@@ -462,6 +513,8 @@ export async function runHarnessAgentLoop(input: HarnessLoopInput) {
             mutatedCanvas: false,
             result: { ok: false, error: reason },
           };
+        } finally {
+          previews.finish(call.id);
         }
         madeCanvasOrPlanProgress ||=
           outcome.mutatedCanvas ||
@@ -478,6 +531,10 @@ export async function runHarnessAgentLoop(input: HarnessLoopInput) {
           status: outcome.status,
           durationMs,
         });
+        if (!outcome.ok && emittedText) {
+          discardReply();
+          emittedText = false;
+        }
         if (outcome.mutatedCanvas) item.kind = "canvas";
         else if (call.name === "finish_artboard") item.kind = "qa";
         else if (call.name === "web_search" || call.name === "fetch_reference")
@@ -551,6 +608,7 @@ export async function runHarnessAgentLoop(input: HarnessLoopInput) {
         }
         if (next.steeringMessage) steering.push(next.steeringMessage);
       }
+      previews.clear();
       if (start === step) continue;
       const batchSummary = await input.afterToolBatch?.(step, signal);
       if (batchSummary) {
@@ -585,6 +643,8 @@ export async function runHarnessAgentLoop(input: HarnessLoopInput) {
         messages.push({ role: "user", text: steering.join("\n") });
     }
   } finally {
+    signal.removeEventListener("abort", previews.clear);
+    previews.clear();
     executor.finishRemainingArtboards?.(Math.min(step, maxSteps));
   }
 }

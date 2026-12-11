@@ -1,0 +1,68 @@
+{
+  "version": "0.26.0",
+  "protocol": "forma:",
+  "result": [
+    {
+      "theme": "light",
+      "viewport": {
+        "width": 1460,
+        "height": 960
+      },
+      "measurements": [
+        {
+          "phase": "intro",
+          "visibleBeforeRelease": true,
+          "observedMs": 28
+        },
+        {
+          "phase": "header",
+          "visibleBeforeRelease": true,
+          "observedMs": 61
+        },
+        {
+          "phase": "tea",
+          "visibleBeforeRelease": true,
+          "observedMs": 7
+        },
+        {
+          "phase": "outro",
+          "visibleBeforeRelease": true,
+          "observedMs": 29
+        }
+      ],
+      "undoRestoredEmptyBoard": true,
+      "inlineStreamAndAbort": true
+    },
+    {
+      "theme": "dark",
+      "viewport": {
+        "width": 1200,
+        "height": 600
+      },
+      "measurements": [
+        {
+          "phase": "intro",
+          "visibleBeforeRelease": true,
+          "observedMs": 28
+        },
+        {
+          "phase": "header",
+          "visibleBeforeRelease": true,
+          "observedMs": 67
+        },
+        {
+          "phase": "tea",
+          "visibleBeforeRelease": true,
+          "observedMs": 6
+        },
+        {
+          "phase": "outro",
+          "visibleBeforeRelease": true,
+          "observedMs": 28
+        }
+      ],
+      "undoRestoredEmptyBoard": true,
+      "inlineStreamAndAbort": true
+    }
+  ]
+}

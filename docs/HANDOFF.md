@@ -1,5 +1,7 @@
 # Forma 设计工具交接文档
 
+**0.26.0 · AI 实时绘制。** 对话和画布快捷栏显示公开文字增量。内置工具有分段参数时可在单次调用内预览，双页独立更新。托管 Codex CLI 的文字逐段显示，画面按整次工具调用落定。[前后对照与真实样本](evidence/2026-12-11/live-generation/REPORT.md) · [支持范围](specs/AGENT-LIVE-GENERATION.md)
+
 **0.25.0 · 多页设计交付。** 一次需求可自动接续到原型完成。内置引擎提供可选双页起稿。已验证真实茶室设计的四步原型、编辑保存重开及独立 React 工程。[验收与样本](evidence/2026-12-11/agent-delivery/REPORT.md) · [交互规格及后续边界](specs/AGENT-DESIGN-DELIVERY.md)。
 
 **0.24.1 · 多页设计中断续画。** 单选空白 iPhone 16 可以直接绘制四页。停滞或中断后可查看真实完成页数，一键续画或撤回本轮。明暗主题在 1200×600 分别验证 1/4 → 4/4 → 撤回至 1/4。[实拍与结果](evidence/2026-12-03/agent-progress/REPORT.md)

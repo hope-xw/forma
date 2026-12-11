@@ -1452,10 +1452,12 @@ export function createAgentRequestHandler(options: AgentHttpOptions = {}) {
           sseStarted = true;
           res.writeHead(200, {
             "Content-Type": "text/event-stream; charset=utf-8",
-            "Cache-Control": "no-cache, no-store",
+            "Cache-Control": "no-cache, no-store, no-transform",
             Connection: "keep-alive",
             "X-Accel-Buffering": "no",
           });
+          res.socket?.setNoDelay?.(true);
+          res.flushHeaders?.();
         }
         res.write(`event: ${event}\ndata: ${JSON.stringify(data)}\n\n`);
       };

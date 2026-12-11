@@ -333,6 +333,16 @@ test("streamed writes survive their own revisions, update one tool row, and stop
   assert.equal(live.liveText, "绘制中");
   assert.equal(live.busy, true);
   await act(async () => {
+    emit({ type: "text_delta", step: 2, delta: "已全部完成" });
+  });
+  assert.equal(ui.view().conversation.liveText, "绘制中\n\n已全部完成");
+  await act(async () => {
+    emit({ type: "text_delta", step: 2, delta: "", discardStep: true });
+    emit({ type: "text_delta", step: 3, delta: "继续绘制" });
+    emit({ type: "text_delta", step: 2, delta: "", discardStep: true });
+  });
+  assert.equal(ui.view().conversation.liveText, "绘制中\n\n继续绘制");
+  await act(async () => {
     ui.view().composer.cancelChat(true);
     stream.close();
   });

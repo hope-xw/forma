@@ -35,6 +35,7 @@ docs/initiatives/<YYYY-MM-DD>-<slug>/
 
 | 课题目录 | 状态 | 启动日期 | 核心目标 | 关联长期规格 |
 | --- | --- | --- | --- | --- |
+| [2026-12-11-live-generation](2026-12-11-live-generation/PRD.md) | 已实施并验收 | 2026-12-11 | 对话、区块参数、并行草稿与真实 CLI 增量 | [流式生成](../specs/AGENT-LIVE-GENERATION.md) |
 | [2026-12-11-agent-delivery](2026-12-11-agent-delivery/PRD.md) | 已实施并验收（0.25.0 首期，双页分工可选） | 2026-12-11 | 按设计交付结果续做、多 Agent 分工与画布反馈、开源技能和视觉质量盲评 | [Agent 生成引擎](../specs/AGENT-GENERATION-V2.md) |
 | [2026-12-03-agent-progress](2026-12-03-agent-progress/PRD.md) | v0.24.1 缺陷修复 | 2026-12-03 | 选中空画板时的多页预算、停滞检测与中断续画 | [Agent 生成引擎](../specs/AGENT-GENERATION-V2.md) |
 | [2026-12-02-design-agent-delivery-v2](2026-12-02-design-agent-delivery-v2/PRD.md) | 已实施并验收（v0.24.0） | 2026-12-02 | Forma Design Agent v2 交付级架构升级：Vercel AI SDK 内置引擎 + OpenDesign 范式本机 CLI（Claude Code / Codex / OpenCode / dsh）托管双轨 Harness、零孤儿折行全链路修复、多页 DesignTaskPlan 完工硬门禁、四层视觉资产路由（Iconify / Recraft SVG / Gemini Nano Banana & 通义万相 & 同厂商 Key 复用 / 严选图库）、可控联网搜索与 L1/L2 强制质检返工闭环 | [AGENT-GENERATION-V2.md](../specs/AGENT-GENERATION-V2.md) · [AGENT-PROVIDER-AND-CANVAS-CHAT.md](../specs/AGENT-PROVIDER-AND-CANVAS-CHAT.md) · [AGENT-TOOLS-AND-SKILLS.md](../specs/AGENT-TOOLS-AND-SKILLS.md) |

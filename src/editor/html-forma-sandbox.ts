@@ -180,6 +180,77 @@ export async function compileHtmlDraftInBrowser(
   return mergeHtmlArtboardResults(options.baseDocument, results);
 }
 
+function openLayoutSandbox(frame: HTMLIFrameElement) {
+  const doc = frame.contentDocument;
+  if (!doc) throw Error("无法创建 HTML 排版沙盒");
+  // Only this constant scaffold goes through the document parser. Draft
+  // CSS is assigned as text and HTML is confined to the artboard fragment.
+  doc.open();
+  doc.write(
+    `<!doctype html><html><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'none'; style-src 'unsafe-inline'; img-src data:; font-src data:; form-action 'none'; base-uri 'none'"></head><body></body></html>`,
+  );
+  doc.close();
+  return doc;
+}
+
+// The stream keeps a single isolated document per preview. The HTML received
+// so far may be incomplete. Parse it in an inert template before attaching it.
+export function createSectionPreviewRenderer(frame: HTMLIFrameElement) {
+  if (frame.getAttribute("sandbox") !== "allow-same-origin")
+    throw Error("预览沙盒未隔离");
+  const doc = openLayoutSandbox(frame);
+  doc.documentElement.style.setProperty("overflow", "hidden", "important");
+  const style = doc.createElement("style");
+  doc.head.appendChild(style);
+  const root = doc.createElement("div");
+  root.id = "forma-html-root";
+  root.inert = true;
+  doc.body.appendChild(root);
+  return (
+    html: string,
+    css: string | undefined,
+    width: number,
+    base: DesignDocument,
+  ) => {
+    const clean = sanitizeDesignHtml(html, css);
+    const template = doc.createElement("template");
+    template.innerHTML = clean.html;
+    // Do not resolve network media, start audio/video, move focus or expose
+    // navigable links. The iframe CSP also blocks all external requests.
+    for (const element of template.content.querySelectorAll("*")) {
+      for (const attr of Array.from(element.attributes)) {
+        const name = attr.localName.toLowerCase();
+        if (
+          name === "src" &&
+          element.localName === "img" &&
+          /^data:image\//i.test(attr.value)
+        )
+          continue;
+        if (name === "href" && attr.value.startsWith("#")) continue;
+        if (
+          /^(autofocus|autoplay|target|download|tabindex|contenteditable|href|src|poster|background|action|formaction)$/.test(
+            name,
+          )
+        )
+          element.removeAttributeNode(attr);
+      }
+    }
+    root.style.cssText =
+      "position:relative;display:flow-root;height:auto;min-height:1px;width:" +
+      dimension(width) +
+      "px";
+    style.textContent = utilities + "\n" + clean.css;
+    root.replaceChildren(template.content);
+    for (const img of root.querySelectorAll<HTMLImageElement>(
+      "img[data-forma-asset-id]",
+    )) {
+      const asset = base.images?.[img.getAttribute("data-forma-asset-id")!];
+      if (asset && /^data:image\//i.test(asset.data)) img.src = asset.data;
+    }
+    return sectionHeight(root);
+  };
+}
+
 async function compileBoard(
   draft: Omit<HtmlArtboardSpec, "height"> & { height: number | "auto" },
   images: HtmlDesignDraft["images"],
@@ -197,15 +268,7 @@ async function compileBoard(
   frame.style.cssText = `position:fixed;left:-200000px;top:0;width:${width}px;${heightCss};border:0;opacity:0;pointer-events:none`;
   document.body.appendChild(frame);
   try {
-    const doc = frame.contentDocument;
-    if (!doc) throw Error("无法创建 HTML 排版沙盒");
-    // Only this constant scaffold goes through the document parser. Draft
-    // CSS is assigned as text and HTML is confined to the artboard fragment.
-    doc.open();
-    doc.write(
-      `<!doctype html><html><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'none'; style-src 'unsafe-inline'; img-src data:; font-src data:; form-action 'none'; base-uri 'none'"></head><body></body></html>`,
-    );
-    doc.close();
+    const doc = openLayoutSandbox(frame);
     const style = doc.createElement("style");
     style.textContent = utilities + "\n" + clean.css;
     doc.head.appendChild(style);

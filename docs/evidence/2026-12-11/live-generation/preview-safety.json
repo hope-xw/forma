@@ -1,0 +1,95 @@
+{
+  "date": "2026-12-11",
+  "platform": "macOS arm64 · Chrome 158 / Playwright WebKit / Playwright Firefox",
+  "version": "0.25.0 后续开发工作区",
+  "scope": "独立挂载真实画布预览组件。两个画板，三个在途区块，共 2,004 个源节点，80% 缩放。直接注入未经过服务端过滤的 HTML，当前记录只覆盖本样本。",
+  "command": "npm run test:browser -- section-preview",
+  "browsers": "BROWSER_ENGINE=chromium | webkit | firefox",
+  "coordinates": "每行是视口中的 [x, y, 宽, 高]。首段由 95 增高至 180 个画布单位，第二段跟随，另一页保持原位。",
+  "adversarialInputs": [
+    "autofocus / onfocus / onerror / script",
+    "img src / iframe / SVG href / meta refresh",
+    "CSS @import / url() / image-set()"
+  ],
+  "timing": "30 个连续帧各更新一次同一 iframe 内的真实 DOM，计时包含同步 DOM 更新与强制布局，排除浏览器绘制、完整应用和模型等待。",
+  "results": {
+    "chromium": {
+      "before": [
+        [32, 117.6, 312, 76],
+        [32, 193.6, 312, 64],
+        [376, 117.6, 312, 177.6]
+      ],
+      "after": [
+        [32, 117.6, 312, 144],
+        [32, 261.6, 312, 64],
+        [376, 117.6, 312, 177.6]
+      ],
+      "safety": {
+        "unchanged": true,
+        "ranScript": false,
+        "hit": false,
+        "blockedElements": 0,
+        "isolated": true
+      },
+      "attemptedExternalRequests": 0,
+      "remainingAfterAbort": 0,
+      "timings": {
+        "updates": 30,
+        "p50Ms": 2,
+        "p95Ms": 2.8
+      }
+    },
+    "webkit": {
+      "before": [
+        [32, 117.6, 312, 76],
+        [32, 193.6, 312, 64],
+        [376, 117.6, 312, 177.6]
+      ],
+      "after": [
+        [32, 117.6, 312, 144],
+        [32, 261.6, 312, 64],
+        [376, 117.6, 312, 177.6]
+      ],
+      "safety": {
+        "unchanged": true,
+        "ranScript": false,
+        "hit": false,
+        "blockedElements": 0,
+        "isolated": true
+      },
+      "attemptedExternalRequests": 0,
+      "remainingAfterAbort": 0,
+      "timings": {
+        "updates": 30,
+        "p50Ms": 3,
+        "p95Ms": 3
+      }
+    },
+    "firefox": {
+      "before": [
+        [32, 117.6, 312, 76],
+        [32, 193.6, 312, 64],
+        [376, 117.6, 312, 177.6]
+      ],
+      "after": [
+        [32, 117.6, 312, 144],
+        [32, 261.6, 312, 64],
+        [376, 117.6, 312, 177.6]
+      ],
+      "safety": {
+        "unchanged": true,
+        "ranScript": false,
+        "hit": false,
+        "blockedElements": 0,
+        "isolated": true
+      },
+      "attemptedExternalRequests": 0,
+      "remainingAfterAbort": 0,
+      "timings": {
+        "updates": 30,
+        "p50Ms": 2,
+        "p95Ms": 3
+      }
+    }
+  }
+}

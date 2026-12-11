@@ -15,6 +15,8 @@ import { buildSpatialIndex } from "../domain/spatial-index";
 import { CanvasOverlayHud } from "./CanvasOverlayHud";
 import { CanvasMinimap } from "./CanvasMinimap";
 import { CanvasPinOverlay } from "./CanvasPinOverlay";
+import { CanvasSectionPreviews } from "./CanvasSectionPreviews";
+import type { SectionPreviewStore } from "./agent/section-preview-store";
 import { CanvasWorkingHud } from "./CanvasWorkingHud";
 import type { CanvasWorkingState } from "../agent/harness/types";
 import type { CanvasTouchPin } from "../application/canvas-pins";
@@ -172,6 +174,7 @@ interface Props {
   onUpdateComments?(comments: DesignComment[]): void;
   onOpenInlineAgent?(): void;
   aiPreviewNodeIds?: ReadonlySet<string>;
+  sectionPreviews?: SectionPreviewStore;
   agentWorkingState?: CanvasWorkingState | null;
   onCancelAgent?(): void;
   exploration?: {
@@ -408,6 +411,7 @@ export function Canvas({
   onUpdateComments,
   onOpenInlineAgent,
   aiPreviewNodeIds,
+  sectionPreviews,
   agentWorkingState,
   onCancelAgent,
   exploration,
@@ -2715,6 +2719,9 @@ export function Canvas({
               );
             })}
           </InlineTextContext.Provider>
+          {sectionPreviews && (
+            <CanvasSectionPreviews store={sectionPreviews} doc={e.doc} />
+          )}
         </div>
         <CanvasOverlayHud
           camera={camera}
@@ -3234,6 +3241,7 @@ export function Canvas({
           </div>
         )}
         <CanvasWorkingHud
+          sectionPreviews={sectionPreviews}
           workingState={agentWorkingState ?? null}
           document={e.doc}
           viewport={viewport}

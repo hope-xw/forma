@@ -19,6 +19,7 @@ const voidTag =
 // Only publish a prefix ending at a real block boundary. Quoted attributes and
 // comments can contain apparent closing tags. Close any surrounding layout.
 class HtmlBoundaries {
+  constructor(private readonly earlyBlocks = false) {}
   private cursor = 0;
   private stack: string[] = [];
   end = 0;
@@ -43,8 +44,13 @@ class HtmlBoundaries {
         if (this.stack.at(-1) !== name) continue;
         this.stack.pop();
         if (
-          blockTag.test(name) &&
-          this.stack.filter((n) => n !== "html" && n !== "body").length <= 1
+          (blockTag.test(name) &&
+            this.stack.filter((n) => n !== "html" && n !== "body").length <=
+              1) ||
+          (this.earlyBlocks &&
+            /^(?:section|header|nav|main|article|footer|div|aside|figure|h[1-6]|p|button|li|tr|ul|ol|span|a|label|strong|figcaption)$/i.test(
+              name,
+            ))
         ) {
           this.end = this.cursor;
           this.closing = this.stack
@@ -52,8 +58,11 @@ class HtmlBoundaries {
             .reverse()
             .join("");
         }
-      } else if (!voidTag.test(name) && !match[0].endsWith("/>"))
+      } else if (!voidTag.test(name) && !match[0].endsWith("/>")) {
+        if (this.earlyBlocks && this.stack.length >= 128)
+          throw Error("区块预览嵌套过深");
         this.stack.push(name);
+      }
     }
   }
 }
@@ -151,7 +160,37 @@ export class IncrementalDesignStreamParser {
   private fields: Record<string, unknown> = Object.create(null);
   private html = "";
   private htmlCursor = -1;
-  private boundaries = new HtmlBoundaries();
+  private boundaries: HtmlBoundaries;
+  constructor(private readonly sectionMode = false) {
+    this.boundaries = new HtmlBoundaries(sectionMode);
+  }
+  // Isolated tool inputs use the same incremental string decoder, tag boundaries and
+  // network-free sanitizer. Only closed scalar values can select a preview target.
+  feedSectionDelta(delta: string) {
+    if (
+      !this.sectionMode ||
+      this.invalid ||
+      this.raw.length + delta.length > 640000
+    ) {
+      this.invalid = true;
+      return;
+    }
+    this.raw += delta;
+    const snapshot = this.scan(true);
+    if (this.invalid) return;
+    const field = (key: string) =>
+      typeof this.fields[key] === "string" ? this.fields[key] : undefined;
+    return {
+      artboardId: field("artboardId"),
+      sectionName: field("sectionName") ?? field("name"),
+      replaceNodeId: field("replaceNodeId"),
+      css: previewCss(field("css") ?? ""),
+      html:
+        snapshot?.kind === "html-chunk"
+          ? snapshot.partialDraft?.html
+          : undefined,
+    };
+  }
   private emittedHtml = 0;
   private invalid = false;
 
@@ -209,7 +248,13 @@ export class IncrementalDesignStreamParser {
               } else if (this.htmlCursor >= 0) {
                 this.decodeHtml(i);
                 this.htmlCursor = -1;
-              } else if (["css", "name", "directionTitle"].includes(this.key)) {
+              } else if (
+                ["css", "name", "directionTitle"].includes(this.key) ||
+                (this.sectionMode &&
+                  ["artboardId", "sectionName", "replaceNodeId"].includes(
+                    this.key,
+                  ))
+              ) {
                 this.fields[this.key] = JSON.parse(
                   this.raw.slice(this.stringStart, i + 1),
                 );
@@ -285,14 +330,18 @@ export class IncrementalDesignStreamParser {
           this.scalarStart = i;
       }
       this.decodeHtml(this.raw.length);
+      if (this.sectionMode && this.html.length > 60000) {
+        this.invalid = true;
+        return null;
+      }
       if (
         !this.invalid &&
         !this.boards.length &&
-        this.html.length - this.emittedHtml >= 120
+        this.html.length - this.emittedHtml >= (this.sectionMode ? 1 : 120)
       ) {
         this.boundaries.scan(this.html);
         const { end, closing } = this.boundaries;
-        if (end - this.emittedHtml >= 120) {
+        if (end - this.emittedHtml >= (this.sectionMode ? 1 : 120)) {
           this.emittedHtml = end;
           const b = board(this.fields, this.html.slice(0, end) + closing);
           snapshot = {

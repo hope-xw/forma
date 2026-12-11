@@ -6,6 +6,10 @@ async (
   const http = await import("node:http");
   const fs = await import("node:fs/promises");
   const path = await import("node:path");
+  const draftHold =
+    process.env.FORMA_TEST_STREAM_DRAFT === "1"
+      ? Promise.withResolvers()
+      : undefined;
   const cancelDraft = delivery && process.env.FORMA_TEST_CANCEL_DRAFT === "1";
   const entry = new URL(page.url());
   const origin = entry.protocol === "forma:" ? "forma://app" : entry.origin;
@@ -116,14 +120,35 @@ async (
         const input = JSON.parse(messages.at(-1).content);
         activeWorkers++;
         peak = Math.max(peak, activeWorkers);
-        await new Promise((r) => setTimeout(r, cancelDraft ? 5000 : 1500));
-        activeWorkers--;
-        const txt = JSON.stringify({
+        let txt = JSON.stringify({
           sections: [
             { name: input.assigned.title, html: section(input.assigned.title) },
           ],
         });
         res.writeHead(200, { "Content-Type": "text/event-stream" });
+        if (draftHold) {
+          const split = txt.indexOf("</h1>") + 5;
+          assert.ok(split > 5);
+          res.write(
+            "data: " +
+              JSON.stringify({
+                choices: [
+                  {
+                    index: 0,
+                    delta: { content: txt.slice(0, split) },
+                    finish_reason: null,
+                  },
+                ],
+              }) +
+              "\n\n",
+          );
+          await draftHold.promise;
+          txt = txt.slice(split);
+        } else {
+          await new Promise((r) => setTimeout(r, cancelDraft ? 5000 : 1500));
+        }
+        activeWorkers--;
+        if (res.destroyed) return;
         return res.end(
           "data: " +
             JSON.stringify({
@@ -503,6 +528,34 @@ async (
               '[data-working-artboard-id][data-lane="2"] .canvas-working-bar',
             )
             .waitFor();
+          const partials = page.locator(
+            "iframe[data-section-preview-artboard]",
+          );
+          if (draftHold) {
+            await partials.nth(1).waitFor({ state: "attached" });
+            const names = new Set();
+            const ids = new Set();
+            for (const piece of await partials.all()) {
+              const name = await piece
+                .contentFrame()
+                .locator("#forma-html-root h1")
+                .innerText();
+              names.add(name);
+              ids.add(
+                await piece.getAttribute("data-section-preview-artboard"),
+              );
+              assert.equal(
+                await piece
+                  .contentFrame()
+                  .locator("#forma-html-root p")
+                  .count(),
+                0,
+              );
+            }
+            assert.deepEqual(names, new Set(["年货详情", "订单确认"]));
+            assert.equal(ids.size, 2);
+            console.log("both blocked worker previews mounted", names);
+          }
           await page.screenshot({
             path: path.join(evidenceDir, "parallel.png"),
           });
@@ -512,7 +565,23 @@ async (
             );
             await btn("停止年货详情的并行起稿").click();
             assert.equal((await response).status(), 200);
+            if (draftHold) {
+              await partials.nth(1).waitFor({ state: "detached" });
+              assert.equal(await partials.count(), 1);
+              assert.equal(
+                await partials
+                  .contentFrame()
+                  .locator("#forma-html-root h1")
+                  .innerText(),
+                "订单确认",
+              );
+              await page.screenshot({
+                path: path.join(evidenceDir, "one-remaining.png"),
+              });
+              console.log("only 订单确认 remains after cancellation");
+            }
           }
+          draftHold?.resolve();
         }
         await page
           .getByText("多页计划 4/4", { exact: true })
@@ -737,6 +806,7 @@ async (
       else
         await page.request.delete(origin + "/api/agent/profiles/" + profileId);
     }
+    draftHold?.resolve();
     provider.closeAllConnections();
     await new Promise((resolve) => provider.close(resolve));
   }

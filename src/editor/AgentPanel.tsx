@@ -1,4 +1,4 @@
-import { useEffect, useId, useRef } from "react";
+import { useEffect, useId, useLayoutEffect, useRef } from "react";
 import { createPortal } from "react-dom";
 import { useAnchoredPopover } from "./useAnchoredPopover";
 import { PageTaskControls } from "./agent/PageTaskControls";
@@ -37,6 +37,7 @@ import { compactModelLabel, mentionIdentity } from "./agent/agent-copy";
 import { EpisodeDrawer } from "./agent/EpisodeDrawer";
 import { ChatMessageItem, ProposalPreviewCard } from "./agent/ChatMessageItem";
 import { useAgentSession, type AgentPanelProps } from "./agent/useAgentSession";
+import { AssistantReply } from "./agent/AssistantReply";
 import { AgentTimeline } from "./agent/AgentTimeline";
 import { SessionSwitcher } from "./agent/SessionSwitcher";
 import "./agent-ui.css";
@@ -331,8 +332,31 @@ function IncompleteBar({
 }
 
 function Conversation(view: AgentSession["conversation"]) {
+  const scroll = useRef<HTMLDivElement>(null);
+  const follow = useRef(true);
+  const lastMessage = view.messages.at(-1);
+  useLayoutEffect(() => {
+    if (lastMessage?.role === "user") follow.current = true;
+  }, [lastMessage?.id, lastMessage?.role]);
+  useLayoutEffect(() => {
+    const el = scroll.current;
+    if (el && follow.current) el.scrollTop = el.scrollHeight;
+  }, [
+    view.liveText,
+    view.liveThoughtText,
+    view.liveTimeline,
+    view.messages,
+    view.preview,
+    view.busy,
+  ]);
   return (
-    <div className="agent-workspace-scroll">
+    <div
+      className="agent-workspace-scroll"
+      ref={scroll}
+      onScroll={({ currentTarget: el }) => {
+        follow.current = el.scrollHeight - el.scrollTop - el.clientHeight <= 32;
+      }}
+    >
       {view.isEmptyConversation ? (
         <div className="agent-welcome">
           <div className="agent-welcome-hero">
@@ -432,18 +456,32 @@ function Conversation(view: AgentSession["conversation"]) {
             <ChatMessageItem key={msg.id} {...view.messageProps(msg)} />
           ))}
 
-          {view.busy && (
-            <AgentTimeline
-              busy
-              thoughtText={view.liveThoughtText}
-              items={view.liveTimeline}
-              elapsedSec={view.elapsedSec}
-              onFocusNode={view.onFocusNode}
-            />
-          )}
+          {view.busy &&
+            (!view.liveText ||
+              !!view.liveThoughtText ||
+              view.liveTimeline.length > 0) && (
+              <AgentTimeline
+                busy
+                statusText={view.liveStatus}
+                thoughtText={view.liveThoughtText}
+                items={view.liveTimeline}
+                elapsedSec={view.elapsedSec}
+                onFocusNode={view.onFocusNode}
+              />
+            )}
           {view.busy && view.liveText && (
-            <div className="agent-msg agent-msg-assistant">
-              <div className="agent-msg-text">{view.liveText}</div>
+            <div
+              className="agent-msg agent-msg-assistant"
+              data-agent-live-reply
+              aria-busy="true"
+            >
+              <div className="agent-msg-head">
+                <span className="agent-msg-role">Forma AI</span>
+                <span>正在生成</span>
+              </div>
+              <div className="agent-msg-text">
+                <AssistantReply text={view.liveText} />
+              </div>
             </div>
           )}
 
@@ -506,8 +544,6 @@ function Conversation(view: AgentSession["conversation"]) {
               </span>
             </div>
           )}
-
-          <div ref={view.threadEndRef} />
         </div>
       )}
 

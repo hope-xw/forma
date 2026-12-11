@@ -211,6 +211,15 @@ export interface HarnessBridgeSubmission {
 
 /** Unified SSE event union emitted by POST /api/agent/chat when harnessMode is enabled. */
 export type HarnessStreamEvent =
+  | {
+      type: "section_preview";
+      replaceNodeId?: string;
+      id: string;
+      artboardId: string;
+      html: string;
+      css?: string;
+      sectionName?: string;
+    }
   | { type: "warning"; message: string }
   | { type: "plan_updated"; plan: DesignTaskPlan }
   | {
@@ -247,6 +256,7 @@ export type HarnessStreamEvent =
     }
   | {
       type: "text_delta";
+      discardStep?: boolean;
       step: number;
       delta: string;
     }

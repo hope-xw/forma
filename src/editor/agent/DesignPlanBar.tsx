@@ -33,7 +33,8 @@ export function DesignPlanBar({
   return (
     <details className="harness-plan" open>
       <summary>
-        多页计划 {completed}/{plan.screens.length}
+        {plan.screens.length === 1 ? "页面进度" : "多页计划"} {completed}/
+        {plan.screens.length}
       </summary>
       <div>
         {plan.screens.map((screen) => {

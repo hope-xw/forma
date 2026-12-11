@@ -182,10 +182,17 @@ test("SDK streams visible prose and reasoning separately and replays native call
     { messages, tools: [tool] },
     (d) => (text += d),
     signal,
-    (_i, c) => calls.push(c.name),
+    (i, c) => {
+      assert.equal(i, 0);
+      assert.equal(c.name, "draw");
+      calls.push(c.arguments);
+    },
     { onReasoningDelta: (d) => (thought += d) },
   );
-  assert.deepEqual([text, thought, calls], ["绘制。", "构图", ["draw"]]);
+  assert.deepEqual(
+    [text, thought, calls],
+    ["绘制。", "构图", ['{"html":"标题",', '{"html":"标题","width":390}']],
+  );
   assert.equal(first.toolCalls?.length, 1);
   const result = await adapter.stream(
     {

@@ -1,0 +1,282 @@
+{
+  "version": "codex-cli 0.171.0",
+  "elapsed": 12975,
+  "calls": 1,
+  "methodCounts": {
+    "rpc": 3,
+    "remoteControl/status/changed": 1,
+    "account/updated": 1,
+    "thread/started": 1,
+    "mcpServer/startupStatus/updated": 4,
+    "thread/status/changed": 2,
+    "turn/started": 1,
+    "item/started": 4,
+    "item/completed": 4,
+    "item/agentMessage/delta": 48,
+    "thread/tokenUsage/updated": 3,
+    "account/rateLimits/updated": 3,
+    "turn/completed": 1
+  },
+  "mcp": [
+    {
+      "method": "item/started",
+      "ms": 11144,
+      "argumentBytes": 350
+    },
+    {
+      "method": "item/completed",
+      "ms": 11148,
+      "argumentBytes": 350
+    }
+  ],
+  "timeline": [
+    {
+      "type": "text_delta",
+      "ms": 5392,
+      "size": 1
+    },
+    {
+      "type": "text_delta",
+      "ms": 5394,
+      "size": 1
+    },
+    {
+      "type": "text_delta",
+      "ms": 5394,
+      "size": 1
+    },
+    {
+      "type": "text_delta",
+      "ms": 5394,
+      "size": 6
+    },
+    {
+      "type": "text_delta",
+      "ms": 5394,
+      "size": 2
+    },
+    {
+      "type": "text_delta",
+      "ms": 5395,
+      "size": 8
+    },
+    {
+      "type": "text_delta",
+      "ms": 5395,
+      "size": 7
+    },
+    {
+      "type": "text_delta",
+      "ms": 5395,
+      "size": 1
+    },
+    {
+      "type": "text_delta",
+      "ms": 5395,
+      "size": 2
+    },
+    {
+      "type": "text_delta",
+      "ms": 5601,
+      "size": 2
+    },
+    {
+      "type": "text_delta",
+      "ms": 5601,
+      "size": 1
+    },
+    {
+      "type": "text_delta",
+      "ms": 5601,
+      "size": 2
+    },
+    {
+      "type": "text_delta",
+      "ms": 5605,
+      "size": 2
+    },
+    {
+      "type": "text_delta",
+      "ms": 5605,
+      "size": 1
+    },
+    {
+      "type": "text_delta",
+      "ms": 5605,
+      "size": 1
+    },
+    {
+      "type": "text_delta",
+      "ms": 5605,
+      "size": 1
+    },
+    {
+      "type": "text_delta",
+      "ms": 5605,
+      "size": 2
+    },
+    {
+      "type": "text_delta",
+      "ms": 5605,
+      "size": 1
+    },
+    {
+      "type": "text_delta",
+      "ms": 5983,
+      "size": 1
+    },
+    {
+      "type": "text_delta",
+      "ms": 5983,
+      "size": 1
+    },
+    {
+      "type": "tool_start",
+      "ms": 11147
+    },
+    {
+      "type": "tool_result",
+      "ms": 11147
+    },
+    {
+      "type": "text_delta",
+      "ms": 12154,
+      "size": 1
+    },
+    {
+      "type": "text_delta",
+      "ms": 12154,
+      "size": 1
+    },
+    {
+      "type": "text_delta",
+      "ms": 12154,
+      "size": 2
+    },
+    {
+      "type": "text_delta",
+      "ms": 12421,
+      "size": 1
+    },
+    {
+      "type": "text_delta",
+      "ms": 12421,
+      "size": 1
+    },
+    {
+      "type": "text_delta",
+      "ms": 12421,
+      "size": 1
+    },
+    {
+      "type": "text_delta",
+      "ms": 12423,
+      "size": 1
+    },
+    {
+      "type": "text_delta",
+      "ms": 12426,
+      "size": 1
+    },
+    {
+      "type": "text_delta",
+      "ms": 12426,
+      "size": 2
+    },
+    {
+      "type": "text_delta",
+      "ms": 12426,
+      "size": 1
+    },
+    {
+      "type": "text_delta",
+      "ms": 12426,
+      "size": 1
+    },
+    {
+      "type": "text_delta",
+      "ms": 12426,
+      "size": 2
+    },
+    {
+      "type": "text_delta",
+      "ms": 12426,
+      "size": 2
+    },
+    {
+      "type": "text_delta",
+      "ms": 12426,
+      "size": 1
+    },
+    {
+      "type": "text_delta",
+      "ms": 12802,
+      "size": 1
+    },
+    {
+      "type": "text_delta",
+      "ms": 12802,
+      "size": 1
+    },
+    {
+      "type": "text_delta",
+      "ms": 12802,
+      "size": 1
+    },
+    {
+      "type": "text_delta",
+      "ms": 12802,
+      "size": 2
+    },
+    {
+      "type": "text_delta",
+      "ms": 12802,
+      "size": 1
+    },
+    {
+      "type": "text_delta",
+      "ms": 12802,
+      "size": 1
+    },
+    {
+      "type": "text_delta",
+      "ms": 12802,
+      "size": 2
+    },
+    {
+      "type": "text_delta",
+      "ms": 12802,
+      "size": 1
+    },
+    {
+      "type": "text_delta",
+      "ms": 12806,
+      "size": 1
+    },
+    {
+      "type": "text_delta",
+      "ms": 12806,
+      "size": 1
+    },
+    {
+      "type": "text_delta",
+      "ms": 12806,
+      "size": 2
+    },
+    {
+      "type": "text_delta",
+      "ms": 12806,
+      "size": 2
+    },
+    {
+      "type": "text_delta",
+      "ms": 12806,
+      "size": 1
+    },
+    {
+      "type": "text_delta",
+      "ms": 12806,
+      "size": 1
+    }
+  ]
+}

@@ -62,19 +62,31 @@ function jsonOrText(value: string): unknown {
 class DsmlDecoder {
   private tail = "";
   private wrapped = false;
-  private call?: { name: string; args: Map<string, unknown> };
+  private call?: { id: string; name: string; args: Map<string, unknown> };
   private parameter?: { name: string; literal: boolean; value: string };
   readonly calls: RecoveredCall[] = [];
 
-  feed(chunk: string, final = false) {
+  feed(
+    chunk: string,
+    final = false,
+    emit?: (part: LanguageModelV4StreamPart) => void,
+  ) {
+    // Forward only argument bytes for preview. The de-duplicated tool-call below
+    // remains the sole executable result, even on mixed native/DSML gateways.
+    const addInput = (delta: string) => {
+      if (delta && this.call?.name === "append_html_section")
+        emit?.({ type: "tool-input-delta", id: this.call.id, delta });
+    };
     const source = this.tail + chunk;
     const marker =
       /<(\/?)[|｜]+DSML[|｜]+\s*((?:function_)?calls|invoke|parameter)\b([^>]*)>/gi;
     let text = "",
       offset = 0;
     const append = (data: string) => {
-      if (this.parameter) this.parameter.value += data;
-      else if (!this.call && !this.wrapped) text += data;
+      if (this.parameter) {
+        this.parameter.value += data;
+        if (this.parameter.literal) addInput(JSON.stringify(data).slice(1, -1));
+      } else if (!this.call && !this.wrapped) text += data;
     };
     for (const tag of source.matchAll(marker)) {
       append(source.slice(offset, tag.index));
@@ -87,19 +99,36 @@ class DsmlDecoder {
           this.wrapped = !closing;
           break;
         case "invoke":
-          if (closing && this.call && !this.parameter)
+          if (closing && this.call && !this.parameter) {
+            addInput("}");
+            if (this.call.name === "append_html_section")
+              emit?.({ type: "tool-input-end", id: this.call.id });
             this.calls.push({
-              toolCallId: crypto.randomUUID(),
+              toolCallId: this.call.id,
               toolName: this.call.name,
               input: JSON.stringify(Object.fromEntries(this.call.args)),
             });
-          this.call = !closing && name ? { name, args: new Map() } : undefined;
+          }
+          this.call =
+            !closing && name
+              ? { id: crypto.randomUUID(), name, args: new Map() }
+              : undefined;
+          if (this.call?.name === "append_html_section") {
+            emit?.({
+              type: "tool-input-start",
+              id: this.call.id,
+              toolName: this.call.name,
+            });
+            addInput("{");
+          }
           this.parameter = undefined;
           break;
         case "parameter":
           if (closing && this.parameter) {
             const { name, literal, value } = this.parameter;
-            this.call?.args.set(name, literal ? value : jsonOrText(value));
+            const decoded = literal ? value : jsonOrText(value);
+            this.call?.args.set(name, decoded);
+            addInput(literal ? '"' : JSON.stringify(decoded));
           }
           this.parameter =
             !closing && name && this.call
@@ -109,6 +138,14 @@ class DsmlDecoder {
                   value: "",
                 }
               : undefined;
+          if (this.parameter && this.call) {
+            addInput(
+              (this.call.args.size ? "," : "") +
+                JSON.stringify(this.parameter.name) +
+                ":" +
+                (this.parameter.literal ? '"' : ""),
+            );
+          }
           break;
       }
     }
@@ -188,7 +225,20 @@ export function createDsmlRecoveryMiddleware(): LanguageModelV4Middleware {
           >({
             transform(part, controller) {
               if (part.type === "text-delta") {
-                const delta = decoder.feed(part.delta);
+                // A single DSML wire chunk may contain an entire invocation. Keep its
+                // adjacent parameter slices together so it cannot fake several frames.
+                const inputs: LanguageModelV4StreamPart[] = [];
+                const delta = decoder.feed(part.delta, false, (piece) => {
+                  const previous = inputs.at(-1);
+                  if (
+                    previous?.type === "tool-input-delta" &&
+                    piece.type === "tool-input-delta" &&
+                    previous.id === piece.id
+                  )
+                    previous.delta += piece.delta;
+                  else inputs.push(piece);
+                });
+                for (const input of inputs) controller.enqueue(input);
                 if (delta) controller.enqueue({ ...part, delta });
                 return;
               }
@@ -636,7 +686,12 @@ export function createAiSdkAdapter(
             : model,
           onError() {},
         });
-        let index = 0;
+        // The SDK's tool-call arrives after JSON validation. Its input parts carry
+        // the bytes while the provider is still generating, interleaved by call ID.
+        const inputs = new Map<
+          string,
+          { index: number; name: string; arguments: string }
+        >();
         for await (const part of result.fullStream) {
           if (part.type === "error") throw part.error;
           if (part.type === "abort") {
@@ -646,12 +701,40 @@ export function createAiSdkAdapter(
           if (part.type === "reasoning-delta")
             options?.onReasoningDelta?.(part.text);
           if (part.type === "text-delta") onDelta(part.text);
-          if (part.type === "tool-call")
-            onToolDelta?.(index++, {
-              id: part.toolCallId,
+          if (!onToolDelta) continue;
+          if (part.type === "tool-input-start") {
+            inputs.set(part.id, {
+              index: inputs.size,
               name: part.toolName,
-              arguments: JSON.stringify(part.input),
+              arguments: "",
             });
+          } else if (part.type === "tool-input-delta") {
+            const call = inputs.get(part.id);
+            if (call && part.delta) {
+              call.arguments += part.delta;
+              onToolDelta(call.index, {
+                id: part.id,
+                name: call.name,
+                arguments: call.arguments,
+              });
+            }
+          } else if (part.type === "tool-call") {
+            const call = inputs.get(part.toolCallId);
+            if (!call?.arguments) {
+              const entry = call ?? {
+                index: inputs.size,
+                name: part.toolName,
+                arguments: "",
+              };
+              entry.arguments = JSON.stringify(part.input);
+              inputs.set(part.toolCallId, entry);
+              onToolDelta(entry.index, {
+                id: part.toolCallId,
+                name: part.toolName,
+                arguments: entry.arguments,
+              });
+            }
+          }
         }
         return fromStep(req, await result.finalStep);
       } catch (error) {

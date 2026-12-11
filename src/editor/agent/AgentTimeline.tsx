@@ -14,6 +14,7 @@ import type { HarnessTimelineItem } from "../../agent/harness/types";
 
 export interface AgentTimelineProps {
   busy: boolean;
+  statusText?: string;
   thoughtText: string;
   items: HarnessTimelineItem[];
   compactionNote?: string;
@@ -41,6 +42,7 @@ const statusLabels = {
 export function AgentTimeline({
   busy,
   thoughtText,
+  statusText,
   items,
   compactionNote,
   elapsedSec = 0,
@@ -62,7 +64,7 @@ export function AgentTimeline({
       {busy && !thoughtText && !items.length && (
         <div role="status" className="harness-step">
           <Loader2 size={13} className="agent-spin" />
-          正在连接设计 Agent… <small>{elapsedSec}s</small>
+          {statusText || "正在连接设计 Agent…"} <small>{elapsedSec}s</small>
         </div>
       )}
       {items.length > 0 && (

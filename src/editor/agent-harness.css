@@ -494,4 +494,27 @@
     cursor: pointer;
     font-size: 12px;
   }
+
+  [data-agent-live-reply] .agent-msg-text {
+    overflow-wrap: anywhere;
+  }
+
+  [data-agent-live-reply] .agent-msg-text::after {
+    content: "";
+    display: inline-block;
+    width: 2px;
+    height: 1em;
+    margin-inline-start: 3px;
+    vertical-align: -0.14em;
+    background: var(--figma-blue);
+  }
+
+  .canvas-agent-progress > span {
+    min-width: 0;
+    overflow-wrap: anywhere;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+    overflow: hidden;
+  }
 }

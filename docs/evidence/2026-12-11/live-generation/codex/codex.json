@@ -1,0 +1,143 @@
+{
+  "elapsedMs": 70503,
+  "model": "cli:codex",
+  "reason": "completed",
+  "textDeltas": 132,
+  "events": [
+    {
+      "ms": 5173,
+      "visibleCharacters": 2,
+      "layerCount": 1
+    },
+    {
+      "ms": 5177,
+      "visibleCharacters": 5,
+      "layerCount": 1
+    },
+    {
+      "ms": 5323,
+      "visibleCharacters": 9,
+      "layerCount": 1
+    },
+    {
+      "ms": 5519,
+      "visibleCharacters": 12,
+      "layerCount": 1
+    },
+    {
+      "ms": 5528,
+      "visibleCharacters": 13,
+      "layerCount": 1
+    },
+    {
+      "ms": 5618,
+      "visibleCharacters": 16,
+      "layerCount": 1
+    },
+    {
+      "ms": 5623,
+      "visibleCharacters": 18,
+      "layerCount": 1
+    },
+    {
+      "ms": 5871,
+      "visibleCharacters": 28,
+      "layerCount": 1
+    },
+    {
+      "ms": 5875,
+      "visibleCharacters": 33,
+      "layerCount": 1
+    },
+    {
+      "ms": 6246,
+      "visibleCharacters": 43,
+      "layerCount": 1
+    },
+    {
+      "ms": 6250,
+      "visibleCharacters": 53,
+      "layerCount": 1
+    },
+    {
+      "ms": 6618,
+      "visibleCharacters": 54,
+      "layerCount": 1
+    },
+    {
+      "ms": 34070,
+      "visibleCharacters": 54,
+      "layerCount": 8
+    },
+    {
+      "ms": 55111,
+      "visibleCharacters": 54,
+      "layerCount": 31
+    },
+    {
+      "ms": 68080,
+      "visibleCharacters": 68,
+      "layerCount": 31
+    },
+    {
+      "ms": 68475,
+      "visibleCharacters": 84,
+      "layerCount": 31
+    },
+    {
+      "ms": 68488,
+      "visibleCharacters": 89,
+      "layerCount": 31
+    },
+    {
+      "ms": 68820,
+      "visibleCharacters": 90,
+      "layerCount": 31
+    },
+    {
+      "ms": 68831,
+      "visibleCharacters": 103,
+      "layerCount": 31
+    },
+    {
+      "ms": 68995,
+      "visibleCharacters": 110,
+      "layerCount": 31
+    },
+    {
+      "ms": 69005,
+      "visibleCharacters": 114,
+      "layerCount": 31
+    },
+    {
+      "ms": 69303,
+      "visibleCharacters": 115,
+      "layerCount": 31
+    },
+    {
+      "ms": 69315,
+      "visibleCharacters": 124,
+      "layerCount": 31
+    },
+    {
+      "ms": 69697,
+      "visibleCharacters": 134,
+      "layerCount": 31
+    },
+    {
+      "ms": 69708,
+      "visibleCharacters": 147,
+      "layerCount": 31
+    },
+    {
+      "ms": 69845,
+      "visibleCharacters": 159,
+      "layerCount": 31
+    },
+    {
+      "ms": 70120,
+      "visibleCharacters": 169,
+      "layerCount": 31
+    }
+  ]
+}

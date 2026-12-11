@@ -407,6 +407,17 @@ export const releaseUpdates: ReleaseUpdate[] = [
       "按计划逐条检查按钮跳转，并标明哪些页面还没有视觉复核。",
     ],
   },
+  {
+    version: "0.26.0",
+    date: "2026-12-11",
+    title: "边生成，边看设计",
+    summary:
+      "AI 回复随生成显示。支持分段输出的模型可以先在画板上展示已画好的部分。",
+    highlights: [
+      "两页同时起稿时能分别查看进展，中途停止会清走未写入的预览。",
+      "托管 Codex CLI 可以逐段显示回复，画面随每次绘制更新。",
+    ],
+  },
 ];
 
 export function publishedReleaseNotes(updates: readonly ReleaseUpdate[]) {

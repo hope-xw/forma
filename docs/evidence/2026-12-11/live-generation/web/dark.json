@@ -1,0 +1,31 @@
+{
+  "theme": "dark",
+  "viewport": {
+    "width": 1200,
+    "height": 600
+  },
+  "measurements": [
+    {
+      "phase": "intro",
+      "visibleBeforeRelease": true,
+      "observedMs": 27
+    },
+    {
+      "phase": "header",
+      "visibleBeforeRelease": true,
+      "observedMs": 55
+    },
+    {
+      "phase": "tea",
+      "visibleBeforeRelease": true,
+      "observedMs": 4
+    },
+    {
+      "phase": "outro",
+      "visibleBeforeRelease": true,
+      "observedMs": 31
+    }
+  ],
+  "undoRestoredEmptyBoard": true,
+  "inlineStreamAndAbort": true
+}

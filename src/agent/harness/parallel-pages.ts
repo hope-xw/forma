@@ -1,3 +1,4 @@
+import { PageSectionPreviews } from "./section-preview";
 import { designCraftInstructions } from "../qa/design-craft";
 import { z } from "zod";
 import { extractJsonPayload, type UnifiedModelAdapter } from "../adapters";
@@ -231,6 +232,9 @@ export class ParallelPages {
           phase: "preparing",
         };
         const attempt = this.openAttempt?.(task.taskId, signal);
+        const previews = new PageSectionPreviews(artboardId, this.emit);
+        const draftSignal = attempt?.signal ?? signal;
+        draftSignal.addEventListener("abort", previews.clear, { once: true });
         this.tasks.set(screen.key, task);
         this.publish();
         try {
@@ -241,7 +245,7 @@ export class ParallelPages {
                 {
                   role: "system",
                   text:
-                    "[FORMA_PAGE_DRAFT] You are a designer drafting ONLY the assigned page. Return JSON {sections:[{name,html,css?}]}. Compose editable, well-named native sections using static semantic HTML and CSS, guided by the project's actual tokens and reference page. Compose a cohesive screen at its assigned size. Explain the user's concrete content through relevant visual details. Reuse the provided assets as <img src=\"forma-asset:ID\">. Use plain named buttons for planned actions; the coordinator wires them. No scripts, links, component attributes, data-attributes other than data-forma-name, external URLs, forms, IDs, new images or navigation. Quote all attributes. Return no prose or tool calls." +
+                    "[FORMA_PAGE_DRAFT] You are a designer drafting ONLY the assigned page. Return JSON {sections:[{name,css?,html}]}. Emit name and any CSS before HTML, and close each meaningful block as you write it for live preview. Compose editable, well-named native sections using static semantic HTML and CSS, guided by the project's actual tokens and reference page. Compose a cohesive screen at its assigned size. Explain the user's concrete content through relevant visual details. Reuse the provided assets as <img src=\"forma-asset:ID\">. Use plain named buttons for planned actions; the coordinator wires them. No scripts, links, component attributes, data-attributes other than data-forma-name, external URLs, forms, IDs, new images or navigation. Quote all attributes. Return no prose or tool calls." +
                     "\n" +
                     designCraftInstructions,
                 },
@@ -261,8 +265,8 @@ export class ParallelPages {
                 },
               ],
             },
-            () => {},
-            attempt?.signal ?? signal,
+            previews.receive,
+            draftSignal,
             undefined,
             { idleTimeoutMs: idleTimeoutMs ?? 45000 },
           );
@@ -286,7 +290,7 @@ export class ParallelPages {
               throw Error("画板已修改，保留现状。");
             task.phase = "applying";
             this.publish();
-            for (const section of draft.sections) {
+            for (const [index, section] of draft.sections.entries()) {
               signal.throwIfAborted();
               const result = await executor.executeTool(
                 {
@@ -302,6 +306,7 @@ export class ParallelPages {
                 step,
                 signal,
               );
+              previews.finish(index);
               if (!result.ok) throw Error(result.summary);
             }
             receipts.push(
@@ -327,6 +332,8 @@ export class ParallelPages {
               "。保留已写入区块，由主任务继续。",
           );
         } finally {
+          draftSignal.removeEventListener("abort", previews.clear);
+          previews.clear();
           attempt?.close();
           this.tasks.delete(screen.key);
           this.publish();

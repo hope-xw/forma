@@ -1,0 +1,19 @@
+@layer panels {
+  .canvas-section-previews {
+    position: absolute;
+    transform-origin: 0 0;
+    overflow: hidden;
+    isolation: isolate;
+    contain: strict;
+    pointer-events: none;
+    user-select: none;
+  }
+  .canvas-section-previews > iframe {
+    position: absolute;
+    display: block;
+    border: 0;
+    background: transparent;
+    pointer-events: none;
+    user-select: none;
+  }
+}

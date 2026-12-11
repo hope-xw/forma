@@ -20,6 +20,13 @@ import { createInterface } from "node:readline";
 import type { Readable, Writable } from "node:stream";
 import { setTimeout as delay } from "node:timers/promises";
 import { stripVTControlCharacters } from "node:util";
+import {
+  CodexStdioUnavailable,
+  codexStdioArgs,
+  codexStdioSession,
+  supportsCodexStream,
+} from "./managed-codex-stream";
+import { managedTextStream, safeCliText } from "./managed-text-stream";
 import type { HarnessStreamEvent } from "../src/agent/harness/types";
 import type {
   HarnessMcpExecutor,
@@ -321,6 +328,7 @@ async function invocation(
             "--output-format",
             "stream-json",
             "--verbose",
+            "--include-partial-messages",
             "--mcp-config",
             file,
             "--strict-mcp-config",
@@ -570,6 +578,7 @@ interface RunOptions {
   signal: AbortSignal;
   timeoutMs?: number;
   onEvent: (event: HarnessStreamEvent) => void;
+  codexTransport?: "app-server" | "exec";
   spawnImpl?: (
     command: string,
     args: string[],
@@ -624,8 +633,20 @@ async function readCli(
   token: string,
   signal: AbortSignal,
   receive: (event: ManagedCliParsedEvent) => void,
+  stdio?: ReturnType<typeof codexStdioSession>,
 ) {
-  const lines = createInterface({ input: proc.stdout, crlfDelay: Infinity });
+  const safe = safeCliText(token, receive);
+  let legacyAnswerComplete = false;
+  const parse = managedTextStream(
+    cliId,
+    (line) => parseManagedCliNdjsonLine(cliId, line),
+    (complete) => {
+      legacyAnswerComplete = complete;
+    },
+  );
+  const lines = plainOutput
+    ? undefined
+    : createInterface({ input: proc.stdout, crlfDelay: Infinity });
   const redact = (text: string) => text.replaceAll(token, "[redacted]");
   let stderr = "",
     cliError = "";
@@ -644,6 +665,19 @@ async function readCli(
   function finish() {
     const failed =
       proc.signalCode || (proc.exitCode !== null && proc.exitCode !== 0);
+    if (
+      stdio &&
+      !stdio.dispatched &&
+      !signal.aborted &&
+      /(?:unrecognized|unknown|unsupported|invalid) (?:subcommand|option|argument)|unexpected argument/i.test(
+        stderr,
+      )
+    ) {
+      reject(new CodexStdioUnavailable("Codex 不支持本版 app-server 启动参数"));
+      return;
+    }
+    if (stdio && !stdio.done && !signal.aborted && !cliError)
+      cliError = "Codex 流式会话提前结束，未确认本轮完成";
     if (cliError || failed) {
       reject(
         new Error(
@@ -668,24 +702,35 @@ async function readCli(
   proc.stderr.once("error", reject);
   proc.once("exit", finishSoon);
   proc.once("close", finish);
-  let firstLine = true;
-  lines.on("line", (line: string) => {
+  // DSH headless emits unframed UTF-8. Forward each write without waiting
+  // for a newline, holding only the possible final line terminator.
+  let boundary = "";
+  function plainChunk(chunk: string) {
+    if (signal.aborted) return;
+    const value = (boundary + chunk).replaceAll("\r\n", "\n");
+    boundary = value.match(/[\n\r]$/)?.[0] ?? "";
+    const text = value.slice(0, value.length - boundary.length);
+    try {
+      if (text) safe.push({ kind: "text_delta", text });
+    } catch (error) {
+      reject(error instanceof Error ? error : new Error(String(error)));
+    }
+  }
+  if (plainOutput) proc.stdout.setEncoding("utf8").on("data", plainChunk);
+  lines?.on("line", (line: string) => {
     if (signal.aborted) return;
     try {
-      if (plainOutput) {
-        receive({
-          kind: "text_delta",
-          text: (firstLine ? "" : "\n") + redact(line),
-        });
-        firstLine = false;
-        return;
-      }
-      for (const event of parseManagedCliNdjsonLine(cliId, redact(line))) {
-        receive(event);
+      const clean = redact(line);
+      const parsed = stdio
+        ? stdio.parse(record(JSON.parse(clean)))
+        : parse(clean);
+      for (const event of parsed) {
+        safe.push(event);
         if (event.kind === "error") cliError = event.message;
         if (event.kind === "done") {
           cliError = "";
-          finishSoon();
+          if (stdio) resolve();
+          else finishSoon();
         }
       }
     } catch (error) {
@@ -695,10 +740,14 @@ async function readCli(
   if (signal.aborted) resolve();
   else signal.addEventListener("abort", resolve, { once: true });
   try {
+    if (!signal.aborted) stdio?.start();
     await promise;
+    if (!signal.aborted) safe.flush();
+    return legacyAnswerComplete;
   } finally {
     clearTimeout(grace);
-    lines.close();
+    lines?.close();
+    if (plainOutput) proc.stdout.off("data", plainChunk);
     signal.removeEventListener("abort", resolve);
     proc.stderr.off("data", diagnostic);
     proc.off("exit", finishSoon);
@@ -709,6 +758,18 @@ async function readCli(
 export async function runManagedCliHarness(
   options: RunOptions,
 ): Promise<RunResult> {
+  try {
+    return await runCliAttempt(options);
+  } catch (error) {
+    // Retry only protocol incompatibilities detected before turn/start. The
+    // first attempt has already killed the child and revoked its bearer.
+    if (!(error instanceof CodexStdioUnavailable) || options.cliId !== "codex")
+      throw error;
+    return runCliAttempt({ ...options, codexTransport: "exec" });
+  }
+}
+
+async function runCliAttempt(options: RunOptions): Promise<RunResult> {
   const { cliId, signal, onEvent } = options;
   let reply = "",
     summary = "",
@@ -751,11 +812,17 @@ export async function runManagedCliHarness(
         if (runSignal.aborted) return;
         activity();
         step = Math.max(step, event.step);
+        const executor = options.executor;
+        const label =
+          "labelForTool" in executor &&
+          typeof executor.labelForTool === "function"
+            ? str(record(executor.labelForTool(event.name, "")).label)
+            : "";
         const tool = {
           step: event.step,
           callId: event.callId,
           name: event.name,
-          label: event.name,
+          label: label || event.name,
         };
         if (event.phase === "start") {
           observedMcpCalls.set(
@@ -792,8 +859,28 @@ export async function runManagedCliHarness(
       token,
     );
     if (signal.aborted) return result("aborted");
+    const cwd = await realpath(tempDir);
+    if (signal.aborted) return result("aborted");
+    const appServer =
+      cliId === "codex" &&
+      (options.codexTransport
+        ? options.codexTransport === "app-server"
+        : supportsCodexStream(version));
+    const args = appServer
+      ? codexStdioArgs(cmd.args, options.webSearchEnabled)
+      : cmd.args;
+    if (cliId === "codex" && options.codexTransport === "exec") {
+      args.splice(
+        1,
+        0,
+        "--ephemeral",
+        "-c",
+        'approval_policy="never"',
+        ...(!options.webSearchEnabled ? ["-c", 'web_search="disabled"'] : []),
+      );
+    }
     const spawnCli = options.spawnImpl ?? spawn;
-    const proc = spawnCli(cmd.command, cmd.args, {
+    const proc = spawnCli(cmd.command, args, {
       cwd: tempDir,
       env: {
         ...cliEnvironment(process.env),
@@ -810,6 +897,44 @@ export async function runManagedCliHarness(
       timedOut = true;
       run.abort();
     }, options.timeoutMs ?? 180_000);
+    function announce(label: string) {
+      const executor = options.executor;
+      if (
+        runSignal.aborted ||
+        !("getActiveArtboardIds" in executor) ||
+        typeof executor.getActiveArtboardIds !== "function"
+      )
+        return;
+      onEvent({
+        type: "working_state",
+        state: {
+          runId: options.runId,
+          activeArtboardIds: executor.getActiveArtboardIds(),
+          completedSections:
+            "completedSections" in executor &&
+            typeof executor.completedSections === "number"
+              ? executor.completedSections
+              : 0,
+          currentLabel: label,
+        },
+      });
+    }
+    proc.once("spawn", () => announce("已启动 " + cliInfo[cliId].name));
+    const stdio = appServer
+      ? codexStdioSession({
+          cwd,
+          prompt: cmd.stdin,
+          model: options.model,
+          send: (row) => {
+            if (!runSignal.aborted)
+              proc.stdin.write(JSON.stringify(row) + "\n");
+          },
+          ready: () => {
+            activity();
+            announce("Codex 已接收本轮设计需求");
+          },
+        })
+      : undefined;
     const reading = readCli(
       proc,
       cliId,
@@ -881,12 +1006,15 @@ export async function runManagedCliHarness(
           }
         }
       },
+      stdio,
     );
-    proc.stdin.end(cmd.stdin);
-    await reading;
+    if (!stdio) proc.stdin.end(cmd.stdin);
+    const committedLegacyAnswer = await reading;
     reply = finalReply ?? reply;
     if (timedOut) return result("idle_timeout");
     if (signal.aborted) return result("aborted");
+    if (cliId === "codex" && !receivedDone && !committedLegacyAnswer)
+      throw new Error("Codex 已退出，未确认本轮完成");
     if (!reply && !summary && !step && !receivedDone)
       throw new Error("CLI 已退出，未返回可用的运行事件");
     return result("completed");

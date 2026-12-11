@@ -267,7 +267,6 @@ export async function runHarnessDesignChat(
       },
       checkpoint: bridge ? () => deliveryCheckpoint(executor) : undefined,
       requestBudget,
-      holdTextForDelivery: !!(requiredPageCount || ctx.resumeDesignPlan),
       afterToolBatch: parallel
         ? (step, signal) =>
             parallel.run(executor, step, signal, options.idleTimeoutMs)

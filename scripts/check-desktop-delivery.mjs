@@ -42,7 +42,9 @@ for (const theme of ["light", "dark"]) {
       throw Error("Expected packaged Forma");
     const filename = path.join(
       root,
-      "scripts/check-agent-incomplete.browser.js",
+      process.argv.includes("--stream")
+        ? "scripts/check-agent-live-stream.browser.js"
+        : "scripts/check-agent-incomplete.browser.js",
     );
     const run = runInThisContext(await readFile(filename, "utf8"), {
       filename,

@@ -71,20 +71,24 @@ for (const cancelOne of [false, true])
         complete: async () => {
           throw Error("unused");
         },
-        stream: async (req) => {
+        stream: async (req, onDelta) => {
           const assigned = z
             .object({ assigned: z.object({ key: z.string() }) })
             .parse(JSON.parse(req.messages.at(-1)!.text)).assigned.key;
           assert.match(req.messages[0].text, /FORMA_PAGE_DRAFT/);
           started.push(assigned);
+          const text = block(
+            "<section><p>" + assigned + "</p></section>",
+            assigned,
+          );
+          const split = text.indexOf("</section>");
+          onDelta(text.slice(0, split));
           await new Promise<void>((resolve) => {
             releases.set(assigned, resolve);
             if (releases.size === 2) bothReady();
           });
-          return {
-            structuredModeUsed: "prompt_json",
-            text: block("<section><p>" + assigned + "</p></section>", assigned),
-          };
+          onDelta(text.slice(split));
+          return { structuredModeUsed: "prompt_json", text };
         },
       };
       const events: HarnessStreamEvent[] = [];
@@ -145,12 +149,41 @@ for (const cancelOne of [false, true])
             e.state.tasks.every((t) => t.phase === "preparing"),
         ),
       );
-      if (cancelOne) assert.ok(controls.cancel("s1"));
+      const previews = () => events.filter((e) => e.type === "section_preview");
+      const early = previews();
+      assert.equal(early.length, 2);
+      assert.equal(new Set(early.map((e) => e.id)).size, 2);
+      for (const page of executor.planManager.plan!.screens.slice(1)) {
+        assert.equal(page.sectionsBuilt, 0);
+        assert.ok(
+          early
+            .find((e) => e.artboardId === page.artboardId)
+            ?.html.includes(page.key),
+        );
+      }
+      if (cancelOne) {
+        assert.ok(controls.cancel("s1"));
+        assert.deepEqual(
+          previews()
+            .filter((e) => !e.html)
+            .map((e) => e.id),
+          [early[0].id],
+        );
+      }
       releases.get("s2")!();
       await new Promise<void>((r) => setImmediate(r));
       releases.get("s1")!();
       const result = await run;
       assert.match(result!, /已写入 1 个区块/);
+      assert.deepEqual(
+        previews()
+          .filter((e) => !e.html)
+          .map((e) => e.id)
+          .sort(),
+        early.map((e) => e.id).sort(),
+      );
+      if (cancelOne)
+        assert.equal(previews().filter((e) => e.id === early[0].id).length, 2);
       const pages = executor.planManager.plan!.screens;
       for (const s of pages.slice(1)) {
         assert.equal(s.status, "in_progress");
