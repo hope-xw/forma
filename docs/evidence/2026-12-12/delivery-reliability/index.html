@@ -44,12 +44,12 @@ section{padding:36px 0 44px}section+section{border-top:1px solid var(--rule)}h2{
 <div><h3>从“待付款”改成“已付款”</h3><p>这是为复测生成的示例。在工程中修改订单状态，回写后仍是嵌套组件的文字覆盖。保存再打开，分别直达、跨页进入、返回，检查两套主题下的布局与交互。</p>
 <div class="links"><a id="native" class="action" href="samples/orders-light.forma" download>下载设计稿</a><a class="action" id="source" href="samples/orders-light-react.zip" download>下载 React 工程</a><a id="wide" href="samples/orders-light-1440.png">查看宽屏</a></div><p><small>每个引擎 30 组 · 375 / 390 / 768 / 1024 / 1440 px</small></p>
 <div class="links"><a href="mixed.json">Chrome</a><a href="mixed-webkit.json">WebKit</a><a href="mixed-firefox.json">Firefox</a></div></div></div></section>
-<section><header><h2>扩大试用前还需要验证</h2></header><div class="steps">
+<section><header><h2>扩大试用前还需要验证</h2><a href="../../../initiatives/2026-12-12-delivery-reliability/PILOT.md">查看试用题目与记录单</a></header><div class="steps">
 <div><h3>移动真机</h3><p>在 iOS Safari 和 Android Chrome 复测触摸、滚动、返回及输入。桌面引擎测试没有覆盖硬件差异。</p></div>
 <div><h3>真实模型</h3><p>用 5 对同题比较串行与双页生成，邀请 3 名独立评审，记录可编辑时间、错误、成本及返工。</p></div>
 <div><h3>团队改版</h3><p>3 组设计与开发搭档做 6 道二轮改版任务，记录是否重建、冲突、用时和复用意愿。</p></div>
 </div></section></main>
-<footer><a href="../desktop-0.27.0.json">安装包与签名</a><a href="desktop.json">Mac 操作</a><a href="summary.json">测试汇总</a><a href="../../../initiatives/2026-12-12-delivery-reliability/TASKS.md">任务记录</a><p>这里记录 0.27.0 的指定样本。模型采用受控响应。像素核对以单通道差大于 16 为超差，详见各项原始记录。</p></footer>
+<footer><a href="publication.json">公开下载校验</a><a href="../desktop-0.27.0.json">安装包与签名</a><a href="desktop.json">Mac 操作</a><a href="summary.json">测试汇总</a><a href="../../../initiatives/2026-12-12-delivery-reliability/TASKS.md">任务记录</a><p>这里记录 0.27.0 的指定样本。模型采用受控响应。像素核对以单通道差大于 16 为超差，详见各项原始记录。</p></footer>
 <script>
 function tabs(id,change){const buttons=[...document.querySelectorAll('#'+id+' button')];buttons.forEach((button,index)=>button.addEventListener('click',()=>{buttons.forEach(b=>b.setAttribute('aria-pressed',String(b===button)));change(index)}))}
 tabs('filters',i=>document.querySelectorAll('.row').forEach(row=>{row.hidden=!!i&&!row.classList.contains('p'+(i-1))}))

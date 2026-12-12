@@ -1,0 +1,321 @@
+{
+  "version": "0.27.0",
+  "enginesInOrder": [
+    "webkit",
+    "firefox",
+    "chromium"
+  ],
+  "checks": {
+    "webkit": {
+      "dev-readonly": {
+        "before": {
+          "devVisible": true,
+          "rectangles": 1,
+          "layerRows": 1,
+          "left": "543px",
+          "selected": true
+        },
+        "afterNudge": {
+          "devVisible": true,
+          "rectangles": 1,
+          "layerRows": 1,
+          "left": "543px",
+          "selected": true
+        },
+        "afterBackspace": {
+          "devVisible": true,
+          "rectangles": 1,
+          "layerRows": 1,
+          "left": "543px",
+          "selected": true
+        },
+        "edited": {
+          "devVisible": false,
+          "rectangles": 1,
+          "layerRows": 1,
+          "left": "544px",
+          "selected": true
+        },
+        "restored": {
+          "devVisible": false,
+          "rectangles": 1,
+          "layerRows": 1,
+          "left": "543px",
+          "selected": true
+        }
+      },
+      "token-apply": {
+        "variable": "mobile-color-accent",
+        "light": "#246bfd",
+        "dark": "#77a3ff",
+        "literal": true,
+        "undo": true,
+        "reloaded": true,
+        "padding": "4px 12px 2px 32px",
+        "measured": [
+          "32px",
+          "24px"
+        ],
+        "tsxCompiled": true
+      },
+      "agent-scope": {
+        "selected": [
+          "mkt-nav-link-0",
+          "mkt-nav-link-1"
+        ],
+        "wire": [
+          {
+            "selection": null,
+            "selectionCount": 2,
+            "selectionIds": [
+              "mkt-nav-link-0",
+              "mkt-nav-link-1"
+            ]
+          }
+        ],
+        "calls": 2,
+        "before": {
+          "revision": 0,
+          "texts": {
+            "mkt-brand-name": "Aura Studio",
+            "mkt-nav-link-0": "核心能力",
+            "mkt-nav-link-1": "设计系统"
+          }
+        },
+        "after": {
+          "revision": 0,
+          "texts": {
+            "mkt-brand-name": "Aura Studio",
+            "mkt-nav-link-0": "核心能力",
+            "mkt-nav-link-1": "设计系统"
+          }
+        },
+        "trace": [
+          {
+            "mutate": true,
+            "toolFeedback": []
+          },
+          {
+            "mutate": true,
+            "toolFeedback": [
+              "{\"ok\":false,\"error\":\"Agent 修改超出当前选区\"}"
+            ]
+          }
+        ],
+        "context": "我\n只把已选的两个导航文字改为大写，不要修改其他图层。\nForma AI\n2 次生成请求\n已结束测试。\n生成过程 · 1 步操作\n极速 · 选区局部调整 · deepseek-flash"
+      }
+    },
+    "firefox": {
+      "dev-readonly": {
+        "before": {
+          "devVisible": true,
+          "rectangles": 1,
+          "layerRows": 1,
+          "left": "543px",
+          "selected": true
+        },
+        "afterNudge": {
+          "devVisible": true,
+          "rectangles": 1,
+          "layerRows": 1,
+          "left": "543px",
+          "selected": true
+        },
+        "afterBackspace": {
+          "devVisible": true,
+          "rectangles": 1,
+          "layerRows": 1,
+          "left": "543px",
+          "selected": true
+        },
+        "edited": {
+          "devVisible": false,
+          "rectangles": 1,
+          "layerRows": 1,
+          "left": "544px",
+          "selected": true
+        },
+        "restored": {
+          "devVisible": false,
+          "rectangles": 1,
+          "layerRows": 1,
+          "left": "543px",
+          "selected": true
+        }
+      },
+      "token-apply": {
+        "variable": "mobile-color-accent",
+        "light": "#246bfd",
+        "dark": "#77a3ff",
+        "literal": true,
+        "undo": true,
+        "reloaded": true,
+        "padding": "4px 12px 2px 32px",
+        "measured": [
+          "32px",
+          "24px"
+        ],
+        "tsxCompiled": true
+      },
+      "agent-scope": {
+        "selected": [
+          "mkt-nav-link-0",
+          "mkt-nav-link-1"
+        ],
+        "wire": [
+          {
+            "selection": null,
+            "selectionCount": 2,
+            "selectionIds": [
+              "mkt-nav-link-0",
+              "mkt-nav-link-1"
+            ]
+          }
+        ],
+        "calls": 2,
+        "before": {
+          "revision": 0,
+          "texts": {
+            "mkt-brand-name": "Aura Studio",
+            "mkt-nav-link-0": "核心能力",
+            "mkt-nav-link-1": "设计系统"
+          }
+        },
+        "after": {
+          "revision": 0,
+          "texts": {
+            "mkt-brand-name": "Aura Studio",
+            "mkt-nav-link-0": "核心能力",
+            "mkt-nav-link-1": "设计系统"
+          }
+        },
+        "trace": [
+          {
+            "mutate": true,
+            "toolFeedback": []
+          },
+          {
+            "mutate": true,
+            "toolFeedback": [
+              "{\"ok\":false,\"error\":\"Agent 修改超出当前选区\"}"
+            ]
+          }
+        ],
+        "context": "我\n只把已选的两个导航文字改为大写，不要修改其他图层。\nForma AI\n2 次生成请求\n已结束测试。\n生成过程 · 1 步操作\n极速 · 选区局部调整 · deepseek-flash"
+      }
+    },
+    "chromium": {
+      "dev-readonly": {
+        "before": {
+          "devVisible": true,
+          "rectangles": 1,
+          "layerRows": 1,
+          "left": "543px",
+          "selected": true
+        },
+        "afterNudge": {
+          "devVisible": true,
+          "rectangles": 1,
+          "layerRows": 1,
+          "left": "543px",
+          "selected": true
+        },
+        "afterBackspace": {
+          "devVisible": true,
+          "rectangles": 1,
+          "layerRows": 1,
+          "left": "543px",
+          "selected": true
+        },
+        "edited": {
+          "devVisible": false,
+          "rectangles": 1,
+          "layerRows": 1,
+          "left": "544px",
+          "selected": true
+        },
+        "restored": {
+          "devVisible": false,
+          "rectangles": 1,
+          "layerRows": 1,
+          "left": "543px",
+          "selected": true
+        }
+      },
+      "token-apply": {
+        "variable": "mobile-color-accent",
+        "light": "#246bfd",
+        "dark": "#77a3ff",
+        "literal": true,
+        "undo": true,
+        "reloaded": true,
+        "padding": "4px 12px 2px 32px",
+        "measured": [
+          "32px",
+          "24px"
+        ],
+        "tsxCompiled": true
+      },
+      "agent-scope": {
+        "selected": [
+          "mkt-nav-link-0",
+          "mkt-nav-link-1"
+        ],
+        "wire": [
+          {
+            "selection": null,
+            "selectionCount": 2,
+            "selectionIds": [
+              "mkt-nav-link-0",
+              "mkt-nav-link-1"
+            ]
+          }
+        ],
+        "calls": 2,
+        "before": {
+          "revision": 0,
+          "texts": {
+            "mkt-brand-name": "Aura Studio",
+            "mkt-nav-link-0": "核心能力",
+            "mkt-nav-link-1": "设计系统"
+          }
+        },
+        "after": {
+          "revision": 0,
+          "texts": {
+            "mkt-brand-name": "Aura Studio",
+            "mkt-nav-link-0": "核心能力",
+            "mkt-nav-link-1": "设计系统"
+          }
+        },
+        "trace": [
+          {
+            "mutate": true,
+            "toolFeedback": []
+          },
+          {
+            "mutate": true,
+            "toolFeedback": [
+              "{\"ok\":false,\"error\":\"Agent 修改超出当前选区\"}"
+            ]
+          }
+        ],
+        "context": "我\n只把已选的两个导航文字改为大写，不要修改其他图层。\nForma AI\n2 次生成请求\n已结束测试。\n生成过程 · 1 步操作\n极速 · 选区局部调整 · deepseek-flash"
+      }
+    }
+  },
+  "additionalOrder": [
+    "agent-wave-ab",
+    "agent-harness",
+    "agent-live-stream",
+    "agent-delivery",
+    "agent-reload",
+    "agent-scope"
+  ],
+  "emptyProfileAtEnd": true,
+  "exportRechecks": [
+    "agent-wave-ab",
+    "agent-harness",
+    "agent-delivery"
+  ]
+}

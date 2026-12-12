@@ -659,12 +659,21 @@ async (launcherPage) => {
 
     return metrics;
   } finally {
-    if (savedProfileId) {
-      await fetch(`${appOrigin}/api/agent/profiles/${savedProfileId}`, {
-        method: "DELETE",
-      }).catch(() => {});
+    // Delete the temporary profile from the editor origin, including on failure.
+    try {
+      if (savedProfileId) {
+        const deleted = await page.evaluate(
+          (id) =>
+            fetch("/api/agent/profiles/" + encodeURIComponent(id), {
+              method: "DELETE",
+            }).then((response) => response.status),
+          savedProfileId,
+        );
+        assert.equal(deleted, 200, "Could not remove the QA model profile");
+      }
+    } finally {
+      await new Promise((resolve) => mockServer.close(resolve));
+      await retinaCtx.close();
     }
-    await new Promise((resolve) => mockServer.close(resolve));
-    await retinaCtx.close();
   }
 };

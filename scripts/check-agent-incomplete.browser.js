@@ -794,20 +794,22 @@ async (
     );
     return results;
   } finally {
-    if (profileId) {
-      if (entry.protocol === "forma:")
-        await page.evaluate(
+    // Delete the temporary profile from the editor origin, including on failure.
+    try {
+      if (profileId) {
+        const deleted = await page.evaluate(
           (id) =>
             fetch("/api/agent/profiles/" + encodeURIComponent(id), {
               method: "DELETE",
-            }).then((r) => r.status),
+            }).then((response) => response.status),
           profileId,
         );
-      else
-        await page.request.delete(origin + "/api/agent/profiles/" + profileId);
+        assert.equal(deleted, 200, "Could not remove the QA model profile");
+      }
+    } finally {
+      draftHold?.resolve();
+      provider.closeAllConnections();
+      await new Promise((resolve) => provider.close(resolve));
     }
-    draftHold?.resolve();
-    provider.closeAllConnections();
-    await new Promise((resolve) => provider.close(resolve));
   }
 };
