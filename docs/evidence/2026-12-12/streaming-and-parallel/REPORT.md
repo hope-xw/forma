@@ -32,6 +32,12 @@
 - 串行 15 次报告输入 / 输出 207551 / 10038 tokens。双路 15 次中 14 次报告 193721 / 9040，缺超时请求用量。没有独立账单，不推算节省金额。正式对照前曾因常见列表标签和普通按钮属性被拒绝，保留[前测失败](trial/before.json)。正式记录单列，未将调试请求纳入 30 次。
 - [匿名样稿及可编辑原件](trial/samples/index.html) · [统计](trial/summary.json) · [含编号、用量和失败的明细](trial/results.json)。[浏览器](trial/readback.json)加载 10 份共 40 个画板，含 1 个失败空板。[离线副本](trial/reopen.json)分别改字并编码重开，29 个已生成子页都保留了文字。为 9 份完整稿补接按钮后，在原型运行时各走通四步。没有让模型补画失败页。未做独立设计师盲评、真实返工计时或五题端到端计时。
 
+### 样稿里还存在哪些问题
+
+[独立离线盲评页](trial/blind.html)自带十份稿件，每次打开随机排序且不显示执行方式。点开四屏、下载原稿，在 Forma 试改后按已有五项标准打分，导出 JSON。未验证的项可以留空。只将该单页给评审，避免先看到明细。[页面自测](trial/blind-qa.json)在 390 和 1440 宽度各检查 40 个画面、十份原稿下载字节以及评分暂存与导出，未保存模拟评分。尚无独立评审结果。
+
+[逐页结构复核](trial/structure.json)发现，29 个已完成子页都用了指定按钮色 `#155c44`。其中 18 页的文字和按钮最下缘仍在高 844 px 的画板上半部分。需求刻意限定为简短文案、单个区块、无图片和图标，留白不直接算缺陷，也无法用这一题型评价图像选择。串行表单 `d90d9fdd` 在联系方式页显示示例手机号，预览又写「未提供」。布局和按钮检查没能发现这处矛盾。后续需让各页共享确认过的字段、核对预览与输入值，再用带真实素材的完整任务评估风格与返工。
+
 ## 实际从空白需求到工程
 
 [三路现场](tea/parallel.png) · [四屏设计稿](tea/teahouse.forma) · [界面导出的工程](tea/teahouse-react.zip) · [0.28.0 复验](tea/verified/verification.json)
@@ -70,3 +76,8 @@ node --import tsx scripts/check-agent-worker-benchmark.ts
 - [检查清单及逐份 ZIP 摘要](summary.json)记录 0.28.0 生产预览全部 72 个默认浏览器场景和 42 份导出工程。各工程均在独立目录安装、构建和运行。单元与集成 1897 通过、0 失败、2 跳过。跳过项为需显式启用的本机 Codex 测试和 Node 中的 IndexedDB 测试，独立的浏览器实测单列。
 - [桌面安装包验收](../desktop-0.28.0.json)包含只读挂载、macOS arm64 本地签名校验、ZIP 与 DMG 内容一致性、打开 Figma 文件和版本面板。首次超时，未定位到唯一原因。使用发布流程的 `--resume` 从冻结源码重跑测试、构建、挂载和原稿打开，全部通过。采用 ad hoc 签名，未公证。
 - [桌面流式检查](stream/desktop-stream.json)浅深主题均观察到 15 档长度。两次首帧 21 ms，补齐分别为 233、232 ms。[桌面四页交付](stream/desktop-delivery.json)记录受控响应下的串行、双路和三路、分支停止、文件下载和撤销。复跑时把挂载后应用的可执行文件绝对路径作为 `node scripts/check-desktop-delivery.mjs` 第一个参数，另加 `--stream` 检查呈现。
+- [WebKit 和 Firefox 补测](cross-browser.json)使用 Playwright 1.65.1 分别执行 `agent-live-stream` 和 `agent-delivery` 两项。两种主题中，WebKit 各观察到 15 档，Firefox 各观察到 17 档。两个引擎均验证串行、双路和三路，以及独立停止和整轮撤回。仅 Chrome 跑过上方全套用例。
+
+## 公开下载复核
+
+[GitHub Release](https://github.com/hope-xw/forma/releases/tag/v0.28.0) · [下载与本地保留记录](publication.json)。源码标签对应 `8ac10c7`。发布流程核对了 0.27.0 和 0.28.0 共 8 个附件。额外对 0.28.0 四个公开文件进行匿名分段下载，全部字节和 SHA-256 与本地验收记录相符。本地安装包保留 0.28.0。

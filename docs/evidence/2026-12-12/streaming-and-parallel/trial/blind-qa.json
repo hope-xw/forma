@@ -1,0 +1,22 @@
+{
+  "browser": "158.0.8127.108",
+  "mode": "Automated offline functionality test. No participant responses retained.",
+  "checks": [
+    {
+      "width": 1440,
+      "samples": 10,
+      "previewImages": 40,
+      "downloadBytesMatched": 10,
+      "scoreRoundTrip": true,
+      "errors": []
+    },
+    {
+      "width": 390,
+      "samples": 10,
+      "previewImages": 40,
+      "downloadBytesMatched": 10,
+      "scoreRoundTrip": true,
+      "errors": []
+    }
+  ]
+}

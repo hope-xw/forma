@@ -6,6 +6,8 @@
 
 macOS arm64，Chrome 158。单包 17 字旧版直接显示全句，新版在浅深色观察到 15、16 档。受控四页分工实测 2、3 路，独立停止和整轮撤回通过。五题交替串行与双路，各 15 个真实 Codex 子请求，15 页和 14 页合格，商品页超时。只测起稿及布局检查。茶饮任务另做两次三路端到端，开发版导出的第二份原稿在 0.28.0 重开并与独立工程点击核对。大型 Figma 227 个源切换目标均核对，抽测提交和开关。订单改版 30 组最大几何差 0 CSS px，保留两个手写业务文件。
 
+[补测 WebKit 与 Firefox](evidence/2026-12-12/streaming-and-parallel/cross-browser.json)各通过连续显示与分工交付两项。[公开下载](evidence/2026-12-12/streaming-and-parallel/publication.json)对四份当前版本文件逐字节核对。
+
 ## 2026-12-12 · 0.27.0 原稿保护与再次交付
 
 [验收报告与运行证据](evidence/2026-12-12/delivery-reliability/REPORT.md) · [下载两套订单稿及工程](evidence/2026-12-12/delivery-reliability/index.html#sample) · [只读 DMG 及附件摘要](evidence/2026-12-12/desktop-0.27.0.json)

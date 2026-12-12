@@ -1,0 +1,51 @@
+{
+  "verifiedAt": "2026-12-12T08:40:26+00:00",
+  "publishedAt": "2026-12-12T08:36:11Z",
+  "tag": "v0.28.0",
+  "tagCommit": "8ac10c7997a64db3463d366e8768042a779ad8cb",
+  "release": "https://github.com/hope-xw/forma/releases/tag/v0.28.0",
+  "publicDownload": "Downloaded all four assets anonymously in byte ranges. Each byte and SHA-256 matched the desktop receipt.",
+  "files": [
+    {
+      "name": "Forma-0.28.0-arm64.dmg",
+      "bytes": 126633811,
+      "sha256": "fd0065ea01d906fa8146807aafd1f6e8ca3c6c7356b762932800f85f53c255a4"
+    },
+    {
+      "name": "Forma-0.28.0-arm64.zip",
+      "bytes": 122151938,
+      "sha256": "107046ff1cd1a87f49890374124c3a27031bed8b6cbf43a8ac70173fc278839a"
+    },
+    {
+      "name": "Forma-0.28.0-arm64.dmg.blockmap",
+      "bytes": 132699,
+      "sha256": "b4565007439af3e72aab0273b77ea14e9c4f6d1514378d94d2821fc998c82d71"
+    },
+    {
+      "name": "Forma-0.28.0-arm64.zip.blockmap",
+      "bytes": 129338,
+      "sha256": "0e871e2ffc05f0a8e4e51ac2dcdf5e51b961d6ea93a812c2f0ae47a81961ca5d"
+    }
+  ],
+  "retention": {
+    "latest": "v0.28.0",
+    "versions": [
+      "0.27.0",
+      "0.28.0"
+    ],
+    "verifiedAssets": 8,
+    "removed": [
+      "Forma-0.27.0-arm64.dmg",
+      "Forma-0.27.0-arm64.dmg.blockmap",
+      "Forma-0.27.0-arm64.zip",
+      "Forma-0.27.0-arm64.zip.blockmap"
+    ],
+    "removedBytes": 249022119,
+    "retained": [
+      "Forma-0.28.0-arm64.dmg",
+      "Forma-0.28.0-arm64.dmg.blockmap",
+      "Forma-0.28.0-arm64.zip",
+      "Forma-0.28.0-arm64.zip.blockmap"
+    ]
+  }
+}
