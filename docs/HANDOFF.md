@@ -1,6 +1,6 @@
 # Forma 设计工具交接文档
 
-**2026-12-12 · 0.29.0 多页同时起稿。** [实测与复跑](evidence/2026-12-12/observed-workflows/SUMMARY.md) · [入口与上限](specs/AGENT-DESIGN-DELIVERY.md) · [实施与进度](initiatives/2026-12-12-observed-workflows/TASKS.md)
+**2026-12-12 · 0.29.0 多页同时起稿。** [GitHub 正式版](https://github.com/hope-xw/forma/releases/tag/v0.29.0) · [公开下载核验](evidence/2026-12-12/observed-workflows/publication.json) · [实测与复跑](evidence/2026-12-12/observed-workflows/SUMMARY.md) · [入口与上限](specs/AGENT-DESIGN-DELIVERY.md) · [实施与进度](initiatives/2026-12-12-observed-workflows/TASKS.md)
 
 设计助手内置或托管 Codex，显式开启「多 Agent」。新空白文件、额度满足且并行上限覆盖整批时，计划后可同步起稿 2 至 4 屏，默认首次开启为 3。按屏取消，文档仍依序写入。文字与工作页使用实际收到的增量。托管主任务的 MCP 参数仍整包到达。首批 11 稿加实机和复测 3 稿，共 43 屏分别核对原稿与工程，详见[验收记录](EDITOR-ACCEPTANCE.md)。五题双路次页合计用时减少 34.54%，没有真实账单、外部盲评与团队人时。SDS 同一份 18,360 层原稿有 122 条兼容提示，逐项结构核对和具体画面抽查分开记录。后文的 0.28.0 及更早数据仅代表当时版本。
 
