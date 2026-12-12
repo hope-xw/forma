@@ -1,6 +1,6 @@
 # Forma 多模型配置、能力识别与画布对话设计规格
 
-- **最近更新日期**：2026-12-11
+- **最近更新日期**：2026-12-12
 - **状态**：已实施并验收（v2.4：Design Agent Harness 实时流式架构、Direct-to-Canvas 单步撤销、透明时间轴与施工 HUD、多会话持久化与自动压缩；单测 + HTTP/Bridge 集成测试 + 生产构建 + 真实浏览器端到端验收）
 - **关联源码**：
   - Design Agent Harness：[src/agent/harness/](../../src/agent/harness/index.ts)、[agent-bridge.ts](../../server/agent-bridge.ts)、[agent-turn-history.ts](../../src/application/agent-turn-history.ts)、[agent-session-store.ts](../../src/infrastructure/agent-session-store.ts)
@@ -10,6 +10,12 @@
   - 编辑器界面：[ModelConfigModal.tsx](../../src/editor/ModelConfigModal.tsx)（`08.03`）、[SkillsModal.tsx](../../src/editor/SkillsModal.tsx)、[IntegrationsModal.tsx](../../src/editor/IntegrationsModal.tsx)、[CanvasAgentBar.tsx](../../src/editor/CanvasAgentBar.tsx)（`08.04`）、[AgentPanel.tsx](../../src/editor/AgentPanel.tsx)（`08.01`–`08.02`）及子模块 [src/editor/agent/](../../src/editor/agent/agent-copy.ts)、[agent-client.ts](../../src/editor/agent-client.ts)
 - **相关规格**：[Forma Agent 原生工具调用与第三方 Skill 生态规格](AGENT-TOOLS-AND-SKILLS.md) · [Agent 事务协议](../AGENT-PROTOCOL.md)
 - **验收脚本**：[tests/agent-providers.test.ts](../../tests/agent-providers.test.ts)、[tests/agent-blueprint.test.ts](../../tests/agent-blueprint.test.ts)、[tests/agent-tools.test.ts](../../tests/agent-tools.test.ts)、[tests/agent-skills.test.ts](../../tests/agent-skills.test.ts)、[scripts/check-agent-canvas-chat.browser.js](../../scripts/check-agent-canvas-chat.browser.js)
+
+## 托管 Codex CLI 与多页绘制（2026-12-12）
+
+选择托管 CLI 后，面板和快捷栏都可以在未配网关时发送纯文字。选择「本机 Codex」仍走单独的提案与采纳流程。托管 Codex 在本机 CLI 支持 stdio 时读取公开正文，工具按实际到达方式更新。若继承的第一方 GPT 型号在完整账户模型列表中缺失、账户明确给出可用默认项，发出本轮需求前切到该默认项并在时间线提示。显式型号与其他供应商不改，不修改本机配置。列表报错、无默认或未取完时保留原型号。已派发的轮次不因模型错误自动重发。
+
+开启多 Agent 时，托管 Codex 的子页走独立临时只读 Codex 默认会话，禁用 shell、插件、应用、搜索与多代理工具，不附带编辑器令牌。额度由 CLI 账户决定。主会话与子会话的型号或推理档位可能不同。无附件的单方案多页条件见[分工规则](AGENT-DESIGN-DELIVERY.md)。
 
 **0.25.0 生效的多页行为**见[多页设计任务的执行与交付](AGENT-DESIGN-DELIVERY.md)。下文早期版本中的步数终止与连接描述仅用于历史对照。
 

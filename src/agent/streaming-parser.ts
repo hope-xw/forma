@@ -16,19 +16,46 @@ const blockTag = /^(section|header|nav|main|article|footer|div)$/;
 const voidTag =
   /^(area|base|br|col|embed|hr|img|input|link|meta|param|source|track|wbr)$/;
 
-// Only publish a prefix ending at a real block boundary. Quoted attributes and
-// comments can contain apparent closing tags. Close any surrounding layout.
+// Full proposals need a block boundary. Ephemeral section previews can also
+// show a text run inside a complete opening tag. Never slice in markup.
 class HtmlBoundaries {
   constructor(private readonly earlyBlocks = false) {}
   private cursor = 0;
   private stack: string[] = [];
   end = 0;
   closing = "";
+  private mark(end: number) {
+    if (end <= this.end) return;
+    this.end = end;
+    this.closing = this.stack
+      .map((n) => "</" + n + ">")
+      .reverse()
+      .join("");
+  }
   scan(html: string) {
     const tag =
       /<!doctype\s+html\s*>|<!--[\s\S]*?-->|<\/?([a-z][\w:-]*)\b(?:[^>"'<]|"[^"]*"|'[^']*')*>/iy;
     while (this.cursor < html.length) {
       const start = html.indexOf("<", this.cursor);
+      const textEnd = start < 0 ? html.length : start;
+      if (
+        this.earlyBlocks &&
+        this.cursor < textEnd &&
+        this.stack.length &&
+        this.stack.every((n) =>
+          /^(?:html|body|div|section|header|nav|main|article|footer|aside|figure|figcaption|h[1-6]|p|span|strong|em|small|b|i|ul|ol|li|dl|dt|dd|button|label|a|table|thead|tbody|tr|td|th|form)$/.test(
+            n,
+          ),
+        )
+      ) {
+        // An entity or escaped surrogate pair may span multiple input chunks.
+        const run = html.slice(this.end, textEnd);
+        const tail =
+          /(?:&(?:#(?:x[\da-f]*|\d*)?|[a-z]\w*)?|[\ud800-\udbff])$/i.exec(run);
+        const end = textEnd - (tail?.[0].length ?? 0);
+        if (end > this.cursor && html.slice(this.cursor, end).trim())
+          this.mark(end);
+      }
       if (start < 0) {
         this.cursor = html.length;
         break;
@@ -52,11 +79,7 @@ class HtmlBoundaries {
               name,
             ))
         ) {
-          this.end = this.cursor;
-          this.closing = this.stack
-            .map((n) => `</${n}>`)
-            .reverse()
-            .join("");
+          this.mark(this.cursor);
         }
       } else if (!voidTag.test(name) && !match[0].endsWith("/>")) {
         if (this.earlyBlocks && this.stack.length >= 128)
@@ -88,7 +111,7 @@ function previewMarkup(html: string) {
     "text/html",
   );
   const safeTags =
-    /^(div|section|header|nav|main|article|footer|aside|figure|figcaption|h[1-6]|p|span|strong|em|small|b|i|ul|ol|li|button|label|a|table|thead|tbody|tr|td|th|form|br|hr|img|input)$/;
+    /^(div|section|header|nav|main|article|footer|aside|figure|figcaption|h[1-6]|p|span|strong|em|small|b|i|ul|ol|li|dl|dt|dd|button|label|a|table|thead|tbody|tr|td|th|form|br|hr|img|input)$/;
   function render(node: Node): string {
     if (node.nodeType === 3) return escapeHtml(node.nodeValue ?? "");
     if (!("tagName" in node)) return "";

@@ -12,10 +12,14 @@ import {
 } from "lucide-react";
 import type { HarnessTimelineItem } from "../../agent/harness/types";
 
+import type { LiveTextSource } from "./live-text";
+import { LiveText } from "./LiveText";
+
 export interface AgentTimelineProps {
   busy: boolean;
   statusText?: string;
   thoughtText: string;
+  thoughtSource?: LiveTextSource;
   items: HarnessTimelineItem[];
   compactionNote?: string;
   elapsedSec?: number;
@@ -42,6 +46,7 @@ const statusLabels = {
 export function AgentTimeline({
   busy,
   thoughtText,
+  thoughtSource,
   statusText,
   items,
   compactionNote,
@@ -58,7 +63,9 @@ export function AgentTimeline({
           <summary>
             {busy && items.length === 0 ? "正在思考…" : "查看思考过程"}
           </summary>
-          <pre>{thoughtText}</pre>
+          <pre>
+            {thoughtSource ? <LiveText source={thoughtSource} /> : thoughtText}
+          </pre>
         </details>
       )}
       {busy && !thoughtText && !items.length && (

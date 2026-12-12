@@ -1,0 +1,407 @@
+{
+  "scope": "Post-run only. Reopened native samples, edited generated text, on copies connected visible named buttons with wire_prototype and traversed four steps via compiled prototype runtime. No model requests, no changes to saved samples.",
+  "results": [
+    {
+      "topic": "电商",
+      "code": "5820a372",
+      "buttonBoxes": [
+        {
+          "label": "查看茶品",
+          "x": 24,
+          "y": 285,
+          "width": 342,
+          "height": 52,
+          "within": true
+        },
+        {
+          "label": "加入购物袋",
+          "x": 24,
+          "y": 290,
+          "width": 342,
+          "height": 52,
+          "within": true
+        },
+        {
+          "label": "确认下单",
+          "x": 24,
+          "y": 354,
+          "width": 342,
+          "height": 52,
+          "within": true
+        },
+        {
+          "label": "返回茶单",
+          "x": 24,
+          "y": 363,
+          "width": 342,
+          "height": 52,
+          "within": true
+        }
+      ],
+      "editablePages": 3,
+      "actionControls": 4,
+      "offlineTransitions": 4
+    },
+    {
+      "topic": "电商",
+      "code": "39e276b2",
+      "buttonBoxes": [
+        {
+          "label": "查看茶品",
+          "x": 24,
+          "y": 285,
+          "width": 342,
+          "height": 52,
+          "within": true
+        },
+        {
+          "label": "确认下单",
+          "x": 24,
+          "y": 387,
+          "width": 342,
+          "height": 52,
+          "within": true
+        },
+        {
+          "label": "返回茶单",
+          "x": 24,
+          "y": 330,
+          "width": 342,
+          "height": 52,
+          "within": true
+        }
+      ],
+      "editablePages": 2,
+      "actionControls": 3,
+      "offlineTransitions": 0
+    },
+    {
+      "topic": "后台",
+      "code": "4ec316e4",
+      "buttonBoxes": [
+        {
+          "label": "查看",
+          "x": 24,
+          "y": 285,
+          "width": 342,
+          "height": 52,
+          "within": true
+        },
+        {
+          "label": "编辑权限",
+          "x": 24,
+          "y": 374,
+          "width": 342,
+          "height": 50,
+          "within": true
+        },
+        {
+          "label": "保存",
+          "x": 24,
+          "y": 342,
+          "width": 342,
+          "height": 52,
+          "within": true
+        },
+        {
+          "label": "返回列表",
+          "x": 24,
+          "y": 369,
+          "width": 342,
+          "height": 52,
+          "within": true
+        }
+      ],
+      "editablePages": 3,
+      "actionControls": 4,
+      "offlineTransitions": 4
+    },
+    {
+      "topic": "后台",
+      "code": "5188e1b1",
+      "buttonBoxes": [
+        {
+          "label": "查看",
+          "x": 24,
+          "y": 285,
+          "width": 342,
+          "height": 52,
+          "within": true
+        },
+        {
+          "label": "编辑权限",
+          "x": 24,
+          "y": 378,
+          "width": 342,
+          "height": 52,
+          "within": true
+        },
+        {
+          "label": "保存",
+          "x": 24,
+          "y": 396,
+          "width": 342,
+          "height": 52,
+          "within": true
+        },
+        {
+          "label": "返回列表",
+          "x": 24,
+          "y": 309,
+          "width": 342,
+          "height": 52,
+          "within": true
+        }
+      ],
+      "editablePages": 3,
+      "actionControls": 4,
+      "offlineTransitions": 4
+    },
+    {
+      "topic": "表单",
+      "code": "d90d9fdd",
+      "buttonBoxes": [
+        {
+          "label": "下一步",
+          "x": 24,
+          "y": 285,
+          "width": 342,
+          "height": 52,
+          "within": true
+        },
+        {
+          "label": "预览",
+          "x": 24,
+          "y": 404,
+          "width": 342,
+          "height": 52,
+          "within": true
+        },
+        {
+          "label": "提交",
+          "x": 24,
+          "y": 420,
+          "width": 342,
+          "height": 52,
+          "within": true
+        },
+        {
+          "label": "返回资料",
+          "x": 24,
+          "y": 338,
+          "width": 342,
+          "height": 52,
+          "within": true
+        }
+      ],
+      "editablePages": 3,
+      "actionControls": 4,
+      "offlineTransitions": 4
+    },
+    {
+      "topic": "表单",
+      "code": "d821861e",
+      "buttonBoxes": [
+        {
+          "label": "下一步",
+          "x": 24,
+          "y": 285,
+          "width": 342,
+          "height": 52,
+          "within": true
+        },
+        {
+          "label": "预览",
+          "x": 24,
+          "y": 368,
+          "width": 342,
+          "height": 52,
+          "within": true
+        },
+        {
+          "label": "提交",
+          "x": 24,
+          "y": 414,
+          "width": 342,
+          "height": 52,
+          "within": true
+        },
+        {
+          "label": "返回资料",
+          "x": 24,
+          "y": 343,
+          "width": 342,
+          "height": 52,
+          "within": true
+        }
+      ],
+      "editablePages": 3,
+      "actionControls": 4,
+      "offlineTransitions": 4
+    },
+    {
+      "topic": "内容",
+      "code": "b3515df5",
+      "buttonBoxes": [
+        {
+          "label": "阅读",
+          "x": 24,
+          "y": 285,
+          "width": 342,
+          "height": 52,
+          "within": true
+        },
+        {
+          "label": "查看收藏夹",
+          "x": 24,
+          "y": 585,
+          "width": 342,
+          "height": 52,
+          "within": true
+        },
+        {
+          "label": "收藏设置",
+          "x": 24,
+          "y": 363,
+          "width": 342,
+          "height": 52,
+          "within": true
+        },
+        {
+          "label": "返回列表",
+          "x": 24,
+          "y": 378,
+          "width": 342,
+          "height": 52,
+          "within": true
+        }
+      ],
+      "editablePages": 3,
+      "actionControls": 4,
+      "offlineTransitions": 4
+    },
+    {
+      "topic": "内容",
+      "code": "f4958843",
+      "buttonBoxes": [
+        {
+          "label": "阅读",
+          "x": 24,
+          "y": 285,
+          "width": 342,
+          "height": 52,
+          "within": true
+        },
+        {
+          "label": "查看收藏夹",
+          "x": 24,
+          "y": 587,
+          "width": 342,
+          "height": 52,
+          "within": true
+        },
+        {
+          "label": "收藏设置",
+          "x": 24,
+          "y": 355,
+          "width": 342,
+          "height": 52,
+          "within": true
+        },
+        {
+          "label": "返回列表",
+          "x": 24,
+          "y": 386,
+          "width": 342,
+          "height": 52,
+          "within": true
+        }
+      ],
+      "editablePages": 3,
+      "actionControls": 4,
+      "offlineTransitions": 4
+    },
+    {
+      "topic": "异常",
+      "code": "e0220422",
+      "buttonBoxes": [
+        {
+          "label": "上传文件",
+          "x": 24,
+          "y": 285,
+          "width": 342,
+          "height": 52,
+          "within": true
+        },
+        {
+          "label": "开始上传",
+          "x": 24,
+          "y": 276,
+          "width": 342,
+          "height": 52,
+          "within": true
+        },
+        {
+          "label": "重新上传",
+          "x": 24,
+          "y": 340,
+          "width": 342,
+          "height": 52,
+          "within": true
+        },
+        {
+          "label": "查看文件",
+          "x": 24,
+          "y": 292,
+          "width": 342,
+          "height": 52,
+          "within": true
+        }
+      ],
+      "editablePages": 3,
+      "actionControls": 4,
+      "offlineTransitions": 4
+    },
+    {
+      "topic": "异常",
+      "code": "c22a5c7d",
+      "buttonBoxes": [
+        {
+          "label": "上传文件",
+          "x": 24,
+          "y": 285,
+          "width": 342,
+          "height": 52,
+          "within": true
+        },
+        {
+          "label": "开始上传",
+          "x": 24,
+          "y": 317,
+          "width": 342,
+          "height": 52,
+          "within": true
+        },
+        {
+          "label": "重新上传",
+          "x": 24,
+          "y": 326,
+          "width": 342,
+          "height": 52,
+          "within": true
+        },
+        {
+          "label": "查看文件",
+          "x": 24,
+          "y": 300,
+          "width": 342,
+          "height": 52,
+          "within": true
+        }
+      ],
+      "editablePages": 3,
+      "actionControls": 4,
+      "offlineTransitions": 4
+    }
+  ]
+}

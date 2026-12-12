@@ -31,6 +31,19 @@ const button = (page, name) =>
 const screen = (page, id) =>
   page.locator('[data-active-screen] [data-design-id="' + id + '"]');
 const textAfter = "已付款";
+// Developer-owned callback and a separate local module survive a second
+// delivery. Record actual click order, including accidental double dispatch.
+const business = {
+  "src/business.ts": `import type { DesignAction } from "./FormaRuntime";
+import { record } from "./order-events";
+export const onDesignAction: DesignAction = (id) => record(id);
+`,
+  "src/order-events.ts": `export function record(id: string) {
+  const state = document.body.dataset;
+  state.orderEvents = [state.orderEvents, id].filter(Boolean).join(",");
+}
+`,
+};
 const errors = [];
 const output = process.env.FORMA_MIXED_OUTPUT;
 async function archive(file, bytes) {
@@ -297,6 +310,9 @@ async function open(browser, host, name, bytes) {
 }
 async function writeBack(page, state) {
   const files = unzipSync(await project(page));
+  for (const [name, source] of Object.entries(business))
+    files[name] = strToU8(source);
+  const originalProject = zipSync(files);
   const before = JSON.parse(strFromU8(files["design.forma.json"]));
   for (const key of ["src/Page1.tsx", "src/Page2.tsx"]) {
     const src = strFromU8(files[key]);
@@ -314,20 +330,33 @@ async function writeBack(page, state) {
     await choose(page, "从 React 工程回写设计稿…", "orders.zip", modified);
     const dialog = page.getByRole("dialog", { name: "React 工程回写" });
     await dialog.waitFor();
-    assert.doesNotMatch(
-      await dialog.innerText(),
-      /与当前设计冲突|未映射的代码/,
+    const reviewText = await dialog.innerText();
+    assert.doesNotMatch(reviewText, /与当前设计冲突/);
+    const skipped = reviewText.split("未映射的代码")[1];
+    assert.ok(skipped);
+    assert.deepEqual(
+      skipped.match(/src\/[^ ]+\.ts(x)?/g)?.sort(),
+      Object.keys(business).sort(),
     );
     return dialog;
   };
   const dialog = await review();
   const summary = await dialog.innerText();
   assert.match(summary, /1 项改动/);
-  await button(dialog, "应用到原设计稿").click();
+  await button(dialog, "仅应用已识别改动").click();
   const repeat = await review();
   assert.match(await repeat.innerText(), /0 项改动/);
   await button(repeat, "关闭").click();
-  return { summary, before };
+  return { summary, before, originalProject };
+}
+async function updateProject(page, original) {
+  const pending = page.waitForEvent("download");
+  await choose(page, "更新已有 React 工程…", "developer.zip", original);
+  const revised = await readFile(await (await pending).path());
+  const files = unzipSync(revised);
+  for (const [name, source] of Object.entries(business))
+    assert.equal(strFromU8(files[name]), source, name);
+  return revised;
 }
 async function build(root, bytes) {
   const files = unzipSync(bytes);
@@ -531,6 +560,11 @@ async function measureRuntime(page, host, ids, theme) {
         await screen(page, "Back").click();
         record.back = await read();
       }
+      if (host)
+        assert.equal(
+          await page.evaluate(() => document.body.dataset.orderEvents),
+          entry === "Orders" ? "Open,Back" : "Home",
+        );
     }
     if (!host) await button(page, "关闭预览").click();
   }
@@ -565,7 +599,10 @@ async function run(browser, editor, work) {
   const text = first.locator(".advanced-properties textarea:visible").last();
   await text.fill("我的订单");
   await text.blur();
-  const { summary, before } = await writeBack(first, ids.State);
+  const { summary, before, originalProject } = await writeBack(
+    first,
+    ids.State,
+  );
   report.review = summary;
   assert.equal(before.nodes.find((n) => n.id === ids.Title).text, "我的订单");
   const saved = await save(first);
@@ -592,7 +629,7 @@ async function run(browser, editor, work) {
     const bytes = await save(pick);
     await pick.close();
     const page = await open(browser, editor, theme + ".forma", bytes);
-    const out = await project(page);
+    const out = await updateProject(page, originalProject);
     const check = JSON.parse(strFromU8(unzipSync(out)["design.forma.json"]));
     assert.deepEqual(check.nodes, reviewed.nodes);
     assert.deepEqual(check.pages, reviewed.pages);
@@ -623,6 +660,11 @@ async function run(browser, editor, work) {
       const previewRows = await measureRuntime(previewPage, null, ids, theme);
       await previewPage.close();
       const reactRows = await measureRuntime(runtime, host, ids, theme);
+      details.business = {
+        preserved: Object.keys(business),
+        perWidth: [["Open", "Back"], ["Home"]],
+        widths,
+      };
       details.canvas = canvas;
       assert.ok(canvas[375].Intro.lines > canvas[1440].Intro.lines);
       for (const width of widths)

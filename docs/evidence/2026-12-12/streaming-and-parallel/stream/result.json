@@ -1,0 +1,49 @@
+[
+  {
+    "theme": "light",
+    "dual": false,
+    "parallelPageLimit": 0,
+    "peak": 0,
+    "draftPages": [],
+    "coordinatorCalls": 23,
+    "autoResumes": 1,
+    "canceledDetailDraft": false,
+    "finished": 4,
+    "submitted": 1,
+    "undoFrames": 1
+  },
+  {
+    "theme": "dark",
+    "dual": true,
+    "parallelPageLimit": 2,
+    "peak": 2,
+    "draftPages": [
+      "s1",
+      "s2",
+      "s3"
+    ],
+    "coordinatorCalls": 8,
+    "autoResumes": 0,
+    "canceledDetailDraft": true,
+    "finished": 4,
+    "submitted": 1,
+    "undoFrames": 1
+  },
+  {
+    "theme": "light",
+    "dual": false,
+    "parallelPageLimit": 3,
+    "peak": 3,
+    "draftPages": [
+      "s1",
+      "s2",
+      "s3"
+    ],
+    "coordinatorCalls": 6,
+    "autoResumes": 0,
+    "canceledDetailDraft": false,
+    "finished": 4,
+    "submitted": 1,
+    "undoFrames": 1
+  }
+]

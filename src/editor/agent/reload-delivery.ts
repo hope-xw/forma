@@ -30,6 +30,7 @@ export function reloadPolicy(
   profile: MaskedProviderProfile | null | undefined,
   web: boolean,
   parallel: boolean,
+  parallelPageLimit: 2 | 3 | 4 = 2,
 ) {
   return profile
     ? JSON.stringify([
@@ -42,6 +43,7 @@ export function reloadPolicy(
         profile.flagshipModel,
         web,
         parallel,
+        ...(parallel && parallelPageLimit !== 2 ? [parallelPageLimit] : []),
       ])
     : "";
 }

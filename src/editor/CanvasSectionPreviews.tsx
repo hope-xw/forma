@@ -1,5 +1,6 @@
 import {
   memo,
+  type RefObject,
   useCallback,
   useLayoutEffect,
   useMemo,
@@ -15,6 +16,7 @@ import type {
   SectionPreviewStore,
 } from "./agent/section-preview-store";
 import { sectionPreviewPositions } from "./agent/section-preview-layout";
+import { paintArrival } from "./agent/stream-paint";
 import "./section-previews.css";
 
 type Renderer = ReturnType<
@@ -53,9 +55,8 @@ const SectionFrame = memo(function SectionFrame({
     void paint(element).catch(() => {
       // An incomplete chunk can be malformed. Leave the final, validated
       // compile in charge of reporting design errors.
-      if (live && element.isConnected) element.style.visibility = "hidden";
+      // Keep the last harmless frame in place until valid markup arrives.
     });
-    element.style.visibility = "visible";
     return () => {
       live = false;
     };
@@ -144,10 +145,35 @@ function BoardPreview({
 export const CanvasSectionPreviews = memo(function CanvasSectionPreviews({
   store,
   doc,
+  worldRef,
 }: {
   store: SectionPreviewStore;
   doc: DesignDocument;
+  worldRef?: RefObject<HTMLElement | null>;
 }) {
+  useLayoutEffect(() => {
+    const world = worldRef?.current;
+    if (!world) return;
+    const receipt = store.takeCommitted(doc);
+    if (!receipt) return;
+    const roots = new Set(
+      doc.nodes
+        .filter(
+          (node) =>
+            receipt.ids.has(node.id) &&
+            (!node.parentId || !receipt.ids.has(node.parentId)),
+        )
+        .map((node) => node.id),
+    );
+    const elements: Element[] = [];
+    for (const element of world.querySelectorAll<HTMLElement>(
+      ".design-node[data-node-id]",
+    )) {
+      if (roots.has(element.dataset.nodeId!)) elements.push(element);
+      if (elements.length === roots.size || elements.length >= 36) break;
+    }
+    paintArrival(elements, receipt.signal);
+  }, [store, doc, worldRef]);
   const rows = useSyncExternalStore(
     store.subscribe,
     store.snapshot,

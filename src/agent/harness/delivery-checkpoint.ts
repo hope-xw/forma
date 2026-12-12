@@ -2,7 +2,7 @@ import type { ScopeProposal } from "../context-builder";
 import { AdapterHttpError, type AdapterMessage } from "../adapters";
 import type { HarnessCanvasToolExecutor } from "./canvas-tools";
 
-/** A charge is reserved synchronously, before dispatch, across the coordinator and both workers. */
+/** A charge is reserved synchronously, before dispatch, across the coordinator and all workers. */
 export class ModelRequestBudget {
   used = 0;
   denied = false;
@@ -13,7 +13,10 @@ export class ModelRequestBudget {
   get remaining() {
     return (this.limit ?? Infinity) - this.used;
   }
-  transport(next: typeof fetch = fetch): typeof fetch {
+  transport(
+    next: typeof fetch = fetch,
+    role: "coordinator" | "worker" = "coordinator",
+  ): typeof fetch {
     return (resource, init) => {
       if (
         (
@@ -28,6 +31,10 @@ export class ModelRequestBudget {
             "已达到本次生成请求上限，已保留画布进度。",
           );
         }
+        // Provider retries can happen after a lane has been allocated.
+        // Keep the last request available for wiring and final delivery.
+        if (role === "worker" && this.remaining === 1)
+          throw new AdapterHttpError(402, "已为主任务保留额度");
         this.used++;
       }
       return next(resource, init);

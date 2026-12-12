@@ -1,9 +1,15 @@
 # Sketch 与 Figma 设计文件导入
 
-最近更新日期：2026-11-24  
+最近更新日期：2026-12-12
 状态：已实施并验收（本地原稿导入与下列结构检验；各画板的外观差异单列）  
 关联源码：`src/editor/App.tsx`、`src/editor/Canvas.tsx`、`src/editor/FileBrowser.tsx`、`src/editor/Inspector.tsx`、`src/editor/ComponentProperties.tsx`、`electron/main.mjs`、`src/domain/`、`src/infrastructure/design-import/`、`src/editor/DesignImportDialog.tsx`、`src/infrastructure/storage.ts`、`src/runtime/`、`src/compiler/`  
 验收方式：从 Web 和桌面端导入原始文件，对照源工具清单及渲染，修改主件、实例和样式，保存重开并从界面导出独立 React 工程。详细用例见[保真与恢复验收](../requirements/DESIGN-IMPORT-FIDELITY.md)。
+
+## 2026-12-12 · 组件状态切换
+
+[原生解析](../../src/infrastructure/design-import/figma-prototype.ts) · [原型面板](../../src/editor/PrototypeInspector.tsx) · [状态编译](../../src/compiler/variant-change.ts) · [运行时](../../src/runtime/FormaRuntime.tsx) · [实测](../evidence/2026-12-12/streaming-and-parallel/REPORT.md)
+
+支持单个有效规则、单个本地 `SWAP_STATE` 动作以及可解析的源和目标。悬停移出时恢复，点击后保持到下一次切换。原型面板可改触发方式、选择目标或停用。保留实例覆盖、根位置及独立导航。保存重开、内置预览和 React 使用同一映射，状态链最多 16 个状态。缺失目标、无法等价映射的规则保留提示。弹簧动效使用即时切换并报告。核对源记录和实例展开结果时分别计数。状态变化不等于页面跳转。
 
 ## 2026-11-24 · 独立复核后的鲁棒性与交互体验加固
 

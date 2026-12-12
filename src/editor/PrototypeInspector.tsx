@@ -13,6 +13,7 @@ import type { EditorController } from "./useEditor";
 import type { Interaction, PrototypeAction } from "../domain/prototype";
 import { isSceneFrame, prototypeIssues } from "../domain/prototype";
 import { resolveVariable } from "../domain/design-system";
+import { variantFor } from "../domain/component-slots";
 import { isLocked } from "../domain/tree";
 import type { DesignNode } from "../domain/document";
 import { DraftNumberInput } from "./GridTracks";
@@ -146,6 +147,33 @@ export function PrototypeInspector({
   };
   const targetBoards = boardGroups.flatMap((p) => p.nodes);
   const rule = node?.interaction ?? {};
+  const change = rule.variantChange;
+  const component =
+    change &&
+    e.doc.libraries?.[change.from.libraryId]?.components.find(
+      (c) => c.id === change.from.componentId,
+    );
+  const states =
+    component?.variants
+      .filter((v) => v.id !== change?.from.variantId)
+      .map((v) => ({
+        name: v.name,
+        ref: { ...change!.from, variantId: v.id },
+      })) ?? [];
+  if (change) {
+    // Some local Figma snapshots store the destination as a separate symbol.
+    const initial = variantFor(e.doc, change.from)?.nodes.find(
+      (n) => !n.parentId,
+    )?.interaction?.variantChange;
+    for (const ref of [initial?.to, change.to]) {
+      if (!ref || states.some((s) => s.ref.variantId === ref.variantId))
+        continue;
+      states.push({
+        name: variantFor(e.doc, ref)?.name ?? "目标状态不可用",
+        ref,
+      });
+    }
+  }
   const extraRules = node?.interactions ?? [];
   const previewBlocked = Boolean(
     e.previewRef?.current && e.doc !== e.committed,
@@ -253,6 +281,52 @@ export function PrototypeInspector({
       </section>
       {node ? (
         <fieldset>
+          {change && (
+            <section>
+              <div className="section-title">切换组件状态</div>
+              <label>
+                触发
+                <select
+                  aria-label="组件状态触发方式"
+                  value={change.disabled ? "none" : change.trigger}
+                  disabled={disabled}
+                  onChange={(event) => {
+                    const trigger = event.target.value;
+                    patch({
+                      variantChange:
+                        trigger === "click" || trigger === "hover"
+                          ? { ...change, trigger, disabled: undefined }
+                          : { ...change, disabled: true },
+                    });
+                  }}
+                >
+                  <option value="hover">悬停时，移出恢复</option>
+                  <option value="click">点击时</option>
+                  <option value="none">停用</option>
+                </select>
+              </label>
+              <label>
+                切换到
+                <select
+                  aria-label="目标组件状态"
+                  value={change.to.variantId}
+                  disabled={disabled || change.disabled}
+                  onChange={(event) => {
+                    const to = states.find(
+                      (s) => s.ref.variantId === event.target.value,
+                    )?.ref;
+                    if (to) patch({ variantChange: { ...change, to } });
+                  }}
+                >
+                  {states.map(({ name, ref }) => (
+                    <option key={ref.variantId} value={ref.variantId}>
+                      {name}
+                    </option>
+                  ))}
+                </select>
+              </label>
+            </section>
+          )}
           {node.type === "frame" && (
             <section>
               <label>

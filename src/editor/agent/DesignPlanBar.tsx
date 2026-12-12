@@ -66,6 +66,7 @@ export function DesignPlanBar({
               {screen.title}
               {task && (
                 <small data-task-lane={task.lane}>
+                  <span aria-hidden="true">Agent {task.lane} · </span>
                   {pageTaskPhase[task.phase]}
                 </small>
               )}

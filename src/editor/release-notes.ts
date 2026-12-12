@@ -431,6 +431,17 @@ export const releaseUpdates: ReleaseUpdate[] = [
       "应用语义颜色时可选绑定变量或仅应用色值。外部助手默认可导出独立运行的 React 工程。",
     ],
   },
+  {
+    version: "0.28.0",
+    date: "2026-12-12",
+    title: "边聊边画，多页并行",
+    summary: "AI 回复和画布更新更连贯，多页任务可以交给多个 Agent 同时绘制。",
+    highlights: [
+      "回复逐步显示。模型传回部分页面时，画布会先展示已到达的文字和布局。",
+      "在输入栏开启「多 Agent」，首屏通过检查后可同时起稿 2 至 4 页。停止其中一页，其他页继续。",
+      "导入 Figma 组件后，可以在预览和 React 工程里悬停或点击切换状态。",
+    ],
+  },
 ];
 
 export function publishedReleaseNotes(updates: readonly ReleaseUpdate[]) {

@@ -1,3 +1,4 @@
+import type { DesignDocument } from "../../domain/document";
 import { z } from "zod";
 import type { HarnessStreamEvent } from "../../agent/harness/types";
 
@@ -24,6 +25,22 @@ export class SectionPreviewStore {
   private readonly listeners = new Set<() => void>();
   private active?: () => void;
   private items = empty;
+  private pending?: {
+    file: string;
+    revision: number;
+    ids: Set<string>;
+    signal: AbortSignal;
+  };
+
+  // Consume receipts once, after React has mounted the corresponding real
+  // layers. Undo/redo, edits and subsequent turns must not replay this effect.
+  takeCommitted(doc: DesignDocument) {
+    const receipt = this.pending;
+    if (!receipt || doc.revision < receipt.revision) return;
+    this.pending = undefined;
+    if (doc.id !== receipt.file || receipt.signal.aborted) return;
+    return receipt;
+  }
 
   snapshot = () => this.items;
   subscribe = (listener: () => void) => {
@@ -41,12 +58,14 @@ export class SectionPreviewStore {
 
   open(signal: AbortSignal) {
     this.active?.();
+    this.pending = undefined;
     const previews = new Map<string, SectionPreview>();
     const retired = new Set<string>();
     const close = () => {
       if (this.active !== close) return;
       signal.removeEventListener("abort", close);
       this.active = undefined;
+      if (signal.aborted) this.pending = undefined;
       previews.clear();
       retired.clear();
       this.publish(empty);
@@ -56,6 +75,28 @@ export class SectionPreviewStore {
     else signal.addEventListener("abort", close, { once: true });
     return {
       close,
+      committed: (
+        doc: DesignDocument,
+        ids: readonly string[],
+        artboardId?: string,
+      ) => {
+        if (this.active !== close || !ids.length) return;
+        // A live HTML preview has already introduced this section. The native
+        // handoff must stay fully visible instead of fading the same work twice.
+        if (
+          artboardId &&
+          this.items.some((row) => row.artboardId === artboardId)
+        )
+          return;
+        const pending = (this.pending ??= {
+          file: doc.id,
+          revision: doc.revision,
+          ids: new Set<string>(),
+          signal,
+        });
+        pending.revision = doc.revision;
+        for (const id of ids) pending.ids.add(id);
+      },
       update: (incoming: SectionPreview) => {
         if (this.active !== close) return;
         const parsed = payload.safeParse(incoming);

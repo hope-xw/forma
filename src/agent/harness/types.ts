@@ -127,7 +127,7 @@ export interface CanvasWorkingState {
     artboardId: string;
     title: string;
     phase: "preparing" | "applying" | "checking";
-    lane: 1 | 2;
+    lane: 1 | 2 | 3 | 4;
   }[];
   currentLabel: string;
   completedSections: number;
@@ -220,7 +220,7 @@ export type HarnessStreamEvent =
       css?: string;
       sectionName?: string;
     }
-  | { type: "warning"; message: string }
+  | { type: "warning"; title?: string; message: string }
   | { type: "plan_updated"; plan: DesignTaskPlan }
   | {
       type: "qa_result";
@@ -318,6 +318,8 @@ export type HarnessStreamEvent =
 /** Extended input context for Harness runs (backward-compatible superset of DesignChatContext). */
 export interface HarnessChatContext extends DesignChatContext {
   parallelPages?: boolean;
+  /** Maximum simultaneous page workers. Legacy parallelPages=true requests use two. */
+  parallelPageLimit?: 2 | 3 | 4;
   maxModelRequests?: number;
   resumeDesignPlan?: DesignTaskPlan;
   engineMode?: HarnessEngineMode;

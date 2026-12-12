@@ -32,6 +32,8 @@ import { extractDesignDirectionFromDocument } from "../../domain/design-directio
 import { linkedPrototypeScene, nodeInteractions } from "../../domain/prototype";
 import { prototypeProgram } from "../../compiler/runtime";
 import type { DesignDirectionDraft } from "../DesignDirectionCard";
+import type { CanvasEngineOptions } from "./ParallelPagesButton";
+import { LiveTextSource } from "./live-text";
 import type { SectionPreviewStore } from "./section-preview-store";
 import type {
   CanvasWorkingState,
@@ -260,7 +262,13 @@ export interface AgentPanelProps {
     | null;
   cancelToken?: number;
   inlineAgentOpen?: boolean;
-  onBusyChange?(busy: boolean, progressText: string, error: string): void;
+  onCanvasEngineChange?(options: CanvasEngineOptions): void;
+  onBusyChange?(
+    busy: boolean,
+    progressText: string,
+    error: string,
+    progressSource?: LiveTextSource,
+  ): void;
   onUndoLastApply?(): void;
 }
 
@@ -371,6 +379,7 @@ export function useAgentSession({
   cancelToken,
   onBusyChange,
   inlineAgentOpen = false,
+  onCanvasEngineChange,
   onUndoLastApply,
 }: AgentPanelProps) {
   const hasSelection = hasAgentSelection(selection, selectionCount);
@@ -396,6 +405,11 @@ export function useAgentSession({
   const [parallelPages, setParallelPages] = useState(
     () => readPreference("parallelPages") === "true",
   );
+  const [parallelPageLimit, setParallelPageLimit] = useState<2 | 3 | 4>(() => {
+    const limit = Number(readPreference("parallelPageLimit"));
+    if (limit === 2 || limit === 3 || limit === 4) return limit;
+    return readPreference("parallelPages") === "true" ? 2 : 3;
+  });
   const [requestCap, setRequestCap] = useState(() => {
     const n = Number(readPreference("requestCap"));
     return Number.isSafeInteger(n) && n >= 1 && n <= 100000 ? String(n) : "";
@@ -478,6 +492,30 @@ export function useAgentSession({
   const [explorationCount, setExplorationCount] = useState<1 | 3>(1);
   const effectiveExplorationCount: 1 | 3 =
     localCodex || hasSelection ? 1 : explorationCount;
+  const canvasEngine = useMemo<CanvasEngineOptions>(
+    () => ({
+      managedCli: engineMode === "managed-cli" ? managedCli : undefined,
+      explorationCount,
+      setExplorationCount,
+      parallelPages,
+      parallelPageLimit,
+      toggleParallelPages() {
+        setParallelPages(!parallelPages);
+        writePreference("parallelPages", String(!parallelPages));
+        writePreference("parallelPageLimit", String(parallelPageLimit));
+      },
+    }),
+    [
+      engineMode,
+      managedCli,
+      explorationCount,
+      parallelPages,
+      parallelPageLimit,
+    ],
+  );
+  useLayoutEffect(() => {
+    onCanvasEngineChange?.(canvasEngine);
+  }, [onCanvasEngineChange, canvasEngine]);
   const [lastRouteInfo, setLastRouteInfo] = useState<
     AgentChatResult["routeInfo"] | null
   >(null);
@@ -676,8 +714,13 @@ export function useAgentSession({
   );
   const [liveTimeline, setLiveTimeline] = useState<HarnessTimelineItem[]>([]);
   const [liveStatus, setLiveStatus] = useState("");
-  const [liveThoughtText, setLiveThoughtText] = useState("");
-  const [liveText, setLiveText] = useState("");
+  const [thoughtSource, setThoughtSource] = useState<LiveTextSource>();
+  const [replySource, setReplySource] = useState<LiveTextSource>();
+  const [finalTail, setFinalTail] = useState<{
+    id: string;
+    unseen: number;
+    at: number;
+  }>();
   const [elapsedSec, setElapsedSec] = useState(0);
   const expectedLiveRevisionRef = useRef(document.revision);
   const stopHarness = useRef<((message: string) => void) | null>(null);
@@ -877,22 +920,21 @@ export function useAgentSession({
   }, []);
 
   const latestStep = liveTimeline.at(-1);
-  const excerpt = inlineAgentOpen
-    ? liveText.slice(-80).replace(/\s+/g, " ").trim()
-    : "";
-  const latestProgressText = !busy
-    ? ""
-    : latestStep?.status === "running"
-      ? latestStep.title
-      : excerpt ||
-        latestStep?.title ||
-        (liveThoughtText ? "正在思考…" : liveStatus || "正在连接设计 Agent…");
+  const progressSource =
+    busy && inlineAgentOpen && (localCodex || latestStep?.status !== "running")
+      ? replySource
+      : undefined;
+  const latestProgressText =
+    !busy || progressSource
+      ? ""
+      : latestStep?.title ||
+        (thoughtSource ? "正在思考…" : liveStatus || "正在连接设计 Agent…");
   const onBusyChangeRef = useRef(onBusyChange);
   onBusyChangeRef.current = onBusyChange;
 
   useEffect(() => {
-    onBusyChangeRef.current?.(busy, latestProgressText, error);
-  }, [busy, latestProgressText, error]);
+    onBusyChangeRef.current?.(busy, latestProgressText, error, progressSource);
+  }, [busy, latestProgressText, error, progressSource]);
 
   function markApplied(
     proposal: PendingAgentProposal,
@@ -1457,8 +1499,9 @@ export function useAgentSession({
     setActivePageTasks([]);
     setLiveDesignPlan(inputReq.resumeDesignPlan ?? null);
     setLiveTimeline([]);
-    setLiveText("");
-    setLiveThoughtText("");
+    setReplySource(undefined);
+    setFinalTail(undefined);
+    setThoughtSource(undefined);
     setLiveStatus("");
     setElapsedSec(0);
     try {
@@ -1652,6 +1695,8 @@ export function useAgentSession({
     let checkpoint = false;
     let focused = false;
     let wrote = false;
+    const response = new LiveTextSource();
+    const reasoning = new LiveTextSource();
     let thought = "";
     let turnPlan = inputReq.resumeDesignPlan;
     let replyText = "";
@@ -1710,7 +1755,12 @@ export function useAgentSession({
               scopeId: baseScopeId,
               planVersion: turnPlan.updatedAt,
               revision: checkpointRevision,
-              policy: reloadPolicy(profile, webSearchEnabled, parallelPages),
+              policy: reloadPolicy(
+                profile,
+                webSearchEnabled,
+                parallelPages,
+                parallelPageLimit,
+              ),
               lifetime: sessionIdentity.expectedLifetimeToken,
               epoch: sessionIdentity.expectedDocumentEpoch,
               library: libraryId ?? "",
@@ -1894,7 +1944,7 @@ export function useAgentSession({
             id: "warning-" + timeline.length,
             step: timeline.at(-1)?.step ?? 0,
             kind: "warning",
-            title: "本轮设计尚未完成",
+            title: ev.title ?? "本轮设计尚未完成",
             detail: ev.message,
             status: "warning",
           });
@@ -1996,8 +2046,9 @@ export function useAgentSession({
           setLastRouteInfo(ev.routeInfo);
           break;
         case "thought_delta":
+          if (!thought && ev.delta) setThoughtSource(reasoning);
           thought += ev.delta;
-          setLiveThoughtText(thought);
+          reasoning.publish(thought);
           break;
         case "text_delta":
           if (ev.discardStep) {
@@ -2013,7 +2064,9 @@ export function useAgentSession({
             }
             replyText += ev.delta;
           }
-          setLiveText(replyText);
+          if (!response.text && replyText) setReplySource(response);
+          else if (!replyText) setReplySource(undefined);
+          response.publish(replyText, ev.discardStep);
           break;
         case "tool_start":
           recordStep({
@@ -2050,6 +2103,12 @@ export function useAgentSession({
           break;
         case "canvas_op":
           applyStep(ev.operations);
+          if (ev.createdNodeIds?.length)
+            previewTurn?.committed(
+              liveDoc,
+              ev.createdNodeIds,
+              ev.workingArtboardId,
+            );
           ev.focusNodeIds?.forEach((id) => rootIds.add(id));
           focusOnce(ev.focusNodeIds);
           recordStep({
@@ -2237,6 +2296,10 @@ export function useAgentSession({
               });
           },
           controller.signal,
+          undefined,
+          (ev) => {
+            if (ev.type === "text_delta") onEvent(ev);
+          },
         );
       } else {
         if (!session) throw new Error("对话尚未载入");
@@ -2293,8 +2356,13 @@ export function useAgentSession({
             activeSkills: roundSkills.length ? roundSkills : undefined,
             ...(roundRouting ? { routingPreference: roundRouting } : {}),
             explorationCount: roundExplorationCount,
-            ...((forceGateway || engineMode === "builtin") && {
+            ...((forceGateway ||
+              engineMode === "builtin" ||
+              managedCli === "codex") && {
               parallelPages: parallelPages && roundExplorationCount === 1,
+              parallelPageLimit,
+            }),
+            ...((forceGateway || engineMode === "builtin") && {
               maxModelRequests: Number(requestCap) || undefined,
             }),
             designDirection: doc.designDirection,
@@ -2521,6 +2589,9 @@ export function useAgentSession({
         if (!isCurrent()) return;
         setStatusNote("");
       }
+      const unseen = response.unpainted(assistantMsg.text);
+      if (unseen && (result.reply || replyText))
+        setFinalTail({ id: assistantMsg.id, unseen, at: performance.now() });
       setMessages((prev) => [...prev, assistantMsg]);
       if (
         inputReq.fromCanvas &&
@@ -2584,7 +2655,12 @@ export function useAgentSession({
   const incompleteSummary = busy ? null : incompleteTurnSummary(latestTurn);
   const recoveryPolicy =
     !localCodex && engineMode === "builtin" && !requestCap
-      ? reloadPolicy(activeProfile, webSearchEnabled, parallelPages)
+      ? reloadPolicy(
+          activeProfile,
+          webSearchEnabled,
+          parallelPages,
+          parallelPageLimit,
+        )
       : "";
   const liveRecoveryPolicy = useRef(recoveryPolicy);
   liveRecoveryPolicy.current = recoveryPolicy;
@@ -3124,6 +3200,7 @@ export function useAgentSession({
   function messageProps(msg: SessionMessage) {
     return {
       msg,
+      tail: !msg.rolledBack && finalTail?.id === msg.id ? finalTail : undefined,
       canLocateDelivery:
         !busy &&
         !lifetimeInvalid &&
@@ -3314,8 +3391,14 @@ export function useAgentSession({
       busy,
       liveTimeline,
       liveStatus,
-      liveThoughtText,
-      liveText,
+      thoughtSource,
+      replySource,
+      get liveThoughtText() {
+        return thoughtSource?.text ?? "";
+      },
+      get liveText() {
+        return replySource?.text ?? "";
+      },
       elapsedSec,
       onFocusNode:
         focusNode ??
@@ -3349,11 +3432,25 @@ export function useAgentSession({
       error,
     },
     composer: {
+      switchToParallelCodex:
+        localCodex && onLocalCodexChange && !activeProposal
+          ? () => {
+              chooseEngine("codex");
+              setExplorationCount(1);
+              if (!parallelPages) canvasEngine.toggleParallelPages();
+              onLocalCodexChange(false);
+            }
+          : undefined,
       parallelPages,
-      toggleParallelPages() {
-        setParallelPages(!parallelPages);
-        writePreference("parallelPages", String(!parallelPages));
+      parallelPageLimit,
+      updateParallelPageLimit(raw: string) {
+        const n = Number(raw);
+        if (n !== 2 && n !== 3 && n !== 4) return;
+        setParallelPageLimit(n);
+        writePreference("parallelPageLimit", raw);
       },
+      canvasEngine,
+      toggleParallelPages: canvasEngine.toggleParallelPages,
       requestCap,
       updateRequestCap(raw: string) {
         if (raw !== "" && !/^[1-9]\d{0,4}$|^100000$/.test(raw)) return;

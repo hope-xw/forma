@@ -1,0 +1,195 @@
+{
+  "live": true,
+  "quota": false,
+  "scope": "three page drafts, browser compilation and L1 only",
+  "results": [
+    {
+      "topic": "电商",
+      "code": "1142c953",
+      "concurrency": 1,
+      "peak": 1,
+      "overlapMs": 0,
+      "durationMs": 97943,
+      "requests": 3,
+      "calls": [
+        {
+          "key": "s1",
+          "startMs": 2,
+          "inputTokens": 13738,
+          "outputTokens": 718,
+          "endMs": 55813
+        },
+        {
+          "key": "s2",
+          "startMs": 55813,
+          "inputTokens": 13741,
+          "outputTokens": 716,
+          "endMs": 76640
+        },
+        {
+          "key": "s3",
+          "startMs": 76640,
+          "inputTokens": 13742,
+          "outputTokens": 739,
+          "endMs": 97942
+        }
+      ],
+      "pages": [
+        {
+          "title": "茶单",
+          "layerCount": 8,
+          "action": true,
+          "status": "done",
+          "l1": true,
+          "p0": 0,
+          "p1": 0,
+          "issues": []
+        },
+        {
+          "title": "商品",
+          "layerCount": 0,
+          "action": false,
+          "status": "in_progress"
+        },
+        {
+          "title": "购物袋",
+          "layerCount": 0,
+          "action": false,
+          "status": "in_progress"
+        },
+        {
+          "title": "下单结果",
+          "layerCount": 0,
+          "action": false,
+          "status": "in_progress"
+        }
+      ],
+      "receipt": "双路绘制结果：\n商品 (4bc76220-6fa6-40c3-9aaf-ba0be57eaaa8) 未完成：Error: 分支稿包含未授权的资源或文档操作，交回主任务处理。。保留已写入区块，由主任务继续。\n购物袋 (c3b98218-5d3e-45af-bc0c-f2e70a67d9f5) 未完成：Error: 分支稿包含未授权的资源或文档操作，交回主任务处理。。保留已写入区块，由主任务继续。\n下单结果 (24c7cd56-fa69-4e61-9c1a-0f182591f5ed) 未完成：Error: 分支稿包含未授权的资源或文档操作，交回主任务处理。。保留已写入区块，由主任务继续。\n只补未完成项；已绑定 ID 的画板不要重建，已检查通过的页面未修改则不必重复 finish_artboard。按原计划从正确控件连接每条流程。"
+    },
+    {
+      "topic": "电商",
+      "code": "9bdb1c3b",
+      "concurrency": 2,
+      "peak": 2,
+      "overlapMs": 20722,
+      "durationMs": 41361,
+      "requests": 3,
+      "calls": [
+        {
+          "key": "s1",
+          "startMs": 0,
+          "inputTokens": 13742,
+          "outputTokens": 685,
+          "endMs": 20724
+        },
+        {
+          "key": "s2",
+          "startMs": 1,
+          "inputTokens": 13743,
+          "outputTokens": 723,
+          "endMs": 20667
+        },
+        {
+          "key": "s3",
+          "startMs": 20668,
+          "inputTokens": 13740,
+          "outputTokens": 706,
+          "endMs": 41361
+        }
+      ],
+      "pages": [
+        {
+          "title": "茶单",
+          "layerCount": 8,
+          "action": true,
+          "status": "done",
+          "l1": true,
+          "p0": 0,
+          "p1": 0,
+          "issues": []
+        },
+        {
+          "title": "商品",
+          "layerCount": 0,
+          "action": false,
+          "status": "in_progress"
+        },
+        {
+          "title": "购物袋",
+          "layerCount": 0,
+          "action": false,
+          "status": "in_progress"
+        },
+        {
+          "title": "下单结果",
+          "layerCount": 0,
+          "action": false,
+          "status": "in_progress"
+        }
+      ],
+      "receipt": "双路绘制结果：\n商品 (3c99195e-d804-4683-a489-672482f3d322) 未完成：Error: 分支稿包含未授权的资源或文档操作，交回主任务处理。。保留已写入区块，由主任务继续。\n购物袋 (e73ae227-7614-45ed-b956-59e6866922bf) 未完成：Error: 分支稿包含未授权的资源或文档操作，交回主任务处理。。保留已写入区块，由主任务继续。\n下单结果 (d0d0beae-7abb-450b-83cd-ef64db622b14) 未完成：Error: 分支稿包含未授权的资源或文档操作，交回主任务处理。。保留已写入区块，由主任务继续。\n只补未完成项；已绑定 ID 的画板不要重建，已检查通过的页面未修改则不必重复 finish_artboard。按原计划从正确控件连接每条流程。"
+    },
+    {
+      "topic": "后台",
+      "code": "2b212c20",
+      "concurrency": 2,
+      "peak": 2,
+      "overlapMs": 20231,
+      "durationMs": 20747,
+      "requests": 3,
+      "calls": [
+        {
+          "key": "s1",
+          "startMs": 1,
+          "inputTokens": 13730,
+          "outputTokens": 594,
+          "endMs": 18456
+        },
+        {
+          "key": "s2",
+          "startMs": 2,
+          "inputTokens": 13732,
+          "outputTokens": 689,
+          "endMs": 20234
+        },
+        {
+          "key": "s3",
+          "startMs": 18457,
+          "error": "Error: 本机 Codex 执行失败，请检查登录及网络连接",
+          "endMs": 20747
+        }
+      ],
+      "pages": [
+        {
+          "title": "用户表格",
+          "layerCount": 8,
+          "action": true,
+          "status": "done",
+          "l1": true,
+          "p0": 0,
+          "p1": 0,
+          "issues": []
+        },
+        {
+          "title": "用户详情",
+          "layerCount": 0,
+          "action": false,
+          "status": "in_progress"
+        },
+        {
+          "title": "编辑权限",
+          "layerCount": 0,
+          "action": false,
+          "status": "in_progress"
+        },
+        {
+          "title": "变更记录",
+          "layerCount": 0,
+          "action": false,
+          "status": "in_progress"
+        }
+      ],
+      "receipt": "双路绘制结果：\n用户详情 (3d717bfa-36e8-4cce-a44a-d6c94bef3b42) 未完成：Error: 分支稿包含未授权的资源或文档操作，交回主任务处理。。保留已写入区块，由主任务继续。\n编辑权限 (161f5e99-f9ab-42e2-ad7e-3f9f2b536ada) 未完成：Error: 分支稿包含未授权的资源或文档操作，交回主任务处理。。保留已写入区块，由主任务继续。\n变更记录 (1df058bd-f799-4c77-8ccb-e7847be4654b) 未完成：Error: 本机 Codex 执行失败，请检查登录及网络连接。保留已写入区块，由主任务继续。\n只补未完成项；已绑定 ID 的画板不要重建，已检查通过的页面未修改则不必重复 finish_artboard。按原计划从正确控件连接每条流程。"
+    }
+  ]
+}

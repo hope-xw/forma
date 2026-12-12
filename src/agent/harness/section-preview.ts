@@ -78,8 +78,21 @@ class SectionPreview {
       sectionName: part.sectionName,
     };
     this.emit(this.shown);
-    this.nextUpdate = performance.now() + 75;
+    // Limit repeated full sanitization of large layouts, while small runs
+    // (in particular the first lines) can refresh every two frames at 60 Hz.
+    this.nextUpdate = performance.now() + (this.html.length > 16000 ? 64 : 32);
   };
+  complete(raw: string) {
+    // Only advance a draft that was already visible. The SDK can reserialize
+    // the final call, so don't append a suffix to a potentially different JSON.
+    if (!this.closed && this.shown) {
+      this.parser = new IncrementalDesignStreamParser(true);
+      this.buffered = raw;
+      this.html = "";
+      this.flush();
+    }
+    this.seal();
+  }
   seal() {
     this.closed = true;
     this.buffered = "";
@@ -119,7 +132,7 @@ export class ToolSectionPreviews {
     if (isCompleteObject(call.arguments)) {
       // Keep an already visible draft until the transaction, without flashing
       // a new overlay for a complete, one-shot tool call.
-      entry?.preview.seal();
+      entry?.preview.complete(call.arguments);
       return;
     }
     if (!entry) {

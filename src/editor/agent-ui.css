@@ -1629,6 +1629,10 @@
     white-space: pre-wrap;
   }
 
+  .agent-msg-text ::highlight(forma-agent-tail) {
+    color: color-mix(in srgb, var(--text-primary) 48%, transparent);
+  }
+
   .agent-msg-badge {
     display: inline-flex;
     align-items: center;

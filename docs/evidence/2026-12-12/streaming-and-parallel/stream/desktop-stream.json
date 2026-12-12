@@ -1,0 +1,294 @@
+{
+  "version": "0.28.0",
+  "protocol": "forma:",
+  "result": [
+    {
+      "theme": "light",
+      "viewport": {
+        "width": 1460,
+        "height": 960
+      },
+      "measurements": [
+        {
+          "phase": "intro",
+          "visibleBeforeRelease": true,
+          "observedMs": 292,
+          "frames": {
+            "firstFrameMs": 21,
+            "firstToFullMs": 233,
+            "visibleCharacters": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              14,
+              16,
+              17
+            ]
+          }
+        },
+        {
+          "phase": "header",
+          "visibleBeforeRelease": true,
+          "observedMs": 64,
+          "frames": {
+            "firstFrameMs": 58,
+            "firstToFullMs": 168,
+            "opacity": [
+              0.36,
+              0.467,
+              0.565,
+              0.655,
+              0.738,
+              0.812,
+              0.877,
+              0.931,
+              0.971,
+              0.996,
+              1
+            ]
+          }
+        },
+        {
+          "phase": "tea",
+          "visibleBeforeRelease": true,
+          "observedMs": 8,
+          "frames": {
+            "firstFrameMs": 5,
+            "firstToFullMs": 166,
+            "opacity": [
+              0.36,
+              0.467,
+              0.565,
+              0.656,
+              0.738,
+              0.812,
+              0.877,
+              0.931,
+              0.972,
+              0.996,
+              1
+            ]
+          }
+        },
+        {
+          "phase": "native",
+          "visibleBeforeRelease": true,
+          "observedMs": 34,
+          "frames": {
+            "firstFrameMs": 33,
+            "firstToFullMs": 165,
+            "opacity": [
+              0.36,
+              0.467,
+              0.565,
+              0.655,
+              0.738,
+              0.812,
+              0.877,
+              0.931,
+              0.972,
+              0.996,
+              1
+            ]
+          }
+        },
+        {
+          "phase": "outro",
+          "visibleBeforeRelease": true,
+          "observedMs": 189,
+          "frames": {
+            "firstFrameMs": 68,
+            "firstToFullMs": 133,
+            "visibleCharacters": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9
+            ]
+          }
+        }
+      ],
+      "undoRestoredEmptyBoard": true,
+      "inlineStreamAndAbort": true,
+      "inlineFrames": {
+        "firstFrameMs": 15,
+        "firstToFullMs": 233,
+        "visibleCharacters": [
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          17
+        ]
+      }
+    },
+    {
+      "theme": "dark",
+      "viewport": {
+        "width": 1200,
+        "height": 600
+      },
+      "measurements": [
+        {
+          "phase": "intro",
+          "visibleBeforeRelease": true,
+          "observedMs": 294,
+          "frames": {
+            "firstFrameMs": 21,
+            "firstToFullMs": 232,
+            "visibleCharacters": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              15,
+              17
+            ]
+          }
+        },
+        {
+          "phase": "header",
+          "visibleBeforeRelease": true,
+          "observedMs": 78,
+          "frames": {
+            "firstFrameMs": 38,
+            "firstToFullMs": 165,
+            "opacity": [
+              0.36,
+              0.467,
+              0.565,
+              0.655,
+              0.738,
+              0.812,
+              0.877,
+              0.931,
+              0.971,
+              0.996,
+              1
+            ]
+          }
+        },
+        {
+          "phase": "tea",
+          "visibleBeforeRelease": true,
+          "observedMs": 6,
+          "frames": {
+            "firstFrameMs": 12,
+            "firstToFullMs": 166,
+            "opacity": [
+              0.36,
+              0.467,
+              0.564,
+              0.655,
+              0.738,
+              0.812,
+              0.877,
+              0.931,
+              0.971,
+              0.996,
+              1
+            ]
+          }
+        },
+        {
+          "phase": "native",
+          "visibleBeforeRelease": true,
+          "observedMs": 34,
+          "frames": {
+            "firstFrameMs": 32,
+            "firstToFullMs": 166,
+            "opacity": [
+              0.36,
+              0.467,
+              0.565,
+              0.655,
+              0.738,
+              0.812,
+              0.877,
+              0.931,
+              0.972,
+              0.996,
+              1
+            ]
+          }
+        },
+        {
+          "phase": "outro",
+          "visibleBeforeRelease": true,
+          "observedMs": 187,
+          "frames": {
+            "firstFrameMs": 56,
+            "firstToFullMs": 134,
+            "visibleCharacters": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9
+            ]
+          }
+        }
+      ],
+      "undoRestoredEmptyBoard": true,
+      "inlineStreamAndAbort": true,
+      "inlineFrames": {
+        "firstFrameMs": 13,
+        "firstToFullMs": 235,
+        "visibleCharacters": [
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          17
+        ]
+      }
+    }
+  ]
+}

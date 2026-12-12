@@ -32,7 +32,14 @@ async (page, { scenarios } = {}) => {
     '乌龙　　¥ 28<p style="color:#647669;font-size:13px">清甜花香　·　低温冷泡</p></section><section style="padding:28px 24px">白毫',
     '银针　　¥ 32<p style="color:#647669;font-size:13px">鲜爽回甘　·　福鼎白茶</p></section></main>',
   ];
-  const phases = ["intro", "header", "tea", "outro"];
+  const phases = [
+    "intro",
+    "header",
+    "tea",
+    ...(baseline ? [] : ["native"]),
+    "outro",
+  ];
+  const lastStep = baseline ? 4 : 5;
   let holds, index, board, profileId, current, closed;
   const errors = [];
   function reset() {
@@ -134,6 +141,7 @@ async (page, { scenarios } = {}) => {
       const wait = async (name) => {
         current = name;
         const lock = holds[name];
+        lock.wallTime = Date.now();
         lock.arrived.resolve(performance.now());
         await lock.next.promise;
       };
@@ -171,14 +179,26 @@ async (page, { scenarios } = {}) => {
         await wait("tea");
         if (res.destroyed) return;
         more(escaped(menu[2]) + '"}');
-      } else if (at === 3) {
+      } else if (!baseline && at === 3) {
+        // A complete tool input with no incremental HTML, as with CLI tools.
+        // Hold the next response until actual native layers have painted.
+        current = "native";
+        holds.native.wallTime = Date.now();
+        holds.native.arrived.resolve(performance.now());
+        tool("append_html_section", {
+          artboardId: board,
+          sectionName: "茶室地址",
+          html: '<footer style="width:393px;height:98px;background:#e7e9cf;padding:12px 24px;color:#24483a"><p>山茶茶室 · 西湖店</p><p>每日十点开门</p></footer>',
+        });
+      } else if (at === lastStep - 1) {
+        if (!baseline) await holds.native.next.promise;
         tool("finish_artboard", { artboardId: board });
-      } else if (at === 4) {
+      } else if (at === lastStep) {
         send({ content: outro });
         await wait("outro");
         send({ content: "包含两款茶品，可直接编辑。" });
       } else throw Error("Unexpected request " + at);
-      send({}, at < 4 ? "tool_calls" : "stop");
+      send({}, at < lastStep ? "tool_calls" : "stop");
       res.end("data: [DONE]\n\n");
     } catch (e) {
       errors.push(String(e));
@@ -188,8 +208,309 @@ async (page, { scenarios } = {}) => {
   });
   await new Promise((resolve) => provider.listen(0, "127.0.0.1", resolve));
   const results = [];
+  // The mock emits a whole sentence in one SSE packet and then blocks.
+  // Sample animation frames in the renderer, independently of Node polling.
+  const sampleFrames = async (inline = false) =>
+    page.evaluate(
+      ({ intro, outro, inline }) => {
+        window.stopFrameSamples?.();
+        let frame;
+        const samples = (window.frameSamples = {
+          intro: [],
+          outro: [],
+          header: [],
+          tea: [],
+          native: [],
+          replacedHeader: false,
+        });
+        const record = (key, value) => {
+          const rows = samples[key];
+          if (rows.at(-1)?.value !== value)
+            rows.push({ value, at: Date.now() });
+        };
+        let header, footer;
+        const read = () => {
+          const text =
+            document.querySelector(
+              inline
+                ? ".canvas-agent-progress > span"
+                : "[data-agent-live-reply] .agent-msg-text",
+            )?.textContent ?? "";
+          if (text && intro.startsWith(text)) record("intro", text.length);
+          const tail = text.split("\n\n").at(-1);
+          if (tail && outro.startsWith(tail)) record("outro", tail.length);
+          const root = document
+            .querySelector("iframe[data-section-preview-artboard]")
+            ?.contentDocument?.getElementById("forma-html-root");
+          const first = root?.querySelector("header");
+          if (first) {
+            header ??= first;
+            samples.replacedHeader ||= first !== header;
+            const second = root.querySelectorAll("section")[1];
+            const el = second ?? first;
+            const opacity = Number(
+              el.ownerDocument.defaultView.getComputedStyle(el).opacity,
+            );
+            record(second ? "tea" : "header", Number(opacity.toFixed(3)));
+          }
+          if (samples.tea.length && !root && !footer) {
+            const world = document.querySelector(
+              ".editor-canvas .canvas-world",
+            );
+            footer = world
+              ?.getAnimations({ subtree: true })
+              .map((a) => a.effect?.target)
+              .find((el) => el?.textContent.includes("西湖店"));
+          }
+          if (footer)
+            record(
+              "native",
+              Number(Number(getComputedStyle(footer).opacity).toFixed(3)),
+            );
+          frame = requestAnimationFrame(read);
+        };
+        window.stopFrameSamples = () => cancelAnimationFrame(frame);
+        frame = requestAnimationFrame(read);
+      },
+      { intro, outro, inline },
+    );
+  const getFrames = async (name) => {
+    const text = name === "intro" || name === "outro";
+    const goal =
+      name === "intro" ? intro.length : name === "outro" ? outro.length : 1;
+    await page.waitForFunction(
+      ([key, goal]) => window.frameSamples[key].at(-1)?.value === goal,
+      [name, goal],
+    );
+    const { rows, replacedHeader } = await page.evaluate(
+      (key) => ({
+        rows: window.frameSamples[key],
+        replacedHeader: window.frameSamples.replacedHeader,
+      }),
+      name,
+    );
+    const values = rows.map((row) => row.value);
+    assert.ok(
+      values.filter((value) => value > 0 && value < goal).length >= 2,
+      name + " expected distinct intermediate frames: " + values,
+    );
+    assert.ok(
+      values.every((value, index) => !index || value >= values[index - 1]),
+      name + " replayed: " + values,
+    );
+    if (!text)
+      assert.equal(
+        replacedHeader,
+        false,
+        "A subsequent delta replaced the visible header",
+      );
+    return {
+      firstFrameMs: Math.max(0, rows[0].at - holds[name].wallTime),
+      firstToFullMs: rows.at(-1).at - rows[0].at,
+      [text ? "visibleCharacters" : "opacity"]: values,
+    };
+  };
   const shot = (name) =>
     page.screenshot({ path: path.join(dir, name + ".png") });
+  // No real CLI login or gateway. Exercise the UI all the way to the posted
+  // payload, then deliver one text delta AND its terminal result in one write.
+  const checkManagedShortcut = async () => {
+    let reply = "无网关的本机引擎，最后一包和结果同时到达。";
+    const received = [];
+    await page.route("**/api/agent/status", (route) =>
+      route.fulfill({
+        json: {
+          configured: false,
+          activeProfile: null,
+          activeProfileId: null,
+          profiles: [],
+        },
+      }),
+    );
+    await page.route("**/api/agent/cli/status", (route) =>
+      route.fulfill({
+        json: { clis: [{ id: "codex", installed: true, name: "Codex CLI" }] },
+      }),
+    );
+    await page.route("**/api/agent/chat", (route) => {
+      const {
+        engineMode,
+        managedCli,
+        parallelPages,
+        parallelPageLimit,
+        profileId,
+      } = route.request().postDataJSON();
+      received.push({
+        engineMode,
+        managedCli,
+        parallelPages,
+        parallelPageLimit,
+        profileId,
+      });
+      const result = {
+        mode: "answer",
+        reply,
+        summary: reply,
+        modelUsed: "test",
+        providerId: "codex",
+        providerName: "Codex CLI",
+        stoppedReason: "completed",
+        directApplied: false,
+        createdRootIds: [],
+        timeline: [],
+      };
+      return route.fulfill({
+        contentType: "text/event-stream",
+        body:
+          "event: text_delta\ndata: " +
+          JSON.stringify({ step: 1, delta: reply }) +
+          "\n\nevent: result\ndata: " +
+          JSON.stringify(result) +
+          "\n\n",
+      });
+    });
+    await page.setViewportSize({ width: 1200, height: 560 });
+    await page.goto(origin);
+    await btn("新建移动端设计").click();
+    await btn("AI 设计助手").click();
+    await btn("选择设计引擎").click();
+    const menu = page.getByRole("dialog", { name: "设计引擎" });
+    await menu.getByLabel("并行上限").selectOption("4");
+    await menu.getByRole("button", { name: /Codex CLI/ }).click();
+    await page
+      .locator(".agent-composer:visible")
+      .getByLabel("设计助手来源")
+      .selectOption("codex");
+    await btn("切换到 Codex CLI 多 Agent 直绘").click();
+    const label = "多 Agent 并行绘制";
+    const panel = page
+      .locator(".agent-composer:visible")
+      .getByRole("button", { name: label });
+    await panel.waitFor();
+    assert.equal(await panel.getAttribute("aria-pressed"), "true");
+    if ((await panel.getAttribute("aria-pressed")) === "true")
+      await panel.click();
+    await page.locator(".editor-canvas:visible").focus();
+    await page.keyboard.press(
+      process.platform === "darwin" ? "Meta+Enter" : "Control+Enter",
+    );
+    const bar = page.getByRole("region", { name: "画布 AI 快捷对话栏" });
+    const toggle = bar.getByRole("button", { name: label });
+    await bar.getByText("本机 CLI · codex").waitFor();
+    const input = bar.getByLabel("画布 AI 指令");
+    await input.fill("简要评价当前页面");
+    await toggle.click();
+    assert.match(await toggle.innerText(), /×4/);
+    assert.match(await panel.innerText(), /×4/);
+    await panel.click();
+    assert.equal(await toggle.getAttribute("aria-pressed"), "false");
+    await toggle.click();
+    assert.equal(await input.inputValue(), "简要评价当前页面");
+    const clipped = await bar.evaluate((el) => {
+      const blocked = [];
+      for (const control of el.querySelectorAll("button,textarea,select")) {
+        const r = control.getBoundingClientRect();
+        if (!r.width) continue;
+        if (
+          r.x < 0 ||
+          r.y < 0 ||
+          r.right > innerWidth ||
+          r.bottom > innerHeight ||
+          !control.contains(
+            document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2),
+          )
+        )
+          blocked.push(control.getAttribute("aria-label") || control.innerText);
+      }
+      return blocked;
+    });
+    assert.deepEqual(clipped, []);
+    await shot("managed-cli");
+    const sampleDelivery = () =>
+      page.evaluate((reply) => {
+        const frames = (window.finalFrames = []);
+        function sample() {
+          const complete = [
+            ...document.querySelectorAll(
+              ".agent-msg-assistant:not([data-agent-live-reply]) .agent-msg-text",
+            ),
+          ].find((element) => element.textContent === reply);
+          if (complete) {
+            const tail = CSS.highlights
+              ?.get("forma-agent-tail")
+              ?.values()
+              .next().value;
+            const value = reply.length - (tail?.toString().length ?? 0);
+            if (tail && !frames.length) {
+              const el = tail.startContainer.parentElement;
+              window.arrivalColors = [
+                getComputedStyle(el).color,
+                getComputedStyle(el, "::highlight(forma-agent-tail)").color,
+              ];
+            }
+            if (frames.at(-1)?.value !== value)
+              frames.push({ value, at: Date.now() });
+            if (!tail) return;
+          }
+          requestAnimationFrame(sample);
+        }
+        requestAnimationFrame(sample);
+      }, reply);
+    await sampleDelivery();
+    await bar.getByRole("button", { name: "发送 AI 指令" }).click();
+    await page.waitForFunction(
+      (goal) => window.finalFrames.at(-1)?.value === goal,
+      reply.length,
+    );
+    assert.deepEqual(received, [
+      {
+        engineMode: "managed-cli",
+        managedCli: "codex",
+        parallelPages: true,
+        parallelPageLimit: 4,
+        profileId: undefined,
+      },
+    ]);
+    const frames = await page.evaluate(() => window.finalFrames);
+    const values = frames.map((f) => f.value);
+    const arrivalColors = await page.evaluate(() => window.arrivalColors);
+    if (await page.evaluate(() => Boolean(CSS.highlights))) {
+      assert.ok(values.length >= 3, "the terminal packet jumped: " + values);
+      assert.ok(values.every((v, i) => !i || v > values[i - 1]));
+      assert.notEqual(arrivalColors[0], arrivalColors[1]);
+    }
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    const originalLength = reply.length;
+    reply = "开启减少动态效果后，整句直接可读。";
+    await input.fill("减少动效时继续评价");
+    await sampleDelivery();
+    await bar.getByRole("button", { name: "发送 AI 指令" }).click();
+    await page.waitForFunction(
+      (goal) => window.finalFrames.at(-1)?.value === goal,
+      reply.length,
+    );
+    const reduced = await page.evaluate(() =>
+      window.finalFrames.map((f) => f.value),
+    );
+    assert.deepEqual(reduced, [reply.length]);
+    await page.emulateMedia({ reducedMotion: "no-preference" });
+    const evidence = {
+      viewport: page.viewportSize(),
+      request: received[0],
+      gatewayUsed: false,
+      clipped,
+      completeTextLength: originalLength,
+      fullContrastCharacters: values,
+      arrivalColors,
+      reducedMotion: reduced,
+      firstToFullMs: frames.at(-1).at - frames[0].at,
+    };
+    await fs.writeFile(
+      path.join(dir, "managed-cli.json"),
+      JSON.stringify(evidence, null, 2) + "\n",
+    );
+    return evidence;
+  };
   const arrived = async (name, timeout = 15000) => {
     let timer;
     try {
@@ -280,16 +601,21 @@ async (page, { scenarios } = {}) => {
           .fill("设计一页春季茶单，包含茶品和价格");
         await btn("生成设计").click();
       };
+      if (!baseline) await sampleFrames();
       await start();
       for (const name of phases) {
         const startTime = await arrived(name);
         const text = name === "intro" || name === "outro";
         const target = text
           ? live.filter({ hasText: name === "intro" ? intro : outro })
-          : preview
-              .contentFrame()
-              .locator("#forma-html-root")
-              .filter({ hasText: name === "header" ? "春日茶单" : "桂花乌龙" });
+          : name === "native"
+            ? root.getByText("山茶茶室 · 西湖店", { exact: true })
+            : preview
+                .contentFrame()
+                .locator("#forma-html-root")
+                .filter({
+                  hasText: name === "header" ? "春日茶单" : "桂花乌龙",
+                });
         const appeared = await target
           .waitFor({ state: "visible", timeout: baseline ? 950 : 5000 })
           .then(
@@ -301,6 +627,7 @@ async (page, { scenarios } = {}) => {
           );
         const ms = Math.round(performance.now() - startTime);
         assert.equal(appeared, !baseline, name);
+        const frames = appeared ? await getFrames(name) : undefined;
         if (appeared) {
           if (text) {
             assert.ok(
@@ -316,15 +643,22 @@ async (page, { scenarios } = {}) => {
               await target.innerText(),
               /artboardId|sectionName|<main|\{"/,
             );
+          } else if (name === "native") {
+            assert.equal(await preview.count(), 0);
+            await committed.waitFor();
           } else {
             assert.equal(board, id);
             assert.equal(
               await preview.getAttribute("data-section-preview-artboard"),
               id,
             );
+            // Display the real text run before its closing tag, but never
+            // invent the suffix, price or next product still held upstream.
+            const received = await target.innerText();
+            assert.match(received, name === "header" ? /桂花/ : /白毫/);
             assert.doesNotMatch(
-              await target.innerText(),
-              name === "header" ? /桂花/ : /白毫/,
+              received,
+              name === "header" ? /乌龙|¥ 28|白毫/ : /银针|¥ 32/,
             );
             assert.equal(await root.locator(".design-node").count(), 0);
           }
@@ -342,6 +676,7 @@ async (page, { scenarios } = {}) => {
           phase: name,
           visibleBeforeRelease: appeared,
           observedMs: ms,
+          frames,
         });
         await shot(theme + "-" + name);
         holds[name].next.resolve();
@@ -364,8 +699,10 @@ async (page, { scenarios } = {}) => {
       await undo.click();
       await committed.waitFor({ state: "detached" });
       assert.equal(await root.locator(".design-node").count(), 0);
+      let inlineFrames;
       if (!baseline) {
         reset();
+        await sampleFrames(true);
         closed = Promise.withResolvers();
         // Drive cancellation via the second designer entry point.
         await canvas.focus();
@@ -382,6 +719,7 @@ async (page, { scenarios } = {}) => {
           .locator(".canvas-agent-progress")
           .filter({ hasText: intro })
           .waitFor();
+        inlineFrames = await getFrames("intro");
         holds.intro.next.resolve();
         await arrived("header");
         await preview.waitFor();
@@ -404,6 +742,7 @@ async (page, { scenarios } = {}) => {
         assert.equal(await root.locator(".design-node").count(), 0);
         assert.equal(await page.locator("[data-agent-live-reply]").count(), 0);
       }
+      if (!baseline) await page.evaluate(() => window.stopFrameSamples());
       assert.deepEqual(errors, []);
       results.push({
         theme,
@@ -411,12 +750,14 @@ async (page, { scenarios } = {}) => {
         measurements,
         undoRestoredEmptyBoard: true,
         inlineStreamAndAbort: baseline ? null : true,
+        inlineFrames,
       });
       await fs.writeFile(
         path.join(dir, theme + ".json"),
         JSON.stringify(results.at(-1), null, 2) + "\n",
       );
     }
+    if (!baseline && entry.protocol !== "forma:") await checkManagedShortcut();
     return results;
   } catch (e) {
     console.error(

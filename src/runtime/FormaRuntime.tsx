@@ -41,7 +41,23 @@ export interface GlassSample {
   source: CSSProperties;
   face: CSSProperties;
 }
+export interface VariantAppearance {
+  style?: RuntimeNode["style"];
+  unset?: string[];
+  visual?: Partial<RuntimeNode>;
+  clear?: string[];
+  children?: (
+    { index: number; patch: VariantAppearance } | { artwork: RuntimeNode }
+  )[];
+}
+export interface VariantState {
+  id: string;
+  trigger?: "hover" | "click";
+  next?: number;
+  patch?: VariantAppearance;
+}
 export interface RuntimeNode {
+  variantStates?: VariantState[];
   glass?: GlassSample;
   slotContent?: ReactNode;
   siblingMask?: { style: CSSProperties; assetId?: string; source?: string };
@@ -1834,13 +1850,51 @@ export function instanceTemplate(
   }
   return build(node, true);
 }
+// Apply only differences between the source and destination templates. IDs,
+// text overrides, slots and the instance layout remain local to this occurrence.
+export function applyVariantAppearance(
+  node: RuntimeNode,
+  patch: VariantAppearance,
+): RuntimeNode {
+  const style = { ...node.style, ...patch.style };
+  for (const key of patch.unset ?? []) Reflect.deleteProperty(style, key);
+  const result = {
+    ...node,
+    ...patch.visual,
+    style,
+    children:
+      patch.children?.map((child) =>
+        "artwork" in child
+          ? {
+              ...instanceTemplate(
+                child.artwork,
+                node.id + "/" + child.artwork.id,
+              ),
+              style: child.artwork.style,
+            }
+          : applyVariantAppearance(node.children[child.index], child.patch),
+      ) ?? node.children,
+  };
+  for (const key of patch.clear ?? []) Reflect.deleteProperty(result, key);
+  return result;
+}
 export function DesignNodeContent({
-  node,
+  node: original,
   onAction,
 }: {
   node: RuntimeNode;
   onAction?: DesignAction;
 }) {
+  const [state, setState] = useState<{ active: number; hover?: number }>();
+  const states = original.variantStates;
+  const active = state?.active ?? 0;
+  const current = states?.[state?.hover ?? active];
+  const hover = current?.trigger === "hover" ? current.next : undefined;
+  const pressed = hover === undefined ? current : states?.[hover];
+  const click = pressed?.trigger === "click" ? pressed.next : undefined;
+  const node = current?.patch
+    ? applyVariantAppearance(original, current.patch)
+    : original;
   const layout = useContainerLayout(node.gridBreakpoint);
   const c = node.control;
   const session = useContext(InteractionContext);
@@ -1855,7 +1909,11 @@ export function DesignNodeContent({
     (session?.rules?.[node.id] ? [session.rules[node.id]] : []);
   const hasClick = nodeRules.some((r) => (r.trigger ?? "click") === "click");
   const hasHover = nodeRules.some((r) => r.trigger === "hover");
-  const hotspot = !c && wired && hasClick;
+  const hotspot = !c && ((wired && hasClick) || click !== undefined);
+  const activate = () => {
+    if (click !== undefined) setState({ active: click });
+    if (wired && hasClick) onAction?.(node.id, true);
+  };
   if (node.type === "slice") return null;
   if (node.type === "section")
     return (
@@ -2041,8 +2099,24 @@ export function DesignNodeContent({
     <div
       ref={layout.ref}
       data-design-id={node.id}
+      data-forma-variant={current?.id}
+      onPointerEnter={
+        hover !== undefined
+          ? (event) => {
+              if (event.pointerType !== "touch") setState({ active, hover });
+            }
+          : undefined
+      }
+      onPointerLeave={
+        state?.hover !== undefined ? () => setState({ active }) : undefined
+      }
+      onPointerCancel={
+        state?.hover !== undefined ? () => setState({ active }) : undefined
+      }
       data-forma-hotspot={
-        wired || (c && !c.disabled && c.kind !== "progress") ? "" : undefined
+        wired || current?.trigger || (c && !c.disabled && c.kind !== "progress")
+          ? ""
+          : undefined
       }
       data-forma-hover={wired && hasHover ? "" : undefined}
       data-component={node.name}
@@ -2059,7 +2133,7 @@ export function DesignNodeContent({
               )
                 return;
               e.stopPropagation();
-              onAction?.(node.id, true);
+              activate();
             },
             onKeyDown: (e: React.KeyboardEvent<HTMLDivElement>) => {
               if (
@@ -2068,7 +2142,7 @@ export function DesignNodeContent({
               ) {
                 e.preventDefault();
                 e.stopPropagation();
-                onAction?.(node.id, true);
+                activate();
               }
             },
           }

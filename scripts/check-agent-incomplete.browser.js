@@ -6,11 +6,9 @@ async (
   const http = await import("node:http");
   const fs = await import("node:fs/promises");
   const path = await import("node:path");
-  const draftHold =
-    process.env.FORMA_TEST_STREAM_DRAFT === "1"
-      ? Promise.withResolvers()
-      : undefined;
-  const cancelDraft = delivery && process.env.FORMA_TEST_CANCEL_DRAFT === "1";
+  let draftHold;
+  const streamDraft = process.env.FORMA_TEST_STREAM_DRAFT !== "0";
+  let cancelDraft = false;
   const entry = new URL(page.url());
   const origin = entry.protocol === "forma:" ? "forma://app" : entry.origin;
   const evidenceDir = path.resolve(
@@ -46,8 +44,10 @@ async (
     resuming = false,
     sawSteer = false;
   let boards = [];
-  let dual = false,
-    activeWorkers = 0,
+  const activeWorkers = new Set();
+  let drafts = [];
+  let limit = 0,
+    coordinatorCalls = 0,
     peak = 0,
     autoResumes = 0;
   const section = (title) =>
@@ -118,15 +118,28 @@ async (
         messages.some((m) => String(m.content).includes("[FORMA_PAGE_DRAFT]"))
       ) {
         const input = JSON.parse(messages.at(-1).content);
-        activeWorkers++;
-        peak = Math.max(peak, activeWorkers);
+        const key = input.assigned.key;
+        assert.ok(screens.slice(1).some((s) => s.key === key));
+        assert.ok(
+          !drafts.includes(key),
+          "A failed page must return to the coordinator.",
+        );
+        assert.equal(input.reference.title, screens[0].title);
+        assert.ok(input.styleSamples.length);
+        drafts.push(key);
+        activeWorkers.add(res);
+        res.once("close", () => activeWorkers.delete(res));
+        peak = Math.max(peak, activeWorkers.size);
         let txt = JSON.stringify({
           sections: [
             { name: input.assigned.title, html: section(input.assigned.title) },
           ],
         });
         res.writeHead(200, { "Content-Type": "text/event-stream" });
-        if (draftHold) {
+        // Hold the first wave until the UI can prove the in-flight count. A
+        // replacement can start as soon as the first task is canceled.
+        if (limit === 2 && key === "s3") await draftHold.promise;
+        if (streamDraft) {
           const split = txt.indexOf("</h1>") + 5;
           assert.ok(split > 5);
           res.write(
@@ -145,9 +158,9 @@ async (
           await draftHold.promise;
           txt = txt.slice(split);
         } else {
-          await new Promise((r) => setTimeout(r, cancelDraft ? 5000 : 1500));
+          await draftHold.promise;
         }
-        activeWorkers--;
+        activeWorkers.delete(res);
         if (res.destroyed) return;
         return res.end(
           "data: " +
@@ -181,7 +194,8 @@ async (
         (m) =>
           m.role === "user" && String(m.content).includes("已连续多轮未产生"),
       );
-      let at = turnStep++;
+      coordinatorCalls++;
+      const at = turnStep++;
       if (reload && !resuming && at === 4) {
         onHeld?.(res);
         return; // Refresh while this actual request is in flight.
@@ -190,54 +204,35 @@ async (
       if (!resuming && at === 0) {
         name = "set_design_plan";
         args = plan;
-      } else if (dual && at >= 4) {
+      } else if (limit && at >= 4) {
         const receipt = messages
           .map((m) => String(m.content))
-          .findLast((m) => m.includes("双路绘制结果"));
-        for (const j of [1, 2]) {
-          if (receipt)
-            boards[j] = receipt
-              .split(screens[j].title + " (")[1]
-              ?.split(")")[0];
+          .findLast((m) =>
+            m.includes(limit === 2 ? "双路绘制结果" : "三路绘制结果"),
+          );
+        if (at === 4) {
+          assert.ok(receipt, "Expected the page workers' QA receipt");
+          for (const j of [1, 2, 3]) {
+            const line = receipt
+              .split("\n")
+              .find((line) => line.startsWith(screens[j].title + " ("));
+            assert.ok(line, receipt);
+            boards[j] = line.split(" (")[1].split(")")[0];
+            if (cancelDraft && j === 1) assert.match(line, /未完成/);
+            else assert.match(line, /已写入 1 个区块，程序检查通过/);
+          }
         }
         if (cancelDraft && at === 4) {
-          assert.match(receipt, /年货详情[^\n]*未完成/);
-          assert.match(receipt, /订单确认[^\n]*已写入/);
           name = "append_html_section";
           args = {
             artboardId: boards[1],
             sectionName: screens[1].title,
             html: section(screens[1].title),
           };
-          at = -1;
-        } else if (cancelDraft && at > 4) at--;
-        if (at === 4 || at === 5) {
+        } else if (cancelDraft && at === 5) {
           name = "finish_artboard";
-          args = { artboardId: boards[at - 3] };
-        }
-        if (at === 6) {
-          name = "create_artboard";
-          args = {
-            refId: "s3",
-            name: screens[3].title,
-            width: 393,
-            height: 852,
-          };
-        }
-        if (at === 7) {
-          boards[3] = last.artboardId;
-          name = "append_html_section";
-          args = {
-            artboardId: boards[3],
-            sectionName: screens[3].title,
-            html: section(screens[3].title),
-          };
-        }
-        if (at === 8) {
-          name = "finish_artboard";
-          args = { artboardId: boards[3] };
-        }
-        if (at === 9) {
+          args = { artboardId: boards[1] };
+        } else if (at === (cancelDraft ? 6 : 4)) {
           name = "wire_prototype";
           args = {
             links: boards.slice(1).map((id, i) => ({
@@ -338,10 +333,15 @@ async (
     assert.deepEqual(cold, []);
     page.off("request", observe);
     for (const [scenarioIndex, scenario] of (
-      scenarios ?? (reload ? ["light", "dark", "limited"] : ["light", "dark"])
+      scenarios ??
+      (reload
+        ? ["light", "dark", "limited"]
+        : delivery
+          ? ["light", "dark", "three"]
+          : ["light", "dark"])
     ).entries()) {
       const limited = scenario === "limited";
-      const theme = limited ? "light" : scenario;
+      const theme = limited || scenario === "three" ? "light" : scenario;
       if (scenarioIndex > 0) {
         await page.goto(origin);
         await btn("新建移动端设计").click();
@@ -392,7 +392,17 @@ async (
         .filter({ has: layer })
         .waitFor();
       await btn("AI 设计助手").click();
-      dual = delivery && theme === "dark";
+      limit = !delivery
+        ? 0
+        : scenario === "three"
+          ? 3
+          : theme === "dark"
+            ? 2
+            : 0;
+      cancelDraft = limit === 2 && process.env.FORMA_TEST_CANCEL_DRAFT !== "0";
+      drafts = [];
+      draftHold = limit ? Promise.withResolvers() : undefined;
+      assert.equal(activeWorkers.size, 0);
       autoResumes = 0;
       peak = 0;
       await btn("选择设计引擎").click();
@@ -401,10 +411,12 @@ async (
         .getByLabel("生成请求上限")
         .fill(!limited && (delivery || reload) ? "" : "12");
       await eng
-        .getByRole("checkbox", { name: "两页并行起稿" })
-        .setChecked(dual);
+        .getByRole("checkbox", { name: "多 Agent" })
+        .setChecked(Boolean(limit));
+      if (limit) await eng.getByLabel("并行上限").selectOption(String(limit));
       await page.keyboard.press("Escape");
       turnStep = 0;
+      coordinatorCalls = 0;
       resuming = false;
       sawSteer = false;
       boards = [];
@@ -516,9 +528,9 @@ async (
         continue;
       }
       if (delivery) {
-        if (dual) {
+        if (limit) {
           await page
-            .locator('[data-task-lane="2"]')
+            .locator('[data-task-lane="' + limit + '"]')
             .waitFor({ timeout: 30000 });
           await page
             .getByRole("button", { name: "订单确认 · 正在起稿", exact: true })
@@ -531,8 +543,8 @@ async (
           const partials = page.locator(
             "iframe[data-section-preview-artboard]",
           );
-          if (draftHold) {
-            await partials.nth(1).waitFor({ state: "attached" });
+          if (streamDraft) {
+            await partials.nth(limit - 1).waitFor({ state: "attached" });
             const names = new Set();
             const ids = new Set();
             for (const piece of await partials.all()) {
@@ -552,12 +564,18 @@ async (
                 0,
               );
             }
-            assert.deepEqual(names, new Set(["年货详情", "订单确认"]));
-            assert.equal(ids.size, 2);
-            console.log("both blocked worker previews mounted", names);
+            assert.deepEqual(
+              names,
+              new Set(screens.slice(1, limit + 1).map((s) => s.title)),
+            );
+            assert.equal(ids.size, limit);
+            console.error("in-flight worker previews", names);
           }
           await page.screenshot({
-            path: path.join(evidenceDir, "parallel.png"),
+            path: path.join(
+              evidenceDir,
+              limit === 2 ? "parallel.png" : "parallel-3.png",
+            ),
           });
           if (cancelDraft) {
             const response = page.waitForResponse((r) =>
@@ -565,7 +583,7 @@ async (
             );
             await btn("停止年货详情的并行起稿").click();
             assert.equal((await response).status(), 200);
-            if (draftHold) {
+            if (streamDraft) {
               await partials.nth(1).waitFor({ state: "detached" });
               assert.equal(await partials.count(), 1);
               assert.equal(
@@ -578,7 +596,7 @@ async (
               await page.screenshot({
                 path: path.join(evidenceDir, "one-remaining.png"),
               });
-              console.log("only 订单确认 remains after cancellation");
+              console.error("only 订单确认 remains after cancellation");
             }
           }
           draftHold?.resolve();
@@ -588,14 +606,21 @@ async (
           .waitFor({ timeout: 45000 });
         assert.deepEqual(errors, []);
         assert.equal(requests.length, 1);
-        assert.equal(requests[0].parallelPages, dual);
+        assert.equal(requests[0].parallelPages, Boolean(limit));
+        if (limit) {
+          assert.equal(requests[0].parallelPageLimit, limit);
+          assert.deepEqual(drafts.slice().sort(), ["s1", "s2", "s3"]);
+        }
         assert.equal(new Set(boards).size, 4);
         assert.ok(boards.every(Boolean));
         assert.equal(await bar.count(), 0);
-        assert.equal(dual ? peak : autoResumes, dual ? 2 : 1);
-        await page.screenshot({ path: path.join(evidenceDir, theme + ".png") });
+        assert.equal(limit ? peak : autoResumes, limit || 1);
+        await page.screenshot({
+          path: path.join(evidenceDir, scenario + ".png"),
+        });
         const bundle = page.getByRole("group", { name: "本轮交付物" });
         await bundle.waitFor();
+        if (limit) assert.equal(turnStep, cancelDraft ? 8 : 6);
         const explanation = bundle.locator(
           "xpath=following-sibling::details[1]",
         );
@@ -618,7 +643,7 @@ async (
           });
         await save(
           bundle.getByRole("button", { name: "下载可编辑设计稿" }),
-          path.join(evidenceDir, theme + ".forma"),
+          path.join(evidenceDir, scenario + ".forma"),
         );
         await save(
           bundle.getByRole("button", { name: "下载 React 工程" }),
@@ -635,10 +660,13 @@ async (
         page.off("request", record);
         results.push({
           theme,
-          dual,
+          dual: limit === 2,
+          parallelPageLimit: limit,
           peak,
+          draftPages: drafts,
+          coordinatorCalls,
           autoResumes,
-          canceledDetailDraft: dual && cancelDraft,
+          canceledDetailDraft: cancelDraft,
           finished: 4,
           submitted: requests.length,
           undoFrames: 1,

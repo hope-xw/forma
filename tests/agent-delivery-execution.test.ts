@@ -30,6 +30,14 @@ test("page worker can use a known asset, local typography and vector paths", () 
   );
   assert.equal(parsePageDraft(draft, new Set(["sku"])).sections.length, 1);
 });
+test("worker accepts product facts, child selectors and an inert button from a Codex draft", () => {
+  const html =
+    '<section class="tea-detail" data-forma-name="商品"><dl><div><dt>净含量</dt><dd>50g</dd></div></dl><button type="button" aria-label="加入购物袋">加入购物袋</button></section>';
+  const draft = JSON.stringify({
+    sections: [{ name: "商品", html, css: ".tea-detail > dl { margin:0 }" }],
+  });
+  assert.equal(parsePageDraft(draft, new Set()).sections[0].html, html);
+});
 test("workers cannot choose target IDs, navigation, component slots, network resources or executable markup", () => {
   const samples = [
     '<div data-forma-nav="other">go</div>',
@@ -40,6 +48,10 @@ test("workers cannot choose target IDs, navigation, component slots, network res
     '<img src="https://some.site/image">',
     '<div style="background:url(x)">x</div>',
     '<div data-image-prompt="buy"></div>',
+    '<button type="submit">提交</button>',
+    '<button type="button" formaction="https://example.org">支付</button>',
+    '<button type="button" onclick="go()">继续</button>',
+    '<dd style="background-image:url(https://example.org)">50g</dd>',
   ];
   for (const s of samples)
     assert.throws(() => parsePageDraft(block(s), new Set()), s);
@@ -186,12 +198,15 @@ for (const cancelOne of [false, true])
         assert.equal(previews().filter((e) => e.id === early[0].id).length, 2);
       const pages = executor.planManager.plan!.screens;
       for (const s of pages.slice(1)) {
-        assert.equal(s.status, "in_progress");
         if (cancelOne && s.key === "s1") {
+          assert.equal(s.status, "in_progress");
           assert.equal(s.sectionsBuilt, 0);
           assert.match(result!, /已停止此页并行起稿/);
           continue;
         }
+        assert.equal(s.status, "done");
+        assert.equal(s.qaPass, true);
+        assert.equal(s.visualReview, "skipped");
         assert.equal(s.sectionsBuilt, 1);
         assert.ok(
           executor.workingDocument.nodes.some(

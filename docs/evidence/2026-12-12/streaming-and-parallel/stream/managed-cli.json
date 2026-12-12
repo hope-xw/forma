@@ -1,0 +1,41 @@
+{
+  "viewport": {
+    "width": 1200,
+    "height": 560
+  },
+  "request": {
+    "engineMode": "managed-cli",
+    "managedCli": "codex",
+    "parallelPages": true,
+    "parallelPageLimit": 4
+  },
+  "gatewayUsed": false,
+  "clipped": [],
+  "completeTextLength": 21,
+  "fullContrastCharacters": [
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    16,
+    18,
+    20,
+    21
+  ],
+  "arrivalColors": [
+    "rgb(255, 255, 255)",
+    "color(srgb 1 1 1 / 0.48)"
+  ],
+  "reducedMotion": [
+    17
+  ],
+  "firstToFullMs": 247
+}

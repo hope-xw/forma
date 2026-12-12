@@ -1,0 +1,45 @@
+{
+  "scope": "Five paired local Codex trials of three secondary page drafts. Includes timeouts and browser layout validation. Excludes reference, coordinator, repair and human time.",
+  "bothComplete": [
+    "内容",
+    "后台",
+    "异常",
+    "表单"
+  ],
+  "arms": {
+    "1": {
+      "elapsedMs": 338998,
+      "medianMs": 63238,
+      "firstLayerMedianMs": 20707,
+      "bothCompleteMs": 277658,
+      "overlapMs": 0,
+      "peak": 1,
+      "completed": 5,
+      "pages": 15,
+      "layers": 225,
+      "requests": 15,
+      "deltaEventsObservedOn": 0,
+      "reportedInputTokens": 207551,
+      "reportedOutputTokens": 10038,
+      "missingUsage": 0,
+      "cost": null
+    },
+    "2": {
+      "elapsedMs": 254030,
+      "medianMs": 39144,
+      "firstLayerMedianMs": 20643,
+      "bothCompleteMs": 154006,
+      "overlapMs": 131796,
+      "peak": 2,
+      "completed": 4,
+      "pages": 14,
+      "layers": 206,
+      "requests": 15,
+      "deltaEventsObservedOn": 0,
+      "reportedInputTokens": 193721,
+      "reportedOutputTokens": 9040,
+      "missingUsage": 1,
+      "cost": null
+    }
+  }
+}

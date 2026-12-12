@@ -3,7 +3,7 @@ import { readFileSync } from "node:fs";
 import test from "node:test";
 import { parseDocument } from "../src/domain/document";
 import { transact } from "../src/domain/commands";
-import { codexEdits } from "../server/local-codex";
+import { codexEdits, codexMessageProgress } from "../server/local-codex";
 
 const source = readFileSync(
   new URL("../public/examples/aura-showcase.forma.json", import.meta.url),
@@ -107,4 +107,16 @@ test("保护已锁图层和绑定字段，以及原有多步点击行为", () =>
       codexEdits(doc, target, answer(edit(target, "navigateTo", "mkt-mobile"))),
     /复合/,
   );
+});
+
+test("本机结构化回复只公开首个 message 的新增可见正文", () => {
+  const text: string[] = [];
+  const receive = codexMessageProgress((s) => text.push(s));
+  receive('{"edits":[{"message":"private"}]}');
+  receive('{"message":"开始\\u');
+  receive('{"message":"开始\\ud83c');
+  receive('{"message":"开始\\ud83c\\udf31');
+  receive('{"message":"开始🌱\\n完成","edits":[{"id":"private"}]}');
+  receive('{"message":"替换","edits":[]}');
+  assert.deepEqual(text, ["开始", "🌱", "\n完成"]);
 });

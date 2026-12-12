@@ -289,6 +289,7 @@ export interface AgentChatRequest {
   sessionId?: string;
   sessionSummary?: string;
   parallelPages?: boolean;
+  parallelPageLimit?: 2 | 3 | 4;
   maxModelRequests?: number;
   resumeDesignPlan?: HarnessChatResult["designPlan"];
   nodeLedger?: HarnessNodeLedgerEntry[];
@@ -1187,6 +1188,7 @@ export async function streamAgentChat(
   onProgress?: (progress: AgentChatProgress) => void,
   signal?: AbortSignal,
   onPartial?: (snapshot: PartialDesignSnapshot) => void,
+  onEvent?: (event: HarnessStreamEvent) => void,
 ): Promise<AgentChatResult> {
   const endpoint =
     payload.executor === "local-codex"
@@ -1195,7 +1197,7 @@ export async function streamAgentChat(
   return readChatStream<AgentChatResult>(
     endpoint,
     payload,
-    { onProgress, onPartial },
+    { onProgress, onPartial, onEvent },
     signal,
   );
 }

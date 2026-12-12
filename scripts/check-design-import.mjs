@@ -11,6 +11,12 @@ import path from "node:path";
 import { preview } from "vite";
 import { unzipSync } from "fflate";
 import { launchQaBrowser } from "./qa-browser.mjs";
+import {
+  checkFigmaVariantImport,
+  exerciseFigmaStates,
+  verifyFigmaStateFiles,
+  verifyFigmaStateProject,
+} from "./check-figma-variants.mjs";
 
 const { readNativeDocument } = await tsImport(
   "../src/infrastructure/native-document.ts",
@@ -483,6 +489,7 @@ async function deliveredProject(page, doc, selected, kind, row, sourceBytes) {
   const dir = path.join(work, kind);
   await mkdir(dir);
   const files = unzipSync(bytes);
+  if (kind === "sds") verifyFigmaStateFiles(files, doc, row);
   for (const [name, data] of Object.entries(files)) {
     if (name.endsWith("/")) continue;
     const target = path.resolve(dir, name);
@@ -602,6 +609,7 @@ async function deliveredProject(page, doc, selected, kind, row, sourceBytes) {
       );
       row.thumbnailVisual.sourceBounds = meta.render_coordinates;
       row.projectGlyphLayers = await el.locator("[data-source-glyphs]").count();
+      await verifyFigmaStateProject(app, row);
     }
     if (kind === "paint") {
       const actual = await app.evaluate(async (b64) => {
@@ -722,6 +730,8 @@ async function test(kind) {
     row.issueCount = doc.importReport.issues.length;
     const { selected, counts } = checkStructure(kind, doc);
     row.counts = counts;
+    if (kind === "sds")
+      row.variantChanges = await checkFigmaVariantImport(bytes, doc);
     console.log(kind, counts.nodes, "editable layers");
     row.phases.push("native-structure");
     await page.reload();
@@ -758,7 +768,7 @@ async function test(kind) {
     assert.deepEqual(await documentFile(page), prior);
     await page.goto(url);
     row.phases.push("original-preserved");
-    const edited =
+    let edited =
       kind === "sds"
         ? doc
         : await checkEditable(page, doc, selected, kind, row);
@@ -774,6 +784,7 @@ async function test(kind) {
       await page.screenshot({ path: path.join(output, "sds-preview.png") });
       await page.getByRole("button", { name: "关闭预览", exact: true }).click();
       row.phases.push("preview");
+      edited = await exerciseFigmaStates(page, row, documentFile);
     }
     await deliveredProject(page, edited, selected, kind, row, bytes);
     row.phases.push("independent-react");

@@ -241,6 +241,41 @@ function emptyFrames(doc: DesignDocument) {
     (n) => n.type === "frame" && n.parentId === null && !parents.has(n.id),
   );
 }
+
+// Page workers only append newly compiled descendants of their assigned
+// board. Check the actual bridge result, not just the submitted HTML.
+function validatePageSection(
+  operations: Operation[],
+  boardId: string,
+  rootId: string,
+  doc: DesignDocument,
+) {
+  const added = new Set<string>();
+  for (const op of operations) {
+    if (
+      op.type === "create" &&
+      (op.node.id === rootId
+        ? op.node.parentId === boardId
+        : op.node.parentId && added.has(op.node.parentId)) &&
+      !nodeInteractions(op.node).length
+    ) {
+      added.add(op.node.id);
+      continue;
+    }
+    if (op.type === "putImage" && !Object.hasOwn(doc.images ?? {}, op.id))
+      continue;
+    if (
+      op.type === "update" &&
+      added.has(op.id) &&
+      op.patch.locked === true &&
+      Object.keys(op.patch).length === 1 &&
+      !op.style
+    )
+      continue;
+    throw Error("并行区块超出当前画板或包含不允许的操作");
+  }
+  if (!added.has(rootId)) throw Error("并行区块缺少目标根层");
+}
 export function emptyArtboards(doc: DesignDocument) {
   return emptyFrames(doc).map(
     ({ id, name, style: { width, height, x, y } }) => ({
@@ -727,7 +762,7 @@ export class HarnessCanvasToolExecutor implements HarnessToolExecutorInterface {
       );
     return found;
   }
-  private create(raw: unknown, step: number) {
+  private create(raw: unknown, step: number, pageDraft: boolean) {
     const args = schemas.create_artboard.parse(raw);
     const doc = this.workingDocument;
     const selectedId =
@@ -777,7 +812,8 @@ export class HarnessCanvasToolExecutor implements HarnessToolExecutorInterface {
       ? selectedEmpty
       : args.reuseArtboardId
         ? candidates.find((n) => n.id === args.reuseArtboardId)
-        : !this.createdRootIds.length &&
+        : !pageDraft &&
+            !this.createdRootIds.length &&
             this.ctx.explorationCount !== 3 &&
             candidates.length === 1 &&
             args.width >= args.height ===
@@ -887,7 +923,12 @@ export class HarnessCanvasToolExecutor implements HarnessToolExecutorInterface {
     }
     return board;
   }
-  private async append(raw: unknown, step: number, signal: AbortSignal) {
+  private async append(
+    raw: unknown,
+    step: number,
+    signal: AbortSignal,
+    pageDraft: boolean,
+  ) {
     const args = schemas.append_html_section.parse(raw);
     const board = this.appendTarget(args);
     this.workingArtboardIds.add(board.id);
@@ -934,6 +975,13 @@ export class HarnessCanvasToolExecutor implements HarnessToolExecutorInterface {
       : this.prepareHeadless(step, board, payload);
     signal.throwIfAborted();
     if (this.options.bridge) {
+      if (pageDraft)
+        validatePageSection(
+          res.appliedOperations,
+          board.id,
+          res.sectionNodeId,
+          this.workingDocument,
+        );
       this.commit(res.appliedOperations, step, {
         createdNodeIds: res.createdNodeIds,
         workingArtboardId: board.id,
@@ -1765,6 +1813,7 @@ export class HarnessCanvasToolExecutor implements HarnessToolExecutorInterface {
     call: AdapterToolCall,
     step: number,
     signal: AbortSignal,
+    source: "coordinator" | "page-draft" = "coordinator",
   ): Promise<HarnessToolExecutionOutcome> {
     const start = performance.now();
     const before = this.changes;
@@ -1776,10 +1825,15 @@ export class HarnessCanvasToolExecutor implements HarnessToolExecutorInterface {
       const raw = extractJsonPayload(call.arguments);
       switch (call.name) {
         case "create_artboard":
-          result = this.create(raw, step);
+          result = this.create(raw, step, source === "page-draft");
           break;
         case "append_html_section":
-          result = await this.append(raw, step, signal);
+          result = await this.append(
+            raw,
+            step,
+            signal,
+            source === "page-draft",
+          );
           break;
         case "mutate_nodes":
           result = this.mutate(raw, step);

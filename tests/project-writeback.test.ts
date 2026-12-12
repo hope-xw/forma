@@ -147,6 +147,11 @@ test("changing a target preserves flow, scroll, branches, other actions and conc
   get(base).interaction = {
     flow: "入口",
     scroll: "vertical",
+    variantChange: {
+      trigger: "hover",
+      from: { libraryId: "local", componentId: "button", variantId: "normal" },
+      to: { libraryId: "local", componentId: "button", variantId: "active" },
+    },
     requiresOnline: true,
     actions: [{ kind: "navigate", target: "ws-desktop" }, { kind: "close" }],
     otherwise: [{ kind: "back" }],

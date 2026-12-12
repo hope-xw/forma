@@ -551,3 +551,60 @@ test("legacy exec rejects an uncommitted item even on a clean exit", async (t) =
     /未确认本轮完成/,
   );
 });
+
+test("Codex resolves an unavailable inherited first-party model before sending a prompt, without retries", () => {
+  for (const mode of [
+    "missing",
+    "present",
+    "partial",
+    "error",
+    "custom",
+    "explicit",
+  ]) {
+    const sent: Record<string, unknown>[] = [];
+    const notices: string[] = [];
+    const session = codexStdioSession({
+      cwd: "/run",
+      prompt: "private",
+      send: (row) => sent.push(row),
+      onModelFallback: (model) => notices.push(model),
+      model: mode === "explicit" ? "gpt-explicit" : undefined,
+    });
+    session.start();
+    session.parse({ id: 1, result: {} });
+    session.parse({
+      id: 2,
+      result: {
+        ...sandbox,
+        model: "gpt-local",
+        modelProvider: mode === "custom" ? "custom" : "openai",
+      },
+    });
+    if (mode !== "custom" && mode !== "explicit") {
+      assert.equal(sent.at(-1)?.method, "model/list");
+      assert.ok(!session.dispatched);
+      assert.ok(!JSON.stringify(sent).includes("private"));
+      const response =
+        mode === "error"
+          ? { id: 4, error: { code: -32601 } }
+          : {
+              id: 4,
+              result: {
+                nextCursor: mode === "partial" ? "next" : null,
+                data: [
+                  { model: "gpt-default", isDefault: true },
+                  ...(mode === "present" ? [{ model: "gpt-local" }] : []),
+                ],
+              },
+            };
+      session.parse(response);
+      session.parse(response);
+    }
+    assert.equal(sent.filter((r) => r.method === "turn/start").length, 1);
+    assert.equal(
+      (sent.at(-1)?.params as { model?: string }).model,
+      mode === "missing" ? "gpt-default" : undefined,
+    );
+    assert.deepEqual(notices, mode === "missing" ? ["gpt-default"] : []);
+  }
+});

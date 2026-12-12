@@ -8,6 +8,8 @@ import {
 import { parseDocument } from "../src/domain/document";
 import { validateInstanceStructure } from "../src/domain/library";
 import { synchronizeMasters } from "../src/domain/component-masters";
+import { runtimeNodes, prototypeProgram } from "../src/compiler/runtime";
+import { applyVariantAppearance } from "../src/runtime/FormaRuntime";
 
 // Independent Kiwi encoder fixture. Two pages (one internal), a text style,
 // a local symbol with multilingual text and an instance serialized after it.
@@ -804,6 +806,166 @@ function decodedFigma(nodes: unknown[], name = "project.fig") {
     "a".repeat(64),
   );
 }
+const stateEdge = (id: number, trigger = "ON_HOVER", extra = {}) => ({
+  event: { interactionType: trigger },
+  actions: [
+    {
+      connectionType: "INTERNAL_NODE",
+      navigationType: "SWAP_STATE",
+      transitionNodeID: figId(id),
+      transitionType: "INSTANT_TRANSITION",
+      ...extra,
+    },
+  ],
+});
+test("Figma component state cycles keep overrides, instance identity and independent page navigation", async () => {
+  const state = (id: number, target: number, trigger: string, red: number) =>
+    figNode(id, "SYMBOL", 2, {
+      name: "State " + id,
+      size: { x: 80, y: 40 },
+      fillPaints: [{ type: "SOLID", color: { r: red, g: 0, b: 0, a: 1 } }],
+      prototypeInteractions: [
+        stateEdge(
+          target,
+          trigger,
+          trigger === "ON_CLICK" ? { transitionType: "SMART_ANIMATE" } : {},
+        ),
+      ],
+    });
+  const label = (id: number, parent: number) =>
+    figNode(id, "TEXT", parent, {
+      name: "Title",
+      textData: { characters: "Title" },
+    });
+  const { document, issues } = await decodedFigma([
+    figNode(0, "DOCUMENT"),
+    figNode(1, "CANVAS", 0),
+    figNode(2, "CANVAS", 0, { internalOnly: true }),
+    state(3, 5, "ON_CLICK", 0),
+    label(4, 3),
+    state(5, 7, "ON_HOVER", 0.5),
+    label(6, 5),
+    state(7, 3, "ON_CLICK", 1),
+    label(8, 7),
+    figNode(9, "INSTANCE", 1, {
+      size: { x: 172, y: 40 },
+      symbolData: {
+        symbolID: figId(3),
+        symbolOverrides: [
+          {
+            guidPath: { guids: [figId(4)] },
+            textData: { characters: "Local title" },
+          },
+        ],
+      },
+    }),
+  ]);
+  const doc = parseDocument(JSON.parse(JSON.stringify(document)));
+  assert.equal(
+    issues.filter((i) => i.detail.includes("动效按即时切换显示")).length,
+    3,
+  );
+  assert.equal(prototypeProgram(doc), null);
+  const [instance] = doc.nodes,
+    change = instance.interaction!.variantChange!;
+  assert.equal(change.trigger, "click");
+  assert.equal(change.to.variantId, "fig-1-5");
+  const original = structuredClone(doc);
+  for (const symbolic of [false, true]) {
+    const [node] = runtimeNodes(doc, undefined, symbolic);
+    assert.deepEqual(
+      node.variantStates?.map((s) => [s.id, s.trigger, s.next]),
+      [
+        ["fig-1-3", "click", 1],
+        ["fig-1-5", "hover", 2],
+        ["fig-1-7", "click", 0],
+      ],
+    );
+    const checked = applyVariantAppearance(node, node.variantStates![1].patch!);
+    assert.notEqual(checked.style.background, node.style.background);
+    assert.equal(checked.style.width, 172);
+    assert.equal(checked.id, instance.id);
+    assert.equal(checked.children[0].text, "Local title");
+    assert.equal(checked.children[0].id, node.children[0].id);
+  }
+  assert.deepEqual(doc, original);
+  const explicit = structuredClone(doc);
+  explicit.nodes[0].instanceOverrides = ["style.fill"];
+  const [pinned] = runtimeNodes(explicit);
+  const alternate = applyVariantAppearance(
+    pinned,
+    pinned.variantStates![1].patch!,
+  );
+  assert.equal(alternate.style.background, pinned.style.background);
+  change.disabled = true;
+  assert.equal(runtimeNodes(doc)[0].variantStates, undefined);
+  instance.interaction!.actions = [{ kind: "back" }];
+  assert.deepEqual(prototypeProgram(doc)?.rules[instance.id], {
+    actions: [{ kind: "back" }],
+  });
+});
+test("long component state chains are bounded and report the affected origin", async () => {
+  const { document, issues } = await decodedFigma([
+    figNode(0, "DOCUMENT"),
+    figNode(1, "CANVAS", 0),
+    figNode(2, "CANVAS", 0, { internalOnly: true }),
+    ...Array.from({ length: 17 }, (_, i) =>
+      figNode(i + 3, "SYMBOL", 2, {
+        prototypeInteractions: i === 16 ? [] : [stateEdge(i + 4, "ON_CLICK")],
+      }),
+    ),
+    figNode(20, "INSTANCE", 1, { symbolData: { symbolID: figId(3) } }),
+  ]);
+  assert.equal(
+    runtimeNodes(parseDocument(document))[0].variantStates?.length,
+    16,
+  );
+  assert.deepEqual(
+    issues.filter((i) => i.detail.includes("交互链过长")).map((i) => i.node),
+    ["fig-1-3"],
+  );
+});
+
+test("Figma leaves unsupported prototype links and partial action sequences inert and reports them by source ID", async () => {
+  const bad = [
+    [stateEdge(5, "ON_PRESS")],
+    [
+      stateEdge(5, "ON_CLICK", {
+        connectionType: "URL",
+        url: "https://example.org",
+      }),
+    ],
+    [stateEdge(99)],
+    [stateEdge(5), stateEdge(5)],
+    [
+      {
+        ...stateEdge(5),
+        actions: [...stateEdge(5).actions, ...stateEdge(5).actions],
+      },
+    ],
+    [{ ...stateEdge(5), condition: { value: true } }],
+  ];
+  const { document, issues } = await decodedFigma([
+    figNode(0, "DOCUMENT"),
+    figNode(1, "CANVAS", 0),
+    figNode(5, "SYMBOL", 1),
+    ...bad.map((prototypeInteractions, i) =>
+      figNode(10 + i, "SYMBOL", 1, { prototypeInteractions }),
+    ),
+    figNode(20, "SYMBOL", 1, {
+      prototypeInteractions: [{ ...stateEdge(5), isDeleted: true }],
+    }),
+  ]);
+  const doc = parseDocument(document);
+  assert.ok(doc.nodes.every((n) => !n.interaction));
+  assert.deepEqual(
+    issues
+      .filter((i) => i.detail.includes("原型交互未迁移"))
+      .map((i) => i.node),
+    bad.map((_, i) => "fig-1-" + (10 + i)),
+  );
+  assert.ok(!JSON.stringify(doc).includes("example.org"));
+});
 test("Figma import bounds UTF-16 metadata, variant properties and text; frame-nested sections stay editable through reopen", async () => {
   const boundary = (n: number) => "a".repeat(n - 1) + "😀";
   const property = "State=" + boundary(200);

@@ -1,0 +1,296 @@
+{
+  "sha256": "baf0a1b1154a8e4ad98b2143482fddbcbeee13415f7fd672af71d973a67e1c2b",
+  "scope": "Whole-source data and compiled page occurrences. Visibility is the layer flag only. No pixel-comparison claim.",
+  "sourceRecords": 9586,
+  "sourceChanges": 227,
+  "sourceTypes": {
+    "INSTANCE": 108,
+    "SYMBOL": 119
+  },
+  "triggerTypes": {
+    "ON_HOVER": 216,
+    "ON_CLICK": 11
+  },
+  "transitions": {
+    "INSTANT_TRANSITION": 215,
+    "SMART_ANIMATE": 11,
+    "default": 1
+  },
+  "navigationTypes": {
+    "SWAP_STATE": 227
+  },
+  "templateChainLengths": {
+    "2": 563,
+    "3": 13,
+    "4": 1
+  },
+  "pages": [
+    {
+      "page": "Examples",
+      "changes": 182,
+      "visibility": {
+        "hidden": 78,
+        "shown": 104
+      },
+      "triggers": {
+        "hover": 182
+      },
+      "preview": {
+        "matched": 182,
+        "unchanged": 0,
+        "unchangedIds": []
+      },
+      "export": {
+        "matched": 182,
+        "unchanged": 0,
+        "unchangedIds": []
+      }
+    },
+    {
+      "page": "Composition guide",
+      "changes": 38,
+      "visibility": {
+        "hidden": 15,
+        "shown": 23
+      },
+      "triggers": {
+        "hover": 38
+      },
+      "preview": {
+        "matched": 38,
+        "unchanged": 0,
+        "unchangedIds": []
+      },
+      "export": {
+        "matched": 38,
+        "unchanged": 0,
+        "unchangedIds": []
+      }
+    },
+    {
+      "page": "AI Chat",
+      "changes": 7,
+      "visibility": {
+        "shown": 7
+      },
+      "triggers": {
+        "hover": 7
+      },
+      "preview": {
+        "matched": 7,
+        "unchanged": 0,
+        "unchangedIds": []
+      },
+      "export": {
+        "matched": 7,
+        "unchanged": 0,
+        "unchangedIds": []
+      }
+    },
+    {
+      "page": "Buttons",
+      "changes": 27,
+      "visibility": {
+        "shown": 27
+      },
+      "triggers": {
+        "hover": 27
+      },
+      "preview": {
+        "matched": 27,
+        "unchanged": 0,
+        "unchangedIds": []
+      },
+      "export": {
+        "matched": 27,
+        "unchanged": 0,
+        "unchangedIds": []
+      }
+    },
+    {
+      "page": "Calendar",
+      "changes": 2,
+      "visibility": {
+        "shown": 2
+      },
+      "triggers": {
+        "hover": 2
+      },
+      "preview": {
+        "matched": 2,
+        "unchanged": 0,
+        "unchangedIds": []
+      },
+      "export": {
+        "matched": 2,
+        "unchanged": 0,
+        "unchangedIds": []
+      }
+    },
+    {
+      "page": "Cards",
+      "changes": 20,
+      "visibility": {
+        "hidden": 8,
+        "shown": 12
+      },
+      "triggers": {
+        "hover": 20
+      },
+      "preview": {
+        "matched": 20,
+        "unchanged": 0,
+        "unchangedIds": []
+      },
+      "export": {
+        "matched": 20,
+        "unchanged": 0,
+        "unchangedIds": []
+      }
+    },
+    {
+      "page": "Dialog",
+      "changes": 43,
+      "visibility": {
+        "shown": 35,
+        "hidden": 8
+      },
+      "triggers": {
+        "hover": 43
+      },
+      "preview": {
+        "matched": 43,
+        "unchanged": 0,
+        "unchangedIds": []
+      },
+      "export": {
+        "matched": 43,
+        "unchanged": 0,
+        "unchangedIds": []
+      }
+    },
+    {
+      "page": "Menu",
+      "changes": 7,
+      "visibility": {
+        "shown": 7
+      },
+      "triggers": {
+        "hover": 7
+      },
+      "preview": {
+        "matched": 7,
+        "unchanged": 0,
+        "unchangedIds": []
+      },
+      "export": {
+        "matched": 7,
+        "unchanged": 0,
+        "unchangedIds": []
+      }
+    },
+    {
+      "page": "Notification",
+      "changes": 4,
+      "visibility": {
+        "shown": 4
+      },
+      "triggers": {
+        "hover": 4
+      },
+      "preview": {
+        "matched": 4,
+        "unchanged": 0,
+        "unchangedIds": []
+      },
+      "export": {
+        "matched": 4,
+        "unchanged": 0,
+        "unchangedIds": []
+      }
+    },
+    {
+      "page": "Pagination",
+      "changes": 15,
+      "visibility": {
+        "shown": 15
+      },
+      "triggers": {
+        "hover": 15
+      },
+      "preview": {
+        "matched": 15,
+        "unchanged": 0,
+        "unchangedIds": []
+      },
+      "export": {
+        "matched": 15,
+        "unchanged": 0,
+        "unchangedIds": []
+      }
+    },
+    {
+      "page": "Forms",
+      "changes": 11,
+      "visibility": {
+        "hidden": 4,
+        "shown": 7
+      },
+      "triggers": {
+        "hover": 11
+      },
+      "preview": {
+        "matched": 11,
+        "unchanged": 0,
+        "unchangedIds": []
+      },
+      "export": {
+        "matched": 11,
+        "unchanged": 0,
+        "unchangedIds": []
+      }
+    },
+    {
+      "page": "Sections",
+      "changes": 105,
+      "visibility": {
+        "hidden": 37,
+        "shown": 68
+      },
+      "triggers": {
+        "hover": 105
+      },
+      "preview": {
+        "matched": 105,
+        "unchanged": 0,
+        "unchangedIds": []
+      },
+      "export": {
+        "matched": 105,
+        "unchanged": 0,
+        "unchangedIds": []
+      }
+    },
+    {
+      "page": "Component Playground",
+      "changes": 38,
+      "visibility": {
+        "hidden": 10,
+        "shown": 28
+      },
+      "triggers": {
+        "hover": 38
+      },
+      "preview": {
+        "matched": 38,
+        "unchanged": 0,
+        "unchangedIds": []
+      },
+      "export": {
+        "matched": 38,
+        "unchanged": 0,
+        "unchangedIds": []
+      }
+    }
+  ]
+}

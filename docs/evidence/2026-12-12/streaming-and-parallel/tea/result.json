@@ -1,0 +1,140 @@
+{
+  "lanes": 3,
+  "timing": {
+    "firstText": 5406,
+    "firstChild": 28572,
+    "firstDraft": 72208,
+    "peak": 3,
+    "initial": 1,
+    "total": 271708
+  },
+  "peakTasks": 3,
+  "checkedDrafts": [
+    "确认订单"
+  ],
+  "textDeltas": 268,
+  "stoppedReason": "completed",
+  "model": "cli:codex",
+  "plan": {
+    "summary": "山茶茶室｜为准备到店自取的顾客设计单品点单闭环。首页浏览分类和主推冷泡；详情理解产区、原叶和口感；确认页核对今日约15分钟、自取、1杯、¥28；成功页凭演示取茶号 A028 到柜台领取。暖白 #F7F5EC、茶绿 #263D30，8px 节奏，原生可编辑杯形插画。",
+    "deliverables": [
+      "editable_design",
+      "react_project"
+    ],
+    "flows": [
+      {
+        "from": "menu",
+        "to": "tea",
+        "trigger": "click",
+        "sourceLabel": "查看茶品"
+      },
+      {
+        "from": "tea",
+        "to": "order",
+        "trigger": "click",
+        "sourceLabel": "加入订单"
+      },
+      {
+        "from": "order",
+        "to": "success",
+        "trigger": "click",
+        "sourceLabel": "确认下单"
+      },
+      {
+        "from": "success",
+        "to": "menu",
+        "trigger": "click",
+        "sourceLabel": "返回茶单"
+      }
+    ],
+    "screens": [
+      {
+        "status": "done",
+        "sectionsBuilt": 3,
+        "repairRounds": 1,
+        "key": "menu",
+        "title": "茶单首页",
+        "width": 393,
+        "height": 852,
+        "role": "primary",
+        "artboardId": "6ddd5569-14ef-4edd-ad92-a2485ec1c819",
+        "qaPass": true,
+        "visualReview": "skipped"
+      },
+      {
+        "status": "done",
+        "sectionsBuilt": 3,
+        "repairRounds": 0,
+        "key": "tea",
+        "title": "茶品详情",
+        "width": 393,
+        "height": 852,
+        "role": "detail",
+        "artboardId": "761e7fec-1597-4fdc-b776-763487ed9d33",
+        "qaPass": true,
+        "visualReview": "skipped"
+      },
+      {
+        "status": "done",
+        "sectionsBuilt": 3,
+        "repairRounds": 0,
+        "key": "order",
+        "title": "确认订单",
+        "width": 393,
+        "height": 852,
+        "role": "detail",
+        "artboardId": "d3f5811e-045f-45dc-aefe-16e5615104df",
+        "qaPass": true,
+        "visualReview": "skipped"
+      },
+      {
+        "status": "done",
+        "sectionsBuilt": 3,
+        "repairRounds": 1,
+        "key": "success",
+        "title": "下单成功",
+        "width": 393,
+        "height": 852,
+        "role": "detail",
+        "artboardId": "03a6f828-ef9e-44b8-9daf-7783e808daae",
+        "qaPass": true,
+        "visualReview": "skipped"
+      }
+    ],
+    "updatedAt": "2026-12-12T08:14:01.293Z"
+  },
+  "qa": [
+    {
+      "pass": false,
+      "p0": 1
+    },
+    {
+      "pass": true,
+      "p0": 0
+    },
+    {
+      "pass": true,
+      "p0": 0
+    },
+    {
+      "pass": true,
+      "p0": 0
+    },
+    {
+      "pass": false,
+      "p0": 1
+    },
+    {
+      "pass": true,
+      "p0": 0
+    }
+  ],
+  "nodes": {
+    "created": 213,
+    "updated": 17,
+    "removed": 0,
+    "tokensBound": 0,
+    "componentsInserted": 0
+  },
+  "modelReply": "已在 Forma 完成四张 393×852 可编辑画板。原型默认从茶单首页打开，已核对四个按钮的跳转，试玩路径为「查看茶品 → 加入订单 → 确认下单 → 返回茶单」。\n\n订单展示桂花乌龙冷泡茶 ¥28、1 杯、下单后约 15 分钟到店自取，成功页显示演示取茶号 **A028**。玻璃杯插画由可编辑图层组成，原叶产区标为「待门店确认」。\n\n可编辑设计稿和 React 工程的打包状态见交付卡。\n\n"
+}

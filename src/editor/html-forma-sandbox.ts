@@ -23,6 +23,7 @@ import { commitEditorOperations } from "../application/geometry-preview";
 import { layoutBounds } from "../domain/geometry";
 import { subtreeIds } from "../domain/tree";
 import { maxLayerDimension } from "../domain/document-limits";
+import { paintArrival } from "./agent/stream-paint";
 import { exportNodeAsRaster } from "../infrastructure/static-export";
 
 const spacing = [
@@ -193,6 +194,61 @@ function openLayoutSandbox(frame: HTMLIFrameElement) {
   return doc;
 }
 
+// Input is cumulative, already sanitized and detached. Reuse the common tree
+// so completed sections, loaded images and their animations stay in place.
+function patchPreview(root: Element, content: DocumentFragment) {
+  const additions: Element[] = [];
+  const work: [ParentNode, ParentNode][] = [[root, content]];
+  while (work.length) {
+    const [parent, source] = work.pop()!;
+    let previous = parent.firstChild;
+    for (const next of Array.from(source.childNodes)) {
+      const current = previous;
+      previous = current?.nextSibling ?? null;
+      if (current?.isEqualNode(next)) continue;
+      if (current?.nodeType === 3 && next.nodeType === 3) {
+        const text = current as Text;
+        const value = (next as Text).data;
+        if (value.startsWith(text.data))
+          text.appendData(value.slice(text.length));
+        else text.data = value;
+        continue;
+      }
+      if (current?.nodeType === 1 && next.nodeType === 1) {
+        const old = current as Element;
+        const fresh = next as Element;
+        if (
+          old.localName === fresh.localName &&
+          old.namespaceURI === fresh.namespaceURI
+        ) {
+          for (const attr of Array.from(old.attributes)) {
+            if (!fresh.hasAttributeNS(attr.namespaceURI, attr.localName))
+              old.removeAttributeNode(attr);
+          }
+          for (const attr of fresh.attributes) {
+            if (
+              old.getAttributeNS(attr.namespaceURI, attr.localName) !==
+              attr.value
+            )
+              old.setAttributeNodeNS(attr.cloneNode() as Attr);
+          }
+          work.push([old, fresh]);
+          continue;
+        }
+      }
+      if (current) current.replaceWith(next);
+      else parent.appendChild(next);
+      if (next.nodeType === 1) additions.push(next as Element);
+    }
+    while (previous) {
+      const stale = previous;
+      previous = stale.nextSibling;
+      stale.remove();
+    }
+  }
+  return additions;
+}
+
 // The stream keeps a single isolated document per preview. The HTML received
 // so far may be incomplete. Parse it in an inert template before attaching it.
 export function createSectionPreviewRenderer(frame: HTMLIFrameElement) {
@@ -206,6 +262,8 @@ export function createSectionPreviewRenderer(frame: HTMLIFrameElement) {
   root.id = "forma-html-root";
   root.inert = true;
   doc.body.appendChild(root);
+  let lastWidth = 0;
+  let lastCss: string | undefined;
   return (
     html: string,
     css: string | undefined,
@@ -235,18 +293,24 @@ export function createSectionPreviewRenderer(frame: HTMLIFrameElement) {
           element.removeAttributeNode(attr);
       }
     }
-    root.style.cssText =
-      "position:relative;display:flow-root;height:auto;min-height:1px;width:" +
-      dimension(width) +
-      "px";
-    style.textContent = utilities + "\n" + clean.css;
-    root.replaceChildren(template.content);
-    for (const img of root.querySelectorAll<HTMLImageElement>(
+    if (width !== lastWidth) {
+      root.style.cssText =
+        "position:relative;display:flow-root;height:auto;min-height:1px;width:" +
+        dimension(width) +
+        "px";
+      lastWidth = width;
+    }
+    if (lastCss !== clean.css) {
+      style.textContent = utilities + "\n" + clean.css;
+      lastCss = clean.css;
+    }
+    for (const img of template.content.querySelectorAll<HTMLImageElement>(
       "img[data-forma-asset-id]",
     )) {
       const asset = base.images?.[img.getAttribute("data-forma-asset-id")!];
       if (asset && /^data:image\//i.test(asset.data)) img.src = asset.data;
     }
+    paintArrival(patchPreview(root, template.content));
     return sectionHeight(root);
   };
 }

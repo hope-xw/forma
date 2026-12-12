@@ -1,5 +1,7 @@
 # Forma 设计工具交接文档
 
+**2026-12-12 · 0.28.0 边聊边画，多页并行。** [原速录屏、对照和可编辑稿](evidence/2026-12-12/streaming-and-parallel/index.html) · [范围与复跑](evidence/2026-12-12/streaming-and-parallel/REPORT.md) · [后续](initiatives/2026-12-12-streaming-and-parallel/TASKS.md)。在输入栏开启「多 Agent」并从引擎列表选择 2、3、4 路。内置引擎或托管 Codex 先画参考页，至少两页待画时才分工。整包工具只能在返回后呈现。五题对照含一次超时，首批可编辑层等待未明显变化。大 Figma 样本剩 150 条说明，团队改版、真机、费用和独立盲评仍待核对。
+
 **2026-12-12 · 0.27.0 原稿保护与改版。** [离线验收与可编辑样稿](evidence/2026-12-12/delivery-reliability/index.html) · [实测、边界与复跑](evidence/2026-12-12/delivery-reliability/REPORT.md) · [工作流约定](specs/DELIVERY-RELIABILITY.md) · [任务状态](initiatives/2026-12-12-delivery-reliability/TASKS.md)。开发模式保护设计内容，局改校验多选及手动字段，改跳转保留流程和滚动。语义色默认绑定，可选仅应用色值。回写请用界面工程 ZIP。两轮各 72 个浏览器场景、42 份工程。[大文档实测](evidence/2026-12-12/delivery-reliability/bench.json)中千层以上平铺场景与 128 板聚焦拖动分开记录。移动真机、真实模型盲评、团队改版试点仍待安排。
 
 **2026-12-12 · 0.26.0 修复前盘点。** 先看[可筛选的离线报告](evidence/2026-12-12/project-audit/index.html)、[16 项工作流与 14 组问题](evidence/2026-12-12/project-audit/REPORT.md)及[后续任务](initiatives/2026-12-12-delivery-reliability/TASKS.md)。默认 68 个浏览器场景通过。工程须补跑 `agent-wave-ab` 再验 41 个 ZIP，另测 `assets-libraries`。开发检查误删、AI 多选越界、回写样式失真和流程字段丢失均未修复。下文早期条目保留当时口径，当前文件容器为 `.forma`，MCP 有 11 个工具，源码可通过 Git 标签定位。

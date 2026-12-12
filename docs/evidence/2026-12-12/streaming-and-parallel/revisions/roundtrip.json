@@ -1,0 +1,483 @@
+{
+  "browser": "158.0.8127.108",
+  "samples": {
+    "aura-showcase": {
+      "review": "React 工程回写\n16 项改动\n写入设计稿\nsrc/Page2.tsx · 移动主按钮 · interaction → {\"actions\":[{\"kind\":\"navigate\",\"target\":\"mkt-desktop\"}]}\nsrc/Page2.nodes.json · Aura Studio · 营销官网 (Desktop) · layoutBreakpoints → [{\"maxWidth\":768,\"opacity\":0.8}]\nsrc/Page2.nodes.json · Logo 图标框 · gradient → 默认\nsrc/Page2.nodes.json · Logo 图标框 · fill → #ff0000\nsrc/Page2.nodes.json · Logo 图标框 · fillOpacity → 1\nsrc/Page2.nodes.json · 品牌名 · lineHeight → 24 px（16 px × 1.5，固定行高，后续不随字号变化）\nsrc/Page2.nodes.json · 导航 · 核心能力 · lineHeight → 22\nsrc/Page2.nodes.json · 进入工作台 CTA · gradient → 默认\nsrc/Page2.nodes.json · 进入工作台 CTA · fill → #ff0000\nsrc/Page2.nodes.json · 进入工作台 CTA · fillOpacity → 1\nsrc/Page2.nodes.json · Aura Studio · 移动 H5 官网 (390) · children → [\"mkt-mob-brand\",\"mkt-mob-h1\",\"mkt-mob-sub\",\"mkt-mob-cta\",\"mkt-mob-card-1\",\"mkt-mob-card-0\",\"mkt-mob-card-2\"]\nsrc/tokens.css · brandPrimary · dark → #654abc\nindex.html · 移动主标题 · offsetX → 24\nindex.html · 移动主标题 · offsetY → 0\nindex.html · 移动主标题 · color → #ff497b\nindex.html · 移动主标题 · colorOpacity → 1\n关闭\n应用到原设计稿",
+      "original": {
+        "layers": 253,
+        "instances": 0,
+        "vectors": 13,
+        "bound": 145,
+        "actions": 12
+      },
+      "restored": {
+        "layers": 253,
+        "instances": 0,
+        "vectors": 13,
+        "bound": 144,
+        "actions": 12
+      },
+      "boards": [
+        {
+          "id": "mkt-desktop",
+          "viewport": 1440,
+          "layers": 107,
+          "differentDomRows": 0,
+          "otherCount": 107,
+          "firstDifferences": [],
+          "paint": {
+            "width": 1440,
+            "height": 2120,
+            "changed": 9080,
+            "over16": 0,
+            "max": 15,
+            "differences": []
+          },
+          "extra": false
+        },
+        {
+          "id": "mkt-mobile",
+          "viewport": 390,
+          "layers": 18,
+          "differentDomRows": 0,
+          "otherCount": 18,
+          "firstDifferences": [],
+          "paint": {
+            "width": 390,
+            "height": 980,
+            "changed": 0,
+            "over16": 0,
+            "max": 0,
+            "differences": []
+          },
+          "extra": false
+        },
+        {
+          "id": "ws-desktop",
+          "viewport": 1440,
+          "layers": 116,
+          "differentDomRows": 0,
+          "otherCount": 116,
+          "firstDifferences": [],
+          "paint": {
+            "width": 1440,
+            "height": 900,
+            "changed": 0,
+            "over16": 0,
+            "max": 0,
+            "differences": []
+          },
+          "extra": false
+        },
+        {
+          "id": "ws-deploy-modal",
+          "viewport": 440,
+          "layers": 12,
+          "differentDomRows": 0,
+          "otherCount": 12,
+          "firstDifferences": [],
+          "paint": {
+            "width": 440,
+            "height": 410,
+            "changed": 7,
+            "over16": 0,
+            "max": 1,
+            "differences": []
+          },
+          "extra": false
+        },
+        {
+          "id": "mkt-desktop",
+          "viewport": 375,
+          "layers": 107,
+          "differentDomRows": 0,
+          "otherCount": 107,
+          "firstDifferences": [],
+          "paint": {
+            "width": 375,
+            "height": 2120,
+            "changed": 0,
+            "over16": 0,
+            "max": 0,
+            "differences": []
+          },
+          "extra": true
+        },
+        {
+          "id": "mkt-desktop",
+          "viewport": 768,
+          "layers": 107,
+          "differentDomRows": 0,
+          "otherCount": 107,
+          "firstDifferences": [],
+          "paint": {
+            "width": 768,
+            "height": 2120,
+            "changed": 0,
+            "over16": 0,
+            "max": 0,
+            "differences": []
+          },
+          "extra": true
+        },
+        {
+          "id": "mkt-desktop",
+          "viewport": 769,
+          "layers": 107,
+          "differentDomRows": 0,
+          "otherCount": 107,
+          "firstDifferences": [],
+          "paint": {
+            "width": 769,
+            "height": 2120,
+            "changed": 0,
+            "over16": 0,
+            "max": 0,
+            "differences": []
+          },
+          "extra": true
+        }
+      ],
+      "nativeChanged": [
+        "mkt-desktop",
+        "mkt-logo-badge",
+        "mkt-brand-name",
+        "mkt-nav-link-0",
+        "mkt-nav-cta",
+        "mkt-mob-h1",
+        "mkt-mob-cta"
+      ],
+      "editedAndReturnedStyles": [
+        {
+          "fills": [
+            [
+              "none",
+              "rgb(255, 0, 0)"
+            ],
+            [
+              "none",
+              "rgb(255, 0, 0)"
+            ]
+          ],
+          "heights": [
+            "24px",
+            "22px"
+          ]
+        },
+        {
+          "fills": [
+            [
+              "none",
+              "rgb(255, 0, 0)"
+            ],
+            [
+              "none",
+              "rgb(255, 0, 0)"
+            ]
+          ],
+          "heights": [
+            "24px",
+            "22px"
+          ]
+        }
+      ],
+      "navigation": "mkt-mob-cta → mkt-desktop"
+    },
+    "mobile-studio": {
+      "review": "React 工程回写\n3 项改动\n写入设计稿\nsrc/Page2.nodes.json · 资料库 · color → mobile-color-muted\nsrc/Page2.nodes.json · 资料库 · text → 账户设置\nsrc/Page2.nodes.json · 开关 · control → {\"kind\":\"switch\",\"label\":\"开关\",\"value\":false,\"disabled\":false,\"palette\":{\"accent\":\"#25a975\",\"track\":\"#e9edf4\",\"surface\":\"#ffffff\",\"border\":\"#dce2ec\"}}\n关闭\n应用到原设计稿",
+      "original": {
+        "layers": 1575,
+        "instances": 85,
+        "vectors": 495,
+        "bound": 878,
+        "actions": 24
+      },
+      "restored": {
+        "layers": 1575,
+        "instances": 85,
+        "vectors": 495,
+        "bound": 878,
+        "actions": 24
+      },
+      "boards": [
+        {
+          "id": "2af89d1d-c8f4-44d3-81e4-76cfd259bd44",
+          "viewport": 1210,
+          "layers": 136,
+          "differentDomRows": 0,
+          "otherCount": 136,
+          "firstDifferences": [],
+          "paint": {
+            "width": 1210,
+            "height": 834,
+            "changed": 0,
+            "over16": 0,
+            "max": 0,
+            "differences": []
+          },
+          "extra": false
+        },
+        {
+          "id": "e863a26f-7063-424d-8ca5-a2de05846262",
+          "viewport": 1210,
+          "layers": 74,
+          "differentDomRows": 0,
+          "otherCount": 74,
+          "firstDifferences": [],
+          "paint": {
+            "width": 1210,
+            "height": 834,
+            "changed": 0,
+            "over16": 0,
+            "max": 0,
+            "differences": []
+          },
+          "extra": false
+        },
+        {
+          "id": "5e8b5438-0587-463c-a0d6-cd0599bacde8",
+          "viewport": 1210,
+          "layers": 68,
+          "differentDomRows": 0,
+          "otherCount": 68,
+          "firstDifferences": [],
+          "paint": {
+            "width": 1210,
+            "height": 834,
+            "changed": 0,
+            "over16": 0,
+            "max": 0,
+            "differences": []
+          },
+          "extra": false
+        },
+        {
+          "id": "3043708f-e647-48a1-b52d-0bd7daf226ab",
+          "viewport": 1210,
+          "layers": 74,
+          "differentDomRows": 0,
+          "otherCount": 74,
+          "firstDifferences": [],
+          "paint": {
+            "width": 1210,
+            "height": 834,
+            "changed": 0,
+            "over16": 0,
+            "max": 0,
+            "differences": []
+          },
+          "extra": false
+        },
+        {
+          "id": "fb60e9db-72ea-4d32-8215-4f8a7269b9bd",
+          "viewport": 1210,
+          "layers": 38,
+          "differentDomRows": 0,
+          "otherCount": 38,
+          "firstDifferences": [],
+          "paint": {
+            "width": 1210,
+            "height": 834,
+            "changed": 0,
+            "over16": 0,
+            "max": 0,
+            "differences": []
+          },
+          "extra": false
+        },
+        {
+          "id": "sheet-c03ed0aa-dbee-40a5-8e55-1fd61bc77854",
+          "viewport": 402,
+          "layers": 62,
+          "differentDomRows": 0,
+          "otherCount": 62,
+          "firstDifferences": [],
+          "paint": {
+            "width": 402,
+            "height": 730,
+            "changed": 0,
+            "over16": 0,
+            "max": 0,
+            "differences": []
+          },
+          "extra": false
+        },
+        {
+          "id": "17b1d254-3d68-4f41-8bff-8752401574f7",
+          "viewport": 390,
+          "layers": 59,
+          "differentDomRows": 0,
+          "otherCount": 59,
+          "firstDifferences": [],
+          "paint": {
+            "width": 390,
+            "height": 844,
+            "changed": 0,
+            "over16": 0,
+            "max": 0,
+            "differences": []
+          },
+          "extra": false
+        },
+        {
+          "id": "e3d36fb4-dda1-4ead-b985-f21f0521b013",
+          "viewport": 390,
+          "layers": 70,
+          "differentDomRows": 0,
+          "otherCount": 70,
+          "firstDifferences": [],
+          "paint": {
+            "width": 390,
+            "height": 844,
+            "changed": 0,
+            "over16": 0,
+            "max": 0,
+            "differences": []
+          },
+          "extra": false
+        },
+        {
+          "id": "656bd4d2-13d7-4a00-bab0-81c16c5f8acb",
+          "viewport": 390,
+          "layers": 47,
+          "differentDomRows": 0,
+          "otherCount": 47,
+          "firstDifferences": [],
+          "paint": {
+            "width": 390,
+            "height": 844,
+            "changed": 0,
+            "over16": 0,
+            "max": 0,
+            "differences": []
+          },
+          "extra": false
+        },
+        {
+          "id": "95a3e457-95f8-4b1f-ae35-1447db6c4215",
+          "viewport": 390,
+          "layers": 66,
+          "differentDomRows": 0,
+          "otherCount": 66,
+          "firstDifferences": [],
+          "paint": {
+            "width": 390,
+            "height": 844,
+            "changed": 0,
+            "over16": 0,
+            "max": 0,
+            "differences": []
+          },
+          "extra": false
+        },
+        {
+          "id": "77f272c8-b198-4143-922d-44014c89e546",
+          "viewport": 1440,
+          "layers": 311,
+          "differentDomRows": 0,
+          "otherCount": 311,
+          "firstDifferences": [],
+          "paint": {
+            "width": 1440,
+            "height": 1024,
+            "changed": 0,
+            "over16": 0,
+            "max": 0,
+            "differences": []
+          },
+          "extra": false
+        },
+        {
+          "id": "6d8bd64c-b80b-41a2-9663-f9cd6414fc68",
+          "viewport": 1440,
+          "layers": 311,
+          "differentDomRows": 0,
+          "otherCount": 311,
+          "firstDifferences": [],
+          "paint": {
+            "width": 1440,
+            "height": 1024,
+            "changed": 0,
+            "over16": 0,
+            "max": 0,
+            "differences": []
+          },
+          "extra": false
+        },
+        {
+          "id": "atlas-tablet-root",
+          "viewport": 1180,
+          "layers": 100,
+          "differentDomRows": 0,
+          "otherCount": 100,
+          "firstDifferences": [],
+          "paint": {
+            "width": 1180,
+            "height": 820,
+            "changed": 0,
+            "over16": 0,
+            "max": 0,
+            "differences": []
+          },
+          "extra": false
+        },
+        {
+          "id": "atlas-phone-root",
+          "viewport": 390,
+          "layers": 85,
+          "differentDomRows": 0,
+          "otherCount": 85,
+          "firstDifferences": [],
+          "paint": {
+            "width": 390,
+            "height": 844,
+            "changed": 0,
+            "over16": 0,
+            "max": 0,
+            "differences": []
+          },
+          "extra": false
+        },
+        {
+          "id": "atlas-note-root",
+          "viewport": 390,
+          "layers": 60,
+          "differentDomRows": 0,
+          "otherCount": 60,
+          "firstDifferences": [],
+          "paint": {
+            "width": 390,
+            "height": 844,
+            "changed": 1,
+            "over16": 0,
+            "max": 15,
+            "differences": []
+          },
+          "extra": false
+        },
+        {
+          "id": "atlas-sheet-root",
+          "viewport": 348,
+          "layers": 14,
+          "differentDomRows": 0,
+          "otherCount": 14,
+          "firstDifferences": [],
+          "paint": {
+            "width": 348,
+            "height": 246,
+            "changed": 0,
+            "over16": 0,
+            "max": 0,
+            "differences": []
+          },
+          "extra": false
+        }
+      ],
+      "nativeChanged": [
+        "86f9bd4b-70f2-43f3-99bc-61a68e6c5e7a",
+        "850557cb-b55e-4fcc-bb12-55f3d127c4cd"
+      ],
+      "switch": "false → true"
+    }
+  }
+}

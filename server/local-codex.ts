@@ -1,4 +1,6 @@
+import { cliEnvironment } from "./cli-environment";
 import { execFile } from "node:child_process";
+import { createInterface } from "node:readline";
 import { constants } from "node:fs";
 import { access, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import { homedir, tmpdir } from "node:os";
@@ -233,11 +235,16 @@ const editInstructions =
 
 const flowInstructions = `你是 Forma 的交互设计师。根据用户需求设计可操作的中文移动 Web 流程，生成严格的 JSON。画板、可见文本、信息卡片、状态标签和操作按钮都能编辑。按钮和标签使用现有 Ant Design 5 原生实例。只生成用户所需的画面。第一个 screen 为流程入口；key 使用不同的英文标识。role 选择 list/detail/dialog/empty/failure/page。rows 是简洁真实的样例数据，保持订单等身份、金额与状态一致。description 是用户决策需要的信息。无意义的 status/description/rows/actions 留空。首次提供少量一致的样例记录。当主操作会让待处理列表清空时，submit 指向空态。确认使用真实 overlay，放弃用 close；在线提交使用 submit 指向成功目的地，failure 指向失败画板；失败页的重试也用 submit，离线指回失败页，联网时进入同一成功页。普通 navigate/overlay 的 failure 为空字符串，close 的 target 和 failure 都为空字符串。优先成功、失败和恢复均可走通，避免从空态返回已完成的记录。所有画板必须从第一屏可达。按需求提供明确的按钮文案，移动端标题宜短，行值简短，最多 10 屏。若请求不适合新增流程，返回空 screens 和说明。用户需求如下。\n`;
 
-async function askCodex(
+export async function askCodex(
   schema: object,
   instructions: string,
   input: string,
   signal: AbortSignal,
+  options?: {
+    onSnapshot?: (text: string) => void;
+    onUsage?: (usage: { inputTokens: number; outputTokens: number }) => void;
+    timeoutMs?: number;
+  },
 ): Promise<unknown> {
   if (Buffer.byteLength(input) > 240_000)
     throw Error("当前选区内容过多，请选中较小的容器或图层");
@@ -249,6 +256,7 @@ async function askCodex(
     await writeFile(schemaFile, JSON.stringify(schema));
     const args = [
       "exec",
+      "--json",
       "--ignore-user-config",
       "--ephemeral",
       "--skip-git-repo-check",
@@ -283,11 +291,11 @@ async function askCodex(
         {
           cwd: dir,
           signal,
-          timeout: 175_000,
+          timeout: Math.min(175_000, options?.timeoutMs ?? 175_000),
           killSignal: "SIGKILL",
           maxBuffer: 2 * 1024 * 1024,
           encoding: "utf8",
-          env: { ...process.env, ELECTRON_RUN_AS_NODE: undefined },
+          env: cliEnvironment(process.env),
         },
         (err, _stdout, stderr) => {
           if (!err) return resolve();
@@ -308,6 +316,35 @@ async function askCodex(
           reject(Error(hint));
         },
       );
+      if (child.stdout && options) {
+        const lines = createInterface({
+          input: child.stdout,
+          crlfDelay: Infinity,
+        });
+        lines.on("line", (line) => {
+          if (signal.aborted) return;
+          try {
+            const row = JSON.parse(line);
+            if (
+              row.type === "item.updated" &&
+              row.item?.type === "agent_message" &&
+              typeof row.item.text === "string"
+            )
+              options.onSnapshot?.(row.item.text);
+            if (
+              row.type === "turn.completed" &&
+              Number.isSafeInteger(row.usage?.input_tokens) &&
+              Number.isSafeInteger(row.usage?.output_tokens)
+            )
+              options.onUsage?.({
+                inputTokens: row.usage.input_tokens,
+                outputTokens: row.usage.output_tokens,
+              });
+          } catch {
+            /* Only recognized public JSON events are used. */
+          }
+        });
+      }
       child.stdin?.on("error", () => {
         /* Process exit reports the actionable error. */
       });
@@ -320,18 +357,48 @@ async function askCodex(
   }
 }
 
+// The structured response also contains edits, IDs and raw JSON. Expose only
+// a growing prefix of its leading public message, never the unfinished object.
+export function codexMessageProgress(emit: (delta: string) => void) {
+  let seen = "";
+  return (snapshot: string) => {
+    const part =
+      /^\s*\{\s*"message"\s*:\s*"((?:[^"\\\x00-\x1f]|\\(?:["\\/bfnrt]|u[\da-fA-F]{4}))*)/.exec(
+        snapshot,
+      )?.[1];
+    if (!part) return;
+    const message: string = JSON.parse('"' + part + '"').replace(
+      /[\ud800-\udbff]$/,
+      "",
+    );
+    if (
+      message.length > 2000 ||
+      message.length <= seen.length ||
+      !message.startsWith(seen)
+    )
+      return;
+    emit(message.slice(seen.length));
+    seen = message;
+  };
+}
+
 export async function runLocalCodex(
   doc: DesignDocument,
   selection: string | null,
   prompt: string,
   signal: AbortSignal,
+  onText?: (delta: string) => void,
 ) {
+  const progress = onText
+    ? { onSnapshot: codexMessageProgress(onText) }
+    : undefined;
   if (selection === null) {
     const raw = await askCodex(
       z.toJSONSchema(flowSchema),
       flowInstructions,
       JSON.stringify({ request: prompt }),
       signal,
+      progress,
     );
     return compileCodexFlow(doc, raw);
   }
@@ -355,7 +422,13 @@ export async function runLocalCodex(
     boards: [...boards(doc)].map(([id, name]) => ({ id, name })),
     request: prompt,
   });
-  const raw = await askCodex(editOutputSchema, editInstructions, input, signal);
+  const raw = await askCodex(
+    editOutputSchema,
+    editInstructions,
+    input,
+    signal,
+    progress,
+  );
   const edits = codexEdits(doc, selection, raw);
   return {
     mode: edits.transaction ? "edit" : "answer",

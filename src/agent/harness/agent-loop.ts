@@ -393,7 +393,7 @@ export async function runHarnessAgentLoop(input: HarnessLoopInput) {
             idleTimeoutMs: input.idleTimeoutMs ?? 45_000,
             onReasoningDelta(delta) {
               pending += delta;
-              const delay = lastThought + 120 - performance.now();
+              const delay = lastThought + 32 - performance.now();
               if (delay <= 0) flushThought();
               else timer ??= setTimeout(flushThought, delay);
             },

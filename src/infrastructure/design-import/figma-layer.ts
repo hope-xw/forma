@@ -775,6 +775,5 @@ export function makeLayer(
         : raw.maskType === "VECTOR"
           ? "vector"
           : "alpha";
-  if (rows(raw.prototypeInteractions).length) warn("原型交互尚未迁移");
   return node;
 }

@@ -46,12 +46,27 @@ export const actionSchema = z.discriminatedUnion("kind", [
   z.object({ kind: z.literal("toggle"), variable: id }),
 ]);
 const sequence = z.array(actionSchema).max(64);
+export const maxComponentStates = 16;
+const variantRef = z.object({
+  libraryId: id.refine((key) => !Object.hasOwn(Object.prototype, key)),
+  componentId: id,
+  variantId: id,
+});
 export const interactionSchema = z.object({
   requiresOnline: z.literal(true).optional(),
   trigger: z.enum(["click", "hover", "delay"]).optional(),
   delayMs: z.number().int().min(0).max(2147483647).optional(),
   flow: z.string().trim().min(1).max(100).optional(),
   scroll: z.enum(["vertical", "horizontal", "both"]).optional(),
+  // Component state is local to this occurrence, independent of page navigation.
+  variantChange: z
+    .object({
+      trigger: z.enum(["hover", "click"]),
+      from: variantRef,
+      to: variantRef,
+      disabled: z.literal(true).optional(),
+    })
+    .optional(),
   condition: z
     .object({
       variable: id,

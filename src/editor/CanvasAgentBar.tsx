@@ -19,6 +19,12 @@ import {
   X,
   Zap,
 } from "lucide-react";
+import {
+  ParallelPagesButton,
+  type CanvasEngineOptions,
+} from "./agent/ParallelPagesButton";
+import { LiveText } from "./agent/LiveText";
+import type { LiveTextSource } from "./agent/live-text";
 import type { DesignDocument } from "../domain/document";
 import {
   resolveProjectMemoryScope,
@@ -68,6 +74,8 @@ export interface CanvasAgentBarProps extends CodexSourceProps {
   applyingProposal?: boolean;
   busy: boolean;
   progressText: string;
+  progressSource?: LiveTextSource;
+  engine?: CanvasEngineOptions;
   error: string;
   onOpenConfig(): void;
   onSendPrompt(input: {
@@ -437,6 +445,8 @@ export function CanvasAgentBar({
   applyingProposal = false,
   busy,
   progressText,
+  progressSource,
+  engine,
   error,
   onOpenConfig,
   onSendPrompt,
@@ -454,7 +464,10 @@ export function CanvasAgentBar({
   const [routingPreference, setRoutingPreference] = useState<
     "" | RoutingPreference
   >("");
-  const [explorationCount, setExplorationCount] = useState<1 | 3>(1);
+  const [draftExploration, setDraftExploration] = useState<1 | 3>(1);
+  const explorationCount = engine?.explorationCount ?? draftExploration;
+  const setExplorationCount =
+    engine?.setExplorationCount ?? setDraftExploration;
   const effectiveExplorationCount: 1 | 3 =
     localCodex || selectionCount > 0 ? 1 : explorationCount;
 
@@ -510,7 +523,9 @@ export function CanvasAgentBar({
   if (!open && !pendingProposal) return null;
 
   const isConfigured =
-    localCodex || Boolean(status?.configured && status.activeProfile);
+    localCodex ||
+    !!engine?.managedCli ||
+    Boolean(status?.configured && status.activeProfile);
   const supportsVision = Boolean(
     status?.activeProfile?.capabilities.supportsVision,
   );
@@ -550,7 +565,9 @@ export function CanvasAgentBar({
       ...(localCodex
         ? {}
         : {
-            ...(routingPreference ? { routingPreference } : {}),
+            ...(!engine?.managedCli && routingPreference
+              ? { routingPreference }
+              : {}),
             explorationCount: effectiveExplorationCount,
           }),
     });
@@ -708,25 +725,40 @@ export function CanvasAgentBar({
               onLocalCodexChange={onLocalCodexChange}
               disabled={busy}
             />
-            {/* Show active model chip ONLY when configured — eliminates duplicate unconnected nag */}
-            {!localCodex && isConfigured && status?.activeProfile && (
+            {!localCodex && engine?.managedCli && (
               <button
                 type="button"
                 className="canvas-agent-model-chip"
-                aria-label={`当前模型 ${status.activeProfile.providerName} ${status.activeProfile.selectedModel}，点击切换或配置`}
-                data-tip="切换或管理 AI 模型"
+                aria-label={`当前设计引擎 本机 CLI · ${engine.managedCli}，打开完整对话`}
+                data-tip="本机 CLI"
+                data-tip-desc="在完整对话的设计引擎菜单中切换"
                 data-tip-side="top"
-                onClick={onOpenConfig}
+                onClick={onOpenFullChat}
               >
-                <span
-                  className="agent-status-dot is-ready"
-                  aria-hidden="true"
-                />
-                <span>
-                  {compactModelLabel(status.activeProfile.selectedModel)}
-                </span>
+                <span>本机 CLI · {engine.managedCli}</span>
               </button>
             )}
+            {!localCodex &&
+              !engine?.managedCli &&
+              isConfigured &&
+              status?.activeProfile && (
+                <button
+                  type="button"
+                  className="canvas-agent-model-chip"
+                  aria-label={`当前模型 ${status.activeProfile.providerName} ${status.activeProfile.selectedModel}，点击切换或配置`}
+                  data-tip="切换或管理 AI 模型"
+                  data-tip-side="top"
+                  onClick={onOpenConfig}
+                >
+                  <span
+                    className="agent-status-dot is-ready"
+                    aria-hidden="true"
+                  />
+                  <span>
+                    {compactModelLabel(status.activeProfile.selectedModel)}
+                  </span>
+                </button>
+              )}
 
             <div className="canvas-agent-top-right">
               <button
@@ -953,7 +985,7 @@ export function CanvasAgentBar({
                   data-tip-desc="同时生成极简、专业高密与品牌张力 3 个方向供画布对比选用"
                   data-tip-side="top"
                   onClick={() =>
-                    setExplorationCount((prev) => (prev === 3 ? 1 : 3))
+                    setExplorationCount(explorationCount === 3 ? 1 : 3)
                   }
                 >
                   <Columns3 size={12} aria-hidden="true" />
@@ -961,43 +993,56 @@ export function CanvasAgentBar({
                 </button>
               )}
 
-              <label
-                className="wave-composer-route-pill"
-                data-tip="模型路由策略"
-                data-tip-desc="默认遵循模型配置中的路由策略，也可为本轮对话临时覆盖"
-                data-tip-side="top"
-              >
-                <Zap size={11} aria-hidden="true" />
-                <select
-                  aria-label="模型路由策略"
+              {engine && (
+                <ParallelPagesButton
+                  options={engine}
+                  busy={busy}
+                  exploring={effectiveExplorationCount === 3}
+                />
+              )}
+              {!engine?.managedCli && (
+                <label
+                  className="wave-composer-route-pill"
                   data-tip="模型路由策略"
-                  data-tip-desc="选择遵循配置，或临时切换智能路由、极速、旗舰策略"
+                  data-tip-desc="默认遵循模型配置中的路由策略，也可为本轮对话临时覆盖"
                   data-tip-side="top"
-                  value={routingPreference}
-                  disabled={busy}
-                  onChange={(ev) =>
-                    setRoutingPreference(
-                      ev.target.value as "" | RoutingPreference,
-                    )
-                  }
                 >
-                  <option value="">
-                    {status?.activeProfile?.routingPreference
-                      ? `遵循配置 (${ROUTING_PREF_LABELS[status.activeProfile.routingPreference]})`
-                      : "遵循配置"}
-                  </option>
-                  <option value="auto">智能路由</option>
-                  <option value="fast">极速</option>
-                  <option value="flagship">旗舰</option>
-                </select>
-              </label>
+                  <Zap size={11} aria-hidden="true" />
+                  <select
+                    aria-label="模型路由策略"
+                    data-tip="模型路由策略"
+                    data-tip-desc="选择遵循配置，或临时切换智能路由、极速、旗舰策略"
+                    data-tip-side="top"
+                    value={routingPreference}
+                    disabled={busy}
+                    onChange={(ev) =>
+                      setRoutingPreference(
+                        ev.target.value as "" | RoutingPreference,
+                      )
+                    }
+                  >
+                    <option value="">
+                      {status?.activeProfile?.routingPreference
+                        ? `遵循配置 (${ROUTING_PREF_LABELS[status.activeProfile.routingPreference]})`
+                        : "遵循配置"}
+                    </option>
+                    <option value="auto">智能路由</option>
+                    <option value="fast">极速</option>
+                    <option value="flagship">旗舰</option>
+                  </select>
+                </label>
+              )}
             </div>
           )}
 
           {busy && (
             <div className="canvas-agent-progress" role="status">
               <Loader2 size={13} className="agent-spin" />
-              <span>{progressText || "正在理解画布并构思设计方案…"}</span>
+              {progressSource ? (
+                <LiveText source={progressSource} limit={80} />
+              ) : (
+                <span>{progressText || "正在理解画布并构思设计方案…"}</span>
+              )}
             </div>
           )}
 

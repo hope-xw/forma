@@ -1,5 +1,6 @@
 import { agentTargets } from "../src/agent/edit-scope";
 import {
+  ModelRequestBudget,
   missingDeliverable,
   requestedPages,
   seedConfirmedScope,
@@ -9,6 +10,11 @@ import {
   cancelPageDraftSchema,
 } from "./page-task-controls";
 import { runManagedDelivery } from "./managed-delivery";
+import {
+  parallelPageScopeAllowed,
+  ParallelPages,
+} from "../src/agent/harness/parallel-pages";
+import { codexPageAdapter } from "./codex-pages";
 import { resumeDesignPlanSchema } from "../src/agent/harness/design-plan-schema";
 import type { IncomingMessage, ServerResponse } from "node:http";
 import { z } from "zod";
@@ -387,6 +393,9 @@ const chatRequestSchema = chatFields
   .extend({
     resumeDesignPlan: resumeDesignPlanSchema.optional(),
     parallelPages: z.boolean().optional(),
+    parallelPageLimit: z
+      .union([z.literal(2), z.literal(3), z.literal(4)])
+      .optional(),
     maxModelRequests: z.number().int().positive().max(100000).optional(),
     harnessMode: z.boolean().optional(),
     engineMode: z.enum(["builtin", "managed-cli"]).optional(),
@@ -1503,6 +1512,9 @@ export function createAgentRequestHandler(options: AgentHttpOptions = {}) {
             input.selection,
             input.prompt,
             AbortSignal.any([controller.signal, AbortSignal.timeout(180000)]),
+            wantsSse
+              ? (delta) => writeSse("text_delta", { step: 1, delta })
+              : undefined,
           );
           if (!controller.signal.aborted) {
             if (wantsSse) {
@@ -1683,10 +1695,27 @@ export function createAgentRequestHandler(options: AgentHttpOptions = {}) {
                 tools.skillProvider,
                 ctx,
               );
+              // The CLI manages its own turns. Limit isolated worker calls
+              // separately and leave the main editor invocation in control.
+              const workerBudget = new ModelRequestBudget(ctx.maxModelRequests);
+              const parallel =
+                cliId === "codex" &&
+                ctx.parallelPages &&
+                !ctx.attachments?.length &&
+                parallelPageScopeAllowed(ctx)
+                  ? new ParallelPages(
+                      ctx,
+                      codexPageAdapter(workerBudget),
+                      workerBudget,
+                      onEvent,
+                      run.dispatcher.openPageDraftAttempt,
+                    )
+                  : undefined;
               const executor = new HarnessCanvasToolExecutor(
                 ctx,
                 {
                   ...tools,
+                  onEvent: parallel?.onEvent ?? onEvent,
                   bridge: run.dispatcher,
                   capabilities,
                   enableScopePlan,
@@ -1745,7 +1774,11 @@ export function createAgentRequestHandler(options: AgentHttpOptions = {}) {
                     registry: harnessMcpRegistry,
                     runId: ctx.runId,
                     signal,
-                    onEvent,
+                    onEvent: parallel?.onEvent ?? onEvent,
+                    afterFinish: parallel
+                      ? (step, taskSignal) =>
+                          parallel.run(executor, step, taskSignal, 90000)
+                      : undefined,
                     prompt: [
                       ctx.sessionSummary,
                       ...(ctx.history ?? []).map(
@@ -1758,6 +1791,12 @@ export function createAgentRequestHandler(options: AgentHttpOptions = {}) {
                       .join("\n\n"),
                     systemPrompt: [
                       system.fullPrompt,
+                      ...(parallel
+                        ? [
+                            parallel.instructions,
+                            "The finish_artboard result includes parallelPages when workers ran. Wait for it before making any more tool calls.",
+                          ]
+                        : []),
                       ...(ctx.explorationCount === 3
                         ? [
                             "请使用 propose_html_design 或 propose_design_changes 在同一提案中提交三个不同方向的画板，供设计师比较。",

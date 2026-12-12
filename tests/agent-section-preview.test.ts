@@ -11,6 +11,7 @@ import {
   PageSectionPreviews,
 } from "../src/agent/harness/section-preview";
 import type { HarnessStreamEvent } from "../src/agent/harness/types";
+import { IncrementalDesignStreamParser } from "../src/agent/streaming-parser";
 
 type Preview = Extract<HarnessStreamEvent, { type: "section_preview" }>;
 const capabilities = inferModelCapabilities("openai", "openai-chat", "gpt-4.1");
@@ -123,7 +124,8 @@ for (const dsml of [false, true])
         assert.equal(events[0].artboardId, board.id);
         assert.equal(events[0].sectionName, "测试");
         assert.match(events[0].html, /第一段/);
-        assert.doesNotMatch(events[0].html, /unsafe|https|第二/);
+        assert.doesNotMatch(events[0].html, /unsafe|https|第二段/);
+        assert.match(events[0].html, /第二<\/p>/);
         assert.equal(executor.workingDocument.nodes.length, 1);
         const second = waitForBlock();
         delta("段</p>");
@@ -171,14 +173,16 @@ test("worker sections are incremental, board-bound and cleared independently eve
     html: '<main><h2>你好 } ] " 🌱 </h2><p>tail</p></main>',
   });
   feed('```json\n{"sections":[' + h.slice(0, h.indexOf("<p>")));
-  assert.equal(events.length, 1);
+  await sleep(65);
+  assert.ok(events.length >= 1);
   assert.equal(events[0].artboardId, "actual");
-  assert.match(events[0].html, /你好/);
+  assert.match(events.at(-1)!.html, /你好/);
   assert.doesNotMatch(events[0].html, /tail/);
   feed(
     h.slice(h.indexOf("<p>")) +
       ',{"name":"底部","html":"<section>第二块</section>',
   );
+  await sleep(65);
   const second = events.at(-1)!;
   assert.match(second.html, /第二块/);
   assert.notEqual(second.id, events[0].id);
@@ -202,7 +206,7 @@ test("interleaved preview IDs never retarget; locked or nonexistent roots, neste
     inputs.receive(0, { id, name, arguments: args });
   const prefix = JSON.stringify({
     artboardId: board.id,
-    html: '<main title="</div>"><!-- </div> --><p>hello',
+    html: '<main title="</div>"><!-- </div> --><p title="hello',
   }).slice(0, -2);
   send("one", prefix);
   send(
@@ -217,7 +221,8 @@ test("interleaved preview IDs never retarget; locked or nonexistent roots, neste
     JSON.stringify({ artboardId: "bad", html: "<p>bad</p>" }).slice(0, -1),
   );
   assert.equal(events.length, 0);
-  send("one", prefix + "</p>");
+  const closed = prefix + '\\">正文</p>';
+  send("one", closed);
   send(
     "two",
     JSON.stringify({
@@ -229,11 +234,11 @@ test("interleaved preview IDs never retarget; locked or nonexistent roots, neste
   assert.equal(events.length, 2);
   assert.notEqual(events[1].id, events[0].id);
   assert.equal(events[1].css, "");
-  send("one", prefix + "</p><div>late</div>");
+  send("one", closed + "<div>late</div>");
   inputs.finish("one");
   inputs.clear();
   executor.workingDocument.nodes[0].locked = true;
-  send("one", prefix + "</p>");
+  send("one", closed);
   await sleep(100);
   assert.deepEqual(
     events.slice(2).map((e) => [e.id, e.html]),
@@ -415,5 +420,44 @@ test("complete tool and page packets bypass preview, while a partial first packe
   assert.equal(events.length, 1);
   assert.match(events[0].html, /首段/);
   tools.clear();
+  assert.equal(events.at(-1)?.html, "");
+});
+
+test("a live text run advances inside a paragraph and holds broken tags, escapes and entities", () => {
+  const parser = new IncrementalDesignStreamParser(true);
+  const feed = (s: string) => parser.feedSectionDelta(s)?.html;
+  assert.equal(
+    feed('{"artboardId":"anchor","html":"<main><p title=\\"'),
+    undefined,
+  );
+  assert.match(feed('ok\\">新')!, /新<\/p><\/main>/);
+  assert.match(feed("茶&amp")!, /新茶<\/p>/);
+  assert.equal(feed(""), undefined);
+  assert.match(feed(";\\ud83c")!, /新茶&amp;<\/p>/);
+  assert.match(feed("\\udf31")!, /新茶&amp;🌱<\/p>/);
+  assert.equal(feed("<script>unsafe"), undefined);
+  assert.doesNotMatch(feed("</script>上架")!, /unsafe|script/);
+  assert.equal(feed('<img src=\\"https://private'), undefined);
+});
+
+test("a visible draft catches up to canonical tool input before compile and never replays late deltas", () => {
+  const events: Preview[] = [];
+  const tools = new ToolSectionPreviews(
+    (e) => events.push(e),
+    (id) => id === "x",
+  );
+  const push = (args: string) =>
+    tools.receive(0, { id: "draft", name, arguments: args });
+  const start = '{"artboardId":"x","html":"<p>开';
+  push(start);
+  push(start + "始");
+  const end = JSON.stringify({ html: "<p>开始旅程</p>", artboardId: "x" });
+  push(end);
+  push(end);
+  assert.equal(events.length, 2);
+  assert.match(events[0].html, /开<\/p>/);
+  assert.match(events[1].html, /开始旅程/);
+  assert.equal(events[1].id, events[0].id);
+  tools.finish("draft");
   assert.equal(events.at(-1)?.html, "");
 });

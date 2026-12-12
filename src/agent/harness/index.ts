@@ -18,7 +18,11 @@ import {
   seedConfirmedScope,
   missingDeliverable,
 } from "./delivery-checkpoint";
-import { ParallelPages } from "./parallel-pages";
+import {
+  ParallelPages,
+  parallelPageScopeAllowed,
+  singleBlankBoardSelected,
+} from "./parallel-pages";
 import { runHarnessAgentLoop } from "./agent-loop";
 import { emptyArtboards, HarnessCanvasToolExecutor } from "./canvas-tools";
 import { buildHarnessSystemPrompt } from "./context-manager";
@@ -75,9 +79,9 @@ export async function runHarnessDesignChat(
   const adapterConfig = { ...options.adapterConfig, model, capabilities };
   const requestBudget = new ModelRequestBudget(ctx.maxModelRequests);
   const modelFetch = requestBudget.transport(options.fetchImpl);
-  const adapter = (
-    options.useAiSdk === false ? createModelAdapter : createAiSdkAdapter
-  )(adapterConfig, modelFetch);
+  const createAdapter =
+    options.useAiSdk === false ? createModelAdapter : createAiSdkAdapter;
+  const adapter = createAdapter(adapterConfig, modelFetch);
   const requiredPageCount =
     ctx.confirmedScope?.screens.length || requestedPages(ctx.prompt);
   const runStructuredFallback = async (): Promise<HarnessChatResult> => {
@@ -151,11 +155,10 @@ export async function runHarnessDesignChat(
   const skills = new ProgressiveSkillLoader(options.skillProvider, ctx);
   const bridge =
     ctx.supportsClientBridge === false ? undefined : options.bridge;
-  const hasSelection = Boolean(ctx.selection || ctx.selectionCount);
-  const emptyBoards = emptyArtboards(ctx.document);
-  const selectedIsEmptyRoot =
-    (ctx.selectionCount ?? 1) === 1 &&
-    emptyBoards.some((board) => board.id === ctx.selection);
+  const hasSelection = Boolean(
+    ctx.selection || ctx.selectionCount || ctx.selectionIds?.length,
+  );
+  const selectedIsEmptyRoot = singleBlankBoardSelected(ctx);
   const enableScopePlan =
     !hasSelection &&
     !ctx.resumeDesignPlan &&
@@ -164,11 +167,14 @@ export async function runHarnessDesignChat(
   const parallel =
     ctx.parallelPages &&
     bridge &&
-    ctx.explorationCount !== 3 &&
-    (!hasSelection || selectedIsEmptyRoot)
+    ctx.engineMode !== "managed-cli" &&
+    parallelPageScopeAllowed(ctx)
       ? new ParallelPages(
           ctx,
-          adapter,
+          createAdapter(
+            adapterConfig,
+            requestBudget.transport(options.fetchImpl, "worker"),
+          ),
           requestBudget,
           options.onEvent,
           bridge.openPageDraftAttempt,
@@ -196,7 +202,7 @@ export async function runHarnessDesignChat(
     preloadedSkills: skills.preloadedSkills,
     enableScopePlan,
     supportsClientBridge: !!bridge,
-    emptyArtboards: emptyBoards,
+    emptyArtboards: emptyArtboards(ctx.document),
     resumeDesignPlan: executor.planManager.plan,
   });
   const messages: AdapterMessage[] = [
@@ -207,6 +213,7 @@ export async function runHarnessDesignChat(
         ctx.resumeDesignPlan
           ? "Continue the existing plan using its screen keys and bound artboard IDs."
           : "For a request for two or more screens, call set_design_plan FIRST. Use each screen key as create_artboard refId. Build and finish every screen, including details and overlays, and connect the intended flows with wire_prototype before summarizing.",
+        ...(parallel ? [parallel.instructions] : []),
         "Prefer resolve_icon (style color-badge for colorful King Kong / festival icons) and resolve_visual_asset with precise Chinese or English subjects. Use returned assets instead of guessing URLs.",
         "finish_artboard runs L1 deterministic QA and, when available, independent L2 screenshot review. Immediately fix returned P0 issues with targeted append_html_section(..., replaceNodeId), resolve_visual_asset, or mutate_nodes, then finish again.",
       ].join("\n"),
@@ -247,6 +254,17 @@ export async function runHarnessDesignChat(
     });
   let result;
   try {
+    // A resumed turn can already have a checked reference screen. Avoid a
+    // coordinator round trip just to discover which screens can be drafted.
+    if (parallel && ctx.resumeDesignPlan) {
+      const receipt = await parallel.run(
+        executor,
+        0,
+        options.signal,
+        options.idleTimeoutMs,
+      );
+      if (receipt) messages.push({ role: "user", text: receipt });
+    }
     result = await runHarnessAgentLoop({
       adapter,
       executor,

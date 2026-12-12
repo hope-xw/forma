@@ -1,0 +1,1268 @@
+{
+  "live": true,
+  "quota": false,
+  "failedProbe": false,
+  "scope": "three page drafts, browser compilation and L1 only",
+  "results": [
+    {
+      "topic": "电商",
+      "code": "5820a372",
+      "concurrency": 1,
+      "peak": 1,
+      "overlapMs": 0,
+      "durationMs": 61340,
+      "firstLayerMs": 18019,
+      "requests": 3,
+      "calls": [
+        {
+          "key": "s1",
+          "startMs": 3,
+          "inputTokens": 13844,
+          "outputTokens": 591,
+          "tags": [
+            "section",
+            "header",
+            "p",
+            "h1",
+            "article",
+            "dl",
+            "div",
+            "dt",
+            "dd",
+            "button"
+          ],
+          "attributes": [
+            "class",
+            "data-forma-name",
+            "type"
+          ],
+          "endMs": 17993
+        },
+        {
+          "key": "s2",
+          "startMs": 17993,
+          "inputTokens": 13845,
+          "outputTokens": 687,
+          "tags": [
+            "section",
+            "header",
+            "p",
+            "h1",
+            "article",
+            "div",
+            "h2",
+            "footer",
+            "dl",
+            "dt",
+            "dd",
+            "button"
+          ],
+          "attributes": [
+            "class",
+            "data-forma-name",
+            "type"
+          ],
+          "endMs": 37875
+        },
+        {
+          "key": "s3",
+          "startMs": 37875,
+          "inputTokens": 13846,
+          "outputTokens": 739,
+          "tags": [
+            "section",
+            "header",
+            "p",
+            "h1",
+            "article",
+            "h2",
+            "dl",
+            "div",
+            "dt",
+            "dd",
+            "footer",
+            "button"
+          ],
+          "attributes": [
+            "class",
+            "data-forma-name",
+            "type"
+          ],
+          "endMs": 61311
+        }
+      ],
+      "pages": [
+        {
+          "title": "茶单",
+          "layerCount": 8,
+          "action": true,
+          "status": "done",
+          "l1": true,
+          "p0": 0,
+          "p1": 0,
+          "issues": []
+        },
+        {
+          "title": "商品",
+          "layerCount": 14,
+          "action": true,
+          "status": "done",
+          "l1": true,
+          "p0": 0,
+          "p1": 0,
+          "issues": []
+        },
+        {
+          "title": "购物袋",
+          "layerCount": 15,
+          "action": true,
+          "status": "done",
+          "l1": true,
+          "p0": 0,
+          "p1": 0,
+          "issues": []
+        },
+        {
+          "title": "下单结果",
+          "layerCount": 17,
+          "action": true,
+          "status": "done",
+          "l1": true,
+          "p0": 0,
+          "p1": 0,
+          "issues": []
+        }
+      ],
+      "receipt": "双路绘制结果：\n商品 (4557feec-386f-4df0-bd2f-44e1e85ba655) 已写入 1 个区块，程序检查通过，视觉未复核。\n购物袋 (a9f1dcd0-9ba5-42e5-b0b8-b7f1a4839fd2) 已写入 1 个区块，程序检查通过，视觉未复核。\n下单结果 (84ed81a7-44d9-447f-b242-c97814349750) 已写入 1 个区块，程序检查通过，视觉未复核。\n只补未完成项；已绑定 ID 的画板不要重建，已检查通过的页面未修改则不必重复 finish_artboard。按原计划从正确控件连接每条流程。"
+    },
+    {
+      "topic": "电商",
+      "code": "39e276b2",
+      "concurrency": 2,
+      "peak": 2,
+      "overlapMs": 42398,
+      "durationMs": 100024,
+      "firstLayerMs": 22265,
+      "requests": 3,
+      "calls": [
+        {
+          "key": "s1",
+          "startMs": 1,
+          "error": "Error: 本机 Codex 任务已停止或超时",
+          "endMs": 100024
+        },
+        {
+          "key": "s2",
+          "startMs": 1,
+          "inputTokens": 13845,
+          "outputTokens": 768,
+          "tags": [
+            "section",
+            "header",
+            "p",
+            "h1",
+            "article",
+            "h2",
+            "dl",
+            "div",
+            "dt",
+            "dd",
+            "button"
+          ],
+          "attributes": [
+            "class",
+            "data-forma-name",
+            "type"
+          ],
+          "endMs": 22248
+        },
+        {
+          "key": "s3",
+          "startMs": 22268,
+          "inputTokens": 13848,
+          "outputTokens": 606,
+          "tags": [
+            "section",
+            "header",
+            "p",
+            "h1",
+            "article",
+            "h2",
+            "dl",
+            "dt",
+            "dd",
+            "footer",
+            "button"
+          ],
+          "attributes": [
+            "class",
+            "data-forma-name",
+            "type"
+          ],
+          "endMs": 42419
+        }
+      ],
+      "pages": [
+        {
+          "title": "茶单",
+          "layerCount": 8,
+          "action": true,
+          "status": "done",
+          "l1": true,
+          "p0": 0,
+          "p1": 0,
+          "issues": []
+        },
+        {
+          "title": "商品",
+          "layerCount": 0,
+          "action": false,
+          "status": "in_progress"
+        },
+        {
+          "title": "购物袋",
+          "layerCount": 19,
+          "action": true,
+          "status": "done",
+          "l1": true,
+          "p0": 0,
+          "p1": 0,
+          "issues": []
+        },
+        {
+          "title": "下单结果",
+          "layerCount": 13,
+          "action": true,
+          "status": "done",
+          "l1": true,
+          "p0": 0,
+          "p1": 0,
+          "issues": []
+        }
+      ],
+      "receipt": "双路绘制结果：\n商品 (8f930c7b-22ea-4fef-aa87-9d374de4346e) 未完成：Error: 本机 Codex 任务已停止或超时。保留已写入区块，由主任务继续。\n购物袋 (75b538d4-0403-4b3d-aeea-0d9d6e6f7a2b) 已写入 1 个区块，程序检查通过，视觉未复核。\n下单结果 (e8a82af2-6403-4ce3-9e08-c1e70f399a0b) 已写入 1 个区块，程序检查通过，视觉未复核。\n只补未完成项；已绑定 ID 的画板不要重建，已检查通过的页面未修改则不必重复 finish_artboard。按原计划从正确控件连接每条流程。"
+    },
+    {
+      "topic": "后台",
+      "code": "4ec316e4",
+      "concurrency": 2,
+      "peak": 2,
+      "overlapMs": 22693,
+      "durationMs": 39129,
+      "firstLayerMs": 18052,
+      "requests": 3,
+      "calls": [
+        {
+          "key": "s1",
+          "startMs": 0,
+          "inputTokens": 13838,
+          "outputTokens": 707,
+          "tags": [
+            "section",
+            "header",
+            "p",
+            "h1",
+            "article",
+            "h2",
+            "dl",
+            "div",
+            "dt",
+            "dd",
+            "button"
+          ],
+          "attributes": [
+            "class",
+            "data-forma-name",
+            "type"
+          ],
+          "endMs": 22713
+        },
+        {
+          "key": "s2",
+          "startMs": 1,
+          "inputTokens": 13836,
+          "outputTokens": 578,
+          "tags": [
+            "section",
+            "header",
+            "p",
+            "h1",
+            "article",
+            "h2",
+            "dl",
+            "div",
+            "dt",
+            "dd",
+            "footer",
+            "button"
+          ],
+          "attributes": [
+            "class",
+            "data-forma-name",
+            "type"
+          ],
+          "endMs": 18035
+        },
+        {
+          "key": "s3",
+          "startMs": 18054,
+          "inputTokens": 13839,
+          "outputTokens": 725,
+          "tags": [
+            "section",
+            "header",
+            "p",
+            "h1",
+            "article",
+            "h2",
+            "dl",
+            "div",
+            "dt",
+            "dd",
+            "footer",
+            "button"
+          ],
+          "attributes": [
+            "class",
+            "data-forma-name",
+            "type"
+          ],
+          "endMs": 39103
+        }
+      ],
+      "pages": [
+        {
+          "title": "用户表格",
+          "layerCount": 8,
+          "action": true,
+          "status": "done",
+          "l1": true,
+          "p0": 0,
+          "p1": 0,
+          "issues": []
+        },
+        {
+          "title": "用户详情",
+          "layerCount": 16,
+          "action": true,
+          "status": "done",
+          "l1": true,
+          "p0": 0,
+          "p1": 0,
+          "issues": []
+        },
+        {
+          "title": "编辑权限",
+          "layerCount": 16,
+          "action": true,
+          "status": "done",
+          "l1": true,
+          "p0": 0,
+          "p1": 0,
+          "issues": []
+        },
+        {
+          "title": "变更记录",
+          "layerCount": 17,
+          "action": true,
+          "status": "done",
+          "l1": true,
+          "p0": 0,
+          "p1": 0,
+          "issues": []
+        }
+      ],
+      "receipt": "双路绘制结果：\n用户详情 (daa8bc53-833d-4dc4-b39f-3c6036c531da) 已写入 1 个区块，程序检查通过，视觉未复核。\n编辑权限 (32ba9511-7f9c-47ea-b25b-d316dfa5cc0d) 已写入 1 个区块，程序检查通过，视觉未复核。\n变更记录 (8d570531-f6d9-4714-92c0-2048d74ebc2e) 已写入 1 个区块，程序检查通过，视觉未复核。\n只补未完成项；已绑定 ID 的画板不要重建，已检查通过的页面未修改则不必重复 finish_artboard。按原计划从正确控件连接每条流程。"
+    },
+    {
+      "topic": "后台",
+      "code": "5188e1b1",
+      "concurrency": 1,
+      "peak": 1,
+      "overlapMs": 0,
+      "durationMs": 66141,
+      "firstLayerMs": 20185,
+      "requests": 3,
+      "calls": [
+        {
+          "key": "s1",
+          "startMs": 1,
+          "inputTokens": 13838,
+          "outputTokens": 674,
+          "tags": [
+            "section",
+            "header",
+            "p",
+            "h1",
+            "article",
+            "h2",
+            "dl",
+            "div",
+            "dt",
+            "dd",
+            "footer",
+            "button"
+          ],
+          "attributes": [
+            "class",
+            "data-forma-name",
+            "type"
+          ],
+          "endMs": 20170
+        },
+        {
+          "key": "s2",
+          "startMs": 20170,
+          "inputTokens": 13838,
+          "outputTokens": 717,
+          "tags": [
+            "section",
+            "header",
+            "p",
+            "h1",
+            "article",
+            "h2",
+            "dl",
+            "div",
+            "dt",
+            "dd",
+            "footer",
+            "button"
+          ],
+          "attributes": [
+            "class",
+            "data-forma-name",
+            "type"
+          ],
+          "endMs": 42860
+        },
+        {
+          "key": "s3",
+          "startMs": 42860,
+          "inputTokens": 13837,
+          "outputTokens": 717,
+          "tags": [
+            "section",
+            "header",
+            "p",
+            "h1",
+            "article",
+            "h2",
+            "dl",
+            "div",
+            "dt",
+            "dd",
+            "footer",
+            "button"
+          ],
+          "attributes": [
+            "class",
+            "data-forma-name",
+            "type"
+          ],
+          "endMs": 66110
+        }
+      ],
+      "pages": [
+        {
+          "title": "用户表格",
+          "layerCount": 8,
+          "action": true,
+          "status": "done",
+          "l1": true,
+          "p0": 0,
+          "p1": 0,
+          "issues": []
+        },
+        {
+          "title": "用户详情",
+          "layerCount": 17,
+          "action": true,
+          "status": "done",
+          "l1": true,
+          "p0": 0,
+          "p1": 0,
+          "issues": []
+        },
+        {
+          "title": "编辑权限",
+          "layerCount": 18,
+          "action": true,
+          "status": "done",
+          "l1": true,
+          "p0": 0,
+          "p1": 0,
+          "issues": []
+        },
+        {
+          "title": "变更记录",
+          "layerCount": 17,
+          "action": true,
+          "status": "done",
+          "l1": true,
+          "p0": 0,
+          "p1": 0,
+          "issues": []
+        }
+      ],
+      "receipt": "双路绘制结果：\n用户详情 (e034297a-38a2-439b-a431-b6f65a96a424) 已写入 1 个区块，程序检查通过，视觉未复核。\n编辑权限 (72810512-72b1-4c2e-b450-f1f56659b995) 已写入 1 个区块，程序检查通过，视觉未复核。\n变更记录 (a6853826-8c60-4ddd-943d-5544b2e8e240) 已写入 1 个区块，程序检查通过，视觉未复核。\n只补未完成项；已绑定 ID 的画板不要重建，已检查通过的页面未修改则不必重复 finish_artboard。按原计划从正确控件连接每条流程。"
+    },
+    {
+      "topic": "表单",
+      "code": "d90d9fdd",
+      "concurrency": 1,
+      "peak": 1,
+      "overlapMs": 0,
+      "durationMs": 63238,
+      "firstLayerMs": 20707,
+      "requests": 3,
+      "calls": [
+        {
+          "key": "s1",
+          "startMs": 1,
+          "inputTokens": 13833,
+          "outputTokens": 726,
+          "tags": [
+            "section",
+            "header",
+            "p",
+            "h1",
+            "article",
+            "div",
+            "h2",
+            "dl",
+            "dt",
+            "dd",
+            "button"
+          ],
+          "attributes": [
+            "class",
+            "data-forma-name",
+            "type"
+          ],
+          "endMs": 20691
+        },
+        {
+          "key": "s2",
+          "startMs": 20691,
+          "inputTokens": 13834,
+          "outputTokens": 760,
+          "tags": [
+            "section",
+            "header",
+            "p",
+            "h1",
+            "article",
+            "h2",
+            "dl",
+            "div",
+            "dt",
+            "dd",
+            "footer",
+            "button"
+          ],
+          "attributes": [
+            "class",
+            "data-forma-name",
+            "type"
+          ],
+          "endMs": 42233
+        },
+        {
+          "key": "s3",
+          "startMs": 42233,
+          "inputTokens": 13834,
+          "outputTokens": 698,
+          "tags": [
+            "section",
+            "header",
+            "p",
+            "h1",
+            "article",
+            "h2",
+            "dl",
+            "div",
+            "dt",
+            "dd",
+            "footer",
+            "button"
+          ],
+          "attributes": [
+            "class",
+            "data-forma-name",
+            "type"
+          ],
+          "endMs": 63214
+        }
+      ],
+      "pages": [
+        {
+          "title": "基本资料",
+          "layerCount": 8,
+          "action": true,
+          "status": "done",
+          "l1": true,
+          "p0": 0,
+          "p1": 0,
+          "issues": []
+        },
+        {
+          "title": "联系方式",
+          "layerCount": 14,
+          "action": true,
+          "status": "done",
+          "l1": true,
+          "p0": 0,
+          "p1": 0,
+          "issues": []
+        },
+        {
+          "title": "预览",
+          "layerCount": 18,
+          "action": true,
+          "status": "done",
+          "l1": true,
+          "p0": 0,
+          "p1": 0,
+          "issues": []
+        },
+        {
+          "title": "提交结果",
+          "layerCount": 15,
+          "action": true,
+          "status": "done",
+          "l1": true,
+          "p0": 0,
+          "p1": 0,
+          "issues": []
+        }
+      ],
+      "receipt": "双路绘制结果：\n联系方式 (804a2f88-de88-40c0-b73b-11bd0a06afdb) 已写入 1 个区块，程序检查通过，视觉未复核。\n预览 (13ef6194-1f54-4b72-ae3c-471aa95519f0) 已写入 1 个区块，程序检查通过，视觉未复核。\n提交结果 (e7e818af-9331-4aed-8b97-baaf1ee35101) 已写入 1 个区块，程序检查通过，视觉未复核。\n只补未完成项；已绑定 ID 的画板不要重建，已检查通过的页面未修改则不必重复 finish_artboard。按原计划从正确控件连接每条流程。"
+    },
+    {
+      "topic": "表单",
+      "code": "d821861e",
+      "concurrency": 2,
+      "peak": 2,
+      "overlapMs": 21329,
+      "durationMs": 39144,
+      "firstLayerMs": 20643,
+      "requests": 3,
+      "calls": [
+        {
+          "key": "s1",
+          "startMs": 0,
+          "inputTokens": 13837,
+          "outputTokens": 678,
+          "tags": [
+            "section",
+            "header",
+            "p",
+            "h1",
+            "article",
+            "h2",
+            "dl",
+            "dt",
+            "dd",
+            "footer",
+            "button"
+          ],
+          "attributes": [
+            "class",
+            "data-forma-name",
+            "type"
+          ],
+          "endMs": 20628
+        },
+        {
+          "key": "s2",
+          "startMs": 1,
+          "inputTokens": 13834,
+          "outputTokens": 716,
+          "tags": [
+            "section",
+            "header",
+            "p",
+            "h1",
+            "article",
+            "h2",
+            "dl",
+            "div",
+            "dt",
+            "dd",
+            "footer",
+            "button"
+          ],
+          "attributes": [
+            "class",
+            "data-forma-name",
+            "type"
+          ],
+          "endMs": 21346
+        },
+        {
+          "key": "s3",
+          "startMs": 20644,
+          "inputTokens": 13834,
+          "outputTokens": 619,
+          "tags": [
+            "section",
+            "header",
+            "p",
+            "h1",
+            "article",
+            "h2",
+            "dl",
+            "dt",
+            "dd",
+            "button"
+          ],
+          "attributes": [
+            "class",
+            "data-forma-name",
+            "type"
+          ],
+          "endMs": 39122
+        }
+      ],
+      "pages": [
+        {
+          "title": "基本资料",
+          "layerCount": 8,
+          "action": true,
+          "status": "done",
+          "l1": true,
+          "p0": 0,
+          "p1": 0,
+          "issues": []
+        },
+        {
+          "title": "联系方式",
+          "layerCount": 13,
+          "action": true,
+          "status": "done",
+          "l1": true,
+          "p0": 0,
+          "p1": 0,
+          "issues": []
+        },
+        {
+          "title": "预览",
+          "layerCount": 18,
+          "action": true,
+          "status": "done",
+          "l1": true,
+          "p0": 0,
+          "p1": 0,
+          "issues": []
+        },
+        {
+          "title": "提交结果",
+          "layerCount": 12,
+          "action": true,
+          "status": "done",
+          "l1": true,
+          "p0": 0,
+          "p1": 0,
+          "issues": []
+        }
+      ],
+      "receipt": "双路绘制结果：\n联系方式 (27f86794-dca4-4756-b5d7-9cd91ba5bbe2) 已写入 1 个区块，程序检查通过，视觉未复核。\n预览 (ba6e1a23-eee3-4482-8cc9-a316e5ca14df) 已写入 1 个区块，程序检查通过，视觉未复核。\n提交结果 (bb610b71-9152-4371-b6bd-daf20ebd8894) 已写入 1 个区块，程序检查通过，视觉未复核。\n只补未完成项；已绑定 ID 的画板不要重建，已检查通过的页面未修改则不必重复 finish_artboard。按原计划从正确控件连接每条流程。"
+    },
+    {
+      "topic": "内容",
+      "code": "b3515df5",
+      "concurrency": 2,
+      "peak": 2,
+      "overlapMs": 25287,
+      "durationMs": 41146,
+      "firstLayerMs": 21743,
+      "requests": 3,
+      "calls": [
+        {
+          "key": "s1",
+          "startMs": 1,
+          "inputTokens": 13832,
+          "outputTokens": 695,
+          "tags": [
+            "section",
+            "header",
+            "p",
+            "h1",
+            "article",
+            "div",
+            "h2",
+            "footer",
+            "button"
+          ],
+          "attributes": [
+            "class",
+            "data-forma-name",
+            "type"
+          ],
+          "endMs": 25305
+        },
+        {
+          "key": "s2",
+          "startMs": 1,
+          "inputTokens": 13835,
+          "outputTokens": 636,
+          "tags": [
+            "section",
+            "header",
+            "p",
+            "h1",
+            "article",
+            "h2",
+            "footer",
+            "button"
+          ],
+          "attributes": [
+            "class",
+            "data-forma-name",
+            "type"
+          ],
+          "endMs": 21728
+        },
+        {
+          "key": "s3",
+          "startMs": 21745,
+          "inputTokens": 13835,
+          "outputTokens": 657,
+          "tags": [
+            "section",
+            "header",
+            "p",
+            "h1",
+            "article",
+            "h2",
+            "dl",
+            "div",
+            "dt",
+            "dd",
+            "footer",
+            "button"
+          ],
+          "attributes": [
+            "class",
+            "data-forma-name",
+            "type"
+          ],
+          "endMs": 41122
+        }
+      ],
+      "pages": [
+        {
+          "title": "文章列表",
+          "layerCount": 8,
+          "action": true,
+          "status": "done",
+          "l1": true,
+          "p0": 0,
+          "p1": 0,
+          "issues": []
+        },
+        {
+          "title": "正文",
+          "layerCount": 20,
+          "action": true,
+          "status": "done",
+          "l1": true,
+          "p0": 0,
+          "p1": 0,
+          "issues": []
+        },
+        {
+          "title": "收藏夹",
+          "layerCount": 12,
+          "action": true,
+          "status": "done",
+          "l1": true,
+          "p0": 0,
+          "p1": 0,
+          "issues": []
+        },
+        {
+          "title": "收藏设置",
+          "layerCount": 17,
+          "action": true,
+          "status": "done",
+          "l1": true,
+          "p0": 0,
+          "p1": 0,
+          "issues": []
+        }
+      ],
+      "receipt": "双路绘制结果：\n正文 (be966f40-4b16-454d-98a7-f52b4024ad72) 已写入 1 个区块，程序检查通过，视觉未复核。\n收藏夹 (f1fa0f21-8894-4730-b347-03a13e7722d9) 已写入 1 个区块，程序检查通过，视觉未复核。\n收藏设置 (2bb82767-922f-41af-a73a-10efbc856a28) 已写入 1 个区块，程序检查通过，视觉未复核。\n只补未完成项；已绑定 ID 的画板不要重建，已检查通过的页面未修改则不必重复 finish_artboard。按原计划从正确控件连接每条流程。"
+    },
+    {
+      "topic": "内容",
+      "code": "f4958843",
+      "concurrency": 1,
+      "peak": 1,
+      "overlapMs": 0,
+      "durationMs": 85121,
+      "firstLayerMs": 22915,
+      "requests": 3,
+      "calls": [
+        {
+          "key": "s1",
+          "startMs": 1,
+          "inputTokens": 13832,
+          "outputTokens": 698,
+          "tags": [
+            "section",
+            "header",
+            "p",
+            "div",
+            "h1",
+            "article",
+            "h2",
+            "dl",
+            "dt",
+            "dd",
+            "footer",
+            "button"
+          ],
+          "attributes": [
+            "class",
+            "data-forma-name",
+            "type"
+          ],
+          "endMs": 22896
+        },
+        {
+          "key": "s2",
+          "startMs": 22896,
+          "inputTokens": 13831,
+          "outputTokens": 608,
+          "tags": [
+            "section",
+            "header",
+            "p",
+            "h1",
+            "article",
+            "h2",
+            "footer",
+            "button"
+          ],
+          "attributes": [
+            "class",
+            "data-forma-name",
+            "type"
+          ],
+          "endMs": 41458
+        },
+        {
+          "key": "s3",
+          "startMs": 41458,
+          "inputTokens": 13831,
+          "outputTokens": 716,
+          "tags": [
+            "section",
+            "header",
+            "p",
+            "h1",
+            "article",
+            "h2",
+            "dl",
+            "div",
+            "dt",
+            "dd",
+            "footer",
+            "button"
+          ],
+          "attributes": [
+            "class",
+            "data-forma-name",
+            "type"
+          ],
+          "endMs": 85094
+        }
+      ],
+      "pages": [
+        {
+          "title": "文章列表",
+          "layerCount": 8,
+          "action": true,
+          "status": "done",
+          "l1": true,
+          "p0": 0,
+          "p1": 0,
+          "issues": []
+        },
+        {
+          "title": "正文",
+          "layerCount": 19,
+          "action": true,
+          "status": "done",
+          "l1": true,
+          "p0": 0,
+          "p1": 0,
+          "issues": []
+        },
+        {
+          "title": "收藏夹",
+          "layerCount": 13,
+          "action": true,
+          "status": "done",
+          "l1": true,
+          "p0": 0,
+          "p1": 0,
+          "issues": []
+        },
+        {
+          "title": "收藏设置",
+          "layerCount": 17,
+          "action": true,
+          "status": "done",
+          "l1": true,
+          "p0": 0,
+          "p1": 0,
+          "issues": []
+        }
+      ],
+      "receipt": "双路绘制结果：\n正文 (6a156a3e-8df9-478c-8144-57251e459349) 已写入 1 个区块，程序检查通过，视觉未复核。\n收藏夹 (e37bf57c-2c1f-473d-bc48-a2896c8d8469) 已写入 1 个区块，程序检查通过，视觉未复核。\n收藏设置 (9e427fb5-6fb7-42fd-874c-ad442f061753) 已写入 1 个区块，程序检查通过，视觉未复核。\n只补未完成项；已绑定 ID 的画板不要重建，已检查通过的页面未修改则不必重复 finish_artboard。按原计划从正确控件连接每条流程。"
+    },
+    {
+      "topic": "异常",
+      "code": "e0220422",
+      "concurrency": 1,
+      "peak": 1,
+      "overlapMs": 0,
+      "durationMs": 63158,
+      "firstLayerMs": 26908,
+      "requests": 3,
+      "calls": [
+        {
+          "key": "s1",
+          "startMs": 1,
+          "inputTokens": 13835,
+          "outputTokens": 542,
+          "tags": [
+            "section",
+            "header",
+            "p",
+            "h1",
+            "article",
+            "h2",
+            "button"
+          ],
+          "attributes": [
+            "class",
+            "data-forma-name",
+            "type"
+          ],
+          "endMs": 26896
+        },
+        {
+          "key": "s2",
+          "startMs": 26896,
+          "inputTokens": 13838,
+          "outputTokens": 610,
+          "tags": [
+            "section",
+            "header",
+            "p",
+            "h1",
+            "article",
+            "h2",
+            "footer",
+            "button"
+          ],
+          "attributes": [
+            "class",
+            "data-forma-name",
+            "type"
+          ],
+          "endMs": 45263
+        },
+        {
+          "key": "s3",
+          "startMs": 45263,
+          "inputTokens": 13835,
+          "outputTokens": 555,
+          "tags": [
+            "section",
+            "header",
+            "p",
+            "div",
+            "h1",
+            "article",
+            "h2",
+            "button"
+          ],
+          "attributes": [
+            "class",
+            "data-forma-name",
+            "type"
+          ],
+          "endMs": 63137
+        }
+      ],
+      "pages": [
+        {
+          "title": "文件列表",
+          "layerCount": 8,
+          "action": true,
+          "status": "done",
+          "l1": true,
+          "p0": 0,
+          "p1": 0,
+          "issues": []
+        },
+        {
+          "title": "上传",
+          "layerCount": 9,
+          "action": true,
+          "status": "done",
+          "l1": true,
+          "p0": 0,
+          "p1": 0,
+          "issues": []
+        },
+        {
+          "title": "上传失败",
+          "layerCount": 12,
+          "action": true,
+          "status": "done",
+          "l1": true,
+          "p0": 0,
+          "p1": 0,
+          "issues": []
+        },
+        {
+          "title": "重试成功",
+          "layerCount": 10,
+          "action": true,
+          "status": "done",
+          "l1": true,
+          "p0": 0,
+          "p1": 0,
+          "issues": []
+        }
+      ],
+      "receipt": "双路绘制结果：\n上传 (e22ae025-0d3c-4bb6-9f1d-c0ceb703deae) 已写入 1 个区块，程序检查通过，视觉未复核。\n上传失败 (c945e396-dc08-44a9-9818-7a40bc01eedb) 已写入 1 个区块，程序检查通过，视觉未复核。\n重试成功 (585932b7-a825-4016-94ad-f637561b218f) 已写入 1 个区块，程序检查通过，视觉未复核。\n只补未完成项；已绑定 ID 的画板不要重建，已检查通过的页面未修改则不必重复 finish_artboard。按原计划从正确控件连接每条流程。"
+    },
+    {
+      "topic": "异常",
+      "code": "c22a5c7d",
+      "concurrency": 2,
+      "peak": 2,
+      "overlapMs": 20089,
+      "durationMs": 34587,
+      "firstLayerMs": 17104,
+      "requests": 3,
+      "calls": [
+        {
+          "key": "s1",
+          "startMs": 1,
+          "inputTokens": 13833,
+          "outputTokens": 530,
+          "tags": [
+            "section",
+            "header",
+            "p",
+            "h1",
+            "article",
+            "h2",
+            "button"
+          ],
+          "attributes": [
+            "class",
+            "data-forma-name",
+            "type"
+          ],
+          "endMs": 17091
+        },
+        {
+          "key": "s2",
+          "startMs": 1,
+          "inputTokens": 13838,
+          "outputTokens": 578,
+          "tags": [
+            "section",
+            "header",
+            "p",
+            "h1",
+            "article",
+            "h2",
+            "button"
+          ],
+          "attributes": [
+            "class",
+            "data-forma-name",
+            "type"
+          ],
+          "endMs": 20104
+        },
+        {
+          "key": "s3",
+          "startMs": 17105,
+          "inputTokens": 13837,
+          "outputTokens": 547,
+          "tags": [
+            "section",
+            "header",
+            "p",
+            "div",
+            "h1",
+            "article",
+            "h2",
+            "footer",
+            "button"
+          ],
+          "attributes": [
+            "class",
+            "data-forma-name",
+            "type"
+          ],
+          "endMs": 34568
+        }
+      ],
+      "pages": [
+        {
+          "title": "文件列表",
+          "layerCount": 8,
+          "action": true,
+          "status": "done",
+          "l1": true,
+          "p0": 0,
+          "p1": 0,
+          "issues": []
+        },
+        {
+          "title": "上传",
+          "layerCount": 10,
+          "action": true,
+          "status": "done",
+          "l1": true,
+          "p0": 0,
+          "p1": 0,
+          "issues": []
+        },
+        {
+          "title": "上传失败",
+          "layerCount": 11,
+          "action": true,
+          "status": "done",
+          "l1": true,
+          "p0": 0,
+          "p1": 0,
+          "issues": []
+        },
+        {
+          "title": "重试成功",
+          "layerCount": 12,
+          "action": true,
+          "status": "done",
+          "l1": true,
+          "p0": 0,
+          "p1": 0,
+          "issues": []
+        }
+      ],
+      "receipt": "双路绘制结果：\n上传 (bb761988-8ff9-4bdf-90e8-e8e2241779c2) 已写入 1 个区块，程序检查通过，视觉未复核。\n上传失败 (75e82f59-7929-476a-b2fa-49066e932c7c) 已写入 1 个区块，程序检查通过，视觉未复核。\n重试成功 (4e15bffb-1796-4fb4-a9df-ef3a568362c6) 已写入 1 个区块，程序检查通过，视觉未复核。\n只补未完成项；已绑定 ID 的画板不要重建，已检查通过的页面未修改则不必重复 finish_artboard。按原计划从正确控件连接每条流程。"
+    }
+  ]
+}

@@ -1,0 +1,296 @@
+{
+  "format": "sds",
+  "sourceSha256": "baf0a1b1154a8e4ad98b2143482fddbcbeee13415f7fd672af71d973a67e1c2b",
+  "engine": "chromium",
+  "browser": "158.0.8127.108",
+  "phases": [
+    "review",
+    "native-structure",
+    "reload",
+    "portable-file-in-clean-storage",
+    "original-preserved",
+    "preview",
+    "edit-state-target-and-undo",
+    "edit-state-trigger-click-and-undo",
+    "hover-and-leave",
+    "insert-switch-reload-click-hover-click",
+    "react-variant-states-match-preview",
+    "independent-react"
+  ],
+  "report": "导入设计文件\nFigma\nfigma-simple-design-system.fig\n\nFigma · 9,586 个源记录 · 7.5 MB\n\n页面\n30\n可选图层\n18,360\n组件\n2,332\n实例\n1,078\n样式\n313\n图片\n26\n兼容性说明\n150 条\n归类 (24)\n明细\n全部\n150\n字体与排版\n16\n材质与样式\n32\n组件与覆盖\n102\n此环境未能载入本机字体 Inter，改字或调整排版时将使用替代字体。\n3,664 处\n此环境未能载入本机字体 Roboto Mono，改字或调整排版时将使用替代字体。\n387 处\n显式实例覆盖路径的 GUID 在源快照中缺失\n77 处\n此环境未能载入本机字体 Geist，改字或调整排版时将使用替代字体。\n47 处\n描边保留为可编辑轮廓路径\n14 处\n变量字段已按图层值导入 STACK_COUNTER_SPACING\n13 处\n显式实例覆盖路径不在当前实例主件内\n13 处\n已迁移组件状态切换，动效按即时切换显示\n11 处\n矢量独立描边颜色变量保留路径当前值\n4 处\n此环境未能载入本机字体 Whyte，改字或调整排版时将使用替代字体。\n3 处\n派生缓存覆盖路径不在当前实例主件内\n1 处\n变量字段已按图层值导入 LINE_HEIGHT\n1 处\n保留原文，未采用源字形：Inter · 混合、分段或特殊文字绘制（1160 个文字位置）\n1 处\n保留原文，未采用源字形：Inter · 字形位置或字号与文字不一致（478 个文字位置）\n1 处\n保留原文，未采用源字形：Roboto Mono · 混合、分段或特殊文字绘制（40 个文字位置）\n1 处\n保留原文，未采用源字形：Inter · 字形字体信息不完整或已截断（39 个文字位置）\n1 处\n保留原文，未采用源字形：Roboto Mono · 字形字体信息不完整或已截断（12 个文字位置）\n1 处\n保留原文，未采用源字形：Roboto Mono · 字形位置或字号与文字不一致（11 个文字位置）\n1 处\n保留原文，未采用源字形：Roboto Mono · 单层字形路径超限（2 个文字位置）\n1 处\n保留原文，未采用源字形：Inter · 变量模式或样式与源字形不同（2 个文字位置）\n1 处\n保留原文，未采用源字形：Geist · 字形字体信息不完整或已截断（78 个文字位置）\n1 处\n保留原文，未采用源字形：Geist · 变量模式或样式与源字形不同（2 个文字位置）\n1 处\n保留原文，未采用源字形：Inter · 源字符的轮廓为空（4 个文字位置）\n1 处\n保留原文，未采用源字形：Inter · 单层字形路径超限（12 个文字位置）\n1 处\n取消\n导入为新文件",
+  "issueCount": 150,
+  "counts": {
+    "pages": [
+      "Cover",
+      "---",
+      "Foundations",
+      "Icons",
+      "---",
+      "Examples",
+      "Composition guide",
+      "---",
+      "Accordion",
+      "AI Chat",
+      "Avatars",
+      "Buttons",
+      "Calendar",
+      "Cards",
+      "Dialog",
+      "Inputs",
+      "Menu",
+      "Navigation",
+      "Notification",
+      "Pagination",
+      "Tabs",
+      "Tags",
+      "Text",
+      "Tooltip",
+      "---",
+      "Forms",
+      "Sections",
+      "---",
+      "Utilities",
+      "Component Playground"
+    ],
+    "nodes": 18360,
+    "instances": 1078,
+    "components": 2332,
+    "variants": 2720,
+    "styles": 313,
+    "variables": 436
+  },
+  "variantChanges": {
+    "source": 227,
+    "hover": 216,
+    "click": 11,
+    "symbols": 119,
+    "instances": 108,
+    "targetMatches": 227,
+    "affectedPages": 13,
+    "pageOccurrences": 499,
+    "animationFallbacks": 11,
+    "projectMatches": 500,
+    "visualPatches": 500
+  },
+  "portableBytes": 17500022,
+  "submitPreview": {
+    "start": {
+      "variant": "fig-9762-427",
+      "fill": [
+        44,
+        44,
+        44,
+        255
+      ],
+      "width": 77,
+      "height": 40,
+      "text": "Submit",
+      "childX": 0
+    },
+    "hover": {
+      "variant": "fig-9762-431",
+      "fill": [
+        30,
+        30,
+        30,
+        255
+      ],
+      "width": 77,
+      "height": 40,
+      "text": "Submit",
+      "childX": 0
+    },
+    "leave": {
+      "variant": "fig-9762-427",
+      "fill": [
+        44,
+        44,
+        44,
+        255
+      ],
+      "width": 77,
+      "height": 40,
+      "text": "Submit",
+      "childX": 0
+    }
+  },
+  "switchId": "3d6aa139-585c-49f2-9338-cc640fea504c",
+  "saveBeforeReload": {
+    "revision": 7,
+    "wasPending": true
+  },
+  "switchPreview": {
+    "checked": {
+      "variant": "fig-9762-1702",
+      "fill": [
+        44,
+        44,
+        44,
+        255
+      ],
+      "width": 40,
+      "height": 24,
+      "text": "",
+      "childX": 16
+    },
+    "unchecked": {
+      "variant": "fig-9762-1742",
+      "fill": [
+        245,
+        245,
+        245,
+        255
+      ],
+      "width": 40,
+      "height": 24,
+      "text": "",
+      "childX": 4
+    },
+    "hovered": {
+      "variant": "fig-9762-1746",
+      "fill": [
+        228,
+        228,
+        231,
+        255
+      ],
+      "width": 40,
+      "height": 24,
+      "text": "",
+      "childX": 3
+    },
+    "restored": {
+      "variant": "fig-9762-1702",
+      "fill": [
+        44,
+        44,
+        44,
+        255
+      ],
+      "width": 40,
+      "height": 24,
+      "text": "",
+      "childX": 16
+    }
+  },
+  "thumbnailVisual": {
+    "width": 400,
+    "height": 225,
+    "over16": 3058,
+    "total": 90000,
+    "percent": 3.397777777777778,
+    "maximum": 129,
+    "sourceBounds": {
+      "x": 0,
+      "y": -2.2737367544323206e-13,
+      "width": 1920,
+      "height": 1080
+    }
+  },
+  "projectGlyphLayers": 3,
+  "submitProject": {
+    "start": {
+      "variant": "fig-9762-427",
+      "fill": [
+        44,
+        44,
+        44,
+        255
+      ],
+      "width": 77,
+      "height": 40,
+      "text": "Submit",
+      "childX": 0
+    },
+    "hover": {
+      "variant": "fig-9762-431",
+      "fill": [
+        30,
+        30,
+        30,
+        255
+      ],
+      "width": 77,
+      "height": 40,
+      "text": "Submit",
+      "childX": 0
+    },
+    "leave": {
+      "variant": "fig-9762-427",
+      "fill": [
+        44,
+        44,
+        44,
+        255
+      ],
+      "width": 77,
+      "height": 40,
+      "text": "Submit",
+      "childX": 0
+    }
+  },
+  "switchProject": {
+    "checked": {
+      "variant": "fig-9762-1702",
+      "fill": [
+        44,
+        44,
+        44,
+        255
+      ],
+      "width": 40,
+      "height": 24,
+      "text": "",
+      "childX": 16
+    },
+    "unchecked": {
+      "variant": "fig-9762-1742",
+      "fill": [
+        245,
+        245,
+        245,
+        255
+      ],
+      "width": 40,
+      "height": 24,
+      "text": "",
+      "childX": 4
+    },
+    "hovered": {
+      "variant": "fig-9762-1746",
+      "fill": [
+        228,
+        228,
+        231,
+        255
+      ],
+      "width": 40,
+      "height": 24,
+      "text": "",
+      "childX": 3
+    },
+    "restored": {
+      "variant": "fig-9762-1702",
+      "fill": [
+        44,
+        44,
+        44,
+        255
+      ],
+      "width": 40,
+      "height": 24,
+      "text": "",
+      "childX": 16
+    }
+  },
+  "project": {
+    "bytes": 33062759,
+    "files": 219,
+    "width": 1920,
+    "height": 1080,
+    "fill": "rgb(0, 0, 0)",
+    "background": "none",
+    "text": 20
+  },
+  "workflowPassed": true
+}

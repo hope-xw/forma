@@ -463,7 +463,12 @@ function readProgram(
     if (
       !parsed.success ||
       !equal(parsed.data, updated) ||
-      parsed.data.some((r) => r.flow !== undefined || r.scroll !== undefined)
+      parsed.data.some(
+        (r) =>
+          r.flow !== undefined ||
+          r.scroll !== undefined ||
+          r.variantChange !== undefined,
+      )
     ) {
       warnings.add(source + " · " + node.name + " · 不支持的交互字段");
       continue;
@@ -482,9 +487,10 @@ function readProgram(
       const metadata = {
         ...(rule.flow && { flow: rule.flow }),
         ...(rule.scroll && { scroll: rule.scroll }),
+        ...(rule.variantChange && { variantChange: rule.variantChange }),
       };
       const incoming = parsed.data[cursor++];
-      if (incoming || rule.flow || rule.scroll)
+      if (incoming || rule.flow || rule.scroll || rule.variantChange)
         rules.push({ ...metadata, ...incoming });
     }
     rules.push(...parsed.data.slice(cursor));

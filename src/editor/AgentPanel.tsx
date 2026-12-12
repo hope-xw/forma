@@ -36,8 +36,9 @@ import type { RoutingPreference } from "./agent-client";
 import { compactModelLabel, mentionIdentity } from "./agent/agent-copy";
 import { EpisodeDrawer } from "./agent/EpisodeDrawer";
 import { ChatMessageItem, ProposalPreviewCard } from "./agent/ChatMessageItem";
+import { ParallelPagesButton } from "./agent/ParallelPagesButton";
 import { useAgentSession, type AgentPanelProps } from "./agent/useAgentSession";
-import { AssistantReply } from "./agent/AssistantReply";
+import { LiveText } from "./agent/LiveText";
 import { AgentTimeline } from "./agent/AgentTimeline";
 import { SessionSwitcher } from "./agent/SessionSwitcher";
 import "./agent-ui.css";
@@ -342,13 +343,26 @@ function Conversation(view: AgentSession["conversation"]) {
     const el = scroll.current;
     if (el && follow.current) el.scrollTop = el.scrollHeight;
   }, [
-    view.liveText,
-    view.liveThoughtText,
+    view.replySource,
+    view.thoughtSource,
     view.liveTimeline,
     view.messages,
     view.preview,
     view.busy,
   ]);
+  // The streamed text grows outside React. Follow real line wraps, without
+  // pulling a designer back down after they scroll up to review earlier turns.
+  useLayoutEffect(() => {
+    const el = scroll.current;
+    if (!view.busy || !el || typeof ResizeObserver === "undefined") return;
+    const thread = el.querySelector(".agent-chat-thread");
+    if (!thread) return;
+    const observer = new ResizeObserver(() => {
+      if (follow.current) el.scrollTop = el.scrollHeight;
+    });
+    observer.observe(thread);
+    return () => observer.disconnect();
+  }, [view.busy, view.isEmptyConversation]);
   return (
     <div
       className="agent-workspace-scroll"
@@ -464,12 +478,13 @@ function Conversation(view: AgentSession["conversation"]) {
                 busy
                 statusText={view.liveStatus}
                 thoughtText={view.liveThoughtText}
+                thoughtSource={view.thoughtSource}
                 items={view.liveTimeline}
                 elapsedSec={view.elapsedSec}
                 onFocusNode={view.onFocusNode}
               />
             )}
-          {view.busy && view.liveText && (
+          {view.busy && view.replySource && (
             <div
               className="agent-msg agent-msg-assistant"
               data-agent-live-reply
@@ -480,7 +495,7 @@ function Conversation(view: AgentSession["conversation"]) {
                 <span>正在生成</span>
               </div>
               <div className="agent-msg-text">
-                <AssistantReply text={view.liveText} />
+                <LiveText source={view.replySource} />
               </div>
             </div>
           )}
@@ -652,7 +667,7 @@ function EnginePicker({ view }: { view: AgentSession["composer"] }) {
             >
               内置引擎
             </button>
-            {view.engineMode === "builtin" && (
+            {(view.engineMode === "builtin" || view.managedCli === "codex") && (
               <fieldset className="harness-delivery-options">
                 <legend>多页任务</legend>
                 <label>
@@ -661,23 +676,47 @@ function EnginePicker({ view }: { view: AgentSession["composer"] }) {
                     checked={view.parallelPages}
                     onChange={view.toggleParallelPages}
                   />{" "}
-                  两页并行起稿
+                  多 Agent
                 </label>
-                <small>使用当前模型，会增加生成请求。</small>
                 <label>
-                  每次任务的生成请求上限
-                  <input
-                    type="number"
-                    aria-label="生成请求上限"
-                    min={1}
-                    max={100000}
-                    step={1}
-                    placeholder="自动"
-                    value={view.requestCap}
-                    onChange={(e) => view.updateRequestCap(e.target.value)}
-                  />
+                  并行上限
+                  <select
+                    aria-label="并行上限"
+                    value={view.parallelPageLimit}
+                    onChange={(e) =>
+                      view.updateParallelPageLimit(e.target.value)
+                    }
+                  >
+                    {[2, 3, 4].map((count) => (
+                      <option key={count} value={count}>
+                        {count} 页
+                      </option>
+                    ))}
+                  </select>
                 </label>
-                <small>包含分工与自动续做，不含视觉评审、素材费用。</small>
+                <small>首屏通过检查后，分头绘制其余页面。可能增加用量。</small>
+                {view.engineMode === "builtin" ? (
+                  <>
+                    <label>
+                      每次任务的生成请求上限
+                      <input
+                        type="number"
+                        aria-label="生成请求上限"
+                        min={1}
+                        max={100000}
+                        step={1}
+                        placeholder="自动"
+                        value={view.requestCap}
+                        onChange={(e) => view.updateRequestCap(e.target.value)}
+                      />
+                    </label>
+                    <small>包含分工与自动续做，不含视觉评审、素材费用。</small>
+                  </>
+                ) : (
+                  <small>
+                    子任务使用本机 Codex 的独立只读会话，计入 Codex 额度。
+                  </small>
+                )}
               </fieldset>
             )}
             {view.cliError ? (
@@ -855,9 +894,29 @@ function Composer(view: AgentSession["composer"]) {
               onLocalCodexChange={view.onLocalCodexChange}
               disabled={view.busy}
             />
+            {view.switchToParallelCodex && (
+              <button
+                type="button"
+                className="agent-composer-chip wave-composer-pill-btn"
+                aria-label="切换到 Codex CLI 多 Agent 直绘"
+                data-tip="切换到 Codex CLI 多 Agent 直绘"
+                data-tip-desc="下一次发送时直接绘制到画布，可整轮撤回。多页起稿可能增加 Codex 用量。"
+                data-tip-side="top"
+                disabled={view.busy}
+                onClick={view.switchToParallelCodex}
+              >
+                切换到多 Agent 直绘
+              </button>
+            )}
             {!view.localCodex && (
               <>
                 <EnginePicker view={view} />
+                <ParallelPagesButton
+                  options={view.canvasEngine}
+                  busy={view.busy}
+                  exploring={view.effectiveExplorationCount === 3}
+                  inPanel
+                />
                 <button
                   type="button"
                   className={`agent-composer-chip wave-composer-pill-btn ${view.webSearchEnabled ? "is-active" : ""}`}

@@ -18,6 +18,7 @@ import { openDesignArchive } from "./archive";
 import { importImageBytes } from "./image";
 import { prepareGlyphShapes } from "./figma-glyphs";
 import { readFigmaCanvas } from "./figma-kiwi";
+import { importVariantChange, reportVariantLimits } from "./figma-prototype";
 import {
   makeLayer,
   guid,
@@ -292,6 +293,7 @@ export async function importFigmaSnapshot(
     authored?: Fields,
   ) {
     const n = makeLayer(raw, id, parent, ctx);
+    importVariantChange(raw, n, refs, report);
     const parentRaw = index.get(guid(obj(raw.parentIndex).guid));
     if (n.type === "section" && parent) {
       let ancestor = parentRaw;
@@ -845,6 +847,8 @@ export async function importFigmaSnapshot(
     for (const ref of [
       n.instance,
       n.nestedSource,
+      n.interaction?.variantChange?.from,
+      n.interaction?.variantChange?.to,
       ...Object.values(n.instance?.slots ?? {}),
       ...Object.values(n.instance?.slotProperties ?? {}),
       ...Object.values(n.nestedSource?.slotProperties ?? {}),
@@ -994,6 +998,7 @@ export async function importFigmaSnapshot(
           .map((n) => [n.image!.assetId, doc.images![n.image!.assetId]]),
       );
   }
+  reportVariantLimits(doc, report);
   glyphs.finish();
   return {
     document: doc,

@@ -51,6 +51,7 @@ export function codexStdioSession(input: {
   cwd: string;
   prompt: string;
   model?: string;
+  onModelFallback?: (model: string) => void;
   ready?: () => void;
 }) {
   let awaiting = 1,
@@ -60,10 +61,20 @@ export function codexStdioSession(input: {
   const text = new Map<string, string>();
   let finalText: string | undefined;
   let dispatched = false;
+  let configured = "";
   const completed = new Set<string>();
   const request = (id: number, method: string, params: Row) => {
     awaiting = id;
     input.send({ id, method, params });
+  };
+  const dispatch = (model?: string) => {
+    dispatched = true;
+    request(3, "turn/start", {
+      threadId: thread,
+      input: [{ type: "text", text: input.prompt }],
+      effort: "medium",
+      ...(model ? { model } : {}),
+    });
   };
   const fail = (error: unknown) => {
     throw new Error(str(obj(error).message) || "Codex 未能完成本轮设计");
@@ -96,6 +107,26 @@ export function codexStdioSession(input: {
       }
       if (row.id != null) {
         if (!awaiting || row.id !== awaiting) return [];
+        if (awaiting === 4) {
+          // No prompt has left the editor yet. Only use an advertised default
+          // when a complete first-party list excludes the inherited model.
+          const list = obj(row.result);
+          const choices = Array.isArray(list.data) ? list.data.map(obj) : [];
+          const fallback = choices.find(
+            (m) => m.isDefault === true && !m.hidden,
+          );
+          const model = str(fallback?.model);
+          if (
+            !row.error &&
+            !list.nextCursor &&
+            model &&
+            !choices.some((m) => m.model === configured || m.id === configured)
+          ) {
+            input.onModelFallback?.(model);
+            dispatch(model);
+          } else dispatch();
+          return [];
+        }
         if (row.error) {
           if (
             !dispatched &&
@@ -129,12 +160,14 @@ export function codexStdioSession(input: {
             throw new Error(
               "Codex 未确认临时只读会话及网络限制，未发送设计需求",
             );
-          dispatched = true;
-          request(3, "turn/start", {
-            threadId: thread,
-            input: [{ type: "text", text: input.prompt }],
-            effort: "medium",
-          });
+          configured = str(result.model);
+          if (
+            !input.model &&
+            result.modelProvider === "openai" &&
+            /^gpt-/.test(configured)
+          )
+            request(4, "model/list", { includeHidden: true });
+          else dispatch();
         } else {
           const id = str(obj(result.turn).id);
           if (!id || (turn && id !== turn))

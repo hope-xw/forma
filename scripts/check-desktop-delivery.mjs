@@ -19,7 +19,9 @@ const env = Object.fromEntries(
 );
 const completed = [];
 let info;
-for (const theme of ["light", "dark"]) {
+for (const theme of process.argv.includes("--stream")
+  ? ["light", "dark"]
+  : ["light", "dark", "three"]) {
   const app = await _electron.launch({
     executablePath,
     args: ["--forma-offscreen-qa", "--user-data-dir=" + path.join(work, theme)],

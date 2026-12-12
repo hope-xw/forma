@@ -12,6 +12,7 @@ import {
   resolveProjectMemoryScope,
   type ProjectSpace,
 } from "../agent/project-memory";
+import type { LiveTextSource } from "./agent/live-text";
 import { SectionPreviewStore } from "./agent/section-preview-store";
 import type { CanvasWorkingState } from "../agent/harness/types";
 import {
@@ -770,6 +771,8 @@ export function App(options: AppProps) {
     fileName: string;
   } | null>(null);
   const [inlineAgentOpen, setInlineAgentOpen] = useState(false);
+  const [canvasEngine, setCanvasEngine] =
+    useState<CanvasAgentBarProps["engine"]>();
   const [agentStatus, setAgentStatus] = useState<AgentStatusResponse | null>(
     null,
   );
@@ -830,7 +833,12 @@ export function App(options: AppProps) {
   const [lastAppliedProposalEvent, setLastAppliedProposalEvent] =
     useState<AppliedProposalEvent | null>(null);
   const [agentCancelToken, setAgentCancelToken] = useState(0);
-  const [agentBusyState, setAgentBusyState] = useState({
+  const [agentBusyState, setAgentBusyState] = useState<{
+    busy: boolean;
+    progressText: string;
+    progressSource?: LiveTextSource;
+    error: string;
+  }>({
     busy: false,
     progressText: "",
     error: "",
@@ -3089,6 +3097,7 @@ export function App(options: AppProps) {
                   onRollbackAgentTurn={editor.rollbackAgentTurn}
                   sectionPreviews={sectionPreviews}
                   inlineAgentOpen={inlineAgentOpen}
+                  onCanvasEngineChange={setCanvasEngine}
                   onWorkingStateChange={setAgentWorkingState}
                   onExplorationReady={(ids) => {
                     const liveDoc = editor.historyRef.current.present;
@@ -3142,8 +3151,13 @@ export function App(options: AppProps) {
                   viewportCenter={editor.api.current?.center()}
                   externalChatRequest={externalChatRequest}
                   cancelToken={agentCancelToken}
-                  onBusyChange={(busy, progressText, error) =>
-                    setAgentBusyState({ busy, progressText, error })
+                  onBusyChange={(busy, progressText, error, progressSource) =>
+                    setAgentBusyState({
+                      busy,
+                      progressText,
+                      error,
+                      progressSource,
+                    })
                   }
                   onUndoLastApply={() => editor.undo()}
                 />
@@ -3338,6 +3352,8 @@ export function App(options: AppProps) {
           applyingProposal={committingProposal}
           busy={agentBusyState.busy}
           progressText={agentBusyState.progressText}
+          progressSource={agentBusyState.progressSource}
+          engine={canvasEngine}
           error={agentBusyState.error}
           onOpenConfig={openModelConfig}
           localCodex={localCodex}

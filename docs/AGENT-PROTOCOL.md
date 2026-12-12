@@ -1,5 +1,7 @@
 # Agent 事务协议、Design Agent Harness、零配置 MCP HTTP 与 A2A 运行时
 
+**2026-12-12 · 多 Agent 与流式预览**　内部聊天请求保留 `parallelPages`，可选 `parallelPageLimit` 只接受整数 2、3、4。缺省上限为 2。控制事件 `working_state.tasks` 的 `lane` 取 1–4，阶段为 `preparing`、`applying`、`checking`。仅准备阶段可独立取消。内置协调器与托管 Codex 共用调度器，后者在 MCP 队列内等待分支收稿，`finish_artboard` 的 `parallelPages` 返回文本回执。警告可附 `title`。区块仅在过滤后展示，完成时刷新已显示片段，最终写入仍由受控事务执行。见[任务交付](specs/AGENT-DESIGN-DELIVERY.md)。
+
 **2026-12-12 · 局改范围和外部交付**　编辑器的内部请求传递稳定的 `selectionIds`，与单选、计数及图钉核对。执行器和正式提交都会检查变更范围。MCP / A2A 导出增加 `delivery.kind`、`host`、`requiredFiles` 和 `writeback`。默认结果含可构建入口，关闭组件或 Token 即返回需宿主的源码片段。详细规则见[检查与交付一致性](specs/DELIVERY-RELIABILITY.md)。
 
 **2026-12-11 · 流式反馈。** 内部 SSE 的 `text_delta {step, delta, discardStep?}` 只传公开文字，撤回标记只清当前未通过的步骤。新增 `section_preview {id, artboardId, html, css?, sectionName?, replaceNodeId?}`。同一 ID 的非空 HTML 是最新可安全预览的完整前缀，空字符串终止该 ID，轮次终止时全部失效。它没有操作、修订号和交付语义。文档修改仍只能通过正式事务。[规格](specs/AGENT-LIVE-GENERATION.md)

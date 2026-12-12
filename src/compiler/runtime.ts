@@ -1,4 +1,5 @@
 import { strokePaintLayers } from "./stroke-paints";
+import { attachVariantStates } from "./variant-change";
 import {
   exposeSurface,
   sampleGlass,
@@ -158,7 +159,8 @@ export function prototypeProgram(doc: DesignDocument): Program | null {
     // Flow labels and scrolling presentation belong to the design document.
     // Keep executable rules valid as standalone TypeScript object literals.
     const executable = active.map(
-      ({ flow: _flow, scroll: _scroll, ...rule }) => rule,
+      ({ flow: _flow, scroll: _scroll, variantChange: _variant, ...rule }) =>
+        rule,
     );
     rules[n.id] = executable[0];
     if (executable.length > 1) multiRules[n.id] = executable;
@@ -253,6 +255,7 @@ export function runtimeNodes(
   doc: DesignDocument,
   rootIds?: string[],
   symbolic = false,
+  withVariants = true,
 ): RuntimeNode[] {
   const effectiveRootIds = rootIds
     ? (() => {
@@ -440,11 +443,20 @@ export function runtimeNodes(
             .map(build),
     };
   };
-  return (
+  const roots = (
     effectiveRootIds
       ? doc.nodes.filter((n) => effectiveRootIds.includes(n.id))
       : (children.get(null) ?? [])
   ).map(build);
+  if (withVariants && doc.nodes.some((n) => n.interaction?.variantChange))
+    attachVariantStates(
+      doc,
+      roots,
+      byId,
+      symbolic,
+      (template) => runtimeNodes(template, undefined, symbolic, false)[0],
+    );
+  return roots;
 }
 export function documentRuntimeStyle(
   doc: DesignDocument,

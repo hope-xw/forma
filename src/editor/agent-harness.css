@@ -386,6 +386,12 @@
   [data-working-artboard-id][data-lane="2"] {
     --work-color: var(--figma-purple, var(--figma-blue));
   }
+  [data-working-artboard-id][data-lane="3"] {
+    --work-color: var(--figma-green, #159869);
+  }
+  [data-working-artboard-id][data-lane="4"] {
+    --work-color: var(--figma-orange, #de7826);
+  }
   .canvas-working-hud {
     position: absolute;
     inset: 0;

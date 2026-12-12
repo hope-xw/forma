@@ -2728,7 +2728,11 @@ export function Canvas({
             })}
           </InlineTextContext.Provider>
           {sectionPreviews && (
-            <CanvasSectionPreviews store={sectionPreviews} doc={e.doc} />
+            <CanvasSectionPreviews
+              store={sectionPreviews}
+              doc={e.doc}
+              worldRef={worldRef}
+            />
           )}
         </div>
         <CanvasOverlayHud

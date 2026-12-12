@@ -1,0 +1,322 @@
+{
+  "version": "0.28.0",
+  "platform": "macOS arm64",
+  "unitAndIntegration": {
+    "tests": 1899,
+    "passed": 1897,
+    "failed": 0,
+    "skipped": [
+      "installed Codex emits native answer deltas and uses the scoped Forma server",
+      "IndexedDB transactions coordinate independent connections, ignore corrupt records and persist after reopen"
+    ]
+  },
+  "browser": [
+    "workspace-home",
+    "multi-tab",
+    "canvas-pro-feel",
+    "canvas-phase2",
+    "mcp-agent-runtime",
+    "local-codex",
+    "color-profile",
+    "professional-editor",
+    "container-rules",
+    "mixed-materials",
+    "mixed-instances",
+    "keyboard-authoring",
+    "designer-delivery",
+    "aura",
+    "editing-workflow",
+    "atlas",
+    "cross-page",
+    "responsive-player",
+    "shapes",
+    "smart-selection",
+    "wires",
+    "optional-gateway",
+    "library-tokens",
+    "token-apply",
+    "assets-libraries",
+    "library-subscription",
+    "library-publish",
+    "component-properties",
+    "variant-authoring",
+    "canvas-component-set",
+    "nested-instances",
+    "size-limits",
+    "strokes",
+    "stroke-paints",
+    "figma-capsule",
+    "files",
+    "storage",
+    "studio",
+    "editor-panels",
+    "inspector-layout",
+    "inspector-ux",
+    "panel-dialogs",
+    "release-notes",
+    "panel-parity",
+    "panel-gestures",
+    "panel-data-safety",
+    "sizing",
+    "wrap",
+    "responsive",
+    "prototype",
+    "prototype-input",
+    "images",
+    "image-paint",
+    "group-tint",
+    "source-layout",
+    "vector",
+    "vector-network",
+    "booleans",
+    "rich-text",
+    "text-position",
+    "mask",
+    "guides",
+    "asset-import",
+    "figma-new-panels",
+    "agent-canvas-chat",
+    "dev-readonly",
+    "agent-scope",
+    "agent-wave-ab",
+    "agent-harness",
+    "agent-live-stream",
+    "agent-delivery",
+    "agent-reload"
+  ],
+  "exports": [
+    {
+      "name": "assets-libraries",
+      "bytes": 204646,
+      "sha256": "58a5d311fb091e9e016cd42bbf2c5f31c242dc9b7516674a71225d7898bd4936"
+    },
+    {
+      "name": "canvas-phase2",
+      "bytes": 30000,
+      "sha256": "d47533106fbe1f87946a0944d67e786b791686b5a34ac4f57ae2013f8c9ef541"
+    },
+    {
+      "name": "canvas-pro-feel",
+      "bytes": 24756,
+      "sha256": "0e309fb53454fa41bcacb19fba744f573d80fb084be8deeab7f08885c741079e"
+    },
+    {
+      "name": "agent-canvas-chat",
+      "bytes": 86806,
+      "sha256": "110ac909bf22425bc632da78ab67d3c4248ba421a8c1bffb1b8e9eb350b2ab52"
+    },
+    {
+      "name": "agent-wave-ab",
+      "bytes": 60696,
+      "sha256": "fc9405f65f258d8ee0f3ce214284a9088d9556417679400eb5796f2772cb3bda"
+    },
+    {
+      "name": "agent-delivery",
+      "bytes": 40426,
+      "sha256": "b7ddf432d0638a31d09730fd3ecac8f902309a9624e3486b7e117cd4656e4c3a"
+    },
+    {
+      "name": "agent-harness",
+      "bytes": 36892,
+      "sha256": "ec85fa46569c99709b6b3d36d48a0cb964e154be391b2ffcf03c303441cf9911"
+    },
+    {
+      "name": "color-profile",
+      "bytes": 28015,
+      "sha256": "22c4e0da8da48a2eabac516d93c5781eef66d54abde6998e3d8051460c1f9ea3"
+    },
+    {
+      "name": "color-profile-srgb",
+      "bytes": 27964,
+      "sha256": "14615f459b9c60b563b8f759d7a78e9dd76a2d7f144df9c5b76722342532e13b"
+    },
+    {
+      "name": "vector-network",
+      "bytes": 25268,
+      "sha256": "b29871d978da7b684c39d1b247b0800476ae506f334479818ffa2a813ea08726"
+    },
+    {
+      "name": "variant-authoring",
+      "bytes": 31140,
+      "sha256": "e46c7354a2b24a5a71b9f39ab4eae61eec653409d799f234a8fdb92c8ca5996f"
+    },
+    {
+      "name": "forwarded-instances",
+      "bytes": 33033,
+      "sha256": "038d8467cfcf4937446826737bc696106bf9dd641a3a2affffd38a343408b27c"
+    },
+    {
+      "name": "nested-instances",
+      "bytes": 30254,
+      "sha256": "7eb7fb7b808b07c4d85807c1b4be38fb608b28515083bfe9b9bddcfe97cfb52b"
+    },
+    {
+      "name": "component-properties",
+      "bytes": 29627,
+      "sha256": "1abc320f29fff87be5ab1fd3087786691ca05bdae0ee0914b888004545f9a568"
+    },
+    {
+      "name": "container-rules",
+      "bytes": 36117,
+      "sha256": "2b171c27c3d7755d2469084bd7f002b912715d553622e13e06114d3533e02072"
+    },
+    {
+      "name": "image-paint",
+      "bytes": 27313,
+      "sha256": "19cd339243593be611461858949606cd764a6f0c9127f7c580635b32c7a41532"
+    },
+    {
+      "name": "text-position",
+      "bytes": 26389,
+      "sha256": "7cabbf310a40fe0040594d5eb961948568373fe861bce54e117ba1237ab7c91d"
+    },
+    {
+      "name": "professional-editor",
+      "bytes": 244979,
+      "sha256": "567095157c3e11ce8cb8e54ff89e93842747d1fa7f6f7c87a49afaf2c818ddf4"
+    },
+    {
+      "name": "designer-delivery",
+      "bytes": 42366,
+      "sha256": "fbc8b0ffdf1e1dcad5be47f87f774764c558c3535b9528231ed78a85fb9c521b"
+    },
+    {
+      "name": "span",
+      "bytes": 25047,
+      "sha256": "3b360b7a0e8fb87201376a0b134d1fa90555b37aa2efc94206757c6274849489"
+    },
+    {
+      "name": "atlas",
+      "bytes": 209799,
+      "sha256": "365cf54fd05158f8f8ec830465be14861a97951e69eeadc9e01c9a68bca7d44c"
+    },
+    {
+      "name": "studio-file",
+      "bytes": 516654,
+      "sha256": "12934f16fa0692202328920c40732d871eb493f7f7b9c95c4fb23a41eecb80e3"
+    },
+    {
+      "name": "renamed-library",
+      "bytes": 38801,
+      "sha256": "8f0b7ca0152de46ec01c6d990227ad7043656aa6d39b509bc82cef484666ecbd"
+    },
+    {
+      "name": "route-upgrade",
+      "bytes": 40929,
+      "sha256": "255a2a75a9003ff36a092d62cb505645a4d06dbe93f310b828b96dee8cfa3981"
+    },
+    {
+      "name": "file",
+      "bytes": 40668,
+      "sha256": "a737adf1f2558dfd3747503fc06b9549451ab738effadb1afe127b1a10b34d0e"
+    },
+    {
+      "name": "shapes",
+      "bytes": 25713,
+      "sha256": "5599e576c789c90b95dbf4f4a045e757488b58be70797050dc023292b6009504"
+    },
+    {
+      "name": "limits",
+      "bytes": 24813,
+      "sha256": "c48db62d7598a4695ddcf4969ec321ea37c8f4da4be7d2ef17116f8c281c1770"
+    },
+    {
+      "name": "sizing",
+      "bytes": 25124,
+      "sha256": "d2168a414d686561ef9078afc17a61f633cfa54e02507bfc1068205094fc25eb"
+    },
+    {
+      "name": "wrap",
+      "bytes": 25168,
+      "sha256": "933692659d7537806bcee67f1480312d49a7fe59627e2bd31fc3cb17cb4ef94b"
+    },
+    {
+      "name": "rich",
+      "bytes": 24919,
+      "sha256": "5cc6ff54f503382f367824db97e251247cb2379f83589fbb78d1df848a6cfcd0"
+    },
+    {
+      "name": "image",
+      "bytes": 29314,
+      "sha256": "0f9c77f3a23aa970316256dac67a8cf5c93f64a2e804a34d4f805852e71f2463"
+    },
+    {
+      "name": "stroke-paints",
+      "bytes": 25235,
+      "sha256": "0fa8a4ff13b562635bde66222880e1fc002e058aa0904672911e6462889417f6"
+    },
+    {
+      "name": "stroke",
+      "bytes": 24744,
+      "sha256": "9b74a8f59fd9b59f57d757e084bd763fdea80729ea163ad5690646a04e78c4e5"
+    },
+    {
+      "name": "mask",
+      "bytes": 25069,
+      "sha256": "13c2d1c3d8607b091ec99799037e524b1e7ed581ffb7bebbce9b530c6d103401"
+    },
+    {
+      "name": "vector",
+      "bytes": 25230,
+      "sha256": "56ae4a24e64ca5abc9759ed51c8df0152036b79ede658f874233a2126f875a06"
+    },
+    {
+      "name": "boolean",
+      "bytes": 25095,
+      "sha256": "2523c4426fcd5df16d855e1560d1071594e4122b90ca48620368709fb2513c3a"
+    },
+    {
+      "name": "responsive",
+      "bytes": 25349,
+      "sha256": "0ce72081ea4d99ff29fa387ef374d27590bc2d208e3727b99d68855798abfbbb"
+    },
+    {
+      "name": "responsive-player",
+      "bytes": 35172,
+      "sha256": "411f648e1910dbb7d3c9546f960a4f5ce53442a4307da86f0287c68b7affacb5"
+    },
+    {
+      "name": "prototype",
+      "bytes": 36556,
+      "sha256": "e7423023e5e30971213c6b0246a2ceca1d910919b8d8735f6614df2ee8361f5a"
+    },
+    {
+      "name": "prototype-input",
+      "bytes": 36041,
+      "sha256": "58b64ae6c0b1692545d6df16c99990676db31d1c4ef9b13252eaf4818595dfb8"
+    },
+    {
+      "name": "cross",
+      "bytes": 35491,
+      "sha256": "8b9945f3f59030994ae67d372911d030fc59caeb82bcc41e8ed5066223136d35"
+    },
+    {
+      "name": "aura",
+      "bytes": 67727,
+      "sha256": "0817b2e5ebd1405b5b90f830e3430f14258e4b321614b4e91e660abd31a92e0d"
+    }
+  ],
+  "offlineReport": {
+    "browser": "158.0.8127.108",
+    "out": [
+      {
+        "w": 1440,
+        "doc": 1440,
+        "video": 10.35,
+        "rows": 5,
+        "imgs": 4,
+        "links": 22,
+        "errors": []
+      },
+      {
+        "w": 390,
+        "doc": 390,
+        "video": 10.35,
+        "rows": 5,
+        "imgs": 4,
+        "links": 22,
+        "errors": []
+      }
+    ]
+  }
+}

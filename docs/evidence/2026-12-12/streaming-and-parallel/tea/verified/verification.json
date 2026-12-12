@@ -1,0 +1,305 @@
+{
+  "version": "0.28.0",
+  "platform": "darwin",
+  "arch": "arm64",
+  "node": "v25.8.0",
+  "passed": true,
+  "issues": [],
+  "preview": [
+    {
+      "name": "茶单首页",
+      "id": "6ddd5569-14ef-4edd-ad92-a2485ec1c819",
+      "width": 393,
+      "height": 852,
+      "visibleText": "9:41\n山茶茶室\n到店自取\n茶单\n按茶类挑一杯，出发前先点单。\n全部\n冷泡茶\n热泡茶\n茶点\n冷泡茶 · 今日推荐\n山茶茶室\n今日冷泡\n桂花 · 乌龙\n桂花乌龙冷泡茶\n¥28\n淡桂花香，茶汤清透，尾韵微甜。\n查看茶品\n到店自取\n下单后约 15 分钟，凭取茶号领取。",
+      "designLayers": 66,
+      "geometrySha256": "a92e31a3118ded2f3376dd7e026d83a338e17de20c0f442bc5619b7eed336c0f",
+      "image": "preview-1.png",
+      "pngSha256": "d045b91042714589318cbf9f4a3b5c49f4cf1fc8a2a4ef2836b563f3bda10318",
+      "pngSize": [
+        393,
+        852
+      ],
+      "button": {
+        "text": "查看茶品",
+        "name": "查看茶品",
+        "width": 345,
+        "height": 52,
+        "role": "button"
+      },
+      "landed": "761e7fec-1597-4fdc-b776-763487ed9d33"
+    },
+    {
+      "name": "茶品详情",
+      "id": "761e7fec-1597-4fdc-b776-763487ed9d33",
+      "width": 393,
+      "height": 852,
+      "visibleText": "9:41\n山茶茶室\n到店自取\n冷泡茶\n桂花乌龙冷泡茶\n冷泡茶汤\n桂花 · 乌龙\n入口清冽，桂花香轻，尾韵留一点乌龙回甘。\n这一杯的风味\n产区\n乌龙原叶产区待门店确认。\n原叶\n以乌龙原叶为茶底，带淡淡桂花香。\n冷泡口感\n茶汤清透，入口柔和，尾韵微甜。\n单杯 · 到店自取\n¥28\n加入订单",
+      "designLayers": 67,
+      "geometrySha256": "b92bd9fcd962dbde02c6fc7f6f2e7e47219a2b433a6064fa9e53ff257c99f2bb",
+      "image": "preview-2.png",
+      "pngSha256": "f475c82e86d88b2ef8a63f034836a625ea5271100c0cf520f9be7b6760a11d43",
+      "pngSize": [
+        393,
+        852
+      ],
+      "button": {
+        "text": "加入订单",
+        "name": "加入订单",
+        "width": 345,
+        "height": 52,
+        "role": "button"
+      },
+      "landed": "d3f5811e-045f-45dc-aefe-16e5615104df"
+    },
+    {
+      "name": "确认订单",
+      "id": "d3f5811e-045f-45dc-aefe-16e5615104df",
+      "width": 393,
+      "height": 852,
+      "visibleText": "9:41\n山茶茶室\n到店自取\n确认订单\n请核对自取时间和茶品数量。\n自取时间\n今天 · 约15分钟\n下单后约15分钟可到柜台取茶\n茶品清单\n桂花乌龙冷泡茶\n冷泡茶\n¥28\n数量\n1杯\n合计\n¥28\n确认下单",
+      "designLayers": 40,
+      "geometrySha256": "fd0ef359c8cb2864496a0b1ffd1b3a9e3cda0dc542ee312767d2333f4b6b89c6",
+      "image": "preview-3.png",
+      "pngSha256": "c315b578bc57ddfb7328594811f3db212a77e1c9835e73efc07756687ab0c37f",
+      "pngSize": [
+        393,
+        852
+      ],
+      "button": {
+        "text": "确认下单",
+        "name": "确认下单",
+        "width": 345,
+        "height": 50,
+        "role": "button"
+      },
+      "landed": "03a6f828-ef9e-44b8-9daf-7783e808daae"
+    },
+    {
+      "name": "下单成功",
+      "id": "03a6f828-ef9e-44b8-9daf-7783e808daae",
+      "width": 393,
+      "height": 852,
+      "visibleText": "9:41\n山茶茶室\n到店自取\n下单成功\n桂花乌龙已下单，到店后出示取茶号。\n取茶号\nA028\n请向柜台出示此号码\n订单内容\n桂花乌龙冷泡茶 × 1\n¥28\n今日 · 约 15 分钟后可取\n山茶茶室 · 到店自取\n返回茶单",
+      "designLayers": 41,
+      "geometrySha256": "51c267917c4188d81575586ed4fe43b62233f4ad8549377d8f663ff02adf3ff1",
+      "image": "preview-4.png",
+      "pngSha256": "84d29ba912bde4d18c11514e648cc6092be0b783aa31aa63a24c6f3b0b31ac9c",
+      "pngSize": [
+        393,
+        852
+      ],
+      "button": {
+        "text": "返回茶单",
+        "name": "返回茶单",
+        "width": 345,
+        "height": 52,
+        "role": "button"
+      },
+      "landed": "6ddd5569-14ef-4edd-ad92-a2485ec1c819"
+    }
+  ],
+  "react": [
+    {
+      "name": "茶单首页",
+      "id": "6ddd5569-14ef-4edd-ad92-a2485ec1c819",
+      "width": 393,
+      "height": 852,
+      "visibleText": "9:41\n山茶茶室\n到店自取\n茶单\n按茶类挑一杯，出发前先点单。\n全部\n冷泡茶\n热泡茶\n茶点\n冷泡茶 · 今日推荐\n山茶茶室\n今日冷泡\n桂花 · 乌龙\n桂花乌龙冷泡茶\n¥28\n淡桂花香，茶汤清透，尾韵微甜。\n查看茶品\n到店自取\n下单后约 15 分钟，凭取茶号领取。",
+      "designLayers": 66,
+      "geometrySha256": "a92e31a3118ded2f3376dd7e026d83a338e17de20c0f442bc5619b7eed336c0f",
+      "image": "react-1.png",
+      "pngSha256": "d045b91042714589318cbf9f4a3b5c49f4cf1fc8a2a4ef2836b563f3bda10318",
+      "pngSize": [
+        393,
+        852
+      ],
+      "button": {
+        "text": "查看茶品",
+        "name": "查看茶品",
+        "width": 345,
+        "height": 52,
+        "role": "button"
+      },
+      "landed": "761e7fec-1597-4fdc-b776-763487ed9d33"
+    },
+    {
+      "name": "茶品详情",
+      "id": "761e7fec-1597-4fdc-b776-763487ed9d33",
+      "width": 393,
+      "height": 852,
+      "visibleText": "9:41\n山茶茶室\n到店自取\n冷泡茶\n桂花乌龙冷泡茶\n冷泡茶汤\n桂花 · 乌龙\n入口清冽，桂花香轻，尾韵留一点乌龙回甘。\n这一杯的风味\n产区\n乌龙原叶产区待门店确认。\n原叶\n以乌龙原叶为茶底，带淡淡桂花香。\n冷泡口感\n茶汤清透，入口柔和，尾韵微甜。\n单杯 · 到店自取\n¥28\n加入订单",
+      "designLayers": 67,
+      "geometrySha256": "b92bd9fcd962dbde02c6fc7f6f2e7e47219a2b433a6064fa9e53ff257c99f2bb",
+      "image": "react-2.png",
+      "pngSha256": "f475c82e86d88b2ef8a63f034836a625ea5271100c0cf520f9be7b6760a11d43",
+      "pngSize": [
+        393,
+        852
+      ],
+      "button": {
+        "text": "加入订单",
+        "name": "加入订单",
+        "width": 345,
+        "height": 52,
+        "role": "button"
+      },
+      "landed": "d3f5811e-045f-45dc-aefe-16e5615104df"
+    },
+    {
+      "name": "确认订单",
+      "id": "d3f5811e-045f-45dc-aefe-16e5615104df",
+      "width": 393,
+      "height": 852,
+      "visibleText": "9:41\n山茶茶室\n到店自取\n确认订单\n请核对自取时间和茶品数量。\n自取时间\n今天 · 约15分钟\n下单后约15分钟可到柜台取茶\n茶品清单\n桂花乌龙冷泡茶\n冷泡茶\n¥28\n数量\n1杯\n合计\n¥28\n确认下单",
+      "designLayers": 40,
+      "geometrySha256": "fd0ef359c8cb2864496a0b1ffd1b3a9e3cda0dc542ee312767d2333f4b6b89c6",
+      "image": "react-3.png",
+      "pngSha256": "c315b578bc57ddfb7328594811f3db212a77e1c9835e73efc07756687ab0c37f",
+      "pngSize": [
+        393,
+        852
+      ],
+      "button": {
+        "text": "确认下单",
+        "name": "确认下单",
+        "width": 345,
+        "height": 50,
+        "role": "button"
+      },
+      "landed": "03a6f828-ef9e-44b8-9daf-7783e808daae"
+    },
+    {
+      "name": "下单成功",
+      "id": "03a6f828-ef9e-44b8-9daf-7783e808daae",
+      "width": 393,
+      "height": 852,
+      "visibleText": "9:41\n山茶茶室\n到店自取\n下单成功\n桂花乌龙已下单，到店后出示取茶号。\n取茶号\nA028\n请向柜台出示此号码\n订单内容\n桂花乌龙冷泡茶 × 1\n¥28\n今日 · 约 15 分钟后可取\n山茶茶室 · 到店自取\n返回茶单",
+      "designLayers": 41,
+      "geometrySha256": "51c267917c4188d81575586ed4fe43b62233f4ad8549377d8f663ff02adf3ff1",
+      "image": "react-4.png",
+      "pngSha256": "de4b7908f513f2fd3172465f79b8a2c1f17e9e3f88df4e56ac03dad1a51ca7b9",
+      "pngSize": [
+        393,
+        852
+      ],
+      "button": {
+        "text": "返回茶单",
+        "name": "返回茶单",
+        "width": 345,
+        "height": 52,
+        "role": "button"
+      },
+      "landed": "6ddd5569-14ef-4edd-ad92-a2485ec1c819"
+    }
+  ],
+  "sha256": {
+    "zip": "b66ab717e35ec69ad6231eee71406ca184a0ae4988f0007e4369069b0c10ba5b",
+    "design": "7eab2f6a1bb29c651d4ec275e53d961ca76184a41a962449440da1b6953ee960",
+    "run": "043e0f78bd7b6bd9e276a1a82adcdf920b755a8b7ff87762a59119381555a16e"
+  },
+  "status": "completed",
+  "lanes": 3,
+  "nodes": 214,
+  "files": 17,
+  "zipMatchesNative": true,
+  "steps": [
+    {
+      "id": "6ddd5569-14ef-4edd-ad92-a2485ec1c819",
+      "name": "茶单首页",
+      "title": "茶单首页",
+      "next": "761e7fec-1597-4fdc-b776-763487ed9d33",
+      "actionId": "html-01c3def9-cdee-42f7-bf06-f897c1eb4b72",
+      "label": "查看茶品",
+      "actionName": "查看茶品",
+      "flow": "茶单首页"
+    },
+    {
+      "id": "761e7fec-1597-4fdc-b776-763487ed9d33",
+      "name": "茶品详情",
+      "title": "茶品详情",
+      "next": "d3f5811e-045f-45dc-aefe-16e5615104df",
+      "actionId": "html-54597673-541c-4e21-8cb5-e6d4c29d6074",
+      "label": "加入订单",
+      "actionName": "加入订单"
+    },
+    {
+      "id": "d3f5811e-045f-45dc-aefe-16e5615104df",
+      "name": "确认订单",
+      "title": "确认订单",
+      "next": "03a6f828-ef9e-44b8-9daf-7783e808daae",
+      "actionId": "html-39c2fa10-ffb3-4afa-885c-4f33da371ed3",
+      "label": "确认下单",
+      "actionName": "确认下单"
+    },
+    {
+      "id": "03a6f828-ef9e-44b8-9daf-7783e808daae",
+      "name": "下单成功",
+      "title": "下单成功",
+      "next": "6ddd5569-14ef-4edd-ad92-a2485ec1c819",
+      "actionId": "html-bfc74b7a-8cc7-417c-996e-9a500059c294",
+      "label": "返回茶单",
+      "actionName": "返回茶单"
+    }
+  ],
+  "install": {
+    "passed": true,
+    "durationMs": 1031
+  },
+  "build": {
+    "passed": true,
+    "durationMs": 3023
+  },
+  "browser": "158.0.8127.108",
+  "compare": [
+    {
+      "name": "茶单首页",
+      "geometry": true,
+      "text": true,
+      "identicalPng": true,
+      "pixels": {
+        "total": 334836,
+        "different": 0,
+        "over16": 0,
+        "max": 0
+      }
+    },
+    {
+      "name": "茶品详情",
+      "geometry": true,
+      "text": true,
+      "identicalPng": true,
+      "pixels": {
+        "total": 334836,
+        "different": 0,
+        "over16": 0,
+        "max": 0
+      }
+    },
+    {
+      "name": "确认订单",
+      "geometry": true,
+      "text": true,
+      "identicalPng": true,
+      "pixels": {
+        "total": 334836,
+        "different": 0,
+        "over16": 0,
+        "max": 0
+      }
+    },
+    {
+      "name": "下单成功",
+      "geometry": true,
+      "text": true,
+      "identicalPng": false,
+      "pixels": {
+        "total": 334836,
+        "different": 3,
+        "over16": 0,
+        "max": 2
+      }
+    }
+  ],
+  "inputsUnchanged": true
+}

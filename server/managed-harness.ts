@@ -1,3 +1,4 @@
+import { cliEnvironment } from "./cli-environment";
 import {
   execFile,
   spawn,
@@ -70,21 +71,6 @@ interface DetectOptions {
   probePaths?: Partial<Record<ManagedCliId, string[]>>;
 }
 
-// Discovery runs third-party executables too, so it uses the same boundary as a turn.
-function cliEnvironment(source: NodeJS.ProcessEnv) {
-  return Object.fromEntries(
-    Object.entries(source).filter(
-      ([key]) =>
-        /^(?:PATH|HOME|USER|LOGNAME|SHELL|TERM|LANG|TMPDIR|HTTP_PROXY|HTTPS_PROXY|NO_PROXY|NODE_EXTRA_CA_CERTS|SSL_CERT_FILE)$/.test(
-          key,
-        ) ||
-        /^(?:LC|XDG|ANTHROPIC|OPENAI|CODEX|OPENCODE|DEEPSEEK|GEMINI|GOOGLE)_/.test(
-          key,
-        ),
-    ),
-  );
-}
-
 async function detectCli(
   id: ManagedCliId,
   options: DetectOptions,
@@ -154,6 +140,10 @@ export function detectManagedClis(
 }
 
 interface InvocationInput {
+  afterFinish?: (
+    step: number,
+    signal: AbortSignal,
+  ) => Promise<string | undefined>;
   cliId: ManagedCliId;
   executablePath: string;
   mcpUrl: string;
@@ -244,6 +234,9 @@ async function invocation(
       "mcp_servers.forma.bearer_token_env_var=" + JSON.stringify(tokenEnvVar),
       "-c",
       'mcp_servers.forma.default_tools_approval_mode="approve"',
+      ...(input.afterFinish
+        ? ["-c", "mcp_servers.forma.tool_timeout_sec=180"]
+        : []),
       ...modelArgs,
       "-",
     ];
@@ -565,6 +558,7 @@ export function parseManagedCliNdjsonLine(
 type ManagedChild = ChildProcessByStdio<Writable, Readable, Readable>;
 type ManagedSpawnOptions = SpawnOptions & { stdio: ["pipe", "pipe", "pipe"] };
 interface RunOptions {
+  afterFinish?: InvocationInput["afterFinish"];
   cliId: ManagedCliId;
   executablePath?: string;
   mcpBaseUrl: string;
@@ -803,9 +797,34 @@ async function runCliAttempt(options: RunOptions): Promise<RunResult> {
   function activity() {
     if (idle) idle.refresh();
   }
+  // Remain inside the MCP session's write queue until the page workers have
+  // settled. A second tool from the coordinator cannot race a page write.
+  const afterFinish = options.afterFinish;
+  const registered: HarnessMcpExecutor = afterFinish
+    ? {
+        listTools: () => options.executor.listTools(),
+        async executeTool(call, index, signal) {
+          const result = await options.executor.executeTool(
+            call,
+            index,
+            signal,
+          );
+          if (result.ok && call.name === "finish_artboard") {
+            activity();
+            const receipt = await afterFinish(index, signal);
+            if (receipt)
+              return {
+                ...result,
+                result: { ...result.result, parallelPages: receipt },
+              };
+          }
+          return result;
+        },
+      }
+    : options.executor;
   const { token, unregister } = options.registry.register(
     options.runId,
-    options.executor,
+    registered,
     {
       signal: runSignal,
       onToolEvent(event) {
@@ -925,6 +944,14 @@ async function runCliAttempt(options: RunOptions): Promise<RunResult> {
           cwd,
           prompt: cmd.stdin,
           model: options.model,
+          onModelFallback: (model) =>
+            onEvent({
+              type: "warning",
+              title: "已切换到当前账户的默认模型",
+              message:
+                "本机配置的模型未列在当前账户中，本轮使用 Codex 默认模型 " +
+                model,
+            }),
           send: (row) => {
             if (!runSignal.aborted)
               proc.stdin.write(JSON.stringify(row) + "\n");

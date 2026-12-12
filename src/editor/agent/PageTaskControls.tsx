@@ -39,7 +39,7 @@ function StopDraftButton({
       disabled={state === "pending" || state === "stopped"}
       aria-label={"停止" + task.title + "的并行起稿"}
       data-tip={"停止" + task.title + "的并行起稿"}
-      data-tip-desc="保留现有画布，由主任务补齐。另一页会继续，已发生的模型用量仍计入本次。"
+      data-tip-desc="保留现有画布，由主任务补齐。其他页会继续，已发生的用量仍计入本次。"
       onClick={async () => {
         setState("pending");
         try {

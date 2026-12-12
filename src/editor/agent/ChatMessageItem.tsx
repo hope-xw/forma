@@ -1,4 +1,6 @@
+import { memo, useLayoutEffect, useRef } from "react";
 import { AssistantReply } from "./AssistantReply";
+import { MAX_CATCHUP_MS, RevealCursor } from "./live-text";
 import { DeliveryFilesCard } from "./DeliveryFilesCard";
 import { incompleteTurnSummary } from "./incomplete-turn";
 import {
@@ -21,6 +23,77 @@ import {
 
 import type { PersistedAgentTurn } from "../../agent/harness/types";
 import { AgentTimeline } from "./AgentTimeline";
+
+interface FinalTail {
+  at: number;
+  unseen: number;
+}
+
+// A result can share a network packet with the last delta. Commit the entire
+// formatted answer immediately for copy, accessibility and undo. Advance only
+// a paint range across its remaining text, without mutating React's DOM.
+const CommittedReply = memo(function CommittedReply({
+  text,
+  tail,
+}: {
+  text: string;
+  tail?: FinalTail;
+}) {
+  const ref = useRef<HTMLSpanElement>(null);
+  useLayoutEffect(() => {
+    const element = ref.current;
+    if (!tail || !element || !window.CSS?.highlights || !window.Highlight)
+      return;
+    const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const value = element.textContent ?? "";
+    const cursor = new RevealCursor();
+    cursor.offset = Math.max(0, value.length - tail.unseen);
+    const walker = document.createTreeWalker(element, NodeFilter.SHOW_TEXT);
+    let node = walker.nextNode() as Text | null;
+    let start = 0;
+    const rest = document.createRange();
+    rest.selectNodeContents(element);
+    const name = "forma-agent-tail";
+    const highlight = CSS.highlights.get(name) ?? new Highlight();
+    let frame = 0;
+    function finish() {
+      cancelAnimationFrame(frame);
+      highlight.delete(rest);
+      if (!highlight.size && CSS.highlights.get(name) === highlight)
+        CSS.highlights.delete(name);
+      motion.removeEventListener("change", finish);
+      document.removeEventListener("visibilitychange", finish);
+    }
+    const deadline = tail.at + MAX_CATCHUP_MS;
+    function paint() {
+      const now = performance.now();
+      if (
+        motion.matches ||
+        document.hidden ||
+        now >= deadline ||
+        !cursor.next(value, now)
+      ) {
+        finish();
+        return;
+      }
+      while (node && start + node.length <= cursor.offset) {
+        start += node.length;
+        node = walker.nextNode() as Text | null;
+      }
+      if (!node) return finish();
+      rest.setStart(node, cursor.offset - start);
+      frame = requestAnimationFrame(paint);
+    }
+    highlight.add(rest);
+    CSS.highlights.set(name, highlight);
+    motion.addEventListener("change", finish);
+    document.addEventListener("visibilitychange", finish);
+    paint();
+    return finish;
+  }, [tail, text]);
+  const answer = <AssistantReply text={text} />;
+  return tail ? <span ref={ref}>{answer}</span> : answer;
+});
 
 export type SessionMessage = ChatMessage & Partial<PersistedAgentTurn>;
 
@@ -364,6 +437,7 @@ export function ProposalPreviewCard({
 
 export function ChatMessageItem({
   msg,
+  tail,
   canLocateDelivery,
   onPreviewDelivery,
   canRollbackTurn,
@@ -376,6 +450,7 @@ export function ChatMessageItem({
   onScopeConfirm,
 }: {
   msg: SessionMessage;
+  tail?: FinalTail;
   canLocateDelivery?: boolean;
   onPreviewDelivery?(id: string): void;
   canRollbackTurn?: boolean;
@@ -499,13 +574,13 @@ export function ChatMessageItem({
         <details className="agent-delivery-explanation">
           <summary>查看生成说明</summary>
           <div className="agent-msg-text">
-            <AssistantReply text={msg.text} />
+            <CommittedReply text={msg.text} />
           </div>
         </details>
       ) : (
         <div className="agent-msg-text">
           {msg.role === "assistant" ? (
-            <AssistantReply text={msg.text} />
+            <CommittedReply text={msg.text} tail={tail} />
           ) : (
             msg.text
           )}

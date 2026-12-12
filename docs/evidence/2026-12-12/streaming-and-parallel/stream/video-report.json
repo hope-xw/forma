@@ -1,0 +1,159 @@
+{
+  "version": "0.28.0",
+  "browserVersion": "158.0.8127.108",
+  "viewport": {
+    "width": 1280,
+    "height": 960
+  },
+  "source": "Controlled localhost SSE from scripts/check-agent-live-stream.browser.js. Physical Chromium frames. No speed changes. Starts after configuration; ends on native layers.",
+  "crop": "988:880:0:80",
+  "capturedFrames": 375,
+  "sourceSeconds": 10.354099853515624,
+  "markerSec": {
+    "start": 0,
+    "submit": 0.902099853515625,
+    "intro": 1.301099853515625,
+    "header": 2.361099853515625,
+    "tea": 3.735099853515625,
+    "native": 5.173099853515625,
+    "outro": 6.544099853515625,
+    "finished": 7.250099853515625,
+    "layers": 8.950099853515624,
+    "end": 10.354099853515624
+  },
+  "probe": {
+    "programs": [],
+    "stream_groups": [],
+    "streams": [
+      {
+        "codec_name": "h264",
+        "width": 988,
+        "height": 880,
+        "pix_fmt": "yuv420p",
+        "r_frame_rate": "60/1",
+        "avg_frame_rate": "60/1",
+        "duration": "10.350000",
+        "nb_read_frames": "621"
+      }
+    ],
+    "format": {
+      "duration": "10.350000",
+      "size": "333600"
+    }
+  },
+  "measurements": [
+    {
+      "phase": "intro",
+      "visibleBeforeRelease": true,
+      "observedMs": 291,
+      "frames": {
+        "firstFrameMs": 15,
+        "firstToFullMs": 248,
+        "visibleCharacters": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          16,
+          17
+        ]
+      }
+    },
+    {
+      "phase": "header",
+      "visibleBeforeRelease": true,
+      "observedMs": 61,
+      "frames": {
+        "firstFrameMs": 36,
+        "firstToFullMs": 166,
+        "opacity": [
+          0.36,
+          0.467,
+          0.565,
+          0.656,
+          0.738,
+          0.812,
+          0.877,
+          0.931,
+          0.971,
+          0.996,
+          1
+        ]
+      }
+    },
+    {
+      "phase": "tea",
+      "visibleBeforeRelease": true,
+      "observedMs": 10,
+      "frames": {
+        "firstFrameMs": 14,
+        "firstToFullMs": 167,
+        "opacity": [
+          0.36,
+          0.467,
+          0.565,
+          0.656,
+          0.738,
+          0.812,
+          0.877,
+          0.931,
+          0.972,
+          0.996,
+          1
+        ]
+      }
+    },
+    {
+      "phase": "native",
+      "visibleBeforeRelease": true,
+      "observedMs": 38,
+      "frames": {
+        "firstFrameMs": 42,
+        "firstToFullMs": 164,
+        "opacity": [
+          0.36,
+          0.467,
+          0.565,
+          0.655,
+          0.738,
+          0.812,
+          0.877,
+          0.931,
+          0.971,
+          0.996,
+          1
+        ]
+      }
+    },
+    {
+      "phase": "outro",
+      "visibleBeforeRelease": true,
+      "observedMs": 185,
+      "frames": {
+        "firstFrameMs": 61,
+        "firstToFullMs": 133,
+        "visibleCharacters": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ]
+      }
+    }
+  ]
+}
