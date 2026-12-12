@@ -2445,6 +2445,10 @@ export function Canvas({
             types.includes("application/x-forma-asset")
           ) {
             ev.preventDefault();
+            if (devMode) {
+              ev.dataTransfer.dropEffect = "none";
+              return;
+            }
             ev.dataTransfer.dropEffect = "copy";
             if (!fileDragActive) setFileDragActive(true);
           }
@@ -2455,6 +2459,10 @@ export function Canvas({
         }}
         onDrop={(ev) => {
           setFileDragActive(false);
+          if (devMode) {
+            ev.preventDefault();
+            return;
+          }
           const assetPayload = ev.dataTransfer.getData(
             "application/x-forma-asset",
           );
@@ -3247,7 +3255,8 @@ export function Canvas({
           viewport={viewport}
           onStop={onCancelAgent}
         />
-        {(pinToolActive || (pins && pins.length > 0)) &&
+        {!devMode &&
+          (pinToolActive || (pins && pins.length > 0)) &&
           onAddPin &&
           onSelectPin &&
           onUpdatePinPrompt &&
@@ -3317,74 +3326,78 @@ export function Canvas({
       <div className="toolbar" role="toolbar" aria-label="画布绘图工具栏">
         <MoveToolGroup tool={currentTool} choose={selectTool} />
         <span className="toolbar-sep" aria-hidden="true" />
-        <FrameToolGroup tool={currentTool} choose={selectTool} />
-        <ShapeTools tool={currentTool} choose={selectTool} />
-        <PenToolGroup tool={currentTool} choose={selectTool} />
-        <button
-          title="绘制文本 T"
-          data-tip="文本工具"
-          data-tip-kbd="T"
-          data-tip-desc="点击画布直接输入自适应文本，或拖拽创建固定宽文本框"
-          data-tip-side="top"
-          className={`tool-btn ${currentTool === "text" ? "selected-tool" : ""}`}
-          aria-label="绘制文本 T"
-          aria-pressed={currentTool === "text"}
-          onClick={() => selectTool("text")}
-        >
-          <Type size={18} />
-        </button>
-        <button
-          title="画布评论 C"
-          data-tip="画布评论"
-          data-tip-kbd="C"
-          data-tip-desc="点击画布任意位置添加评审批注与讨论串"
-          data-tip-side="top"
-          className={`tool-btn ${currentTool === "comment" ? "selected-tool" : ""}`}
-          aria-label="评论工具 C"
-          aria-pressed={currentTool === "comment"}
-          onClick={() => selectTool("comment")}
-        >
-          <MessageSquare size={17} />
-        </button>
-        <span className="toolbar-sep" aria-hidden="true" />
-        <button
-          className="tool-btn"
-          aria-label="置入图像或 SVG"
-          title="置入图像或 SVG"
-          data-tip="置入图像或 SVG"
-          data-tip-desc="导入 PNG / JPG / WebP / GIF 位图或可编辑 SVG 矢量图形"
-          data-tip-side="top"
-          onClick={() => assetFile.current?.click()}
-        >
-          <ImagePlus size={18} />
-        </button>
-        <button
-          type="button"
-          className="tool-btn"
-          aria-label="AI 画布对话"
-          title="AI 画布对话 ⌘↵"
-          data-tip="AI 画布对话"
-          data-tip-kbd="⌘↵"
-          data-tip-desc="在画布中直接用自然语言生成页面、组件或调整布局"
-          data-tip-side="top"
-          onClick={() => onOpenInlineAgent?.()}
-        >
-          <Sparkles size={17} />
-        </button>
-        <button
-          type="button"
-          className={`tool-btn ${pinToolActive ? "selected-tool" : ""}`}
-          aria-label="Touch Edit 图钉局改"
-          aria-pressed={Boolean(pinToolActive)}
-          title="图钉局部批改 (Touch Edit)"
-          data-tip="图钉局部批改 (Touch Edit)"
-          data-tip-desc="点击画布或拖出框选区域，定位任意图层直接向 AI 发起定点修改"
-          data-tip-side="top"
-          onClick={() => onTogglePinTool?.()}
-        >
-          <MapPin size={17} />
-        </button>
-        <span className="toolbar-sep" aria-hidden="true" />
+        {!devMode && (
+          <>
+            <FrameToolGroup tool={currentTool} choose={selectTool} />
+            <ShapeTools tool={currentTool} choose={selectTool} />
+            <PenToolGroup tool={currentTool} choose={selectTool} />
+            <button
+              title="绘制文本 T"
+              data-tip="文本工具"
+              data-tip-kbd="T"
+              data-tip-desc="点击画布直接输入自适应文本，或拖拽创建固定宽文本框"
+              data-tip-side="top"
+              className={`tool-btn ${currentTool === "text" ? "selected-tool" : ""}`}
+              aria-label="绘制文本 T"
+              aria-pressed={currentTool === "text"}
+              onClick={() => selectTool("text")}
+            >
+              <Type size={18} />
+            </button>
+            <button
+              title="画布评论 C"
+              data-tip="画布评论"
+              data-tip-kbd="C"
+              data-tip-desc="点击画布任意位置添加评审批注与讨论串"
+              data-tip-side="top"
+              className={`tool-btn ${currentTool === "comment" ? "selected-tool" : ""}`}
+              aria-label="评论工具 C"
+              aria-pressed={currentTool === "comment"}
+              onClick={() => selectTool("comment")}
+            >
+              <MessageSquare size={17} />
+            </button>
+            <span className="toolbar-sep" aria-hidden="true" />
+            <button
+              className="tool-btn"
+              aria-label="置入图像或 SVG"
+              title="置入图像或 SVG"
+              data-tip="置入图像或 SVG"
+              data-tip-desc="导入 PNG / JPG / WebP / GIF 位图或可编辑 SVG 矢量图形"
+              data-tip-side="top"
+              onClick={() => assetFile.current?.click()}
+            >
+              <ImagePlus size={18} />
+            </button>
+            <button
+              type="button"
+              className="tool-btn"
+              aria-label="AI 画布对话"
+              title="AI 画布对话 ⌘↵"
+              data-tip="AI 画布对话"
+              data-tip-kbd="⌘↵"
+              data-tip-desc="在画布中直接用自然语言生成页面、组件或调整布局"
+              data-tip-side="top"
+              onClick={() => onOpenInlineAgent?.()}
+            >
+              <Sparkles size={17} />
+            </button>
+            <button
+              type="button"
+              className={`tool-btn ${pinToolActive ? "selected-tool" : ""}`}
+              aria-label="Touch Edit 图钉局改"
+              aria-pressed={Boolean(pinToolActive)}
+              title="图钉局部批改 (Touch Edit)"
+              data-tip="图钉局部批改 (Touch Edit)"
+              data-tip-desc="点击画布或拖出框选区域，定位任意图层直接向 AI 发起定点修改"
+              data-tip-side="top"
+              onClick={() => onTogglePinTool?.()}
+            >
+              <MapPin size={17} />
+            </button>
+            <span className="toolbar-sep" aria-hidden="true" />
+          </>
+        )}
         <button
           type="button"
           className={`tool-btn ${devMode ? "selected-tool" : ""}`}

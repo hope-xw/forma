@@ -1,0 +1,173 @@
+{
+  "scopeResults": [
+    {
+      "name": "single",
+      "edit": false,
+      "editError": "update：节点 c 超出当前选区 a",
+      "global": false,
+      "globalError": "选区任务不能修改全局变量或设计方向",
+      "canvasEvents": 0,
+      "after": "c",
+      "tokens": {},
+      "revision": 0,
+      "undoEntries": 0
+    },
+    {
+      "name": "multi",
+      "edit": false,
+      "editError": "选区已变化或缺少目标图层，请重新选择后再试",
+      "global": false,
+      "globalError": "选区已变化或缺少目标图层，请重新选择后再试",
+      "canvasEvents": 0,
+      "after": "c",
+      "tokens": {},
+      "revision": 0,
+      "undoEntries": 0
+    },
+    {
+      "name": "pins",
+      "edit": false,
+      "editError": "选区已变化或缺少目标图层，请重新选择后再试",
+      "global": false,
+      "globalError": "选区已变化或缺少目标图层，请重新选择后再试",
+      "canvasEvents": 0,
+      "after": "c",
+      "tokens": {},
+      "revision": 0,
+      "undoEntries": 0
+    }
+  ],
+  "diffs": {
+    "fontSize": [
+      {
+        "kind": "updated",
+        "nodeId": "a",
+        "name": "a",
+        "detail": "字号 42"
+      }
+    ],
+    "opacity": [
+      {
+        "kind": "updated",
+        "nodeId": "a",
+        "name": "a",
+        "detail": "透明度 0.5"
+      }
+    ],
+    "fill": [
+      {
+        "kind": "updated",
+        "nodeId": "a",
+        "name": "a",
+        "detail": "填充 #123456"
+      }
+    ],
+    "rotation": [
+      {
+        "kind": "updated",
+        "nodeId": "a",
+        "name": "a",
+        "detail": "旋转 42°"
+      }
+    ]
+  },
+  "teahouse": {
+    "layers": 127,
+    "instances": 0,
+    "variables": 0,
+    "tokens": [
+      "brand"
+    ],
+    "boundNodes": 0
+  },
+  "labelResults": [
+    {
+      "required": "查看茶品",
+      "name": "查看茶品",
+      "text": "查看茶品",
+      "passedL1": 4,
+      "allowStop": true,
+      "missingFlows": []
+    },
+    {
+      "required": "查看茶品",
+      "name": "查看茶品",
+      "text": "暂不查看",
+      "passedL1": 4,
+      "allowStop": false,
+      "missingFlows": [
+        {
+          "from": "menu",
+          "to": "tea",
+          "trigger": "click",
+          "sourceLabel": "查看茶品"
+        }
+      ]
+    },
+    {
+      "required": "查看茶品",
+      "name": "暂不查看",
+      "text": "暂不查看",
+      "passedL1": 4,
+      "allowStop": false,
+      "missingFlows": [
+        {
+          "from": "menu",
+          "to": "tea",
+          "trigger": "click",
+          "sourceLabel": "查看茶品"
+        }
+      ]
+    }
+  ],
+  "pageResults": [
+    {
+      "prompt": "请画4页购买流程",
+      "required": 4,
+      "reply": "本轮尚未写入画布。\n需求要求实际设计稿，画布或可用提案中尚无本次设计。请按需求创建画板、写入内容并核验。",
+      "stop": "step_budget",
+      "created": 0,
+      "requests": 5
+    },
+    {
+      "prompt": "请画 4 页购买流程",
+      "required": 4,
+      "reply": "本轮尚未写入画布。\n需求要求实际设计稿，画布或可用提案中尚无本次设计。请按需求创建画板、写入内容并核验。",
+      "stop": "step_budget",
+      "created": 0,
+      "requests": 5
+    },
+    {
+      "prompt": "做六页购买流程",
+      "required": 6,
+      "reply": "本轮尚未写入画布。\n需求要求实际设计稿，画布或可用提案中尚无本次设计。请按需求创建画板、写入内容并核验。",
+      "stop": "step_budget",
+      "created": 0,
+      "requests": 5
+    },
+    {
+      "prompt": "设计十二页购买流程",
+      "required": 12,
+      "reply": "本轮尚未写入画布。\n需求要求实际设计稿，画布或可用提案中尚无本次设计。请按需求创建画板、写入内容并核验。",
+      "stop": "step_budget",
+      "created": 0,
+      "requests": 5
+    },
+    {
+      "prompt": "设计一套移动电商界面。一共 4 页。",
+      "required": 4,
+      "reply": "本轮尚未写入画布。\n需求要求实际设计稿，画布或可用提案中尚无本次设计。请按需求创建画板、写入内容并核验。",
+      "stop": "step_budget",
+      "created": 0,
+      "requests": 5
+    },
+    {
+      "prompt": "如何设计四页购买流程？",
+      "required": 0,
+      "reply": "已完成。",
+      "stop": "completed",
+      "created": 0,
+      "requests": 1
+    }
+  ]
+}

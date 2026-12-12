@@ -4,7 +4,7 @@ async (page) => {
     if (new URL(r.url()).pathname.startsWith("/api/agent/"))
       requests.push(r.method() + " " + new URL(r.url()).pathname);
   });
-  await page.getByTitle("已保存到此浏览器", { exact: true }).waitFor();
+  await page.getByTitle(/^已保存到(此浏览器|本机)$/).waitFor();
   await page.reload();
   await page.locator(".editor-canvas").waitFor();
   await page.getByRole("button", { name: "AI 设计助手", exact: true }).click();

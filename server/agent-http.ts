@@ -1,3 +1,4 @@
+import { agentTargets } from "../src/agent/edit-scope";
 import {
   missingDeliverable,
   requestedPages,
@@ -269,6 +270,7 @@ const recalledEpisodeSchema = z.strictObject({
   matchReasons: z.array(z.string().max(160)).max(12).optional(),
 });
 
+const harnessId = z.string().trim().min(1).max(256);
 const chatFields = z.object({
   pinContext: z
     .strictObject({
@@ -316,6 +318,16 @@ const chatFields = z.object({
   document: z.unknown(),
   selection: z.string().nullable(),
   selectionCount: z.number().int().nonnegative().max(100000).optional(),
+  selectionIds: z.array(harnessId).max(100000).optional(),
+  protectedEdits: z
+    .array(
+      z.strictObject({
+        nodeId: harnessId,
+        fields: z.array(z.string().min(1).max(128)).max(256),
+      }),
+    )
+    .max(100000)
+    .optional(),
   profileId: z.string().trim().min(1).max(128).optional(),
   model: z.string().trim().min(1).max(200).optional(),
   history: z
@@ -362,7 +374,14 @@ const chatFields = z.object({
     .optional(),
 });
 
-const harnessId = z.string().trim().min(1).max(256);
+// Legacy generation must preserve the same edit scope as chat. Unknown
+// fields on a Zod object are otherwise stripped before proposal validation.
+const scopedGenerationSchema = generationSchema.extend({
+  selectionCount: chatFields.shape.selectionCount,
+  selectionIds: chatFields.shape.selectionIds,
+  pinContext: chatFields.shape.pinContext,
+  protectedEdits: chatFields.shape.protectedEdits,
+});
 const skillIds = z.array(z.string().trim().min(1).max(120)).max(64);
 const chatRequestSchema = chatFields
   .extend({
@@ -1552,6 +1571,7 @@ export function createAgentRequestHandler(options: AgentHttpOptions = {}) {
             document: parseDocument(input.document),
             runId: input.bridgeRunId ?? randomUUID(),
           };
+          agentTargets(ctx, ctx.document);
           const onEvent = (event: HarnessStreamEvent) =>
             writeSse(event.type, event);
           if (managed && !hasLocalEditorOrigin(req)) {
@@ -1842,8 +1862,10 @@ export function createAgentRequestHandler(options: AgentHttpOptions = {}) {
           sendJson(res, 200, { ok: true, ...result });
           return;
         }
+        const document = parseDocument(input.document);
+        agentTargets(input, document);
         const result = await runDesignChat(
-          { ...input, document: parseDocument(input.document) },
+          { ...input, document },
           {
             ...modelOptions,
             onPartial: wantsSse
@@ -1897,17 +1919,17 @@ export function createAgentRequestHandler(options: AgentHttpOptions = {}) {
         if (!res.writableEnded) controller.abort();
       });
       try {
-        const input = generationSchema.parse(await readJsonBody(req));
+        const input = scopedGenerationSchema.parse(await readJsonBody(req));
         const document = parseDocument(input.document);
+        agentTargets(input, document);
         const signal = AbortSignal.any([
           controller.signal,
           AbortSignal.timeout(180_000),
         ]);
         const result = await runDesignChat(
           {
-            prompt: input.prompt,
+            ...input,
             document,
-            selection: input.selection,
             generationMode: "blueprint",
           },
           {

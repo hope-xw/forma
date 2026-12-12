@@ -1,3 +1,4 @@
+import { changedNodeFields, type ProtectedEdit } from "../agent/edit-scope";
 import type {
   ManualEditSummary,
   PersistedAgentSession,
@@ -94,7 +95,7 @@ export function rollbackAgentTurn(
 }
 
 type NodeDigest = NonNullable<PersistedAgentSession["lastNodeDigest"]>;
-const digestLimit = 600;
+const legacyDigestLimit = 600;
 
 function digestEntry({
   name,
@@ -117,22 +118,66 @@ function digestEntry({
 }
 
 export function captureNodeDigest(doc: DesignDocument): NodeDigest {
-  let nodes = doc.nodes;
-  if (nodes.length > digestLimit) {
-    const roots = nodes.filter((n) => n.parentId === null);
-    roots.sort(
-      (a, b) => Number(b.type === "frame") - Number(a.type === "frame"),
-    );
-    const rootIds = new Set(roots.map((n) => n.id));
-    const direct: DesignNode[] = [],
-      nested: DesignNode[] = [];
-    for (const n of nodes) {
-      if (n.parentId !== null)
-        (rootIds.has(n.parentId) ? direct : nested).push(n);
-    }
-    nodes = roots.concat(direct, nested).slice(0, digestLimit);
+  // Retain every layer for write protection; limit only the text sent to the model.
+  return Object.fromEntries(
+    structuredClone(doc.nodes).map((n) => [
+      n.id,
+      { ...digestEntry(n), snapshot: n },
+    ]),
+  );
+}
+
+/** An explicit import (even with identical IDs), or undo across that import,
+ * advances the storage epoch. Ordinary edits and their undo keep the epoch. */
+export function manualEditBaseline(
+  session: PersistedAgentSession | null,
+  doc: DesignDocument,
+  identity: { expectedDocumentEpoch?: number; expectedLifetimeToken?: string },
+) {
+  const sameDocument =
+    session?.documentId === doc.id &&
+    session.lastDigestEpoch === identity.expectedDocumentEpoch &&
+    session.lastDigestLifetime === identity.expectedLifetimeToken;
+  return {
+    priorDigest:
+      sameDocument && session.lastDigestPageId === doc.activePage
+        ? session.lastNodeDigest
+        : undefined,
+    carried: sameDocument ? session.protectedEdits : undefined,
+  };
+}
+
+/** Protected fields persist across intervening turns. They can be overwritten
+ * only when the designer explicitly targets that very node, not its parent. */
+export function protectManualEdits(
+  previous: NodeDigest | undefined,
+  doc: DesignDocument,
+  carried: ProtectedEdit[] = [],
+): ProtectedEdit[] {
+  if (!previous) return carried;
+  const edits = new Map(
+    carried.map(({ nodeId, fields }) => [nodeId, new Set(fields)]),
+  );
+  const current = new Set(doc.nodes.map((n) => n.id));
+  function protect(id: string, fields: string[]) {
+    if (!fields.length) return;
+    const prior = edits.get(id) ?? new Set<string>();
+    for (const field of fields) prior.add(field);
+    edits.set(id, prior);
   }
-  return Object.fromEntries(nodes.map((n) => [n.id, digestEntry(n)]));
+  for (const [id, entry] of Object.entries(previous))
+    if (!current.has(id) && entry.snapshot) protect(id, ["*"]);
+  for (const node of doc.nodes) {
+    const before = Object.hasOwn(previous, node.id)
+      ? previous[node.id].snapshot
+      : undefined;
+    // Old sampled snapshots have no reliable record of style fields.
+    protect(node.id, before ? changedNodeFields(before, node) : ["*"]);
+  }
+  return Array.from(edits, ([nodeId, fields]) => ({
+    nodeId,
+    fields: [...fields],
+  }));
 }
 
 function excerpt(text = "") {
@@ -178,6 +223,29 @@ export function computeManualEditDiff(
         details.push(`尺寸 ${width}×${height}`);
       if (before.fill !== fill) details.push("填充 " + fill);
       if (before.color !== color) details.push("文字颜色 " + color);
+      if (before.snapshot) {
+        const known = new Set([
+          "name",
+          "parentId",
+          "text",
+          "style.x",
+          "style.y",
+          "style.width",
+          "style.height",
+          "style.fill",
+          "style.color",
+        ]);
+        for (const field of changedNodeFields(before.snapshot, node)) {
+          if (known.has(field)) continue;
+          if (field === "style.fontSize")
+            details.push("字号 " + node.style.fontSize);
+          else if (field === "style.opacity")
+            details.push("透明度 " + (node.style.opacity ?? 1));
+          else if (field === "style.rotation")
+            details.push("旋转 " + (node.style.rotation ?? 0) + "°");
+          else details.push(field + " 已调整");
+        }
+      }
       if (details.length)
         changes.push({
           kind: moved ? "moved" : "updated",
@@ -188,9 +256,10 @@ export function computeManualEditDiff(
     }
     if (changes.length >= maxItems) return changes;
   }
-  // Sampling fills roots, then children of roots, then deeper layers. Only
+  // Older sampled snapshots filled roots, children, then deeper layers. Only
   // report additions in tiers the previous snapshot is known to cover.
-  const complete = entries.length < digestLimit;
+  const complete =
+    entries.length < legacyDigestLimit || !!entries[0]?.[1].snapshot;
   const allRoots = complete || entries.some(([, n]) => n.parentId !== null);
   const allDirect =
     complete ||

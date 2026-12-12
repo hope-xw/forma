@@ -1,3 +1,4 @@
+import { assertAgentWrite, type AgentEditScope } from "./edit-scope";
 import { z } from "zod";
 import { parseDocument, type DesignDocument } from "../domain/document";
 import { transactionSchema, transact } from "../domain/commands";
@@ -8,7 +9,7 @@ export const generationSchema = z.object({
   selection: z.string().nullable(),
 });
 export type Transaction = z.infer<typeof transactionSchema>;
-export interface GenerationContext {
+export interface GenerationContext extends AgentEditScope {
   prompt: string;
   document: DesignDocument;
   selection: string | null;
@@ -31,81 +32,7 @@ export function validateProposalSnapshot(
   const proposal = transactionSchema.parse(input);
   const before = parseDocument(context.document);
   const after = transact(before, proposal);
-  if (context.selection) {
-    if (!before.nodes.some((n) => n.id === context.selection))
-      throw new Error("选区已不存在");
-    const allowed = new Set([context.selection]);
-    if (
-      JSON.stringify(before.images) !== JSON.stringify(after.images) ||
-      JSON.stringify(before.fonts) !== JSON.stringify(after.fonts) ||
-      JSON.stringify(before.pages) !== JSON.stringify(after.pages) ||
-      JSON.stringify(before.guides) !== JSON.stringify(after.guides)
-    )
-      throw new Error("Agent 修改超出当前选区");
-    let changed = true;
-    while (changed) {
-      changed = false;
-      for (const n of before.nodes)
-        if (n.parentId && allowed.has(n.parentId) && !allowed.has(n.id)) {
-          allowed.add(n.id);
-          changed = true;
-        }
-    }
-    if (JSON.stringify(before.libraries) !== JSON.stringify(after.libraries))
-      throw new Error("选区任务不能修改组件库");
-    if (
-      JSON.stringify(before.designSystem) !== JSON.stringify(after.designSystem)
-    )
-      throw new Error("选区任务不能修改全局设计系统");
-    if (JSON.stringify(before.tokens) !== JSON.stringify(after.tokens))
-      throw new Error("选区任务不能修改全局变量");
-    const outside = before.nodes
-      .filter((n) => !allowed.has(n.id))
-      .map((n) => n.id);
-    if (
-      JSON.stringify(outside) !==
-      JSON.stringify(
-        after.nodes
-          .filter(
-            (n) =>
-              !allowed.has(n.id) && before.nodes.some((p) => p.id === n.id),
-          )
-          .map((n) => n.id),
-      )
-    )
-      throw new Error("Agent 排序超出当前选区");
-    const previous = new Map(before.nodes.map((n) => [n.id, n]));
-    const next = new Map(after.nodes.map((n) => [n.id, n]));
-    for (const node of before.nodes)
-      if (
-        !allowed.has(node.id) &&
-        JSON.stringify(node) !== JSON.stringify(next.get(node.id))
-      )
-        throw new Error("Agent 修改超出当前选区");
-    for (const node of after.nodes)
-      if (!previous.has(node.id)) {
-        let parent = node.parentId;
-        const visited = new Set<string>();
-        while (parent && !allowed.has(parent) && !visited.has(parent)) {
-          visited.add(parent);
-          parent = next.get(parent)?.parentId ?? null;
-        }
-        if (!parent || !allowed.has(parent))
-          throw new Error("新增图层必须位于选区内");
-      }
-    const selected = next.get(context.selection);
-    if (
-      selected &&
-      selected.parentId !== previous.get(context.selection)?.parentId
-    )
-      throw new Error("不能把选区移出原容器");
-    for (const n of after.nodes)
-      if (allowed.has(n.id) && n.id !== context.selection) {
-        let p = n.parentId;
-        while (p && p !== context.selection) p = next.get(p)?.parentId ?? null;
-        if (!p) throw new Error("不能把子层移出选区");
-      }
-  }
+  assertAgentWrite(context, before, after);
   return { transaction: proposal, document: after };
 }
 

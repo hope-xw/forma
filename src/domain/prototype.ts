@@ -118,7 +118,8 @@ export function linkedPrototypeScene(doc: DesignDocument): DesignDocument {
     const pageNodes = page.nodes ?? [];
     const pageById = new Map(pageNodes.map((n) => [n.id, n]));
     for (const n of pageNodes) {
-      if (!n.parentId || isSceneFrame(n, pageById)) otherRoots.set(n.id, n);
+      if (n.type === "section" || isSceneFrame(n, pageById))
+        otherRoots.set(n.id, n);
       if (n.parentId) {
         const list = children.get(n.parentId) ?? [];
         list.push(n);
@@ -128,9 +129,24 @@ export function linkedPrototypeScene(doc: DesignDocument): DesignDocument {
   }
   const included = new Set<string>();
   const nodes = doc.nodes.slice();
-  function include(n: DesignNode, detachRoot = false) {
-    nodes.push(detachRoot && n.parentId ? { ...n, parentId: null } : n);
-    for (const child of children.get(n.id) ?? []) include(child, false);
+  function include(n: DesignNode) {
+    if (included.has(n.id)) return;
+    included.add(n.id);
+    nodes.push(n);
+    for (const child of children.get(n.id) ?? []) include(child);
+  }
+  // Keep just the ancestor chain, never the other boards in those sections.
+  // The same unwrapping step then resolves modes, offsets, visibility and
+  // glass backdrops for direct entry and cross-page entry.
+  function includeSections(frame: DesignNode) {
+    const chain: DesignNode[] = [];
+    let parent = frame.parentId && otherRoots.get(frame.parentId);
+    while (parent && parent.type === "section" && !included.has(parent.id)) {
+      included.add(parent.id);
+      chain.push(parent);
+      parent = parent.parentId && otherRoots.get(parent.parentId);
+    }
+    nodes.push(...chain.reverse());
   }
   for (const n of nodes) {
     const rules = nodeInteractions(n);
@@ -140,9 +156,9 @@ export function linkedPrototypeScene(doc: DesignDocument): DesignDocument {
         for (const action of branch ?? []) {
           if (action.kind !== "navigate" && action.kind !== "overlay") continue;
           const root = otherRoots.get(action.target);
-          if (root && !included.has(root.id)) {
-            included.add(root.id);
-            include(root, true);
+          if (root?.type === "frame" && !included.has(root.id)) {
+            includeSections(root);
+            include(root);
           }
         }
   }
@@ -218,7 +234,9 @@ export function prototypeIssues(doc: DesignDocument): string[] {
           if (!target) issue("目标图层已删除");
           else if (
             (a.kind === "overlay" || a.kind === "navigate") &&
-            (!targetMap || !isSceneFrame(target, targetMap) || target.hidden)
+            (!targetMap ||
+              !isSceneFrame(target, targetMap) ||
+              hiddenSceneFrame(target, targetMap))
           )
             issue("目标必须是可见的顶层画板");
           else if (
@@ -231,4 +249,17 @@ export function prototypeIssues(doc: DesignDocument): string[] {
     }
   }
   return issues;
+}
+
+function hiddenSceneFrame(
+  frame: DesignNode,
+  byId: ReadonlyMap<string, DesignNode>,
+) {
+  // isSceneFrame has already validated the full ancestor chain.
+  let node: DesignNode | undefined = frame;
+  while (node) {
+    if (node.hidden) return true;
+    node = node.parentId ? byId.get(node.parentId) : undefined;
+  }
+  return false;
 }

@@ -1,0 +1,279 @@
+{
+  "version": "0.27.0",
+  "browser": "158.0.8127.108",
+  "engine": "chromium",
+  "platform": "darwin",
+  "arch": "arm64",
+  "viewport": [
+    1440,
+    900
+  ],
+  "baseline": {
+    "flow": "营销官网 → 工作台",
+    "scroll": "vertical",
+    "actions": [
+      {
+        "kind": "navigate",
+        "target": "ws-desktop"
+      }
+    ]
+  },
+  "conflict": "React 工程回写\n1 项改动\n写入设计稿\nsrc/Page2.tsx · Aura Studio · 营销官网 (Desktop) · interaction → {\"flow\":\"营销官网 → 工作台\",\"scroll\":\"vertical\",\"actions\":[{\"kind\":\"navigate\",\"target\":\"ws-deploy-modal\"}]}\n与当前设计冲突\nsrc/Page1.tsx / src/Page2.tsx · mkt-desktop · interaction\n\n请核对上述字段，统一工程和原稿中的取值后重新选择 ZIP。\n\n关闭\n应用到原设计稿",
+  "review": "React 工程回写\n1 项改动\n写入设计稿\nsrc/Page2.tsx · Aura Studio · 营销官网 (Desktop) · interaction → {\"flow\":\"营销官网 → 工作台\",\"scroll\":\"vertical\",\"actions\":[{\"kind\":\"navigate\",\"target\":\"mkt-mobile\"}]}\n关闭\n应用到原设计稿",
+  "undo": {
+    "flow": "营销官网 → 工作台",
+    "scroll": "vertical",
+    "actions": [
+      {
+        "kind": "navigate",
+        "target": "ws-desktop"
+      }
+    ]
+  },
+  "saved": {
+    "flow": "营销官网 → 工作台",
+    "scroll": "vertical",
+    "actions": [
+      {
+        "kind": "navigate",
+        "target": "mkt-mobile"
+      }
+    ]
+  },
+  "repeat": "React 工程回写\n0 项改动\n\n当前设计与工程一致。\n\n关闭\n应用到原设计稿",
+  "reopened": {
+    "interaction": {
+      "flow": "营销官网 → 工作台",
+      "scroll": "vertical",
+      "actions": [
+        {
+          "kind": "navigate",
+          "target": "mkt-mobile"
+        }
+      ]
+    },
+    "layers": 255
+  },
+  "flows": [
+    {
+      "id": "mkt-desktop",
+      "name": "营销官网 → 工作台"
+    },
+    {
+      "id": "mkt-mobile",
+      "name": "移动 H5 落地页"
+    },
+    {
+      "id": "ws-desktop",
+      "name": "SaaS 产品工作台"
+    }
+  ],
+  "preview": {
+    "mkt-desktop": {
+      "route": [
+        "mkt-desktop",
+        "mkt-mobile",
+        "ws-desktop",
+        "mkt-desktop"
+      ],
+      "entered": {
+        "overflowY": "auto",
+        "scrolled": 96,
+        "background": [
+          247,
+          248,
+          252,
+          255
+        ],
+        "title": [
+          17,
+          22,
+          41,
+          255
+        ],
+        "image": {
+          "width": 1342,
+          "height": 710,
+          "pngSha256": "1a9154acd490d72d24b65b5a483724f1c473e695f356abe8d25c3b4957cd66ce"
+        }
+      },
+      "returned": {
+        "overflowY": "auto",
+        "scrolled": 96,
+        "background": [
+          247,
+          248,
+          252,
+          255
+        ],
+        "title": [
+          17,
+          22,
+          41,
+          255
+        ],
+        "image": {
+          "width": 1342,
+          "height": 710,
+          "pngSha256": "1a9154acd490d72d24b65b5a483724f1c473e695f356abe8d25c3b4957cd66ce"
+        }
+      }
+    },
+    "ws-desktop": {
+      "route": [
+        "ws-desktop",
+        "mkt-desktop",
+        "mkt-mobile",
+        "ws-desktop",
+        "mkt-desktop"
+      ],
+      "entered": {
+        "overflowY": "auto",
+        "scrolled": 96,
+        "background": [
+          247,
+          248,
+          252,
+          255
+        ],
+        "title": [
+          17,
+          22,
+          41,
+          255
+        ],
+        "image": {
+          "width": 1342,
+          "height": 710,
+          "pngSha256": "1a9154acd490d72d24b65b5a483724f1c473e695f356abe8d25c3b4957cd66ce"
+        }
+      },
+      "returned": {
+        "overflowY": "auto",
+        "scrolled": 96,
+        "background": [
+          247,
+          248,
+          252,
+          255
+        ],
+        "title": [
+          17,
+          22,
+          41,
+          255
+        ],
+        "image": {
+          "width": 1342,
+          "height": 710,
+          "pngSha256": "1a9154acd490d72d24b65b5a483724f1c473e695f356abe8d25c3b4957cd66ce"
+        }
+      }
+    }
+  },
+  "react": {
+    "sha256": "128c5bb4dd7c2be6d8a0f9a19a4080cd4a14b201368838fde31ee87ac5194f19",
+    "built": true,
+    "mkt-desktop": {
+      "route": [
+        "mkt-desktop",
+        "mkt-mobile",
+        "ws-desktop",
+        "mkt-desktop"
+      ],
+      "entered": {
+        "overflowY": "auto",
+        "scrolled": 96,
+        "background": [
+          247,
+          248,
+          252,
+          255
+        ],
+        "title": [
+          17,
+          22,
+          41,
+          255
+        ],
+        "image": {
+          "width": 1440,
+          "height": 760,
+          "pngSha256": "9c8c73fa2618684c3953ec2cd27376da791168e23a138a4daa771a7a1ebefa34"
+        }
+      },
+      "returned": {
+        "overflowY": "auto",
+        "scrolled": 96,
+        "background": [
+          247,
+          248,
+          252,
+          255
+        ],
+        "title": [
+          17,
+          22,
+          41,
+          255
+        ],
+        "image": {
+          "width": 1440,
+          "height": 760,
+          "pngSha256": "9c8c73fa2618684c3953ec2cd27376da791168e23a138a4daa771a7a1ebefa34"
+        }
+      }
+    },
+    "ws-desktop": {
+      "route": [
+        "ws-desktop",
+        "mkt-desktop",
+        "mkt-mobile",
+        "ws-desktop",
+        "mkt-desktop"
+      ],
+      "entered": {
+        "overflowY": "auto",
+        "scrolled": 96,
+        "background": [
+          247,
+          248,
+          252,
+          255
+        ],
+        "title": [
+          17,
+          22,
+          41,
+          255
+        ],
+        "image": {
+          "width": 1440,
+          "height": 760,
+          "pngSha256": "9c8c73fa2618684c3953ec2cd27376da791168e23a138a4daa771a7a1ebefa34"
+        }
+      },
+      "returned": {
+        "overflowY": "auto",
+        "scrolled": 96,
+        "background": [
+          247,
+          248,
+          252,
+          255
+        ],
+        "title": [
+          17,
+          22,
+          41,
+          255
+        ],
+        "image": {
+          "width": 1440,
+          "height": 760,
+          "pngSha256": "9c8c73fa2618684c3953ec2cd27376da791168e23a138a4daa771a7a1ebefa34"
+        }
+      }
+    }
+  }
+}

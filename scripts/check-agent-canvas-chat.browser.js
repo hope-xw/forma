@@ -40,8 +40,7 @@ async (page) => {
   const button = (name) => page.getByRole("button", { name, exact: true });
   const app = page.locator(".app:visible");
   const canvas = app.locator(".editor-canvas");
-  const saved = () =>
-    app.getByTitle("已保存到此浏览器", { exact: true }).waitFor();
+  const saved = () => app.getByTitle(/^已保存到(此浏览器|本机)$/).waitFor();
 
   // Track any premature /api/agent/* traffic before explicit user action
   const initialAgentRequests = [];
@@ -933,9 +932,13 @@ async (page) => {
     await checkSandboxes(sandboxLog, screens.length);
 
     async function downloadDocument() {
+      // The Mac toolbar opens a native Save As sheet. Use the menu's
+      // unbound local copy so downloads stay inside the disposable profile.
+      const desktop = new URL(page.url()).protocol === "forma:";
+      if (desktop) await app.getByLabel("文件菜单", { exact: true }).click();
       const [file] = await Promise.all([
         page.waitForEvent("download"),
-        button("设计文件").click(),
+        button(desktop ? "保存本地副本 (.forma)" : "设计文件").click(),
       ]);
       assert.ok(
         file.suggestedFilename().endsWith(".forma"),

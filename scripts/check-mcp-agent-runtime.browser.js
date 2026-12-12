@@ -165,6 +165,9 @@ async (page) => {
   });
   if (
     reactRes.isError ||
+    reactRes.data.delivery?.kind !== "project" ||
+    !reactRes.data.files?.["package.json"] ||
+    !reactRes.data.files?.["src/FormaRuntime.tsx"] ||
     !reactRes.data.files?.["src/DesignPage.tsx"] ||
     !reactRes.data.files?.["src/tokens.css"]
   ) {
@@ -272,6 +275,21 @@ async (page) => {
     );
   }
 
+  const project = exportTask.artifacts.find(
+    (a) => a.name === "react-project-files",
+  ).parts[0].data;
+  const assert = (await import("node:assert/strict")).default;
+  assert.equal(project.delivery.kind, "project");
+  assert.deepEqual(project.files, reactRes.data.files);
+  const snippet = await callTool("export_react_code", {
+    nodeId: boardId,
+    includeComponents: false,
+  });
+  assert.equal(snippet.data.delivery.kind, "snippet");
+  assert.ok(
+    snippet.data.delivery.requiredFiles.includes("src/FormaRuntime.tsx"),
+  );
+  assert.ok(!snippet.data.files["package.json"]);
   // 6. Human-in-the-Loop A2A task (review -> canvas apply -> designer manual tweak -> confirm & deliver)
   const latestScope = await callTool("read_design");
   const hitlTask = await a2aRpc("message/send", {

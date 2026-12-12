@@ -1,0 +1,19 @@
+{
+  "browser": "158.0.8127.108",
+  "delivery": {
+    "kind": "project",
+    "host": "React 19 + TypeScript + Vite",
+    "requiredFiles": [],
+    "writeback": false
+  },
+  "actual": {
+    "left": 0,
+    "top": 0,
+    "bg": "color(srgb 0.12549 0.152941 0.203922)",
+    "font": "font-487f106da69258cf77a653546ac603cd451c534ab8c8621307013bdd85974bac",
+    "fonts": [
+      "loaded"
+    ]
+  },
+  "errors": []
+}

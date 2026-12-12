@@ -108,4 +108,16 @@ test("free-text brief retains explicit screen count around dimensions and later 
   );
   assert.equal(requestedPages("设计 393 × 852 页面"), 1);
   assert.equal(requestedPages("怎么设计四页点单应用？"), 0);
+  for (const [prompt, pages] of [
+    ["请画 4 页购买流程", 4],
+    ["做六页购买流程", 6],
+    ["设计十二页购买流程", 12],
+    ["设计二十一屏购买流程", 21],
+    ["设计一套移动电商界面。一共 4 页。", 4],
+    ["如何设计四页购买流程？", 0],
+    ["请解释怎么做 4 页，不要创建。", 0],
+    ["请设计第十二页", 1],
+    ["Design four screens", 4],
+  ] as const)
+    assert.equal(requestedPages(prompt), pages, prompt);
 });

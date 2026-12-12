@@ -1,0 +1,86 @@
+{
+  "version": "0.26.0",
+  "node": "v25.8.0",
+  "scope": "Offline Node compiler, ZIP and review. No UI, no CSS DOM or rendering.",
+  "modules": [
+    "src/Page1.tsx",
+    "src/Page2.tsx"
+  ],
+  "target": "mkt-mobile",
+  "before": {
+    "interaction": [
+      {
+        "flow": "营销官网 → 工作台",
+        "scroll": "vertical",
+        "actions": [
+          {
+            "kind": "navigate",
+            "target": "ws-desktop"
+          }
+        ]
+      }
+    ],
+    "flows": [
+      "mkt-desktop",
+      "mkt-mobile",
+      "ws-desktop"
+    ],
+    "overflow": "hidden",
+    "overflowY": "auto"
+  },
+  "control": {
+    "review": {
+      "changes": [],
+      "warnings": [],
+      "conflicts": []
+    },
+    "after": {
+      "interaction": [
+        {
+          "flow": "营销官网 → 工作台",
+          "scroll": "vertical",
+          "actions": [
+            {
+              "kind": "navigate",
+              "target": "ws-desktop"
+            }
+          ]
+        }
+      ],
+      "flows": [
+        "mkt-desktop",
+        "mkt-mobile",
+        "ws-desktop"
+      ],
+      "overflow": "hidden",
+      "overflowY": "auto"
+    }
+  },
+  "modified": {
+    "review": {
+      "changes": [
+        "src/Page2.tsx · Aura Studio · 营销官网 (Desktop) · interaction → {\"actions\":[{\"kind\":\"navigate\",\"target\":\"mkt-mobile\"}]}"
+      ],
+      "warnings": [],
+      "conflicts": []
+    },
+    "after": {
+      "interaction": [
+        {
+          "actions": [
+            {
+              "kind": "navigate",
+              "target": "mkt-mobile"
+            }
+          ]
+        }
+      ],
+      "flows": [
+        "mkt-mobile",
+        "ws-desktop"
+      ],
+      "overflow": "hidden",
+      "overflowY": null
+    }
+  }
+}

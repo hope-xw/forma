@@ -1,5 +1,5 @@
 import { launchQaBrowser } from "./qa-browser.mjs";
-import { readFile, mkdir } from "node:fs/promises";
+import { readFile, mkdir, readdir, stat, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { constants, runInThisContext } from "node:vm";
@@ -32,6 +32,7 @@ const names = chosen.length
       "wires",
       "optional-gateway",
       "library-tokens",
+      "token-apply",
       "assets-libraries",
       "library-subscription",
       "library-publish",
@@ -73,6 +74,9 @@ const names = chosen.length
       "asset-import",
       "figma-new-panels",
       "agent-canvas-chat",
+      "dev-readonly",
+      "agent-scope",
+      "agent-wave-ab",
       "agent-harness",
       "agent-live-stream",
       "agent-delivery",
@@ -87,7 +91,28 @@ if (engine !== "chromium") {
   process.chdir(output);
 }
 await mkdir("output/playwright", { recursive: true });
+// Keep one receipt for a *completed* default run. A stale ZIP cannot satisfy the next run.
+const receipt = "output/playwright/export-fixtures.json";
+async function fixtures() {
+  const dir = "output/playwright";
+  const files = (await readdir(dir)).filter((name) =>
+    name.endsWith("-check.zip"),
+  );
+  return new Map(
+    await Promise.all(
+      files.map(async (name) => {
+        const info = await stat(path.join(dir, name), { bigint: true });
+        return [
+          name.slice(0, -"-check.zip".length),
+          String(info.mtimeNs) + "/" + String(info.size),
+        ];
+      }),
+    ),
+  );
+}
 try {
+  const before = chosen.length ? null : await fixtures();
+  if (before) await writeFile(receipt, "null");
   for (const name of names) {
     if (!/^[a-z][a-z0-9-]*$/.test(name)) throw new Error("Invalid check name");
     const file =
@@ -144,6 +169,14 @@ try {
     } finally {
       await context.close();
     }
+  }
+  if (before) {
+    const after = await fixtures();
+    const produced = Array.from(after.entries())
+      .filter(([name, key]) => before.get(name) !== key)
+      .map(([name]) => name)
+      .sort();
+    await writeFile(receipt, JSON.stringify(produced, null, 2) + "\n");
   }
 } finally {
   await browser.close();

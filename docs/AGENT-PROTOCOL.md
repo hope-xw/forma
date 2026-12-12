@@ -1,5 +1,7 @@
 # Agent 事务协议、Design Agent Harness、零配置 MCP HTTP 与 A2A 运行时
 
+**2026-12-12 · 局改范围和外部交付**　编辑器的内部请求传递稳定的 `selectionIds`，与单选、计数及图钉核对。执行器和正式提交都会检查变更范围。MCP / A2A 导出增加 `delivery.kind`、`host`、`requiredFiles` 和 `writeback`。默认结果含可构建入口，关闭组件或 Token 即返回需宿主的源码片段。详细规则见[检查与交付一致性](specs/DELIVERY-RELIABILITY.md)。
+
 **2026-12-11 · 流式反馈。** 内部 SSE 的 `text_delta {step, delta, discardStep?}` 只传公开文字，撤回标记只清当前未通过的步骤。新增 `section_preview {id, artboardId, html, css?, sectionName?, replaceNodeId?}`。同一 ID 的非空 HTML 是最新可安全预览的完整前缀，空字符串终止该 ID，轮次终止时全部失效。它没有操作、修订号和交付语义。文档修改仍只能通过正式事务。[规格](specs/AGENT-LIVE-GENERATION.md)
 
 **0.25.0 · 内部聊天协议。** 内置请求支持 `parallelPages` 与 `maxModelRequests`；`working_state.tasks` 可携带分支标识、画板、页名、通道和准备/应用阶段。停止单一草稿的回环请求绑定当前 run、bridge token 与 taskId。计划支持来源按钮 `sourceLabel`、文件种类 `deliverables`、逐屏 `visualReview`。结果卡按提交版本保存，未修改外部配对 MCP 的授权及提案协议。[设计交付规格](specs/AGENT-DESIGN-DELIVERY.md)。

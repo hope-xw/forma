@@ -1,0 +1,115 @@
+{
+  "version": "0.26.0",
+  "node": "v25.8.0",
+  "results": [
+    {
+      "file": "public/examples/aura-showcase.forma.json",
+      "pages": 2,
+      "roots": 4,
+      "nodes": 253,
+      "frames": 107,
+      "flowFrames": 99,
+      "instances": 0,
+      "vectors": 13,
+      "directVariableBindings": 145,
+      "directStyleBindings": 2,
+      "fillTokenLayers": 0,
+      "designVariables": 10,
+      "legacyTokens": 0,
+      "activePageButtonsWithInsets": []
+    },
+    {
+      "file": "public/examples/mobile-studio.forma.json",
+      "pages": 4,
+      "roots": 16,
+      "nodes": 1575,
+      "frames": 269,
+      "flowFrames": 0,
+      "instances": 85,
+      "vectors": 495,
+      "directVariableBindings": 878,
+      "directStyleBindings": 10,
+      "fillTokenLayers": 0,
+      "designVariables": 55,
+      "legacyTokens": 1,
+      "activePageButtonsWithInsets": []
+    },
+    {
+      "file": "docs/evidence/2026-12-11/teahouse-reopen/teahouse.forma",
+      "pages": 1,
+      "roots": 4,
+      "nodes": 127,
+      "frames": 54,
+      "flowFrames": 17,
+      "instances": 0,
+      "vectors": 2,
+      "directVariableBindings": 0,
+      "directStyleBindings": 0,
+      "fillTokenLayers": 0,
+      "designVariables": 0,
+      "legacyTokens": 1,
+      "activePageButtonsWithInsets": [
+        {
+          "text": "查看茶品",
+          "mode": "fixed",
+          "width": 345,
+          "height": 54,
+          "fill": "#294c3b",
+          "canvasPadding": "0px 0px 0px 0px",
+          "exportedPadding": "0px 0px 0px 0px",
+          "devPadding": {
+            "top": 8,
+            "right": 8,
+            "bottom": 8,
+            "left": 8
+          }
+        },
+        {
+          "text": "加入订单",
+          "mode": "fixed",
+          "width": 345,
+          "height": 54,
+          "fill": "#294c3b",
+          "canvasPadding": "0px 0px 0px 0px",
+          "exportedPadding": "0px 0px 0px 0px",
+          "devPadding": {
+            "top": 8,
+            "right": 8,
+            "bottom": 8,
+            "left": 8
+          }
+        },
+        {
+          "text": "确认下单",
+          "mode": "fixed",
+          "width": 345,
+          "height": 54,
+          "fill": "#294c3b",
+          "canvasPadding": "0px 0px 0px 0px",
+          "exportedPadding": "0px 0px 0px 0px",
+          "devPadding": {
+            "top": 8,
+            "right": 8,
+            "bottom": 8,
+            "left": 8
+          }
+        },
+        {
+          "text": "返回茶单",
+          "mode": "fixed",
+          "width": 345,
+          "height": 54,
+          "fill": "#294c3b",
+          "canvasPadding": "0px 0px 0px 0px",
+          "exportedPadding": "0px 0px 0px 0px",
+          "devPadding": {
+            "top": 8,
+            "right": 8,
+            "bottom": 8,
+            "left": 8
+          }
+        }
+      ]
+    }
+  ]
+}

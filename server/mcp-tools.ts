@@ -133,7 +133,7 @@ export function createFormaMcpServer(
   server.registerTool(
     "export_react_code",
     tool(
-      "Compile React and TypeScript source for a layer, selection or active page, with optional components and tokens.",
+      "Export a React/TypeScript project for a layer, selection or active page. Omitting components or tokens returns a snippet with required host files. Use the Forma file menu for writeback archives.",
       exportReactCodeSchema,
     ),
     (args) => textResult(backend.exportReactCode(args)),

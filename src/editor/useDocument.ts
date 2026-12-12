@@ -1,4 +1,11 @@
-import { useCallback, useEffect, useRef, useState } from "react";
+import {
+  useCallback,
+  useEffect,
+  useLayoutEffect,
+  useMemo,
+  useRef,
+  useState,
+} from "react";
 import { commitEditorOperations } from "../application/geometry-preview";
 import {
   applyAgentTurnStep as applyTurnStep,
@@ -21,6 +28,7 @@ import {
 const defaultRepository = new BrowserDocumentRepository();
 export interface EditorFileOptions {
   active?: boolean;
+  devMode?: boolean;
   externalFile?: File;
   repository?: DocumentRepository;
   fileKey?: string;
@@ -30,6 +38,7 @@ export interface EditorFileOptions {
   loadError?: string;
 }
 export function useDocument({
+  devMode = false,
   repository = defaultRepository,
   initialDocument,
   initialSaved = true,
@@ -44,6 +53,28 @@ export function useDocument({
     past: [],
     future: [],
   });
+  // A callback obtained before entering inspection must not write even after leaving it.
+  const mode = useMemo(() => ({ devMode }), [devMode]);
+  const liveMode = useRef(mode);
+  useLayoutEffect(() => {
+    liveMode.current = mode;
+  }, [mode]);
+  const canDesign = useCallback(
+    () => !mode.devMode && liveMode.current === mode,
+    [mode],
+  );
+  const [inspectionPage, setInspectionPage] = useState<string>();
+  useLayoutEffect(() => {
+    if (!devMode) setInspectionPage(undefined);
+  }, [devMode]);
+  // Navigating for inspection is transient. Do not dirty the file or change undo/redo.
+  const displayed = useMemo(
+    () =>
+      devMode && inspectionPage
+        ? openPage(history.present, inspectionPage)
+        : history.present,
+    [devMode, inspectionPage, history.present],
+  );
   const historyRef = useRef(history);
   const activeAgentTurnRef = useRef<AgentTurnCheckpoint | null>(null);
   // A bridge callback from a page that has since been closed must not edit a
@@ -96,18 +127,23 @@ export function useDocument({
       const current = previewRef.current;
       const next = typeof update === "function" ? update(current) : update;
       if (typeof update === "function" && next === current) return;
+      if (next && !canDesign()) return;
       publish(next, true);
     },
-    [publish],
+    [publish, canDesign],
   );
   const setLocalPreview = useCallback(
     (owned: DesignDocument | null, next: DesignDocument | null) => {
-      if (isExternalPreviewRef.current || previewRef.current !== owned)
+      if (
+        (next && !canDesign()) ||
+        isExternalPreviewRef.current ||
+        previewRef.current !== owned
+      )
         return false;
       publish(next, false);
       return true;
     },
-    [publish],
+    [publish, canDesign],
   );
   const pending = useRef<{
     doc: DesignDocument;
@@ -254,6 +290,7 @@ export function useDocument({
   const beginAgentTurn = useCallback(
     (turnId: string) => {
       if (
+        !canDesign() ||
         isExternalPreviewRef.current ||
         agentPageEpoch !== agentPageEpochRef.current
       )
@@ -263,12 +300,13 @@ export function useDocument({
       activeAgentTurnRef.current = beginTurn(historyRef.current, turnId);
       return true;
     },
-    [agentPageEpoch, replaceHistory, takeFinishedHistory],
+    [agentPageEpoch, canDesign, replaceHistory, takeFinishedHistory],
   );
   const applyAgentTurnStep = useCallback(
     (operations: Operation[]): DesignDocument | null => {
       const turn = activeAgentTurnRef.current;
       const current = historyRef.current;
+      if (!canDesign()) return null;
       if (!turn || !operations.length) return current.present;
       if (
         isExternalPreviewRef.current ||
@@ -281,10 +319,11 @@ export function useDocument({
       replaceHistory(step.history);
       return step.document;
     },
-    [agentPageEpoch, branchOf, replaceHistory],
+    [agentPageEpoch, canDesign, branchOf, replaceHistory],
   );
   const finishAgentTurn = useCallback(() => {
     if (
+      canDesign() &&
       activeAgentTurnRef.current &&
       agentPageEpoch === agentPageEpochRef.current
     ) {
@@ -292,31 +331,56 @@ export function useDocument({
       setHistory(historyRef.current);
     }
     return historyRef.current.present;
-  }, [agentPageEpoch, takeFinishedHistory]);
+  }, [agentPageEpoch, canDesign, takeFinishedHistory]);
   const rollbackAgentTurn = useCallback((): DesignDocument | null => {
     const turn = activeAgentTurnRef.current;
-    if (!turn || agentPageEpoch !== agentPageEpochRef.current) return null;
+    if (!canDesign() || !turn || agentPageEpoch !== agentPageEpochRef.current)
+      return null;
     const restored = rollbackTurn(historyRef.current, turn);
     activeAgentTurnRef.current = null;
     branchIdsRef.current.set(restored.present, branchOf(turn.baseDoc));
     replaceHistory(restored);
     return restored.present;
-  }, [agentPageEpoch, branchOf, replaceHistory]);
+  }, [agentPageEpoch, canDesign, branchOf, replaceHistory]);
   const apply = useCallback(
     (
       operations: Operation[],
       baseRevision?: number,
-      options?: { allowOverExternalPreview?: boolean },
+      options?: {
+        allowOverExternalPreview?: boolean;
+        developerMetadata?: boolean;
+      },
     ): false | void => {
       if (
+        mode !== liveMode.current ||
         !operations.length ||
         documentSession !== documentSessionRef.current ||
         (isExternalPreviewRef.current && !options?.allowOverExternalPreview)
       )
         return false;
       const current = historyRef.current;
+      if (
+        mode.devMode &&
+        (!options?.developerMetadata ||
+          !operations.every(
+            (op) =>
+              op.type === "update" &&
+              !op.style &&
+              Object.keys(op.patch).length > 0 &&
+              Object.keys(op.patch).every(
+                (key) => key === "devStatus" || key === "annotations",
+              ),
+          ))
+      ) {
+        setError("开发检查中仅可更新交付状态和标注。按 ⇧D 返回设计。");
+        return false;
+      }
+      const target =
+        mode.devMode && inspectionPage
+          ? openPage(current.present, inspectionPage)
+          : current.present;
       const next = commitEditorOperations(
-        current.present,
+        target,
         operations,
         baseRevision ?? current.present.revision,
       );
@@ -324,7 +388,14 @@ export function useDocument({
       replaceHistory(commit(takeFinishedHistory(), next));
       setError("");
     },
-    [branchOf, documentSession, replaceHistory, takeFinishedHistory],
+    [
+      mode,
+      inspectionPage,
+      branchOf,
+      documentSession,
+      replaceHistory,
+      takeFinishedHistory,
+    ],
   );
   const attempt = useCallback((work: () => void) => {
     try {
@@ -346,7 +417,7 @@ export function useDocument({
   const travelHistory = useCallback(
     (direction: "undo" | "redo") => {
       const current = historyRef.current;
-      if (isExternalPreviewRef.current) return;
+      if (!canDesign() || isExternalPreviewRef.current) return;
       if (direction === "undo" && activeAgentTurnRef.current) {
         rollbackAgentTurn();
         return;
@@ -365,6 +436,7 @@ export function useDocument({
       if (replacedDocument && !protectCache) saveReplacement(traveled.present);
     },
     [
+      canDesign,
       branchOf,
       protectCache,
       replaceHistory,
@@ -376,7 +448,7 @@ export function useDocument({
   const redo = useCallback(() => travelHistory("redo"), [travelHistory]);
   const importDocument = useCallback(
     (input: unknown, options?: { replacedDocument?: boolean }) => {
-      if (isExternalPreviewRef.current) return;
+      if (!canDesign() || isExternalPreviewRef.current) return;
       const document = parseDocument(input);
       const current = historyRef.current;
       const next = { ...document, revision: current.present.revision + 1 };
@@ -402,12 +474,14 @@ export function useDocument({
         saveReplacement(next);
       }
     },
-    [branchOf, replaceHistory, saveReplacement, takeFinishedHistory],
+    [canDesign, branchOf, replaceHistory, saveReplacement, takeFinishedHistory],
   );
   return {
-    doc: preview ?? history.present,
+    devMode,
+    hasActiveAgentTurn: () => !!activeAgentTurnRef.current,
+    doc: preview ?? displayed,
     documentSession,
-    committed: history.present,
+    committed: displayed,
     historyRef,
     getLifetimeToken,
     getDocumentEpoch,
@@ -433,7 +507,7 @@ export function useDocument({
     redo,
     importDocument,
     async recoverPrevious() {
-      if (recoveryInProgress.current) return;
+      if (!canDesign() || recoveryInProgress.current) return;
       let recoverySession = documentSessionRef.current;
       recoveryInProgress.current = true;
       try {
@@ -444,6 +518,7 @@ export function useDocument({
         recoveryPromiseRef.current = reading;
         const previous = await reading;
         if (
+          !canDesign() ||
           documentSessionRef.current !== recoverySession ||
           isExternalPreviewRef.current
         )
@@ -495,6 +570,12 @@ export function useDocument({
       }
     },
     switchPage(id: string) {
+      if (mode !== liveMode.current) return;
+      if (mode.devMode) {
+        if (historyRef.current.present.pages?.some((page) => page.id === id))
+          setInspectionPage(id);
+        return;
+      }
       const current = historyRef.current;
       // Navigation leaves the preview behind and carries only committed layers.
       const page = openPage(current.present, id);
@@ -508,8 +589,10 @@ export function useDocument({
     setError,
     saved,
     flushSave,
-    canUndo: history.past.length > 0 || !!activeAgentTurnRef.current?.stepCount,
-    canRedo: history.future.length > 0,
+    canUndo:
+      !devMode &&
+      (history.past.length > 0 || !!activeAgentTurnRef.current?.stepCount),
+    canRedo: !devMode && history.future.length > 0,
   };
 }
 export type DocumentController = ReturnType<typeof useDocument>;

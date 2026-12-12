@@ -1,0 +1,105 @@
+{
+  "version": "0.26.0",
+  "node": "v25.8.0",
+  "scope": "Offline Node compiler, ZIP and review. No UI, no CSS DOM or rendering.",
+  "counts": {
+    "page1": 253,
+    "page2": 253,
+    "sharedIds": 253
+  },
+  "main": {
+    "review": {
+      "changes": [
+        "src/Page1.nodes.json · Logo 图标框 · fill → #ff0000",
+        "src/Page1.nodes.json · Logo 图标框 · fillOpacity → 1",
+        "src/Page1.nodes.json · 品牌名 · lineHeight → 1.5",
+        "src/Page1.nodes.json · 进入工作台 CTA · fill → #ff0000",
+        "src/Page1.nodes.json · 进入工作台 CTA · fillOpacity → 1"
+      ],
+      "warnings": [],
+      "conflicts": []
+    },
+    "rows": [
+      {
+        "id": "mkt-logo-badge",
+        "key": "background",
+        "before": "linear-gradient(135deg, color-mix(in srgb, var(--aura-brand-primary) 100%, transparent) 0%, color-mix(in srgb, var(--aura-status-cyan) 100%, transparent) 100%)",
+        "edit": "#FF0000",
+        "after": "linear-gradient(135deg, color-mix(in srgb, var(--aura-brand-primary) 100%, transparent) 0%, color-mix(in srgb, var(--aura-status-cyan) 100%, transparent) 100%)",
+        "linkedBefore": "linear-gradient(135deg, color-mix(in srgb, var(--aura-brand-primary) 100%, transparent) 0%, color-mix(in srgb, var(--aura-status-cyan) 100%, transparent) 100%)",
+        "linkedAfter": "linear-gradient(135deg, color-mix(in srgb, var(--aura-brand-primary) 100%, transparent) 0%, color-mix(in srgb, var(--aura-status-cyan) 100%, transparent) 100%)"
+      },
+      {
+        "id": "mkt-nav-cta",
+        "key": "background",
+        "before": "linear-gradient(135deg, rgba(124, 92, 255, 1) 0%, rgba(91, 61, 245, 1) 100%)",
+        "edit": "#FF0000",
+        "after": "linear-gradient(135deg, rgba(124, 92, 255, 1) 0%, rgba(91, 61, 245, 1) 100%)",
+        "linkedBefore": "linear-gradient(135deg, rgba(124, 92, 255, 1) 0%, rgba(91, 61, 245, 1) 100%)",
+        "linkedAfter": "linear-gradient(135deg, rgba(124, 92, 255, 1) 0%, rgba(91, 61, 245, 1) 100%)"
+      },
+      {
+        "id": "mkt-brand-name",
+        "key": "lineHeight",
+        "before": 1.4,
+        "edit": 1.5,
+        "fontSize": 16,
+        "after": "1.5px",
+        "linkedBefore": 1.4,
+        "linkedAfter": "1.5px"
+      }
+    ]
+  },
+  "controls": {
+    "review": {
+      "changes": [
+        "src/Page1.nodes.json · 导航 · 核心能力 · lineHeight → 22",
+        "src/Page1.nodes.json · 导航 · 设计系统 · color → #ff0000",
+        "src/Page1.nodes.json · 导航 · 设计系统 · colorOpacity → 1",
+        "src/Page1.nodes.json · 导航 · 代码交付 · color → brandPrimary",
+        "src/Page1.nodes.json · 亮点指标卡 · 当前文件可编辑图层 · radius → 17"
+      ],
+      "warnings": [],
+      "conflicts": []
+    },
+    "rows": [
+      {
+        "id": "mkt-nav-link-0",
+        "key": "lineHeight",
+        "before": 1.4,
+        "edit": "22px",
+        "fontSize": 13,
+        "after": "22px",
+        "linkedBefore": 1.4,
+        "linkedAfter": "22px"
+      },
+      {
+        "id": "mkt-nav-link-1",
+        "key": "color",
+        "before": "color-mix(in srgb, var(--aura-text-secondary) 100%, transparent)",
+        "edit": "#ff0000",
+        "after": "#ff0000",
+        "linkedBefore": "color-mix(in srgb, var(--aura-text-secondary) 100%, transparent)",
+        "linkedAfter": "#ff0000"
+      },
+      {
+        "id": "mkt-nav-link-2",
+        "key": "color",
+        "before": "color-mix(in srgb, var(--aura-text-secondary) 100%, transparent)",
+        "edit": "var(--aura-brand-primary)",
+        "after": "color-mix(in srgb, var(--aura-brand-primary) 100%, transparent)",
+        "linkedBefore": "color-mix(in srgb, var(--aura-text-secondary) 100%, transparent)",
+        "linkedAfter": "color-mix(in srgb, var(--aura-brand-primary) 100%, transparent)"
+      },
+      {
+        "id": "mkt-kpi-1",
+        "key": "borderRadius",
+        "before": 14,
+        "edit": 17,
+        "after": 17,
+        "linkedBefore": 14,
+        "linkedAfter": 17
+      }
+    ]
+  }
+}

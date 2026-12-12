@@ -490,10 +490,15 @@ export interface PersistedAgentSession {
   createdAt: string;
   updatedAt: string;
   lastRevision: number;
-  /** Lightweight node snapshot from the end of last agent turn, used to compute ManualEditDiff. */
+  /** Full current-page baseline remains local. Only protected field names travel to the executor. */
+  lastDigestPageId?: string;
+  lastDigestEpoch?: number;
+  lastDigestLifetime?: string;
+  protectedEdits?: import("../edit-scope").ProtectedEdit[];
   lastNodeDigest?: Record<
     string,
     {
+      snapshot?: DesignDocument["nodes"][number];
       name: string;
       parentId: string | null;
       text?: string;

@@ -2391,7 +2391,13 @@ test("panel and canvas send buttons both post the latest two-layer selection", a
   function Composers({ selectionCount }: { selectionCount: number }) {
     const [externalChatRequest, dispatch] =
       useState<ExternalChatRequest | null>(null);
-    const shared = { document: doc, selection: null, selectionCount, status };
+    const shared = {
+      document: doc,
+      selection: null,
+      selectionCount,
+      selectionIds: doc.nodes.slice(0, selectionCount).map((n) => n.id),
+      status,
+    };
     return createElement(
       Fragment,
       null,
@@ -2441,6 +2447,10 @@ test("panel and canvas send buttons both post the latest two-layer selection", a
       assert.equal(requests.at(-1)?.prompt, starter.textContent);
       assert.equal(requests.at(-1)?.selection, null);
       assert.equal(requests.at(-1)?.selectionCount, 2);
+      assert.deepEqual(
+        requests.at(-1)?.selectionIds,
+        doc.nodes.slice(0, 2).map((n) => n.id),
+      );
       assert.equal(requests.at(-1)?.generationMode, "blueprint");
       const result = await response;
       assert.equal(result?.mode, "edit");
@@ -2468,6 +2478,15 @@ test("panel and canvas send buttons both post the latest two-layer selection", a
       },
     };
     assert.equal((await api.json("POST", "/chat", input)).mode, "edit");
+    await api.json("POST", "/chat", { ...input, selectionIds: undefined }, 400);
+    await api.json(
+      "POST",
+      "/generate",
+      { ...input, selectionIds: undefined },
+      400,
+    );
+    const legacy = await api.json("POST", "/generate", input);
+    assert.equal(transact(doc, legacy.transaction).nodes[0].name, "订单标题");
     for (const selectionCount of [-1, 1.5, 100001])
       await api.json("POST", "/chat", { ...input, selectionCount }, 400);
   } finally {

@@ -90,7 +90,7 @@ const isInput = (target: EventTarget | null) =>
   );
 export function useEditor(options?: import("./useDocument").EditorFileOptions) {
   const document = useDocument(options);
-  const { doc, committed, apply, attempt } = document;
+  const { doc, committed, apply, attempt, devMode } = document;
   const tabActive = options?.active !== false;
   const activeRef = useRef(tabActive);
   const activationTokenRef = useRef(0);
@@ -100,7 +100,7 @@ export function useEditor(options?: import("./useDocument").EditorFileOptions) {
       activeRef.current = false;
       activationTokenRef.current += 1;
     };
-  }, [tabActive, document.documentSession]);
+  }, [tabActive, document.documentSession, devMode]);
   const hasPreview = document.preview !== null;
   const { previewRef, historyRef } = document;
   const activeEditHandlerRef = useRef<{
@@ -152,6 +152,7 @@ export function useEditor(options?: import("./useDocument").EditorFileOptions) {
   if (doc === committed || selection.every((id) => findLayer(committed, id)))
     selections.current.set(committed, selection);
   function undo() {
+    if (devMode) return;
     if (
       hasPreview ||
       previewRef.current !== null ||
@@ -170,7 +171,7 @@ export function useEditor(options?: import("./useDocument").EditorFileOptions) {
     setSelection(restored);
   }
   function redo() {
-    if (previewRef.current !== null) return;
+    if (devMode || previewRef.current !== null) return;
     const target = document.historyRef.current.future.at(-1);
     if (!target) return;
     const restored = selections.current.get(target) ?? [];
@@ -195,7 +196,7 @@ export function useEditor(options?: import("./useDocument").EditorFileOptions) {
     );
   }
   function update(patch: Partial<DesignNode>, style?: Partial<NodeStyle>) {
-    if (previewRef.current !== null) return;
+    if (devMode || previewRef.current !== null) return;
     attempt(() => apply(editablePatch(selected, patch, style)));
   }
   function flipSelection(axis: "x" | "y") {
@@ -243,7 +244,7 @@ export function useEditor(options?: import("./useDocument").EditorFileOptions) {
     };
   }
   async function importAssets(files: File[], target = placement()) {
-    if (!files.length) return;
+    if (devMode || !files.length) return;
     try {
       const operations: Operation[] = [],
         ids: string[] = [];
@@ -255,7 +256,7 @@ export function useEditor(options?: import("./useDocument").EditorFileOptions) {
         operations.push(...resources, { type: "create", node });
         ids.push(node.id);
       }
-      if (previewRef.current !== null) return;
+      if (devMode || previewRef.current !== null) return;
       apply(operations, committed.revision);
       setSelection(ids);
     } catch (error) {
@@ -263,7 +264,7 @@ export function useEditor(options?: import("./useDocument").EditorFileOptions) {
     }
   }
   function pasteText(text: string, inPlace = false) {
-    if (previewRef.current !== null) return;
+    if (devMode || previewRef.current !== null) return;
     const payload = readClipboard(text);
     const current =
       selection.length === 1
@@ -281,7 +282,7 @@ export function useEditor(options?: import("./useDocument").EditorFileOptions) {
         : (api.current?.center() ?? { x: 80, y: 80 });
     if (payload) {
       const commitPaste = () => {
-        if (previewRef.current !== null) return;
+        if (devMode || previewRef.current !== null) return;
         const result = pasteSelection(committed, payload, parent, position);
         apply(result.operations, committed.revision);
         setSelection(result.selection);
@@ -328,7 +329,7 @@ export function useEditor(options?: import("./useDocument").EditorFileOptions) {
       document.historyRef.current.present.revision !== committed.revision
     )
       throw new Error("剪贴板操作期间文件已变化，剪切未执行，请重试");
-    if (previewRef.current !== null) return;
+    if (devMode || previewRef.current !== null) return;
     if (cut) remove();
   }
   async function paste(inPlace = false) {
@@ -342,11 +343,11 @@ export function useEditor(options?: import("./useDocument").EditorFileOptions) {
     if (!text) throw new Error("剪贴板为空或无法读取，请使用 ⌘/Ctrl V 粘贴");
     if (document.historyRef.current.present.revision !== committed.revision)
       throw new Error("剪贴板操作期间文件已变化，请重新粘贴");
-    if (previewRef.current !== null) return;
+    if (devMode || previewRef.current !== null) return;
     pasteText(text, inPlace);
   }
   function add(type: DesignNode["type"]) {
-    if (previewRef.current !== null) return;
+    if (devMode || previewRef.current !== null) return;
     attempt(() => {
       let parentId = insertionParent(
         committed,
@@ -389,6 +390,7 @@ export function useEditor(options?: import("./useDocument").EditorFileOptions) {
     apply([{ type: "putLibrary", library: lib }]);
   }
   const actionEligibility: ActionEligibilityContext = {
+    devMode,
     doc,
     selection,
     canUndo: canUndoDraft ?? document.canUndo,
@@ -401,7 +403,7 @@ export function useEditor(options?: import("./useDocument").EditorFileOptions) {
   function perform(id: ActionId) {
     if (id === "undo") return undo();
     if (
-      historyRef.current.present !== committed ||
+      (!devMode && historyRef.current.present !== committed) ||
       !isEditActionEnabled(id, {
         ...actionEligibility,
         hasPreview: previewRef.current !== null || hasPreview,
@@ -469,6 +471,8 @@ export function useEditor(options?: import("./useDocument").EditorFileOptions) {
               id: n.id,
               patch: { devStatus: nextStatus },
             })),
+            undefined,
+            { developerMetadata: true },
           );
           break;
         }
@@ -728,7 +732,7 @@ export function useEditor(options?: import("./useDocument").EditorFileOptions) {
       ]);
   }
   function nudge(dx: number, dy: number) {
-    if (previewRef.current !== null) return;
+    if (devMode || previewRef.current !== null) return;
     attempt(() => {
       const operations: Operation[] = [];
       for (const n of selectionRoots(committed, selection)) {
@@ -803,6 +807,18 @@ export function useEditor(options?: import("./useDocument").EditorFileOptions) {
       const mod = e.metaKey || e.ctrlKey,
         k = e.key.toLowerCase();
       let action: ActionId | undefined;
+      if (current.current.actionEligibility.devMode) {
+        if (mod && (k === "b" || (k === "e" && !e.shiftKey))) return;
+        if (
+          !mod &&
+          (e.key.startsWith("Arrow") ||
+            (k !== "v" &&
+              k !== "h" &&
+              /^[a-z]$/.test(k) &&
+              !(k === "r" && e.shiftKey)))
+        )
+          return;
+      }
       if (mod) {
         if (
           k === "o" &&
@@ -810,7 +826,11 @@ export function useEditor(options?: import("./useDocument").EditorFileOptions) {
           !e.altKey &&
           selectionRef.current.length === 1
         ) {
-          if (previewRef.current !== null) return;
+          if (
+            current.current.actionEligibility.devMode ||
+            previewRef.current !== null
+          )
+            return;
           const scene = historyRef.current.present;
           const editingType = findLayer(scene, current.current.editing)?.type;
           if (
@@ -1017,7 +1037,9 @@ export function useEditor(options?: import("./useDocument").EditorFileOptions) {
         return;
       attempt(() => {
         const payload = copySelection(
-          historyRef.current.present,
+          current.current.actionEligibility.devMode
+            ? current.current.actionEligibility.doc
+            : historyRef.current.present,
           selectionRef.current,
         );
         if (!e.clipboardData) throw new Error("系统剪贴板不可写，原图层已保留");
@@ -1028,7 +1050,12 @@ export function useEditor(options?: import("./useDocument").EditorFileOptions) {
       });
     };
     const onPaste = (e: ClipboardEvent) => {
-      if (isInput(e.target) || previewRef.current !== null) return;
+      if (
+        isInput(e.target) ||
+        current.current.actionEligibility.devMode ||
+        previewRef.current !== null
+      )
+        return;
       if (e.clipboardData?.files.length) {
         e.preventDefault();
         void current.current.importAssets(Array.from(e.clipboardData.files));

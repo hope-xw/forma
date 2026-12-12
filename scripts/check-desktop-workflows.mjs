@@ -8,6 +8,7 @@ import { fileURLToPath } from "node:url";
 import { _electron } from "playwright";
 
 const project = fileURLToPath(new URL("../", import.meta.url));
+process.env.FORMA_REPO_ROOT = project;
 const version = JSON.parse(
   await readFile(path.join(project, "package.json"), "utf8"),
 ).version;
@@ -34,9 +35,13 @@ function observeDownloads(app, page) {
     if (name !== "download") return browserEvent(name, ...args);
     return app
       .evaluate(() => globalThis.takeFormaTestDownload())
-      .then(({ file, state }) => {
+      .then(({ file, state, filename }) => {
         assert.equal(state, "completed");
-        return { path: async () => file, saveAs: (to) => copyFile(file, to) };
+        return {
+          path: async () => file,
+          suggestedFilename: () => filename,
+          saveAs: (to) => copyFile(file, to),
+        };
       });
   };
 }
@@ -60,7 +65,7 @@ async function launch(profile) {
         const file = dest + "/native-download-" + ++serial;
         item.setSavePath(file);
         item.once("done", (_e, state) => {
-          const receipt = { file, state };
+          const receipt = { file, state, filename: item.getFilename() };
           if (waiting.length) waiting.shift()(receipt);
           else completed.push(receipt);
         });
@@ -68,7 +73,17 @@ async function launch(profile) {
       globalThis.takeFormaTestDownload = () =>
         completed.length
           ? completed.shift()
-          : new Promise((resolve) => waiting.push(resolve));
+          : new Promise((resolve, reject) => {
+              const accept = (result) => {
+                clearTimeout(timer);
+                resolve(result);
+              };
+              const timer = setTimeout(() => {
+                waiting.splice(waiting.indexOf(accept), 1);
+                reject(new Error("No native download completed in 30 seconds"));
+              }, 30000);
+              waiting.push(accept);
+            });
     }, output);
     const page = await app.firstWindow();
     if (offscreen) {

@@ -1,0 +1,40 @@
+{
+  "browser": "158.0.8127.108",
+  "results": [
+    {
+      "name": "starter",
+      "targetId": "page",
+      "fileCount": 11,
+      "rendered": 12,
+      "components": 0
+    },
+    {
+      "name": "selection",
+      "targetId": "99dc9fca-b26c-416a-9fc6-a4bc23311e12",
+      "fileCount": 11,
+      "rendered": 1,
+      "components": 0
+    },
+    {
+      "name": "aura",
+      "targetId": "marketing",
+      "fileCount": 14,
+      "rendered": 107,
+      "components": 0
+    },
+    {
+      "name": "tea",
+      "targetId": "page",
+      "fileCount": 13,
+      "rendered": 31,
+      "components": 0
+    },
+    {
+      "name": "mobile",
+      "targetId": "ipad",
+      "fileCount": 15,
+      "rendered": 136,
+      "components": 1
+    }
+  ]
+}

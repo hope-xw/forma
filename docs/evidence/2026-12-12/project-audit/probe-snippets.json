@@ -1,0 +1,37 @@
+{
+  "version": "0.26.0",
+  "node": "v25.8.0",
+  "esbuild": "0.28.2",
+  "snippetProbe": [
+    {
+      "text": "增长 1%",
+      "tsx": "<p\n  style={{\n    width: \"160px\",\n    height: \"36px\",\n    color: \"#1e293b\",\n    fontSize: \"16px\",\n  }}\n>\n  增长 1%\n</p>",
+      "compiled": true
+    },
+    {
+      "text": "增长 < 1%",
+      "tsx": "<p\n  style={{\n    width: \"160px\",\n    height: \"36px\",\n    color: \"#1e293b\",\n    fontSize: \"16px\",\n  }}\n>\n  增长 < 1%\n</p>",
+      "compiled": false,
+      "message": "Expected identifier but found \"1\""
+    },
+    {
+      "text": "单价 > 20",
+      "tsx": "<p\n  style={{\n    width: \"160px\",\n    height: \"36px\",\n    color: \"#1e293b\",\n    fontSize: \"16px\",\n  }}\n>\n  单价 > 20\n</p>",
+      "compiled": false,
+      "message": "The character \">\" is not valid inside a JSX element"
+    }
+  ],
+  "collisionProbe": {
+    "customNames": {
+      "a": "",
+      "b": "--forma-61"
+    },
+    "exportedNames": {
+      "a": "--forma-61",
+      "b": "--forma-61"
+    },
+    "boundId": "a",
+    "resolvedFill": "#ee0000",
+    "css": "/* Numbers are unitless; use calc(var(--token) * 1px) for dimensions. */\n\n:root {\n  --forma-61: #ee0000;\n  --forma-61: #00bb00;\n}\n\n[data-collection-73=\"m\"] {\n  --forma-61: #ee0000;\n  --forma-61: #00bb00;\n}"
+  }
+}

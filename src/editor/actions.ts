@@ -488,6 +488,7 @@ export interface ActionEligibilityContext {
   hasSmartGrid: boolean;
   componentUnavailable: boolean;
   hasPreview?: boolean;
+  devMode?: boolean;
 }
 
 interface AlignEligibility {
@@ -540,7 +541,7 @@ export function getAlignEligibility(
 const needsSelection = new Set(
   editActions.filter((action) => action.selection).map((action) => action.id),
 );
-const previewSafe = new Set<ActionId>([
+const inspectionSafe = new Set<ActionId>([
   "copy",
   "copyStyle",
   "selectAll",
@@ -549,6 +550,9 @@ const previewSafe = new Set<ActionId>([
   "fitSelection",
   "zoom100",
   "rulers",
+]);
+const previewSafe = new Set<ActionId>([
+  ...inspectionSafe,
   "scaleTool",
   "pencilTool",
   "commentTool",
@@ -559,6 +563,8 @@ export function isEditActionEnabled(
   ctx: ActionEligibilityContext,
 ): boolean {
   const { doc, selection } = ctx;
+  if (ctx.devMode && id !== "toggleDevStatus" && !inspectionSafe.has(id))
+    return false;
   if (ctx.hasPreview && !previewSafe.has(id)) return false;
   if (needsSelection.has(id) && !selection.length) return false;
   switch (id) {

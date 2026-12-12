@@ -407,7 +407,9 @@ export function App(options: AppProps) {
     onActiveAppChange(activeWorkspaceTabId);
     return () => onActiveAppChange(null);
   }, [activeWorkspaceTabId, onActiveAppChange, tabActive]);
-  const editor = useEditor({ ...options, active: tabActive });
+  const [devMode, setDevMode] = useState(false);
+  const editor = useEditor({ ...options, active: tabActive, devMode });
+  const toggleDevModeRef = useRef<() => void>(() => {});
   const documentSessionRef = useRef(editor.documentSession);
   useLayoutEffect(() => {
     documentSessionRef.current = editor.documentSession;
@@ -573,14 +575,7 @@ export function App(options: AppProps) {
           event.code === "KeyD"
         ) {
           event.preventDefault();
-          setDevMode((v) => {
-            const next = !v;
-            if (next) {
-              if (compact) setCompactPanel("right");
-              else setRightOpen(true);
-            }
-            return next;
-          });
+          toggleDevModeRef.current();
           return;
         }
         if (
@@ -591,7 +586,7 @@ export function App(options: AppProps) {
           !editorRef.current.editing
         ) {
           event.preventDefault();
-          setInlineAgentOpen((v) => !v);
+          if (!editorRef.current.devMode) setInlineAgentOpen((v) => !v);
           return;
         }
         if (
@@ -676,6 +671,7 @@ export function App(options: AppProps) {
           }
           if (event.code === "Digit2" || event.code === "Digit3") {
             event.preventDefault();
+            if (editorRef.current.devMode) return;
             setTab("assets");
             setLibraryManagerOpen(event.code === "Digit3");
             if (compact) setCompactPanel("left");
@@ -722,7 +718,6 @@ export function App(options: AppProps) {
     styleId?: string,
   ) => setDesignSystemTarget({ view, styleId });
   const [codeOpen, setCodeOpen] = useState(false);
-  const [devMode, setDevMode] = useState(false);
   const showMinimap = useSyncExternalStore(
     subscribeMinimap,
     readMinimapPreference,
@@ -840,6 +835,39 @@ export function App(options: AppProps) {
     progressText: "",
     error: "",
   });
+  const toggleDevMode = () => {
+    if (devMode) {
+      setDevMode(false);
+      return;
+    }
+    if (
+      agentBusyState.busy ||
+      editor.hasActiveAgentTurn() ||
+      committingProposal
+    ) {
+      editor.setError("AI 正在改稿。请先停止或等它完成，再进入开发检查。");
+      return;
+    }
+    if (
+      pendingProposal ||
+      editor.previewRef.current ||
+      editor.editing ||
+      editor.cropping
+    ) {
+      editor.setError("请先结束当前编辑或处理预览，再进入开发检查。");
+      return;
+    }
+    editor.setTool("select");
+    editor.setRenaming(null);
+    setTab("layers");
+    setInlineAgentOpen(false);
+    setPinToolActive(false);
+    setStyleSlidersOpen(false);
+    setDevMode(true);
+    if (compact) setCompactPanel("right");
+    else setRightOpen(true);
+  };
+  toggleDevModeRef.current = toggleDevMode;
   const [inlineAgentFocusTick, setInlineAgentFocusTick] = useState(0);
   const openInlineAgent = () => {
     setInlineAgentOpen(true);
@@ -1432,11 +1460,14 @@ export function App(options: AppProps) {
   const handleSaveNative = useCallback(
     async (saveAs = false) => {
       try {
-        const result = await saveFormaDocument(editorRef.current.committed, {
-          fileKey: currentFileKey,
-          saveAs,
-          appVersion,
-        });
+        const result = await saveFormaDocument(
+          editorRef.current.historyRef.current.present,
+          {
+            fileKey: currentFileKey,
+            saveAs,
+            appVersion,
+          },
+        );
         if (result.saved) {
           if (result.filePath) {
             setBoundFile({
@@ -1621,7 +1652,11 @@ export function App(options: AppProps) {
           accepting !== undefined && editor.previewRef.current === accepting,
       }) === false
     )
-      throw new Error("请先确认或取消当前预览");
+      throw new Error(
+        editorRef.current.devMode
+          ? "开发检查中不能修改设计，请先按 ⇧D 返回设计。"
+          : "请先确认或取消当前预览",
+      );
   };
   const aiPreviewState = useMemo(() => {
     if (!pendingProposal) return null;
@@ -2432,7 +2467,7 @@ export function App(options: AppProps) {
                 <span>保存本地副本 (.forma)</span>
               </button>
               <hr />
-              <button onClick={() => setProfileOpen(true)}>
+              <button disabled={devMode} onClick={() => setProfileOpen(true)}>
                 <Palette size={13} />
                 <span>颜色配置 · {profileLabel(doc.colorProfile)}…</span>
               </button>
@@ -2464,7 +2499,7 @@ export function App(options: AppProps) {
                 <span>导出整个文件为 React 项目…</span>
               </button>
               <button
-                disabled={editor.hasPreview}
+                disabled={devMode || editor.hasPreview}
                 onClick={() => {
                   writebackOrigin.current = {
                     base: editor.historyRef.current.present,
@@ -2549,7 +2584,10 @@ export function App(options: AppProps) {
                 打开 SaaS 产品与营销样例 ↗
               </a>
               <hr />
-              <button onClick={() => void editor.recoverPrevious()}>
+              <button
+                disabled={devMode}
+                onClick={() => void editor.recoverPrevious()}
+              >
                 <History size={13} />
                 <span>恢复上次保存版本</span>
               </button>
@@ -2629,6 +2667,7 @@ export function App(options: AppProps) {
             </button>
             <span className="breadcrumb-sep">/</span>
             <input
+              readOnly={devMode}
               aria-label="文件名"
               key={doc.id + ":" + doc.name}
               defaultValue={doc.name}
@@ -2675,6 +2714,7 @@ export function App(options: AppProps) {
               <button
                 className="icon-btn"
                 title="变量与样式"
+                disabled={devMode}
                 aria-label="变量与样式"
                 data-tip="变量与样式"
                 data-tip-desc="管理颜色/数值/文本变量集合、多模式主题与复用样式"
@@ -2696,7 +2736,8 @@ export function App(options: AppProps) {
               data-tip-desc="实时调节画布留白密度、圆角、饱和度、主色倾向与字体气质（支持单步撤销）"
               data-tip-side="bottom"
               disabled={
-                editor.hasPreview && stylePreviewDocRef.current === null
+                devMode ||
+                (editor.hasPreview && stylePreviewDocRef.current === null)
               }
               onClick={() => {
                 if (styleSlidersOpen) {
@@ -2911,6 +2952,7 @@ export function App(options: AppProps) {
               图层
             </button>
             <button
+              disabled={devMode}
               title="资源"
               data-tip="组件与资源库"
               data-tip-desc="浏览并插入原生组件、页面模板与设计规范"
@@ -2926,6 +2968,7 @@ export function App(options: AppProps) {
               aria-pressed={tab === "agent"}
               className={tab === "agent" ? "active" : ""}
               title="Agent"
+              disabled={devMode}
               aria-label="AI 设计助手"
               data-tip="AI 设计助手"
               data-tip-desc="使用自然语言基于设计系统生成或局部修改可编辑图层"
@@ -2939,6 +2982,7 @@ export function App(options: AppProps) {
             <button
               className="icon-btn"
               title="导入设计文件"
+              disabled={devMode}
               aria-label="导入设计文件"
               data-tip="导入设计文件"
               data-tip-desc="载入 Forma 文件，或从 Sketch、Figma 原档创建新文件"
@@ -2961,6 +3005,7 @@ export function App(options: AppProps) {
                   <span>操作</span>
                 </button>
                 <button
+                  disabled={devMode}
                   aria-label="变量与样式"
                   data-tip="变量与样式"
                   data-tip-side="right"
@@ -3153,16 +3198,7 @@ export function App(options: AppProps) {
             onToggleUI={toggleAllUI}
             uiHidden={uiHidden}
             devMode={devMode}
-            onToggleDevMode={() =>
-              setDevMode((v) => {
-                const next = !v;
-                if (next) {
-                  if (compact) setCompactPanel("right");
-                  else setRightOpen(true);
-                }
-                return next;
-              })
-            }
+            onToggleDevMode={toggleDevMode}
             comments={doc.comments ?? []}
             activeCommentId={activeCommentId}
             onSelectComment={setActiveCommentId}
@@ -3290,7 +3326,7 @@ export function App(options: AppProps) {
           key={JSON.stringify([chatSessionKey, fileLifetimeInvalid])}
           scopeProjectId={currentScopeId}
           projectEpisodes={episodeArchive.pickerEpisodes}
-          open={inlineAgentOpen}
+          open={!devMode && inlineAgentOpen}
           focusTick={inlineAgentFocusTick}
           onClose={() => setInlineAgentOpen(false)}
           document={agentDocument}
@@ -3375,7 +3411,11 @@ export function App(options: AppProps) {
                     }}
                     onUpdateNode={(id, patch) =>
                       editor.attempt(() =>
-                        editor.apply([{ type: "update", id, patch }]),
+                        editor.apply(
+                          [{ type: "update", id, patch }],
+                          undefined,
+                          { developerMetadata: true },
+                        ),
                       )
                     }
                     onOpenFullCode={() =>

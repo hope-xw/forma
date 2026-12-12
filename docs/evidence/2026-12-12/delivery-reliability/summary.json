@@ -1,0 +1,99 @@
+{
+  "date": "2026-12-12",
+  "version": "0.27.0",
+  "OS": "macOS 27.2.1 arm64",
+  "node": "25.8.0",
+  "test": {
+    "tests": 1877,
+    "pass": 1875,
+    "fail": 0,
+    "skip": [
+      "installed Codex live",
+      "Node IndexedDB"
+    ]
+  },
+  "format": "pass",
+  "build": "pass",
+  "architectureViolations": 0,
+  "independentRuns": 2,
+  "browserScenariosPerRun": 72,
+  "verifiedExportsPerRun": 42,
+  "desktop": {
+    "version": "0.27.0",
+    "electron": "45.4.1",
+    "adHoc": true,
+    "readonly": true,
+    "sameZip": true,
+    "webAndElectronFilesMatchedExcludingPackagedManifest": 63,
+    "servicesMatched": 2,
+    "distributionChecks": 4,
+    "panelNumbersSampled": 12
+  },
+  "mixed": [
+    {
+      "engine": "chromium",
+      "browser": "158.0.8127.108",
+      "maxCssPx": 0,
+      "cells": 30,
+      "matchedPreviewAndReactHashes": 30
+    },
+    {
+      "engine": "webkit",
+      "browser": "27.2",
+      "maxCssPx": 0,
+      "cells": 30,
+      "matchedPreviewAndReactHashes": 30
+    },
+    {
+      "engine": "firefox",
+      "browser": "159.0",
+      "maxCssPx": 0.01,
+      "cells": 30,
+      "matchedPreviewAndReactHashes": 30
+    }
+  ],
+  "roundtrip": {
+    "boards": 20,
+    "layers": 1828,
+    "maximumCssPx": 0,
+    "previewProjectPixels": {
+      "pixelsOver16": 0,
+      "nonzeroPixels": 82900,
+      "maxChannelDelta": 10
+    },
+    "canvasProjectPixels": {
+      "pixelsOver16": 0,
+      "nonzeroPixels": 92690,
+      "maxChannelDelta": 16
+    }
+  },
+  "imports": [
+    {
+      "kind": "sketch",
+      "layers": 1401,
+      "compatibilityNotices": 43
+    },
+    {
+      "kind": "fig",
+      "layers": 13,
+      "compatibilityNotices": 0
+    },
+    {
+      "kind": "sds",
+      "layers": 18360,
+      "compatibilityNotices": 369
+    },
+    {
+      "kind": "paint",
+      "layers": 2,
+      "compatibilityNotices": 0
+    }
+  ],
+  "externalProjects": {
+    "server": 5,
+    "scopedModeAndFont": [
+      "loaded"
+    ],
+    "desktopFileCount": 11
+  }
+}

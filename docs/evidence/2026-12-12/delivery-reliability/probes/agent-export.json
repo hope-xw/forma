@@ -1,0 +1,80 @@
+{
+  "starter": {
+    "files": [
+      "README.md",
+      "design-system.json",
+      "index.html",
+      "package.json",
+      "src/DesignPage.tsx",
+      "src/FormaRuntime.tsx",
+      "src/business.ts",
+      "src/main.tsx",
+      "src/tokens.css",
+      "src/tokens.ts",
+      "tsconfig.json"
+    ],
+    "relativeImports": 5,
+    "unresolved": []
+  },
+  "aura": {
+    "files": [
+      "README.md",
+      "design-system.json",
+      "index.html",
+      "package.json",
+      "src/DesignPage.nodes.json",
+      "src/DesignPage.tsx",
+      "src/FormaRuntime.tsx",
+      "src/PrototypePlayer.tsx",
+      "src/business.ts",
+      "src/main.tsx",
+      "src/prototype-machine.ts",
+      "src/tokens.css",
+      "src/tokens.ts",
+      "tsconfig.json"
+    ],
+    "relativeImports": 10,
+    "unresolved": []
+  },
+  "teahouse": {
+    "files": [
+      "README.md",
+      "design-system.json",
+      "index.html",
+      "package.json",
+      "src/DesignPage.tsx",
+      "src/FormaRuntime.tsx",
+      "src/PrototypePlayer.tsx",
+      "src/business.ts",
+      "src/main.tsx",
+      "src/prototype-machine.ts",
+      "src/tokens.css",
+      "src/tokens.ts",
+      "tsconfig.json"
+    ],
+    "relativeImports": 9,
+    "unresolved": []
+  },
+  "teahouseUiZip": {
+    "files": [
+      "README.md",
+      "design.forma.json",
+      "forma-project.json",
+      "index.html",
+      "package.json",
+      "src/DesignPage.tsx",
+      "src/FileRouter.tsx",
+      "src/FormaRuntime.tsx",
+      "src/Page1.tsx",
+      "src/PrototypePlayer.tsx",
+      "src/business.ts",
+      "src/main.tsx",
+      "src/pages.ts",
+      "src/prototype-machine.ts",
+      "src/tokens.css",
+      "tsconfig.json"
+    ],
+    "relativeImports": 14,
+    "unresolved": []
+  }
+}

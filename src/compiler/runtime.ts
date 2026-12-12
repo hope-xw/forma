@@ -605,10 +605,11 @@ export function reactProjectFiles(
   runtimeSource: string,
   playerSources?: Record<string, string>,
   includeDesign = true,
+  assets: "files" | "inline" = "files",
 ): Record<string, string> {
   if (prototypeProgram(doc) && !playerSources)
     throw new Error("缺少原型运行时源文件");
-  const files = reactProjectBase(doc, runtimeSource, includeDesign);
+  const files = reactProjectBase(doc, runtimeSource, includeDesign, assets);
   const page = exportInteractiveReact(doc, false, true, {
     module: "DesignPage",
     files,
@@ -642,6 +643,7 @@ export function reactProjectBase(
   doc: DesignDocument,
   runtimeSource: string,
   includeDesign = true,
+  assets: "files" | "inline" = "files",
 ): Record<string, string> {
   const tokens = exportTokenFiles(doc);
   const faces = Object.entries(doc.fonts ?? {}).map(([id, f]) => {
@@ -650,10 +652,8 @@ export function reactProjectBase(
     return (
       '@font-face { font-family: "' +
       id +
-      '"; src: url("./assets/' +
-      id +
-      "." +
-      ext +
+      '"; src: url("' +
+      (assets === "inline" ? f.data : "./assets/" + id + "." + ext) +
       '");' +
       (weight ? " font-weight: " + weight + ";" : "") +
       (f.italic ? " font-style: italic;" : "") +
@@ -711,9 +711,15 @@ export function reactProjectBase(
                 ([id, img]) =>
                   "  " +
                   JSON.stringify(id) +
-                  ": { data: new URL(" +
-                  JSON.stringify("./assets/" + imageFilename(id, img.data)) +
-                  ", import.meta.url).href },",
+                  ": { data: " +
+                  (assets === "inline"
+                    ? JSON.stringify(img.data)
+                    : "new URL(" +
+                      JSON.stringify(
+                        "./assets/" + imageFilename(id, img.data),
+                      ) +
+                      ", import.meta.url).href") +
+                  " },",
               )
               .join("\n") +
             "\n};\n",

@@ -354,6 +354,10 @@ export function buildHarnessSystemPrompt(input: {
       "Continue this existing plan. Preserve completed artboards. Use the existing artboardId for each bound screen and create only unbound screens.\n" +
         JSON.stringify(input.resumeDesignPlan),
     ctx.selection && "Selected node: " + ctx.selection,
+    ctx.selectionIds?.length &&
+      !ctx.selection &&
+      "Edit only the following nodes or their descendants: " +
+        JSON.stringify(ctx.selectionIds),
     ctx.pinContext && "Local edit targets: " + JSON.stringify(ctx.pinContext),
     formatNodeLedgerBlock(ctx.nodeLedger),
     formatManualEditDiffBlock(ctx.manualEditDiff),

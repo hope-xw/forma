@@ -156,6 +156,8 @@ export interface DesignChatContext {
   document: DesignDocument;
   selection: string | null;
   selectionCount?: number;
+  selectionIds?: string[];
+  protectedEdits?: import("./edit-scope").ProtectedEdit[];
   history?: ChatHistoryTurn[];
   mentions?: AgentMention[];
   activeSkills?: string[];
@@ -511,7 +513,13 @@ export function buildDesignContextPayload(
   let selectedInfo: Record<string, unknown> | null = null;
   let scopedNodes: DesignNode[];
 
-  if (ctx.selection) {
+  if (ctx.selectionIds?.length && !ctx.selection) {
+    const allowed = subtreeIds(doc, ctx.selectionIds);
+    scopedNodes = doc.nodes
+      .filter((n) => allowed.has(n.id))
+      .slice(0, nodeBudget);
+    selectedInfo = { ids: ctx.selectionIds, nodeCountInSubtree: allowed.size };
+  } else if (ctx.selection) {
     const selectedNode = doc.nodes.find((n) => n.id === ctx.selection);
     const allowed = subtreeIds(doc, [ctx.selection]);
     scopedNodes = doc.nodes
@@ -949,7 +957,7 @@ function designPrompt(
         `Use "mode": "edit" with "edits" targeting "${ctx.selection}" and its descendants.`,
       ].join(" ")
     : (ctx.selectionCount ?? 0) > 0
-      ? `SELECTION SCOPE: ${ctx.selectionCount} layers selected. Use "mode": "edit" for local changes to existing layers identified by the request or @mentions.`
+      ? `SELECTION SCOPE: ${ctx.selectionCount} layers selected. Use "mode": "edit" only inside these subtrees: ${JSON.stringify(ctx.selectionIds ?? [])}. Do not change global tokens, libraries or unrelated layers.`
       : [
           `CANVAS SCOPE: No single node is locked as scope. When generating new screens/pages/cards, emit rich top-level frames in "artboards" with "mode": "generate".`,
           `Place related screens together in "artboards". The compiler arranges primary screens across the canvas and stacks related states below their parent.`,

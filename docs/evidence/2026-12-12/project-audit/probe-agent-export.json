@@ -1,0 +1,92 @@
+{
+  "starter": {
+    "files": [
+      "design-system.json",
+      "src/DesignPage.tsx",
+      "src/tokens.css",
+      "src/tokens.ts"
+    ],
+    "relativeImports": 1,
+    "unresolved": [
+      {
+        "from": "src/DesignPage.tsx",
+        "spec": "./FormaRuntime",
+        "ok": false
+      }
+    ]
+  },
+  "aura": {
+    "files": [
+      "design-system.json",
+      "src/DesignPage.tsx",
+      "src/tokens.css",
+      "src/tokens.ts"
+    ],
+    "relativeImports": 3,
+    "unresolved": [
+      {
+        "from": "src/DesignPage.tsx",
+        "spec": "./FormaRuntime",
+        "ok": false
+      },
+      {
+        "from": "src/DesignPage.tsx",
+        "spec": "./PrototypePlayer",
+        "ok": false
+      },
+      {
+        "from": "src/DesignPage.tsx",
+        "spec": "./prototype-machine",
+        "ok": false
+      }
+    ]
+  },
+  "teahouse": {
+    "files": [
+      "design-system.json",
+      "src/DesignPage.tsx",
+      "src/tokens.css",
+      "src/tokens.ts"
+    ],
+    "relativeImports": 3,
+    "unresolved": [
+      {
+        "from": "src/DesignPage.tsx",
+        "spec": "./FormaRuntime",
+        "ok": false
+      },
+      {
+        "from": "src/DesignPage.tsx",
+        "spec": "./PrototypePlayer",
+        "ok": false
+      },
+      {
+        "from": "src/DesignPage.tsx",
+        "spec": "./prototype-machine",
+        "ok": false
+      }
+    ]
+  },
+  "teahouseUiZip": {
+    "files": [
+      "README.md",
+      "design.forma.json",
+      "forma-project.json",
+      "index.html",
+      "package.json",
+      "src/DesignPage.tsx",
+      "src/FileRouter.tsx",
+      "src/FormaRuntime.tsx",
+      "src/Page1.tsx",
+      "src/PrototypePlayer.tsx",
+      "src/business.ts",
+      "src/main.tsx",
+      "src/pages.ts",
+      "src/prototype-machine.ts",
+      "src/tokens.css",
+      "tsconfig.json"
+    ],
+    "relativeImports": 14,
+    "unresolved": []
+  }
+}

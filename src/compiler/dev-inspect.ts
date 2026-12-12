@@ -10,7 +10,8 @@ import {
   resolveVariable,
 } from "../domain/design-system";
 import { layoutBounds } from "../domain/geometry";
-import { cssVariableName } from "./design-tokens";
+import { buttonInsets } from "../domain/sizing";
+import { cssTokenLength, cssVariableName } from "./design-tokens";
 import { gradientCss, rgba } from "./paints";
 
 export type DevUnit = "px" | "rem";
@@ -89,7 +90,7 @@ function cssClassName(name: string): string {
     .toLowerCase()
     .replace(/[^a-z0-9\u4e00-\u9fa5_-]+/g, "-")
     .replace(/^-+|-+$/g, "");
-  return slug || "layer";
+  return /^[0-9]/.test(slug) ? "layer-" + slug : slug || "layer";
 }
 
 function twWeight(weight?: number): string | undefined {
@@ -138,7 +139,7 @@ export function inspectNodeForDev(
             left: s.padding,
           }
       : resolved.type === "button"
-        ? { top: 8, right: 8, bottom: 8, left: 8 }
+        ? buttonInsets(resolved)
         : { top: 0, right: 0, bottom: 0, left: 0 };
 
   const border =
@@ -177,15 +178,21 @@ export function inspectNodeForDev(
       const value = resolveVariable(system, varId, modes);
       const cssName = cssVariableName(system, varId);
       const ident = camelIdentifier(variable.name);
-      const web =
-        variable.platformCodeSyntax?.web?.trim() ||
-        (variable.codeSyntax.trim()
-          ? variable.codeSyntax.trim().startsWith("--")
-            ? `var(${variable.codeSyntax.trim()})`
-            : variable.codeSyntax.trim()
-          : `var(${cssName})`);
+      const reference = `var(${cssName})`;
+      const length =
+        variable.type === "number" &&
+        ![
+          "opacity",
+          "fontWeight",
+          "fillOpacity",
+          "strokeOpacity",
+          "colorOpacity",
+        ].includes(property);
+      const cssValue = length ? cssTokenLength(reference) : reference;
+      const web = variable.platformCodeSyntax?.web?.trim() || cssValue;
       const react =
-        variable.platformCodeSyntax?.react?.trim() || `tokens.${ident}`;
+        variable.platformCodeSyntax?.react?.trim() ||
+        `tokens[${JSON.stringify(variable.id)}].value`;
       const ios =
         variable.platformCodeSyntax?.ios?.trim() ||
         (variable.type === "color"
@@ -193,7 +200,8 @@ export function inspectNodeForDev(
           : `DesignTokens.${ident}`);
       const android =
         variable.platformCodeSyntax?.android?.trim() || `DesignTokens.${ident}`;
-      varSyntaxByProp.set(property, web);
+      // Platform hints may refer to a separate codebase. Copied CSS must use the exported token.
+      varSyntaxByProp.set(property, cssValue);
       tokens.push({
         property,
         kind: "variable",
@@ -240,7 +248,8 @@ export function inspectNodeForDev(
       resolvedValue: legacy.value,
       codeSyntax: {
         web,
-        react: `tokens.${ident}`,
+        // Legacy colors are scoped CSS custom properties in React exports.
+        react: JSON.stringify(web),
         ios: `Color("${legacy.name}")`,
         android: `DesignTokens.${ident}`,
       },
@@ -262,6 +271,7 @@ export function inspectNodeForDev(
     reactStyleEntries.push([reactProp, reactVal]);
   };
 
+  addDecl("box-sizing", "boxSizing", "border-box");
   // Layout
   if (resolved.type === "frame" && s.layout !== "free") {
     if (s.layout === "grid") {
@@ -307,9 +317,16 @@ export function inspectNodeForDev(
             : "items-start",
       );
     }
-    if (s.gap > 0) {
+    if (s.gap > 0 || varSyntaxByProp.has("gap")) {
       const gapStr = fmtLength(s.gap, unit);
-      addDecl("gap", "gap", varSyntaxByProp.get("gap") ?? gapStr);
+      const reference = varSyntaxByProp.get("gap");
+      addDecl(
+        "gap",
+        "gap",
+        reference && s.layout !== "grid"
+          ? `max(0px, ${reference})`
+          : (reference ?? gapStr),
+      );
       tw.push(`gap-[${gapStr}]`);
     }
     if (s.rowGap !== undefined && s.rowGap !== s.gap) {
@@ -333,9 +350,19 @@ export function inspectNodeForDev(
 
   // Padding
   const { top: pt, right: pr, bottom: pb, left: pl } = padding;
-  if (pt || pr || pb || pl) {
+  if (
+    pt ||
+    pr ||
+    pb ||
+    pl ||
+    resolved.type === "button" ||
+    varSyntaxByProp.has("padding")
+  ) {
     if (pt === pr && pr === pb && pb === pl) {
-      const pVal = varSyntaxByProp.get("padding") ?? fmtLength(pt, unit);
+      const pVal =
+        (!s.insets && resolved.type === "frame"
+          ? varSyntaxByProp.get("padding")
+          : undefined) ?? fmtLength(pt, unit);
       addDecl("padding", "padding", pVal);
       tw.push(`p-[${fmtLength(pt, unit)}]`);
     } else if (pt === pb && pl === pr) {
@@ -350,6 +377,16 @@ export function inspectNodeForDev(
       if (pb) tw.push(`pb-[${fmtLength(pb, unit)}]`);
       if (pl) tw.push(`pl-[${fmtLength(pl, unit)}]`);
     }
+  }
+
+  for (const side of ["top", "right", "bottom", "left"] as const) {
+    const expression = varSyntaxByProp.get("insets." + side);
+    if (expression)
+      addDecl(
+        "padding-" + side,
+        "padding" + side[0].toUpperCase() + side.slice(1),
+        expression,
+      );
   }
 
   // Background
@@ -379,9 +416,12 @@ export function inspectNodeForDev(
         : (s.stroke ?? s.color));
     const lineStyle = s.strokeStyle ?? "solid";
     if (bt === br && br === bb && bb === bl) {
-      const bw = fmtLength(bt, unit);
+      const bw = varSyntaxByProp.get("strokeWidth") ?? fmtLength(bt, unit);
       addDecl("border", "border", `${bw} ${lineStyle} ${strokeColor}`);
-      tw.push(`border-[${bw}]`, `border-[${s.stroke ?? s.color}]`);
+      tw.push(
+        `border-[${fmtLength(bt, unit)}]`,
+        `border-[${s.stroke ?? s.color}]`,
+      );
     } else {
       addDecl("border-style", "borderStyle", lineStyle);
       addDecl("border-color", "borderColor", strokeColor);
@@ -437,14 +477,17 @@ export function inspectNodeForDev(
       if (wClass) tw.push(wClass);
     }
     if (s.lineHeight) {
-      const lh = fmtLength(s.lineHeight, unit);
+      const lh =
+        varSyntaxByProp.get("lineHeight") ?? fmtLength(s.lineHeight, unit);
       addDecl("line-height", "lineHeight", lh);
-      tw.push(`leading-[${lh}]`);
+      tw.push(`leading-[${fmtLength(s.lineHeight, unit)}]`);
     }
     if (s.letterSpacing) {
-      const ls = fmtLength(s.letterSpacing, unit);
+      const ls =
+        varSyntaxByProp.get("letterSpacing") ??
+        fmtLength(s.letterSpacing, unit);
       addDecl("letter-spacing", "letterSpacing", ls);
-      tw.push(`tracking-[${ls}]`);
+      tw.push(`tracking-[${fmtLength(s.letterSpacing, unit)}]`);
     }
     if (s.textAlign) {
       addDecl("text-align", "textAlign", s.textAlign);
@@ -498,7 +541,7 @@ export function inspectNodeForDev(
   const styleObj = reactStyleEntries
     .map(([k, v]) => `    ${k}: ${JSON.stringify(v)},`)
     .join("\n");
-  const body = resolved.text ? `\n  ${resolved.text}\n` : "";
+  const body = resolved.text ? `{${JSON.stringify(resolved.text)}}` : "";
   const react = `<${tag}\n  style={{\n${styleObj}\n  }}\n>${body}</${tag}>`;
 
   return {

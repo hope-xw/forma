@@ -317,11 +317,10 @@ function findMissingFlows(
   const visible = (n: DesignNode) => !n.hidden && n.style.opacity !== 0;
   const named = (node: DesignNode, label: string) => {
     const expected = label.trim().toLocaleLowerCase();
-    if (
-      node.name.trim().toLocaleLowerCase() === expected ||
-      node.text.trim().toLocaleLowerCase() === expected
-    )
-      return true;
+    // Names are editor metadata. Only a visible label establishes the
+    // user-facing source of a planned interaction.
+    if (node.type === "text" || node.type === "button")
+      return node.text.trim().toLocaleLowerCase() === expected;
     // A button can keep its label in a child text layer. A root-wide hotspot
     // cannot stand in for whichever named button happens to be somewhere below it.
     if (boardKeys.has(node.id)) return false;

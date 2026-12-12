@@ -34,7 +34,7 @@ import { smoothCornerCss, strokeCss, strokeInset } from "../domain/stroke";
 import { booleanVector, maskCss } from "../domain/boolean-shapes";
 import { resolveNode } from "../domain/design-system";
 import { childrenOf, findLayer } from "../domain/scene-index";
-import { sizingCss, trackCss, flow } from "../domain/sizing";
+import { buttonInsets, sizingCss, trackCss, flow } from "../domain/sizing";
 import { constraintCss } from "../domain/constraints";
 import { nodeInteractions } from "../domain/prototype";
 import type { DesignDocument, DesignNode } from "../domain/document";
@@ -316,7 +316,12 @@ export function nodeCss(
       ? { clipPath: "none", "--forma-burn-clip": smooth.clipPath ?? "none" }
       : {}),
     fontSize: s.fontSize,
-    padding: node.type === "frame" ? s.padding : node.type === "button" ? 8 : 0,
+    padding:
+      node.type === "frame"
+        ? s.padding
+        : node.type === "button"
+          ? buttonInsets(node).top
+          : 0,
     ...((node.type === "frame" || node.type === "button") && s.insets
       ? {
           padding: [

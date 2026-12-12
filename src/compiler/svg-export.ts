@@ -1,3 +1,4 @@
+import { buttonInsets } from "../domain/sizing";
 import { whiteAdditiveHighlights } from "./material-composite";
 import { polarPaint } from "../domain/polar-gradient";
 import { glassUnderlays, sampleGlass } from "./figma-glass";
@@ -182,8 +183,19 @@ function svgText(node: DesignNode, w: number, h: number) {
       )
       .join("");
   }
-  const padding = button ? 8 : node.type === "frame" ? s.padding : 0;
-  const width = Math.max(1, w - padding * 2);
+  const pad = node.type === "frame" ? s.padding : 0;
+  const { left, right, top, bottom } = button
+    ? buttonInsets(node)
+    : (node.type === "frame" && s.insets) || {
+        left: pad,
+        right: pad,
+        top: pad,
+        bottom: pad,
+      };
+  const width = Math.max(1, w - left - right);
+  const noWrap =
+    s.textWrap === "nowrap" ||
+    (s.widthMode === "hug" && !node.text.includes("\n") && !s.maxLines);
   type Run = { text: string; style: InlineStyle; width: number };
   const lines: Run[][] = [[]];
   let used = 0;
@@ -217,11 +229,11 @@ function svgText(node: DesignNode, w: number, h: number) {
         continue;
       }
       const n = length(token);
-      if (used && n + used > width && token.trim()) {
+      if (!noWrap && used && n + used > width && token.trim()) {
         lines.push([]);
         used = 0;
       }
-      if (n <= width) append(token, n);
+      if (noWrap || n <= width) append(token, n);
       else
         for (const c of token) {
           const cw = length(c);
@@ -255,10 +267,10 @@ function svgText(node: DesignNode, w: number, h: number) {
   const total = heights.reduce((a, b) => a + b, 0);
   let y =
     button || s.verticalAlign === "middle"
-      ? (h - total) / 2
+      ? (h + top - bottom - total) / 2
       : s.verticalAlign === "bottom"
-        ? h - padding - total
-        : padding;
+        ? h - bottom - total
+        : top;
   const anchor =
     s.textAlign === "right"
       ? "end"
@@ -266,7 +278,11 @@ function svgText(node: DesignNode, w: number, h: number) {
         ? "middle"
         : "start";
   const x =
-    anchor === "start" ? padding : anchor === "middle" ? w / 2 : w - padding;
+    anchor === "start"
+      ? left
+      : anchor === "middle"
+        ? (w + left - right) / 2
+        : w - right;
   const css = (style: InlineStyle | NodeStyle) =>
     [
       style.fontVariationSettings &&

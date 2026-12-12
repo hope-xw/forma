@@ -1,10 +1,10 @@
 # Forma 与 Figma 功能面板编号及用户验收
 
-最近更新日期 2026-11-22 · Forma 0.6.5（增量演进 61 面板与多模型画布对话） · 状态 **已实施并验收**（限各编号列出的操作；最右列记录界面差异及能力边界）
+最近更新日期 2026-12-12 · Forma 0.27.0（12 个历史待复核编号增量验证） · 状态 **已实施并验收**（限各编号列出的操作；最右列记录界面差异及能力边界）
 
 关联源码 [编辑器](../../src/editor/)、[播放器](../../src/runtime/)、[工程交付](../../src/compiler/)、[桌面窗口](../../electron/)。
 
-编号对应用户可以找到的面板、浮层或上下文工具。先按编号找到入口，再照该行的动作核对结果。Web 和 Mac 两列表示在 Chrome 网页编辑器及 Apple Silicon 安装包上分别完成整行操作。证据名对应文末的实测记录。未观察到结果就保留待验。
+编号对应用户可以找到的面板、浮层或上下文工具。先按编号找到入口，再照该行的动作核对结果。Web 和 Mac 两列表示在 Chrome 网页编辑器及 Apple Silicon 安装包上分别完成整行操作。标有“样本通过”的条目限下方 0.27.0 实测动作。证据名对应文末的实测记录。未观察到结果就保留待验。
 
 Figma 侧使用单独的新建草稿，现场查看 File、Pages、Layers、Agents、画板预设、空选区的 Design、Prototype、Styles、Export 和底部工具栏，并新增第二页。每组下列出 Figma 官方操作说明作为其余交互的对照依据。Figma 云端库发布和收费功能没有在该草稿执行。Forma 侧从实际界面打开、操作、保存、重开、预览及下载。截图保留操作后的界面。原交接工作区无 Git 元数据，Gemini 的交付按可复现行为核对，无法按作者拆分。
 
@@ -15,6 +15,19 @@ Figma 侧使用单独的新建草稿，现场查看 File、Pages、Layers、Agen
 0.6.0 的历史入口图如下，0.6.2 的实拍见下节。
 
 ![Forma 0.6.0 常用面板入口编号](../evidence/2026-11-20/panels/forma-map.png)
+
+## 2026-12-12 · 0.27.0 安装包增量实测
+
+在 Apple Silicon Mac 上，从只读挂载的 [DMG](../evidence/2026-12-12/desktop-0.27.0.json) 运行离屏窗口，临时用户目录。[实测输出](../evidence/2026-12-12/delivery-reliability/desktop.json)。表中另外 49 个编号沿用各自历史验证版本。
+
+| 编号 | 实际核对 | 用例 |
+| --- | --- | --- |
+| 03.08–03.11 | 分区、2 倍缩放及撤销、铅笔及撤销、切片和双倍率下载、轮廓线与像素格和评论显隐 | `figma-new-panels` |
+| 04.20–04.22 | 行、方格和列参考网格，导出切片.svg 与切片-retina.png，构造一项颜色问题后修复 | `figma-new-panels` |
+| 06.04、07.04 | 评论、回复、解决。检查模式、交付状态、标注、rem 切换，禁止按键误改，复制代码编译 | `figma-new-panels`、`dev-readonly`、`token-apply` |
+| 08.01、08.03、08.04 | 空网关零请求与手动编辑，配置受控服务、自动适配、画布内对话、改名、撤回、重开 | `optional-gateway`、`agent-canvas-chat` |
+
+本轮未逐一联网接入全部提供商，未重跑每种快捷键和倍率组合。下文截图和旧版本记录按其原始日期解读。
 
 ## 2026-11-22 · 61 面板补齐与多模型画布对话验收
 
@@ -126,10 +139,10 @@ Figma 对照[绘图工具](https://help.figma.com/hc/en-us/articles/360041064174
 | **03.05** 文字就地编辑与浮动格式栏 | 双击文本并局部设定字体 | 选「设计」二字加粗、加下划线，与后面的「工具 Studio」保持不同字号；提交、预览、撤销和重做。 | 通过 | 通过 | `rich-text` | 行内编辑跟随文字颜色与 Hug 尺寸；Esc 提交，局部字重、下划线和字体通过预览验证。系统拼音历史记录单列，本轮未重新调度系统输入法。 |
 | **03.06** 多选整理与间距把手 | Smart selection 与 Tidy up | 六个元素排成两行，水平间距设为 30，拖动行间距至 45，再换序、删除、撤销。 | 通过 | 通过 | `smart-selection` [截图](../evidence/2026-11-20/panels/smart-selection.png) | 支持按轴整理、调行列间距和拖动换序，撤销能恢复；间距把手与 Figma 的整段粉色标注仍有外观差异。 |
 | **03.07** 导入素材与粘贴 | 放置图像和导入 SVG | 导入带颜色和描边的 SVG，打开锚点编辑；粘贴素材、拖入位图并撤销。遇到不支持的 SVG 会提示。 | 通过 | 通过 | `asset-import` | 拖入和粘贴素材均走导入事务，旋转容器中的落点按父级变换计算。复杂 SVG 的滤镜、引用、渐变等导入能力须按受支持的子集判断。 |
-| **03.08** 画布分区（Section） | Section（`⇧S`）与 Wrap in new section | 按 `⇧S` 创建分区，显示顶部标题胶囊与 `Ready for dev` 徽标；遵循 F06 层级约束（仅根级或嵌套于分区）；导出与原型透明解包分区装饰。 | 通过 | 待重打包复验 | `figma-new-panels`、`figma-panels.test.ts` | 支持框选/快捷创建、包裹选区为分区与开发状态标记；原型连至分区自动记忆末次画板属于后续增强。 |
-| **03.09** 比例缩放（Scale）与铅笔（Pencil） | Scale（`K`）与 Pencil（`⇧P`） | 按 `K` 打开等比缩放面板，设 `2×` 并应用，宽高/字号/圆角/描边/内边距与子层联动放大，单步撤销恢复；`⇧P` 自由绘制平滑矢量路径。 | 通过 | 待重打包复验 | `figma-new-panels`、`figma-panels.test.ts` | 支持 9 点锚点、预设倍率与 W/H 联动；铅笔输出可继续进入钢笔锚点编辑。 |
-| **03.10** 导出切片（Slice）与批量导出 | Slice（`S`）与 Export 批量队列（`⇧⌘E`） | 按 `S` 创建虚线切片区域，按 `⇧⌘E` 打开批量导出清单勾选导出为 ZIP，支持 `/` 路径分级与后缀命名；切片不泄露至原型与 React 代码。 | 通过 | 待重打包复验 | `figma-new-panels`、`figma-panels.test.ts` | 支持 PNG/JPEG/WebP/SVG 与 `0.25x–4x` 倍率批量打包；PDF 导出仍在当前边界之外。 |
-| **03.11** 视图与观察偏好菜单 | Zoom & View Options（`⌘Y`/`⌘'`/`⌃G`/`⌘\`） | 打开「缩放与视图选项」切换 50%/100%/200%、轮廓线框视图（`⌘Y`/`⇧O`）、像素网格（`⌘'`）、布局参考网格（`⌃G`）、评论显隐与隐藏界面（`⌘\`）。 | 通过 | 待重打包复验 | `figma-new-panels` [截图](../evidence/2026-11-22/v0.7.0/02-dark-view-options.png) | 轮廓模式仅作用于编辑器视图，不修改文档与渲染一致性。 |
+| **03.08** 画布分区（Section） | Section（`⇧S`）与 Wrap in new section | 按 `⇧S` 创建分区，显示顶部标题胶囊与 `Ready for dev` 徽标；遵循 F06 层级约束（仅根级或嵌套于分区）；导出与原型透明解包分区装饰。 | 通过 | 样本通过 | `figma-new-panels`、`figma-panels.test.ts` | 支持框选/快捷创建、包裹选区为分区与开发状态标记；原型连至分区自动记忆末次画板属于后续增强。 |
+| **03.09** 比例缩放（Scale）与铅笔（Pencil） | Scale（`K`）与 Pencil（`⇧P`） | 按 `K` 打开等比缩放面板，设 `2×` 并应用，宽高/字号/圆角/描边/内边距与子层联动放大，单步撤销恢复；`⇧P` 自由绘制平滑矢量路径。 | 通过 | 样本通过 | `figma-new-panels`、`figma-panels.test.ts` | 支持 9 点锚点、预设倍率与 W/H 联动；铅笔输出可继续进入钢笔锚点编辑。 |
+| **03.10** 导出切片（Slice）与批量导出 | Slice（`S`）与 Export 批量队列（`⇧⌘E`） | 按 `S` 创建虚线切片区域，按 `⇧⌘E` 打开批量导出清单勾选导出为 ZIP，支持 `/` 路径分级与后缀命名；切片不泄露至原型与 React 代码。 | 通过 | 样本通过 | `figma-new-panels`、`figma-panels.test.ts` | 支持 PNG/JPEG/WebP/SVG 与 `0.25x–4x` 倍率批量打包；PDF 导出仍在当前边界之外。 |
+| **03.11** 视图与观察偏好菜单 | Zoom & View Options（`⌘Y`/`⌘'`/`⌃G`/`⌘\`） | 打开「缩放与视图选项」切换 50%/100%/200%、轮廓线框视图（`⌘Y`/`⇧O`）、像素网格（`⌘'`）、布局参考网格（`⌃G`）、评论显隐与隐藏界面（`⌘\`）。 | 通过 | 样本通过 | `figma-new-panels` [截图](../evidence/2026-11-22/v0.7.0/02-dark-view-options.png) | 轮廓模式仅作用于编辑器视图，不修改文档与渲染一致性。 |
 ## 04 设计属性与选区上下文
 
 Figma 对照[属性栏](https://help.figma.com/hc/en-us/articles/360039832014-Design-prototype-and-explore-layer-properties-in-the-right-sidebar)、[网格](https://help.figma.com/hc/en-us/articles/31289469907863-Use-the-grid-auto-layout-flow)、[颜色选择器](https://help.figma.com/hc/en-us/articles/360041003774-Update-fills-using-the-color-picker)、[效果顺序](https://help.figma.com/hc/en-us/articles/360041488473-Apply-effects-to-layers)、[文字](https://help.figma.com/hc/en-us/articles/360039956634-Explore-text-properties)、[蒙版](https://help.figma.com/hc/en-us/articles/360040450253-Masks)、[变体](https://help.figma.com/hc/en-us/articles/360056440594-Create-and-use-variants)、[组件属性](https://help.figma.com/hc/en-us/articles/5579474826519-Explore-component-properties)。
@@ -155,9 +168,9 @@ Figma 对照[属性栏](https://help.figma.com/hc/en-us/articles/360039832014-De
 | **04.17** 主组件、变体与画布组件集 | Component sets、variants、Combine as variants | 将两个设计组合为画布组件集，一次撤销解散，重做恢复。分别用 State 和 Size 排列，拖入另一已发布主件并从实例选 Error；旧文件的原实例仍从 80 px 更新到 96 px。 | 通过 | 通过 | `variant-authoring`、`canvas-component-set` [截图](../evidence/2026-11-20/v0.6.0/canvas-component-set.png) | 选中画布组件集可查看成员及属性轴；多选、组合、添加变体、拖入已发布主件、在既有文件接受修订均可复验。完整轴管理与 Figma 的所有快捷入口有差异。 |
 | **04.18** 公开属性、实例覆盖与嵌套替换 | Component properties、instance swap | 改实例文字、隐藏图标、交换内部件；从三层外部改内层，保留标题。多选两个不同主题实例改共有状态，再撤销。 | 通过 | 通过 | `component-properties`、`nested-instances`、`mixed-instances` [截图](../evidence/2026-11-20/panels/nested-instance-panel.png) | 实例公开属性、嵌套替换、混合值和重置/分离按实例保护处理。替换要符合插槽与模板约束，任意跨结构推送到主件未提供。 |
 | **04.19** 更多属性 | 图层层级及删除 | 选中画板，展开「更多属性」删除，画板消失；一次撤销使原画板重新出现。 | 通过 | 通过 | `panel-dialogs` | 多模式集合才显示模式选择，可识别多选混合值；锁定时不能修改所选图层的样式绑定或模式，几何和删除也受保护。解锁后恢复可编辑。 |
-| **04.20** 布局参考网格（Layout Guides） | Frame Layout guide（Grid/Columns/Rows） | 为画板添加列/行/方格参考网格，调整列数、间距、边距、对齐、颜色与透明度，画布即时叠层展示并可开关显隐与撤销。 | 通过 | 待重打包复验 | `figma-new-panels`、`figma-panels.test.ts` | 与 CSS Auto Layout Grid 严格分离，仅作视觉参考不污染导出代码；独立 Layout Guide Style 复用属后续增强。 |
-| **04.21** 导出设置面板（Layer Export） | 右栏 Export 多行预设与缩略图预览 | 为图层/切片添加多条倍率、后缀与格式预设，展开 SVG 实时预览并一键单件或打包导出；空选区右栏同步提供批量导出入口。 | 通过 | 待重打包复验 | `figma-new-panels`、`panel-parity` | 保留首行控件 `aria-label` 与既有导出用例兼容；PDF 导出暂不纳入。 |
-| **04.22** 设计规范校验（Check Designs） | Check designs 规范校验与一键修复 | 打开「设计规范校验」，扫描当前页/选区未绑定颜色与字体、WCAG 对比度告警及通用命名，支持单条与全部自动修复。 | 通过 | 待重打包复验 | `figma-new-panels` [截图](../evidence/2026-11-22/v0.7.0/04-dark-design-lint.png) | 纯确定性本地规则引擎（不依赖 LLM）；组件库错源替换建议属后续增强。 |
+| **04.20** 布局参考网格（Layout Guides） | Frame Layout guide（Grid/Columns/Rows） | 为画板添加列/行/方格参考网格，调整列数、间距、边距、对齐、颜色与透明度，画布即时叠层展示并可开关显隐与撤销。 | 通过 | 样本通过 | `figma-new-panels`、`figma-panels.test.ts` | 与 CSS Auto Layout Grid 严格分离，仅作视觉参考不污染导出代码；独立 Layout Guide Style 复用属后续增强。 |
+| **04.21** 导出设置面板（Layer Export） | 右栏 Export 多行预设与缩略图预览 | 为图层/切片添加多条倍率、后缀与格式预设，展开 SVG 实时预览并一键单件或打包导出；空选区右栏同步提供批量导出入口。 | 通过 | 样本通过 | `figma-new-panels`、`panel-parity` | 保留首行控件 `aria-label` 与既有导出用例兼容；PDF 导出暂不纳入。 |
+| **04.22** 设计规范校验（Check Designs） | Check designs 规范校验与一键修复 | 打开「设计规范校验」，扫描当前页/选区未绑定颜色与字体、WCAG 对比度告警及通用命名，支持单条与全部自动修复。 | 通过 | 样本通过 | `figma-new-panels` [截图](../evidence/2026-11-22/v0.7.0/04-dark-design-lint.png) | 纯确定性本地规则引擎（不依赖 LLM）；组件库错源替换建议属后续增强。 |
 ## 05 变量、模式与样式
 
 Figma 对照[变量集合](https://help.figma.com/hc/en-us/articles/14506821864087-Overview-of-variables-collections-and-modes)、[模式](https://help.figma.com/hc/en-us/articles/15343816063383-Modes-for-variables)。
@@ -176,7 +189,7 @@ Figma 对照[原型与播放](https://help.figma.com/hc/en-us/articles/360040314
 | **06.01** 原型起点与画布连线 | Flow starting points 和 interactions | 从 Home 拖线至 Detail，然后改连 Sheet，设置底部浮层，撤销、重做并重开文件。 | 通过 | 通过 | `wires` [截图](../evidence/2026-11-20/panels/prototype-wires.png) | 按方向绘制连线，点击背景连线选源，点击已选连线或端点可更换目标或断开，拖空可断开；保留键盘入口。跨页目标由属性面板处理。 |
 | **06.02** 交互、条件与多动作 | Prototype interactions、variables、conditionals | 给热点设条件变量，用不同条件分别进入 Sheet 或 Detail，用 Enter 和 Escape 操作并切换起点。 | 通过 | 通过 | `prototype` | 支持条件、多个动作、click/hover/delay 和带方向时长的过渡。一个交互规则使用一个触发器；Smart Animate 与任意拖动触发未实现。 |
 | **06.03** 预览播放器与跨页浮层 | Present、overlays 和 Back | 从 Web 页进入 Mobile，打开第三页浮层再返回；在五档宽度检验流式和固定画板，交互结束后回到编辑器。 | 通过 | 通过 | `cross-page`、`responsive-player`、`atlas` [截图](../evidence/2026-11-20/panels/field-atlas-phone.png) | 实测实际尺寸 760 px 与适应宽度 1362 px；新增设备机身框切换（无边框/iPhone 16/iPad Pro/浏览器）与 Smart Animate 同名图层插值。 |
-| **06.04** 画布评审评论（Comments） | Comments（`C`）图钉与讨论串 | 按 `C` 在画布放置编号评论图钉，回复讨论、筛选未解决/已解决并按页持久化保存与撤销。 | 通过 | 待重打包复验 | `figma-new-panels`、`figma-panels.test.ts` | 本机文档按页持久化；多人云端实时通知与 @成员 属于后续协作阶段。 |
+| **06.04** 画布评审评论（Comments） | Comments（`C`）图钉与讨论串 | 按 `C` 在画布放置编号评论图钉，回复讨论、筛选未解决/已解决并按页持久化保存与撤销。 | 通过 | 样本通过 | `figma-new-panels`、`figma-panels.test.ts` | 本机文档按页持久化；多人云端实时通知与 @成员 属于后续协作阶段。 |
 ## 07 工程交付与更新
 
 Figma 对照[开发检查](https://help.figma.com/hc/en-us/articles/22012921621015-Guide-to-inspecting)。
@@ -186,17 +199,17 @@ Figma 对照[开发检查](https://help.figma.com/hc/en-us/articles/220129216210
 | **07.01** 代码预览与源码下载 | Dev Mode 查看开发信息；Forma 提供可下载 TSX | 选画板，点「代码」，预览包含导出的组件，下载源码，按 Esc 关闭后焦点回到「代码」。 | 通过 | 通过 | `panel-dialogs` | 代码、Token CSS 等以可键盘切换的标签显示，当前页可复制或下载。Forma 的交付为 React/TypeScript，Figma Dev Mode 的团队协作入口不在此处。 |
 | **07.02** 设计文件与 React 工程导出 | Export 交付；独立可运行工程为 Forma 扩展 | 下载选中画板和多页工程，解压至独立目录安装、构建并打开；从营销页跳到工作区再打开浮层。 | 通过 | 通过 | `atlas`、`designer-delivery`、`aura` | 图层可导出 PNG/JPEG/WebP/SVG；SVG @3x 的内在宽度实测 2280、viewBox 宽 760。独立 React 工程另行安装、构建和启动。PDF 与批量切片未纳入本轮。 |
 | **07.03** 已有业务工程更新与冲突 | 对应设计改版交付；业务源码合并为 Forma 扩展 | 把新版设计应用到已有工程，手写接口保持可用；能看到冲突，独立工程可验证表单错误、重试和路由。 | 通过 | 通过 | `designer-delivery` | 导入旧工程，逐文件解决多个冲突，再生成新版；可保留已有业务入口。整文件选择与逐行代码合并的工作方式不同。 |
-| **07.04** 开发检查模式（Dev Mode） | Dev Mode（`⇧D` / 底部 `</>`）与 Annotations | 按 `⇧D` 或点击底栏 `</>` 进入绿色开发检查模式：画布只读悬停红线测量，右栏展示 Ready for dev 状态、CSS 盒模型、变量多平台 Code Syntax、CSS/Tailwind/React TSX 代码（`px`/`rem` 切换）与开发标注。 | 通过 | 待重打包复验 | `figma-new-panels` [截图](../evidence/2026-11-22/v0.7.0/03-dark-dev-mode.png) | 面向 React Web/H5 开发交付；团队权限席位与 Figma Code Connect 仓库同步不在当前范围。 |
+| **07.04** 开发检查模式（Dev Mode） | Dev Mode（`⇧D` / 底部 `</>`）与 Annotations | 按 `⇧D` 或点击底栏 `</>` 进入绿色开发检查模式：画布只读悬停红线测量，右栏展示 Ready for dev 状态、CSS 盒模型、变量多平台 Code Syntax、CSS/Tailwind/React TSX 代码（`px`/`rem` 切换）与开发标注。 | 通过 | 样本通过 | `figma-new-panels` [截图](../evidence/2026-11-22/v0.7.0/03-dark-dev-mode.png) | 面向 React Web/H5 开发交付；团队权限席位与 Figma Code Connect 仓库同步不在当前范围。 |
 ## 08 Agent 与外部会话
 
 Figma 对照[设计文件中的Agent](https://help.figma.com/hc/en-us/articles/37998629035799-Work-with-the-Figma-agent-in-design-files)。
 
 | 编号与 Forma 面板 | Figma 对应入口或工作流 | 复验操作与可见结果 | 网页 | Mac | 证据 | 对 Gemini 条目的复核与实现边界（2026-11-22 更新） |
 | --- | --- | --- | --- | --- | --- | --- |
-| **08.01** 设计助手与多轮对话 | Figma Agent 侧栏多轮对话与 `@` 引用 | 留空网关时打开助手零请求且按钮禁用；接入模型后支持多轮对话、`@组件/变量/样式/画板` 引用、参考图上传（视觉模型自动启用）、模型切换与单步撤回。 | 通过 | 待重打包复验 | `optional-gateway`、`agent-canvas-chat` | 切页签保留草稿；未配置模型时完全离线可用；真实云端厂商模型生成审美质量按需另测。 |
+| **08.01** 设计助手与多轮对话 | Figma Agent 侧栏多轮对话与 `@` 引用 | 留空网关时打开助手零请求且按钮禁用；接入模型后支持多轮对话、`@组件/变量/样式/画板` 引用、参考图上传（视觉模型自动启用）、模型切换与单步撤回。 | 通过 | 样本通过 | `optional-gateway`、`agent-canvas-chat` | 切页签保留草稿；未配置模型时完全离线可用；真实云端厂商模型生成审美质量按需另测。 |
 | **08.02** 外部会话与提案审阅 | Figma Agent 的设计修改；Forma 支持外部事务 | 选画板连接外部 Agent，切换侧栏后查看提案、点「应用到设计」，图层改名；一次撤销还原原名。 | 通过 | 通过 | `mcp` | 切换面板保留同一 MCP 会话，支持画布实时预览与原子应用撤销。 |
-| **08.03** 模型供应商与自动适配配置 | 零门槛「供应商 + Key」接入（Forma 扩展） | 覆盖 13 家主流供应商；粘贴 Key 自动识别厂商前缀或后台安全探测线路/协议（OpenAI/Anthropic/Gemini）/模型列表与能力画像，本机 `0600` 持久化且响应全脱敏。 | 通过 | 待重打包复验 | `agent-canvas-chat`、`agent-providers.test.ts` [截图](../evidence/2026-11-22/v0.7.0/05-dark-model-config.png) | Web 与 Electron 均内置零配置回环路由；密钥绝不写入 `.forma.json` 或浏览器存储。 |
-| **08.04** 画布内联对话生成条 | Figma Design Agent 画布内 `⌘↵` 对话 | 画布按 `⌘↵` 唤出悬浮对话条，自然语言生成多图层/自动布局设计稿并直接在画布实时预览（`.is-ai-preview` + 浮动 HUD「采纳到画布 / 继续微调 / 丢弃」），采纳后支持 `⌘Z` 整体撤销。 | 通过 | 待重打包复验 | `agent-canvas-chat`、`agent-blueprint.test.ts` [截图](../evidence/2026-11-22/v0.7.0/07-dark-canvas-ai-preview.png) | 通过语义蓝图编译器自动规避重叠坐标、补齐规范属性并带 1 轮自动校验修复。 |
+| **08.03** 模型供应商与自动适配配置 | 零门槛「供应商 + Key」接入（Forma 扩展） | 覆盖 13 家主流供应商；粘贴 Key 自动识别厂商前缀或后台安全探测线路/协议（OpenAI/Anthropic/Gemini）/模型列表与能力画像，本机 `0600` 持久化且响应全脱敏。 | 通过 | 样本通过 | `agent-canvas-chat`、`agent-providers.test.ts` [截图](../evidence/2026-11-22/v0.7.0/05-dark-model-config.png) | Web 与 Electron 均内置零配置回环路由；密钥绝不写入 `.forma.json` 或浏览器存储。 |
+| **08.04** 画布内联对话生成条 | Figma Design Agent 画布内 `⌘↵` 对话 | 画布按 `⌘↵` 唤出悬浮对话条，内置助手按指令直接写入画布，支持停止及撤回本轮。旧图仅说明历史版本的预览交互。 | 通过 | 样本通过 | `agent-canvas-chat`、`agent-blueprint.test.ts` [截图](../evidence/2026-11-22/v0.7.0/07-dark-canvas-ai-preview.png) | 通过语义蓝图编译器自动规避重叠坐标、补齐规范属性并带 1 轮自动校验修复。 |
 ## 额外的网页实操
 
 05.01 在变量面板导出「验收品牌集合」，新建空白文件，从面板导入，再次读到变量说明「主按钮使用」。04.12 对同一画板应用 6 px 图层模糊后撤销。这两项追加操作的结果保存在网页的 panel-dialogs 记录中。

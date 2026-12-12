@@ -33,6 +33,30 @@ function deliveryNodes(doc) {
     : [...doc.nodes, ...(doc.pages ?? []).flatMap((p) => p.nodes ?? [])];
 }
 const checks = {
+  async "assets-libraries"(page, doc) {
+    const instances = deliveryNodes(doc).filter((node) => node.instance);
+    assert.deepEqual(instances.map((n) => n.instance.componentId).sort(), [
+      "antd-table",
+      "m3-fab",
+      "shadcn-command",
+    ]);
+    for (const { id, style } of instances) {
+      await page.goto(
+        new URL("#screen=" + encodeURIComponent(id), page.url()).href,
+      );
+      const node = page.locator('[data-design-id="' + id + '"]').first();
+      await node.waitFor({ state: "visible" });
+      const size = await node.evaluate((el) => [
+        el.offsetWidth,
+        el.offsetHeight,
+      ]);
+      assert.deepEqual(
+        size,
+        [Math.round(style.width), Math.round(style.height)],
+        id,
+      );
+    }
+  },
   async "canvas-phase2"(page, doc) {
     const nodes =
       doc.format === "forma/design-parts"
@@ -602,9 +626,24 @@ const engine = process.env.BROWSER_ENGINE || "chromium";
 const browser = await launchQaBrowser(engine);
 
 try {
+  const defaults = Object.keys(checks).filter(
+    (k) => k !== "agent-delivery-live",
+  );
+  if (process.argv.length === 2) {
+    const receipt = path.join(
+      "output/playwright",
+      ...(engine === "chromium" ? [] : [engine, "output/playwright"]),
+      "export-fixtures.json",
+    );
+    assert.deepEqual(
+      JSON.parse(await readFile(receipt, "utf8")),
+      [...defaults].sort(),
+      "Default UI exports must match the independent project checks. Rerun npm run test:browser in full.",
+    );
+  }
   for (const name of process.argv.length > 2
     ? process.argv.slice(2)
-    : Object.keys(checks).filter((k) => k !== "agent-delivery-live")) {
+    : defaults) {
     if (!Object.hasOwn(checks, name))
       throw Error("Unknown export fixture " + name);
     const dir = await mkdtemp(path.join(tmpdir(), "forma-verify-"));
@@ -631,6 +670,7 @@ try {
         "--no-fund",
         "--no-audit",
         "--ignore-scripts",
+        "--include=dev",
         ...(process.env.npm_config_offline === "true" ? ["--offline"] : []),
       ];
       execFileSync("npm", args, { cwd: dir, stdio: "pipe" });

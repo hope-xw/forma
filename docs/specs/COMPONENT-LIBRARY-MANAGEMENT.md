@@ -1,9 +1,11 @@
 # Forma 组件库管理与内置多体系规范
 
-- **最近更新**：2026-11-25
+- **最近更新**：2026-12-12
 - **状态**：已实施并验收
 - **关联源码**：`src/design-system/catalog.ts`、`src/design-system/mobile.ts`、`src/design-system/material3.ts`、`src/design-system/antd5.ts`、`src/design-system/shadcn.ts`、`src/domain/library-packaging.ts`、`src/domain/commands.ts`、`src/infrastructure/library-catalog-store.ts`、`src/infrastructure/design-import/library-extract-worker.ts`、`src/editor/AssetsPanel.tsx`、`src/editor/LibraryManagerModal.tsx`、`src/editor/assets-panel.css`
 - **验收方式**：单元测试（425/425，含 51 项新增单测）+ 浏览器端到端验收（9/9，含 `assets-libraries`）+ 导出多体系 React ZIP 工程独立安装构建运行（[实拍证据](../evidence/2026-11-25/assets-and-libraries/)）
+
+**2026-12-12**　选中图层时语义色默认绑定变量，首次使用只带入所需变量和集合。需要固定颜色可选「仅应用色值」。[操作、限制与验收](DELIVERY-RELIABILITY.md)
 
 ---
 

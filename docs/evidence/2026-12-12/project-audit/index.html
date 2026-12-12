@@ -1,0 +1,449 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Forma 0.26.0 · 项目盘点与优化计划</title>
+<style>
+:root{--fg:#192333;--blue:#214bd6;--line:#d9dfeb;--mute:#57657b;--paper:#fff;--wash:#f4f7fb;--red:#ad342a;--green:#116955;--orange:#8b580c;scroll-padding-top:25px}
+*{box-sizing:border-box}body{margin:0;color:var(--fg);background:var(--paper);font:16px/1.78 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft Yahei",sans-serif;overflow-wrap:anywhere;-webkit-font-smoothing:antialiased}
+a{color:var(--blue);text-decoration:underline;text-underline-offset:3px;text-decoration-color:#adc1fb}a:hover{text-decoration-color:currentColor}a:focus-visible,button:focus-visible{outline:3px solid #1680ff;outline-offset:3px}
+.layout{display:grid;grid-template-columns:218px minmax(0,1fr);gap:clamp(30px,5.5vw,100px);max-width:1480px;padding:0 5%;margin:auto}
+aside{height:100vh;overflow:auto;position:sticky;top:0;border-right:1px solid var(--line);padding:48px 20px 45px 0;display:flex;flex-direction:column}
+.brand{display:flex;align-items:center;gap:11px;text-decoration:none;font-weight:740;color:var(--fg);letter-spacing:-1.3px;font-size:25px;line-height:1.2}
+.brand span{font:12px ui-monospace,monospace;background:var(--wash);color:var(--mute);padding:5px;border-radius:4px;letter-spacing:0}
+nav{margin:48px 0 30px}nav a{display:block;text-decoration:none;color:var(--mute);font-size:14px;font-weight:500;padding:8px 10px;margin:2px 0;border-radius:6px}
+nav small,h2 small,.meta,.label,.mono,.note{font-family:ui-monospace,"SF Mono",monospace;font-size:12px;font-variant-numeric:tabular-nums}
+nav small{margin-right:12px;color:inherit}nav a:hover{color:var(--blue)}nav a[aria-current=true]{background:#edf2ff;color:#1940bf;font-weight:650}nav a:nth-child(7){margin-top:28px}
+.sub{margin-top:auto;font-size:13px;color:var(--mute)}.sub a{color:var(--mute)}main{min-width:0}header{padding:60px 0 0}.meta{display:flex;flex-wrap:wrap;justify-content:space-between;color:var(--blue);letter-spacing:.055em;font-weight:600}
+h1,h2,h3{line-height:1.35;letter-spacing:-.025em}h1{font-size:clamp(34px,3.7vw,56px);margin:22px 0 10px;letter-spacing:-.045em}header p{font-size:18px;line-height:1.6;margin:0;color:var(--mute)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);margin:36px 0 0;border-block:1px solid var(--line);padding:23px 0}
+.stats a{color:var(--fg);text-decoration:none;padding:0 0 0 12%;border-left:1px solid var(--line);display:flex;flex-direction:column;gap:5px}
+.stats a:first-of-type{border:none;padding-left:0}.stats b{font-variant-numeric:tabular-nums;font-weight:620;letter-spacing:-.05em;line-height:1.2;font-size:clamp(30px,2.8vw,43px)}
+.stats i{font-size:65%;font-style:normal;color:var(--mute);font-weight:400;letter-spacing:-.02em}.stats a:last-of-type b{color:var(--red)}.stats a:hover b{color:var(--blue)}.stats span{font-size:13px;color:var(--mute)}
+section{padding:8px 0 54px}section+section{border-top:1px solid var(--line)}
+h2{font-size:clamp(25px,2.2vw,34px);display:flex;align-items:baseline;gap:16px;margin:36px 0 20px}
+h2 small{font-size:17px;color:var(--blue);letter-spacing:.02em}h3{font-size:21px;margin:36px 0 12px}
+p{margin:14px 0}li{margin:10px 0}ol,ul{padding-left:1.45em}li::marker{color:var(--blue)}strong{font-weight:650}#summary>p:first-of-type{font-size:18px;line-height:1.8}
+#summary p:last-child{color:var(--mute);font-size:14px;padding-left:14px;border-left:2px solid #95b3f4}
+code{background:#eef2f8;color:#253956;font:0.9em/1.7 ui-monospace,monospace;padding:.1em .25em;border-radius:3px}pre{padding:20px;background:#162033;overflow:auto;border-radius:8px}pre code{color:#edf4ff;background:none;font-size:13px}
+.scroll{overflow:auto;margin:18px 0 26px;border:1px solid var(--line);border-radius:9px}
+table{border-collapse:collapse;text-align:left;table-layout:fixed;width:100%;font-size:14px;line-height:1.7}
+th,td{padding:14px;vertical-align:top}th{background:var(--wash);color:var(--mute);font-weight:600;font-size:13px}td{border-top:1px solid var(--line)}td:first-child{font-weight:600}th:first-child{width:20%}
+tbody tr:hover{background:#fafbfe}#coverage th:nth-child(2){width:110px}
+img{width:100%;height:auto;display:block;border-radius:5px}#shots th:last-child{width:37%}#shots td{vertical-align:middle}
+mark{background:#e2f3eb;color:var(--green);font:600 12px/1.6 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;padding:3px 7px;border-radius:4px;white-space:nowrap}
+.warn,.P1{background:#fff1d8;color:var(--orange)}.weak,.P2{background:#edf1f7;color:#485872}.P0{background:#ffe9e5;color:var(--red)}
+.filters{display:flex;flex-wrap:wrap;gap:7px;align-items:center;margin:24px 0 -4px}button{cursor:pointer;font:500 13px/1.5 inherit;font-family:inherit;background:white;color:var(--mute);border-radius:6px;border:1px solid var(--line);padding:7px 13px}
+button:hover{border-color:var(--blue);color:var(--blue)}button[aria-pressed=true]{border-color:var(--blue);background:var(--blue);color:white}.filters output{font-size:13px;color:var(--mute);margin-left:auto}
+.rowid{font:12px ui-monospace,monospace;color:var(--mute);margin-left:8px}.title{display:block;margin-top:8px}
+#capbar{display:flex;height:8px;gap:3px;overflow:hidden;border-radius:3px;margin:22px 0 0}#capbar span:nth-child(1){width:37.5%;background:#2b8c74}#capbar span:nth-child(2){width:50%;background:#eda946}#capbar span:nth-child(3){flex:1;background:#a7b5c8}
+footer{padding:25px 0 60px;border-top:1px solid var(--line);font-size:14px;color:var(--mute)}footer a{float:right}
+@media(max-width:1080px){.layout{padding:0 3%;grid-template-columns:190px minmax(0,1fr);gap:28px}aside{padding-right:10px}nav a{padding-left:6px}th,td{padding:11px}}
+@media(max-width:880px){.layout{display:block;padding:0 5%}aside{position:relative;height:auto;padding:20px 0 12px;border-right:none;overflow:visible}.sub{display:none}nav{margin:18px 0 0;display:flex;overflow-x:auto;gap:4px;white-space:nowrap}nav a:nth-child(n){margin:0;flex:none;padding:7px 11px}nav small{margin-right:6px}header{padding:22px 0 0}.stats span{font-size:12px}}
+@media(max-width:650px){:root{scroll-padding-top:8px}body{font-size:15px}h1{font-size:clamp(26px,7.35vw,35px)}header p,#summary>p:first-of-type{font-size:16px}.meta{font-size:10px;gap:6px}.stats{margin-top:24px;grid-template-columns:1fr 1fr;row-gap:18px}.stats a:nth-child(odd){border-left:none;padding:0}.stats b{font-size:30px}.stats span{font-size:12px}section{padding-bottom:26px}h2{margin:26px 0 14px;gap:10px;font-size:23px}h3{font-size:19px}button{padding:6px 9px}.filters output{width:100%}.scroll{overflow:visible;border:0}table,tbody,tr,td{display:block}thead{display:none}tr{margin:14px 0;border:1px solid var(--line);border-radius:8px;overflow:hidden}tr[hidden]{display:none}td{border:0;padding:8px 13px 12px}td:first-child{font-size:16px;background:var(--wash);padding:11px 13px}td:not(:first-child):before{content:attr(data-label);display:block;color:var(--mute);font-size:12px;font-weight:600;margin-bottom:4px}.title{display:inline;margin-left:9px}#coverage td:nth-child(2)::before{display:none}#coverage td:nth-child(2){padding:10px 13px 2px}}
+@media print{.layout{display:block;padding:0}aside,.filters,footer{display:none}header{padding-top:0}section{padding-bottom:6px}body,table{font-size:10pt}.scroll,pre{overflow:visible}pre{white-space:pre-wrap}tr{break-inside:avoid}tr[hidden]{display:table-row}h2,h3{break-after:avoid}a{text-decoration:none}*{print-color-adjust:exact}}
+</style></head><body id="top">
+<div class="layout"><aside><a class="brand" href="#top"><svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><path fill="#214bd6" d="M0 0h28v7H0zm0 10h19v7H0zm0 10h9v8H0z"/></svg>Forma <span>0.26.0</span></a>
+<nav aria-label="报告章节"><a href="#summary"><small>01</small>结论与建议</a>
+<a href="#scope"><small>02</small>产品目标与验收</a>
+<a href="#coverage"><small>03</small>16 项能力盘点</a>
+<a href="#issues"><small>04</small>14 组问题与对策</a>
+<a href="#baseline"><small>05</small>实测数据与边界</a>
+<a href="#plan"><small>06</small>六周优化计划</a>
+<a href="#tasks"><small>07</small>实施任务与试验</a>
+<a href="#engineering"><small>08</small>工程改动建议</a>
+<a href="#replay"><small>09</small>证据与复跑步骤</a>
+</nav><div class="sub"><a href="REPORT.md">报告原文</a>　<a href="#shots">实操截图</a><br><a href="../delivery-reliability/index.html">查看 0.27.0 验收</a></div></aside>
+<main><header><div class="meta"><span>FORMA &nbsp;/&nbsp; 产品与工程复核</span><span>2026.12.12　·　07c769e</span></div>
+<h1>项目盘点与优化计划</h1><p><a href="../delivery-reliability/index.html">查看 0.27.0 更新后的 14 组复测结果 →</a></p><p>首轮交付已经走通。下一步，确保二次改版只改动指定内容。</p>
+<div class="stats"><a href="#baseline"><b>68<i> / 68</i></b><span>默认浏览器场景通过</span></a><a href="#baseline"><b>41<i> / 41</i></b><span>补齐后独立工程通过</span></a><a href="#coverage"><b>16</b><span>项工作流已核对</span></a><a href="#issues"><b>04</b><span>组优先修复问题</span></a></div></header><section id="summary"><h2><small>01</small>结论与建议</h2>
+<p><strong>Forma 已能把一份 Web 或 H5 设计做出来、点起来、交给开发运行。下一阶段最值得解决的是，同一份稿在第二轮修改后还能不能信。</strong> 建议继续由设计师和 React 开发结对试用，先修会误改原稿或悄悄改变交付结果的问题，再扩大到真实团队。</p>
+<ul>
+<li><strong>强项在首轮交付。</strong> 无需配置模型，设计师可从空白或已有文件出发，手工编辑、复用组件、预览原型、输出独立工程。两份样例重开后完成 20 板逐层核查，默认 41 个工程在补齐验收输入后均能安装、构建和运行。</li>
+<li><strong>最急的是四组问题。</strong> 开发检查能误删图层，AI 局改会接受选区外写入，回写后渐变和行高可能失真，改跳转还可能丢掉原流程和滚动。前三组已在界面复现，第四组在真实编译与回写函数复现。它们影响“只动我要求改的部分”。</li>
+<li><strong>最值得验证的产品价值是少返工。</strong> 建议用同一个设计系统和业务工程连续做两轮改版，记录第二轮可继续复用的实例、误改字段、人工修正时间和开发是否需要重写。已有资料不足以证明整体节时、用户留存、付费意愿或相对竞品的优势。</li>
+</ul>
+<p>本次按原话完成目标梳理、现状盘点、反例复核与计划。未修改产品逻辑、发布新版本或调用付费模型。以下优先级是审计建议，尚未实施。</p>
+</section>
+<section id="scope"><h2><small>02</small>产品目标与验收</h2>
+<p>Forma 面向设计师，优先支持本地文件、手动设计、设计系统和原型。在同一份可编辑原稿上，AI 可以从零生成、按范围续改，设计师随时接手。开发拿到有组件、资源、Token 与声明交互的 React + TypeScript 工程，接业务接口，后续可以更新工程，也可把支持的代码改动审阅后写回原稿。</p>
+<p>最适合先验证的使用者是需要同时维护 Web 后台与移动 H5、已有一套品牌规范和 React 代码的设计开发搭档。这个人群是假设。产品已有本地授权和发布订阅能力，尚未提供多人并发编辑、组织审批或完整企业部署。原生移动代码、业务后端和时间轴动画均不在首期合同内。</p>
+<h3>按原路线图检查里程碑</h3>
+<p>M0 的研究和产品边界已有记录。M1–M5 合起来仍为<strong>部分通过</strong>。下表给出最影响各阶段验收的结果，产品原有要求与本次建议新增的试验分列在后文。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>阶段</th>
+<th>本版判断</th>
+<th>决定下一次验收的关键操作</th>
+</tr>
+</thead>
+<tbody>
+<tr data-tag=""><td data-label="阶段">M1 手动编辑</td><td data-label="本版判断">常用操作可用，检查模式有误写</td><td data-label="决定下一次验收的关键操作">在开发检查中测量、复制并按退格，原稿内容和修订不能改变。回到编辑态后能正常改动和撤销</td></tr>
+<tr data-tag=""><td data-label="阶段">M2 布局与设计系统</td><td data-label="本版判断">主件和覆盖可用，部分交付数值有差异</td><td data-label="决定下一次验收的关键操作">在混合布局里改主件、换主题、跨库更新，核对实例覆盖、间距、变量名与导出结果</td></tr>
+<tr data-tag=""><td data-label="阶段">M3 Agent</td><td data-label="本版判断">生成和接续已有样例，局改边界未守住</td><td data-label="决定下一次验收的关键操作">人工改过 A、B 后，限定 AI 只改 C、D。错误响应也不能动 A、B，合法变化一次撤销</td></tr>
+<tr data-tag=""><td data-label="阶段">M4 原型</td><td data-label="本版判断">已有多步流程，跨页面和回写后仍有偏差</td><td data-label="决定下一次验收的关键操作">从不同页面进入同一画板、换目标后重开，核对主题、起点、滚动、焦点与返回</td></tr>
+<tr data-tag=""><td data-label="阶段">M5 工程交付</td><td data-label="本版判断">界面首次交付证据较强，二次往返与外部出口受限</td><td data-label="决定下一次验收的关键操作">开发接线后再改版，业务文件不变，运行效果不漂移，无法表达的改动在应用前逐条可见</td></tr>
+</tbody>
+</table></div>
+<h3>六个首期验收案例</h3>
+<p>沿用<a href="../../../ROADMAP.md#首个产品验收案例">原路线图</a>的六个案例。将“走通一次”和“在复杂输入下也可信”分开记录。未指定各业务场景权重，不能把 182 条跨产品调研、61 个历史面板或测试通过率换算成项目完成百分比。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>验收案例</th>
+<th>当前能完成的操作</th>
+<th>距离整项关闭还差什么</th>
+</tr>
+</thead>
+<tbody>
+<tr data-tag=""><td data-label="验收案例">1 Web 管理页</td><td data-label="当前能完成的操作">Aura 从营销页进入工作台、开关弹窗、返回。反馈表单经历本地校验、服务端拒绝和重试。表格、表单、断点各有样本</td><td data-label="距离整项关闭还差什么">将表格、编辑表单、权限状态和弹窗放入同一业务稿，在 1440/1024 和窄容器长文案下改版两轮</td></tr>
+<tr data-tag=""><td data-label="验收案例">2 H5</td><td data-label="当前能完成的操作">375/390 等五档宽度、触摸仿真、悬停分离、浮层焦点与返回有实测。归档茶室稿重开后四步可点通</td><td data-label="距离整项关闭还差什么">真机软键盘、嵌套滚动、系统返回、放大文字与读屏。跨页主题需修正</td></tr>
+<tr data-tag=""><td data-label="验收案例">3 设计系统</td><td data-label="当前能完成的操作">插入受保护实例，改公开属性、切主题、跨文件订阅和更新，保留覆盖并撤销</td><td data-label="距离整项关闭还差什么">混合自动布局、嵌套实例和断点的同一份大稿。修复变量重名及检查值差异，明确应用色值对绑定的影响</td></tr>
+<tr data-tag=""><td data-label="验收案例">4 复杂原型</td><td data-label="当前能完成的操作">多起点、条件、变量、多动作、浮层、重置和键盘返回可分别验证</td><td data-label="距离整项关闭还差什么">同一画板多入口主题、带滚动的流程更新、复杂状态重开后逐路径复跑</td></tr>
+<tr data-tag=""><td data-label="验收案例">5 Agent 接续</td><td data-label="当前能完成的操作">受控模型能分段绘制、停下、恢复、生成四页并一次撤销。已有真实 CLI 稿件可再编辑</td><td data-label="距离整项关闭还差什么">多选越界与完成误判仍存在。必须补“人工改 A/B、只许改 C、故意返回非法改动、撤销 C”</td></tr>
+<tr data-tag=""><td data-label="验收案例">6 生产交付</td><td data-label="当前能完成的操作">UI 的完整工程、业务扩展保留、冲突检测与受支持改动往返已走通</td><td data-label="距离整项关闭还差什么">修复回写无提示偏差，逐出口验证。加入真实业务组件、非理想输入和二次更新</td></tr>
+</tbody>
+</table></div>
+</section>
+<section id="coverage"><h2><small>03</small>16 项能力盘点</h2>
+<p><strong>6 项在列明的样本内可用，8 项已有能力但复现了具体问题，2 项需要扩大证据。</strong> 每项以主要工作流归类一次。这是本次审计的分组，工作量和影响不同。某个子项通过不代表整条里程碑关闭。对应的实时场景名与结果可在<a href="browser.json">默认回归</a>、<a href="extra.json">补充检查</a>中查找。</p>
+<div id="capbar" aria-hidden="true"><span></span><span></span><span></span></div><div class="filters" data-kind="cap" role="group" aria-label="筛选表格"><button type="button" data-value="全部" aria-pressed="true">全部 16</button><button type="button" data-value="样本可用" aria-pressed="false">样本可用 6</button><button type="button" data-value="已见问题" aria-pressed="false">已见问题 8</button><button type="button" data-value="待扩证" aria-pressed="false">待扩证 2</button><output aria-live="polite">显示 16 项</output></div><div class="scroll"><table>
+<thead>
+<tr>
+<th>编号与工作流</th>
+<th>判断</th>
+<th>实际进展</th>
+<th>当前限制或下一验收点</th>
+</tr>
+</thead>
+<tbody>
+<tr data-tag="样本可用"><td data-label="编号与工作流">01 文件与恢复</td><td data-label="判断"><mark class="ok">样本可用</mark></td><td data-label="实际进展">工作台、多标签、项目空间、.forma 本地副本、重开、存储恢复和陈旧标签写入保护</td><td data-label="当前限制或下一验收点">浏览器本地存储受环境影响。重验磁盘不足、崩溃恢复、长期大文件与旧客户端读新稿</td></tr>
+<tr data-tag="样本可用"><td data-label="编号与工作流">02 画布与选层</td><td data-label="判断"><mark class="ok">样本可用</mark></td><td data-label="实际进展">平移缩放、吸附、树虚拟化、整理、圆角手柄、画板缩略、锚点框选和拖弯曲线</td><td data-label="当前限制或下一验收点">已量的是聚焦拖动。密集单板、全景平移、长时间连续编辑单列</td></tr>
+<tr data-tag="样本可用"><td data-label="编号与工作流">03 布局、文本和图像</td><td data-label="判断"><mark class="ok">样本可用</mark></td><td data-label="实际进展">自动布局、网格和容器断点、文字原位编辑、矢量布尔、蒙版、字体轴、转轮廓与色域有回归</td><td data-label="当前限制或下一验收点"><a href="../../../../src/domain/vector-outline.ts">多字体、装饰线或双向排版转轮廓</a>有限制。特殊按钮的尺寸见 A09</td></tr>
+<tr data-tag="样本可用"><td data-label="编号与工作流">04 主件、实例和组件库</td><td data-label="判断"><mark class="ok">样本可用</mark></td><td data-label="实际进展">四库、变体、属性透传、覆盖保护、发布订阅、冲突与局部接受，跨库三种组件有独立构建</td><td data-label="当前限制或下一验收点">尚无四库全变体在长文案、无障碍和所有主题组合下的逐一视觉对照</td></tr>
+<tr data-tag="已见问题"><td data-label="编号与工作流">05 变量、样式和主题</td><td data-label="判断"><mark class="warn">已见问题</mark></td><td data-label="实际进展">变量别名、集合、模式、样式、填充和文字绑定有回归</td><td data-label="当前限制或下一验收点">A10 自动名与自定义名可能冲突。应用同色也可能解除绑定</td></tr>
+<tr data-tag="待扩证"><td data-label="编号与工作流">06 外稿迁移与 HTML 转层</td><td data-label="判断"><mark class="weak">待扩证</mark></td><td data-label="实际进展">当前 .fig 共享样式样本完成改色、保存重开、预览和工程运行。双格式原稿有历史结构证据</td><td data-label="当前限制或下一验收点">真正的企业稿、跨版本复测及原型迁移有限。HTML 转层与工程回写是不同入口</td></tr>
+<tr data-tag="已见问题"><td data-label="编号与工作流">07 原型与预览</td><td data-label="判断"><mark class="warn">已见问题</mark></td><td data-label="实际进展">同页拖线、跨页设置目标、变量与分支、弹层、返回、键盘焦点和响应式</td><td data-label="当前限制或下一验收点">A06 外页目标可能丢失分区主题。触发器为 click、hover、delay，拖动触发另评估</td></tr>
+<tr data-tag="样本可用"><td data-label="编号与工作流">08 首次 React 交付</td><td data-label="判断"><mark class="ok">样本可用</mark></td><td data-label="实际进展">当前画板及依赖或整稿 ZIP、组件模块、资源、变量、播放器、独立安装和运行</td><td data-label="当前限制或下一验收点">复杂工程可能重复打包可达画板。Code Connect 的源码映射仍需宿主工程验证</td></tr>
+<tr data-tag="样本可用"><td data-label="编号与工作流">09 设计改版更新工程</td><td data-label="判断"><mark class="ok">样本可用</mark></td><td data-label="实际进展">手写业务文件和入口保留、冲突提示、旧组件属性名及自定义路由改版有回归</td><td data-label="当前限制或下一验收点">在大型既有仓库统计实际改动文件、接线时间和冲突解决成本</td></tr>
+<tr data-tag="已见问题"><td data-label="编号与工作流">10 React 回写原稿</td><td data-label="判断"><mark class="warn">已见问题</mark></td><td data-label="实际进展">有清单及附稿的生成工程可按 ID 回写受支持字段、审阅与撤销</td><td data-label="当前限制或下一验收点">A03–04 样式和原型会静默失真。任意 JSX、跨父重挂、任意 CSS 仍需人工处理</td></tr>
+<tr data-tag="已见问题"><td data-label="编号与工作流">11 开发检查与复制片段</td><td data-label="判断"><mark class="warn">已见问题</mark></td><td data-label="实际进展">红线、盒模型、交付状态、Token 和多种代码示例</td><td data-label="当前限制或下一验收点">A01、A08–09 检查时能改稿，片段、间距和四边内距存在偏差</td></tr>
+<tr data-tag="已见问题"><td data-label="编号与工作流">12 AI 多页生成</td><td data-label="判断"><mark class="warn">已见问题</mark></td><td data-label="实际进展">内置引擎、托管 CLI、分段画布预览、单次撤销、自动接续及可选双页</td><td data-label="当前限制或下一验收点">A05 自由输入的页数和按钮文字会误判。不同引擎的首个可编辑结果时间不同</td></tr>
+<tr data-tag="已见问题"><td data-label="编号与工作流">13 AI 局改与记忆</td><td data-label="判断"><mark class="warn">已见问题</mark></td><td data-label="实际进展">选区、图钉、项目历史、衍生模块回流、独立本机 Codex 审阅路径</td><td data-label="当前限制或下一验收点">A02、A11 多选限制和手改摘要不足。跨用户偏好学习未实施</td></tr>
+<tr data-tag="已见问题"><td data-label="编号与工作流">14 外部 Agent</td><td data-label="判断"><mark class="warn">已见问题</mark></td><td data-label="实际进展">11 个 MCP 工具、4 个 A2A 技能，连接、只读、审阅、受信写入及撤销已验</td><td data-label="当前限制或下一验收点">A07 返回源码缺少相对依赖，工程就绪的描述过强</td></tr>
+<tr data-tag="待扩证"><td data-label="编号与工作流">15 AI 视觉与可维护性</td><td data-label="判断"><mark class="weak">待扩证</mark></td><td data-label="实际进展">已归档的真模型样例能改、能点、能交工程。布局程序检查与视觉复核区分状态</td><td data-label="当前限制或下一验收点">真模型同题样本少，未做独立盲评。双页生成提速、库复用率和二次改版成本未证实</td></tr>
+<tr data-tag="已见问题"><td data-label="编号与工作流">16 桌面与发布工程</td><td data-label="判断"><mark class="warn">已见问题</mark></td><td data-label="实际进展">macOS arm64 0.26.0，源码标签与本机四附件核对一致。构建、格式和架构检查通过</td><td data-label="当前限制或下一验收点">A12–14 干净环境测试缺件、旧脚本格式过时、历史记录有漂移。当前包是 ad-hoc 签名</td></tr>
+</tbody>
+</table></div>
+<p><strong>后续阶段</strong>　M6 有本地冲突保护、评论、文件共享与库修订的基础，多人同时编辑、组织权限、审批和共享历史仍待建设。M7 有原生文件迁移、分支矢量和材质的实际实现。不要把旧路线图中的未来项再次当作从零开发任务。以<a href="../../../specs/EDITOR-PANEL-ACCEPTANCE.md">项目功能入口</a>为历史参照，未做本期 Figma 逐项实机对标。</p>
+</section>
+<section id="issues"><h2><small>04</small>14 组问题与对策</h2>
+<p>P0 建议在扩大试用前修复，指可能悄悄修改原稿或让交付结果不可信。P1 影响常用路径、质量判断或发版复现。P2 影响长期维护与验收记录的可信度。编号按问题组划分，组内可能有多个反例。P0 是本次排期建议，均未发现不可恢复的原稿丢失。</p>
+<div class="filters" data-kind="risk" role="group" aria-label="筛选表格"><button type="button" data-value="全部" aria-pressed="true">全部 14</button><button type="button" data-value="P0" aria-pressed="false">P0 4</button><button type="button" data-value="P1" aria-pressed="false">P1 9</button><button type="button" data-value="P2" aria-pressed="false">P2 1</button><output aria-live="polite">显示 14 项</output></div><div class="scroll"><table>
+<thead>
+<tr>
+<th>编号</th>
+<th>真实结果与证据</th>
+<th>建议关闭条件</th>
+</tr>
+</thead>
+<tbody>
+<tr data-tag="P0"><td data-label="编号"><mark class="P0">P0</mark><span class="rowid">A01</span><span class="title">开发检查不只读</span></td><td data-label="真实结果与证据"><a href="06-dev-delete.jpg">实操截图</a>及<a href="extra.json">第二次浏览器复现</a>。检查时按右方向键，矩形从 543 移到 544 px。退格删除，保存完成，撤销可恢复。<a href="../../../../src/editor/Canvas.tsx">提示</a>与<a href="../../../../src/editor/useEditor.ts">键盘处理</a>分离</td><td data-label="建议关闭条件">所有改稿入口共用模式判定。键盘、菜单、剪贴板、资源拖入都不改变图层或历史，标注、复制及交付状态仍可操作</td></tr>
+<tr data-tag="P0"><td data-label="编号"><mark class="P0">P0</mark><span class="rowid">A02</span><span class="title">AI 多选越界</span></td><td data-label="真实结果与证据"><a href="extra.json">浏览器受控回放</a>中选 Aura 两个导航项，请求发出 <code>selection=null</code> 和 <code>selectionCount=2</code>。模型刻意改品牌名，工具返回成功，保存副本修订 0→1，撤销恢复。<a href="probe-agent.json">内存对照</a>中双图钉和多选还可改全局 Token，单选拦截两类操作</td><td data-label="建议关闭条件">编辑器、服务、执行器及事务均核验 ID 集合。跨选区、跨页和全局副作用零写入，混合批次整批拒绝。合法操作一次撤销</td></tr>
+<tr data-tag="P0"><td data-label="编号"><mark class="P0">P0</mark><span class="rowid">A03</span><span class="title">回写成功但样式错误</span></td><td data-label="真实结果与证据"><a href="ui.json">界面往返及运行值</a>。两处渐变改红、16px 字的行高改 1.5、另一处设 22px。审阅列 6 项无警告，保存重开后重新导出，前两处仍为渐变，24px 变 1.5px，22px 对照正确。<a href="../../../../src/infrastructure/project-writeback-style.ts">样式解析</a></td><td data-label="建议关闭条件">正确替换旧填充与行高单位，或在应用前明确标示不可还原字段。独立工程运行值一致，重复导入零新改动</td></tr>
+<tr data-tag="P0"><td data-label="编号"><mark class="P0">P0</mark><span class="rowid">A04</span><span class="title">改目标丢流程和滚动</span></td><td data-label="真实结果与证据"><a href="probe-flow.json">编译及 ZIP 回写对照</a>。给 Aura 起点加垂直滚动与跳转，只改目标后审阅 1 项，无警告。起点从 3 减到 2，<code>overflowY:auto</code> 丢失。原 ZIP 对照不变。<a href="../../../../src/infrastructure/project-writeback.ts">合并规则</a>只保留没有动作的被动规则</td><td data-label="建议关闭条件">只改目标，流程名、起点数、滚动、条件和动作顺序不变。补真实点击、撤销、保存重开和工程复验</td></tr>
+<tr data-tag="P1"><td data-label="编号"><mark class="P1">P1</mark><span class="rowid">A05</span><span class="title">AI 完成判断过宽</span></td><td data-label="真实结果与证据"><a href="probe-agent.json">执行器回放</a>。无确认卡、同样只答“已完成”的假模型下，<code>请画4页购买流程</code> 被拦，<code>请画 4 页购买流程</code> 和 <code>做六页购买流程</code> 可以 0 板完成，十二页识成 2。茶室按钮改为“暂不查看”但保留旧图层名，仍允许完工</td><td data-label="建议关闭条件">规范化空格与中文复合数字。区分咨询和创作。创建任务无产物不得完成。核对可见文案、动作和实际落点。已确认范围优先</td></tr>
+<tr data-tag="P1"><td data-label="编号"><mark class="P1">P1</mark><span class="rowid">A06</span><span class="title">跨页丢分区主题</span></td><td data-label="真实结果与证据"><a href="probe-linked-theme.json">预览数据及工程编译</a>。Aura 桌面画板放入浅色分区，直接进入底色 <code>#f7f8fc</code>，工作台跳回同板退回 <code>#0b0d14</code>。两种输出都缺局部变量。未做该反例的浏览器像素对照</td><td data-label="建议关闭条件">外页目标脱离父层前继承有效模式。直达、跨页和返回同板的样式和像素均一致</td></tr>
+<tr data-tag="P1"><td data-label="编号"><mark class="P1">P1</mark><span class="rowid">A07</span><span class="title">外部工程缺依赖</span></td><td data-label="真实结果与证据"><a href="probe-agent-export.json">TypeScript 相对引用解析</a>。Starter、Aura、茶室经 <a href="../../../../server/runtime-capabilities.ts">exportReactCode</a> 默认各返回 4 文件，分别缺 1、3、3 个引用。UI 茶室 ZIP 14 个引用均可解析。MCP 声明输出源码，<a href="../../../../server/a2a-server.ts">A2A</a>却称工程已导出</td><td data-label="建议关闭条件">片段说明宿主依赖。工程提供完整运行时、入口、资源和清单，三个入口分别独立安装构建运行</td></tr>
+<tr data-tag="P1"><td data-label="编号"><mark class="P1">P1</mark><span class="rowid">A08</span><span class="title">复制的代码不可用</span></td><td data-label="真实结果与证据"><a href="probe-snippets.json">编译探针</a>中“增长 1%”通过，“增长 &lt; 1%”“单价 &gt; 20”两段 TSX 无法解析。<a href="probe-editor.json">间距变量</a>导出的是无单位数，检查面板当作长度直接使用，React 提示键名也与实际输出不一致</td><td data-label="建议关闭条件">文本转义、数值维度、实际变量键与生成器同源。示例须单独编译并查浏览器计算值，不用完整 ZIP 通过代替</td></tr>
+<tr data-tag="P1"><td data-label="编号"><mark class="P1">P1</mark><span class="rowid">A09</span><span class="title">按钮存在多套尺寸规则</span></td><td data-label="真实结果与证据"><a href="probe-samples.json">茶室四个按钮</a>实际内距全 0，开发检查报四边 8px。<a href="probe-editor.json">固定测量实验</a>给文字宽 40、左右 32/12，Hug 宽应为 84，当前为 56，SVG 仍按中心放置</td><td data-label="建议关闭条件">默认、四边不等、全 0、Hug、Fill、长文案共用同一计算。编辑、检查、SVG 和 React 逐项一致</td></tr>
+<tr data-tag="P1"><td data-label="编号"><mark class="P1">P1</mark><span class="rowid">A10</span><span class="title">Token 冲突与色卡解绑</span></td><td data-label="真实结果与证据"><a href="probe-snippets.json">合法文档反例</a>中自动名与手填名同为 <code>--forma-61</code>，红色被后声明绿色覆盖。<a href="probe-editor.json">事务重放</a>中应用同色后原绑定消失，深色从 <code>#77a3ff</code> 变为 <code>#246bfd</code>。直接着色符合现约定，属于体验风险</td><td data-label="建议关闭条件">统一分配全局唯一名称，重名可定位。区分绑定和仅应用当前色，切换明暗、重开、再导出验证</td></tr>
+<tr data-tag="P1"><td data-label="编号"><mark class="P1">P1</mark><span class="rowid">A11</span><span class="title">手动改动摘要漏项</span></td><td data-label="真实结果与证据"><a href="probe-agent.json">摘要函数对照</a>里仅改字号、透明度或旋转时均返回空数组，改填充可检出。<a href="../../../../src/application/agent-turn-history.ts">历史实现</a>仅采前 600 层，默认摘要 20 项</td><td data-label="建议关闭条件">对超 600 层、超 20 个差异和不同字段建立回归。授权与冲突判断不依赖摘要，先保留人工改动</td></tr>
+<tr data-tag="P1"><td data-label="编号"><mark class="P1">P1</mark><span class="rowid">A12</span><span class="title">验收输入不匹配</span></td><td data-label="真实结果与证据"><a href="exports.json">干净目录实测</a>。默认浏览器产 41 份，默认验证也要 41 份，却只重合 40 份。第 4 个工程缺 <code>agent-wave-ab</code>，<code>assets-libraries</code> 没被消费。现行<a href="../../../../scripts/release/pipeline.ts">流水线</a>仅 major 自动串联浏览器与工程</td><td data-label="建议关闭条件">同一清单控制生成和验证。空目录连续跑两次，全部必需产物来自本次、缺件和漏验均为 0。重要改动按影响加回写、导入和像素检查</td></tr>
+<tr data-tag="P1"><td data-label="编号"><mark class="P1">P1</mark><span class="rowid">A13</span><span class="title">导入专项未适配文件格式</span></td><td data-label="真实结果与证据"><a href="../../../../scripts/check-design-import.mjs">旧脚本</a>第 96 行直接 JSON.parse 原生下载件，遇 ZIP 头 <code>PK</code> 即失败，尚未走到导入。<a href="ui.json">当前入口补验</a>同一 .fig 可改色、重开和交付</td><td data-label="建议关闭条件">脚本读取新旧容器，使用当前文件菜单。再跑完整 Sketch、Figma、小样式文件和大型多页样例。不能把脚本中断判作产品打不开</td></tr>
+<tr data-tag="P2"><td data-label="编号"><mark class="P2">P2</mark><span class="rowid">A14</span><span class="title">文档、用例与版本脱节</span></td><td data-label="真实结果与证据"><a href="../../../specs/EDITOR-PANEL-ACCEPTANCE.md">旧面板台账</a>61 行中 49 行双端通过、12 行 Mac 待复验。历史交接仍提 7 工具、旧 JSON 和无 Git。基线 Git 收录 20 份课题 PRD，工作区另有 2 份未跟踪</td><td data-label="建议关闭条件">给每个关键工作流标最后验证版本、平台、样本、脚本及未测边界。干净检出校验引用。未跟踪历史材料先核实再决定是否归档</td></tr>
+</tbody>
+</table></div>
+<h3>为什么常规检查没有发现这些问题</h3>
+<ol>
+<li><a href="roundtrip.json">常规往返</a>验证了同父调序、位移、文字颜色、Token、断点、控件值与交互等特定改动。新增反例把一个已有渐变改成纯色、把数值倍数当作行高、让一个规则同时承担流程与滚动。这三种组合正好跨过旧测试的边界。</li>
+<li><a href="probe-samples.json">逐层盘点</a>显示 Aura 有 99 个非自由布局 Frame、0 实例，Mobile Studio 有 85 个实例、269 个 Frame 全为自由布局。两稿合计 20 板的像素测试缺少在同稿同时修改实例与自动布局的压力。仓库另有独立组件与嵌套用例。</li>
+<li>组件库、悬浮检查和 AI 场景已有正向操作。一个能执行用户意图的模拟模型不会主动暴露越界漏洞。需要额外模拟错误输出、缺页、按钮改名、冲突、取消和并发，验证“拒绝了什么、原稿留下什么”。</li>
+</ol>
+<h3>设计师入口实拍</h3>
+<p>本轮在 1280×720 深色窗口新建隔离文件。下列七图按实际操作排序。截图能说明入口、视觉位置和状态变化，键盘写入另有<a href="extra.json">脚本记录</a>。未做系统读屏或全界面对比度认证。</p>
+<div class="scroll" id="shots"><table>
+<thead>
+<tr>
+<th>步骤</th>
+<th>结果与建议</th>
+<th>当次截图</th>
+</tr>
+</thead>
+<tbody>
+<tr data-tag=""><td data-label="步骤">1 工作台</td><td data-label="结果与建议">清楚。模型未连接时仍可新建和导入。现成练习稿在左下角，空状态可提供“一次试完设计到代码”入口</td><td data-label="当次截图"><a href="01-home.jpg"><img alt="工作台" src="01-home.jpg" /></a></td></tr>
+<tr data-tag=""><td data-label="步骤">2 新建移动稿</td><td data-label="结果与建议">通过。一键建立 393×852 画板，自动选中、缩放 58%。保存状态依赖小图标，建议在聚焦时清楚读出保存位置</td><td data-label="当次截图"><a href="02-mobile.jpg"><img alt="新建" src="02-mobile.jpg" /></a></td></tr>
+<tr data-tag=""><td data-label="步骤">3 打开资源</td><td data-label="结果与建议">可用。44 类组件可搜索，卡片有变体数。窄栏中长名称省略，保留完整可访问名称与悬停提示</td><td data-label="当次截图"><a href="03-assets.jpg"><img alt="资源" src="03-assets.jpg" /></a></td></tr>
+<tr data-tag=""><td data-label="步骤">4 插入按钮</td><td data-label="结果与建议">插入成功，实例受保护。视图从 58% 变到 200%，画板边界移出视口。建议插入时优先保留当前视野，主动聚焦再放大</td><td data-label="当次截图"><a href="04-insert.jpg"><img alt="按钮" src="04-insert.jpg" /></a></td></tr>
+<tr data-tag=""><td data-label="步骤">5 开发检查</td><td data-label="结果与建议">能识别组件、代码和变量。仍保留绘制工具，建议弱化不可用编辑命令，明确允许的行为</td><td data-label="当次截图"><a href="05-dev.jpg"><img alt="开发检查" src="05-dev.jpg" /></a></td></tr>
+<tr data-tag=""><td data-label="步骤">6 右移后退格</td><td data-label="结果与建议"><strong>失败</strong>。仍在绿色开发模式，按钮消失，2 层变 1 层，修订从 2 到 4 并已保存。优先阻止写入</td><td data-label="当次截图"><a href="06-dev-delete.jpg"><img alt="开发检查误删" src="06-dev-delete.jpg" /></a></td></tr>
+<tr data-tag=""><td data-label="步骤">7 连续撤销</td><td data-label="结果与建议">可以恢复。按钮和位置恢复，修订到 6。建议在读屏与键盘回归里检查焦点和状态通告</td><td data-label="当次截图"><a href="07-undo.jpg"><img alt="恢复" src="07-undo.jpg" /></a></td></tr>
+</tbody>
+</table></div>
+</section>
+<section id="baseline"><h2><small>05</small>实测数据与边界</h2>
+<p>2026-12-12，macOS 27.2.1 arm64，Node 25.8.0，npm 11.11.0，Chrome 158.0.8127.108。使用 <code>git archive HEAD</code> 的临时副本和现有依赖构建生产预览，配置与输出均隔离。源码运行时相对 v0.26.0 无差异。原工作区未提交的历史资料未作为已发布内容。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>对象</th>
+<th>当次结果</th>
+<th>适用范围</th>
+</tr>
+</thead>
+<tbody>
+<tr data-tag=""><td data-label="对象"><a href="baseline.json">编译与单测</a></td><td data-label="当次结果">两轮各 1,852 项，1,850 通过、0 失败、2 跳过。架构 0 违规，格式和生产构建通过</td><td data-label="适用范围">跳过真实 Codex 增量和 Node 原生 IndexedDB 两项。浏览器存储场景另测，不冒充两项重跑</td></tr>
+<tr data-tag=""><td data-label="对象"><a href="browser.json">浏览器</a></td><td data-label="当次结果">默认 68/68。含网关留空、文件恢复、组件、原型、Agent 回放、短窗口、版本日志</td><td data-label="适用范围">Chromium 生产预览。另跑 <a href="extra.json">Wave A/B、分段预览、茶室重开和两个反例</a>，不并入分母</td></tr>
+<tr data-tag=""><td data-label="对象"><a href="exports.json">独立工程</a></td><td data-label="当次结果">首次因缺 ZIP 中断。补跑后 41/41 独立离线安装、构建、Chrome 运行。另对跨库工程的 3 个组件入口读取运行样式</td><td data-label="适用范围">两套清单只重合 40 件。额外工程不并入默认 41，也不重复累计中断前 3 项</td></tr>
+<tr data-tag=""><td data-label="对象"><a href="roundtrip.json">设计与 React 往返</a></td><td data-label="当次结果">两稿改源码、审阅回写、撤销/重做、另存、重开、再次导出。20 板及 3 个额外断点共 23 组，比较的 DOM 行差异为 0</td><td data-label="适用范围">只比较脚本列出的属性与路径，新增的反例单独列在 A03–04</td></tr>
+<tr data-tag=""><td data-label="对象"><a href="parity.json">三端渲染</a></td><td data-label="当次结果">20 板、1,828 层，每对 16,227,848 个像素。最大几何差 0 CSS px，可测文本行数无差异。两组通道差大于 16 的像素均为 0</td><td data-label="适用范围">1× DPR、原生尺寸。画布对工程有 93,605 个非零差像素，最大差 16。预览对工程有 82,893 个，最大差 10。不能称为像素完全一致</td></tr>
+<tr data-tag=""><td data-label="对象"><a href="ui.json">Figma 小样</a></td><td data-label="当次结果">原稿 2 层。改“品牌蓝”为绿色，共享填充及描边保留，另存 .forma 后新上下文重开，预览和构建工程读取绿色</td><td data-label="适用范围">本轮没有重跑 Apple 全套原稿。0.8.3 <a href="../../../EDITOR-ACCEPTANCE.md#apple-原稿双格式复验">历史复验</a>核对 Sketch 36 页和 Figma 46 普通页结构，视觉每格式抽 6 个对象</td></tr>
+<tr data-tag=""><td data-label="对象"><a href="baseline.json">桌面分发</a></td><td data-label="当次结果">v0.26.0 标签 <code>66c22f7</code>，其后四个文件变更仅文档及证据。当前本地 DMG、ZIP 和两份 blockmap 字节数与 SHA-256 对上归档</td><td data-label="适用范围">12 月 11 日<a href="../../2026-12-11/desktop-0.26.0.json">只读挂载</a>与<a href="../../2026-12-11/live-generation/publication.json">公开下载</a>属历史实测。本次未重新挂载或联网下载</td></tr>
+</tbody>
+</table></div>
+<h3>性能与工程维护</h3>
+<p>同一生产预览，1460×960，Chrome 后台运行。<a href="bench.json">两组压力数据</a>分别记录平铺树及复杂嵌套稿。平铺的每个量级只跑一次。复杂稿每轮先聚焦实例，再做 6 次、每次 12 步拖动，因此 P95 在 6 个样本中等于最大值。手势总耗时、帧间隔和用户输入延迟是三个指标。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>内容</th>
+<th style="text-align: right;">导入</th>
+<th>操作</th>
+<th>观察</th>
+</tr>
+</thead>
+<tbody>
+<tr data-tag=""><td data-label="内容">平铺 100 / 1,000 / 10,000 层</td><td data-label="导入">76 / 82 / 500 ms</td><td data-label="操作">5 步拖动 143 / 127 / 261 ms</td><td data-label="观察">万层挂载树行 38，选取 82 ms，下载原稿 91 ms，React ZIP 223 ms</td></tr>
+<tr data-tag=""><td data-label="内容">野径图志 259 层、4 板</td><td data-label="导入">237 ms</td><td data-label="操作">拖动 P50 / P95 为 242 / 257 ms</td><td data-label="观察">帧间隔 P95 17 ms，85 个样本</td></tr>
+<tr data-tag=""><td data-label="内容">野径图志 8,288 层、128 板</td><td data-label="导入">1,071 ms</td><td data-label="操作">拖动 P50 / P95 为 241 / 242 ms</td><td data-label="观察">初始 DOM 128，84 个帧间隔 P95 17 ms，无超过 25 ms 的样本</td></tr>
+</tbody>
+</table></div>
+<p>万层树与聚焦拖动有实际基线。仍需补全景跨缩略阈值、单个超大画板内文字输入和选取、位图长会话、缩放回跳与内存峰值。不能推导整场景 60 fps 或与其他工具的性能高低。</p>
+<p><a href="baseline.json">源码清点</a>中 src、server、electron 合计 366 个跟踪文件，约 18.27 万行，含样式、图标和数据。App.tsx 4,268 行，Inspector.tsx 3,770 行，Canvas.tsx 3,414 行，useAgentSession.ts 3,408 行。App 构建块 876.93 kB，gzip 299.85 kB，触发体积警告。建议先统一文档写入、样式解释与生成完成判定，按调用链提取小模块。先测冷启动到可编辑耗时和按需装载成本，再决定拆包和渲染重构。</p>
+<h3>原稿与 AI 的质量边界</h3>
+<ul>
+<li><strong>迁移。</strong> <a href="../../../../src/infrastructure/design-import/figma-layer.ts">Figma 读取器</a>仍把原型交互列为未迁移提示，<a href="../../../../src/infrastructure/design-import/sketch.ts">Sketch</a>支持可识别的画板点击跳转和返回。复杂字体、外部引用与玻璃材质按报告复核。HTML 转层依赖零脚本布局测量，响应式识别受<a href="../../../../src/editor/html-draft-layout.ts">规则范围</a>限制，不能用带清单的回写结果担保任意网页还原。</li>
+<li><strong>复用。</strong> 本版重新统计 Forma Mobile、Material Design 3、Ant Design 5、shadcn/ui 分别为 44/290/4、18/136/2、20/156/2、16/104/2，依次是组件类、变体、整页模板。合计 <strong>98 类、686 个变体、10 套模板</strong>。基础体系 3 集合、40 变量、8 样式。<a href="probe-editor.json">计数</a>不证明所有组合视觉合格。</li>
+<li><strong>真稿。</strong> <a href="../../2026-12-11/teahouse-reopen/teahouse.forma">茶室原稿</a>与<a href="../../2026-12-11/agent-delivery/teahouse/teahouse-react.zip">独立 React 工程</a>来自 0.25.0 真模型任务。本次重开并改名，127 层仅首页名称改变，四步往返成功。4 个主按钮同为 345×54、同底色，稿内 0 实例、0 直接变量或样式绑定，有 1 个旧式 Token。原题未要求组件化，不能判作模型违约。建议加入“指定库并全局换品牌色”的二轮任务。</li>
+<li><strong>速度。</strong> 12 月 11 日<a href="../../2026-12-11/live-generation/REPORT.md">真实 Codex 两次记录</a>首段文字约 4.9 / 5.2 秒，首次可编辑内容 32.1 / 34.1 秒。内置提供者支持参数分段时可有临时预览，托管 CLI 仍按调用产生图层。受控回放的双页峰值 2 只能证明发生并发，不能证明更快或更省钱。<a href="../../2026-12-11/design-craft/REPORT.md">同题视觉比较</a>每组一次且为静态 HTML，不能代替原生作品盲评。</li>
+</ul>
+</section>
+<section id="plan"><h2><small>06</small>六周优化计划</h2>
+<p>推荐先交付一个<strong>可靠性修订版</strong>，再交付一项能减少第二轮改版返工的完整工作流。版本号按实际变更评估。下表是以编辑器和工程/Agent 两路并行、共用验收为假设的排期，非发布日期。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>时间建议</th>
+<th>主要成果</th>
+<th>合入前应看到的结果</th>
+</tr>
+</thead>
+<tbody>
+<tr data-tag=""><td data-label="时间建议">第 1–2 天</td><td data-label="主要成果">修通默认验收，冻结反例</td><td data-label="合入前应看到的结果">新目录生成、消费同一套 ZIP。四组 P0 在旧版稳定暴露，正例可用</td></tr>
+<tr data-tag=""><td data-label="时间建议">第 1–2 周</td><td data-label="主要成果">防误改与无提示回写失真</td><td data-label="合入前应看到的结果">A01–04 的禁止写入为 0 次，允许操作一次撤销，重开、重复回写和独立运行全通过。A05 无产物不得完成</td></tr>
+<tr data-tag=""><td data-label="时间建议">第 3–4 周</td><td data-label="主要成果">跨页主题、Token、按钮、片段与工程交付统一</td><td data-label="合入前应看到的结果">同一混合稿在五档宽度、明暗与三种入口表现一致。已声明交付的工程都能独立运行，未覆盖项明确提示</td></tr>
+<tr data-tag=""><td data-label="时间建议">第 5–6 周</td><td data-label="主要成果">验证 AI 复用和二次改版价值</td><td data-label="合入前应看到的结果">同题串行/并行、独立盲评、手改保护和设计开发结对数据齐全，再决定是否扩大并发及团队投入</td></tr>
+</tbody>
+</table></div>
+<p><strong>建议首个试点任务</strong>　用一个有品牌库的订单系统，设计桌面订单列表、移动详情、确认浮层、失败重试和空态。设计师改价格和按钮，AI 只改弹窗。开发接入一次模拟错误，再调整行高和路由。设计师回写后切深色、改主件、重开、更新已有工程。最终从不同入口完成相同路径，检查人工改动、业务文件和组件引用。完成后请参与的设计师和开发分别判断是否愿意继续使用，并记录原因。</p>
+<p>主指标建议采用 <strong>二次改版无需重建的任务比例</strong>。分母为事先登记并已开始的全部任务，含失败、超时与放弃。分子需同时满足手改保留、无需重绘或重写业务入口、重开、安装、构建和指定路径通过。同步记录每次人工修正分钟数与错改字段数。首批保留原始计数，不将少量试点外推成市场结论。</p>
+<p><a href="../../../initiatives/2026-12-12-delivery-reliability/PRD.md">需求与范围</a> · <a href="#engineering">模块和接口建议</a> · <a href="#tasks">任务、负责人角色与门槛</a> · <a href="#replay">证据与复验命令</a></p></section>
+<section id="tasks"><h2><small>07</small>实施任务与试验</h2>
+<p>最近更新日期 2026-12-12 · 状态 <strong>草案，盘点已完成</strong> · 关联源码 <a href="../../../../src/editor">编辑器</a>、<a href="../../../../src/compiler">编译器</a>、<a href="../../../../src/agent/harness">代理</a>、<a href="../../../../src/infrastructure/project-writeback.ts">回写</a>、<a href="../../../../scripts/release/pipeline.ts">发布流水线</a></p>
+<p><a href="#summary">盘点报告与问题编号</a> · <a href="#engineering">工程建议</a> · <a href="#replay">验收复跑</a></p>
+<h3>本次交付</h3>
+<ul>
+<li>[x] 核实 0.26.0 源码、归档和已确认的六个验收案例。区分当前实测、历史证据、未测事项和后续范围。</li>
+<li>[x] 分路只读核查编辑与组件、智能改稿、导入与工程。各路只写临时探针，主审统一复测归档。</li>
+<li>[x] 两轮单测各 1,850 通过、0 失败、2 跳过。默认浏览器 68/68。补生成缺件后默认工程 41/41。单独验跨库 ZIP。两份原稿 20 板往返和严格阈值通过。</li>
+<li>[x] 另增只读、多选、回写、跨页、完成判断、交付片段等反例，提出 14 组任务。所有产品修复仍待实施。</li>
+</ul>
+<h3>建议执行顺序</h3>
+<p>假设两条开发线并行、共享测试支持。以下为相对时间窗口，开始日期和人员未确认。每次合入前回到原入口，证据包括版本、环境、步骤、结果、分母、失败与未覆盖项。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>阶段</th>
+<th>建议负责人和独占范围</th>
+<th>前置与工作</th>
+<th>验收条件</th>
+</tr>
+</thead>
+<tbody>
+<tr data-tag=""><td data-label="阶段">0 · 第 1–2 天</td><td data-label="建议负责人和独占范围">测试维护者，scripts 及 tests 的场景清单</td><td data-label="前置与工作">A12–13，补齐默认清单与原生容器解包，固定 P0 正反例</td><td data-label="验收条件">全新目录完整跑两遍。当前两份差集均归零，共 42 个独立工程，历史格式能读。新增反例在旧版本能稳定复现</td></tr>
+<tr data-tag=""><td data-label="阶段">1A · 第 1 周</td><td data-label="建议负责人和独占范围">编辑器，App、useEditor、useDocument、useAgentSession</td><td data-label="前置与工作">A01–02，先约定授权字段，开发模式限定写入，多选和图钉冻结范围</td><td data-label="验收条件">未授权输入不改任何节点、全局变量、文件修订及历史，手改前后值可核验。单选、多选、图钉、切页、停止、撤销各有正反例</td></tr>
+<tr data-tag=""><td data-label="阶段">1B · 第 1–2 周</td><td data-label="建议负责人和独占范围">工程交付，project-writeback、project-writeback-style、runtime、react</td><td data-label="前置与工作">A03–04，顺序实施样式与交互合并，补有分歧的页面副本</td><td data-label="验收条件">渐变、倍数/px 行高、起点与滚动逐组验证。仅修改目标字段，无法表达时逐项提示，重复回写为 0 项，保留业务文件摘要</td></tr>
+<tr data-tag=""><td data-label="阶段">1C · 第 2 周</td><td data-label="建议负责人和独占范围">代理，server/agent-http、harness、agent-turn-history</td><td data-label="前置与工作">A02 服务和工具校验与 1A 共用约定。A05 完工误判、A11 差异摘要。1A 与 1C 分时复用第一条线</td><td data-label="验收条件">空格、六、十二、跨句、询问、重命名六类边界，缺页、断线和错误文案不得完成。超过 600 层和 20 项差异也保护手改</td></tr>
+<tr data-tag=""><td data-label="阶段">2A · 第 3–4 周</td><td data-label="建议负责人和独占范围">设计系统，AssetsPanel、sizing、dev-inspect、design-tokens、svg-export</td><td data-label="前置与工作">A08–10，在 1B 合入后处理单位、转义、内距和唯一变量名</td><td data-label="验收条件">茶室 4 按钮及不对称内距、长文字与变体通过。CSS 实测尺寸正确，TSX 特殊字符编译通过，明暗无意外解绑或名称覆盖</td></tr>
+<tr data-tag=""><td data-label="阶段">2B · 第 3–4 周</td><td data-label="建议负责人和独占范围">交付，prototype、runtime、file-project、server/runtime-capabilities、A2A</td><td data-label="前置与工作">A06–07，先统一跨页解析，再澄清片段和完整工程出口</td><td data-label="验收条件">两个分区、多入口、深浅主题和返回路径一致。标为工程的输出 0 缺失依赖，空目录构建运行，未就绪时明确提示</td></tr>
+<tr data-tag=""><td data-label="阶段">2C · 贯穿第 1–4 周</td><td data-label="建议负责人和独占范围">集成人，docs、回归结果和发布判断</td><td data-label="前置与工作">A14，按当前版本重跑 12 个 Mac 未核对条目，记录实际差异；清点未跟踪历史材料</td><td data-label="验收条件">每个结论能定位到版本、证据及样本。保留旧版记录。运行 release:assess，按级别执行既有打包、实机与公开交付规则</td></tr>
+<tr data-tag=""><td data-label="阶段">3 · 第 5–6 周</td><td data-label="建议负责人和独占范围">设计师、React 开发和测试共同验收</td><td data-label="前置与工作">完成下方三项试验。依赖 P0 关闭与混合稿可重复运行</td><td data-label="验收条件">交付试用数据、失败原稿与下一步决定。未达门槛保持双页可选，不默认扩大</td></tr>
+</tbody>
+</table></div>
+<h3>后续开发清单</h3>
+<ul>
+<li>[ ] 0　固定场景清单、原稿和反例，保留旧版的预期失败。</li>
+<li>[ ] 1A　阻止检查模式误写，统一局改授权与撤销。</li>
+<li>[ ] 1B　保留倍数、填充语义与复合原型规则。</li>
+<li>[ ] 1C　核对计划和实际结果，保留手动修改。</li>
+<li>[ ] 2A　让 Dev Mode、变量与导出工程使用一致的值。</li>
+<li>[ ] 2B　恢复分区继承，区分外部片段和完整工程。</li>
+<li>[ ] 2C　更新验收台账、脚本、发布门槛与复测入口。</li>
+<li>[ ] 3　验证复用、效率与团队需求，决定下一期投入。</li>
+</ul>
+<h3>三项试验和决策规则</h3>
+<ol>
+<li><strong>混合业务稿。</strong> 两个设计主题 × 375/390/768/1024/1440 五档容器 × 直达/跨页/返回三个入口，共 30 个测试格。每格检查布局、文字、Token、覆盖和声明交互；固定字体、版本和 DPR，主要边界差 ≤1 CSS px、可测行数一致、无静默缺项。两套旧样例继续按 &gt;16 的超差像素 0 个复测。补 iOS Safari 和 Android Chrome 真机，区分触摸仿真、浏览器自动化和实机。</li>
+<li><strong>AI 交付。</strong> 沿用既有课题至少 5 对同题串行和双页对照，覆盖电商、后台、表单、内容和异常态，固定同模型、预算、素材和目标库，交替先后。记录每题耗时、请求、用量、首个可编辑层、首次完整可点通流程和人工返工。至少 3 名独立评审打乱顺序，分别评层级、可读性、品牌一致、素材语义与可编辑性。建议只有零越界、零假完工、最终任务成功数不下降、至少 4/5 对更快且总成本增幅不超过 10% 时，再扩大样本。5 对不能证明普遍优势。</li>
+<li><strong>结对改版。</strong> 建议 3 组设计与开发搭档，每组完成 2 道不同需求，共 6 个二轮任务。与各自现有流程同题对照并交换顺序。记录成功数、人工改动分钟、冲突、设计系统复用、业务代码差异及是否愿意再次使用。任何静默误改均优先回归。建议至少 5/6 不用重建且 3 组中至少 2 组愿意继续，再扩试。样本不支持定价结论。</li>
+</ol>
+<h3>决策日志</h3>
+<p>2026-12-12　采用已确认的 M1–M5 工作流作为主线。0.26.0 的主路径和反例同时保留。测试绿灯未覆盖新增错误输入，优先收紧写入边界与回写结果。未授权开工的六周方案仍为草案，未创建外部任务、发版或改动用户历史原件。</p></section>
+<section id="engineering"><h2><small>08</small>工程改动建议</h2>
+<p>最近更新日期 2026-12-12 · 状态 <strong>草案</strong> · 关联源码 <a href="../../../../src/domain">领域</a>、<a href="../../../../src/application">应用</a>、<a href="../../../../src/compiler">编译</a>、<a href="../../../../src/infrastructure">持久化</a>、<a href="../../../../src/agent/harness">Agent</a></p>
+<p>沿用原生文档、稳定 ID、文档事务、现有 ZIP 与回写协议。版本 0.26.0 在独立临时副本、回环地址、临时配置、独立浏览器存储中验证。使用离线数据和可控模型回放，不修改个人设计文件、凭据或线上服务。回归与负例各自计数。</p>
+<h3>一、同一份稿的写入边界</h3>
+<p>以下是建议改法，尚未写入运行时代码。问题编号和对照数据见<a href="#summary">主报告</a>。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>对应问题</th>
+<th>建议改动与接口边界</th>
+<th>失败时的行为</th>
+</tr>
+</thead>
+<tbody>
+<tr data-tag=""><td data-label="对应问题">A01 检查中误改</td><td data-label="建议改动与接口边界">在 App 统一提供当前编辑模式。在 useEditor、菜单、拖放、剪贴板、资源插入、快捷键与文档提交入口共用写入判定。开发交付状态和标注作为显式允许的元数据命令，选取、测量、复制、导出照常</td><td data-label="失败时的行为">拦截编辑命令和会改稿的撤销/重做。原稿修订、历史长度、保存内容保持不变。输入框内编辑标注仍可退格。运行中 AI 写稿与模式切换必须有明确提示</td></tr>
+<tr data-tag=""><td data-label="对应问题">A02 局部任务越界</td><td data-label="建议改动与接口边界">提交时冻结文件 ID、页面、基准修订和原始目标 ID 列表。selectionCount 仅作显示，经过校验的 selectionIds 与图钉目标才可授权。多目标取允许子树并集，保护实例内部和锁定节点。图钉与选区冲突时请设计师明确范围。旧单选仍兼容</td><td data-label="失败时的行为">目标为空但计数为正、切稿、过期或点名对象不存在时停止。重挂检查源和目的父层，跨页、全局变量、主件传播、不可见副作用也要查。对每批操作先做影子事务，对比前后实际改动，整批拒绝越界，禁止先写合法部分。合法整轮只占一个撤销点</td></tr>
+<tr data-tag=""><td data-label="对应问题">A11 人工差异</td><td data-label="建议改动与接口边界">沿用事务结果记录稳定 ID、字段和修订。上下文摘要可限量，但不能充当授权。已改字段再写时给出冲突，设计师显式同意后再写</td><td data-label="失败时的行为">没有可靠基准时保留现有文档，收窄为可审阅提案。设计快照、预览态和正式历史分开</td></tr>
+</tbody>
+</table></div>
+<p>推荐回归集合包含鼠标与键盘、菜单与快捷键、单选与多选、图钉与框选、混合锁定与主件传播、正常与中断、异步迟到结果、切文件和刷新。每个反例均配允许修改的正例。用导出文件比对节点、Token、父子关系、顺序、实例覆盖，另查修订、历史与保存状态。</p>
+<h3>二、回写、跨页和三个交付出口</h3>
+<ul>
+<li><strong>A03–04</strong>　从原始清单重建生成基线，对比开发源码与当前设计稿。按字段区分未提供、显式删除、值已改变。保留倍数行高语义，若当前 schema 只表达 px，则先提示无法无损映射或经明示转换并披露字号变化限制。纯色替换渐变时识别旧 paints、gradient、绑定和混合。无法唯一解释时列出具体节点及原因。带动作的规则只合并变化的目标，保留 flow、scroll、条件、其他动作和顺序。若同一 ID 在多个页面副本给出矛盾修改，阻断冲突。</li>
+<li><strong>A06</strong>　在跨页收集阶段先按同一解析逻辑得到祖先分区的有效模式，再提升根节点。校验主题、隐藏、偏移和玻璃背景，后面三项是扩展测试维度。本次只复现了主题。保留原文档 ID 与父子关系，防止环形依赖重复收录。按画板和上下文核算重复字节后再决定是否拆分共享模块。</li>
+<li><strong>A07</strong>　区分源码片段和独立工程。保持 MCP 既有响应兼容，片段返回依赖、适用宿主和限制。独立工程复用与界面相同的文件清单、运行时、入口、样式、资源和业务契约。无可构建产物时 A2A 不得宣称已交付工程。Code Connect 映射须与真实 import、属性适配及构建测试分别记账。</li>
+<li><strong>A08–10</strong>　Dev Mode 和工程共享变量名分配、类型单位、四边 inset 默认值与渲染值。React 示例用安全字符串表达式写正文，测试特殊字符、引号、花括号和换行。变量名需同时检测自动名与自定义名冲突，原 ID 保持稳定。色卡分出“绑定变量”和“仅应用色值”，保留原直接着色能力，已有绑定时明确结果。默认行为在产品决策后固化。</li>
+</ul>
+<p>每个输出都要独立验证。先检查源码，再在干净目录安装、严格构建，最后检查运行时 computed style、几何、文本行、交互焦点和像素。附稿、审阅条数、通过类型检查都不能代替最终外观。用“未改 ZIP / 仅改一个字段 / 两端冲突 / 第二次相同回写 / 撤销再重开”五组分别比较。</p>
+<h3>三、生成任务的完成判定</h3>
+<p><strong>A05</strong>　页面需求已确认时以结构化计划为准。自由输入先归一化空白、数字和中英文计数，独立区分咨询、只改现有层、创建、导出。页数不确定时显式澄清，明确创建任务无产物不得返回完成。逐页验证独立目标、可见内容、连线、触发方式、实际按钮文字以及到达后的页面。图标按钮核对显式可访问名称。图层名不应掩盖按钮文字错误。</p>
+<p>结果分别显示创建进度、必要交互、程序检查、独立视觉复核、文件生成及独立工程验收。跳过、未运行、失败和通过分别计数。停止后保持已写内容，以显式续做控制后续请求。串行与双页使用同一题、模型、版本、素材、预算和变体，记录首段文字、首批可编辑层、首条可点通路径、最终耗时、重试、总用量及人工返工。</p>
+<h3>四、回归和工程维护</h3>
+<p><strong>A12–14</strong>　用一份用例清单声明场景、输出文件、使用它的工程验收、前置条件和是否需要真模型。测试按运行 ID 建空目录，要求生产者与消费者集合相符、当前产物摘要匹配、缺件列明补跑入口。导入测试统一调用原生解包器，覆盖旧 JSON、分块格式及 ZIP。保留历史门槛并依据代码影响追加单项检查，正式版本分级仍按现行发布规范。</p>
+<p>先从误改、回写和状态判断提取可独立测试的逻辑，保持类型和 Zod 输入约束。只有同机数据显示等待或内存瓶颈，才安排更换渲染或缓存策略。旧文件回读加入每个变更的验收，不借审计改变 schema。</p>
+<h3>五、数据与执行约束</h3>
+<p>使用临时工作区、合成图层和明确可再分发的原稿。多轮测试不连接真实账号或把设计稿发送给外部服务，真模型评测需另行确定模型与预算。保留现有本地凭据隔离、回环访问、请求目标校验、无脚本 HTML 预览与资源限制。仅安装和运行本轮由本项目生成、已知来源的测试工程，禁止自动执行用户上传 ZIP 的源码。遇到陌生输入、未支持语义或恢复失败，给出原因和可保留的副本。设计师可继续离线手改、另存和导出。</p></section>
+<section id="replay"><h2><small>09</small>证据与复跑步骤</h2>
+<p>最近更新日期 2026-12-12 · 状态 <strong>本轮取证已完成</strong> · 关联源码 <a href="../../../../scripts/run-browser-checks.mjs">默认用例</a>、<a href="../../../../scripts/verify-exports.mjs">工程验证</a>、<a href="../../../../src/compiler/">编译器</a>、<a href="../../../../src/agent/harness/">Agent</a></p>
+<p><a href="#summary">回到报告</a> · <a href="baseline.json">运行环境、单测及包摘要</a> · <a href="browser.json">默认浏览器</a> · <a href="extra.json">补充场景</a> · <a href="exports.json">工程列表</a> · <a href="bench.json">压力数据</a> · <a href="ui.json">运行样式</a> · <a href="roundtrip.json">往返结果</a> · <a href="parity.json">逐板对比</a></p>
+<h3>环境和范围</h3>
+<p>源码为 main 的 <code>07c769e8905e0e2d9dbf5c3eb3805ecd432f7270</code>。与 v0.26.0 运行时一致，只有文档和归档差异。Node、格式与架构测试在工作区，生产构建与 UI 使用从 HEAD 导出的新目录，链接既有 node_modules，独立模型配置与测试库目录，回环地址临时预览。npm 离线安装使用本机已有缓存。UI 内置浏览器实操为 1280×720。项目脚本使用 Chrome 158.0.8127.108，默认 1460×960，场景可自设尺寸。</p>
+<p>先在包含本次证据的仓库根执行。以下为复跑步骤，所有新增探针使用已知的本机样例和本地回放。只在临时测试目录运行浏览器流程，避免与工作中的服务、配置、旧 ZIP 混用。复验历史结果用这个提交和本目录里的脚本，若改用新版本保留新输出、不要覆盖历史证据。</p>
+<pre><code class="language-sh">npm test
+npm run format:check
+npm run lint:arch
+ev=docs/evidence/2026-12-12/project-audit
+scratch=$(mktemp -d)
+mkdir &quot;$scratch/run&quot;
+git archive 07c769e | tar -xf - -C &quot;$scratch/run&quot;
+ln -s &quot;$PWD/node_modules&quot; &quot;$scratch/run/node_modules&quot;
+cp &quot;$ev&quot;/probe-*.mjs &quot;$scratch/run/&quot;
+cp &quot;$ev&quot;/check-*.browser.js &quot;$scratch/run/scripts/&quot;
+cd &quot;$scratch/run&quot;
+npm run build
+export FORMA_AGENT_CONFIG_DIR=&quot;$scratch/qa-agent&quot;
+export FORMA_LIBRARY_DIRECTORY=&quot;$scratch/qa-library&quot;
+export FORMA_URL=http://127.0.0.1:45126/
+export AGENT_PORT=45138
+./node_modules/.bin/vite preview --host 127.0.0.1 --port 45126 --strictPort &gt; ../preview.log 2&gt;&amp;1 &amp;
+preview_pid=$!
+</code></pre>
+<p>等 preview.log 显示预览已就绪。若另有独立代理服务监听 AGENT_PORT，先换成未使用端口。下一段沿用同一终端。生成与验证的结果分开保存。</p>
+<pre><code class="language-sh">npm run test:browser &gt; ../browser.log 2&gt;&amp;1
+npm_config_offline=true npm run test:exports &gt; ../exports-first.log 2&gt;&amp;1
+# 0.26.0 的第二条命令遇 ENOENT，缺少 agent-wave-ab-check.zip
+npm run test:browser -- layer-tree complex
+npm run test:browser -- agent-wave-ab
+npm_config_offline=true npm run test:exports
+FORMA_DELIVERY_DOCUMENT=docs/evidence/2026-12-11/teahouse-reopen/teahouse.forma npm run test:browser -- dev-readonly delivery-reopen section-preview
+node scripts/check-project-writeback.mjs
+FORMA_WRITEBACK_DIR=output/playwright/project-writeback FORMA_PIXEL_LIMIT=0 node scripts/check-render-parity.mjs
+node probe-ui.mjs
+node probe-ui.mjs libraries
+# 历史脚本在导入前即用 JSON.parse 读取 ZIP，预期失败
+FORMA_URL='http://127.0.0.1:45126/?editor=1' npm_config_offline=true node scripts/check-design-import.mjs paint
+kill &quot;$preview_pid&quot;
+</code></pre>
+<p>多选反例另起新配置。该场景在原生测试服务器上创建一个仅指向本机的假网关，测试后移除它。不得指向个人工作台。</p>
+<pre><code class="language-sh">export FORMA_AGENT_CONFIG_DIR=&quot;$scratch/qa-scope&quot;
+export FORMA_LIBRARY_DIRECTORY=&quot;$scratch/qa-scope-library&quot;
+export FORMA_URL=http://127.0.0.1:45137/
+./node_modules/.bin/vite preview --host 127.0.0.1 --port 45137 --strictPort &gt; ../scope-preview.log 2&gt;&amp;1 &amp;
+scope_pid=$!
+# 等 scope-preview.log 显示服务已就绪再执行
+npm run test:browser -- audit-scope
+kill &quot;$scope_pid&quot;
+</code></pre>
+<p>旧格式导入检查的失败位置为 <code>scripts/check-design-import.mjs:96</code>，报 <code>Unexpected token 'P', "PK…" is not valid JSON</code>。新探针按 <code>document.json</code> 解包小文件，覆盖两层共享样式，不替代整个原生导入专项。常规回归默认 41 个工程与另测的 assets-libraries 分开。执行业务项目仍需要开发者接入实际服务。</p>
+<h3>反例与对照</h3>
+<p>在上述临时副本中运行下列命令。只在本机内存产生改动，向标准输出写 JSON。脚本用作观察器，进程正常退出只表示取证完成。修复后需要用表中预期值增加断言。</p>
+<pre><code class="language-sh">for name in agent agent-export editor flow linked-theme samples snippets writeback; do
+  node --import tsx &quot;probe-$name.mjs&quot; &gt; &quot;../$name.json&quot;
+done
+</code></pre>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>脚本与结果</th>
+<th>复现条件</th>
+<th>安全或正确的预期</th>
+</tr>
+</thead>
+<tbody>
+<tr data-tag=""><td data-label="脚本与结果"><a href="check-dev-readonly.browser.js">开发检查</a> · <a href="extra.json">记录</a></td><td data-label="复现条件">空白稿建立矩形，⇧D、右箭头、退格，检查坐标、层数与撤销</td><td data-label="安全或正确的预期">移动和删除均不生效</td></tr>
+<tr data-tag=""><td data-label="脚本与结果"><a href="check-audit-scope.browser.js">局改</a> · <a href="extra.json">记录</a></td><td data-label="复现条件">先配置假模型，再搜索“导航 ·”，多选两个节点。脚本在发起前校验选中 ID，核对请求 selectionCount 和下载副本。错误工具调用尝试改品牌名</td><td data-label="安全或正确的预期">其他图层、历史与修订不变。第一次在选中后关闭配置弹窗，Escape 把选区退到单个父层，写入被拒，未计为多选结论</td></tr>
+<tr data-tag=""><td data-label="脚本与结果"><a href="probe-ui.mjs">界面反例</a> · <a href="ui.json">记录</a></td><td data-label="复现条件">四处改动仅写 Aura 的 Page1.nodes.json，原稿审阅后保存、重开再导出。对比两个新目录安装构建的页面。另有 .fig 及跨库 ZIP</td><td data-label="安全或正确的预期">两处红色与 24px、22px 行高逐个相等。Figma 共享色可见，跨库三个入口可装载</td></tr>
+<tr data-tag=""><td data-label="脚本与结果"><a href="probe-agent.mjs">AI</a> · <a href="probe-agent.json">记录</a></td><td data-label="复现条件">固定模型响应，真实工具、历史、计划和程序质检。比较选区、摘要、页数及可见文字。咨询句为负对照</td><td data-label="安全或正确的预期">越界不能产生正式写入，交付要求缺失不能返回完成</td></tr>
+<tr data-tag=""><td data-label="脚本与结果"><a href="probe-agent-export.mjs">外部工程</a> · <a href="probe-agent-export.json">记录</a></td><td data-label="复现条件">对三个默认外部源码结果及归档 UI 工程做 TypeScript 相对引用解析</td><td data-label="安全或正确的预期">宣称独立工程的产物没有缺失的本地引用。解析不等同于构建</td></tr>
+<tr data-tag=""><td data-label="脚本与结果"><a href="probe-writeback.mjs">样式</a> · <a href="probe-flow.mjs">原型</a></td><td data-label="复现条件">当前生成器、ZIP、审阅、再编译。无 link/style 的 HTML 使用空模板替代浏览器 DOM。分别保留<a href="probe-writeback.json">样式</a>和<a href="probe-flow.json">原型</a>数据</td><td data-label="安全或正确的预期">只改指定字段，未修改的 ZIP 保持不变。样式另经完整 UI 验证</td></tr>
+<tr data-tag=""><td data-label="脚本与结果"><a href="probe-linked-theme.mjs">主题</a> · <a href="probe-linked-theme.json">记录</a></td><td data-label="复现条件">Aura 副本只加浅色分区，对比本页及外页的预览模型与输出数据</td><td data-label="安全或正确的预期">同一画板两入口解析到相同颜色</td></tr>
+<tr data-tag=""><td data-label="脚本与结果"><a href="probe-editor.mjs">组件</a> · <a href="probe-samples.mjs">样稿</a> · <a href="probe-snippets.mjs">片段</a></td><td data-label="复现条件">固定文字测量、真实样稿统计与 esbuild 转译。结果见<a href="probe-editor.json">内距与绑定</a>、<a href="probe-samples.json">三稿计数</a>、<a href="probe-snippets.json">TSX 与重名</a></td><td data-label="安全或正确的预期">片段可编译，React 与检查数值一致，变量名唯一。样稿数量用于划定覆盖范围</td></tr>
+</tbody>
+</table></div>
+<h3>数据解释</h3>
+<ul>
+<li>浏览器 JSON 从逐行成功结果按 check 名归集，工程列表仅计实际打印独立安装、构建与运行通过的样例。额外检查通过与复现问题分别解释。</li>
+<li><a href="roundtrip.json">原始往返数据</a>保留底层 ID、挂载结构和变量绑定变化。Aura 直接绑定节点 145→144 出现在本例将文字变量改成明确纯色之后，不宜声称所有绑定数量恒定。</li>
+<li>第一次运行 UI 比较器时，第二个独立工程没有 tsc。明确使用 <code>--include=dev</code> 安装开发依赖后，两份工程和导入工程均独立构建成功，结果以完成后的实际浏览器样式为准。单测首次外层命令返回值受 shell 变量影响，另直接重跑 npm test 退出 0，两轮统计一致。</li>
+<li>报告没有归档个人配置、账号、原始网关请求、外部凭据或 5 GB 历史输出。原有样稿只读，本次测试写入临时副本。</li>
+</ul></section>
+<footer><a href="#top">回到顶部 ↑</a>Forma 0.26.0　·　2026 年 12 月 12 日</footer></main></div>
+<script>
+document.querySelectorAll('.filters').forEach(g=>{
+  const rows=[...g.nextElementSibling.querySelectorAll('tbody tr')];
+  g.querySelectorAll('button').forEach(btn=>btn.addEventListener('click',()=>{
+    g.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b===btn)));
+    const v=btn.dataset.value;
+    rows.forEach(r=>r.hidden=v!=='全部' && v!==r.dataset.tag);
+    g.querySelector('output').textContent='显示 '+rows.filter(r=>!r.hidden).length+' 项';
+  }));
+});
+const sections=[...document.querySelectorAll('section')],links=[...document.querySelectorAll('nav a')];
+function active(){
+ const selected=sections.filter(s=>s.getBoundingClientRect().top<innerHeight*.32).pop() || sections[0];
+ links.forEach(a=>a.setAttribute('aria-current',String(a.hash==='#'+selected.id)));
+}
+addEventListener('scroll',active,{passive:true});active();
+</script></body></html>

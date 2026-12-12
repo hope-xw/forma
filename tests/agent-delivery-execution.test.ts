@@ -408,6 +408,16 @@ test("confirmed scope seeds required page IDs, a prose-only generation cannot fi
   const empty = await runHarnessDesignChat(ctx, options);
   assert.notEqual(empty.stoppedReason, "completed");
   assert.match(empty.reply, /尚无本次设计/);
+  for (const prompt of [
+    "请画 4 页购买流程",
+    "做六页购买流程",
+    "设计十二页购买流程",
+    "设计一套移动电商界面。一共 4 页。",
+  ]) {
+    const result = await runHarnessDesignChat({ ...ctx, prompt }, options);
+    assert.notEqual(result.stoppedReason, "completed", prompt);
+    assert.match(result.reply, /尚无本次设计/);
+  }
   const advice = await runHarnessDesignChat(
     { ...ctx, prompt: "如何设计四页购买流程？" },
     options,

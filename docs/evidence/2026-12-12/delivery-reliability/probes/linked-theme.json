@@ -1,0 +1,102 @@
+{
+  "version": "0.27.0",
+  "node": "v25.8.0",
+  "scope": "Node preview model + React compiler only. No UI rendering.",
+  "board": "mkt-desktop",
+  "control": {
+    "defaultTokens": {
+      "--aura-bg-canvas": "#0b0d14",
+      "--aura-text-primary": "#f5f7ff"
+    },
+    "views": [
+      {
+        "entry": "marketing",
+        "action": {
+          "actions": [
+            {
+              "kind": "navigate",
+              "target": "mkt-desktop"
+            }
+          ]
+        },
+        "previewScopedTokens": {
+          "--aura-bg-canvas": null,
+          "--aura-text-primary": null
+        },
+        "reactScopedTokens": {
+          "--aura-bg-canvas": null,
+          "--aura-text-primary": null
+        },
+        "resolvedBackground": "#0b0d14"
+      },
+      {
+        "entry": "workspace",
+        "action": {
+          "actions": [
+            {
+              "kind": "navigate",
+              "target": "mkt-desktop"
+            }
+          ]
+        },
+        "previewScopedTokens": {
+          "--aura-bg-canvas": null,
+          "--aura-text-primary": null
+        },
+        "reactScopedTokens": {
+          "--aura-bg-canvas": null,
+          "--aura-text-primary": null
+        },
+        "resolvedBackground": "#0b0d14"
+      }
+    ]
+  },
+  "withLightSection": {
+    "defaultTokens": {
+      "--aura-bg-canvas": "#0b0d14",
+      "--aura-text-primary": "#f5f7ff"
+    },
+    "views": [
+      {
+        "entry": "marketing",
+        "action": {
+          "actions": [
+            {
+              "kind": "navigate",
+              "target": "mkt-desktop"
+            }
+          ]
+        },
+        "previewScopedTokens": {
+          "--aura-bg-canvas": "#f7f8fc",
+          "--aura-text-primary": "#111629"
+        },
+        "reactScopedTokens": {
+          "--aura-bg-canvas": "#f7f8fc",
+          "--aura-text-primary": "#111629"
+        },
+        "resolvedBackground": "#f7f8fc"
+      },
+      {
+        "entry": "workspace",
+        "action": {
+          "actions": [
+            {
+              "kind": "navigate",
+              "target": "mkt-desktop"
+            }
+          ]
+        },
+        "previewScopedTokens": {
+          "--aura-bg-canvas": "#f7f8fc",
+          "--aura-text-primary": "#111629"
+        },
+        "reactScopedTokens": {
+          "--aura-bg-canvas": "#f7f8fc",
+          "--aura-text-primary": "#111629"
+        },
+        "resolvedBackground": "#f7f8fc"
+      }
+    ]
+  }
+}

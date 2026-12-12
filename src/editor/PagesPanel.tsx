@@ -147,13 +147,14 @@ export const PagesPanel = memo(
               data-tip="载入移动设计样例"
               data-tip-desc="打开包含 iPad、iPhone 与野径图志的 4 页综合样例（可撤销）"
               data-tip-side="bottom"
-              disabled={loading}
+              disabled={editor.devMode || loading}
               onClick={openExamples}
             >
               <PanelsTopLeft size={14} />
             </button>
             <button
               className="icon-btn icon-btn-sm"
+              disabled={editor.devMode}
               title="新建页面"
               aria-label="新建页面"
               data-tip="新建页面"
@@ -195,7 +196,7 @@ export const PagesPanel = memo(
                 return (
                   <div
                     key={page.id}
-                    draggable={!renaming}
+                    draggable={!editor.devMode && !renaming}
                     onMouseEnter={() => setHovered(page.id)}
                     onMouseLeave={() =>
                       setHovered((cur) => (cur === page.id ? null : cur))
@@ -247,6 +248,7 @@ export const PagesPanel = memo(
                     }}
                     onContextMenu={(event) => {
                       event.preventDefault();
+                      if (editor.devMode) return;
                       setPageMenu({
                         id: page.id,
                         x: Math.min(event.clientX, window.innerWidth - 180),
@@ -296,7 +298,9 @@ export const PagesPanel = memo(
                       <button
                         className="page-name"
                         aria-current={isCurrent ? "page" : undefined}
-                        onDoubleClick={() => rename(page.id)}
+                        onDoubleClick={() => {
+                          if (!editor.devMode) rename(page.id);
+                        }}
                         onClick={() => {
                           if (!isCurrent) {
                             editor.setSelection([]);
@@ -307,7 +311,8 @@ export const PagesPanel = memo(
                         <SourceName name={page.name} />
                       </button>
                     )}
-                    {renaming !== page.id &&
+                    {!editor.devMode &&
+                      renaming !== page.id &&
                       (isCurrent || hovered === page.id) && (
                         <span
                           className="page-actions"
@@ -377,7 +382,7 @@ export const PagesPanel = memo(
             />
           </>
         )}
-        {pageMenu && (
+        {!editor.devMode && pageMenu && (
           <div
             className="action-menu compact-context"
             role="menu"
@@ -428,5 +433,7 @@ export const PagesPanel = memo(
       </section>
     );
   },
-  (prev, next) => prev.editor.committed === next.editor.committed,
+  (prev, next) =>
+    prev.editor.committed === next.editor.committed &&
+    prev.editor.devMode === next.editor.devMode,
 );

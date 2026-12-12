@@ -64,6 +64,14 @@ function changeProject(files, aura) {
       const rows = JSON.parse(strFromU8(files[file]));
       let modified = false;
       walk(rows, (row) => {
+        if (aura && ["mkt-logo-badge", "mkt-nav-cta"].includes(row.id)) {
+          row.style.background = "#ff0000";
+          modified = true;
+        }
+        if (aura && ["mkt-brand-name", "mkt-nav-link-0"].includes(row.id)) {
+          row.style.lineHeight = row.id === "mkt-brand-name" ? 1.5 : "22px";
+          modified = true;
+        }
         if (aura && row.id === "mkt-mobile") {
           const c = row.children,
             i = c.findIndex((c) => c.id === "mkt-mob-card-0");
@@ -120,7 +128,14 @@ async function build(zip, folder) {
   }
   execFileSync(
     "npm",
-    ["install", "--offline", "--ignore-scripts", "--no-audit", "--no-fund"],
+    [
+      "install",
+      "--offline",
+      "--include=dev",
+      "--ignore-scripts",
+      "--no-audit",
+      "--no-fund",
+    ],
     { cwd: dir, stdio: "pipe" },
   );
   execFileSync("npm", ["run", "build"], { cwd: dir, stdio: "pipe" });
@@ -328,6 +343,33 @@ async function run(example) {
     const [left, right] = await Promise.all(
       pages.map((p, i) => frame(p, urls[i], id, width, height)),
     );
+    if (id === "mkt-desktop" && !extra) {
+      const styles = await Promise.all(
+        pages.map((p) =>
+          p.evaluate(() => {
+            const css = (id) =>
+              getComputedStyle(
+                document.querySelector('[data-design-id="' + id + '"]'),
+              );
+            return {
+              fills: ["mkt-logo-badge", "mkt-nav-cta"].map((k) => [
+                css(k).backgroundImage,
+                css(k).backgroundColor,
+              ]),
+              heights: ["mkt-brand-name", "mkt-nav-link-0"].map(
+                (k) => css(k).lineHeight,
+              ),
+            };
+          }),
+        ),
+      );
+      assert.deepEqual(styles[0], {
+        fills: Array(2).fill(["none", "rgb(255, 0, 0)"]),
+        heights: ["24px", "22px"],
+      });
+      assert.deepEqual(styles[1], styles[0]);
+      result.editedAndReturnedStyles = styles;
+    }
     const diff = left.dom.filter(
       (r, i) => JSON.stringify(r) !== JSON.stringify(right.dom[i]),
     );

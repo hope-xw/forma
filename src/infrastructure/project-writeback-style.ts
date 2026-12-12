@@ -13,6 +13,8 @@ export type Change = {
   key: string;
   value: unknown;
   source: string;
+  /** Unitless CSS line height. Resolve only after merging the font-size edits. */
+  multiplier?: number;
 };
 type StyleChangeContext = {
   doc: DesignDocument;
@@ -26,7 +28,6 @@ const numbers: Record<string, keyof NodeStyle> = {
   height: "height",
   fontSize: "fontSize",
   fontWeight: "fontWeight",
-  lineHeight: "lineHeight",
   letterSpacing: "letterSpacing",
   borderRadius: "radius",
   gap: "gap",
@@ -76,6 +77,73 @@ export function mapStyle(
     warnings.add(
       source + " · " + node.name + " · " + property + " = " + String(value),
     );
+  if (key === "lineHeight") {
+    // A generated number token becomes a length only after multiplying by 1px.
+    // Bare var(--name) would be a ratio in CSS and cannot be bound as pixels.
+    if (typeof value === "string" && doc.designSystem) {
+      const css = /^calc\(\s*var\((--[\w-]+)\)\s*\*\s*1px\s*\)$/.exec(
+        value.trim(),
+      );
+      const system = doc.designSystem;
+      if (css) {
+        const match = Object.values(system.variables).find(
+          (v) =>
+            v.type === "number" && cssVariableName(system, v.id) === css[1],
+        );
+        if (
+          match &&
+          (!match.scopes.length || match.scopes.includes("lineHeight"))
+        ) {
+          add("binding", "lineHeight", match.id);
+          return;
+        }
+      }
+    }
+    const n = length(value);
+    if (n === undefined || n <= 0) return warn();
+    if (typeof value === "string" && value.trim().endsWith("px")) {
+      if (n < 1 || n > 1000) return warn();
+      style("lineHeight", n);
+    } else {
+      edits.push({
+        id: node.id,
+        group: "style",
+        key,
+        value: n,
+        multiplier: n,
+        source,
+      });
+    }
+    return;
+  }
+  // A CSS background shorthand replaces the entire paint, whereas a
+  // background-color longhand leaves any background image in place.
+  function prepareFill() {
+    const s = node.style;
+    if (
+      node.styleBindings?.paint ||
+      s.paints?.length ||
+      (s.fillBlendMode && s.fillBlendMode !== "pass-through") ||
+      (s.gradient && key !== "background") ||
+      node.image ||
+      ["text", "group", "vector"].includes(node.type)
+    ) {
+      warnings.add(
+        source +
+          " · " +
+          node.name +
+          " · " +
+          property +
+          " 涉及叠加填充、共享样式或非独立背景，需手动核对",
+      );
+      return false;
+    }
+    // Include the empty baseline as well so a new gradient or token added
+    // in the editor after export is detected as a conflict.
+    if (key === "background") style("gradient", undefined);
+    add("node", "fillToken", undefined);
+    return true;
+  }
   const prop = colorNames[key] ?? numbers[key];
   if (
     typeof value === "string" &&
@@ -94,7 +162,9 @@ export function mapStyle(
           (id) => cssVariableName(system, id) === match[1],
         );
       if (variable) {
+        if (prop === "fill" && !prepareFill()) return;
         add("binding", prop, variable);
+        if (prop === "fill") style("fillOpacity", 1);
         return;
       }
     }
@@ -102,6 +172,7 @@ export function mapStyle(
   if (Object.hasOwn(colorNames, key) && typeof value === "string") {
     const color = parseCssColor(value);
     if (color) {
+      if (colorNames[key] === "fill" && !prepareFill()) return;
       style(colorNames[key], color.hex);
       style(
         colorNames[key] === "fill"

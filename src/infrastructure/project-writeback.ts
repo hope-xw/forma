@@ -10,7 +10,11 @@ import {
   type DesignDocument,
   type DesignNode,
 } from "../domain/document";
-import { nodeInteractions, linkedPrototypeScene } from "../domain/prototype";
+import {
+  nodeInteractions,
+  linkedPrototypeScene,
+  interactionSchema,
+} from "../domain/prototype";
 import { changeProfile, convertColor } from "../domain/color-profile";
 import {
   exportInteractiveReact,
@@ -248,6 +252,13 @@ function readCss(
             if (width === undefined) edits.push(...mapped);
             else {
               for (const edit of mapped) {
+                if (edit.key === "fillToken" && !node.fillToken) continue;
+                if (
+                  edit.key === "gradient" &&
+                  !edit.value &&
+                  !node.style.gradient
+                )
+                  continue;
                 if (edit.key === "fillOpacity" && edit.value === 1) continue;
                 if (
                   edit.group !== "style" ||
@@ -448,10 +459,35 @@ function readProgram(
       warnings.add(source + " · 无法定位交互 " + id);
       continue;
     }
-    const passive = nodeInteractions(node).filter(
-      (rule) => !rule.actions?.length && !rule.otherwise?.length,
-    );
-    const rules = [...updated, ...passive];
+    const parsed = z.array(interactionSchema).safeParse(updated);
+    if (
+      !parsed.success ||
+      !equal(parsed.data, updated) ||
+      parsed.data.some((r) => r.flow !== undefined || r.scroll !== undefined)
+    ) {
+      warnings.add(source + " · " + node.name + " · 不支持的交互字段");
+      continue;
+    }
+    // The generated program only contains executable rules. Keep each
+    // editor-only rule in its original position, including a flow or scroll
+    // setting on a rule that also carries actions.
+    const original = nodeInteractions(node);
+    const rules: typeof original = [];
+    let cursor = 0;
+    for (const rule of original) {
+      if (!rule.actions?.length && !rule.otherwise?.length) {
+        rules.push(rule);
+        continue;
+      }
+      const metadata = {
+        ...(rule.flow && { flow: rule.flow }),
+        ...(rule.scroll && { scroll: rule.scroll }),
+      };
+      const incoming = parsed.data[cursor++];
+      if (incoming || rule.flow || rule.scroll)
+        rules.push({ ...metadata, ...incoming });
+    }
+    rules.push(...parsed.data.slice(cursor));
     edits.push(
       { id, group: "node", key: "interaction", value: rules[0], source },
       {
@@ -463,6 +499,46 @@ function readProgram(
       },
     );
   }
+}
+
+const ruleConflict = Symbol("rule conflict");
+/** Three-way merge a rule without replacing unrelated edits made in Forma. */
+function mergeRule(base: unknown, live: unknown, incoming: unknown): unknown {
+  if (equal(base, incoming) || equal(live, incoming)) return live;
+  if (equal(base, live)) return incoming;
+  if (Array.isArray(base) && Array.isArray(live) && Array.isArray(incoming)) {
+    if (base.length !== live.length || base.length !== incoming.length)
+      return ruleConflict;
+    const next = base.map((item, i) => mergeRule(item, live[i], incoming[i]));
+    return next.includes(ruleConflict) ? ruleConflict : next;
+  }
+  if (
+    !base ||
+    !live ||
+    !incoming ||
+    typeof base !== "object" ||
+    typeof live !== "object" ||
+    typeof incoming !== "object" ||
+    Array.isArray(base) ||
+    Array.isArray(live) ||
+    Array.isArray(incoming)
+  )
+    return ruleConflict;
+  const a = object(base),
+    b = object(live),
+    c = object(incoming);
+  if (a.kind !== b.kind || a.kind !== c.kind) return ruleConflict;
+  const next: Row = {};
+  for (const key of new Set([
+    ...Object.keys(a),
+    ...Object.keys(b),
+    ...Object.keys(c),
+  ])) {
+    const value = mergeRule(a[key], b[key], c[key]);
+    if (value === ruleConflict) return ruleConflict;
+    if (value !== undefined) next[key] = value;
+  }
+  return next;
 }
 async function projectChanges(zip: Sources, base: DesignDocument) {
   const { files, manifest } = zip,
@@ -601,8 +677,11 @@ async function projectChanges(zip: Sources, base: DesignDocument) {
     );
   const indexHtml = text("index.html");
   // Inert template contents do not fetch subresources or run project scripts.
-  const tpl = document.createElement("template");
-  tpl.innerHTML = indexHtml;
+  const tpl =
+    indexHtml === projectEntryFiles["index.html"]
+      ? undefined
+      : document.createElement("template");
+  if (tpl) tpl.innerHTML = indexHtml;
   const stylesheets = new Set<string>();
   const resolvePath = (owner: string, ref: string) => {
     if (/^(?:[a-z]+:|\/\/)/i.test(ref)) return;
@@ -620,9 +699,9 @@ async function projectChanges(zip: Sources, base: DesignDocument) {
   if (files["src/main.tsx"]) imports("src/main.tsx");
   for (const name of Object.keys(files))
     if (/^src\/(?:Page\d+|DesignPage)\.tsx$/.test(name)) imports(name);
-  for (const el of tpl.content.querySelectorAll(
+  for (const el of tpl?.content.querySelectorAll(
     'link[rel~="stylesheet"][href]',
-  )) {
+  ) ?? []) {
     const file = resolvePath("index.html", el.getAttribute("href")!);
     if (file) stylesheets.add(file);
     else warnings.add("index.html · 外部样式表");
@@ -639,7 +718,7 @@ async function projectChanges(zip: Sources, base: DesignDocument) {
         warnings,
         inline,
       );
-  for (const el of tpl.content.querySelectorAll("style"))
+  for (const el of tpl?.content.querySelectorAll("style") ?? [])
     readCss(
       el.textContent ?? "",
       "",
@@ -749,7 +828,8 @@ export async function reviewProjectWriteback(
       prior = unique.get(key);
     if (
       prior &&
-      !equal(prior.value, edit.value) &&
+      (!equal(prior.value, edit.value) ||
+        prior.multiplier !== edit.multiplier) &&
       prior.source !== edit.source
     ) {
       conflicts.push(
@@ -759,20 +839,65 @@ export async function reviewProjectWriteback(
     unique.set(key, edit);
   }
   for (const edit of unique.values()) {
-    const { group, key, id, value, source } = edit,
+    const { group, key, id, source, multiplier } = edit,
       original = old.nodes.get(id),
       node = live.nodes.get(id);
+    let value = edit.value;
+    let detail = "";
+    if (multiplier !== undefined && original && node) {
+      const sizeEdit = unique.get(JSON.stringify([id, "style", "fontSize"]));
+      const size = sizeEdit?.value ?? original.style.fontSize;
+      if (
+        typeof size !== "number" ||
+        node.styleBindings?.text ||
+        original.styleBindings?.text ||
+        node.variableBindings?.fontSize ||
+        original.variableBindings?.fontSize ||
+        node.textRuns?.length ||
+        unique.has(JSON.stringify([id, "binding", "fontSize"])) ||
+        size * multiplier < 1 ||
+        size * multiplier > 1000
+      ) {
+        warnings.add(
+          source +
+            " · " +
+            node.name +
+            " · 行高倍数 " +
+            multiplier +
+            " 无法按固定字号换算到 1–1000 px，请手动设置",
+        );
+        continue;
+      }
+      if (
+        node.style.fontSize !== original.style.fontSize &&
+        node.style.fontSize !== size
+      ) {
+        conflicts.push(
+          source + " · " + node.name + " · 字号已变化，请核对行高倍数",
+        );
+        continue;
+      }
+      value = Number((size * multiplier).toFixed(8));
+      detail =
+        " px（" +
+        size +
+        " px × " +
+        multiplier +
+        "，固定行高，后续不随字号变化）";
+    }
     const describe = (v: unknown) =>
       typeof v === "string" ? v : (JSON.stringify(v) ?? "默认");
-    const label =
+    const description = () =>
       source +
       " · " +
       (node?.name ?? id) +
       " · " +
       key +
       " → " +
-      describe(value);
+      describe(value) +
+      detail;
     if (group === "variable") {
+      const label = description();
       const previous = base.designSystem?.variables[id],
         v = system?.variables[id];
       if (!system || !v || !previous) {
@@ -804,7 +929,7 @@ export async function reviewProjectWriteback(
       (zip.manifest.scope === "file" &&
         live.pages.get(id) !== old.pages.get(id))
     ) {
-      conflicts.push(label);
+      conflicts.push(description());
       continue;
     }
     const page = live.pages.get(id)!;
@@ -826,6 +951,31 @@ export async function reviewProjectWriteback(
             : object(n)[key];
     const previous = read(original, old.nodes),
       now = read(node, live.nodes);
+    const rule =
+      group === "node" && (key === "interaction" || key === "interactions");
+    if (rule) {
+      const merged = mergeRule(previous, now, value);
+      if (merged === ruleConflict) {
+        conflicts.push(description());
+        continue;
+      }
+      value = merged;
+    }
+    const label = description();
+    if (group === "binding" && unique.has(JSON.stringify([id, "style", key]))) {
+      conflicts.push(label + " · 变量绑定与固定值冲突");
+      continue;
+    }
+    if (
+      key === "fill" &&
+      (group === "binding" || group === "style") &&
+      (!equal(node.style.paints, original.style.paints) ||
+        node.style.fillBlendMode !== original.style.fillBlendMode ||
+        node.styleBindings?.paint !== original.styleBindings?.paint)
+    ) {
+      conflicts.push(label + " · 填充样式已变化");
+      continue;
+    }
     const boundKey =
       group === "style"
         ? key
@@ -839,7 +989,7 @@ export async function reviewProjectWriteback(
       : undefined;
     if (equal(now, value) && !binding) continue;
     if (
-      !equal(now, previous) ||
+      (!rule && !equal(now, previous)) ||
       (boundKey && !equal(binding, object(original.variableBindings)[boundKey]))
     ) {
       conflicts.push(label);

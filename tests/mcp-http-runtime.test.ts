@@ -7,7 +7,11 @@ import test, { type TestContext } from "node:test";
 import { z } from "zod";
 import { nativeDesignSystem } from "../src/design-system/tokens";
 import { transact } from "../src/domain/commands";
-import { createNode, type DesignDocument } from "../src/domain/document";
+import {
+  createNode,
+  parseDocument,
+  type DesignDocument,
+} from "../src/domain/document";
 import { createLibraryFromSelection } from "../src/domain/library";
 import { createStarter } from "../src/domain/seed";
 import { subtreeIds } from "../src/domain/tree";
@@ -272,11 +276,30 @@ test("React export compiles starter, scoped subtrees, component variants and tok
     doc.tokens.brand.value,
   );
   assert.equal(doc.designSystem, undefined);
+  assert.equal(full.delivery.kind, "project");
+  assert.deepEqual(full.delivery.requiredFiles, []);
+  assert.equal(full.delivery.writeback, false);
+  for (const name of [
+    "package.json",
+    "tsconfig.json",
+    "index.html",
+    "src/main.tsx",
+    "src/business.ts",
+    "src/FormaRuntime.tsx",
+  ])
+    assert.ok(full.files[name], name);
+  assert.ok(!full.files["design.forma.json"]);
   assert.equal(full.fileCount, full.filePaths.length);
   assert.deepEqual(full.filePaths, Object.keys(full.files).sort());
   doc.designSystem = nativeDesignSystem();
   const allowed = subtreeIds(doc, [label.id]);
   const fragment = exportReactCode(doc, label.id, allowed, {});
+  const snippet = exportReactCode(doc, label.id, allowed, {
+    includeComponents: false,
+  });
+  assert.equal(snippet.delivery.kind, "snippet");
+  assert.deepEqual(snippet.delivery.requiredFiles, ["src/FormaRuntime.tsx"]);
+  assert.ok(!snippet.files["package.json"]);
   assert.equal(fragment.targetName, label.name);
   assert.ok(fragment.files["src/DesignPage.tsx"].includes(label.text));
   assert.ok(!fragment.files["src/DesignPage.tsx"].includes(board.id));
@@ -319,6 +342,135 @@ test("React export compiles starter, scoped subtrees, component variants and tok
       includeComponents: false,
     }).filePaths,
     ["src/DesignPage.tsx"],
+  );
+});
+
+test("React project inlines only referenced binaries from the scoped layers", () => {
+  const doc = createStarter();
+  const [, label] = doc.nodes;
+  const visible = "img-" + "a".repeat(64),
+    hidden = "img-" + "b".repeat(64),
+    font = "font-" + "f".repeat(64);
+  const img = {
+    name: "visible",
+    width: 1,
+    height: 1,
+    data: "data:image/png;base64,QUFB",
+  };
+  doc.images = {
+    [visible]: img,
+    [hidden]: { ...img, name: "other", data: "data:image/png;base64,QkJC" },
+  };
+  doc.fonts = {
+    [font]: { name: "sample", axes: [], data: "data:font/ttf;base64,RkZG" },
+  };
+  label.style.fontFamily = font;
+  label.image = { assetId: visible, fit: "cover", x: 50, y: 50, zoom: 1 };
+  const { files } = exportReactCode(doc, label.id, new Set([label.id]), {});
+  assert.ok(files["src/design-images.ts"].includes(img.data));
+  assert.ok(files["src/tokens.css"].includes("data:font/ttf;base64,RkZG"));
+  assert.ok(!JSON.stringify(files).includes("QkJC"));
+  assert.ok(!JSON.stringify(files).includes("./assets/"));
+});
+
+test("scoped React roots inherit modes, leave canvas coordinates behind and omit other pages", () => {
+  const doc = createStarter();
+  const [board] = doc.nodes;
+  const sibling = doc.nodes.find((n) => !n.parentId && n.id !== board.id)!;
+  const section = createNode("section");
+  section.variableModes = { semantic: "dark" };
+  section.style.x = -3000;
+  board.parentId = section.id;
+  board.style.x = -2000;
+  board.style.y = -2200;
+  board.variableBindings = { fill: "color-surface" };
+  const other = createNode("frame");
+  board.interaction = { actions: [{ kind: "navigate", target: other.id }] };
+  doc.activePage = "current";
+  doc.pages = [
+    { id: "current", name: "Current" },
+    { id: "other", name: "Other", nodes: [other] },
+  ];
+  doc.nodes.unshift(section);
+  doc.designSystem = nativeDesignSystem();
+  const input = parseDocument(doc);
+  const original = structuredClone(input);
+  const allowed = subtreeIds(input, [board.id]);
+  for (const options of [{}, { includeComponents: false }]) {
+    const { files } = exportReactCode(input, board.id, allowed, options);
+    const source = files["src/DesignPage.tsx"];
+    assert.match(source, /"--color-surface": "var\(--palette-dark-surface\)"/);
+    assert.match(source, /"left": 0,\s+"top": 0,/);
+    for (const id of [section.id, other.id, sibling.id])
+      assert.ok(!JSON.stringify(files).includes(id));
+  }
+  assert.deepEqual(input, original);
+});
+
+test("React export includes resolved text style and variable fonts only", () => {
+  const doc = createStarter();
+  const [board, label, sub] = doc.nodes;
+  const styled = "font-" + "a".repeat(64),
+    variable = "font-" + "b".repeat(64),
+    unused = "font-" + "c".repeat(64);
+  const face = (data: string) => ({
+    name: "Sample",
+    axes: [],
+    data: "data:font/ttf;base64," + data,
+  });
+  doc.fonts = {
+    [styled]: face("QUFB"),
+    [variable]: face("QkJC"),
+    [unused]: face("Q0ND"),
+  };
+  doc.designSystem = nativeDesignSystem();
+  doc.designSystem.styles.custom = {
+    id: "custom",
+    name: "Custom",
+    description: "",
+    kind: "text",
+    properties: { fontFamily: styled },
+    bindings: {},
+  };
+  doc.designSystem.variables.family = {
+    id: "family",
+    collectionId: "primitives",
+    name: "Family",
+    type: "string",
+    description: "",
+    codeSyntax: "",
+    scopes: ["fontFamily"],
+    values: { base: variable },
+  };
+  label.style.fontFamily = unused;
+  label.styleBindings = { text: "custom" };
+  sub.variableBindings = { fontFamily: "family" };
+  const input = parseDocument(doc);
+  const { files } = exportReactCode(
+    input,
+    board.id,
+    subtreeIds(input, [board.id]),
+    {},
+  );
+  const css = files["src/tokens.css"];
+  assert.ok(css.includes(doc.fonts[styled].data));
+  assert.ok(css.includes(doc.fonts[variable].data));
+  assert.ok(!JSON.stringify(files).includes(doc.fonts[unused].data));
+});
+
+test("React export rejects an empty scope instead of delivering a blank project", () => {
+  const doc = createStarter();
+  for (const type of ["slice", "section"] as const) {
+    const target = createNode(type);
+    doc.nodes.push(target);
+    assert.throws(
+      () => exportReactCode(doc, target.id, null, {}),
+      /没有可导出/,
+    );
+  }
+  assert.throws(
+    () => exportReactCode({ ...doc, nodes: [] }, null, null, {}),
+    /没有可导出/,
   );
 });
 

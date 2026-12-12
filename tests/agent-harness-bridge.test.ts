@@ -1099,3 +1099,138 @@ test("review regressions: desktop bridge allowlist, selection scope, non-tool fa
     ["turn-a", "turn-b"],
   );
 });
+
+test("multi-selection and multi-pin commits accept the union of selected subtrees, never unrelated edits or document operations", async () => {
+  for (const pins of [false, true]) {
+    const ctx = context();
+    const a = createNode("frame", "phone"),
+      b = createNode("text", "phone"),
+      c = createNode("text", "phone"),
+      child = createNode("text", a.id);
+    ctx.document.nodes.push(a, b, c, child);
+    ctx.selectionIds = [a.id, b.id];
+    ctx.selectionCount = 2;
+    if (pins)
+      ctx.pinContext = {
+        targetNodeIds: [a.id, b.id],
+        pins: [a, b].map((node, i) => ({
+          id: "pin" + i,
+          x: 0,
+          y: i,
+          targetNodeId: node.id,
+          targetName: node.name,
+        })),
+      };
+    const { call, executor, events } = execute(ctx);
+    // Changes to the caller's selection must not alter the running turn.
+    ctx.selectionIds[1] = c.id;
+    if (ctx.pinContext) ctx.pinContext.pins[1].targetNodeId = c.id;
+    const update = (id: string) => ({
+      op: "update",
+      id,
+      patch: { text: "已修改" },
+    });
+    const edits = [update(child.id), update(b.id)];
+    assert.equal(
+      (await call("mutate_nodes", { edits: [...edits, update(c.id)] })).ok,
+      false,
+    );
+    assert.equal(
+      (
+        await call("set_design_tokens", {
+          tokens: { primary: { type: "color", value: "#123456" } },
+        })
+      ).ok,
+      false,
+    );
+    assert.equal(
+      (
+        await call("wire_prototype", {
+          links: [{ sourceNodeId: c.id, action: "back" }],
+        })
+      ).ok,
+      false,
+    );
+    assert.equal(executor.canPreviewSection("phone"), false);
+    assert.equal(executor.workingDocument.revision, 0);
+    assert.equal(events.filter((e) => e.type === "canvas_op").length, 0);
+    const ok = await call("mutate_nodes", { edits });
+    assert.ok(ok.ok, ok.error);
+    assert.equal(executor.workingDocument.revision, 1);
+    assert.equal(
+      executor.workingDocument.nodes.find((n) => n.id === c.id)?.text,
+      c.text,
+    );
+    for (const n of [child, b])
+      assert.equal(
+        executor.workingDocument.nodes.find((m) => m.id === n.id)?.text,
+        "已修改",
+      );
+    assert.equal(events.filter((e) => e.type === "canvas_op").length, 1);
+  }
+});
+
+test("stale, missing or conflicting local targets fail closed, including an attempted unlock", async () => {
+  const ctx = context();
+  const a = createNode("text", "phone"),
+    b = createNode("text", "phone"),
+    c = createNode("text", "phone");
+  ctx.document.nodes.push(a, b, c);
+  ctx.selectionCount = 2;
+  const edits = [{ op: "update", id: a.id, patch: { text: "越界" } }];
+  for (const selectionIds of [
+    undefined,
+    [],
+    [a.id],
+    [a.id, a.id],
+    [a.id, "missing"],
+  ]) {
+    const run = execute({ ...ctx, selectionIds });
+    assert.equal((await run.call("mutate_nodes", { edits })).ok, false);
+    assert.equal(run.executor.workingDocument.revision, 0);
+  }
+  ctx.selectionIds = [a.id, b.id];
+  const run = execute({
+    ...ctx,
+    pinContext: { targetNodeIds: [a.id, c.id], pins: [] },
+  });
+  assert.equal((await run.call("mutate_nodes", { edits })).ok, false);
+  b.locked = true;
+  const locked = execute(ctx);
+  assert.equal(
+    (
+      await locked.call("mutate_nodes", {
+        edits: [...edits, { op: "update", id: b.id, patch: { locked: false } }],
+      })
+    ).ok,
+    false,
+  );
+  assert.equal(locked.executor.workingDocument.revision, 0);
+});
+
+test("restoring a lock at the end of a scoped batch does not authorize child edits", async () => {
+  const { validateProposal } = await import("../src/agent/provider");
+  const ctx = context();
+  const frame = createNode("frame", "phone");
+  frame.locked = true;
+  const label = createNode("text", frame.id);
+  ctx.document.nodes.push(frame, label);
+  ctx.selection = frame.id;
+  const toggle = (locked: boolean) => ({
+    type: "update",
+    id: frame.id,
+    patch: { locked },
+  });
+  assert.throws(
+    () =>
+      validateProposal(ctx, {
+        baseRevision: ctx.document.revision,
+        operations: [
+          toggle(false),
+          { type: "update", id: label.id, patch: { text: "不允许" } },
+          toggle(true),
+        ],
+      }),
+    /锁定图层/,
+  );
+});

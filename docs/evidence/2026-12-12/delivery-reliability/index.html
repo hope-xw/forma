@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Forma 0.27.0 · 改版验收</title>
+<style>
+:root{color-scheme:light;--ink:#182535;--muted:#596679;--rule:#dce2ea;--a:#244fc0;--green:#116857;--wash:#f4f7fb}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);background:white;font:16px/1.75 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}
+a{color:var(--a);text-decoration:none}a:hover{text-decoration:underline;text-underline-offset:4px}a:focus-visible,button:focus-visible{outline:3px solid #3971ee;outline-offset:2px}body>header,main,footer{width:min(1120px,90%);margin:auto}
+body>header,nav,section header,.links,.tabs{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap}
+body>header{padding:24px 0;border-bottom:1px solid var(--rule);font-size:14px}strong{font-weight:650}header b{font-size:23px;letter-spacing:-.04em}header b span{font-size:13px;letter-spacing:0;color:var(--muted);font-weight:500;margin-left:12px}nav a:last-child{font-weight:600}
+.intro{padding:50px 0 32px}small,.mono{font:13px/1.55 ui-monospace,monospace;color:var(--muted);font-variant-numeric:tabular-nums}.intro small{color:var(--green)}h1,h2,h3,p{margin:0}h1,h2,h3{line-height:1.36;letter-spacing:-.03em}h1{font-size:clamp(31px,4.2vw,52px);margin:13px 0}.intro p{max-width:880px;font-size:18px;color:var(--muted)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);border-block:1px solid var(--rule);padding:22px 0}.stats a{display:grid;gap:4px;padding-left:13%;border-left:1px solid var(--rule);color:var(--muted);font-size:14px}.stats a:first-child{padding:0;border:none}.stats b{font-size:36px;line-height:1.3;color:var(--ink);font-weight:610;letter-spacing:-.035em}.stats a:first-child b{color:var(--green)}i{font:400 21px ui-monospace,monospace;color:var(--muted)}
+section{padding:36px 0 44px}section+section{border-top:1px solid var(--rule)}h2{font-size:26px}section header{margin-bottom:20px}.tabs{gap:6px;justify-content:flex-start}button{border:1px solid var(--rule);background:white;font:inherit;font-size:14px;padding:5px 13px;border-radius:6px;color:var(--muted);cursor:pointer}button[aria-pressed=true]{color:white;background:var(--ink);border-color:var(--ink)}
+.row{display:grid;grid-template-columns:64px 22% 1fr 55px;gap:15px;align-items:baseline;border-top:1px solid var(--rule);padding:17px 0;font-size:15px}.row:last-child{border-bottom:1px solid var(--rule)}.row[hidden]{display:none}.row p{color:#42516a}.row a{font-size:14px;text-align:right}.row h3{font-size:16px}.row span{font:14px ui-monospace,monospace}.p0 span{color:#9c381b}.row:hover{background:var(--wash)}
+.demo{display:grid;grid-template-columns:minmax(260px,390px) 1fr;align-items:center;gap:6%}figure{margin:0;background:var(--wash);border:1px solid var(--rule);padding:12px;border-radius:12px}figure img{display:block;width:100%;height:auto;max-height:323px;object-fit:cover;object-position:top left;border-radius:6px}.demo h3{font-size:21px}.demo p{margin:11px 0 19px;color:var(--muted)}.links{justify-content:flex-start;font-size:14px}a.action{display:inline-block;border:1px solid var(--rule);padding:7px 15px;border-radius:5px;font-weight:590}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:4%}.steps p,footer{font-size:14px;color:var(--muted)}.steps h3{font-size:17px;margin-bottom:7px}.steps strong{color:var(--ink)}footer{padding:24px 0 48px;border-top:1px solid var(--rule)}footer a{display:inline-block;margin-right:18px}footer p{margin-top:12px}
+@media(max-width:830px){.row{grid-template-columns:48px 1fr 42px;gap:9px}.row p{grid-area:2/2/3/4}.row a{grid-area:1/3}.intro{padding:30px 0 25px}.intro p{font-size:16px}.demo{grid-template-columns:45% 1fr;gap:5%}.stats b{font-size:28px}.stats i{font-size:17px}.stats a{padding-left:9%}.steps{gap:3%}}
+@media(max-width:640px){body>header{gap:8px;padding:15px 0}.stats{grid-template-columns:1fr 1fr;gap:22px 0}.stats a:nth-child(3){padding-left:0;border:none}section{padding:27px 0}.demo,.steps{grid-template-columns:1fr;gap:21px}.links{gap:10px}.tabs{gap:4px}button{padding:4px 10px}h2{font-size:23px}.row{font-size:14px}.intro small{font-size:12px}nav{gap:15px}figure{max-width:390px}body>header nav{width:100%;justify-content:flex-start}}
+@media print{.tabs,nav{display:none}.row[hidden]{display:grid}.row,.demo{break-inside:avoid}}
+</style></head>
+<body><header><b>Forma<span>0.27.0</span></b><nav><a href="../project-audit/index.html">原始盘点</a><a href="REPORT.md">验收记录</a><a href="https://github.com/hope-xw/forma/releases/tag/v0.27.0">下载 Mac 版 ↗</a></nav></header>
+<main><div class="intro"><small>2026.12.12　/　改版验收　·　macOS arm64</small>
+<h1>检查和改稿时，原稿哪些地方会变？</h1>
+<p>开发检查只允许写入交付状态和标注。选中两处文字交给 AI，选区外品牌名受到保护。从 React 改回跳转目标，原来的流程起点和滚动设置仍在。</p></div>
+<div class="stats"><a href="#issues"><b>4 <i>/ 4</i></b>高优先级反例修复</a><a href="browser.json"><b>72 <i>/ 72</i></b>Chrome 场景通过</a><a href="exports.json"><b>42 <i>/ 42</i></b>界面导出独立运行</a><a href="parity.json"><b>20 <i>板</i></b>两份原稿往返核对</a></div>
+<section id="issues"><header><h2>14 组问题逐项复测</h2><div class="tabs" aria-label="按优先级筛选" id="filters"><button aria-pressed="true">全部</button><button aria-pressed="false">P0</button><button aria-pressed="false">P1</button><button aria-pressed="false">P2</button></div></header>
+<article id="A01" class="row p0"><span>A01</span><h3>检查时保护原稿</h3><p>开发检查中按方向键或退格，矩形仍在 543 px。回到设计可移动到 544 px，撤销回到 543 px。</p><a href="browser.json" aria-label="查看检查时保护原稿的证据">证据</a></article>
+<article id="A02" class="row p0"><span>A02</span><h3>AI 局改遵守选区</h3><p>选中两个导航项后，模拟模型尝试改品牌名。工具拒绝了写入，修订号保持 0。</p><a href="browser.json" aria-label="查看AI 局改遵守选区的证据">证据</a></article>
+<article id="A03" class="row p0"><span>A03</span><h3>回写填充和行高</h3><p>把渐变改红，旧渐变被清除。16 px 字号的 1.5 倍行高转为固定 24 px 并提示，22 px 的对照保持原值。</p><a href="roundtrip.json" aria-label="查看回写填充和行高的证据">证据</a></article>
+<article id="A04" class="row p0"><span>A04</span><h3>改跳转保留流程</h3><p>只改目标时，三个流程起点和垂直滚动保留。冲突会阻止提交，同一份工程再次回写显示 0 项改动。</p><a href="flow.json" aria-label="查看改跳转保留流程的证据">证据</a></article>
+<article id="A05" class="row p1"><span>A05</span><h3>AI 完成前检查实际结果</h3><p>4 页、六页、十二页和跨句要求均已核验。缺画板或可见按钮文案错误时不能完成，咨询仍能正常结束。</p><a href="probes/agent.json" aria-label="查看AI 完成前检查实际结果的证据">证据</a></article>
+<article id="A06" class="row p1"><span>A06</span><h3>跨页主题保持一致</h3><p>在浅色分区中直接进入营销画板或从工作台跳回，画板均沿用分区颜色。订单样本另验明暗和返回。</p><a href="flow.json" aria-label="查看跨页主题保持一致的证据">证据</a></article>
+<article id="A07" class="row p1"><span>A07</span><h3>助手交付完整工程</h3><p>5 个整页与选区工程，加 1 个深色字体案例都能独立构建并运行。精简片段列出所需文件，回写请用界面导出的 ZIP。</p><a href="agent-projects.json" aria-label="查看助手交付完整工程的证据">证据</a></article>
+<article id="A08" class="row p1"><span>A08</span><h3>复制可用的代码</h3><p>包含小于号、大于号的文案可以编译。数值变量用作 CSS 长度时补齐单位，React 提示匹配真实键名。</p><a href="probes/snippets.json" aria-label="查看复制可用的代码的证据">证据</a></article>
+<article id="A09" class="row p1"><span>A09</span><h3>统一按钮内距</h3><p>文字宽 40 px，左右内距 32 和 12 px，贴合内容宽度从 56 修正为 84 px。SVG 文字中心在 52 px。</p><a href="probes/editor.json" aria-label="查看统一按钮内距的证据">证据</a></article>
+<article id="A10" class="row p1"><span>A10</span><h3>颜色绑定可控</h3><p>应用语义色默认绑定变量，切深色跟随主题。选“仅应用色值”可固定颜色。自动变量名避让自定义名称。</p><a href="browser.json" aria-label="查看颜色绑定可控的证据">证据</a></article>
+<article id="A11" class="row p1"><span>A11</span><h3>接续手动改稿</h3><p>同一会话保留字号、透明度、旋转等字段的手动修改。只选父层不会授权覆盖子层手改，整稿替换后重建基线。</p><a href="probes/agent.json" aria-label="查看接续手动改稿的证据">证据</a></article>
+<article id="A12" class="row p1"><span>A12</span><h3>补齐工程验收</h3><p>每轮从新目录生成导出清单，和实际验证清单逐项核对。双页生成和跨库工程都已加入。</p><a href="exports.json" aria-label="查看补齐工程验收的证据">证据</a></article>
+<article id="A13" class="row p1"><span>A13</span><h3>恢复设计文件导入检查</h3><p>原生读取器同时识别历史 JSON 与新 ZIP。四份 Figma 和 Sketch 固定样本完成重开和 React 运行。</p><a href="imports.json" aria-label="查看恢复设计文件导入检查的证据">证据</a></article>
+<article id="A14" class="row p2"><span>A14</span><h3>补验 Mac 面板</h3><p>本轮复核 12 个历史待验编号的代表操作，包含分区、网格、切片、规范校验、评论、检查模式及受控对话。</p><a href="desktop.json" aria-label="查看补验 Mac 面板的证据">证据</a></article>
+</section>
+<section id="sample"><header><h2>拿同一份订单稿试一次</h2><div class="tabs" id="themes" aria-label="切换主题"><button aria-pressed="true">浅色</button><button aria-pressed="false">深色</button></div></header>
+<div class="demo"><figure><a id="photo" href="samples/orders-light-390.png"><img src="samples/orders-light-390.png" alt="订单测试稿，订单 A-1024 的状态已改为已付款"></a></figure>
+<div><h3>从“待付款”改成“已付款”</h3><p>这是为复测生成的示例。在工程中修改订单状态，回写后仍是嵌套组件的文字覆盖。保存再打开，分别直达、跨页进入、返回，检查两套主题下的布局与交互。</p>
+<div class="links"><a id="native" class="action" href="samples/orders-light.forma" download>下载设计稿</a><a class="action" id="source" href="samples/orders-light-react.zip" download>下载 React 工程</a><a id="wide" href="samples/orders-light-1440.png">查看宽屏</a></div><p><small>每个引擎 30 组 · 375 / 390 / 768 / 1024 / 1440 px</small></p>
+<div class="links"><a href="mixed.json">Chrome</a><a href="mixed-webkit.json">WebKit</a><a href="mixed-firefox.json">Firefox</a></div></div></div></section>
+<section><header><h2>扩大试用前还需要验证</h2></header><div class="steps">
+<div><h3>移动真机</h3><p>在 iOS Safari 和 Android Chrome 复测触摸、滚动、返回及输入。桌面引擎测试没有覆盖硬件差异。</p></div>
+<div><h3>真实模型</h3><p>用 5 对同题比较串行与双页生成，邀请 3 名独立评审，记录可编辑时间、错误、成本及返工。</p></div>
+<div><h3>团队改版</h3><p>3 组设计与开发搭档做 6 道二轮改版任务，记录是否重建、冲突、用时和复用意愿。</p></div>
+</div></section></main>
+<footer><a href="../desktop-0.27.0.json">安装包与签名</a><a href="desktop.json">Mac 操作</a><a href="summary.json">测试汇总</a><a href="../../../initiatives/2026-12-12-delivery-reliability/TASKS.md">任务记录</a><p>这里记录 0.27.0 的指定样本。模型采用受控响应。像素核对以单通道差大于 16 为超差，详见各项原始记录。</p></footer>
+<script>
+function tabs(id,change){const buttons=[...document.querySelectorAll('#'+id+' button')];buttons.forEach((button,index)=>button.addEventListener('click',()=>{buttons.forEach(b=>b.setAttribute('aria-pressed',String(b===button)));change(index)}))}
+tabs('filters',i=>document.querySelectorAll('.row').forEach(row=>{row.hidden=!!i&&!row.classList.contains('p'+(i-1))}))
+tabs('themes',i=>{const root='samples/orders-'+(i?'dark':'light');const photo=document.querySelector('#photo');photo.href=root+'-390.png';photo.querySelector('img').src=photo.href;document.querySelector('#wide').href=root+'-1440.png';document.querySelector('#source').href=root+'-react.zip';document.querySelector('#native').href=root+'.forma'})
+</script></body></html>

@@ -444,13 +444,18 @@ function nodeLocation(node: DesignNode, byId: Map<string, DesignNode>) {
   return { path: names.join(" / "), locked };
 }
 
+function selectionSubtrees(ctx: DesignChatContext) {
+  const roots = ctx.selectionIds ?? (ctx.selection ? [ctx.selection] : []);
+  return roots.length ? subtreeIds(ctx.document, roots) : null;
+}
+
 function searchNodes(
   ctx: DesignChatContext,
   args: z.infer<typeof schemas.search_nodes>,
 ) {
   const doc = ctx.document,
     active = doc.activePage ?? "first";
-  const scope = ctx.selection ? subtreeIds(doc, [ctx.selection]) : null;
+  const scope = selectionSubtrees(ctx);
   const ids = args.ids && new Set(args.ids);
   const rows = pageList(doc)
     .filter((p) => !args.pageId || p.id === args.pageId)
@@ -510,7 +515,7 @@ function nodeDetails(
   args: z.infer<typeof schemas.get_node_details>,
 ) {
   const doc = ctx.document,
-    scope = ctx.selection ? subtreeIds(doc, [ctx.selection]) : null;
+    scope = selectionSubtrees(ctx);
   const ids = new Set(args.ids);
   const detail = [];
   const missing = new Set(ids);
@@ -871,6 +876,7 @@ function overview(ctx: DesignChatContext) {
     rootCount,
     totalNodes: doc.nodes.length,
     placement: computeArtboardPlacement(doc, ctx.viewportCenter),
+    ...(ctx.selectionIds?.length && { selectionIds: ctx.selectionIds }),
     selection: selected
       ? {
           id: selected.id,
@@ -1509,7 +1515,8 @@ export class FormaToolExecutor {
   get scopePlanDisabledReason() {
     if (this.ctx.confirmedScope)
       return "范围已确认，请直接生成画板，不要再次提问";
-    if (this.ctx.selection) return "局部选区修改请直接生成，不需要范围确认";
+    if (this.ctx.selection || this.ctx.selectionIds?.length)
+      return "局部选区修改请直接生成，不需要范围确认";
   }
 
   private readContext(ids: string[], defaultToShadow = false) {
@@ -1724,7 +1731,7 @@ export class FormaToolExecutor {
   }
 
   private async proposeHtml(value: unknown, mediaOptions: MediaOptions) {
-    if (this.ctx.selection)
+    if (this.ctx.selection || this.ctx.selectionIds?.length)
       throw Error("请用 propose_design_changes 在选区内提交 Blueprint 修改");
     const args = schemas.propose_html_design.parse(value);
     const targetLibraryId =

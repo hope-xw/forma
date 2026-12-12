@@ -307,6 +307,8 @@ export interface AgentChatRequest {
   document: DesignDocument;
   selection: string | null;
   selectionCount?: number;
+  selectionIds?: string[];
+  protectedEdits?: import("../agent/edit-scope").ProtectedEdit[];
   profileId?: string;
   model?: string;
   history?: AgentHistoryTurn[];

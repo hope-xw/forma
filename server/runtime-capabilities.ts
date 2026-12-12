@@ -1,9 +1,16 @@
+import { reactSources } from "./react-sources";
+import { wireProjectActions } from "../src/compiler/file-project";
+import { layerComponent } from "../src/domain/component-slots";
+import { changeProfile } from "../src/domain/color-profile";
+import { effectiveModes, resolvedDocument } from "../src/domain/design-system";
+import { linkedPrototypeScene } from "../src/domain/prototype";
 import { z } from "zod";
 import { validateProposal, type Transaction } from "../src/agent/provider";
 import { componentProjectFiles } from "../src/compiler/component-project";
 import { exportTokenFiles } from "../src/compiler/design-tokens";
 import {
   exportInteractiveReact,
+  reactProjectFiles,
   runtimeNodes,
   unwrapSectionsAndSlices,
 } from "../src/compiler/runtime";
@@ -191,6 +198,88 @@ function tokenFiles(doc: DesignDocument) {
   return exportTokenFiles({ ...doc, designSystem: system });
 }
 
+// A paired subtree must not carry the other boards' image and font collections.
+// Include assets from the same reusable variants that componentProjectFiles emits.
+function withReferencedAssets(doc: DesignDocument): DesignDocument {
+  const images = new Set<string>(),
+    fonts = new Set<string>();
+  const visit = (node: DesignNode) => {
+    if (node.image) images.add(node.image.assetId);
+    if (node.style.fontFamily) fonts.add(node.style.fontFamily);
+    for (const run of node.textRuns ?? [])
+      if (run.style.fontFamily) fonts.add(run.style.fontFamily);
+  };
+  const used = new Set<string>();
+  for (const node of resolvedDocument(doc).nodes) {
+    visit(node);
+    const ref = layerComponent(doc, node);
+    if (!ref) continue;
+    const key = JSON.stringify([ref.libraryId, ref.componentId]);
+    if (used.has(key)) continue;
+    used.add(key);
+    const component = doc.libraries?.[ref.libraryId]?.components.find(
+      (c) => c.id === ref.componentId,
+    );
+    for (const variant of component?.variants ?? [])
+      resolvedDocument({ ...doc, nodes: variant.nodes }).nodes.forEach(visit);
+  }
+  return {
+    ...doc,
+    images: Object.fromEntries(
+      Object.entries(doc.images ?? {}).filter(([id]) => images.has(id)),
+    ),
+    fonts: Object.fromEntries(
+      Object.entries(doc.fonts ?? {}).filter(([id]) => fonts.has(id)),
+    ),
+  };
+}
+
+function reactExportScene(doc: DesignDocument, ids: Set<string> | null) {
+  const scene = ids
+    ? scopedDocument(doc, ids)
+    : currentPageOnly(linkedPrototypeScene(doc));
+  // Only copy inherited modes, never the omitted ancestors or their actions.
+  if (ids && doc.designSystem) {
+    for (const node of scene.nodes) {
+      if (node.parentId) continue;
+      const original = findLayer(doc, node.id);
+      if (original?.parentId)
+        node.variableModes = effectiveModes(doc, original);
+    }
+  }
+  const unwrapped = unwrapSectionsAndSlices(scene);
+  const roots = unwrapped.nodes.filter((n) => !n.parentId);
+  if (!roots.length) throw new Error("当前范围没有可导出的画板或图层");
+  if (ids) {
+    // Canvas coordinates are incidental. Keep relative offsets inside a section.
+    const left = Math.min(...roots.map((n) => n.style.x));
+    const top = Math.min(...roots.map((n) => n.style.y));
+    for (const root of roots)
+      root.style = {
+        ...root.style,
+        x: root.style.x - left,
+        y: root.style.y - top,
+      };
+  }
+  return unwrapped;
+}
+
+function runtimeProject(doc: DesignDocument) {
+  const { runtime, player } = reactSources();
+  const files = reactProjectFiles(doc, runtime, player, false, "inline");
+  files["src/DesignPage.tsx"] = wireProjectActions(files["src/DesignPage.tsx"]);
+  if (!doc.designSystem) {
+    const legacy = tokenFiles(doc);
+    const faces = files["src/tokens.css"];
+    Object.assign(files, legacy);
+    files["src/tokens.css"] = faces + "\n" + legacy["src/tokens.css"];
+  }
+  // Only the file-menu archive contains the original and the revision manifest.
+  files["README.md"] =
+    "# Forma React\n\nRun npm install, npm run build and npm run dev. Connect business handlers in src/business.ts. Referenced assets are embedded. For design writeback or revision updates use the original project ZIP from Forma.\n";
+  return files;
+}
+
 export function exportReactCode(
   doc: DesignDocument,
   selection: string | null,
@@ -205,26 +294,55 @@ export function exportReactCode(
   if (ids && allowed && target) {
     for (const id of ids) if (!allowed.has(id)) ids.delete(id);
   }
-  const unwrapped = unwrapSectionsAndSlices(
-    ids ? scopedDocument(doc, ids) : doc,
-  );
+  const unwrapped = reactExportScene(doc, ids);
+  const project = includeComponents && includeTokens;
   const files: Record<string, string> = {};
-  if (includeComponents)
-    Object.assign(
-      files,
-      componentProjectFiles(unwrapped, (page) =>
-        runtimeNodes(page, undefined, true),
-      ),
+  if (project) {
+    const scoped = withReferencedAssets(unwrapped);
+    const output = scoped.exportColorProfile
+      ? changeProfile(scoped, scoped.exportColorProfile, "export")
+      : scoped;
+    Object.assign(files, runtimeProject(output));
+  } else {
+    if (includeComponents)
+      Object.assign(
+        files,
+        componentProjectFiles(unwrapped, (page) =>
+          runtimeNodes(page, undefined, true),
+        ),
+      );
+    files["src/DesignPage.tsx"] = exportInteractiveReact(
+      unwrapped,
+      false,
+      includeComponents,
+      {
+        module: "DesignPage",
+        files,
+      },
     );
-  files["src/DesignPage.tsx"] = exportInteractiveReact(unwrapped, false, true, {
-    module: "DesignPage",
-    files,
-  });
-  if (includeTokens) Object.assign(files, tokenFiles(unwrapped));
+    if (includeTokens) Object.assign(files, tokenFiles(unwrapped));
+  }
+  const dependencies = new Set<string>();
+  if (!project) {
+    dependencies.add("src/FormaRuntime.tsx");
+    if (files["src/DesignPage.tsx"].includes('from "./PrototypePlayer"')) {
+      dependencies.add("src/PrototypePlayer.tsx");
+      dependencies.add("src/prototype-machine.ts");
+    }
+    if (Object.keys(unwrapped.images ?? {}).length)
+      dependencies.add("src/design-images.ts");
+    if (!includeTokens) dependencies.add("src/tokens.css");
+  }
   const filePaths = Object.keys(files).sort();
   return {
     targetId: targetId ?? doc.activePage ?? "page",
     targetName: target?.name ?? doc.name,
+    delivery: {
+      kind: project ? ("project" as const) : ("snippet" as const),
+      host: "React 19 + TypeScript + Vite",
+      requiredFiles: [...dependencies],
+      writeback: false,
+    },
     revision: doc.revision,
     files,
     filePaths,

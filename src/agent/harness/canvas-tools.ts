@@ -1,3 +1,4 @@
+import { agentTargets, assertAgentWrite } from "../edit-scope";
 import { matchesConfirmedDraft } from "./confirmed-draft";
 import { DOMParser, XMLSerializer } from "@xmldom/xmldom";
 import { z } from "zod";
@@ -438,6 +439,7 @@ type ToolResult = Record<string, unknown>;
 type HeadlessSection = { id: string; payload: CompileHtmlSectionBridgePayload };
 
 export class HarnessCanvasToolExecutor implements HarnessToolExecutorInterface {
+  private readonly initialContext: HarnessChatContext;
   private readonly ctx: HarnessChatContext;
   private readonly legacy: FormaToolExecutor;
   private readonly headlessSectionsByArtboard = new Map<
@@ -486,7 +488,13 @@ export class HarnessCanvasToolExecutor implements HarnessToolExecutorInterface {
       ...ctx,
       runId: ctx.runId ?? crypto.randomUUID(),
       document: structuredClone(ctx.document),
+      selectionIds: ctx.selectionIds?.slice(),
+      pinContext: structuredClone(ctx.pinContext),
+      protectedEdits: structuredClone(ctx.protectedEdits),
     };
+    // The working document advances by replacement. Keep the submitted
+    // snapshot even if the caller changes selection while a tool is running.
+    this.initialContext = { ...this.ctx };
     if (ctx.selection && (ctx.selectionCount ?? 1) === 1)
       this.selectedBlankBoardId = emptyFrames(ctx.document).find(
         (n) => n.id === ctx.selection && !n.locked && !n.instance,
@@ -586,11 +594,16 @@ export class HarnessCanvasToolExecutor implements HarnessToolExecutorInterface {
         hasEpisodes:
           Boolean(this.ctx.recalledEpisodes?.length) &&
           !this.legacy.episodeToolBudgetExhausted,
-        enableHtmlDesign: !this.ctx.selection,
+        enableHtmlDesign:
+          !this.ctx.selection &&
+          !this.ctx.selectionCount &&
+          !this.ctx.selectionIds?.length,
         enableScopePlan:
           this.options.enableScopePlan !== false &&
           !this.ctx.confirmedScope &&
-          !this.ctx.selection,
+          !this.ctx.selection &&
+          !this.ctx.selectionCount &&
+          !this.ctx.selectionIds?.length,
         enableImageGeneration: Boolean(this.options.imageGenerator),
       }).filter(
         (t) =>
@@ -679,6 +692,12 @@ export class HarnessCanvasToolExecutor implements HarnessToolExecutorInterface {
         operations,
         baseRevision: this.workingDocument.revision,
       });
+    assertAgentWrite(
+      this.initialContext,
+      this.initialContext.document,
+      next,
+      (this.planManager.plan?.screens.length ?? 0) > 1,
+    );
     indexPublishedScene(next);
     this.ctx.document = next;
     this.changes += operations.length;
@@ -849,8 +868,9 @@ export class HarnessCanvasToolExecutor implements HarnessToolExecutorInterface {
   }
   private appendTarget(args: { artboardId: string; replaceNodeId?: string }) {
     const board = this.board(args.artboardId);
+    const selected = agentTargets(this.ctx, this.workingDocument);
     if (
-      (this.ctx.selection && this.ctx.selection !== board.id) ||
+      (selected.size && !selected.has(board.id)) ||
       isLocked(this.workingDocument, board.id) ||
       board.instance
     )
@@ -1199,7 +1219,8 @@ export class HarnessCanvasToolExecutor implements HarnessToolExecutorInterface {
   private tokens(raw: unknown, step: number) {
     const { tokens, designDirectionMarkdown } =
       schemas.set_design_tokens.parse(raw);
-    if (this.ctx.selection) throw Error("选区任务不能修改全局变量或设计方向");
+    if (agentTargets(this.initialContext, this.initialContext.document).size)
+      throw Error("选区任务不能修改全局变量或设计方向");
     const operations: Operation[] = [];
     let system: DesignDocument["designSystem"];
     for (const [id, token] of Object.entries(tokens ?? {})) {
@@ -1827,9 +1848,11 @@ export class HarnessCanvasToolExecutor implements HarnessToolExecutorInterface {
           // A declared multi-screen flow may grow beyond its initially blank canvas.
           if (
             this.selectedBlankBoardId &&
+            !this.ctx.pinContext &&
             (this.planManager.plan?.screens.length ?? 0) > 1
           ) {
             this.ctx.selection = null;
+            this.ctx.selectionIds = [];
             this.ctx.selectionCount = 0;
           }
           break;

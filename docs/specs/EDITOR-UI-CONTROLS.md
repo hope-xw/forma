@@ -1,9 +1,11 @@
 # 编辑器功能入口、图标按钮与悬停提示规格
 
-- **最近更新**：2026-12-11
+- **最近更新**：2026-12-12
 - **状态**：已实施并验收
 - **核心实现**：[TooltipHost.tsx](../../src/editor/TooltipHost.tsx)、[ui3-theme.css](../../src/editor/ui3-theme.css)、[canvas-feel.css](../../src/editor/canvas-feel.css)、[agent-wave-a.css](../../src/editor/agent-wave-a.css)、[agent-wave-b.css](../../src/editor/agent-wave-b.css)、[Inspector.tsx](../../src/editor/Inspector.tsx)、[Canvas.tsx](../../src/editor/Canvas.tsx)及各编辑器区域组件
 - **关联验收**：[编辑器验收记录](../EDITOR-ACCEPTANCE.md)
+
+**2026-12-12**　⇧D 切换到开发检查时保护设计内容，保留状态与标注。资源 → 规范 → 语义颜色提供「绑定变量」与「仅应用色值」。[操作、限制与验收](DELIVERY-RELIABILITY.md)
 
 文件菜单的「从 React 工程回写设计稿…」打开源码 ZIP 选择器。接受外部提案期间禁用。预览有冲突时禁用应用，未映射代码显示来源并保留「仅应用已识别改动」选项。[回写协议](REACT-PROJECT-UPDATES.md)
 

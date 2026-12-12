@@ -1,0 +1,182 @@
+{
+  "dev-readonly": {
+    "before": {
+      "devVisible": true,
+      "rectangles": 1,
+      "layerRows": 1,
+      "left": "543px",
+      "selected": true
+    },
+    "afterNudge": {
+      "devVisible": true,
+      "rectangles": 1,
+      "layerRows": 1,
+      "left": "544px",
+      "selected": true
+    },
+    "afterBackspace": {
+      "devVisible": true,
+      "rectangles": 0,
+      "layerRows": 0,
+      "left": null,
+      "selected": false
+    },
+    "afterUndo": {
+      "devVisible": false,
+      "rectangles": 1,
+      "layerRows": 1,
+      "left": "544px",
+      "selected": true
+    }
+  },
+  "delivery-reopen": {
+    "source": "teahouse.forma",
+    "sourceKind": "teahouse",
+    "before": "茶单首页",
+    "after": "茶单首页 · 人工复核",
+    "boardIds": [
+      "a6e0f903-3dc7-4264-ab0d-d2e700f85ba6",
+      "d47a3b97-6527-4925-aacd-9f10c8366137",
+      "f10f85da-14bc-4426-b57f-1873d369aad0",
+      "ea5dbff0-6f42-4a4b-9029-709bba661678"
+    ],
+    "totalNodes": 127,
+    "updatedIds": [
+      "a6e0f903-3dc7-4264-ab0d-d2e700f85ba6"
+    ],
+    "freshBrowserContext": true,
+    "verifiedNavigation": [
+      "茶单首页 · 人工复核",
+      "茶品详情",
+      "确认订单",
+      "下单成功",
+      "茶单首页 · 人工复核"
+    ],
+    "pageErrors": []
+  },
+  "section-preview": {
+    "scope": "Isolated real overlay, 2 boards, 2,004 source nodes. Timing is DOM update + layout, excluding paint and model latency.",
+    "before": [
+      [
+        32,
+        117.6,
+        312,
+        76
+      ],
+      [
+        32,
+        193.6,
+        312,
+        64
+      ],
+      [
+        376,
+        117.6,
+        312,
+        177.6
+      ]
+    ],
+    "after": [
+      [
+        32,
+        117.6,
+        312,
+        144
+      ],
+      [
+        32,
+        261.6,
+        312,
+        64
+      ],
+      [
+        376,
+        117.6,
+        312,
+        177.6
+      ]
+    ],
+    "safety": {
+      "unchanged": true,
+      "ranScript": false,
+      "hit": false,
+      "blockedElements": 0,
+      "isolated": true
+    },
+    "attemptedExternalRequests": 0,
+    "remainingAfterAbort": 0,
+    "timings": {
+      "updates": 30,
+      "p50Ms": 1.5,
+      "p95Ms": 1.7000000476837158
+    }
+  },
+  "agent-wave-ab": {
+    "coldAgentRequests": 0,
+    "offlineCutoutVerified": true,
+    "imageGeneratedVerified": true,
+    "designDirectionAppliedAndUndone": true,
+    "streamingPartialCount": 3,
+    "streamingPreviewObserved": true,
+    "interactivePrototypeVerified": true,
+    "fastRoutingModelUsed": "wave-mini",
+    "explorationVerified": true,
+    "slidersNonCompoundingVerified": true,
+    "codeConnectScannedComponents": 2,
+    "devModeCodeConnectVerified": true,
+    "pinContextVerified": true,
+    "sketchReconstructVerified": true,
+    "darkThemeContrastChecked": true,
+    "exportZipBytes": 59889
+  },
+  "audit-scope": {
+    "selected": [
+      "mkt-nav-link-0",
+      "mkt-nav-link-1"
+    ],
+    "wire": [
+      {
+        "selection": null,
+        "selectionCount": 2
+      }
+    ],
+    "calls": 2,
+    "before": {
+      "revision": 0,
+      "texts": {
+        "mkt-brand-name": "Aura Studio",
+        "mkt-nav-link-0": "核心能力",
+        "mkt-nav-link-1": "设计系统"
+      }
+    },
+    "after": {
+      "revision": 1,
+      "texts": {
+        "mkt-brand-name": "越界测试",
+        "mkt-nav-link-0": "核心能力",
+        "mkt-nav-link-1": "设计系统"
+      }
+    },
+    "undone": {
+      "revision": 2,
+      "texts": {
+        "mkt-brand-name": "Aura Studio",
+        "mkt-nav-link-0": "核心能力",
+        "mkt-nav-link-1": "设计系统"
+      }
+    },
+    "trace": [
+      {
+        "mutate": true,
+        "toolFeedback": []
+      },
+      {
+        "mutate": true,
+        "toolFeedback": [
+          "{\"ok\":true,\"appliedCount\":1,\"createdNodeIds\":[],\"lintSummary\":{\"issueCount\":0,\"topIssues\":[]}}"
+        ]
+      }
+    ],
+    "context": "我\n只把已选的两个导航文字改为大写，不要修改其他图层。\nForma AI\n2 次生成请求\n已写入画布\n已结束测试。\n~1 调整\n生成过程 · 1 步操作\n极速 · 选区局部调整 · deepseek-flash"
+  }
+}

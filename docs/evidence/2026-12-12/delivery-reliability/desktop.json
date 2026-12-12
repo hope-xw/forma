@@ -1,0 +1,262 @@
+{
+  "version": "0.27.0",
+  "launch": "Directly from the read-only DMG using --forma-offscreen-qa and isolated profiles",
+  "checks": {
+    "token-apply": {
+      "variable": "mobile-color-accent",
+      "light": "#246bfd",
+      "dark": "#77a3ff",
+      "literal": true,
+      "undo": true,
+      "reloaded": true,
+      "padding": "4px 12px 2px 32px",
+      "measured": [
+        "32px",
+        "24px"
+      ],
+      "tsxCompiled": true
+    },
+    "figma-new-panels": {
+      "presetGroups": 7,
+      "section": true,
+      "sliceAndBatchExport": true,
+      "exportFiles": [
+        "切片.svg",
+        "切片-retina.png"
+      ],
+      "guideTypes": [
+        "rows",
+        "grid",
+        "columns"
+      ],
+      "readyAndAnnotated": true,
+      "pencilUndo": true,
+      "commentResolved": true,
+      "pageIssues": 1,
+      "layoutGuides": true,
+      "wcagContrast": true,
+      "scaleTool2xUndo": true,
+      "outlineMode": true,
+      "designLint": true,
+      "comments": true,
+      "devMode": true
+    },
+    "dev-readonly": {
+      "before": {
+        "devVisible": true,
+        "rectangles": 1,
+        "layerRows": 1,
+        "left": "529px",
+        "selected": true
+      },
+      "afterNudge": {
+        "devVisible": true,
+        "rectangles": 1,
+        "layerRows": 1,
+        "left": "529px",
+        "selected": true
+      },
+      "afterBackspace": {
+        "devVisible": true,
+        "rectangles": 1,
+        "layerRows": 1,
+        "left": "529px",
+        "selected": true
+      },
+      "edited": {
+        "devVisible": false,
+        "rectangles": 1,
+        "layerRows": 1,
+        "left": "530px",
+        "selected": true
+      },
+      "restored": {
+        "devVisible": false,
+        "rectangles": 1,
+        "layerRows": 1,
+        "left": "529px",
+        "selected": true
+      }
+    },
+    "optional-gateway": {
+      "modelRequests": 0,
+      "manualEditor": true
+    },
+    "agent-canvas-chat": {
+      "projectMemory": {
+        "migratedEpisodes": 6,
+        "selectedBoardsArchived": 2,
+        "durableCommittedRoots": 2,
+        "promotionRetriedAfterQuotaError": true,
+        "crossFileTools": [
+          "search_project_episodes",
+          "get_episode_details"
+        ]
+      },
+      "guideContrast": {
+        "light": {
+          "status": 6.406530849084771,
+          "error": 6.4700447145121895
+        },
+        "dark": {
+          "status": 7.310717861923301,
+          "error": 7.357978071216264
+        }
+      },
+      "officialGuideAndAnnotationsPreserved": true,
+      "compiledCampaignArtboards": 2,
+      "exportedProject": {
+        "path": "output/playwright/agent-canvas-chat-check.zip",
+        "bytes": 85995
+      },
+      "editedInstanceTextAndVariant": true,
+      "reopenedExportedDesign": true,
+      "libraryPlaybookEdited": true,
+      "assetAnnotationsUndoable": true,
+      "scopeConfirmOneShot": true,
+      "hybridMultiArtboardVerified": true,
+      "hybridTokenBindings": 2,
+      "startupAgentRequests": 0,
+      "explicitProvider": true,
+      "prefixConflict": true,
+      "metadataSource": "provider-api",
+      "refreshPreservedOverrides": true,
+      "importedSkill": true,
+      "loginToolCallsPerPrompt": [
+        4,
+        3
+      ],
+      "activatedSkillsPerPrompt": [
+        2,
+        1
+      ],
+      "appliedNodes": 5,
+      "singleStepUndo": true,
+      "htmlFirstCompiled": true,
+      "htmlFirstLayers": 5,
+      "automaticCritiqueRequests": 0,
+      "staleConfirmationStopped": true
+    }
+  },
+  "stream": {
+    "version": "0.27.0",
+    "protocol": "forma:",
+    "result": [
+      {
+        "theme": "light",
+        "viewport": {
+          "width": 1460,
+          "height": 960
+        },
+        "measurements": [
+          {
+            "phase": "intro",
+            "visibleBeforeRelease": true,
+            "observedMs": 30
+          },
+          {
+            "phase": "header",
+            "visibleBeforeRelease": true,
+            "observedMs": 66
+          },
+          {
+            "phase": "tea",
+            "visibleBeforeRelease": true,
+            "observedMs": 8
+          },
+          {
+            "phase": "outro",
+            "visibleBeforeRelease": true,
+            "observedMs": 31
+          }
+        ],
+        "undoRestoredEmptyBoard": true,
+        "inlineStreamAndAbort": true
+      },
+      {
+        "theme": "dark",
+        "viewport": {
+          "width": 1200,
+          "height": 600
+        },
+        "measurements": [
+          {
+            "phase": "intro",
+            "visibleBeforeRelease": true,
+            "observedMs": 29
+          },
+          {
+            "phase": "header",
+            "visibleBeforeRelease": true,
+            "observedMs": 63
+          },
+          {
+            "phase": "tea",
+            "visibleBeforeRelease": true,
+            "observedMs": 6
+          },
+          {
+            "phase": "outro",
+            "visibleBeforeRelease": true,
+            "observedMs": 28
+          }
+        ],
+        "undoRestoredEmptyBoard": true,
+        "inlineStreamAndAbort": true
+      }
+    ]
+  },
+  "delivery": {
+    "version": "0.27.0",
+    "protocol": "forma:",
+    "result": [
+      {
+        "theme": "light",
+        "dual": false,
+        "peak": 0,
+        "autoResumes": 1,
+        "canceledDetailDraft": false,
+        "finished": 4,
+        "submitted": 1,
+        "undoFrames": 1
+      },
+      {
+        "theme": "dark",
+        "dual": true,
+        "peak": 2,
+        "autoResumes": 0,
+        "canceledDetailDraft": true,
+        "finished": 4,
+        "submitted": 1,
+        "undoFrames": 1
+      }
+    ]
+  },
+  "external": {
+    "desktop-mcp": {
+      "startupAgentRequests": 0,
+      "mcpHttpToolCount": 11,
+      "mcpPreviewSvg": true,
+      "mcpExportReact": true,
+      "readOnlyBlockedWrite": true,
+      "a2aAgentCardSkills": [
+        "audit_design_system",
+        "design_to_react",
+        "generate_ui",
+        "refine_artboard"
+      ],
+      "a2aOfflineAuditAndExport": true,
+      "a2aHitlEditedDelivery": true,
+      "a2aTrustedAutoApplyAndUndo": true,
+      "shortWindowFit": true
+    }
+  },
+  "independentBuild": {
+    "name": "desktop-mcp-a2a",
+    "targetId": "desktop-selection",
+    "fileCount": 11,
+    "rendered": 6,
+    "errors": [],
+    "browser": "158.0.8127.108"
+  }
+}

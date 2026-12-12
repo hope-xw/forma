@@ -86,6 +86,10 @@ export function sizingMode(
     return "fill";
   return "fixed";
 }
+/** Buttons created before per-side padding always rendered with 8 px, even if style.padding was set. */
+export function buttonInsets(node: DesignNode) {
+  return node.style.insets ?? { top: 8, right: 8, bottom: 8, left: 8 };
+}
 export function flowInsets(node?: DesignNode) {
   const s = node?.style,
     p = s?.padding ?? 0,
@@ -406,8 +410,8 @@ export function sizeScene(doc: DesignDocument): DesignDocument {
       i = flowInsets(n);
     if (sizingMode(n, parent, axis) === "hug") {
       if (n.type === "button") {
-        // Native buttons render with 8px padding on either side of the label.
-        if (textMetrics) n.style.width = textMetrics(n).width + 16;
+        const { left, right } = buttonInsets(n);
+        if (textMetrics) n.style.width = textMetrics(n).width + left + right;
         return;
       }
       if (n.type === "text") {

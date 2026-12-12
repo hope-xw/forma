@@ -1,9 +1,11 @@
 # 多页设计任务的执行与交付
 
-- **最近更新日期**：2026-12-11
+- **最近更新日期**：2026-12-12
 - **状态**：已实施并验收（首期，双页分工可选）
 - **关联源码**：[执行入口](../../src/agent/harness/index.ts)、[续做和用量](../../src/agent/harness/delivery-checkpoint.ts)、[计划验收](../../src/agent/harness/design-plan.ts)、[双页分工](../../src/agent/harness/parallel-pages.ts)、[引擎与生成选项](../../src/editor/AgentPanel.tsx)、[结果卡](../../src/editor/agent/DeliveryFilesCard.tsx)
 - **验收**：[回放、真实模型及独立工程](../evidence/2026-12-11/agent-delivery/REPORT.md)
+
+**2026-12-12**　多选与图钉局改必须附目标 ID。页面创建任务要有实际产物，计划按钮按可见文字核对。[操作、限制与验收](DELIVERY-RELIABILITY.md)
 
 | 设计师操作 | 执行条件与结果 |
 | --- | --- |

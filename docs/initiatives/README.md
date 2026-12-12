@@ -35,6 +35,7 @@ docs/initiatives/<YYYY-MM-DD>-<slug>/
 
 | 课题目录 | 状态 | 启动日期 | 核心目标 | 关联长期规格 |
 | --- | --- | --- | --- | --- |
+| [2026-12-12-delivery-reliability](2026-12-12-delivery-reliability/PRD.md) | 0.27.0 首期已验收，扩大试点待测 | 2026-12-12 | [16 项工作流与 14 组问题](../evidence/2026-12-12/project-audit/REPORT.md)，防误改、回写保真与二次改版试点 | [React 工程](../specs/REACT-PROJECT-UPDATES.md) · [多页交付](../specs/AGENT-DESIGN-DELIVERY.md) |
 | [2026-12-11-live-generation](2026-12-11-live-generation/PRD.md) | 已实施并验收 | 2026-12-11 | 对话、区块参数、并行草稿与真实 CLI 增量 | [流式生成](../specs/AGENT-LIVE-GENERATION.md) |
 | [2026-12-11-agent-delivery](2026-12-11-agent-delivery/PRD.md) | 已实施并验收（0.25.0 首期，双页分工可选） | 2026-12-11 | 按设计交付结果续做、多 Agent 分工与画布反馈、开源技能和视觉质量盲评 | [Agent 生成引擎](../specs/AGENT-GENERATION-V2.md) |
 | [2026-12-03-agent-progress](2026-12-03-agent-progress/PRD.md) | v0.24.1 缺陷修复 | 2026-12-03 | 选中空画板时的多页预算、停滞检测与中断续画 | [Agent 生成引擎](../specs/AGENT-GENERATION-V2.md) |

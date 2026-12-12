@@ -1,6 +1,6 @@
 {
   "name": "design-platform",
-  "version": "0.26.0",
+  "version": "0.27.0",
   "description": "Forma — Web & 移动 H5 设计与 React/TypeScript 工程交付工作台",
   "author": "Forma Team",
   "license": "MIT",
@@ -27,7 +27,7 @@
     "desktop:build": "npm run build && npm run desktop:service && npm run desktop:agent && electron-builder",
     "dev:libraries": "node --import tsx server/library-service.ts",
     "desktop:service": "esbuild server/library-service.ts --platform=node --bundle --format=esm --outfile=out-electron/library-service.mjs",
-    "desktop:agent": "esbuild server/agent-service.ts --platform=node --bundle --format=esm --external:jsdom --external:jsdom/* --external:canvas --external:source-map-support --banner:js=\"import { createRequire as __formaCreateRequire } from 'node:module'; const require = __formaCreateRequire(import.meta.url);\" --outfile=out-electron/agent-service.mjs"
+    "desktop:agent": "node --import tsx scripts/build-agent.mjs"
   },
   "build": {
     "appId": "com.forma.design",

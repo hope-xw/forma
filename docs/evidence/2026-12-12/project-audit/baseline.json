@@ -1,0 +1,139 @@
+{
+  "date": "2026-12-12",
+  "version": "0.26.0",
+  "os": "macOS 27.2.1 arm64",
+  "node": "25.8.0",
+  "npm": "11.11.0",
+  "browser": "Chrome 158.0.8127.108",
+  "commit": "07c769e8905e0e2d9dbf5c3eb3805ecd432f7270",
+  "tag": "66c22f7aaea1b9c6292678d7c62ac130a63732cf",
+  "filesAfterTag": [
+    "docs/evidence/2026-12-11/live-generation/REPORT.md",
+    "docs/evidence/2026-12-11/live-generation/before/light.json",
+    "docs/evidence/2026-12-11/live-generation/publication.json",
+    "docs/initiatives/2026-12-11-live-generation/TASKS.md"
+  ],
+  "desktopLocal": [
+    {
+      "name": "Forma-0.26.0-arm64.dmg",
+      "bytes": 126568749,
+      "sha256": "33d422930d60ead576f46ebc92e667cac206e361e0e0a69b14a88290148bbd06",
+      "matchesLocal": true
+    },
+    {
+      "name": "Forma-0.26.0-arm64.zip",
+      "bytes": 122098627,
+      "sha256": "e12a5a1b19e88e20390e4131e0de0691568d86bbbeb40bbed8512259e61523ae",
+      "matchesLocal": true
+    },
+    {
+      "name": "Forma-0.26.0-arm64.dmg.blockmap",
+      "bytes": 133798,
+      "sha256": "f437a42fc0f1bfd785f475fecdf87b772e3ef4cdd4eebddd70bee735d751a547",
+      "matchesLocal": true
+    },
+    {
+      "name": "Forma-0.26.0-arm64.zip.blockmap",
+      "bytes": 128964,
+      "sha256": "82ca170b3bb8f889135069fed9011fd741ecabb2c4de959927a7631c7234d96b",
+      "matchesLocal": true
+    }
+  ],
+  "sourceFiles": 366,
+  "sourceNewlines": 182701,
+  "largestFiles": {
+    "src/editor/App.tsx": 4268,
+    "src/editor/Inspector.tsx": 3770,
+    "src/agent/blueprint-compiler.ts": 3528,
+    "src/editor/Canvas.tsx": 3414,
+    "src/editor/agent/useAgentSession.ts": 3408,
+    "src/agent/icon-library.ts": 3337,
+    "src/infrastructure/project-memory-store.ts": 3207,
+    "src/editor/ui3-theme.css": 2983,
+    "src/editor/agent-ui.css": 2853,
+    "src/agent/html-to-forma.ts": 2789,
+    "src/domain/vector-outline.ts": 2564,
+    "src/agent/forma-tools.ts": 2349
+  },
+  "specsExcludingIndex": 15,
+  "trackedPrdsAtBaseline": 20,
+  "historicalPanels": 61,
+  "historicalPanelMacPending": [
+    "**03.08** 画布分区（Section）",
+    "**03.09** 比例缩放（Scale）与铅笔（Pencil）",
+    "**03.10** 导出切片（Slice）与批量导出",
+    "**03.11** 视图与观察偏好菜单",
+    "**04.20** 布局参考网格（Layout Guides）",
+    "**04.21** 导出设置面板（Layer Export）",
+    "**04.22** 设计规范校验（Check Designs）",
+    "**06.04** 画布评审评论（Comments）",
+    "**07.04** 开发检查模式（Dev Mode）",
+    "**08.01** 设计助手与多轮对话",
+    "**08.03** 模型供应商与自动适配配置",
+    "**08.04** 画布内联对话生成条"
+  ],
+  "research": {
+    "not_started": 182
+  },
+  "tests": [
+    {
+      "stats": {
+        "tests": 1852,
+        "pass": 1850,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 2,
+        "todo": 0
+      },
+      "skipped": [
+        "installed Codex emits native answer deltas and uses the scoped Forma server",
+        "IndexedDB transactions coordinate independent connections, ignore corrupt records and persist after reopen"
+      ]
+    },
+    {
+      "stats": {
+        "tests": 1852,
+        "pass": 1850,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 2,
+        "todo": 0
+      },
+      "skipped": [
+        "installed Codex emits native answer deltas and uses the scoped Forma server",
+        "IndexedDB transactions coordinate independent connections, ignore corrupt records and persist after reopen"
+      ]
+    }
+  ],
+  "arch": [
+    "Architecture PASS (0 violations)",
+    "as any: 0/0  |  CSS !important: 3/25"
+  ],
+  "format": "All matched files use Prettier code style!",
+  "productionBuild": [
+    "dist/assets/App-BmHE1f7P.css                        67.06 kB │ gzip:    11.93 kB",
+    "dist/assets/App-DlTFxhf3.js                        876.93 kB │ gzip:   299.85 kB",
+    "(!) Some chunks are larger than 500 kB after minification. Consider:",
+    "✓ built in 5.36s"
+  ],
+  "browserCount": 68,
+  "defaultVerifierPassed": 41,
+  "parity": {
+    "boards": 20,
+    "layers": 1828,
+    "pixelsPerPair": 16227848,
+    "maxGeometry": 0,
+    "pairs": {
+      "canvasProjectPixels": {
+        "differentPixels": 93605,
+        "over16": 0,
+        "maximum": 16
+      },
+      "previewProjectPixels": {
+        "differentPixels": 82893,
+        "over16": 0,
+        "maximum": 10
+      }
+    }
+  }
+}

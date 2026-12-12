@@ -40,6 +40,12 @@ export interface A2AReactExportResult {
   files: Record<string, string>;
   filePaths: string[];
   fileCount: number;
+  delivery?: {
+    kind: "project" | "snippet";
+    host: string;
+    requiredFiles: string[];
+    writeback: boolean;
+  };
 }
 
 export interface A2APreviewResult {
@@ -412,8 +418,15 @@ export function createA2AServer({
     ]);
     const { targetId, targetName, revision, filePaths, files, fileCount } =
       project;
+    const delivery = project.delivery ?? {
+      kind: "snippet",
+      host: "React + TypeScript",
+      requiredFiles: [],
+      writeback: false,
+    };
     const artifacts = [
       dataArtifact("react-project-files", {
+        delivery,
         targetId,
         targetName,
         revision,
@@ -450,6 +463,7 @@ export function createA2AServer({
         targetName,
         revision,
         fileCount,
+        delivery,
       }),
     );
     return artifacts;
@@ -630,7 +644,12 @@ export function createA2AServer({
           includeTokens: input.includeTokens,
           includeComponents: input.includeComponents,
         });
-        finish(key, record, artifacts, "React 工程已导出");
+        finish(
+          key,
+          record,
+          artifacts,
+          "React 源码已导出，交付类型与依赖见文件清单",
+        );
       } else {
         const proposal = await adapter.generateProposal(key, {
           taskId: task.id,

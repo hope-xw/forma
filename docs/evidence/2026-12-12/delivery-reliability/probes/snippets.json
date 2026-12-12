@@ -1,0 +1,35 @@
+{
+  "version": "0.27.0",
+  "node": "v25.8.0",
+  "esbuild": "0.28.2",
+  "snippetProbe": [
+    {
+      "text": "增长 1%",
+      "tsx": "<p\n  style={{\n    boxSizing: \"border-box\",\n    width: \"160px\",\n    height: \"36px\",\n    color: \"#1e293b\",\n    fontSize: \"16px\",\n  }}\n>{\"增长 1%\"}</p>",
+      "compiled": true
+    },
+    {
+      "text": "增长 < 1%",
+      "tsx": "<p\n  style={{\n    boxSizing: \"border-box\",\n    width: \"160px\",\n    height: \"36px\",\n    color: \"#1e293b\",\n    fontSize: \"16px\",\n  }}\n>{\"增长 < 1%\"}</p>",
+      "compiled": true
+    },
+    {
+      "text": "单价 > 20",
+      "tsx": "<p\n  style={{\n    boxSizing: \"border-box\",\n    width: \"160px\",\n    height: \"36px\",\n    color: \"#1e293b\",\n    fontSize: \"16px\",\n  }}\n>{\"单价 > 20\"}</p>",
+      "compiled": true
+    }
+  ],
+  "collisionProbe": {
+    "customNames": {
+      "a": "",
+      "b": "--forma-61"
+    },
+    "exportedNames": {
+      "a": "--forma-61-x",
+      "b": "--forma-61"
+    },
+    "boundId": "a",
+    "resolvedFill": "#ee0000",
+    "css": "/* Numbers are unitless; use calc(var(--token) * 1px) for dimensions. */\n\n:root {\n  --forma-61-x: #ee0000;\n  --forma-61: #00bb00;\n}\n\n[data-collection-73=\"m\"] {\n  --forma-61-x: #ee0000;\n  --forma-61: #00bb00;\n}"
+  }
+}

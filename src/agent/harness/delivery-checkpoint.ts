@@ -98,22 +98,29 @@ export function resumeMessages(original: AdapterMessage[], text: string) {
 /** Scope agreed in the editor is authoritative. For free text, require clear creation intent:
  * questions and critique-only prompts still get ordinary conversational answers. */
 export function requestedPages(prompt: string): number {
-  const parts = prompt.toLowerCase().split(/[。！？;；\n]+/);
+  const parts = prompt
+    .normalize("NFKC")
+    .toLowerCase()
+    .replace(/(\p{Script=Han})\s+(?=[\d\p{Script=Han}])/gu, "$1")
+    .replace(/\d{2,5}\s*[×x*]\s*\d{2,5}\s*(?:px)?/gi, " ")
+    .split(/[。!？?;；\n]+/);
   const actions = parts.filter(
     (p) =>
-      !/(?:如何|怎么|为什么|能否解释|是否应该|设计建议|只.{0,3}(?:分析|讨论|解释|建议)|不要(?:创建|画|生成)|how (?:do|can|would|should)|explain|critique|without (?:building|creating))/.test(
-        p,
-      ) &&
-      /(?:制作|做(?:个|一|两|三|四|五|[0-9]|套)|绘制|画(?:一|个|出|两|三|四|五|[0-9])|生成|创建|搭建|设计|重做|重构|\b(?:create|build|generate|draw|design|redesign)\b).{0,100}(?:页|屏|画板|界面|流程|网站|应用|h5|site|screens?|pages?|boards?|checkout|dashboard|app\b)/i.test(
+      !/(?:如何|怎么|怎样|为什么|能否解释|是否应该|设计建议|只.{0,3}(?:分析|讨论|解释|建议)|不要(?:创建|画|生成)|how (?:do|can|would|should)|explain|critique|without (?:building|creating))/.test(
         p,
       ),
   );
-  if (!actions.length) return 0;
-  const action = actions
-    .join("。")
-    .replace(/\d{2,5}\s*[×x*]\s*\d{2,5}\s*(?:px)?/gi, " ");
+  if (
+    !actions.some((p) =>
+      /(?:制作|做(?=[个一二两三四五六七八九十\d套])|绘制|画(?=[个出一二两三四五六七八九十\d])|生成|创建|搭建|设计|重做|重构|\b(?:create|build|generate|draw|design|redesign)\b).{0,100}(?:页|屏|画板|界面|流程|网站|应用|h5|site|screens?|pages?|boards?|checkout|dashboard|app\b)/i.test(
+        p,
+      ),
+    )
+  )
+    return 0;
+  const action = actions.join("。");
   const count =
-    /(?:^|[^第\d])([\d]+|[一二两三四五六七八九十])\s*[个张块]?\s*(?:页|屏|画板)/.exec(
+    /(?:^|[^第\d一二两三四五六七八九十])([\d]+|[一二两三四五六七八九]?十[一二三四五六七八九]?|[一二两三四五六七八九])\s*[个张块]?\s*(?:页|屏|画板)/.exec(
       action,
     )?.[1] ??
     /\b(one|two|three|four|five|six|seven|eight|nine|ten|\d+)\s+(?:screens?|pages?|artboards?)\b/.exec(
@@ -142,6 +149,10 @@ export function requestedPages(prompt: string): number {
     nine: 9,
     ten: 10,
   };
+  if (count?.includes("十")) {
+    const [tens, ones] = count.split("十");
+    return (names[tens] ?? 1) * 10 + (names[ones] ?? 0);
+  }
   return count ? (names[count] ?? Math.max(1, Number(count))) : 1;
 }
 

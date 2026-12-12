@@ -2012,7 +2012,7 @@
     flex-direction: column;
     gap: 6px;
   }
-  .assets-sticky-top .asset-tabs {
+  :is(.assets-sticky-top, .asset-foundations) .asset-tabs {
     background: var(--bg-input);
     border-radius: 6px;
     padding: 2px;
@@ -2021,7 +2021,12 @@
     grid-template-columns: repeat(3, 1fr);
     gap: 2px;
   }
-  .assets-sticky-top .asset-tabs button {
+  .asset-foundations .asset-tabs.foundation-mode {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    margin-bottom: 6px;
+    border: 0;
+  }
+  :is(.assets-sticky-top, .asset-foundations) .asset-tabs button {
     height: 24px;
     border-radius: 4px;
     color: var(--text-secondary);
@@ -2029,7 +2034,7 @@
     font-size: 11px;
     padding: 0 6px;
   }
-  .assets-sticky-top .asset-tabs button.active {
+  :is(.assets-sticky-top, .asset-foundations) .asset-tabs button.active {
     background: var(--bg-panel);
     color: var(--text-primary);
     font-weight: 600;

@@ -1615,8 +1615,13 @@ test("delivery verifies exact interaction direction, source label, visible ances
   group.hidden = true;
   assert.deepEqual(gate().missingFlows, [flows[0]]);
   group.hidden = false;
+  buy.name = label.name = "立即购买";
   label.text = "加入购物车";
   assert.deepEqual(gate().missingFlows, [flows[0]]);
+  product.name = "规格";
+  product.text = "错误按钮";
+  assert.deepEqual(gate().missingFlows, flows.slice(0, 2));
+  product.text = "规格";
   label.text = "立即购买";
   buy.interaction.trigger = "delay";
   assert.deepEqual(gate().missingFlows, [flows[0]]);

@@ -1,5 +1,9 @@
 # Forma 设计工具交接文档
 
+**2026-12-12 · 0.27.0 原稿保护与改版。** [离线验收与可编辑样稿](evidence/2026-12-12/delivery-reliability/index.html) · [实测、边界与复跑](evidence/2026-12-12/delivery-reliability/REPORT.md) · [工作流约定](specs/DELIVERY-RELIABILITY.md) · [任务状态](initiatives/2026-12-12-delivery-reliability/TASKS.md)。开发模式保护设计内容，局改校验多选及手动字段，改跳转保留流程和滚动。语义色默认绑定，可选仅应用色值。回写请用界面工程 ZIP。两轮各 72 个浏览器场景、42 份工程。[大文档实测](evidence/2026-12-12/delivery-reliability/bench.json)中千层以上平铺场景与 128 板聚焦拖动分开记录。移动真机、真实模型盲评、团队改版试点仍待安排。
+
+**2026-12-12 · 0.26.0 修复前盘点。** 先看[可筛选的离线报告](evidence/2026-12-12/project-audit/index.html)、[16 项工作流与 14 组问题](evidence/2026-12-12/project-audit/REPORT.md)及[后续任务](initiatives/2026-12-12-delivery-reliability/TASKS.md)。默认 68 个浏览器场景通过。工程须补跑 `agent-wave-ab` 再验 41 个 ZIP，另测 `assets-libraries`。开发检查误删、AI 多选越界、回写样式失真和流程字段丢失均未修复。下文早期条目保留当时口径，当前文件容器为 `.forma`，MCP 有 11 个工具，源码可通过 Git 标签定位。
+
 **0.26.0 · AI 实时绘制。** 对话和画布快捷栏显示公开文字增量。内置工具有分段参数时可在单次调用内预览，双页独立更新。托管 Codex CLI 的文字逐段显示，画面按整次工具调用落定。[前后对照与真实样本](evidence/2026-12-11/live-generation/REPORT.md) · [支持范围](specs/AGENT-LIVE-GENERATION.md)
 
 **0.25.0 · 多页设计交付。** 一次需求可自动接续到原型完成。内置引擎提供可选双页起稿。已验证真实茶室设计的四步原型、编辑保存重开及独立 React 工程。[验收与样本](evidence/2026-12-11/agent-delivery/REPORT.md) · [交互规格及后续边界](specs/AGENT-DESIGN-DELIVERY.md)。
@@ -86,7 +90,7 @@
 
 **0.6.1**　新增第 50 个面板 **01.06 文件颜色配置**。网页与 Mac 实测文件和新建默认色域、P3 指定与转换、撤销、重开、预览及独立 React 导出。含色域标记的 PNG 在两个导出工程中保留原始字节。03.07、04.14 的 PNG、JPEG、WebP、GIF 置入已有逐格式记录。[颜色管理验收](EDITOR-ACCEPTANCE.md#文件色域与位图交付) · [0.6.1 安装包](../release/Forma-0.6.1-arm64.dmg)
 
-**Gemini 交接核对**　按工作区实物重新打开 Aura 文件和移动库，并核对工具栏、悬停提示、性能、桌面文件打开和 Agent 接口。逐项列出接手时可见的产出、可复现的缺陷与修复；此目录没有可用于区分作者的 Git 提交记录。[交接核对表](EDITOR-ACCEPTANCE.md#核对交接中的完成项)
+**Gemini 交接核对**　按工作区实物重新打开 Aura 文件和移动库，并核对工具栏、悬停提示、性能、桌面文件打开和 Agent 接口。逐项列出接手时可见的产出、可复现的缺陷与修复；当时快照没有可用于区分作者的 Git 提交记录。[交接核对表](EDITOR-ACCEPTANCE.md#核对交接中的完成项)
 
 **网页版与安装版**　0.5.0 使用相同编辑器资源；文件保存空间、系统打开方式及发布组件库所需服务的差异，见[两端核对](EDITOR-ACCEPTANCE.md#网页编辑器与安装版核对)。
 
@@ -117,7 +121,7 @@
 | 主组件、实例与设计系统 | 图层树区分主件、实例和普通组。实例可以改允许的文字与外观、切换变体、重置或显式分离。内部结构受事务层保护。同文件主件修改传播到跨页实例。原生基础体系含 3 个集合、40 个变量、8 个样式，支持别名、模式继承及填充、文字、效果样式。 | 已测组件库带着所引用的样式和变量跨文件导入、切换明暗、刷新恢复。新修订可从库文件导入，预览受影响实例和冲突，确认更新后可一次撤回。移动库变体引用专用明暗集合。0.4.0 可从自己的主件添加变体，组合已有图层，批改多实例共有属性，并已接入订阅、发布、选择组件与共享定义冲突处理，团队角色管理属于后续范围。 |
 | 原型 | 多起点、跳转、浮层、返回、滚动、变量、条件分支和多动作可在共享播放器运行。同页可拖连线，跨页可在属性面板选目标，定位目标画板后可返回连线来源。 | 已从一个页面跳到第二页、打开第三页浮层，再关闭并返回；播放器已测 375、390、768、1024、1440 px 五档宽度。跨页同时浏览与拖线、真机触控仍待补。 |
 | 页面代码 | 顶栏导出所选画板与原型依赖；文件菜单可导出整份文件。React/TS 工程包含按页加载的模块、画板目录、原生文档、Token、位图、矢量及原型运行时。 | 28 类从界面实际下载的 ZIP 已独立安装、构建和运行，整文件导出的 16 个画板入口已逐个打开。使用到的库组件有独立 TSX 模块，可在业务页面单独引入。改版导出保留业务入口和自建文件，生成区双方改动时提示具体路径。两套样例的 20 个画板逐层对照，反馈表单通过改版后的异步校验、失败与重试。 |
-| Agent 接口 | 已有 13 家主流供应商显式接入、五层模型能力真相源（含刷新与按模型覆写）、三协议原生多轮 Tool-Calling（13 大 Forma 工具含 `search_icons` / `search_stock_images` / `propose_html_design` / `search_skill_resources`）、369 枚本地 Lucide 矢量图标、SSRF 安全摄影本地化、HTML/CSS-to-Forma 零脚本沙盒编译、多模态截屏视觉自审（`POST /api/agent/critique`）、`SKILL.md` 开放标准第三方技能引擎、预览采纳与单步撤销，以及 7 工具外部 MCP 会话接口。 | 未配置模型时，打开编辑器与 Agent 面板记录到 0 次外部模型请求。已随 **0.9.0** macOS 桌面包内置发布并通过 **374 / 374** 项单测、4 组真实 Chromium/stdio E2E、只读挂载 DMG 内置路由实测及同模型 DeepSeek-V4.1-Flash V1 → V2 实拍代际验收；Wave 2 多方向探索与云端生图配置、跨模型横向对比与 Phase 2 外部 MCP Client 留待后续按需推进。 |
+| Agent 接口 | 已有 13 家主流供应商显式接入、五层模型能力真相源（含刷新与按模型覆写）、三协议原生多轮 Tool-Calling（13 大 Forma 工具含 `search_icons` / `search_stock_images` / `propose_html_design` / `search_skill_resources`）、369 枚本地 Lucide 矢量图标、SSRF 安全摄影本地化、HTML/CSS-to-Forma 零脚本沙盒编译、多模态截屏视觉自审（`POST /api/agent/critique`）、`SKILL.md` 开放标准第三方技能引擎、预览采纳与单步撤销，以及 11 工具 MCP 和 4 技能 A2A 接口。当前交付约定见[规格](specs/DELIVERY-RELIABILITY.md)。 | 未配置模型时，打开编辑器与 Agent 面板记录到 0 次外部模型请求。已随 **0.9.0** macOS 桌面包内置发布并通过 **374 / 374** 项单测、4 组真实 Chromium/stdio E2E、只读挂载 DMG 内置路由实测及同模型 DeepSeek-V4.1-Flash V1 → V2 实拍代际验收；Wave 2 多方向探索与云端生图配置、跨模型横向对比与 Phase 2 外部 MCP Client 留待后续按需推进。 |
 
 ## 三、复杂移动样例与性能基线
 
@@ -170,11 +174,11 @@
 | 排查实例被拆散、样式丢失、拖动与保存 | [事务与实例保护](../src/domain/commands.ts) · [主件传播](../src/domain/component-masters.ts) · [变量与样式](../src/domain/design-system.ts) · [拖动预览与提交](../src/application/geometry-preview.ts) · [本地持久化](../src/infrastructure/storage.ts) |
 | 排查样例、原型和交付差异 | [样例生成器](../scripts/build-mobile-studio.ts) · [原型播放器](../src/runtime/PrototypePlayer.tsx) · [整文件编译](../src/compiler/file-project.ts) · [ZIP 导出](../src/infrastructure/export-project.ts) · [导出工程回归](../scripts/verify-exports.mjs) |
 
-当前工作区版本见本文顶部（桌面端与 Web 端统一版本号，见[版本号规范与 Electron 客户端规格](specs/VERSIONING-AND-DESKTOP.md)），目录内无 Git 元数据，无法以提交号定位此快照。交接机为 Node 25.8.0、npm 11.11.0。新环境在项目根目录运行 `npm ci`、`npm run dev`（Web 端，默认 `127.0.0.1:5173`）或 `npm run desktop:build`（构建 Electron 桌面端安装包到 `release/`）。只做手动编辑、原型和交付时无需配置模型。浏览器文件保存在当前浏览器的 IndexedDB，换机器前点击顶栏的「下载设计文件」，保存可继续编辑的 `design.forma.json`。
+当前工作区版本见本文顶部（桌面端与 Web 端统一版本号，见[版本号规范与 Electron 客户端规格](specs/VERSIONING-AND-DESKTOP.md)），当前源码可用 `git rev-parse HEAD` 定位，安装版对应 Git 的同名版本标签。交接机为 Node 25.8.0、npm 11.11.0。新环境在项目根目录运行 `npm ci`、`npm run dev`（Web 端，默认 `127.0.0.1:5173`）或 `npm run desktop:build`（构建 Electron 桌面端安装包到 `release/`）。只做手动编辑、原型和交付时无需配置模型。浏览器文件保存在当前浏览器的 IndexedDB，换机器前使用文件菜单「保存本地副本 (.forma)」下载可编辑的原生容器。工程 ZIP 中的 `design.forma.json` 是回写所需的原稿快照。
 
 | 要验证什么 | 命令与顺序 |
 | --- | --- |
-| 源码与构建 | `npm test`、`npm run format:check`、`npm run build`。0.8.3 发布记录中，223 项单测、格式检查和生产构建通过。[发布回归记录](evidence/2026-11-23/apple-import-0.8.3/regression.json) |
+| 源码与构建 | `npm test`、`npm run format:check`、`npm run build`。0.27.0 发布记录中 1,875 项通过、2 项跳过，格式检查和生产构建通过。[本轮记录](evidence/2026-12-12/delivery-reliability/REPORT.md) |
 | 用户反馈的高频操作 | 服务启动后运行 `npm run test:browser -- editor-panels library-tokens smart-selection atlas`。覆盖短窗口菜单和滚动、库与主题、选区整理、复杂样例。 |
 | 全流程与独立工程 | 先 `npm run test:browser` 生成界面下载件，再 `npm run test:exports`。分别设置 `BROWSER_ENGINE=webkit` 和 `BROWSER_ENGINE=firefox` 运行两条命令。0.8.3 的发布回归列出 56 个浏览器场景和 35 个独立工程。两份 Apple 原稿的逐浏览器导入与视觉抽查另见[双格式复验](EDITOR-ACCEPTANCE.md#apple-原稿双格式复验)。 |
 | 可比的性能复测 | 构建后另开终端运行 `npx vite preview --host 127.0.0.1 --port 4173 --strictPort`，再运行 `FORMA_URL=http://127.0.0.1:4173 npm run test:browser -- layer-tree complex`。保留浏览器、视口、图层结构、手势步数和构建模式。 |

@@ -428,7 +428,7 @@ export function ContextMenu({
                 </span>
               </button>
             )}
-            {nodes.length === 1 && onDropPinAtNode && (
+            {!e.devMode && nodes.length === 1 && onDropPinAtNode && (
               <button
                 type="button"
                 role="menuitem"
@@ -449,7 +449,7 @@ export function ContextMenu({
                 <span>钉图钉局部批改 (Touch Edit)</span>
               </button>
             )}
-            {nodes.length === 1 && onOpenSketchReconstruct && (
+            {!e.devMode && nodes.length === 1 && onOpenSketchReconstruct && (
               <button
                 type="button"
                 role="menuitem"
@@ -509,6 +509,7 @@ export function ContextMenu({
                   </button>
                 )}
                 <button
+                  disabled={e.devMode}
                   role="menuitem"
                   onClick={() => {
                     close();
@@ -527,6 +528,7 @@ export function ContextMenu({
                   <span>重置实例覆盖</span>
                 </button>
                 <button
+                  disabled={e.devMode}
                   role="menuitem"
                   onClick={() => {
                     close();

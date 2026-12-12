@@ -256,6 +256,7 @@ export const LayersPanel = memo(
             className={`layer-row ${e.selection.includes(node.id) ? "active" : ""} ${node.parentId === null && node.type === "frame" ? "is-root-frame" : ""} ${node.hidden ? "hidden-layer" : ""} ${over?.id === node.id ? `drop-${over.zone}` : ""}`}
             style={{ paddingLeft: 6 + depth * 14 }}
             draggable={
+              !e.devMode &&
               !isLocked(e.committed, node.id) &&
               !protectedChild &&
               e.renaming !== node.id
@@ -370,7 +371,9 @@ export const LayersPanel = memo(
                   event.metaKey || event.ctrlKey,
                 )
               }
-              onDoubleClick={() => e.setRenaming(node.id)}
+              onDoubleClick={() => {
+                if (!e.devMode) e.setRenaming(node.id);
+              }}
             >
               <Icon size={13} />
               {e.renaming !== node.id && (
@@ -452,6 +455,7 @@ export const LayersPanel = memo(
               </span>
             )}
             <button
+              disabled={e.devMode}
               className={`layer-control ${node.locked ? "persistent" : ""}`}
               title={node.locked ? "解锁图层" : "锁定图层"}
               aria-label={node.locked ? "解锁图层" : "锁定图层"}
@@ -473,6 +477,7 @@ export const LayersPanel = memo(
               {node.locked ? <Lock size={12} /> : <Unlock size={12} />}
             </button>
             <button
+              disabled={e.devMode}
               className={`layer-control ${node.hidden ? "persistent" : ""}`}
               title={node.hidden ? "显示图层" : "隐藏图层"}
               aria-label={node.hidden ? "显示图层" : "隐藏图层"}
@@ -812,6 +817,7 @@ export const LayersPanel = memo(
   },
   (prev, next) =>
     prev.editor.committed === next.editor.committed &&
+    prev.editor.devMode === next.editor.devMode &&
     prev.editor.selection === next.editor.selection &&
     prev.editor.renaming === next.editor.renaming &&
     prev.onSelectMatching === next.onSelectMatching,

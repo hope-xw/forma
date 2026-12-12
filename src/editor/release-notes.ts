@@ -418,6 +418,19 @@ export const releaseUpdates: ReleaseUpdate[] = [
       "托管 Codex CLI 可以逐段显示回复，画面随每次绘制更新。",
     ],
   },
+  {
+    version: "0.27.0",
+    date: "2026-12-12",
+    title: "保护原稿，放心改版",
+    summary:
+      "开发检查时避免误改图层，AI 局部改稿遵守选区，React 回写保留原型细节。",
+    highlights: [
+      "开发检查中可以测量、复制和标注，按删除键也不会删掉设计。",
+      "多选后请 AI 修改，只改选中的范围。接着上次对话改稿时，保留你已经手动改过的字段。",
+      "从 React 工程回写时，改跳转仍保留流程起点和滚动。多处改动互相冲突时先提示。",
+      "应用语义颜色时可选绑定变量或仅应用色值。外部助手默认可导出独立运行的 React 工程。",
+    ],
+  },
 ];
 
 export function publishedReleaseNotes(updates: readonly ReleaseUpdate[]) {

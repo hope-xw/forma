@@ -24,7 +24,17 @@ export function cssVariableName(system: DesignSystem, id: string): string {
       .length === 1
   )
     return custom;
-  return `--forma-${[...id].map((c) => c.codePointAt(0)!.toString(16)).join("-")}`;
+  // A custom name can match another variable's generated name. The -x suffix
+  // cannot occur in the hex encoding, so automatic names remain injective.
+  let name = `--forma-${[...id].map((c) => c.codePointAt(0)!.toString(16)).join("-")}`;
+  const reserved = new Set(
+    Object.values(system.variables).map((v) => v.codeSyntax),
+  );
+  while (reserved.has(name)) name += "-x";
+  return name;
+}
+export function cssTokenLength(reference: string) {
+  return `calc(${reference} * 1px)`;
 }
 export function scopedCssVariables(
   doc: DesignDocument,
@@ -140,7 +150,7 @@ export function symbolicNodeCss(
       ? `var(${cssVariableName(system, bindings[key])})`
       : undefined;
   const px = (key: string) =>
-    variable(key) ? `calc(${variable(key)} * 1px)` : undefined;
+    variable(key) ? cssTokenLength(variable(key)!) : undefined;
   const css = { ...base };
   for (const key of [
     "width",
@@ -294,8 +304,8 @@ export function symbolicNodeCss(
       css[property] = value;
     if (
       key.startsWith("insets.") &&
-      node.type === "frame" &&
-      node.style.layout !== "free"
+      (node.type === "button" ||
+        (node.type === "frame" && node.style.layout !== "free"))
     )
       css[property] = value;
     if (

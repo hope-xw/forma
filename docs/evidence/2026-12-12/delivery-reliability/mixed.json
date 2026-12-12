@@ -1,0 +1,1520 @@
+{
+  "version": "0.27.0",
+  "browser": "158.0.8127.108",
+  "engine": "chromium",
+  "arch": "arm64",
+  "platform": "darwin",
+  "editorViewport": {
+    "width": 1720,
+    "height": 1024
+  },
+  "widths": [
+    375,
+    390,
+    768,
+    1024,
+    1440
+  ],
+  "ids": {
+    "Orders": "Orders",
+    "Title": "Title",
+    "Intro": "Intro",
+    "List": "List",
+    "Open": "Open",
+    "OrderCard": "e5348872-b444-40f8-a78a-f87fb5e7620a",
+    "OrderRef": "2fc38bd4-bfb1-4c84-9d1f-e9db3a2211d7",
+    "Badge": "e736e8bf-706c-41c8-bdaa-ef3b728ad7b1",
+    "State": "ca20a720-f81a-46e2-a4f2-bbb68f485ea9"
+  },
+  "entries": [
+    "direct",
+    "cross",
+    "back"
+  ],
+  "themes": {
+    "light": {
+      "savedSha256": "6205d899a6e197873a42a4f7b2e525c09f882ecdfdc39f2f2854a9166ae151d0",
+      "reopened": true,
+      "react": {
+        "components": [
+          "src/components/badge-9028844acda84997.tsx",
+          "src/components/ordercard-fae0bad330256bce.tsx"
+        ],
+        "sha256": "a264021ff2e81191e4650a19fbd0c722df51262320474d8dea415d229753e24e",
+        "built": true
+      },
+      "canvas": {
+        "375": {
+          "Orders": {
+            "box": [
+              0,
+              0,
+              375,
+              580
+            ],
+            "fill": "#f7f8fc"
+          },
+          "Title": {
+            "box": [
+              16,
+              16,
+              343,
+              36
+            ],
+            "text": "我的订单",
+            "color": "#111629",
+            "lines": 1
+          },
+          "Intro": {
+            "box": [
+              16,
+              64,
+              343,
+              68
+            ],
+            "text": "订单状态改变后会在这里更新。如需修改收件地址或配送时间，请进入订单详情联系商家。",
+            "color": "#5c6682",
+            "lines": 2
+          },
+          "List": {
+            "box": [
+              16,
+              144,
+              343,
+              110
+            ]
+          },
+          "Open": {
+            "box": [
+              16,
+              266,
+              140,
+              44
+            ],
+            "fill": "#6344f5"
+          },
+          "OrderCard": {
+            "box": [
+              16,
+              144,
+              343,
+              96
+            ],
+            "fill": "#ffffff"
+          },
+          "OrderRef": {
+            "box": [
+              30,
+              178,
+              207,
+              28
+            ],
+            "text": "订单 A-1024",
+            "color": "#111629",
+            "lines": 1
+          },
+          "Badge": {
+            "box": [
+              249,
+              174,
+              96,
+              36
+            ],
+            "fill": "#eeebff"
+          },
+          "State": {
+            "box": [
+              261,
+              180,
+              72,
+              24
+            ],
+            "text": "已付款",
+            "color": "#6344f5",
+            "lines": 1
+          }
+        },
+        "390": {
+          "Orders": {
+            "box": [
+              0,
+              0,
+              390,
+              580
+            ],
+            "fill": "#f7f8fc"
+          },
+          "Title": {
+            "box": [
+              16,
+              16,
+              358,
+              36
+            ],
+            "text": "我的订单",
+            "color": "#111629",
+            "lines": 1
+          },
+          "Intro": {
+            "box": [
+              16,
+              64,
+              358,
+              68
+            ],
+            "text": "订单状态改变后会在这里更新。如需修改收件地址或配送时间，请进入订单详情联系商家。",
+            "color": "#5c6682",
+            "lines": 2
+          },
+          "List": {
+            "box": [
+              16,
+              144,
+              358,
+              110
+            ]
+          },
+          "Open": {
+            "box": [
+              16,
+              266,
+              140,
+              44
+            ],
+            "fill": "#6344f5"
+          },
+          "OrderCard": {
+            "box": [
+              16,
+              144,
+              358,
+              96
+            ],
+            "fill": "#ffffff"
+          },
+          "OrderRef": {
+            "box": [
+              30,
+              178,
+              222,
+              28
+            ],
+            "text": "订单 A-1024",
+            "color": "#111629",
+            "lines": 1
+          },
+          "Badge": {
+            "box": [
+              264,
+              174,
+              96,
+              36
+            ],
+            "fill": "#eeebff"
+          },
+          "State": {
+            "box": [
+              276,
+              180,
+              72,
+              24
+            ],
+            "text": "已付款",
+            "color": "#6344f5",
+            "lines": 1
+          }
+        },
+        "768": {
+          "Orders": {
+            "box": [
+              0,
+              0,
+              768,
+              580
+            ],
+            "fill": "#f7f8fc"
+          },
+          "Title": {
+            "box": [
+              24,
+              24,
+              720,
+              36
+            ],
+            "text": "我的订单",
+            "color": "#111629",
+            "lines": 1
+          },
+          "Intro": {
+            "box": [
+              24,
+              76,
+              720,
+              68
+            ],
+            "text": "订单状态改变后会在这里更新。如需修改收件地址或配送时间，请进入订单详情联系商家。",
+            "color": "#5c6682",
+            "lines": 1
+          },
+          "List": {
+            "box": [
+              24,
+              160,
+              720,
+              110
+            ]
+          },
+          "Open": {
+            "box": [
+              24,
+              286,
+              140,
+              44
+            ],
+            "fill": "#6344f5"
+          },
+          "OrderCard": {
+            "box": [
+              24,
+              160,
+              720,
+              96
+            ],
+            "fill": "#ffffff"
+          },
+          "OrderRef": {
+            "box": [
+              38,
+              194,
+              584,
+              28
+            ],
+            "text": "订单 A-1024",
+            "color": "#111629",
+            "lines": 1
+          },
+          "Badge": {
+            "box": [
+              634,
+              190,
+              96,
+              36
+            ],
+            "fill": "#eeebff"
+          },
+          "State": {
+            "box": [
+              646,
+              196,
+              72,
+              24
+            ],
+            "text": "已付款",
+            "color": "#6344f5",
+            "lines": 1
+          }
+        },
+        "1024": {
+          "Orders": {
+            "box": [
+              0,
+              0,
+              1024,
+              580
+            ],
+            "fill": "#f7f8fc"
+          },
+          "Title": {
+            "box": [
+              32,
+              32,
+              960,
+              36
+            ],
+            "text": "我的订单",
+            "color": "#111629",
+            "lines": 1
+          },
+          "Intro": {
+            "box": [
+              32,
+              84,
+              960,
+              68
+            ],
+            "text": "订单状态改变后会在这里更新。如需修改收件地址或配送时间，请进入订单详情联系商家。",
+            "color": "#5c6682",
+            "lines": 1
+          },
+          "List": {
+            "box": [
+              32,
+              168,
+              960,
+              110
+            ]
+          },
+          "Open": {
+            "box": [
+              32,
+              294,
+              140,
+              44
+            ],
+            "fill": "#6344f5"
+          },
+          "OrderCard": {
+            "box": [
+              32,
+              168,
+              960,
+              96
+            ],
+            "fill": "#ffffff"
+          },
+          "OrderRef": {
+            "box": [
+              46,
+              202,
+              824,
+              28
+            ],
+            "text": "订单 A-1024",
+            "color": "#111629",
+            "lines": 1
+          },
+          "Badge": {
+            "box": [
+              882,
+              198,
+              96,
+              36
+            ],
+            "fill": "#eeebff"
+          },
+          "State": {
+            "box": [
+              894,
+              204,
+              72,
+              24
+            ],
+            "text": "已付款",
+            "color": "#6344f5",
+            "lines": 1
+          }
+        },
+        "1440": {
+          "Orders": {
+            "box": [
+              0,
+              0,
+              1440,
+              580
+            ],
+            "fill": "#f7f8fc"
+          },
+          "Title": {
+            "box": [
+              32,
+              32,
+              1376,
+              36
+            ],
+            "text": "我的订单",
+            "color": "#111629",
+            "lines": 1
+          },
+          "Intro": {
+            "box": [
+              32,
+              84,
+              1376,
+              68
+            ],
+            "text": "订单状态改变后会在这里更新。如需修改收件地址或配送时间，请进入订单详情联系商家。",
+            "color": "#5c6682",
+            "lines": 1
+          },
+          "List": {
+            "box": [
+              32,
+              168,
+              1376,
+              110
+            ]
+          },
+          "Open": {
+            "box": [
+              32,
+              294,
+              140,
+              44
+            ],
+            "fill": "#6344f5"
+          },
+          "OrderCard": {
+            "box": [
+              32,
+              168,
+              1376,
+              96
+            ],
+            "fill": "#ffffff"
+          },
+          "OrderRef": {
+            "box": [
+              46,
+              202,
+              1240,
+              28
+            ],
+            "text": "订单 A-1024",
+            "color": "#111629",
+            "lines": 1
+          },
+          "Badge": {
+            "box": [
+              1298,
+              198,
+              96,
+              36
+            ],
+            "fill": "#eeebff"
+          },
+          "State": {
+            "box": [
+              1310,
+              204,
+              72,
+              24
+            ],
+            "text": "已付款",
+            "color": "#6344f5",
+            "lines": 1
+          }
+        }
+      }
+    },
+    "dark": {
+      "savedSha256": "ec9d83eb68d1c1436bb8a82ceaf526a85f5451f2b9e760bea5f651369908f7a2",
+      "reopened": true,
+      "react": {
+        "components": [
+          "src/components/badge-9028844acda84997.tsx",
+          "src/components/ordercard-fae0bad330256bce.tsx"
+        ],
+        "sha256": "cc94c7f011336490d1a261239a9a231682e490c8ee5e26207cfc43197ad7feac",
+        "built": true
+      },
+      "canvas": {
+        "375": {
+          "Orders": {
+            "box": [
+              0,
+              0,
+              375,
+              580
+            ],
+            "fill": "#0b0d14"
+          },
+          "Title": {
+            "box": [
+              16,
+              16,
+              343,
+              36
+            ],
+            "text": "我的订单",
+            "color": "#f5f7ff",
+            "lines": 1
+          },
+          "Intro": {
+            "box": [
+              16,
+              64,
+              343,
+              68
+            ],
+            "text": "订单状态改变后会在这里更新。如需修改收件地址或配送时间，请进入订单详情联系商家。",
+            "color": "#96a0bc",
+            "lines": 2
+          },
+          "List": {
+            "box": [
+              16,
+              144,
+              343,
+              110
+            ]
+          },
+          "Open": {
+            "box": [
+              16,
+              266,
+              140,
+              44
+            ],
+            "fill": "#7c5cff"
+          },
+          "OrderCard": {
+            "box": [
+              16,
+              144,
+              343,
+              96
+            ],
+            "fill": "#131724"
+          },
+          "OrderRef": {
+            "box": [
+              30,
+              178,
+              207,
+              28
+            ],
+            "text": "订单 A-1024",
+            "color": "#f5f7ff",
+            "lines": 1
+          },
+          "Badge": {
+            "box": [
+              249,
+              174,
+              96,
+              36
+            ],
+            "fill": "#221b47"
+          },
+          "State": {
+            "box": [
+              261,
+              180,
+              72,
+              24
+            ],
+            "text": "已付款",
+            "color": "#7c5cff",
+            "lines": 1
+          }
+        },
+        "390": {
+          "Orders": {
+            "box": [
+              0,
+              0,
+              390,
+              580
+            ],
+            "fill": "#0b0d14"
+          },
+          "Title": {
+            "box": [
+              16,
+              16,
+              358,
+              36
+            ],
+            "text": "我的订单",
+            "color": "#f5f7ff",
+            "lines": 1
+          },
+          "Intro": {
+            "box": [
+              16,
+              64,
+              358,
+              68
+            ],
+            "text": "订单状态改变后会在这里更新。如需修改收件地址或配送时间，请进入订单详情联系商家。",
+            "color": "#96a0bc",
+            "lines": 2
+          },
+          "List": {
+            "box": [
+              16,
+              144,
+              358,
+              110
+            ]
+          },
+          "Open": {
+            "box": [
+              16,
+              266,
+              140,
+              44
+            ],
+            "fill": "#7c5cff"
+          },
+          "OrderCard": {
+            "box": [
+              16,
+              144,
+              358,
+              96
+            ],
+            "fill": "#131724"
+          },
+          "OrderRef": {
+            "box": [
+              30,
+              178,
+              222,
+              28
+            ],
+            "text": "订单 A-1024",
+            "color": "#f5f7ff",
+            "lines": 1
+          },
+          "Badge": {
+            "box": [
+              264,
+              174,
+              96,
+              36
+            ],
+            "fill": "#221b47"
+          },
+          "State": {
+            "box": [
+              276,
+              180,
+              72,
+              24
+            ],
+            "text": "已付款",
+            "color": "#7c5cff",
+            "lines": 1
+          }
+        },
+        "768": {
+          "Orders": {
+            "box": [
+              0,
+              0,
+              768,
+              580
+            ],
+            "fill": "#0b0d14"
+          },
+          "Title": {
+            "box": [
+              24,
+              24,
+              720,
+              36
+            ],
+            "text": "我的订单",
+            "color": "#f5f7ff",
+            "lines": 1
+          },
+          "Intro": {
+            "box": [
+              24,
+              76,
+              720,
+              68
+            ],
+            "text": "订单状态改变后会在这里更新。如需修改收件地址或配送时间，请进入订单详情联系商家。",
+            "color": "#96a0bc",
+            "lines": 1
+          },
+          "List": {
+            "box": [
+              24,
+              160,
+              720,
+              110
+            ]
+          },
+          "Open": {
+            "box": [
+              24,
+              286,
+              140,
+              44
+            ],
+            "fill": "#7c5cff"
+          },
+          "OrderCard": {
+            "box": [
+              24,
+              160,
+              720,
+              96
+            ],
+            "fill": "#131724"
+          },
+          "OrderRef": {
+            "box": [
+              38,
+              194,
+              584,
+              28
+            ],
+            "text": "订单 A-1024",
+            "color": "#f5f7ff",
+            "lines": 1
+          },
+          "Badge": {
+            "box": [
+              634,
+              190,
+              96,
+              36
+            ],
+            "fill": "#221b47"
+          },
+          "State": {
+            "box": [
+              646,
+              196,
+              72,
+              24
+            ],
+            "text": "已付款",
+            "color": "#7c5cff",
+            "lines": 1
+          }
+        },
+        "1024": {
+          "Orders": {
+            "box": [
+              0,
+              0,
+              1024,
+              580
+            ],
+            "fill": "#0b0d14"
+          },
+          "Title": {
+            "box": [
+              32,
+              32,
+              960,
+              36
+            ],
+            "text": "我的订单",
+            "color": "#f5f7ff",
+            "lines": 1
+          },
+          "Intro": {
+            "box": [
+              32,
+              84,
+              960,
+              68
+            ],
+            "text": "订单状态改变后会在这里更新。如需修改收件地址或配送时间，请进入订单详情联系商家。",
+            "color": "#96a0bc",
+            "lines": 1
+          },
+          "List": {
+            "box": [
+              32,
+              168,
+              960,
+              110
+            ]
+          },
+          "Open": {
+            "box": [
+              32,
+              294,
+              140,
+              44
+            ],
+            "fill": "#7c5cff"
+          },
+          "OrderCard": {
+            "box": [
+              32,
+              168,
+              960,
+              96
+            ],
+            "fill": "#131724"
+          },
+          "OrderRef": {
+            "box": [
+              46,
+              202,
+              824,
+              28
+            ],
+            "text": "订单 A-1024",
+            "color": "#f5f7ff",
+            "lines": 1
+          },
+          "Badge": {
+            "box": [
+              882,
+              198,
+              96,
+              36
+            ],
+            "fill": "#221b47"
+          },
+          "State": {
+            "box": [
+              894,
+              204,
+              72,
+              24
+            ],
+            "text": "已付款",
+            "color": "#7c5cff",
+            "lines": 1
+          }
+        },
+        "1440": {
+          "Orders": {
+            "box": [
+              0,
+              0,
+              1440,
+              580
+            ],
+            "fill": "#0b0d14"
+          },
+          "Title": {
+            "box": [
+              32,
+              32,
+              1376,
+              36
+            ],
+            "text": "我的订单",
+            "color": "#f5f7ff",
+            "lines": 1
+          },
+          "Intro": {
+            "box": [
+              32,
+              84,
+              1376,
+              68
+            ],
+            "text": "订单状态改变后会在这里更新。如需修改收件地址或配送时间，请进入订单详情联系商家。",
+            "color": "#96a0bc",
+            "lines": 1
+          },
+          "List": {
+            "box": [
+              32,
+              168,
+              1376,
+              110
+            ]
+          },
+          "Open": {
+            "box": [
+              32,
+              294,
+              140,
+              44
+            ],
+            "fill": "#7c5cff"
+          },
+          "OrderCard": {
+            "box": [
+              32,
+              168,
+              1376,
+              96
+            ],
+            "fill": "#131724"
+          },
+          "OrderRef": {
+            "box": [
+              46,
+              202,
+              1240,
+              28
+            ],
+            "text": "订单 A-1024",
+            "color": "#f5f7ff",
+            "lines": 1
+          },
+          "Badge": {
+            "box": [
+              1298,
+              198,
+              96,
+              36
+            ],
+            "fill": "#221b47"
+          },
+          "State": {
+            "box": [
+              1310,
+              204,
+              72,
+              24
+            ],
+            "text": "已付款",
+            "color": "#7c5cff",
+            "lines": 1
+          }
+        }
+      }
+    }
+  },
+  "cells": [
+    {
+      "theme": "light",
+      "width": 375,
+      "entry": "direct",
+      "canvasToPreview": 0,
+      "previewToReact": 0,
+      "canvasToReact": 0,
+      "lines": 2,
+      "status": "已付款",
+      "card": [
+        16,
+        144,
+        343,
+        96
+      ],
+      "previewSha256": "2ccdd2cc855cdb0916089b3cb2a001714a40439248a5e8f56becc092b9deb267",
+      "reactSha256": "2ccdd2cc855cdb0916089b3cb2a001714a40439248a5e8f56becc092b9deb267"
+    },
+    {
+      "theme": "light",
+      "width": 375,
+      "entry": "cross",
+      "canvasToPreview": 0,
+      "previewToReact": 0,
+      "canvasToReact": 0,
+      "lines": 2,
+      "status": "已付款",
+      "card": [
+        16,
+        144,
+        343,
+        96
+      ],
+      "previewSha256": "2ccdd2cc855cdb0916089b3cb2a001714a40439248a5e8f56becc092b9deb267",
+      "reactSha256": "2ccdd2cc855cdb0916089b3cb2a001714a40439248a5e8f56becc092b9deb267"
+    },
+    {
+      "theme": "light",
+      "width": 375,
+      "entry": "back",
+      "canvasToPreview": 0,
+      "previewToReact": 0,
+      "canvasToReact": 0,
+      "lines": 2,
+      "status": "已付款",
+      "card": [
+        16,
+        144,
+        343,
+        96
+      ],
+      "previewSha256": "2ccdd2cc855cdb0916089b3cb2a001714a40439248a5e8f56becc092b9deb267",
+      "reactSha256": "2ccdd2cc855cdb0916089b3cb2a001714a40439248a5e8f56becc092b9deb267"
+    },
+    {
+      "theme": "light",
+      "width": 390,
+      "entry": "direct",
+      "canvasToPreview": 0,
+      "previewToReact": 0,
+      "canvasToReact": 0,
+      "lines": 2,
+      "status": "已付款",
+      "card": [
+        16,
+        144,
+        358,
+        96
+      ],
+      "previewSha256": "1cbeeea9f292afaedd37be54afb492158f8d251ca9f4fdaf71916cc6a739954e",
+      "reactSha256": "1cbeeea9f292afaedd37be54afb492158f8d251ca9f4fdaf71916cc6a739954e"
+    },
+    {
+      "theme": "light",
+      "width": 390,
+      "entry": "cross",
+      "canvasToPreview": 0,
+      "previewToReact": 0,
+      "canvasToReact": 0,
+      "lines": 2,
+      "status": "已付款",
+      "card": [
+        16,
+        144,
+        358,
+        96
+      ],
+      "previewSha256": "1cbeeea9f292afaedd37be54afb492158f8d251ca9f4fdaf71916cc6a739954e",
+      "reactSha256": "1cbeeea9f292afaedd37be54afb492158f8d251ca9f4fdaf71916cc6a739954e"
+    },
+    {
+      "theme": "light",
+      "width": 390,
+      "entry": "back",
+      "canvasToPreview": 0,
+      "previewToReact": 0,
+      "canvasToReact": 0,
+      "lines": 2,
+      "status": "已付款",
+      "card": [
+        16,
+        144,
+        358,
+        96
+      ],
+      "previewSha256": "1cbeeea9f292afaedd37be54afb492158f8d251ca9f4fdaf71916cc6a739954e",
+      "reactSha256": "1cbeeea9f292afaedd37be54afb492158f8d251ca9f4fdaf71916cc6a739954e"
+    },
+    {
+      "theme": "light",
+      "width": 768,
+      "entry": "direct",
+      "canvasToPreview": 0,
+      "previewToReact": 0,
+      "canvasToReact": 0,
+      "lines": 1,
+      "status": "已付款",
+      "card": [
+        24,
+        160,
+        720,
+        96
+      ],
+      "previewSha256": "c05ccc31c5c9c2f0b6bdac22207524a7cb9049ffcdaf34cc499c3099a7335474",
+      "reactSha256": "c05ccc31c5c9c2f0b6bdac22207524a7cb9049ffcdaf34cc499c3099a7335474"
+    },
+    {
+      "theme": "light",
+      "width": 768,
+      "entry": "cross",
+      "canvasToPreview": 0,
+      "previewToReact": 0,
+      "canvasToReact": 0,
+      "lines": 1,
+      "status": "已付款",
+      "card": [
+        24,
+        160,
+        720,
+        96
+      ],
+      "previewSha256": "c05ccc31c5c9c2f0b6bdac22207524a7cb9049ffcdaf34cc499c3099a7335474",
+      "reactSha256": "c05ccc31c5c9c2f0b6bdac22207524a7cb9049ffcdaf34cc499c3099a7335474"
+    },
+    {
+      "theme": "light",
+      "width": 768,
+      "entry": "back",
+      "canvasToPreview": 0,
+      "previewToReact": 0,
+      "canvasToReact": 0,
+      "lines": 1,
+      "status": "已付款",
+      "card": [
+        24,
+        160,
+        720,
+        96
+      ],
+      "previewSha256": "c05ccc31c5c9c2f0b6bdac22207524a7cb9049ffcdaf34cc499c3099a7335474",
+      "reactSha256": "c05ccc31c5c9c2f0b6bdac22207524a7cb9049ffcdaf34cc499c3099a7335474"
+    },
+    {
+      "theme": "light",
+      "width": 1024,
+      "entry": "direct",
+      "canvasToPreview": 0,
+      "previewToReact": 0,
+      "canvasToReact": 0,
+      "lines": 1,
+      "status": "已付款",
+      "card": [
+        32,
+        168,
+        960,
+        96
+      ],
+      "previewSha256": "5a60762a0d4b572fc79957ac98fb21e33812d73a411bf237df69bfb4ab251c77",
+      "reactSha256": "5a60762a0d4b572fc79957ac98fb21e33812d73a411bf237df69bfb4ab251c77"
+    },
+    {
+      "theme": "light",
+      "width": 1024,
+      "entry": "cross",
+      "canvasToPreview": 0,
+      "previewToReact": 0,
+      "canvasToReact": 0,
+      "lines": 1,
+      "status": "已付款",
+      "card": [
+        32,
+        168,
+        960,
+        96
+      ],
+      "previewSha256": "5a60762a0d4b572fc79957ac98fb21e33812d73a411bf237df69bfb4ab251c77",
+      "reactSha256": "5a60762a0d4b572fc79957ac98fb21e33812d73a411bf237df69bfb4ab251c77"
+    },
+    {
+      "theme": "light",
+      "width": 1024,
+      "entry": "back",
+      "canvasToPreview": 0,
+      "previewToReact": 0,
+      "canvasToReact": 0,
+      "lines": 1,
+      "status": "已付款",
+      "card": [
+        32,
+        168,
+        960,
+        96
+      ],
+      "previewSha256": "5a60762a0d4b572fc79957ac98fb21e33812d73a411bf237df69bfb4ab251c77",
+      "reactSha256": "5a60762a0d4b572fc79957ac98fb21e33812d73a411bf237df69bfb4ab251c77"
+    },
+    {
+      "theme": "light",
+      "width": 1440,
+      "entry": "direct",
+      "canvasToPreview": 0,
+      "previewToReact": 0,
+      "canvasToReact": 0,
+      "lines": 1,
+      "status": "已付款",
+      "card": [
+        32,
+        168,
+        1376,
+        96
+      ],
+      "previewSha256": "ff8409ff22266fb0f1d14fb8f24ea19ef58dd67c38f3e3dc756bf12d668bbad9",
+      "reactSha256": "ff8409ff22266fb0f1d14fb8f24ea19ef58dd67c38f3e3dc756bf12d668bbad9"
+    },
+    {
+      "theme": "light",
+      "width": 1440,
+      "entry": "cross",
+      "canvasToPreview": 0,
+      "previewToReact": 0,
+      "canvasToReact": 0,
+      "lines": 1,
+      "status": "已付款",
+      "card": [
+        32,
+        168,
+        1376,
+        96
+      ],
+      "previewSha256": "ff8409ff22266fb0f1d14fb8f24ea19ef58dd67c38f3e3dc756bf12d668bbad9",
+      "reactSha256": "ff8409ff22266fb0f1d14fb8f24ea19ef58dd67c38f3e3dc756bf12d668bbad9"
+    },
+    {
+      "theme": "light",
+      "width": 1440,
+      "entry": "back",
+      "canvasToPreview": 0,
+      "previewToReact": 0,
+      "canvasToReact": 0,
+      "lines": 1,
+      "status": "已付款",
+      "card": [
+        32,
+        168,
+        1376,
+        96
+      ],
+      "previewSha256": "ff8409ff22266fb0f1d14fb8f24ea19ef58dd67c38f3e3dc756bf12d668bbad9",
+      "reactSha256": "ff8409ff22266fb0f1d14fb8f24ea19ef58dd67c38f3e3dc756bf12d668bbad9"
+    },
+    {
+      "theme": "dark",
+      "width": 375,
+      "entry": "direct",
+      "canvasToPreview": 0,
+      "previewToReact": 0,
+      "canvasToReact": 0,
+      "lines": 2,
+      "status": "已付款",
+      "card": [
+        16,
+        144,
+        343,
+        96
+      ],
+      "previewSha256": "0acf0d981e7d7c3aeb1793727d2285d0b00f3ec9a4dea3853160c465d9a6a12b",
+      "reactSha256": "0acf0d981e7d7c3aeb1793727d2285d0b00f3ec9a4dea3853160c465d9a6a12b"
+    },
+    {
+      "theme": "dark",
+      "width": 375,
+      "entry": "cross",
+      "canvasToPreview": 0,
+      "previewToReact": 0,
+      "canvasToReact": 0,
+      "lines": 2,
+      "status": "已付款",
+      "card": [
+        16,
+        144,
+        343,
+        96
+      ],
+      "previewSha256": "0acf0d981e7d7c3aeb1793727d2285d0b00f3ec9a4dea3853160c465d9a6a12b",
+      "reactSha256": "0acf0d981e7d7c3aeb1793727d2285d0b00f3ec9a4dea3853160c465d9a6a12b"
+    },
+    {
+      "theme": "dark",
+      "width": 375,
+      "entry": "back",
+      "canvasToPreview": 0,
+      "previewToReact": 0,
+      "canvasToReact": 0,
+      "lines": 2,
+      "status": "已付款",
+      "card": [
+        16,
+        144,
+        343,
+        96
+      ],
+      "previewSha256": "0acf0d981e7d7c3aeb1793727d2285d0b00f3ec9a4dea3853160c465d9a6a12b",
+      "reactSha256": "0acf0d981e7d7c3aeb1793727d2285d0b00f3ec9a4dea3853160c465d9a6a12b"
+    },
+    {
+      "theme": "dark",
+      "width": 390,
+      "entry": "direct",
+      "canvasToPreview": 0,
+      "previewToReact": 0,
+      "canvasToReact": 0,
+      "lines": 2,
+      "status": "已付款",
+      "card": [
+        16,
+        144,
+        358,
+        96
+      ],
+      "previewSha256": "ca6da4aef7f3653d7d15bd63f57a9e9af9354e65f7e9bddc66a486e8c2979b09",
+      "reactSha256": "ca6da4aef7f3653d7d15bd63f57a9e9af9354e65f7e9bddc66a486e8c2979b09"
+    },
+    {
+      "theme": "dark",
+      "width": 390,
+      "entry": "cross",
+      "canvasToPreview": 0,
+      "previewToReact": 0,
+      "canvasToReact": 0,
+      "lines": 2,
+      "status": "已付款",
+      "card": [
+        16,
+        144,
+        358,
+        96
+      ],
+      "previewSha256": "ca6da4aef7f3653d7d15bd63f57a9e9af9354e65f7e9bddc66a486e8c2979b09",
+      "reactSha256": "ca6da4aef7f3653d7d15bd63f57a9e9af9354e65f7e9bddc66a486e8c2979b09"
+    },
+    {
+      "theme": "dark",
+      "width": 390,
+      "entry": "back",
+      "canvasToPreview": 0,
+      "previewToReact": 0,
+      "canvasToReact": 0,
+      "lines": 2,
+      "status": "已付款",
+      "card": [
+        16,
+        144,
+        358,
+        96
+      ],
+      "previewSha256": "ca6da4aef7f3653d7d15bd63f57a9e9af9354e65f7e9bddc66a486e8c2979b09",
+      "reactSha256": "ca6da4aef7f3653d7d15bd63f57a9e9af9354e65f7e9bddc66a486e8c2979b09"
+    },
+    {
+      "theme": "dark",
+      "width": 768,
+      "entry": "direct",
+      "canvasToPreview": 0,
+      "previewToReact": 0,
+      "canvasToReact": 0,
+      "lines": 1,
+      "status": "已付款",
+      "card": [
+        24,
+        160,
+        720,
+        96
+      ],
+      "previewSha256": "2c7f3380c50e2c4323d79d17e46b539d5453299b1ecda3f43fbb5557f62c9b73",
+      "reactSha256": "2c7f3380c50e2c4323d79d17e46b539d5453299b1ecda3f43fbb5557f62c9b73"
+    },
+    {
+      "theme": "dark",
+      "width": 768,
+      "entry": "cross",
+      "canvasToPreview": 0,
+      "previewToReact": 0,
+      "canvasToReact": 0,
+      "lines": 1,
+      "status": "已付款",
+      "card": [
+        24,
+        160,
+        720,
+        96
+      ],
+      "previewSha256": "2c7f3380c50e2c4323d79d17e46b539d5453299b1ecda3f43fbb5557f62c9b73",
+      "reactSha256": "2c7f3380c50e2c4323d79d17e46b539d5453299b1ecda3f43fbb5557f62c9b73"
+    },
+    {
+      "theme": "dark",
+      "width": 768,
+      "entry": "back",
+      "canvasToPreview": 0,
+      "previewToReact": 0,
+      "canvasToReact": 0,
+      "lines": 1,
+      "status": "已付款",
+      "card": [
+        24,
+        160,
+        720,
+        96
+      ],
+      "previewSha256": "2c7f3380c50e2c4323d79d17e46b539d5453299b1ecda3f43fbb5557f62c9b73",
+      "reactSha256": "2c7f3380c50e2c4323d79d17e46b539d5453299b1ecda3f43fbb5557f62c9b73"
+    },
+    {
+      "theme": "dark",
+      "width": 1024,
+      "entry": "direct",
+      "canvasToPreview": 0,
+      "previewToReact": 0,
+      "canvasToReact": 0,
+      "lines": 1,
+      "status": "已付款",
+      "card": [
+        32,
+        168,
+        960,
+        96
+      ],
+      "previewSha256": "5ed40f2974d6f26459f784973d84311cf0fe3ff09b9fe320b7dec98025b29e4a",
+      "reactSha256": "5ed40f2974d6f26459f784973d84311cf0fe3ff09b9fe320b7dec98025b29e4a"
+    },
+    {
+      "theme": "dark",
+      "width": 1024,
+      "entry": "cross",
+      "canvasToPreview": 0,
+      "previewToReact": 0,
+      "canvasToReact": 0,
+      "lines": 1,
+      "status": "已付款",
+      "card": [
+        32,
+        168,
+        960,
+        96
+      ],
+      "previewSha256": "5ed40f2974d6f26459f784973d84311cf0fe3ff09b9fe320b7dec98025b29e4a",
+      "reactSha256": "5ed40f2974d6f26459f784973d84311cf0fe3ff09b9fe320b7dec98025b29e4a"
+    },
+    {
+      "theme": "dark",
+      "width": 1024,
+      "entry": "back",
+      "canvasToPreview": 0,
+      "previewToReact": 0,
+      "canvasToReact": 0,
+      "lines": 1,
+      "status": "已付款",
+      "card": [
+        32,
+        168,
+        960,
+        96
+      ],
+      "previewSha256": "5ed40f2974d6f26459f784973d84311cf0fe3ff09b9fe320b7dec98025b29e4a",
+      "reactSha256": "5ed40f2974d6f26459f784973d84311cf0fe3ff09b9fe320b7dec98025b29e4a"
+    },
+    {
+      "theme": "dark",
+      "width": 1440,
+      "entry": "direct",
+      "canvasToPreview": 0,
+      "previewToReact": 0,
+      "canvasToReact": 0,
+      "lines": 1,
+      "status": "已付款",
+      "card": [
+        32,
+        168,
+        1376,
+        96
+      ],
+      "previewSha256": "82bf4b860af96b8cf186cb674b66f113d2db1d0352d9173d41663adabd1dbc59",
+      "reactSha256": "82bf4b860af96b8cf186cb674b66f113d2db1d0352d9173d41663adabd1dbc59"
+    },
+    {
+      "theme": "dark",
+      "width": 1440,
+      "entry": "cross",
+      "canvasToPreview": 0,
+      "previewToReact": 0,
+      "canvasToReact": 0,
+      "lines": 1,
+      "status": "已付款",
+      "card": [
+        32,
+        168,
+        1376,
+        96
+      ],
+      "previewSha256": "82bf4b860af96b8cf186cb674b66f113d2db1d0352d9173d41663adabd1dbc59",
+      "reactSha256": "82bf4b860af96b8cf186cb674b66f113d2db1d0352d9173d41663adabd1dbc59"
+    },
+    {
+      "theme": "dark",
+      "width": 1440,
+      "entry": "back",
+      "canvasToPreview": 0,
+      "previewToReact": 0,
+      "canvasToReact": 0,
+      "lines": 1,
+      "status": "已付款",
+      "card": [
+        32,
+        168,
+        1376,
+        96
+      ],
+      "previewSha256": "82bf4b860af96b8cf186cb674b66f113d2db1d0352d9173d41663adabd1dbc59",
+      "reactSha256": "82bf4b860af96b8cf186cb674b66f113d2db1d0352d9173d41663adabd1dbc59"
+    }
+  ],
+  "review": "React 工程回写\n1 项改动\n写入设计稿\nsrc/Page2.tsx · State · text → 已付款\n关闭\n应用到原设计稿",
+  "override": {
+    "text": "已付款",
+    "fields": [
+      "text"
+    ],
+    "nestedSource": {
+      "libraryId": "proj-lib-orders",
+      "componentId": "badge",
+      "variantId": "default"
+    }
+  },
+  "maxCssPx": 0,
+  "pageErrors": []
+}

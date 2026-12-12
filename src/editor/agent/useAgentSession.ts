@@ -1,3 +1,4 @@
+import { agentTargets, assertAgentWrite } from "../../agent/edit-scope";
 import {
   matchesConfirmedDraft,
   verifyCompiledDraft,
@@ -47,6 +48,8 @@ import type {
 import {
   captureNodeDigest,
   computeManualEditDiff,
+  manualEditBaseline,
+  protectManualEdits,
 } from "../../application/agent-turn-history";
 import {
   createEmptyAgentSession,
@@ -801,6 +804,7 @@ export function useAgentSession({
     activeProject,
     activeProposal,
     selection,
+    selectionIds,
     selectionCount,
     hasSelection,
     scopeProjectId: scopeId,
@@ -816,6 +820,7 @@ export function useAgentSession({
     activeProject,
     activeProposal,
     selection,
+    selectionIds,
     selectionCount,
     hasSelection,
     scopeProjectId: scopeId,
@@ -1341,6 +1346,7 @@ export function useAgentSession({
     const {
       document: renderedDocument,
       selection: currentSelection,
+      selectionIds: currentIds,
       selectionCount: currentCount,
       hasSelection: currentHasSelection,
       viewportCenter: center,
@@ -1394,6 +1400,24 @@ export function useAgentSession({
       }
     }
 
+    const editScope = {
+      selection: sel,
+      selectionCount: count,
+      selectionIds: resumeMultiScreen
+        ? []
+        : [...(currentIds ?? (sel ? [sel] : []))],
+      ...(inputReq.pinContext && {
+        pinContext: structuredClone(inputReq.pinContext),
+      }),
+    };
+    try {
+      agentTargets(editScope, doc);
+    } catch (error) {
+      const msg = error instanceof Error ? error.message : "请重新选择图层";
+      setError(msg);
+      notifyRejected("selection", msg);
+      return;
+    }
     if (abort.current || compactLock.current) {
       notifyRejected("busy", "请等待当前对话完成");
       return;
@@ -1529,10 +1553,20 @@ export function useAgentSession({
           ? inputReq.targetLibraryId || undefined
           : selectedLibraryId || undefined;
     const profile = effectiveLocalCodex ? null : currentStatus?.activeProfile;
+    const session = activeSession.current;
+    const { priorDigest, carried } = manualEditBaseline(
+      session,
+      doc,
+      sessionIdentity,
+    );
+    const protectedEdits = effectiveLocalCodex
+      ? []
+      : protectManualEdits(priorDigest, doc, carried);
     const context = {
       prompt: trimmed,
       document: doc,
-      selection: sel,
+      ...editScope,
+      ...(protectedEdits.length && { protectedEdits }),
     };
     const roundRouting: RoutingPreference | undefined = inputReq.fromCanvas
       ? inputReq.routingPreference || undefined
@@ -1542,7 +1576,6 @@ export function useAgentSession({
       effectiveLocalCodex || selected ? 1 : requestedExplore === 3 ? 3 : 1;
     setActiveSkills([]);
     setLastRouteInfo(null);
-    const session = activeSession.current;
     const userMsg: SessionMessage = {
       createdAt: inputReq.restoredTurn?.createdAt ?? new Date().toISOString(),
       id: userMsgId,
@@ -1701,6 +1734,7 @@ export function useAgentSession({
       if (
         (effectiveLocalCodex || latestRef.current.tabActive) &&
         current.id === doc.id &&
+        current.activePage === doc.activePage &&
         sameRevision &&
         latestRef.current.scopeProjectId === baseScopeId &&
         (!effectiveLocalCodex ||
@@ -1765,6 +1799,13 @@ export function useAgentSession({
       if (!isCurrent()) throw new Error("当前绘制已停止");
       if (!ops.length) return;
       const tx = { baseRevision: liveDoc.revision, operations: ops };
+      if (count || protectedEdits.length)
+        assertAgentWrite(
+          context,
+          doc,
+          transact(liveDoc, tx),
+          (turnPlan?.screens.length ?? 0) > 1,
+        );
       applyingStep = true;
       try {
         let after: DesignDocument | null | void;
@@ -2091,6 +2132,10 @@ export function useAgentSession({
         updatedAt: now,
         lastRevision: liveDoc.revision,
         lastNodeDigest: captureNodeDigest(liveDoc),
+        lastDigestPageId: liveDoc.activePage,
+        lastDigestEpoch: sessionIdentity.expectedDocumentEpoch,
+        lastDigestLifetime: sessionIdentity.expectedLifetimeToken,
+        protectedEdits,
         nodeLedger: ledger,
         sessionSummary: summary,
         compactedThroughId,
@@ -2253,7 +2298,6 @@ export function useAgentSession({
               maxModelRequests: Number(requestCap) || undefined,
             }),
             designDirection: doc.designDirection,
-            ...(inputReq.pinContext ? { pinContext: inputReq.pinContext } : {}),
 
             harnessMode: true,
             resumeDesignPlan: inputReq.resumeDesignPlan,
@@ -2265,7 +2309,7 @@ export function useAgentSession({
             sessionId: session.id,
             sessionSummary: summary,
             nodeLedger: session.nodeLedger,
-            manualEditDiff: computeManualEditDiff(session.lastNodeDigest, doc),
+            manualEditDiff: computeManualEditDiff(priorDigest, doc),
             pinnedSkillIds: roundSkills,
           },
           { onEvent },
@@ -3068,6 +3112,7 @@ export function useAgentSession({
       turns,
       nodeLedger: rollbackLedger.current,
       lastNodeDigest: after ? captureNodeDigest(after) : undefined,
+      lastDigestPageId: after?.activePage,
       lastRevision: after?.revision ?? session.lastRevision,
       updatedAt: new Date().toISOString(),
     });

@@ -1,0 +1,125 @@
+[
+  {
+    "check": "writeback",
+    "browser": "158.0.8127.108",
+    "result": {
+      "review": "React 工程回写\n6 项改动\n写入设计稿\nsrc/Page1.nodes.json · Logo 图标框 · fill → #ff0000\nsrc/Page1.nodes.json · Logo 图标框 · fillOpacity → 1\nsrc/Page1.nodes.json · 品牌名 · lineHeight → 1.5\nsrc/Page1.nodes.json · 导航 · 核心能力 · lineHeight → 22\nsrc/Page1.nodes.json · 进入工作台 CTA · fill → #ff0000\nsrc/Page1.nodes.json · 进入工作台 CTA · fillOpacity → 1\n关闭\n应用到原设计稿",
+      "reopened": true,
+      "edited": {
+        "mkt-logo-badge": {
+          "backgroundImage": "none",
+          "backgroundColor": "rgb(255, 0, 0)",
+          "fontSize": "16px",
+          "lineHeight": "normal",
+          "boxShadow": "none"
+        },
+        "mkt-nav-cta": {
+          "backgroundImage": "none",
+          "backgroundColor": "rgb(255, 0, 0)",
+          "fontSize": "16px",
+          "lineHeight": "normal",
+          "boxShadow": "rgba(124, 92, 255, 0.45) 0px 6px 18px -2px"
+        },
+        "mkt-brand-name": {
+          "backgroundImage": "none",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "fontSize": "16px",
+          "lineHeight": "24px",
+          "boxShadow": "none"
+        },
+        "mkt-nav-link-0": {
+          "backgroundImage": "none",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "fontSize": "13px",
+          "lineHeight": "22px",
+          "boxShadow": "none"
+        }
+      },
+      "returned": {
+        "mkt-logo-badge": {
+          "backgroundImage": "linear-gradient(135deg, color(srgb 0.486275 0.360784 1) 0%, color(srgb 0.219608 0.741176 0.972549) 100%)",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "fontSize": "16px",
+          "lineHeight": "normal",
+          "boxShadow": "none"
+        },
+        "mkt-nav-cta": {
+          "backgroundImage": "linear-gradient(135deg, rgb(124, 92, 255) 0%, rgb(91, 61, 245) 100%)",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "fontSize": "16px",
+          "lineHeight": "normal",
+          "boxShadow": "rgba(124, 92, 255, 0.45) 0px 6px 18px -2px"
+        },
+        "mkt-brand-name": {
+          "backgroundImage": "none",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "fontSize": "16px",
+          "lineHeight": "1.5px",
+          "boxShadow": "none"
+        },
+        "mkt-nav-link-0": {
+          "backgroundImage": "none",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "fontSize": "13px",
+          "lineHeight": "22px",
+          "boxShadow": "none"
+        }
+      }
+    }
+  },
+  {
+    "check": "fig",
+    "browser": "158.0.8127.108",
+    "result": {
+      "format": "Figma",
+      "sha256": "5ef901a1829f3013cfb218ec7a376ae4e6dc463314bd4b2586622089b3df8eab",
+      "nodes": 2,
+      "sharedPaint": "fig-1-6",
+      "reopened": true,
+      "previewFill": "rgb(0, 204, 68)",
+      "rows": {
+        "fig-1-4": {
+          "backgroundImage": "none",
+          "backgroundColor": "rgb(0, 204, 68)",
+          "fontSize": "16px",
+          "lineHeight": "normal",
+          "boxShadow": "none"
+        },
+        "fig-1-5": {
+          "backgroundImage": "none",
+          "backgroundColor": "rgb(255, 255, 255)",
+          "fontSize": "16px",
+          "lineHeight": "normal",
+          "boxShadow": "rgb(0, 204, 68) 0px 0px 0px 3px inset, rgb(0, 204, 68) 0px 0px 0px 3px"
+        }
+      }
+    }
+  },
+  {
+    "check": "libraries",
+    "browser": "158.0.8127.108",
+    "result": {
+      "0abe74f2-d80c-4dc6-9b5f-631b3ceae303": {
+        "backgroundImage": "none",
+        "backgroundColor": "color(srgb 1 1 1)",
+        "fontSize": "14px",
+        "lineHeight": "22px",
+        "boxShadow": "none"
+      },
+      "dd38146c-9077-4d88-bceb-caa3f3f53c3c": {
+        "backgroundImage": "none",
+        "backgroundColor": "color(srgb 0.917647 0.866667 1)",
+        "fontSize": "14px",
+        "lineHeight": "normal",
+        "boxShadow": "rgba(0, 0, 0, 0.18) 0px 1px 3px 0px, rgba(0, 0, 0, 0.12) 0px 3px 8px -2px"
+      },
+      "f75960bb-e8d2-4b11-9d8b-d49ef039ca06": {
+        "backgroundImage": "none",
+        "backgroundColor": "color(srgb 1 1 1)",
+        "fontSize": "14px",
+        "lineHeight": "normal",
+        "boxShadow": "rgba(0, 0, 0, 0.19) 0px 10px 24px -8px, rgba(0, 0, 0, 0.08) 0px 1px 2px 0px"
+      }
+    }
+  }
+]

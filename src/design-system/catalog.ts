@@ -1,5 +1,7 @@
 import type { Operation } from "../domain/commands";
-import type { DesignDocument } from "../domain/document";
+import type { DesignDocument, DesignNode } from "../domain/document";
+import { emptyDesignSystem } from "../domain/design-system-schema";
+import { fillUsesTextColor } from "../domain/node";
 import type { Point } from "../domain/geometry";
 import type { ComponentLibrary } from "../domain/library-schema";
 import {
@@ -49,6 +51,7 @@ export interface BuiltinFoundationToken {
   id: string;
   label: string;
   fullName: string;
+  variableId: string;
   value: string;
 }
 
@@ -106,10 +109,92 @@ function filterAppearanceTokens(
     .filter(([id]) => id.includes(needle))
     .map(([id, token]) => ({
       id,
+      variableId: id.replace(needle, "-color-"),
       label: token.name.split("/").at(-1) ?? token.name,
       fullName: token.name,
       value: token.value,
     }));
+}
+
+/** Install only the requested color, in the same undo step as the binding. */
+export function planFoundationColor(
+  doc: DesignDocument,
+  nodes: DesignNode[],
+  token: { value: string },
+  binding?: {
+    entry: BuiltinLibraryEntry;
+    variableId: string;
+    appearance: Appearance;
+  },
+): Operation[] {
+  if (!nodes.length) return [];
+  if (!binding)
+    return nodes.map((node) => {
+      const key = fillUsesTextColor(node) ? "color" : "fill";
+      return {
+        type: "update",
+        id: node.id,
+        patch: key === "fill" ? { fillToken: undefined } : {},
+        style: { [key]: token.value },
+      };
+    });
+  const { entry, appearance } = binding;
+  const source = entry.library.designSystem;
+  const variable = source?.variables[binding.variableId];
+  if (!source || !variable || variable.type !== "color")
+    throw new Error("组件库缺少此颜色变量");
+  const system = doc.designSystem ?? emptyDesignSystem();
+  const collection = source.collections[variable.collectionId];
+  const known = system.variables[variable.id];
+  const target = system.collections[collection.id];
+  // The native Mobile template uses semantic aliases to editable palette values.
+  const native =
+    entry.id === MOBILE_LIBRARY_ID
+      ? system.variables[variable.id.replace(/^mobile-/, "")]
+      : undefined;
+  const reuseNative =
+    native?.type === "color" &&
+    native.collectionId === "semantic" &&
+    native.name === variable.name.replace(/^Mobile\//, "Color/");
+  const operations: Operation[] = [];
+  if (!reuseNative) {
+    if (
+      (known &&
+        (known.type !== "color" ||
+          known.collectionId !== collection.id ||
+          known.name !== variable.name)) ||
+      (target &&
+        (target.modes.length !== collection.modes.length ||
+          target.modes.some((mode) => !(mode.id in variable.values))))
+    )
+      throw new Error("文件与组件库的颜色变量冲突，请检查变量或选择仅应用色值");
+    if (!known)
+      operations.push({
+        type: "setDesignSystem",
+        system: {
+          ...system,
+          variables: { ...system.variables, [variable.id]: variable },
+          collections: {
+            ...system.collections,
+            [collection.id]: target ?? collection,
+          },
+          activeModes: target
+            ? system.activeModes
+            : {
+                ...system.activeModes,
+                [collection.id]: appearance.toLowerCase(),
+              },
+        },
+      });
+  }
+  for (const node of nodes)
+    operations.push({
+      type: "bindVariable",
+      id: node.id,
+      variableId: reuseNative ? native.id : variable.id,
+      property: fillUsesTextColor(node) ? "color" : "fill",
+    });
+  return operations;
 }
 
 export const BUILTIN_LIBRARIES: readonly BuiltinLibraryEntry[] = [

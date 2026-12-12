@@ -137,6 +137,9 @@ function buildConversationMessages(
         activePage: ctx.document.activePage ?? "first",
         totalNodes: ctx.document.nodes.length,
         editableSelectionId: ctx.selection,
+        ...(ctx.selectionIds?.length && {
+          editableSelectionIds: ctx.selectionIds,
+        }),
         viewportCenter: ctx.viewportCenter,
         targetLibraryId: ctx.targetLibraryId ?? null,
         componentLibraries: Object.values(ctx.document.libraries ?? {}).map(

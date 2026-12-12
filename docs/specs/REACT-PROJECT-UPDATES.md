@@ -1,6 +1,8 @@
 # React 工程与改版更新
 
-最近更新日期 2026-11-30 · 状态 **已实施并验收**
+最近更新日期 2026-12-12 · 状态 **已实施并验收**
+
+**2026-12-12**　简单渐变替换、行高单位、跨页规则合并和外部交付结果按本版协议验收。[操作、限制与验收](DELIVERY-RELIABILITY.md)
 
 关联源码 [工程生成器](../../src/compiler/runtime.ts)、[独立组件](../../src/compiler/component-project.ts)、[ZIP 与入口](../../src/infrastructure/export-project.ts)、[版本清单和冲突判断](../../src/infrastructure/project-revision.ts)。
 

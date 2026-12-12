@@ -1,5 +1,6 @@
 // Exercise the native-file chooser, review, persistence and independently built React delivery.
 // FORMA_IMPORT_FIXTURES may point to an offline directory with these hash-pinned files.
+import { tsImport } from "tsx/esm/api";
 import assert from "node:assert/strict";
 import bundle from "playwright-core/lib/utilsBundle";
 import { createHash } from "node:crypto";
@@ -11,6 +12,10 @@ import { preview } from "vite";
 import { unzipSync } from "fflate";
 import { launchQaBrowser } from "./qa-browser.mjs";
 
+const { readNativeDocument } = await tsImport(
+  "../src/infrastructure/native-document.ts",
+  import.meta.url,
+);
 const sources = {
   sketch: {
     name: "with-color-variables.sketch",
@@ -41,7 +46,8 @@ sources.paint = {
 };
 const hash = (b) => createHash("sha256").update(b).digest("hex");
 const engine = process.env.BROWSER_ENGINE || "chromium";
-const base = process.env.FORMA_URL || "http://127.0.0.1:4173/";
+const base = new URL(process.env.FORMA_URL || "http://127.0.0.1:4173/");
+base.searchParams.set("editor", "1");
 const output = path.resolve("output/playwright/design-import", engine);
 await mkdir(output, { recursive: true });
 const work = await mkdtemp(path.join(tmpdir(), "forma-design-import-check-"));
@@ -93,9 +99,11 @@ async function download(page, button) {
 }
 
 async function documentFile(page) {
-  return JSON.parse(
-    await download(page, page.getByLabel("设计文件", { exact: true })),
+  const bytes = await download(
+    page,
+    page.getByLabel("设计文件", { exact: true }),
   );
+  return readNativeDocument(new Blob([bytes]));
 }
 
 function checkStructure(kind, doc) {
@@ -483,7 +491,7 @@ async function deliveredProject(page, doc, selected, kind, row, sourceBytes) {
     await writeFile(target, data);
   }
   assert.deepEqual(
-    JSON.parse(await readFile(path.join(dir, "design.forma.json"), "utf8")),
+    await readNativeDocument(new Blob([files["design.forma.json"]])),
     doc,
   );
   for (const args of [
@@ -650,7 +658,7 @@ async function test(kind) {
     page.setDefaultTimeout(25000);
     const problems = [];
     page.on("pageerror", (e) => problems.push(e.message));
-    await page.goto(base);
+    await page.goto(base.href);
     const prior = await documentFile(page);
     const priorUrl = page.url();
     let chooser;
@@ -726,12 +734,12 @@ async function test(kind) {
     const foreignContext = await browser.newContext();
     try {
       const foreign = await foreignContext.newPage();
-      await foreign.goto(base);
+      await foreign.goto(base.href);
       await foreign.getByLabel("文件菜单", { exact: true }).click();
       await foreign
         .getByRole("button", { name: "浏览本机文件…", exact: true })
         .click();
-      const nativePath = path.join(work, kind + "-portable.forma.json");
+      const nativePath = path.join(work, kind + "-portable.forma");
       await writeFile(nativePath, portable);
       await foreign
         .getByTestId("browser-design-file-input")

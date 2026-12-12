@@ -9,6 +9,8 @@ import {
   captureNodeDigest,
   computeManualEditDiff,
   finishAgentTurn,
+  manualEditBaseline,
+  protectManualEdits,
   rollbackAgentTurn,
 } from "../src/application/agent-turn-history";
 import { travel, type History } from "../src/application/history";
@@ -268,7 +270,7 @@ test("manual edits identify copy, colors, size, movement, additions and deletion
   assert.deepEqual(computeManualEditDiff(digest, after, 2), diff.slice(0, 2));
 });
 
-test("a bounded digest prioritizes artboards and their children without inventing changes beyond the sample", () => {
+test("a full digest keeps deeply nested layers without inventing changes past the legacy limit", () => {
   const board = createNode("frame"),
     section = createNode("frame", board.id);
   const leaves = Array.from({ length: 610 }, () =>
@@ -276,7 +278,7 @@ test("a bounded digest prioritizes artboards and their children without inventin
   );
   const doc = { ...initial().present, nodes: [...leaves, section, board] };
   const digest = captureNodeDigest(doc);
-  assert.equal(Object.keys(digest).length, 600);
+  assert.equal(Object.keys(digest).length, doc.nodes.length);
   assert.ok(digest[board.id] && digest[section.id]);
   assert.deepEqual(computeManualEditDiff(digest, doc), []);
   const added = createNode("text", board.id);
@@ -489,5 +491,99 @@ test("stream errors, missing results, legacy JSON and bridge HTTP errors reach t
       "expired",
     ),
     /回执已过期/,
+  );
+});
+
+test("importing or undoing a whole-file replacement starts a fresh baseline even with the same IDs", async () => {
+  const { createEmptyAgentSession } =
+    await import("../src/infrastructure/agent-session-store");
+  const root = createNode("frame");
+  const before = { ...initial().present, nodes: [root] };
+  const session = {
+    ...createEmptyAgentSession({
+      fileKey: "draft",
+      documentId: before.id,
+      revision: before.revision,
+    }),
+    lastDigestLifetime: "original",
+    lastDigestEpoch: 1,
+    lastNodeDigest: captureNodeDigest(before),
+    protectedEdits: [{ nodeId: root.id, fields: ["style.opacity"] }],
+  };
+  const edited = {
+    ...before,
+    revision: before.revision + 2,
+    nodes: [{ ...root, name: "手改" }],
+  };
+  const guards = (epoch: number, lifetime = "original") => {
+    const { priorDigest, carried } = manualEditBaseline(session, edited, {
+      expectedDocumentEpoch: epoch,
+      expectedLifetimeToken: lifetime,
+    });
+    return protectManualEdits(priorDigest, edited, carried);
+  };
+  // Ordinary undo may advance revision, but retains the document epoch.
+  assert.deepEqual(guards(1), [
+    { nodeId: root.id, fields: ["style.opacity", "name"] },
+  ]);
+  assert.deepEqual(guards(2), []);
+  assert.deepEqual(guards(3), []);
+  assert.deepEqual(guards(1, "recreated"), []);
+  assert.equal(manualEditBaseline(null, edited, {}).priorDigest, undefined);
+});
+
+test("manual field protection extends beyond 600 layers and 20 summaries and survives unrelated turns", async () => {
+  const { validateProposal } = await import("../src/agent/provider");
+  const root = createNode("frame");
+  const leaves = Array.from({ length: 625 }, () => createNode("text", root.id));
+  const doc = { ...initial().present, nodes: [root, ...leaves] };
+  const digest = captureNodeDigest(doc);
+  for (const node of leaves.slice(-25))
+    Object.assign(node.style, { fontSize: 23, rotation: 22, opacity: 0.3 });
+  const summaries = computeManualEditDiff(digest, doc);
+  assert.equal(summaries.length, 20);
+  assert.match(summaries[0].detail, /字号/);
+  assert.match(summaries[0].detail, /透明度/);
+  assert.match(summaries[0].detail, /旋转/);
+  const guards = protectManualEdits(digest, doc);
+  assert.equal(guards.length, 25);
+  const protectedEdits = protectManualEdits(
+    captureNodeDigest(doc),
+    doc,
+    guards,
+  );
+  const id = leaves.at(-1)!.id;
+  const ctx = {
+    document: doc,
+    prompt: "调整其他图层",
+    selection: null,
+    protectedEdits,
+  };
+  const tx = (style: Partial<typeof root.style>) => ({
+    baseRevision: doc.revision,
+    operations: [{ type: "update", id, patch: {}, style }],
+  });
+  for (const style of [
+    { fontSize: 12 },
+    { rotation: 0 },
+    { opacity: 1 },
+  ] as const) {
+    assert.throws(() => validateProposal(ctx, tx(style)), /已保留手动修改/);
+    assert.throws(
+      () => validateProposal({ ...ctx, selection: root.id }, tx(style)),
+      /已保留手动修改/,
+    );
+    assert.doesNotThrow(() =>
+      validateProposal({ ...ctx, selection: id }, tx(style)),
+    );
+  }
+  assert.doesNotThrow(() => validateProposal(ctx, tx({ fill: "#222222" })));
+  assert.throws(
+    () =>
+      validateProposal(ctx, {
+        baseRevision: doc.revision,
+        operations: [{ type: "remove", id: root.id }],
+      }),
+    /已保留手动修改/,
   );
 });

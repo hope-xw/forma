@@ -33,6 +33,7 @@ import {
   BUILTIN_TEMPLATES,
   DEFAULT_ENABLED_BUILTIN_IDS,
   findBuiltinEntry,
+  planFoundationColor,
   createBuiltinTemplate,
   type Appearance,
   type BuiltinLibraryEntry,
@@ -42,7 +43,6 @@ import {
   setEnabledBuiltinLibraries,
 } from "../infrastructure/library-catalog-store";
 import { createNode, type DesignDocument } from "../domain/document";
-import { fillUsesTextColor } from "../domain/node";
 import {
   LibraryManagerModal,
   browsableLibrary,
@@ -1039,7 +1039,17 @@ function Foundations({
     return () => clearTimeout(timer);
   }, [feedback]);
   const unlocked = e.selected.filter((n) => !isLocked(e.doc, n.id));
-  function colorRow(token: { id: string; label: string; value: string }) {
+  const [bindColor, setBindColor] = useState(true);
+  function colorRow(token: {
+    id: string;
+    label: string;
+    value: string;
+    variableId?: string;
+  }) {
+    const binding =
+      bindColor && token.variableId
+        ? { entry, appearance, variableId: token.variableId }
+        : undefined;
     const locked = e.selected.length > 0 && !unlocked.length;
     return (
       <button
@@ -1048,7 +1058,13 @@ function Foundations({
         className="token-row foundation-token-row"
         disabled={locked}
         data-tip={
-          locked ? "选区已锁定" : e.selected.length ? "应用到选区" : "复制 HEX"
+          locked
+            ? "选区已锁定"
+            : !e.selected.length
+              ? "复制 HEX"
+              : binding
+                ? "绑定变量"
+                : "仅应用色值"
         }
         data-tip-side="right"
         onClick={async () => {
@@ -1062,18 +1078,11 @@ function Foundations({
             return;
           }
           e.attempt(() => {
-            e.apply(
-              unlocked.map((n) => {
-                const key = fillUsesTextColor(n) ? "color" : "fill";
-                return {
-                  type: "update",
-                  id: n.id,
-                  patch: key === "fill" ? { fillToken: undefined } : {},
-                  style: { [key]: token.value },
-                };
-              }),
-            );
-            setFeedback({ id: token.id, message: "已应用" });
+            e.apply(planFoundationColor(e.doc, unlocked, token, binding));
+            setFeedback({
+              id: token.id,
+              message: binding ? "已绑定" : "已应用",
+            });
           });
         }}
       >
@@ -1127,6 +1136,35 @@ function Foundations({
             )}
           </button>
         </div>
+        {!!e.selected.length && (
+          <div
+            role="group"
+            aria-label="语义颜色应用方式"
+            className="asset-tabs foundation-mode"
+          >
+            {[true, false].map((bind) => {
+              const title = bind ? "绑定变量" : "仅应用色值";
+              return (
+                <button
+                  type="button"
+                  key={title}
+                  aria-pressed={bindColor === bind}
+                  data-tip={title}
+                  data-tip-side="right"
+                  data-tip-desc={
+                    bind
+                      ? "替换选区的颜色绑定，跟随文件的变量模式"
+                      : "解除选区的颜色绑定，使用色卡上的固定色值"
+                  }
+                  className={bindColor === bind ? "active" : ""}
+                  onClick={() => setBindColor(bind)}
+                >
+                  {title}
+                </button>
+              );
+            })}
+          </div>
+        )}
         <div className="foundation-token-list">{tokens.map(colorRow)}</div>
       </section>
       <section>

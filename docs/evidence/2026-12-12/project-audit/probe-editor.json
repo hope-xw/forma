@@ -1,0 +1,85 @@
+{
+  "version": "0.26.0",
+  "node": "v25.8.0",
+  "inventory": [
+    {
+      "id": "forma-mobile-v1",
+      "components": 44,
+      "variants": 290,
+      "templates": 4
+    },
+    {
+      "id": "forma-material3-v1",
+      "components": 18,
+      "variants": 136,
+      "templates": 2
+    },
+    {
+      "id": "forma-antd5-v1",
+      "components": 20,
+      "variants": 156,
+      "templates": 2
+    },
+    {
+      "id": "forma-shadcn-v1",
+      "components": 16,
+      "variants": 104,
+      "templates": 2
+    }
+  ],
+  "nativeSystem": {
+    "collections": 3,
+    "variables": 40,
+    "styles": 8
+  },
+  "buttonProbe": {
+    "insets": {
+      "top": 4,
+      "right": 12,
+      "bottom": 2,
+      "left": 32
+    },
+    "simulatedTextWidth": 40,
+    "expectedHugWidth": 84,
+    "sizeSceneWidth": 56,
+    "canvasPadding": "4px 12px 2px 32px",
+    "exportedPadding": "4px 12px 2px 32px",
+    "devBoxPadding": {
+      "top": 8,
+      "right": 8,
+      "bottom": 8,
+      "left": 8
+    },
+    "devCSS": ".按钮 {\n  display: flex;\n  align-items: center;\n  justify-content: center;\n  width: 56px;\n  height: 44px;\n  padding: 8px;\n  background-color: #635bff;\n  border-radius: 8px;\n  color: #ffffff;\n  font-size: 16px;\n}",
+    "svgText": [
+      "<text font-family=\"system-ui, sans-serif\" font-size=\"16\" fill=\"#ffffff\" text-anchor=\"middle\" xml:space=\"preserve\"><tspan x=\"28\" y=\"26.8\"><tspan>ABCD</tspan></tspan></text>"
+    ]
+  },
+  "tokenProbe": {
+    "definitions": [
+      "--space-md: 16;",
+      "--space-md: 16;",
+      "--space-md: 12;"
+    ],
+    "exportedPadding": "calc(var(--space-md) * 1px)",
+    "exportedGap": "max(0px, calc(var(--space-md) * 1px))",
+    "devCSS": ".画板 {\n  display: flex;\n  flex-direction: row;\n  justify-content: flex-start;\n  align-items: flex-start;\n  gap: var(--space-md);\n  width: 390px;\n  height: 844px;\n  padding: var(--space-md);\n  background-color: #ffffff;\n  border-radius: 8px;\n}",
+    "devReactSuggestion": "tokens.spacingSpaceMd",
+    "exportedToken": "\"space-md\": {\n    \"name\": \"Spacing/space-md\",\n    \"type\": \"number\",\n    \"value\": 16,\n    \"cssName\": \"--space-md\"\n  }"
+  },
+  "swatchProbe": {
+    "swatch": "mobile-light-accent",
+    "before": {
+      "bindings": {
+        "fill": "color-accent"
+      },
+      "light": "#246bfd",
+      "dark": "#77a3ff"
+    },
+    "after": {
+      "bindings": {},
+      "light": "#246bfd",
+      "dark": "#246bfd"
+    }
+  }
+}
