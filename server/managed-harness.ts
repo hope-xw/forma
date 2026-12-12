@@ -28,7 +28,10 @@ import {
   supportsCodexStream,
 } from "./managed-codex-stream";
 import { managedTextStream, safeCliText } from "./managed-text-stream";
-import type { HarnessStreamEvent } from "../src/agent/harness/types";
+import type {
+  HarnessStreamEvent,
+  DesignTaskPlan,
+} from "../src/agent/harness/types";
 import type {
   HarnessMcpExecutor,
   HarnessMcpSessionRegistry,
@@ -140,10 +143,11 @@ export function detectManagedClis(
 }
 
 interface InvocationInput {
-  afterFinish?: (
+  afterPageTool?: (
     step: number,
     signal: AbortSignal,
-  ) => Promise<string | undefined>;
+    tool: "set_design_plan" | "finish_artboard",
+  ) => Promise<{ parallelPages: string; plan?: DesignTaskPlan } | undefined>;
   cliId: ManagedCliId;
   executablePath: string;
   mcpUrl: string;
@@ -234,7 +238,7 @@ async function invocation(
       "mcp_servers.forma.bearer_token_env_var=" + JSON.stringify(tokenEnvVar),
       "-c",
       'mcp_servers.forma.default_tools_approval_mode="approve"',
-      ...(input.afterFinish
+      ...(input.afterPageTool
         ? ["-c", "mcp_servers.forma.tool_timeout_sec=180"]
         : []),
       ...modelArgs,
@@ -558,7 +562,7 @@ export function parseManagedCliNdjsonLine(
 type ManagedChild = ChildProcessByStdio<Writable, Readable, Readable>;
 type ManagedSpawnOptions = SpawnOptions & { stdio: ["pipe", "pipe", "pipe"] };
 interface RunOptions {
-  afterFinish?: InvocationInput["afterFinish"];
+  afterPageTool?: InvocationInput["afterPageTool"];
   cliId: ManagedCliId;
   executablePath?: string;
   mcpBaseUrl: string;
@@ -799,8 +803,8 @@ async function runCliAttempt(options: RunOptions): Promise<RunResult> {
   }
   // Remain inside the MCP session's write queue until the page workers have
   // settled. A second tool from the coordinator cannot race a page write.
-  const afterFinish = options.afterFinish;
-  const registered: HarnessMcpExecutor = afterFinish
+  const afterPageTool = options.afterPageTool;
+  const registered: HarnessMcpExecutor = afterPageTool
     ? {
         listTools: () => options.executor.listTools(),
         async executeTool(call, index, signal) {
@@ -809,13 +813,16 @@ async function runCliAttempt(options: RunOptions): Promise<RunResult> {
             index,
             signal,
           );
-          if (result.ok && call.name === "finish_artboard") {
+          if (
+            result.ok &&
+            (call.name === "set_design_plan" || call.name === "finish_artboard")
+          ) {
             activity();
-            const receipt = await afterFinish(index, signal);
+            const receipt = await afterPageTool(index, signal, call.name);
             if (receipt)
               return {
                 ...result,
-                result: { ...result.result, parallelPages: receipt },
+                result: { ...result.result, ...receipt },
               };
           }
           return result;

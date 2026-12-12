@@ -1,5 +1,9 @@
 # 设计平台架构与实现约定
 
+**2026-12-12 · 0.29.0 同时起稿与视觉复核**　[页面调度器](../src/agent/harness/parallel-pages.ts)允许空白稿的 2 至 4 页在建立计划后各自请求模型。超出上限仍由已完成的实际画板提供参考。分支仅生成隔离草稿，分派、收稿、文档版本校验和原型连接共用主任务执行器。[本机结构化增量](../server/structured-codex.ts)只向上层交付隔离会话的文本快照与用量。画布的临时层及视角跟随不修改设计文档。[具体协议](AGENT-PROTOCOL.md)
+
+[HTML 转换](../src/agent/html-to-forma.ts)根据同轴实际间隙决定保留原生自动布局或使用测量位置。[多边形几何](../src/domain/artwork.ts)由 SVG、静态图、AI 复核和设计检查共用，交互命中规则独立。组件状态新增可选 `motion`。读入和编译均限于已映射预设，预览与独立 React 共用 [FormaRuntime](../src/runtime/FormaRuntime.tsx)。[覆盖与边界](evidence/2026-12-12/observed-workflows/SUMMARY.md)
+
 **2026-12-12 · 多页生成与组件状态**　页面调度器负责隔离起稿并按文档修订顺序写入，临时预览及文字帧进度不进文档。内置引擎与托管 Codex 复用调度。[导入的组件交互](specs/DESIGN-FILE-IMPORT.md)使用可选 `interaction.variantChange`，记录 `trigger` 和 `from/to` 的库、组件及变体 ID。编译器按模板解析外观差异，预览与 React 共享运行时，工程回写保留原型元数据。原文件无此字段时沿用旧行为。
 
 **2026-12-12 · 检查与交付一致性**　编辑模式控制到文档事务层，开发检查对切页使用临时状态。局改按请求确定目标，并将正式结果与原始文档对照。回写使用工程基线、当前稿、开发改动三方合并。外部 Agent 与界面复用 React 生成器。Node 从运行时目录读取播放器源码，桌面端构建由 `scripts/build-agent.mjs` 内嵌同一份源码，安装后无需本地仓库。[详细约定](specs/DELIVERY-RELIABILITY.md)

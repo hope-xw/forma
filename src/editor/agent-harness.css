@@ -306,7 +306,57 @@
     border-color: var(--harness-amber-border);
   }
   .agent-session-body {
-    display: contents;
+    display: flex;
+    flex-direction: column;
+    flex: 1 1 0;
+    min-height: 0;
+    overflow-y: auto;
+  }
+  /* Size the two independent cards against the space left by the composer.
+     Using the whole sidebar twice can push Stop below the clipped footer. */
+  .agent-session-body > .wave-agent-direction-slot {
+    flex: 0 1 auto;
+    min-height: min(40px, 26%);
+    max-height: 60%;
+  }
+  .agent-session-body > .agent-workspace-scroll {
+    flex: 1 0 min(38%, 136px);
+  }
+  .agent-compact-progress {
+    display: none;
+  }
+  @media (max-height: 760px) {
+    /* The prompt and configuration are disabled during a run. Leave the
+       active model and Stop in reach while the stream is visible. */
+    .agent-panel-root
+      .agent-composer-box:has(.agent-stop-circle)
+      > textarea:disabled,
+    .agent-panel-root
+      .agent-composer-actions:has(.agent-stop-circle)
+      > .agent-composer-tools {
+      display: none;
+    }
+    .agent-compact-progress {
+      display: inline;
+      padding-inline: 4px;
+      font-size: 11px;
+      color: var(--text-secondary);
+    }
+    .agent-session-body
+      > .wave-agent-direction-slot:has(
+        .wave-direction-toggle[aria-expanded="false"]
+      ) {
+      padding-block: 3px;
+      flex-shrink: 0;
+    }
+    .agent-session-body .wave-direction-bar {
+      padding-block: 2px;
+    }
+    .agent-session-body .wave-direction-title {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
   }
   .agent-undo-bar.harness-incomplete-bar {
     flex: none;
@@ -475,25 +525,32 @@
     }
   }
 
-  .agent-page-draft-controls {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 4px;
-    margin: 4px 0;
-  }
-  .agent-page-draft-stop {
+  .harness-plan-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
     max-width: 100%;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-    font: inherit;
-    font-size: 11px;
-    color: inherit;
+  }
+  .harness-plan-item > button[data-status] {
+    min-width: 0;
+  }
+  .harness-plan-item .agent-page-draft-stop {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 24px;
+    height: 24px;
+    padding: 0;
+    border-radius: 6px;
+    border-color: transparent;
+    color: var(--text-secondary);
     background: transparent;
-    border: 1px solid currentColor;
-    border-radius: 5px;
-    padding: 2px 5px;
     cursor: pointer;
+  }
+  .harness-plan-item
+    .agent-page-draft-stop:is(:hover, :focus-visible):not(:disabled) {
+    background: var(--bg-hover);
+    color: var(--figma-red, #dc4027);
   }
 
   .agent-delivery-explanation > summary {

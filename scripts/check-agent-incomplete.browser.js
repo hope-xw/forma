@@ -1,22 +1,51 @@
 async (
   page,
-  { delivery = false, reload = false, scenarios, captureDownload } = {},
+  {
+    delivery = false,
+    reload = false,
+    pair = false,
+    scenarios,
+    newSourcePage,
+    captureDownload,
+  } = {},
 ) => {
   const assert = (await import("node:assert/strict")).default;
   const http = await import("node:http");
   const fs = await import("node:fs/promises");
   const path = await import("node:path");
+  // Real Codex outputs for a fictional brief. Preserve the SVG attributes
+  // of two rejected drafts and two pairs of clipped native illustrations.
+  const scripts = path.resolve(
+    process.env.FORMA_REPO_ROOT ?? process.cwd(),
+    "scripts",
+  );
+  const posterTools = pair
+    ? await import(path.join(scripts, "browser-checks/agent/posters.mjs"))
+    : undefined;
+  const posters = pair
+    ? JSON.parse(
+        await fs.readFile(
+          path.join(scripts, "fixtures/agent-posters.json"),
+          "utf8",
+        ),
+      )
+    : undefined;
+  let poster;
+  let checkArtwork = false;
+  let shots = [];
   let draftHold;
   const streamDraft = process.env.FORMA_TEST_STREAM_DRAFT !== "0";
   let cancelDraft = false;
   const entry = new URL(page.url());
   const origin = entry.protocol === "forma:" ? "forma://app" : entry.origin;
   const evidenceDir = path.resolve(
-    reload
-      ? "output/playwright/agent-reload"
-      : delivery
-        ? "output/playwright/agent-delivery"
-        : "output/playwright/agent-incomplete",
+    pair
+      ? "output/playwright/agent-pair"
+      : reload
+        ? "output/playwright/agent-reload"
+        : delivery
+          ? "output/playwright/agent-delivery"
+          : "output/playwright/agent-incomplete",
   );
   await fs.mkdir(evidenceDir, { recursive: true });
   const screens = ["新春首页", "年货详情", "订单确认", "支付成功"].map(
@@ -86,6 +115,15 @@ async (
         )
       ) {
         res.setHeader("Content-Type", "application/json");
+        if (checkArtwork) {
+          for (const m of messages)
+            if (Array.isArray(m.content))
+              for (const part of m.content)
+                if (part.type === "image_url")
+                  shots.push(
+                    Buffer.from(part.image_url.url.split(",")[1], "base64"),
+                  );
+        }
         const scores = {
           visualCopyAlignment: 9,
           typographyCleanliness: 9,
@@ -119,22 +157,36 @@ async (
       ) {
         const input = JSON.parse(messages.at(-1).content);
         const key = input.assigned.key;
-        assert.ok(screens.slice(1).some((s) => s.key === key));
+        assert.ok(
+          pair || limit === 4
+            ? screens.slice(0, limit).some((s) => s.key === key)
+            : screens.slice(1).some((s) => s.key === key),
+        );
         assert.ok(
           !drafts.includes(key),
           "A failed page must return to the coordinator.",
         );
-        assert.equal(input.reference.title, screens[0].title);
-        assert.ok(input.styleSamples.length);
+        if (pair || limit === 4) assert.equal(input.reference, undefined);
+        else {
+          assert.equal(input.reference.title, screens[0].title);
+          assert.ok(input.styleSamples.length);
+        }
         drafts.push(key);
         activeWorkers.add(res);
         res.once("close", () => activeWorkers.delete(res));
         peak = Math.max(peak, activeWorkers.size);
-        let txt = JSON.stringify({
-          sections: [
-            { name: input.assigned.title, html: section(input.assigned.title) },
-          ],
-        });
+        let txt = JSON.stringify(
+          pair
+            ? poster[Number(key.slice(1))]
+            : {
+                sections: [
+                  {
+                    name: input.assigned.title,
+                    html: section(input.assigned.title),
+                  },
+                ],
+              },
+        );
         res.writeHead(200, { "Content-Type": "text/event-stream" });
         // Hold the first wave until the UI can prove the in-flight count. A
         // replacement can start as soon as the first task is canceled.
@@ -203,16 +255,60 @@ async (
       let name, args;
       if (!resuming && at === 0) {
         name = "set_design_plan";
-        args = plan;
-      } else if (limit && at >= 4) {
+        args = pair
+          ? {
+              summary: "放映计划，统一暖白背景、深蓝文字和朱红按钮。",
+              screens: poster.map((p, i) => ({
+                key: "s" + i,
+                title: p.sections[0].name,
+                width: 390,
+                height: 844,
+                role: i ? "detail" : "primary",
+              })),
+              flows: [
+                {
+                  from: "s0",
+                  to: "s1",
+                  trigger: "click",
+                  sourceLabel: "查看详情",
+                },
+                {
+                  from: "s1",
+                  to: "s0",
+                  trigger: "click",
+                  sourceLabel: "返回清单",
+                },
+              ],
+            }
+          : plan;
+      } else if (pair) {
+        if (checkArtwork) {
+          if (at > 1) assert.equal(last.total, 0, JSON.stringify(last));
+          if (at <= 2) {
+            name = "inspect_layout";
+            args = { rootId: (await posterTools.pairBoards(page))[at - 1] };
+          }
+        } else assert.equal(at, 1);
+        const receipt = messages.findLast((m) =>
+          String(m.content).includes("双路绘制结果"),
+        )?.content;
+        assert.ok(receipt);
+        assert.match(receipt, /已按计划连接两个按钮/);
+        assert.equal(
+          (receipt.match(/已写入 1 个区块/g) ?? []).length,
+          2,
+          receipt,
+        );
+      } else if (limit && at >= (limit === 4 ? 1 : 4)) {
+        const receivedAt = limit === 4 ? 1 : 4;
         const receipt = messages
           .map((m) => String(m.content))
           .findLast((m) =>
-            m.includes(limit === 2 ? "双路绘制结果" : "三路绘制结果"),
+            m.includes(["", "", "双", "三", "四"][limit] + "路绘制结果"),
           );
-        if (at === 4) {
+        if (at === receivedAt) {
           assert.ok(receipt, "Expected the page workers' QA receipt");
-          for (const j of [1, 2, 3]) {
+          for (const j of limit === 4 ? [0, 1, 2, 3] : [1, 2, 3]) {
             const line = receipt
               .split("\n")
               .find((line) => line.startsWith(screens[j].title + " ("));
@@ -232,7 +328,7 @@ async (
         } else if (cancelDraft && at === 5) {
           name = "finish_artboard";
           args = { artboardId: boards[1] };
-        } else if (at === (cancelDraft ? 6 : 4)) {
+        } else if (at === (cancelDraft ? 6 : receivedAt)) {
           name = "wire_prototype";
           args = {
             links: boards.slice(1).map((id, i) => ({
@@ -296,7 +392,7 @@ async (
               },
             ],
           }
-        : { content: "春节四页已完成" };
+        : { content: pair ? "放映计划两页已完成" : "春节四页已完成" };
       for (const [payload, finish_reason] of [
         [delta, null],
         [{}, name ? "tool_calls" : "stop"],
@@ -332,16 +428,29 @@ async (
     await canvas.waitFor();
     assert.deepEqual(cold, []);
     page.off("request", observe);
+    const pairs = ["light", "dark", "clipped", "coast"];
     for (const [scenarioIndex, scenario] of (
       scenarios ??
-      (reload
-        ? ["light", "dark", "limited"]
-        : delivery
-          ? ["light", "dark", "three"]
-          : ["light", "dark"])
+      (pair
+        ? pairs
+        : reload
+          ? ["light", "dark", "limited"]
+          : delivery
+            ? ["light", "dark", "three", "four"]
+            : ["light", "dark"])
     ).entries()) {
+      checkArtwork = pair && (scenario === "clipped" || scenario === "coast");
+      shots = [];
       const limited = scenario === "limited";
-      const theme = limited || scenario === "three" ? "light" : scenario;
+      const theme =
+        limited ||
+        scenario === "three" ||
+        scenario === "four" ||
+        scenario === "clipped"
+          ? "light"
+          : scenario === "coast"
+            ? "dark"
+            : scenario;
       if (scenarioIndex > 0) {
         await page.goto(origin);
         await btn("新建移动端设计").click();
@@ -392,13 +501,18 @@ async (
         .filter({ has: layer })
         .waitFor();
       await btn("AI 设计助手").click();
-      limit = !delivery
-        ? 0
-        : scenario === "three"
-          ? 3
-          : theme === "dark"
-            ? 2
-            : 0;
+      poster = posters?.[pairs.indexOf(scenario)];
+      limit = pair
+        ? 2
+        : !delivery
+          ? 0
+          : scenario === "four"
+            ? 4
+            : scenario === "three"
+              ? 3
+              : theme === "dark"
+                ? 2
+                : 0;
       cancelDraft = limit === 2 && process.env.FORMA_TEST_CANCEL_DRAFT !== "0";
       drafts = [];
       draftHold = limit ? Promise.withResolvers() : undefined;
@@ -429,15 +543,111 @@ async (
       await page
         .getByRole("textbox", { name: "设计需求", exact: true })
         .fill(
-          delivery
-            ? "绘制四页春节年货流程，交付可编辑设计稿和 React 工程"
-            : "绘制四页春节年货流程",
+          pair
+            ? "请设计放映计划的清单和影片详情两页，用查看详情和返回清单连接。"
+            : delivery
+              ? "绘制四页春节年货流程，交付可编辑设计稿和 React 工程"
+              : "绘制四页春节年货流程",
         );
       if (reload)
         held = new Promise((r) => {
           onHeld = r;
         });
       await btn("生成设计").click();
+      if (pair) {
+        try {
+          const partials = page.locator(
+            "iframe[data-section-preview-artboard]",
+          );
+          await partials.nth(1).waitFor({ state: "attached", timeout: 20000 });
+          assert.equal(peak, 2);
+          assert.deepEqual([...drafts].sort(), ["s0", "s1"]);
+          await page.screenshot({
+            path: path.join(evidenceDir, scenario + "-draft.png"),
+          });
+          draftHold.resolve();
+          await page
+            .getByText("多页计划 2/2", { exact: true })
+            .waitFor({ timeout: 20000 });
+          await partials.first().waitFor({ state: "detached" });
+          await page
+            .getByText("放映计划两页已完成", { exact: true })
+            .last()
+            .waitFor();
+          assert.deepEqual(errors, []);
+          assert.equal(coordinatorCalls, checkArtwork ? 4 : 2);
+          assert.equal(requests.length, 1);
+          const count = async () => canvas.locator(".design-node").count();
+          const layers = await count();
+          assert.ok(layers > 20);
+          for (const label of ["查看详情", "返回清单"])
+            await canvas.getByText(label, { exact: true }).first().waitFor();
+          await page.screenshot({
+            path: path.join(evidenceDir, scenario + "-applied.png"),
+          });
+          await page.locator(".save-state:visible svg").first().waitFor();
+          await page.reload();
+          await canvas.waitFor();
+          await canvas.getByText("返回清单", { exact: true }).first().waitFor();
+          assert.equal(await count(), layers);
+          const clips = await canvas
+            .locator(".design-node")
+            .evaluateAll((nodes) =>
+              nodes.flatMap((n) => {
+                const style = getComputedStyle(n);
+                return style.clipPath.startsWith("polygon(")
+                  ? [[parseFloat(style.width), parseFloat(style.height)]]
+                  : [];
+              }),
+            );
+          if (scenario === "clipped") {
+            assert.equal(clips.length, 5);
+            assert.ok(
+              clips.every(([w, h]) => w === 334 && h >= 138),
+              JSON.stringify(clips),
+            );
+          }
+          let artwork;
+          if (checkArtwork) {
+            artwork = await posterTools.checkPosters({
+              page,
+              captureDownload,
+              newSourcePage,
+              poster,
+              scenario,
+              shots,
+              btn,
+              evidenceDir,
+            });
+          } else {
+            await btn("预览").click();
+            const preview = page.getByRole("dialog", { name: "交互预览" });
+            const control = (label) =>
+              preview
+                .locator("[data-active-screen]")
+                .getByText(label, { exact: true });
+            await control("查看详情").click();
+            await control("返回清单").click();
+            await control("查看详情").waitFor();
+            await btn("关闭预览").click();
+          }
+          results.push({
+            scenario,
+            theme,
+            peak,
+            drafts,
+            layers,
+            clips,
+            artwork,
+            reopened: true,
+            clicks: 2,
+          });
+        } finally {
+          page.off("request", record);
+          draftHold.resolve();
+        }
+        continue;
+      }
       const bar = page.locator(".harness-incomplete-bar:visible");
       if (reload) {
         const waiting = AbortSignal.timeout(25000);
@@ -528,13 +738,16 @@ async (
         continue;
       }
       if (delivery) {
+        let manualView;
+        const boardRect = () =>
+          canvas
+            .locator('[data-node-id="' + id + '"]')
+            .first()
+            .boundingBox();
         if (limit) {
           await page
             .locator('[data-task-lane="' + limit + '"]')
             .waitFor({ timeout: 30000 });
-          await page
-            .getByRole("button", { name: "订单确认 · 正在起稿", exact: true })
-            .click();
           await page
             .locator(
               '[data-working-artboard-id][data-lane="2"] .canvas-working-bar',
@@ -566,15 +779,92 @@ async (
             }
             assert.deepEqual(
               names,
-              new Set(screens.slice(1, limit + 1).map((s) => s.title)),
+              new Set(
+                screens
+                  .slice(limit === 4 ? 0 : 1, limit + 1)
+                  .map((s) => s.title),
+              ),
             );
             assert.equal(ids.size, limit);
             console.error("in-flight worker previews", names);
+            // Before clicking a lane, the reference and every parallel board
+            // must be on-screen. Attached iframes can be entirely off-canvas.
+            await page.waitForFunction(
+              (ids) => {
+                const canvas = document.querySelector(".editor-canvas");
+                const area = canvas.getBoundingClientRect();
+                return ids.every((key) => {
+                  const node = canvas.querySelector(
+                    '[data-node-id="' + key + '"]',
+                  );
+                  const r = node?.getBoundingClientRect();
+                  return (
+                    r?.width > 0 &&
+                    r.left >= area.left - 1 &&
+                    r.right <= area.right + 1 &&
+                    r.top >= area.top - 1 &&
+                    r.bottom <= area.bottom + 1
+                  );
+                });
+              },
+              [id, ...ids],
+              { timeout: 5000 },
+            );
+            await page.screenshot({
+              path: path.join(evidenceDir, scenario + "-group.png"),
+            });
+            const stops = page.locator(".agent-page-draft-stop:visible");
+            assert.equal(await stops.count(), limit);
+            assert.ok(
+              await stops.evaluateAll((items) =>
+                items.every((el) => {
+                  const r = el.getBoundingClientRect();
+                  return (
+                    document
+                      .elementFromPoint(r.x + r.width / 2, r.y + r.height / 2)
+                      ?.closest(".agent-page-draft-stop") === el
+                  );
+                }),
+              ),
+              "Every worker stop is accessible beside its page",
+            );
+            for (const height of [720, 520, 460, 600]) {
+              await page.setViewportSize({ width: 1200, height });
+              // Clickability checks must not use scrollIntoView or Playwright's
+              // implicit scroll, which can mask a button clipped by the panel.
+              await page.waitForFunction(
+                () => {
+                  const stop = document.querySelector(".agent-stop-circle");
+                  const log = document.querySelector(".agent-workspace-scroll");
+                  if (!stop || !log || log.clientHeight < 26) return false;
+                  const box = stop.getBoundingClientRect();
+                  const hit = document.elementFromPoint(
+                    box.x + box.width / 2,
+                    box.y + box.height / 2,
+                  );
+                  return hit?.closest(".agent-stop-circle") === stop;
+                },
+                undefined,
+                { timeout: 3000 },
+              );
+            }
           }
+          await page
+            .getByRole("button", { name: "订单确认 · 正在起稿", exact: true })
+            .click();
+          await page.evaluate(
+            () =>
+              new Promise((resolve) =>
+                requestAnimationFrame(() =>
+                  requestAnimationFrame(() => resolve()),
+                ),
+              ),
+          );
+          manualView = await boardRect();
           await page.screenshot({
             path: path.join(
               evidenceDir,
-              limit === 2 ? "parallel.png" : "parallel-3.png",
+              limit === 2 ? "parallel.png" : "parallel-" + limit + ".png",
             ),
           });
           if (cancelDraft) {
@@ -609,18 +899,28 @@ async (
         assert.equal(requests[0].parallelPages, Boolean(limit));
         if (limit) {
           assert.equal(requests[0].parallelPageLimit, limit);
-          assert.deepEqual(drafts.slice().sort(), ["s1", "s2", "s3"]);
+          assert.deepEqual(
+            drafts.slice().sort(),
+            screens.slice(limit === 4 ? 0 : 1).map((s) => s.key),
+          );
         }
         assert.equal(new Set(boards).size, 4);
         assert.ok(boards.every(Boolean));
         assert.equal(await bar.count(), 0);
         assert.equal(limit ? peak : autoResumes, limit || 1);
+        if (manualView)
+          assert.deepEqual(
+            await boardRect(),
+            manualView,
+            "A replacement worker must not undo the designer's camera change",
+          );
         await page.screenshot({
           path: path.join(evidenceDir, scenario + ".png"),
         });
         const bundle = page.getByRole("group", { name: "本轮交付物" });
         await bundle.waitFor();
-        if (limit) assert.equal(turnStep, cancelDraft ? 8 : 6);
+        if (limit)
+          assert.equal(turnStep, limit === 4 ? 3 : cancelDraft ? 8 : 6);
         const explanation = bundle.locator(
           "xpath=following-sibling::details[1]",
         );

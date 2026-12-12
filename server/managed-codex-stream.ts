@@ -53,6 +53,12 @@ export function codexStdioSession(input: {
   model?: string;
   onModelFallback?: (model: string) => void;
   ready?: () => void;
+  // A schema-bound worker gets no editor registration and must verify that all
+  // inherited MCP servers are disabled before sending any design material.
+  structured?: {
+    schema: object;
+    onUsage?: (usage: { inputTokens: number; outputTokens: number }) => void;
+  };
 }) {
   let awaiting = 1,
     thread = "",
@@ -62,6 +68,16 @@ export function codexStdioSession(input: {
   let finalText: string | undefined;
   let dispatched = false;
   let configured = "";
+  const worker = input.structured;
+  const startThread = (extra: Row = {}) =>
+    request(2, "thread/start", {
+      ephemeral: true,
+      cwd: input.cwd,
+      sandbox: "read-only",
+      approvalPolicy: "never",
+      model: input.model,
+      ...extra,
+    });
   const completed = new Set<string>();
   const request = (id: number, method: string, params: Row) => {
     awaiting = id;
@@ -72,7 +88,8 @@ export function codexStdioSession(input: {
     request(3, "turn/start", {
       threadId: thread,
       input: [{ type: "text", text: input.prompt }],
-      effort: "medium",
+      effort: worker ? "low" : "medium",
+      ...(worker && { outputSchema: worker.schema }),
       ...(model ? { model } : {}),
     });
   };
@@ -116,6 +133,12 @@ export function codexStdioSession(input: {
             (m) => m.isDefault === true && !m.hidden,
           );
           const model = str(fallback?.model);
+          if (worker) {
+            if (row.error || list.nextCursor || !model)
+              throw new CodexStdioUnavailable("未确认 Codex 默认模型");
+            dispatch(model);
+            return [];
+          }
           if (
             !row.error &&
             !list.nextCursor &&
@@ -138,13 +161,41 @@ export function codexStdioSession(input: {
         const result = obj(row.result);
         if (awaiting === 1) {
           input.send({ method: "initialized", params: {} });
-          request(2, "thread/start", {
-            ephemeral: true,
-            cwd: input.cwd,
-            sandbox: "read-only",
-            approvalPolicy: "never",
-            model: input.model,
-          });
+          if (worker)
+            request(5, "mcpServerStatus/list", { detail: "toolsAndAuthOnly" });
+          else startThread();
+        } else if (awaiting === 5 || awaiting === 6) {
+          if (!Array.isArray(result.data) || result.nextCursor)
+            throw new CodexStdioUnavailable("未确认 Codex 工具状态");
+          const servers = result.data.map(obj);
+          if (awaiting === 5) {
+            const names = servers.map((s) => str(s.name));
+            if (names.some((name) => !/^[A-Za-z0-9_-]{1,128}$/.test(name)))
+              throw new CodexStdioUnavailable("无法停用本机工具");
+            startThread({
+              modelProvider: "openai",
+              baseInstructions:
+                "You are a Forma design worker. Return only the requested JSON. No tools, files, external requests or commentary.",
+              config: {
+                mcp_servers: Object.fromEntries(
+                  names.map((name) => [name, { enabled: false }]),
+                ),
+              },
+            });
+          } else {
+            if (
+              servers.some(
+                (s) =>
+                  s.runtimeStatus !== "disabled" ||
+                  !s.tools ||
+                  typeof s.tools !== "object" ||
+                  Array.isArray(s.tools) ||
+                  Object.keys(s.tools).length,
+              )
+            )
+              throw new CodexStdioUnavailable("Codex 未停用全部工具");
+            request(4, "model/list", { includeHidden: true });
+          }
         } else if (awaiting === 2) {
           const sandbox = obj(result.sandbox),
             info = obj(result.thread);
@@ -161,7 +212,15 @@ export function codexStdioSession(input: {
               "Codex 未确认临时只读会话及网络限制，未发送设计需求",
             );
           configured = str(result.model);
-          if (
+          if (worker) {
+            if (
+              result.modelProvider !== "openai" ||
+              !Array.isArray(result.instructionSources) ||
+              result.instructionSources.length
+            )
+              throw new CodexStdioUnavailable("未确认 Codex 独立工作环境");
+            request(6, "mcpServerStatus/list", { threadId: thread });
+          } else if (
             !input.model &&
             result.modelProvider === "openai" &&
             /^gpt-/.test(configured)
@@ -190,6 +249,19 @@ export function codexStdioSession(input: {
         return [finalText ? { kind: "done", finalText } : { kind: "done" }];
       }
       if (row.method === "error" && p.willRetry === false) fail(p.error);
+      if (worker && row.method === "thread/tokenUsage/updated") {
+        const { inputTokens, outputTokens } = obj(obj(p.tokenUsage).total);
+        if (
+          typeof inputTokens === "number" &&
+          Number.isSafeInteger(inputTokens) &&
+          inputTokens >= 0 &&
+          typeof outputTokens === "number" &&
+          Number.isSafeInteger(outputTokens) &&
+          outputTokens >= 0
+        )
+          worker.onUsage?.({ inputTokens, outputTokens });
+        return [];
+      }
       const item = obj(p.item);
       if (row.method === "item/agentMessage/delta") {
         const id = str(p.itemId),
@@ -209,12 +281,21 @@ export function codexStdioSession(input: {
           seen = text.get(id) ?? "";
         // Commentary is useful while drawing. Keep only the explicit final
         // answer in conversation history when the CLI distinguishes phases.
-        if (item.phase === "final_answer" && full) finalText = full;
+        if (
+          (item.phase === "final_answer" || (worker && item.phase == null)) &&
+          full
+        )
+          finalText = full;
         text.delete(id);
         const tail = full.startsWith(seen) ? full.slice(seen.length) : "";
         return tail ? [{ kind: "text_delta", text: tail }] : [];
       }
-      if (item.type === "mcpToolCall" && item.server === "forma" && item.tool) {
+      if (
+        !worker &&
+        item.type === "mcpToolCall" &&
+        item.server === "forma" &&
+        item.tool
+      ) {
         const name = "mcp__forma__" + str(item.tool);
         if (!end) return [{ kind: "tool_start", callId: id, name }];
         const ok =

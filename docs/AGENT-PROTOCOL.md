@@ -1,5 +1,12 @@
 # Agent 事务协议、Design Agent Harness、零配置 MCP HTTP 与 A2A 运行时
 
+## 2026-12-12 · 0.29.0 本机结构化输出与同时起稿
+
+- [本机结构化任务](../server/structured-codex.ts)在存在 `onSnapshot` 且本机 `codex-cli` 版本 ≥ 0.171 时尝试只读、临时的 app-server 会话。8 秒内完成握手与隔离检查，读取限额为单行 2 Mi 个码元、累计行内容 32 MiB、正文 2 Mi 个码元，调用总上限 175 秒。只消费本轮回答事件，收到正文后更新空闲超时。`turn/start` 发出后不再降级重发。输出完整时仍校验 JSON。普通提案仅提取公开 `message`，页面分支只产出过滤过的 `section_preview`。取消或结束清空对应临时层。
+- [协调器](../server/agent-http.ts)在托管 Codex 的 MCP 队列内处理成功的 `set_design_plan`（页数在并行上限内，空白稿最多 4 页）及 `finish_artboard`。`afterPageTool` 等待分支，本次有结果才返回 `parallelPages` 文字回执，设定计划时同时覆盖为最新 `plan`。模型不能从回执猜测文档版本。并发上限、候选筛选、预留主任务请求和部分失败参见[执行规格](specs/AGENT-DESIGN-DELIVERY.md)。
+- 2 至 4 屏同时起稿并全部通过检查，各自有唯一匹配按钮且显式点击计划构成覆盖全部页面的单一循环时，由主任务通过一次 `wire_prototype` 写入。分支没有接线权限。报名联系人冲突回执仅标识图层，不回传姓名或电话。[定位规则](../src/agent/qa/confirmation-fields.ts)
+- `mutate_nodes` 单批至多 25 项，`create`、`update`、`remove` 按原事务提交。对本轮草稿中新增的 `clipPolygon` 图形，若 `abs(newW × H − newH × W) > max(W, H)`，须同时提供完整裁剪路径，否则拒绝整批。手工编辑不受此约束。存在可见交集的绝对定位、无子层的纯装饰多边形或旋转色块使用裁剪容器时，不因其包围框超出右、下边界而触发 `card_bottom_clip`。交互、文字、图片、实例与有子层的框继续校验。[验收](evidence/2026-12-12/observed-workflows/SUMMARY.md)
+
 **2026-12-12 · 多 Agent 与流式预览**　内部聊天请求保留 `parallelPages`，可选 `parallelPageLimit` 只接受整数 2、3、4。缺省上限为 2。控制事件 `working_state.tasks` 的 `lane` 取 1–4，阶段为 `preparing`、`applying`、`checking`。仅准备阶段可独立取消。内置协调器与托管 Codex 共用调度器，后者在 MCP 队列内等待分支收稿，`finish_artboard` 的 `parallelPages` 返回文本回执。警告可附 `title`。区块仅在过滤后展示，完成时刷新已显示片段，最终写入仍由受控事务执行。见[任务交付](specs/AGENT-DESIGN-DELIVERY.md)。
 
 **2026-12-12 · 局改范围和外部交付**　编辑器的内部请求传递稳定的 `selectionIds`，与单选、计数及图钉核对。执行器和正式提交都会检查变更范围。MCP / A2A 导出增加 `delivery.kind`、`host`、`requiredFiles` 和 `writeback`。默认结果含可构建入口，关闭组件或 Token 即返回需宿主的源码片段。详细规则见[检查与交付一致性](specs/DELIVERY-RELIABILITY.md)。

@@ -1040,6 +1040,7 @@ export function normalizeStylePatch(
     "leadingTrim",
     "fontSmoothing",
     "textEffectClip",
+    "clipPolygon",
     "strokeDash",
     "paints",
     "strokePaints",

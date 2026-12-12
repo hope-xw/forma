@@ -9,7 +9,10 @@ import { parseDocument } from "../src/domain/document";
 import { validateInstanceStructure } from "../src/domain/library";
 import { synchronizeMasters } from "../src/domain/component-masters";
 import { runtimeNodes, prototypeProgram } from "../src/compiler/runtime";
-import { applyVariantAppearance } from "../src/runtime/FormaRuntime";
+import {
+  applyVariantAppearance,
+  variantSpringEasing,
+} from "../src/runtime/FormaRuntime";
 
 // Independent Kiwi encoder fixture. Two pages (one internal), a text style,
 // a local symbol with multilingual text and an instance serialized after it.
@@ -817,6 +820,60 @@ const stateEdge = (id: number, trigger = "ON_HOVER", extra = {}) => ({
       ...extra,
     },
   ],
+});
+test("an imported spring survives persistence and both compilers, unknown curves retain the state change with a warning", async () => {
+  const preset = {
+    transitionType: "SMART_ANIMATE",
+    transitionDuration: 0.1240425854921341,
+    easingType: "SPRING_PRESET_ONE",
+    easingFunction: [1, 10800, 120, 0],
+  };
+  for (const change of [
+    {},
+    { transitionDuration: NaN },
+    { transitionDuration: 60 },
+    { easingFunction: [1, 2, 3, 4] },
+    { easingType: "CUSTOM" },
+  ]) {
+    const { document, issues } = await decodedFigma([
+      figNode(0, "DOCUMENT"),
+      figNode(1, "CANVAS", 0),
+      figNode(2, "CANVAS", 0, { internalOnly: true }),
+      figNode(3, "SYMBOL", 2, {
+        name: "Enabled",
+        prototypeInteractions: [
+          stateEdge(4, "ON_CLICK", { ...preset, ...change }),
+        ],
+      }),
+      figNode(4, "SYMBOL", 2, { name: "Inactive" }),
+      figNode(5, "INSTANCE", 1, { symbolData: { symbolID: figId(3) } }),
+    ]);
+    const doc = parseDocument(JSON.parse(JSON.stringify(document)));
+    const valid = !Object.keys(change).length;
+    const motion = valid
+      ? {
+          easing: "spring-preset-one",
+          durationMs: preset.transitionDuration * 1000,
+        }
+      : undefined;
+    assert.equal(
+      issues.some((i) => i.detail.includes("动效按即时切换显示")),
+      !valid,
+    );
+    assert.deepEqual(doc.nodes[0].interaction?.variantChange?.motion, motion);
+    for (const symbolic of [false, true]) {
+      const [n] = runtimeNodes(doc, undefined, symbolic);
+      assert.deepEqual(n.variantStates?.[0].motion, motion);
+      assert.equal(n.variantStates?.[1].id, "fig-1-4");
+    }
+  }
+  const samples = variantSpringEasing(preset.transitionDuration * 1000)
+    .slice(7, -1)
+    .split(",")
+    .map(Number);
+  assert.equal(samples[0], 0);
+  assert.ok(Math.max(...samples) > 1.1 && Math.max(...samples) < 1.11);
+  assert.equal(samples.at(-1), 1);
 });
 test("Figma component state cycles keep overrides, instance identity and independent page navigation", async () => {
   const state = (id: number, target: number, trigger: string, red: number) =>

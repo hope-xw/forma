@@ -32,7 +32,7 @@ export function ParallelPagesButton({
       data-tip-desc={
         exploring
           ? "多方向探索期间暂停分工"
-          : `首屏通过检查后，最多同时绘制 ${options.parallelPageLimit} 页。可能增加用量，可在设计引擎里调整上限。`
+          : `空白稿最多 ${options.parallelPageLimit} 页同时起稿。超过上限先画首页，再分批绘制。可能增加用量，可在设计引擎里调整上限。`
       }
       data-tip-side="top"
       aria-pressed={active}

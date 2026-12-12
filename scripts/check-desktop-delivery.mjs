@@ -9,6 +9,10 @@ const executablePath = process.argv[2];
 if (!executablePath || !path.isAbsolute(executablePath))
   throw Error("Pass an absolute path to the Forma executable");
 const root = fileURLToPath(new URL("../", import.meta.url));
+process.env.FORMA_REPO_ROOT = root;
+const pair = process.argv.includes("--pair");
+const stream = process.argv.includes("--stream");
+if (pair && stream) throw Error("Select either --pair or --stream");
 const work = await mkdtemp(path.join(tmpdir(), "forma-desktop-delivery-"));
 const output = path.join(root, "output/playwright/desktop-delivery");
 await mkdir(output, { recursive: true });
@@ -19,9 +23,11 @@ const env = Object.fromEntries(
 );
 const completed = [];
 let info;
-for (const theme of process.argv.includes("--stream")
-  ? ["light", "dark"]
-  : ["light", "dark", "three"]) {
+for (const theme of pair
+  ? ["light", "dark", "clipped", "coast"]
+  : stream
+    ? ["light", "dark"]
+    : ["light", "dark", "three", "four"]) {
   const app = await _electron.launch({
     executablePath,
     args: ["--forma-offscreen-qa", "--user-data-dir=" + path.join(work, theme)],
@@ -44,7 +50,7 @@ for (const theme of process.argv.includes("--stream")
       throw Error("Expected packaged Forma");
     const filename = path.join(
       root,
-      process.argv.includes("--stream")
+      stream
         ? "scripts/check-agent-live-stream.browser.js"
         : "scripts/check-agent-incomplete.browser.js",
     );
@@ -78,8 +84,23 @@ for (const theme of process.argv.includes("--stream")
       if (state !== "completed" || !(await stat(target)).size)
         throw Error("Desktop file download did not complete: " + state);
     };
+    // Compare the HTML in a separate renderer in this same Electron build.
+    // An Electron context cannot create a new tab via context.newPage().
+    const newSourcePage = async () => {
+      const ready = app.waitForEvent("window");
+      await app.evaluate(async ({ BrowserWindow }) => {
+        const view = new BrowserWindow({
+          show: false,
+          webPreferences: { offscreen: true, sandbox: true },
+        });
+        await view.loadURL("about:blank");
+      });
+      return ready;
+    };
     const result = await run(page, {
-      delivery: true,
+      delivery: !pair,
+      pair,
+      newSourcePage,
       scenarios: [theme],
       captureDownload,
     });

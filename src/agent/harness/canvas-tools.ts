@@ -1,3 +1,4 @@
+import { confirmationReminder } from "../qa/confirmation-fields";
 import { agentTargets, assertAgentWrite } from "../edit-scope";
 import { matchesConfirmedDraft } from "./confirmed-draft";
 import { DOMParser, XMLSerializer } from "@xmldom/xmldom";
@@ -205,7 +206,7 @@ const descriptions: Record<keyof typeof schemas, string> = {
   append_html_section:
     "Compile one HTML/CSS section into editable layers. For live preview, send the returned artboardId and sectionName first, then replaceNodeId and css if used, then html. Close each meaningful block as you write it. Returns measured height and remaining space.",
   mutate_nodes:
-    "Apply up to 25 Blueprint edits atomically. Use op, id, patch and style for updates.",
+    'Apply up to 25 Blueprint edits atomically. Update: {op:"update",id,patch:{text},style:{x,y}}. Create: {op:"create",parentId,node:{type:"rectangle",name,style:{x,y,width,height,fill}}}. Remove: {op:"remove",id}. Use create and remove, never add, insert or delete. Batch independent corrections. Preserve the coordinate box of clipped artwork. To intentionally reshape a draft polygon, include the full style.clipPolygon string with its new dimensions.',
   set_design_tokens:
     "Set document color and numeric design variables and DESIGN.md direction.",
   wire_prototype:
@@ -486,6 +487,7 @@ export class HarnessCanvasToolExecutor implements HarnessToolExecutorInterface {
     Pick<HtmlArtboardSpec, "role" | "parentRef" | "refId">
   >();
   private readonly selectedBlankBoardId?: string;
+  private readonly draftPolygons = new Set<string>();
   private reusedArtboardId?: string;
   private changes = 0;
   readonly planManager: DesignPlanManager;
@@ -812,7 +814,7 @@ export class HarnessCanvasToolExecutor implements HarnessToolExecutorInterface {
       ? selectedEmpty
       : args.reuseArtboardId
         ? candidates.find((n) => n.id === args.reuseArtboardId)
-        : !pageDraft &&
+        : (!pageDraft || doc.nodes.length === 1) &&
             !this.createdRootIds.length &&
             this.ctx.explorationCount !== 3 &&
             candidates.length === 1 &&
@@ -989,6 +991,10 @@ export class HarnessCanvasToolExecutor implements HarnessToolExecutorInterface {
         completedSections: this.completedSections + 1,
         estimatedSections: this.estimatedSections,
       });
+      if (pageDraft)
+        for (const op of res.appliedOperations)
+          if (op.type === "create" && op.node.style.clipPolygon)
+            this.draftPolygons.add(op.node.id);
     }
     if (!this.options.bridge) {
       const sections = this.headlessSectionsByArtboard.get(board.id) ?? [];
@@ -1170,6 +1176,15 @@ export class HarnessCanvasToolExecutor implements HarnessToolExecutorInterface {
   }
   private mutate(raw: unknown, step: number) {
     const args = schemas.mutate_nodes.parse(raw);
+    for (const edit of args.edits) {
+      const op = String(edit.op ?? edit.type ?? "").trim();
+      if (op === "add" || op === "insert")
+        throw Error(
+          '新增图层请用 {op:"create",parentId,node:{type:"rectangle",name,style:{x,y,width,height,fill}}}，未写入这批修改。',
+        );
+      if (op === "delete")
+        throw Error('删除图层请用 {op:"remove",id}，未写入这批修改。');
+    }
     const compiled = compileBlueprintToTransaction(
       { mode: "edit", reply: args.summary ?? "局部更新", ...args },
       this.ctx,
@@ -1179,6 +1194,34 @@ export class HarnessCanvasToolExecutor implements HarnessToolExecutorInterface {
       throw Error(
         errors.map((d) => d.message).join("；") || "没有可应用的图层修改",
       );
+    // A clipped layer's bounds are the coordinate system of its path. The
+    // visible strip may occupy only a fraction of that box. Keep proportional
+    // scaling and translation available, but don't squeeze a freshly drafted
+    // illustration into the bounding box of its visible pixels by mistake.
+    if (this.draftPolygons.size) {
+      const shapes = new Map(
+        this.workingDocument.nodes
+          .filter((n) => this.draftPolygons.has(n.id))
+          .map((n) => [n.id, n.style]),
+      );
+      for (const op of compiled.transaction.operations) {
+        if (op.type !== "update" || !op.style) continue;
+        const shape = shapes.get(op.id);
+        if (!shape?.clipPolygon) continue;
+        const next = { ...shape, ...op.style };
+        if (
+          !op.style.clipPolygon &&
+          Math.abs(next.width * shape.height - next.height * shape.width) >
+            Math.max(shape.width, shape.height)
+        )
+          throw Error(
+            "图层 " +
+              op.id +
+              " 使用多边形裁剪。请保留原比例，避免压扁图案。如需重塑，请先核对 get_node_details 并在 style.clipPolygon 提交完整路径。这批修改未写入。",
+          );
+        shapes.set(op.id, next);
+      }
+    }
     // insertComponent allocates UUIDs at apply time. Expand it once so the SSE
     // consumer, subsequent model calls and the node ledger all use the same IDs.
     const concrete: Operation[] = compiled.transaction.operations.flatMap(
@@ -1423,7 +1466,16 @@ export class HarnessCanvasToolExecutor implements HarnessToolExecutorInterface {
     });
     this.commit(operations, step, {}, validated.document);
     this.stats.updated += operations.length;
-    return { ok: true, appliedCount: operations.length };
+    const repair = confirmationReminder(
+      this.workingDocument,
+      this.planManager.plan,
+      this.createdRootIds,
+    );
+    return {
+      ok: true,
+      appliedCount: operations.length,
+      ...(repair && { repairInstruction: repair }),
+    };
   }
   private async resolveIcon(raw: unknown, signal: AbortSignal) {
     const args = schemas.resolve_icon.parse(raw);

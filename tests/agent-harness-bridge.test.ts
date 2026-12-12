@@ -12,6 +12,7 @@ import { createAgentRequestHandler } from "../server/agent-http";
 import { inferModelCapabilities } from "../src/agent/capabilities";
 import { runHarnessDesignChat } from "../src/agent/harness";
 import { HarnessCanvasToolExecutor } from "../src/agent/harness/canvas-tools";
+import { runDeterministicArtboardQa } from "../src/agent/qa/deterministic-qa";
 import { compactConversationIfNeeded } from "../src/agent/harness/context-manager";
 import type {
   ClientBridgeDispatcher,
@@ -292,6 +293,17 @@ test("mutations enforce the 25-edit limit, selection, locks and component struct
   ctx.selection = text.id;
   const { call, executor } = execute(ctx);
   const edit = { op: "update", id: text.id, patch: { text: "已更新" } };
+  for (const op of ["add", "insert", "delete"]) {
+    const reply = await call("mutate_nodes", {
+      edits: [edit, { op, id: text.id }],
+    });
+    assert.equal(reply.ok, false);
+    assert.match(
+      reply.error!,
+      op === "delete" ? /op:"remove",id/ : /op:"create",parentId,node/,
+    );
+    assert.equal(executor.workingDocument.revision, 0);
+  }
   assert.equal(
     (await call("mutate_nodes", { edits: Array(26).fill(edit) })).ok,
     false,
@@ -342,6 +354,73 @@ test("mutations enforce the 25-edit limit, selection, locks and component struct
   });
   assert.equal(protectedEdit.ok, false);
   assert.equal(protectedRun.executor.workingDocument.revision, doc.revision);
+});
+
+test("poster lint samples foreground paint and still reports hidden labels and colliding controls", async () => {
+  const ctx = context();
+  const root = ctx.document.nodes[0];
+  root.style.fill = "#162d40";
+  const shape = (name: string, fill: string) => {
+    const n = createNode("frame", root.id);
+    n.name = name;
+    Object.assign(n.style, {
+      absolutePosition: true,
+      x: 0,
+      y: 0,
+      width: 342,
+      height: 284,
+      radius: 0,
+      fill,
+    });
+    return n;
+  };
+  const sky = shape("暖色天空", "#e7bb8d");
+  const coast = shape("深蓝海岸", "#162d40");
+  coast.style.clipPolygon = "polygon(0 54%,100% 80%,100% 100%,0 100%)";
+  const label = createNode("text", root.id);
+  label.text = "本周放映";
+  Object.assign(label.style, {
+    absolutePosition: true,
+    x: 16,
+    y: 16,
+    width: 75,
+    height: 21,
+    fontSize: 11,
+    color: "#162d40",
+  });
+  const issues = async (...items: (typeof label)[]) => {
+    const document = { ...ctx.document, nodes: [root, ...items] };
+    const lint = await execute({ ...ctx, document }).call("inspect_layout", {
+      rootId: root.id,
+    });
+    const qa = runDeterministicArtboardQa(document, root.id);
+    return {
+      lint: JSON.stringify(lint.result.issues),
+      low: qa.issues.some(
+        (i) => i.code === "low_contrast" && i.nodeId === label.id,
+      ),
+    };
+  };
+  const poster = await issues(sky, coast, label);
+  assert.doesNotMatch(poster.lint, /low-contrast|overlap/);
+  assert.equal(poster.low, false);
+  label.style.y = 230;
+  const dark = await issues(sky, coast, label);
+  assert.match(dark.lint, /low-contrast/);
+  assert.equal(dark.low, true);
+  assert.match((await issues(sky, label, coast)).lint, /overlap/);
+  label.style.y = 16;
+  const action = createNode("button", root.id);
+  Object.assign(action.style, {
+    absolutePosition: true,
+    x: 16,
+    y: 16,
+    width: 140,
+    height: 40,
+  });
+  assert.match((await issues(sky, coast, action)).lint, /overlap/);
+  sky.interaction = { trigger: "click", actions: [{ kind: "back" }] };
+  assert.match((await issues(sky, coast, label)).lint, /overlap/);
 });
 
 test("layout inspection reports contrast, empty copy and measured bottom overflow, including on finish", async () => {

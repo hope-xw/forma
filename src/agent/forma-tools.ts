@@ -31,6 +31,7 @@ import {
   type ComponentLibrary,
 } from "../domain/library-schema";
 import { checkDesigns } from "../domain/design-lint";
+import { indexArtwork } from "../domain/artwork";
 import {
   effectiveModes,
   resolveNode,
@@ -897,10 +898,12 @@ function overview(ctx: DesignChatContext) {
 
 function lintDesign(doc: DesignDocument, roots?: string[]) {
   const byId = new Map(doc.nodes.map((n) => [n.id, n]));
+  const artwork = indexArtwork(doc.nodes);
   const scope = roots ? subtreeIds(doc, roots) : null;
   const issues: { kind: string; [field: string]: unknown }[] = checkDesigns(
     doc,
     roots,
+    artwork,
   ).map((i) => ({
     ...i,
     suggestion:
@@ -1001,6 +1004,7 @@ function lintDesign(doc: DesignDocument, roots?: string[]) {
             Math.min(a.y + a.height, b.y + b.height) - Math.max(a.y, b.y),
           );
         if (overlap >= 0.8 * Math.min(a.width * a.height, b.width * b.height)) {
+          if (artwork.intentionalOverlap(group[i].id, group[j].id)) continue;
           issues.push({
             kind: "overlap",
             nodeId: group[i].id,

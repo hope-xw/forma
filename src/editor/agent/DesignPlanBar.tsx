@@ -1,6 +1,7 @@
 import type { DesignTaskPlan } from "../../agent/harness/types";
 
 import { pageTaskPhase, type PageTask } from "./page-task-copy";
+import { StopDraftButton } from "./PageTaskControls";
 
 const screenIcons = {
   pending: "○",
@@ -21,10 +22,12 @@ export function DesignPlanBar({
   plan,
   tasks,
   onFocusNode,
+  onStop,
 }: {
   plan: DesignTaskPlan;
   tasks?: PageTask[];
   onFocusNode?(id: string): void;
+  onStop(taskId: string): Promise<void>;
 }) {
   if (!plan.screens.length) return null;
   const completed = plan.screens.filter(
@@ -45,39 +48,47 @@ export function DesignPlanBar({
               ? "review"
               : screen.status;
           return (
-            <button
-              key={screen.key}
-              type="button"
-              disabled={!id || !onFocusNode}
-              data-status={status}
-              aria-label={
-                screen.title +
-                " · " +
-                (task ? pageTaskPhase[task.phase] : screenStates[status])
-              }
-              data-tip={screen.title}
-              data-tip-desc={id ? "定位画板" : "等待创建画板"}
-              data-tip-side="bottom"
-              onClick={() => {
-                if (id) onFocusNode?.(id);
-              }}
-            >
-              <span aria-hidden="true">{screenIcons[status]}</span>{" "}
-              {screen.title}
-              {task && (
-                <small data-task-lane={task.lane}>
-                  <span aria-hidden="true">Agent {task.lane} · </span>
-                  {pageTaskPhase[task.phase]}
-                </small>
+            <span className="harness-plan-item" key={screen.key}>
+              <button
+                type="button"
+                disabled={!id || !onFocusNode}
+                data-status={status}
+                aria-label={
+                  screen.title +
+                  " · " +
+                  (task ? pageTaskPhase[task.phase] : screenStates[status])
+                }
+                data-tip={screen.title}
+                data-tip-desc={id ? "定位画板" : "等待创建画板"}
+                data-tip-side="bottom"
+                onClick={() => {
+                  if (id) onFocusNode?.(id);
+                }}
+              >
+                <span aria-hidden="true">{screenIcons[status]}</span>{" "}
+                {screen.title}
+                {task && (
+                  <small data-task-lane={task.lane}>
+                    <span aria-hidden="true">Agent {task.lane} · </span>
+                    {pageTaskPhase[task.phase]}
+                  </small>
+                )}
+                {screen.visualReview === "skipped" && <small>视觉未复核</small>}
+                {screen.qaScore !== undefined && (
+                  <small>{screen.qaScore.toFixed(1)}分</small>
+                )}
+                {(status === "qa_failed" || status === "review") && (
+                  <small>{screenStates[status]}</small>
+                )}
+              </button>
+              {task?.phase === "preparing" && (
+                <StopDraftButton
+                  key={task.artboardId}
+                  task={task}
+                  onStop={onStop}
+                />
               )}
-              {screen.visualReview === "skipped" && <small>视觉未复核</small>}
-              {screen.qaScore !== undefined && (
-                <small>{screen.qaScore.toFixed(1)}分</small>
-              )}
-              {(status === "qa_failed" || status === "review") && (
-                <small>{screenStates[status]}</small>
-              )}
-            </button>
+            </span>
           );
         })}
       </div>

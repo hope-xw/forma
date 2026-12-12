@@ -1,4 +1,5 @@
 import { cliEnvironment } from "./cli-environment";
+import { structuredCodex, type CodexProgress } from "./structured-codex";
 import { execFile } from "node:child_process";
 import { createInterface } from "node:readline";
 import { constants } from "node:fs";
@@ -240,17 +241,25 @@ export async function askCodex(
   instructions: string,
   input: string,
   signal: AbortSignal,
-  options?: {
-    onSnapshot?: (text: string) => void;
-    onUsage?: (usage: { inputTokens: number; outputTokens: number }) => void;
-    timeoutMs?: number;
-  },
+  options?: CodexProgress,
 ): Promise<unknown> {
   if (Buffer.byteLength(input) > 240_000)
     throw Error("当前选区内容过多，请选中较小的容器或图层");
   const bin = await executable();
   const dir = await mkdtemp(path.join(tmpdir(), "forma-codex-"));
   try {
+    if (options?.onSnapshot) {
+      const result = await structuredCodex(
+        bin,
+        dir,
+        schema,
+        instructions + input,
+        AbortSignal.any([signal, AbortSignal.timeout(175000)]),
+        options,
+      );
+      if (result !== undefined) return result;
+    }
+    signal.throwIfAborted();
     const schemaFile = path.join(dir, "schema.json"),
       output = path.join(dir, "response.json");
     await writeFile(schemaFile, JSON.stringify(schema));

@@ -484,6 +484,63 @@ test("clipping checks bottom and right beyond 6px, including absolute content; e
   assert.equal(codes(qa(root, label, footer), "card_bottom_clip").length, 0);
 });
 
+test("masked poster mountains may bleed but cropped content and actions still block delivery", () => {
+  const root = board();
+  const poster = layer("山间来信", "frame", root.id, {
+    width: 342,
+    height: 332,
+    clipContent: true,
+  });
+  const peak = layer("主峰", "frame", poster.id, {
+    x: 0,
+    y: 110,
+    width: 342,
+    height: 242,
+    absolutePosition: true,
+    clipPolygon:
+      "polygon(0px 165.24px, 150px 0px, 342px 135px, 342px 100%, 0px 100%)",
+  });
+  const clipped = (node: DesignNode, ...extra: DesignNode[]) =>
+    codes(qa(root, poster, node, ...extra), "card_bottom_clip").map(
+      (i) => i.nodeId,
+    );
+  assert.deepEqual(clipped(peak), []);
+  const rotated = layer("左侧远山", "frame", poster.id, {
+    width: 220,
+    height: 220,
+    x: 38,
+    y: 178,
+    fill: "#526f59",
+    absolutePosition: true,
+    rotation: 45,
+    stackIndex: 1,
+  });
+  assert.deepEqual(clipped(rotated), []);
+  assert.deepEqual(
+    clipped(rotated, layer("时间", "text", rotated.id, {}, "14:00")),
+    [rotated.id],
+  );
+  for (const n of [
+    { ...peak, type: "button" as const, text: "预约参观" },
+    { ...peak, type: "text" as const, text: "预约参观" },
+    {
+      ...peak,
+      interaction: {
+        actions: [{ kind: "navigate" as const, target: root.id }],
+      },
+    },
+    { ...peak, image: image("museum") },
+    { ...peak, style: { ...peak.style, y: 350 } },
+    { ...peak, style: { ...peak.style, clipPolygon: undefined } },
+    { ...peak, style: { ...peak.style, absolutePosition: false } },
+  ])
+    assert.deepEqual(clipped(n), [peak.id]);
+  assert.deepEqual(
+    clipped(peak, layer("标题", "text", peak.id, {}, "山间来信")),
+    [peak.id],
+  );
+});
+
 test("free sibling overlap uses intersection over the smaller area, with strict cutoff and overlay exclusions", () => {
   const a = layer("A", "text", "board", { width: 100, height: 24 }, "A");
   const b = layer(

@@ -36,6 +36,7 @@ import { layoutBounds } from "../src/domain/geometry";
 import { commit, travel } from "../src/application/history";
 import { currentTextShape, textShapeStyleKey } from "../src/domain/text-shape";
 import { symbolicNodeCss } from "../src/compiler/design-tokens";
+import { inspectNodeForDev } from "../src/compiler/dev-inspect";
 import { nodeCss } from "../src/compiler/react";
 import {
   runtimeNodes,
@@ -141,6 +142,52 @@ test("numeric bindings update geometry and layout, not just painted CSS", () => 
   const compact = apply(bound, [{ type: "setDesignSystem", system }]);
   assert.equal(layoutBounds(compact).get(text.id)!.width, 16);
   assert.equal(nodeCss(compact.nodes[1], compact).width, 16);
+});
+test("wrapping keeps independent spacing variables through modes, handoff and detaching one axis", () => {
+  const { doc, root } = fixture();
+  // The two variables have equal default values but different compact values.
+  const system = structuredClone(doc.designSystem!);
+  system.variables["space-sm"].values.comfortable = 24;
+  const bound = apply(doc, [
+    { type: "setDesignSystem", system },
+    {
+      type: "update",
+      id: root.id,
+      patch: {},
+      style: { layout: "row", wrap: true },
+    },
+    bindVariable(root, "gap", "space-lg"),
+    bindVariable(root, "rowGap", "space-sm"),
+  ]);
+  const reopened = parseDocument(JSON.parse(JSON.stringify(bound)));
+  const inspected = inspectNodeForDev(reopened, root.id);
+  assert.equal(inspected.boxModel.gap, 24);
+  assert.equal(inspected.boxModel.rowGap, 24);
+  assert.match(
+    inspected.snippets.css,
+    /row-gap: calc\(var\(--space-sm\) \* 1px\)/,
+  );
+  const css = symbolicNodeCss(
+    reopened,
+    reopened.nodes[0],
+    nodeCss(reopened.nodes[0], reopened),
+  );
+  assert.match(String(css.gap), /--space-lg/);
+  assert.equal(css.rowGap, "calc(var(--space-sm) * 1px)");
+  const compact = apply(reopened, [
+    {
+      type: "update",
+      id: root.id,
+      patch: { variableModes: { layout: "compact" } },
+    },
+  ]);
+  const style = resolveNode(compact, compact.nodes[0]).style;
+  assert.deepEqual([style.gap, style.rowGap], [16, 4]);
+  const detached = apply(compact, [
+    detachVariable(compact, compact.nodes[0], "rowGap"),
+  ]);
+  assert.deepEqual(detached.nodes[0].variableBindings, { gap: "space-lg" });
+  assert.equal(detached.nodes[0].style.rowGap, 4);
 });
 test("imported source glyphs follow editable text and paint, and invalidate on reflow or a text edit", () => {
   const { doc, text } = fixture();

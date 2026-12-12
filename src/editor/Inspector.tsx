@@ -2122,8 +2122,7 @@ function InspectorPanel({
                             </button>
                           )}
                         </div>
-                        {hasRowGap &&
-                          numeric("rowGap", "行间距", false, "行距")}
+                        {hasRowGap && numeric("rowGap", "行间距", true, "行距")}
                       </div>
                     </div>
                     <div

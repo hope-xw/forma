@@ -37,6 +37,61 @@ const file = (nodes: DesignNode[], designSystem = nativeDesignSystem()) =>
     designSystem,
   });
 
+test("SVG and raster source share the poster's local polygon clip across scale, nesting and rotation", () => {
+  const parent = createNode("frame");
+  Object.assign(parent.style, { width: 390, height: 844, clipContent: true });
+  const child = createNode("frame", parent.id);
+  Object.assign(child.style, {
+    x: 28,
+    y: 190,
+    width: 334,
+    height: 138,
+    rotation: 3,
+    clipPolygon: "polygon(0px 0px, 67% 0px, 46% 36%, 82% 100%, 0px 100%)",
+  });
+  const road = createNode("rectangle", child.id);
+  Object.assign(road.style, {
+    width: 200,
+    height: 120,
+    clipPolygon: "polygon(-1px 0, 20% 50%, 15.5px 100%)",
+  });
+  const doc = file([parent, child, road]);
+  for (const scale of [1, 3]) {
+    const svg = exportNodeToSvg(doc, parent.id, scale);
+    assert.ok(
+      svg.includes(
+        'width="' +
+          390 * scale +
+          '" height="' +
+          844 * scale +
+          '" viewBox="0 0 390 844"',
+      ),
+    );
+    const clips = [
+      ...svg.matchAll(
+        /<clipPath id="(\w+)" clipPathUnits="userSpaceOnUse"><polygon points="([^"]+)"\/><\/clipPath>/g,
+      ),
+    ];
+    assert.deepEqual(clips.map((c) => c[2]).sort(), [
+      "-1,0 40,60 15.5,120",
+      "0,0 223.78,0 153.64,49.68 273.88,138 0,138",
+    ]);
+    for (const [, id] of clips)
+      assert.ok(svg.includes('clip-path="url(#' + id + ')"'));
+    assert.equal(nodeCss(child, doc).clipPath, child.style.clipPolygon);
+  }
+  for (const clipPolygon of [
+    undefined,
+    "polygon(0 0, 100% 0)",
+    "polygon(2px 0, 20 7%, 3% 1px)",
+    "polygon(-px 0, 0 0, 0 0)",
+  ]) {
+    const n = createNode("rectangle");
+    n.style.clipPolygon = clipPolygon;
+    assert.doesNotMatch(exportNodeToSvg(file([n]), n.id), /<polygon/);
+  }
+});
+
 test("Dev Mode CSS uses the export's unitless token and the real React token key", () => {
   const row = createNode("frame");
   Object.assign(row.style, { layout: "row", gap: 16, padding: 16 });

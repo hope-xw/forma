@@ -38,6 +38,15 @@ test("worker accepts product facts, child selectors and an inert button from a C
   });
   assert.equal(parsePageDraft(draft, new Set()).sections[0].html, html);
 });
+test("geometric poster drafts can declare SVG viewport alignment and per-paint opacity", () => {
+  for (const aspect of ["xMidYMid slice", "xMinYMax meet", "none"]) {
+    const html =
+      '<svg viewBox="0 0 342 176" preserveAspectRatio="' +
+      aspect +
+      '"><circle cx="120" cy="40" r="18" fill-opacity="50%"/><path d="M0 106H342" stroke="#FAF6EE" stroke-opacity=".55"/></svg>';
+    assert.equal(parsePageDraft(block(html), new Set()).sections[0].html, html);
+  }
+});
 test("workers cannot choose target IDs, navigation, component slots, network resources or executable markup", () => {
   const samples = [
     '<div data-forma-nav="other">go</div>',
@@ -52,6 +61,10 @@ test("workers cannot choose target IDs, navigation, component slots, network res
     '<button type="button" formaction="https://example.org">支付</button>',
     '<button type="button" onclick="go()">继续</button>',
     '<dd style="background-image:url(https://example.org)">50g</dd>',
+    '<svg preserveAspectRatio="url(other)"></svg>',
+    '<div preserveAspectRatio="xMidYMid slice">x</div>',
+    '<svg><path stroke-opacity="url(other)"/></svg>',
+    '<div fill-opacity="0.3"></div>',
   ];
   for (const s of samples)
     assert.throws(() => parsePageDraft(block(s), new Set()), s);

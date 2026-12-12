@@ -1,5 +1,9 @@
 # Forma 设计工具交接文档
 
+**2026-12-12 · 0.29.0 多页同时起稿。** [实测与复跑](evidence/2026-12-12/observed-workflows/SUMMARY.md) · [入口与上限](specs/AGENT-DESIGN-DELIVERY.md) · [实施与进度](initiatives/2026-12-12-observed-workflows/TASKS.md)
+
+设计助手内置或托管 Codex，显式开启「多 Agent」。新空白文件、额度满足且并行上限覆盖整批时，计划后可同步起稿 2 至 4 屏，默认首次开启为 3。按屏取消，文档仍依序写入。文字与工作页使用实际收到的增量。托管主任务的 MCP 参数仍整包到达。首批 11 稿加实机和复测 3 稿，共 43 屏分别核对原稿与工程，详见[验收记录](EDITOR-ACCEPTANCE.md)。五题双路次页合计用时减少 34.54%，没有真实账单、外部盲评与团队人时。SDS 同一份 18,360 层原稿有 122 条兼容提示，逐项结构核对和具体画面抽查分开记录。后文的 0.28.0 及更早数据仅代表当时版本。
+
 **2026-12-12 · 0.28.0 边聊边画，多页并行。** [GitHub 正式版](https://github.com/hope-xw/forma/releases/tag/v0.28.0) · [安装包下载核验](evidence/2026-12-12/streaming-and-parallel/publication.json) · [原速录屏、对照和可编辑稿](evidence/2026-12-12/streaming-and-parallel/index.html) · [范围与复跑](evidence/2026-12-12/streaming-and-parallel/REPORT.md) · [后续](initiatives/2026-12-12-streaming-and-parallel/TASKS.md)。在输入栏开启「多 Agent」并从引擎列表选择 2、3、4 路。内置引擎或托管 Codex 先画参考页，至少两页待画时才分工。整包工具只能在返回后呈现。五题对照含一次超时，首批可编辑层等待未明显变化。大 Figma 样本剩 150 条说明，团队改版、真机、费用和独立盲评仍待核对。
 
 **2026-12-12 · 0.27.0 原稿保护与改版。** [离线验收与可编辑样稿](evidence/2026-12-12/delivery-reliability/index.html) · [实测、边界与复跑](evidence/2026-12-12/delivery-reliability/REPORT.md) · [工作流约定](specs/DELIVERY-RELIABILITY.md) · [任务状态](initiatives/2026-12-12-delivery-reliability/TASKS.md)。开发模式保护设计内容，局改校验多选及手动字段，改跳转保留流程和滚动。语义色默认绑定，可选仅应用色值。回写请用界面工程 ZIP。两轮各 72 个浏览器场景、42 份工程。[大文档实测](evidence/2026-12-12/delivery-reliability/bench.json)中千层以上平铺场景与 128 板聚焦拖动分开记录。移动真机、真实模型盲评、团队改版试点仍待安排。

@@ -1190,65 +1190,71 @@ test(
   },
 );
 
-test("managed page workers return receipts inside the coordinator's MCP queue", async (t) => {
-  const dir = await temp(t);
-  const { registry, rpc, base } = await http(t);
-  const finish = mockExecutor("finish_artboard");
-  let unblock!: () => void;
-  const block = new Promise<void>((resolve) => {
-    unblock = resolve;
-  });
-  const steps: number[] = [];
-  let working = false;
-  const controller = new AbortController();
-  const run = launchedRun({
-    cliId: "codex",
-    executablePath: await script(dir, "codex", "setTimeout(()=>{},12000)"),
-    mcpBaseUrl: base,
-    registry,
-    executor: {
-      ...finish,
-      async executeTool(call, step, signal) {
-        steps.push(step);
-        return finish.executeTool(call, step, signal);
-      },
-    },
-    runId: "parallel",
-    prompt: "synthetic",
-    systemPrompt: "system",
-    signal: controller.signal,
-    onEvent() {},
-    async afterFinish(step, signal) {
-      assert.equal(step, 1);
-      working = true;
-      await block;
-      signal.throwIfAborted();
-      return "三路绘制结果";
-    },
-  });
-  try {
-    await t.waitFor(() => assert.ok(run.token));
-    const call = (title: string) =>
-      rpc(run.token, "tools/call", {
-        name: "finish_artboard",
-        arguments: { title },
+for (const trigger of ["set_design_plan", "finish_artboard"] as const)
+  test(
+    trigger +
+      " returns page worker receipts inside the coordinator's MCP queue",
+    async (t) => {
+      const dir = await temp(t);
+      const { registry, rpc, base } = await http(t);
+      const finish = mockExecutor(trigger);
+      let unblock!: () => void;
+      const block = new Promise<void>((resolve) => {
+        unblock = resolve;
       });
-    const first = call("ok");
-    await t.waitFor(() => assert.ok(working));
-    const live = registry.resolve("Bearer " + run.token)!;
-    const before = live.pending;
-    const second = call("reject");
-    await t.waitFor(() => assert.notEqual(live.pending, before));
-    assert.deepEqual(steps, [1]);
-    unblock();
-    const result = JSON.parse((await payload(await first)).content[0].text);
-    assert.equal(result.parallelPages, "三路绘制结果");
-    assert.equal((await payload(await second)).isError, true);
-    assert.deepEqual(steps, [1, 2]);
-  } finally {
-    unblock();
-    controller.abort();
-    await run.promise;
-    await run.assertClean();
-  }
-});
+      const steps: number[] = [];
+      let working = false;
+      const controller = new AbortController();
+      const run = launchedRun({
+        cliId: "codex",
+        executablePath: await script(dir, "codex", "setTimeout(()=>{},12000)"),
+        mcpBaseUrl: base,
+        registry,
+        executor: {
+          ...finish,
+          async executeTool(call, step, signal) {
+            steps.push(step);
+            return finish.executeTool(call, step, signal);
+          },
+        },
+        runId: "parallel",
+        prompt: "synthetic",
+        systemPrompt: "system",
+        signal: controller.signal,
+        onEvent() {},
+        async afterPageTool(step, signal, tool) {
+          assert.equal(tool, trigger);
+          assert.equal(step, 1);
+          working = true;
+          await block;
+          signal.throwIfAborted();
+          return { parallelPages: "三路绘制结果" };
+        },
+      });
+      try {
+        await t.waitFor(() => assert.ok(run.token));
+        const call = (title: string) =>
+          rpc(run.token, "tools/call", {
+            name: trigger,
+            arguments: { title },
+          });
+        const first = call("ok");
+        await t.waitFor(() => assert.ok(working));
+        const live = registry.resolve("Bearer " + run.token)!;
+        const before = live.pending;
+        const second = call("reject");
+        await t.waitFor(() => assert.notEqual(live.pending, before));
+        assert.deepEqual(steps, [1]);
+        unblock();
+        const result = JSON.parse((await payload(await first)).content[0].text);
+        assert.equal(result.parallelPages, "三路绘制结果");
+        assert.equal((await payload(await second)).isError, true);
+        assert.deepEqual(steps, [1, 2]);
+      } finally {
+        unblock();
+        controller.abort();
+        await run.promise;
+        await run.assertClean();
+      }
+    },
+  );

@@ -1,5 +1,7 @@
 # 本地变量与样式
 
+**2026-12-12 · 0.29.0 间距与描边变量**　[设计属性](../src/domain/design-properties.ts)将换行间距 `rowGap` 作为可独立绑定的数值属性。`gap` 和 `rowGap` 当前数值相等时仍保留各自的 CSS 变量，防止更换模式后两轴分离。Figma 矢量填充路径为空、实际以纯色描边绘制的图标取可见描边的颜色变量。仅在源记录可验证时映射。[导入契约](specs/DESIGN-FILE-IMPORT.md) · [编辑、重开和 React 实测](evidence/2026-12-12/observed-workflows/SUMMARY.md#figma-原稿与工程回写)
+
 0.6.2 的本地样式编辑沿用图层的渐变、填充堆栈和阴影数据。渐变色标可保留变量引用，修改透明度只更新透明度通道。颜色样式上直接修改基础颜色会解除该通道的绑定；应用到选区的样式由现有事务写入并随设计文件保存。锁定图层的绑定和模式选择会禁用。[交互规格](specs/EDITOR-UI-CONTROLS.md) · [重开验证](EDITOR-ACCEPTANCE.md#062-面板复核)
 
 **0.5.0**　公开属性更名保留稳定 ID 和目标模板键，发布后按独立消费文件保留实例覆盖；React 工程继续接受该字段的旧名。[操作和继承规则](specs/PROFESSIONAL-EDITING.md)

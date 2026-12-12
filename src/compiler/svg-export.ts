@@ -1,3 +1,4 @@
+import { polygonPoints } from "../domain/artwork";
 import { buttonInsets } from "../domain/sizing";
 import { whiteAdditiveHighlights } from "./material-composite";
 import { polarPaint } from "../domain/polar-gradient";
@@ -56,6 +57,7 @@ const attrs = (values: Record<string, unknown>) =>
     .join("");
 const matrix = (m: Matrix) =>
   `matrix(${m.a} ${m.b} ${m.c} ${m.d} ${m.e} ${m.f})`;
+
 type Gradient = NonNullable<NodeStyle["gradient"]>;
 export type Scale = number;
 export type RasterFormat = "png" | "jpeg" | "webp";
@@ -1235,11 +1237,24 @@ export function svgAsset(
             `<feGaussianBlur stdDeviation="${s.blur}"/>`,
           )
         : undefined;
+    const points = s.clipPolygon
+      ? polygonPoints(s.clipPolygon, w, h)
+      : undefined;
+    const polygonClip =
+      points &&
+      define(
+        "clipPath",
+        { clipPathUnits: "userSpaceOnUse" },
+        "<polygon" +
+          attrs({ points: points.map(({ x, y }) => x + "," + y).join(" ") }) +
+          "/>",
+      );
     return (
       "<g" +
       attrs({
         transform: matrix(m),
         opacity: s.opacity,
+        "clip-path": polygonClip ? `url(#${polygonClip})` : undefined,
         filter: blur ? `url(#${blur})` : undefined,
         style:
           !layerInk &&

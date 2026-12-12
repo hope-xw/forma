@@ -59,6 +59,7 @@ export const variableProperties = [
   "radius",
   "padding",
   "gap",
+  "rowGap",
   "opacity",
   "fillOpacity",
   "colorOpacity",

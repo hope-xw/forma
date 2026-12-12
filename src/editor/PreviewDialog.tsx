@@ -40,7 +40,10 @@ export function PreviewDialog({
     "none" | "iphone16" | "ipad-pro" | "browser"
   >("none");
   const stage = useRef<HTMLDivElement>(null);
+  const device = useRef<HTMLDivElement>(null);
+  const display = useRef<HTMLDivElement>(null);
   const [area, setArea] = useState({ width: 1, height: 1 });
+  const [trim, setTrim] = useState({ width: 0, height: 0 });
   const [revision, setRevision] = useState(0);
   const [lastAction, setLastAction] = useState("");
   useLayoutEffect(() => {
@@ -68,6 +71,16 @@ export function PreviewDialog({
     observer.observe(stage.current!);
     return () => observer.disconnect();
   }, []);
+  // Measure only the frame around the player. The design itself may change
+  // size on every navigation and must never feed back into the fit calculation.
+  useLayoutEffect(() => {
+    const shell = device.current!;
+    const content = display.current!;
+    setTrim({
+      width: shell.offsetWidth - content.offsetWidth,
+      height: shell.offsetHeight - content.offsetHeight,
+    });
+  }, [bezel]);
 
   const selected = document.nodes.find((n) => n.id === selection[0]);
   const program = useMemo(() => prototypeProgram(document), [document]);
@@ -178,7 +191,8 @@ export function PreviewDialog({
       size?.width ||
       390,
     height = size?.height ?? 844;
-  const { width: stageW, height: stageH } = area;
+  const stageW = Math.max(1, area.width - trim.width);
+  const stageH = Math.max(1, area.height - trim.height);
   const scale =
     zoomMode === "100"
       ? 1
@@ -342,6 +356,7 @@ export function PreviewDialog({
         <ImageResources.Provider value={document.images ?? {}}>
           <div ref={stage} tabIndex={-1} className="runtime-stage">
             <div
+              ref={device}
               className="theater-frame-wrap"
               data-device-bezel={bezel}
               style={
@@ -418,6 +433,8 @@ export function PreviewDialog({
                     alignItems: "center",
                     gap: 6,
                     height: 32,
+                    contain: "inline-size",
+                    overflow: "hidden",
                     padding: "0 12px",
                     background: "#262830",
                     borderBottom: "1px solid #353742",
@@ -468,6 +485,7 @@ export function PreviewDialog({
                 </div>
               )}
               <div
+                ref={display}
                 style={
                   bezel === "iphone16"
                     ? { borderRadius: 34, overflow: "hidden" }
@@ -537,20 +555,9 @@ export function PreviewDialog({
             </div>
           </div>
         </ImageResources.Provider>
-        {lastAction && (
-          <footer
-            aria-live="polite"
-            style={{
-              padding: "6px 14px",
-              background: "#1e1e1e",
-              borderTop: "1px solid #303030",
-              color: "#b3b3b3",
-              fontSize: 11,
-            }}
-          >
-            {lastAction}
-          </footer>
-        )}
+        <footer aria-live="polite" className="theater-status">
+          {lastAction}
+        </footer>
       </div>
     </div>
   );

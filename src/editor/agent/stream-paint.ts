@@ -32,7 +32,9 @@ export function paintArrival(elements: Element[], signal?: AbortSignal) {
         {
           duration: 160,
           delay: index * stagger,
-          fill: "backwards",
+          // Keep the last opacity through the compositor handoff. WebKit
+          // occasionally sampled the first frame again at the end of a fade.
+          fill: "both",
           easing: "ease-out",
         },
       ),
@@ -42,10 +44,15 @@ export function paintArrival(elements: Element[], signal?: AbortSignal) {
   const cancel = () => running.forEach((animation) => animation.cancel());
   signal?.addEventListener("abort", cancel, { once: true });
   reduced.addEventListener("change", cancel, { once: true });
-  void Promise.allSettled(running.map((animation) => animation.finished)).then(
-    () => {
-      signal?.removeEventListener("abort", cancel);
-      reduced.removeEventListener("change", cancel);
-    },
-  );
+  void Promise.allSettled(
+    running.map(async (animation) => {
+      await animation.finished;
+      // Release each effect immediately so the original layer owns its
+      // opacity again, even if a later sibling is still entering.
+      animation.cancel();
+    }),
+  ).then(() => {
+    signal?.removeEventListener("abort", cancel);
+    reduced.removeEventListener("change", cancel);
+  });
 }

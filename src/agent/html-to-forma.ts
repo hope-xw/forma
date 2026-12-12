@@ -1287,6 +1287,7 @@ function frameLayout(
   cs: CSSStyleDeclaration,
   children: Child[],
   box: Box,
+  computed: Computed,
 ): Partial<NodeStyle> {
   const insets = cssInsets(cs);
   const s: Partial<NodeStyle> = {
@@ -1341,9 +1342,56 @@ function frameLayout(
     }
   } else if (cs.display === "flex" || cs.display === "inline-flex") {
     const row = !(cs.flexDirection || "row").startsWith("column");
+    let gap = row ? colGap : rowGap;
+    // A native stack has one gap. CSS can additionally give each item its
+    // own margin, including all remaining space before a bottom action.
+    // Keep a regular measured stack when possible. Otherwise preserve the
+    // measured boxes without flattening the children's own auto layout.
+    if (
+      (!cs.flexWrap || cs.flexWrap === "nowrap") &&
+      !cs.flexDirection?.endsWith("reverse")
+    ) {
+      const flow = children.filter((c) => !c.absolute);
+      const margins = flow.map(({ node }) => {
+        if (node.nodeType !== 1) return [0, 0];
+        const style = computed(node as Element);
+        return row
+          ? [numeric(style.marginLeft), numeric(style.marginRight)]
+          : [numeric(style.marginTop), numeric(style.marginBottom)];
+      });
+      if (margins.some(([start, end]) => start || end)) {
+        const before = row ? "left" : "top",
+          after = row ? "right" : "bottom";
+        const size = row ? "width" : "height";
+        const gaps = flow
+          .slice(1)
+          .map(
+            ({ box: next }, i) =>
+              next[before] - flow[i].box[before] - flow[i].box[size],
+          );
+        const leading = margins[0][0],
+          trailing = margins[margins.length - 1][1];
+        if (
+          gaps.some(
+            (g) => g < 0 || g > 1000 || Math.abs(g - gaps[0]) >= 0.75,
+          ) ||
+          leading < 0 ||
+          trailing < 0 ||
+          insets[before] + leading > 1000 ||
+          insets[after] + trailing > 1000 ||
+          (cs.justifyContent &&
+            !["normal", "flex-start", "start"].includes(cs.justifyContent))
+        )
+          return s;
+        gap = gaps[0] ?? gap;
+        insets[before] += leading;
+        insets[after] += trailing;
+        s.padding = insets.top;
+      }
+    }
     Object.assign(s, {
       layout: row ? "row" : "column",
-      gap: row ? colGap : rowGap,
+      gap,
       rowGap: row ? rowGap : colGap,
       alignX: align(row ? cs.justifyContent : cs.alignItems),
       alignY: align(row ? cs.alignItems : cs.justifyContent),
@@ -2469,14 +2517,33 @@ export function compileRenderedDomToForma(
       return;
     }
     if (type !== "frame") return;
-    Object.assign(node.style, frameLayout(cs, children, box));
+    Object.assign(node.style, frameLayout(cs, children, box, computed));
     if (node.style.layout !== "free") stats.autoLayoutFrames++;
     const flowStart = nodes.length;
     for (const child of children) {
       if (!room(depth + 1)) break;
-      if (child.node.nodeType === 1)
-        visit(child.node as Element, node, box, depth + 1);
-      else {
+      if (child.node.nodeType === 1) {
+        const start = nodes.length;
+        const element = child.node as Element;
+        visit(element, node, box, depth + 1);
+        const layer = nodes[start];
+        if (
+          layer?.parentId === node.id &&
+          !child.absolute &&
+          node.style.layout === "free" &&
+          cs.display?.includes("flex")
+        ) {
+          const row = !(cs.flexDirection || "row").startsWith("column");
+          const margin = row ? "margin-left" : "margin-top";
+          const declared =
+            element.computedStyleMap?.().get(margin)?.toString() ??
+            (element as HTMLElement).style?.getPropertyValue?.(margin);
+          if (declared === "auto")
+            layer.style[row ? "constraintX" : "constraintY"] = "end";
+          if (!row && Math.abs(child.box.width - innerWidth(node.style)) < 0.65)
+            layer.style.constraintX = "stretch";
+        }
+      } else {
         const value = normalizeText(child.node.textContent ?? "", cs);
         const run = makeNode("text", value.slice(0, 60), child.box, node, box);
         assignText(run, value, cs);

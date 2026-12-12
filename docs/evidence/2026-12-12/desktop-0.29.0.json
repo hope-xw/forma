@@ -1,0 +1,159 @@
+{
+  "version": "0.29.0",
+  "date": "2026-12-12",
+  "plistVersion": "0.29.0",
+  "signature": "codesign --verify --deep --strict",
+  "signatureDetails": {
+    "verified": true,
+    "adhoc": true,
+    "identifier": "com.forma.design"
+  },
+  "readOnlyDmg": true,
+  "zipMatchesDmgBundle": true,
+  "previousDmgIntact": true,
+  "previousDmg": {
+    "filename": "Forma-0.28.0-arm64.dmg",
+    "sha256": "fd0065ea01d906fa8146807aafd1f6e8ca3c6c7356b762932800f85f53c255a4",
+    "baseline": "pre-build"
+  },
+  "distribution": [
+    {
+      "filename": "Forma-0.29.0-arm64.dmg",
+      "bytes": 126648625,
+      "sha256": "04ae9cdbe59ad1469435973ca5aa1585e383f0412bb0ba1eb9def1d9839d996e"
+    },
+    {
+      "filename": "Forma-0.29.0-arm64.zip",
+      "bytes": 122167534,
+      "sha256": "d142b270dc4c1423870fdc008d6ad542b32147d36fdc934b77a989b7e8e25e6f"
+    },
+    {
+      "filename": "Forma-0.29.0-arm64.dmg.blockmap",
+      "bytes": 134383,
+      "sha256": "1318faf11a6edc0f071f120beed367c6c3adee3d6433664ac188a3844b46f3a6"
+    },
+    {
+      "filename": "Forma-0.29.0-arm64.zip.blockmap",
+      "bytes": 129312,
+      "sha256": "47cb3d871b65cad1ca28b8ece9387b89406fcf3c9f5d2e264cdc02e36179d035"
+    }
+  ],
+  "matchingWebAndApp": {
+    "dist/assets/AgentInboxPopover-wzpc_nTb.js": "c0aded08a446acf89d0de97197956930c007c3a85fd9bd376f39a1cec8d66011",
+    "dist/assets/App-DjDyfDhT.js": "5320dfa60d7595eb4f9b1fea0431800234fc5997466a56bd19c9995f53f93429",
+    "dist/assets/App-sYWzS8pT.css": "fac593f4e4b40023bfef5cd41c5cb5a3a83a10d6d34c402479094fefd0f6ae95",
+    "dist/assets/AssetsPanel-CRwB_rDS.js": "bc7bd0b769b223b51d02d2afef56adf8693eae100ba4795160d25e1fc4103351",
+    "dist/assets/AssetsPanel-CUG-QKTO.css": "8bcb0f1aad25e7fd72fda8d69b669eb021912e50c7fb724094d8c92876d01da3",
+    "dist/assets/CodeAndUpdateModals-yAnLBZ75.js": "746e2abf123c78655017e566e517d7c1cba88a94c2581aab9605d26c44df6bc8",
+    "dist/assets/DesignImportDialog-B5jUoPP0.js": "cd2fe7c90257d5ef6486bbb84529f90e152957a6de561abe37dc92d50ef6d1d3",
+    "dist/assets/DesignImportDialog-BeJUQPvH.css": "e9e362559d9c64ddb9f7bda5edff50925ce556cef7f53f2408dc0cde7642c89d",
+    "dist/assets/DesignLintPanel-HNPgO14z.js": "fe9b3d61e0be46df21724c980f5b1ae424b61442d7d8dea31574d85f8fcc964a",
+    "dist/assets/DesignSystemDialog-DprPnvBY.js": "2c76b195a4e7415f3dc9c2327e0631ec2dd6e57ab59375b1a627e197c3e0d8e9",
+    "dist/assets/DevModePanel-ySQXnZfb.js": "45ad53fc08eab6621d315c84cf5e323c1414859c03d5199a8794e237bb0e7b5a",
+    "dist/assets/FileBrowser-DbXx0e82.js": "6d2e34d15a498e71620856f366eb2e68796a044d1b027f12482833decc328266",
+    "dist/assets/IntegrationsModal-BMvTmr4t.js": "81dc897cde61dfc3b68045644a75744e61dbcae97eb0eed146d48baefdb0a256",
+    "dist/assets/ModelConfigModal-BhGmyhNL.css": "4ab048f8e215ce90f743c572df7fd95d35aaa21d83198d2803d585a14e68dd12",
+    "dist/assets/ModelConfigModal-BzmrTrW6.js": "5af3b48de9250c8ad132dfdf8e46f15f68a6c5d21cd778037653d62a219573ad",
+    "dist/assets/PreviewDialog-CBIfYxcP.js": "7565e9b9d1f09b7fea3e8d715c1f2cd493902a9cc9870b3920832ae0588ff531",
+    "dist/assets/ProjectWritebackDialog-CoEASHq0.js": "5c3311b365a366edd6da59aa4f50c57248afe925df230b1a423d52f05f09313e",
+    "dist/assets/PromoteModuleModal-DGkvYZra.js": "318b2aea9a204f10d152ab68a6af8453289553c03626598022eaf70623f816ed",
+    "dist/assets/ReleaseNotesDialog-iPUYu2L9.js": "8d472c161e1804fde79d3f96ff6cb4afb1263f823bdb7a98b293ca1e008cbce5",
+    "dist/assets/SourceName-DJoQvJg0.js": "bf8e816dd94525713c5807cc171e79ce9b29478d0666e8bd641da14795dc7072",
+    "dist/assets/WorkspaceHomeShell-CPz972eT.js": "bafba9a9d6abfb9505f21d1f034baecb0c964a6d277597dc26cbd3c1c965c938",
+    "dist/assets/WorkspaceHomeShell-Cu2xp_BE.css": "1c6c49e4e039e6b4858b141ea5929fdc77c5a8128afb460acb0dc2f4e1141f89",
+    "dist/assets/WorkspaceShell-BBQaGY1l.js": "ea91a51e3f77a0edb73bd793844d45979854101fa47bbce8759757939796f9a0",
+    "dist/assets/WorkspaceShell-DePwc_w8.css": "13aa8ae8baebd7802b8f8a476919a4a0f2c296b86bed52a7d894ae34c9b05aad",
+    "dist/assets/__vite-browser-external-BIHI7g3E.js": "82507b0bb9ac4affaeb17c40968d830cbd6d14a2ffa04d8994faf1a78e58e1b5",
+    "dist/assets/catalog-TOEKK50-.js": "15285f491616489b7dcd0606af1cee514ddffbaba34fe1d3496c987be0347340",
+    "dist/assets/decompress-BwpAkr1A.js": "f70a2eef32f4e7d4a142383323c13c7a1d0b738ab5749a8a06b0390cc569c421",
+    "dist/assets/decompress-Cj9ltnIg.js": "839ceda7d3b5dcdfd2668d148fa39a2c2ce5be9e6216e46df6da312a289d2d2d",
+    "dist/assets/dist-CI_kNCPN.js": "2e5859b5d9dcbfc0428a5068fcd6464962e7cc3fa00cd339140f7d00c82190bf",
+    "dist/assets/dist-DG1INu-i.js": "021dabdcbbb58194bc033e71ace7b3fab47fbbe95d3b3f8c991170efccfab192",
+    "dist/assets/export-project-siH7MDLX.js": "89956e899644fe22dd8690482404b623b71dcfc5c6417426bb92ca9e01aeb1aa",
+    "dist/assets/external-bridge-D8-kkM8j.css": "89c745db73d90968862172141bbed670d2fcf2471eee6cd4d749cf25cc3f65ee",
+    "dist/assets/file-project-DAwgUZc5.js": "6a9104dca1530c6e5a568ab672cdc1ad4ee5267fbd26b655410e702a66174844",
+    "dist/assets/harfbuzz-CODTKW78.wasm": "6eeed8e1bc9ad7773038e48ff8f9e07e0ad228572c594b45e5357e9c2f7a0b2e",
+    "dist/assets/html-forma-sandbox-B7mj5gq2.js": "428f508bc0cc6e7155a5b87d44578ef04016d8f317c24c4a2a3f87acd94a55f9",
+    "dist/assets/html-to-forma-FMDU7pNN.js": "68763d58d7d474f6e72ddf1c951c98e498338756b8b2f87cd62c513e73b07d32",
+    "dist/assets/icon-library-BfpiLyH8.js": "9e5b0c94b30e3306567f68e33535a169cd8150c88744833f96b4a6a5b5d82d82",
+    "dist/assets/index-RuNA7ZF5.js": "08af8b6e6486938bd18dd141ffe39b7e45fdc4b832840c8de439d2ac8aacf632",
+    "dist/assets/index-lPHGPUQt.css": "22a4703c27e114d91350e1758d3b135fa58bc10dcbf0100181350543f35fc14d",
+    "dist/assets/library-extract-worker-D_394CA4.js": "89bf79bdb1e9e78acc18fbd736a1d6a0bbe92ad6fadcbf81339f590c54115a6f",
+    "dist/assets/library-packaging-Qf75d9a7.js": "4186afb8cfdada747ef4ded71163019252a6b176fed3010e242df283418f96c3",
+    "dist/assets/mobile-foundations-IilXXG5F.js": "f422bafd5c51e134fa5c848a1be6fbf0b9e6ef7722827d93661addb0c3c60b62",
+    "dist/assets/pdfium-BJ2Yip8Q.wasm": "5e4cd023c3dad4a895b3571ca573d3fc51bac6de48360d95283134385b954eaa",
+    "dist/assets/project-revision-BEp6t96Y.js": "595dacd3ec55968b5879e8c4af08f71798583690bf5d64b66fbe22937761515a",
+    "dist/assets/project-writeback-DwWImyfr.js": "a7fa81340d6e58a63b815f2134e45dd0e01446f2ebc23100cb7ac9c443c262a7",
+    "dist/assets/storage-DWyKOBsq.js": "704e363111202036fb2bae896afd5642dad72f87f8098d96ee6d13ebe4237b6c",
+    "dist/assets/ux-copy-WQfKuckI.js": "dda8cf44bbfdd8feb82be2d9595731cd24dcf5f9a542f9f66ca8f4460742b207",
+    "dist/assets/vendor-fflate-DyT29WgV.js": "745f4f5ab7c26be8e3859ceee9ec6036bf3b22fbc240a8c47ad75bd8af1ea8a7",
+    "dist/assets/vendor-lucide-BAGQnpZI.js": "5514597c3ac6bc53622a0bf5637d7e6c3d17b329b7d3402baf900c6e84561e2d",
+    "dist/assets/vendor-paper-F6twNESC.js": "57f477ec5753b90adc82c72da7f7b2bedec3c0a5b6a94956a4aa654a5d71cb63",
+    "dist/assets/vendor-react-BXas2ApV.js": "3756ab9ef281ab8e495638dfb4cd3d6d39ead47789af1d8d240313581ffb5546",
+    "dist/assets/vendor-zod-DJdROor8.js": "6fc46d2adbd6e5c64935da167dff0ed34b4ae9af3ea18fb254d49082eb9e2f0d",
+    "dist/assets/worker-DIr9kqon.js": "16643b8b025d10b95f16c2aea638cb61138024e66f6724268b4b61a48655f833",
+    "dist/examples/aura-showcase.forma.json": "c3a0e6a619edb26ddc8b98e713203d828ddf1a51e6d0058675862da19bd03970",
+    "dist/examples/mobile-studio.forma.json": "eccabd591b7ae856b7969104b582d16642d25de5f8b4554588c4f815b0560372",
+    "dist/favicon.svg": "509f8a28c3655e3d6d8fbc960670a4aed2f27090726482ed8c796c11f8a0d838",
+    "dist/index.html": "bb93a459266e3dbb7457f94c42f58187f67bcbe3e660ceb30b4e854936a08471",
+    "dist/licenses/anthropic-frontend-design-LICENSE.txt": "0d542e0c8804e39aa7f37eb00da5a762149dc682d7829451287e11b938e94594",
+    "dist/licenses/anthropic-frontend-design-NOTICE.txt": "c8b34596dcd41aed17252e82e314ee825df3e58d53a05238947581aedd695765",
+    "electron/after-sign.mjs": "d309d9bb0b24d34df247fc8b6e8cbd5c73d571711bcbacac28cd99f98a28e35d",
+    "electron/main.mjs": "3fb81c9aa162fcf9181e62e65bbb9f4bdb9ba7699878b5b652bb19be098c83b1",
+    "electron/preload.cjs": "c32b1045621499d0e731ec0a24eab271bd965e8e1b7fe0c8d2feb7d2bc9c79f6",
+    "electron/system-fonts.mjs": "e14090f194445c28ace27df84be0c847c0a18e856e8859872a67bee04045d1dc",
+    "package.json": "41ef7340e9cd0050541fd9034330d50bf05bcf844d348fcc59323a2eaca894e2"
+  },
+  "bundledServices": {
+    "out-electron/library-service.mjs": {
+      "bytes": 824268,
+      "sha256": "0f2ff985a5d00175e793d641c3bad0e33045b79597c3cb74072672d7ab005c09"
+    },
+    "out-electron/agent-service.mjs": {
+      "bytes": 6160493,
+      "sha256": "27fd72bb61d2a6923c02ea9909b7edc29353625defac1cc8635717fd69f42da2"
+    }
+  },
+  "releaseNotesChecked": true,
+  "electron": "45.4.1",
+  "agentServiceChecks": {
+    "protocol": "forma:",
+    "providersStatus": 200,
+    "providerCount": 13,
+    "statusCode": 200,
+    "configuredInCleanProfile": false,
+    "skillsStatus": 200,
+    "builtinSkillsCount": 2,
+    "totalSkillsCount": 2,
+    "critiqueRouteStatus": 400,
+    "critiqueRouteHasErrorField": true,
+    "libraryPlaybookRouteStatus": 400,
+    "libraryPlaybookRouteHasErrorField": true
+  },
+  "releaseNotesResult": {
+    "versions": 35,
+    "themes": [
+      "dark",
+      "light"
+    ],
+    "selection": "ws-modal-h",
+    "currentVersion": "0.29.0",
+    "latestPublicVersion": "0.29.0"
+  },
+  "desktopOpenFileResult": {
+    "version": "0.29.0",
+    "protocol": "forma:",
+    "filename": "shared-paint.fig",
+    "sha256": "5ef901a1829f3013cfb218ec7a376ae4e6dc463314bd4b2586622089b3df8eab",
+    "format": "Figma",
+    "pages": 1,
+    "sourceNodes": 6,
+    "pageNodes": 2,
+    "components": 0,
+    "instances": 0,
+    "pdfRasters": 0,
+    "images": 0,
+    "fonts": 0,
+    "storageFormat": "single"
+  }
+}

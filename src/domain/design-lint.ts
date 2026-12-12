@@ -6,6 +6,7 @@ import { layoutBounds, type Rect } from "./geometry";
 import { effectiveModes, resolveNode, resolveVariable } from "./design-system";
 import { applyReusableStyle, bindVariable } from "./design-system-actions";
 import { ancestors, isLocked, subtreeIds } from "./tree";
+import { indexArtwork } from "./artwork";
 
 export type LintIssueKind =
   "unbound-color" | "unbound-typography" | "low-contrast" | "generic-name";
@@ -136,12 +137,14 @@ function effectiveBackground(
   node: DesignNode,
   byId: ReadonlyMap<string, DesignNode>,
   getBounds: () => ReadonlyMap<string, Rect>,
+  artworkSurface?: DesignNode,
 ): string {
   const pageBase =
     doc.pageBackgroundVisible === false
       ? "#ffffff"
       : normalizeHex(doc.pageBackground ?? "#ffffff");
   const chain = ancestors(doc, node.id).reverse();
+  if (artworkSurface) chain.push(artworkSurface);
   if (node.type === "button") chain.push(node);
 
   let bg = pageBase;
@@ -181,6 +184,7 @@ const COLOR_MATCH_MAX_DISTANCE = 12;
 export function checkDesigns(
   doc: DesignDocument,
   scopeIds?: string[],
+  artwork = indexArtwork(doc.nodes),
 ): LintIssue[] {
   const byId = new Map(doc.nodes.map((n) => [n.id, n]));
   let bounds: ReadonlyMap<string, Rect> | undefined;
@@ -440,7 +444,8 @@ export function checkDesigns(
       (node.type === "text" || node.type === "button") &&
       resolved.text.trim().length > 0
     ) {
-      const bg = effectiveBackground(doc, node, byId, getBounds);
+      const surface = artwork.backdrop(node, getBounds);
+      const bg = effectiveBackground(doc, node, byId, getBounds, surface);
       const fgAlpha =
         (resolved.style.colorOpacity ?? 1) * (resolved.style.opacity ?? 1);
       const fg = compositeOver(resolved.style.color, fgAlpha, bg);

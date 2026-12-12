@@ -3127,6 +3127,14 @@ export function App(options: AppProps) {
                     editor.attempt(() => editor.apply(ops))
                   }
                   onStreamingPreview={handleStreamingPreview}
+                  followDrawing={() => {
+                    const follow = editor.api.current?.followDrawing();
+                    if (!follow) return;
+                    return (ids, selection) => {
+                      if (follow(ids) && selection)
+                        editor.setSelection(selection);
+                    };
+                  }}
                   onFocusNodes={(ids) => {
                     editor.setSelection(ids);
                     requestAnimationFrame(() => editor.api.current?.fit(ids));

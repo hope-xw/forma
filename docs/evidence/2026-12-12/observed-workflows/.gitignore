@@ -1,0 +1,7 @@
+# Local QA captures, drafts, generated downloads and detailed interaction logs.
+*
+!.gitignore
+!SUMMARY.md
+!publication.json
+!verify-flow.mjs
+!verify-view.mjs

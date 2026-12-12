@@ -15,6 +15,7 @@ import { fillUsesTextColor, type DesignNode } from "../../domain/node";
 import { bindingValueSchema } from "../../domain/design-system";
 import {
   makeLayer,
+  emptyVectorFill,
   type LayerContext,
   type Fields,
   obj,
@@ -395,6 +396,9 @@ export function bindStyles(
   }
   const keys: Record<string, VariableProperty> = {
     STACK_SPACING: "gap",
+    ...(n.style.wrap && n.style.layout === "row"
+      ? { STACK_COUNTER_SPACING: "rowGap" as const }
+      : {}),
     WIDTH: "width",
     HEIGHT: "height",
     STACK_PADDING_LEFT: "insets.left",
@@ -444,7 +448,7 @@ function bindPaints(
   ctx: LayerContext,
   bind: (key: VariableProperty, id: string) => void,
 ) {
-  const paints = rows(r.fillPaints);
+  const paints = n.vector && emptyVectorFill(r, ctx) ? [] : rows(r.fillPaints);
   const visible = paints.filter((p) => p.visible !== false);
   const glyph = r.styleType === "TEXT" || fillUsesTextColor(n);
   const imageIndex = paints.findIndex(

@@ -5,6 +5,7 @@ import { nodeInteractions } from "../../domain/prototype";
 import { hexToRgb } from "../../domain/color";
 import { convertColor } from "../../domain/color-profile";
 import { compositeSurface } from "../../domain/surface-color";
+import { canBleedIntoMask, indexArtwork } from "../../domain/artwork";
 import type { DeterministicQaReport, QaIssue } from "./types";
 
 const wide =
@@ -378,6 +379,7 @@ export function runDeterministicArtboardQa(
       for (const child of kids) collect(child);
     }
     collect(root);
+    const artwork = indexArtwork(measured);
     const bounds = layoutBounds({
       ...scene,
       designSystem: undefined,
@@ -431,7 +433,16 @@ export function runDeterministicArtboardQa(
             ));
         if (hasCopy) {
           metrics.textNodes++;
-          checkCopy(node, rect, background, doc.colorProfile, issue);
+          const surface = artwork.backdrop(node, () => bounds);
+          checkCopy(
+            node,
+            rect,
+            surface
+              ? backgroundForChildren(surface, background, doc)
+              : background,
+            doc.colorProfile,
+            issue,
+          );
         }
         const plainBackdrop =
           !isLabel(node) &&
@@ -524,7 +535,14 @@ export function runDeterministicArtboardQa(
           if (
             clipping &&
             (box.y + box.height > rect.y + rect.height + 6 ||
-              box.x + box.width > rect.x + rect.width + 6)
+              box.x + box.width > rect.x + rect.width + 6) &&
+            // An empty absolutely positioned div in a masked poster is a
+            // paint layer, even when HTML compilation made it a frame.
+            !(
+              !children.has(child.id) &&
+              canBleedIntoMask(child, box) &&
+              area(intersection(box, nextClip)) > 0
+            )
           )
             issue(
               child,

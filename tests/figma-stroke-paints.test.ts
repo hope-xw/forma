@@ -265,3 +265,81 @@ test("unequal rectangular sides span the full corner of a zero-width neighbour",
     [0, 0, 5, 0],
   );
 });
+
+test("empty vector fill commands defer to the visible stroke ink and alpha, unlike a real fill path", () => {
+  const g = (localID: number) => ({ sessionID: 1, localID });
+  const raw = {
+    type: "VECTOR",
+    guid: g(8),
+    name: "Drag",
+    size: { x: 7, y: 7 },
+    strokeWeight: 1,
+    strokeAlign: "CENTER",
+    fillGeometry: [{ commandsBlob: 0 }],
+    strokeGeometry: [{ commandsBlob: 1 }],
+    fillPaints: [
+      {
+        type: "SOLID",
+        color: { r: 1, g: 0, b: 0, a: 1 },
+        colorVar: { value: { alias: { guid: g(4) } } },
+      },
+    ],
+    strokePaints: [
+      {
+        type: "SOLID",
+        color: { r: 0, g: 0, b: 1, a: 1 },
+        opacity: 0.5,
+        colorVar: { value: { alias: { guid: g(5) } } },
+      },
+    ],
+  };
+  const path = new Uint8Array([
+    1, 0, 0, 0, 0, 0, 0, 0, 0, 2, 0, 0, 128, 63, 0, 0, 128, 63, 0,
+  ]);
+  const ctx = {
+    blobs: [{ bytes: new Uint8Array() }, { bytes: path }],
+    images: new Map<string, string>(),
+    assetKeys: new Map<string, string>(),
+    report: (_id: string, detail: string) =>
+      assert.match(detail, /描边保留为可编辑轮廓路径|矢量独立描边颜色变量/),
+  };
+  const sys = buildStyles(
+    [
+      {
+        type: "VARIABLE_SET",
+        guid: g(1),
+        name: "Colors",
+        variableSetModes: [{ id: g(2), name: "Defined" }],
+      },
+      ...[4, 5].map((n) => ({
+        type: "VARIABLE",
+        guid: g(n),
+        name: "Ink" + n,
+        variableSetID: { guid: g(1) },
+        variableResolvedType: "COLOR",
+        variableDataValues: {
+          entries: [
+            {
+              modeID: g(2),
+              variableData: {
+                value: { colorValue: { r: 0, g: 1, b: 0, a: 1 } },
+              },
+            },
+          ],
+        },
+      })),
+    ],
+    ctx,
+  );
+  const outline = makeLayer(raw, "outline", null, ctx);
+  bindStyles(raw, outline, sys, ctx);
+  assert.equal(outline.style.color, "#0000ff");
+  assert.equal(outline.style.colorOpacity, 0.5);
+  assert.equal(outline.variableBindings?.color, "fig-1-5");
+  assert.equal(outline.vector?.paths[0].strokeWidth, 0);
+  const withFill = { ...raw, fillGeometry: [{ commandsBlob: 1 }] };
+  const filled = makeLayer(withFill, "filled", null, ctx);
+  bindStyles(withFill, filled, sys, ctx);
+  assert.equal(filled.style.color, "#ff0000");
+  assert.equal(filled.variableBindings?.color, "fig-1-4");
+});

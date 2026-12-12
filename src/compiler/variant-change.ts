@@ -170,6 +170,7 @@ export function attachVariantStates(
       if (!destination || destination.type !== base.type) break;
       const state = states[states.length - 1];
       state.trigger = edge.trigger;
+      if (edge.motion) state.motion = edge.motion;
       state.next = index ?? states.length;
       if (index !== undefined) break;
       seen.set(key(target), states.length);

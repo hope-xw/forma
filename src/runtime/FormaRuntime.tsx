@@ -54,6 +54,7 @@ export interface VariantState {
   id: string;
   trigger?: "hover" | "click";
   next?: number;
+  motion?: { easing: "spring-preset-one"; durationMs: number };
   patch?: VariantAppearance;
 }
 export interface RuntimeNode {
@@ -1878,6 +1879,101 @@ export function applyVariantAppearance(
   for (const key of patch.clear ?? []) Reflect.deleteProperty(result, key);
   return result;
 }
+// A change of flex alignment (e.g. a switch thumb) has no interpolatable CSS
+// value. Capture the visible position just before the change, including any
+// in-flight animation, and play the displacement back in local design units.
+function variantParts(root: HTMLElement) {
+  return [
+    root,
+    ...Array.from(
+      root.querySelectorAll<HTMLElement>(":scope > [data-design-id]"),
+    ),
+  ];
+}
+function variantSample(root: HTMLElement, part: HTMLElement) {
+  const box = root.getBoundingClientRect(),
+    r = part.getBoundingClientRect();
+  const style = getComputedStyle(part);
+  return {
+    x: box.width ? ((r.left - box.left) * root.offsetWidth) / box.width : 0,
+    y: box.height ? ((r.top - box.top) * root.offsetHeight) / box.height : 0,
+    backgroundColor: style.backgroundColor,
+    opacity: style.opacity,
+  };
+}
+function captureVariant(root: HTMLElement | null, edge?: VariantState) {
+  if (
+    !root ||
+    !edge?.motion ||
+    !root.animate ||
+    window.matchMedia?.("(prefers-reduced-motion: reduce)").matches
+  )
+    return;
+  return {
+    duration: edge.motion.durationMs,
+    parts: new Map(
+      variantParts(root).map((part) => [
+        part.dataset.designId,
+        variantSample(root, part),
+      ]),
+    ),
+  };
+}
+// Source spring [mass, stiffness, damping, initial velocity] = [1,10800,120,0].
+// Sample its underdamped unit step, including the first overshoot. Finish at
+// the actual target and leave no inline transforms on the editable elements.
+export function variantSpringEasing(durationMs: number) {
+  const decay = 60,
+    frequency = Math.sqrt(10800 - decay * decay);
+  const count = Math.min(128, Math.max(16, Math.ceil(durationMs / 4)));
+  const samples = Array.from({ length: count + 1 }, (_, i) => {
+    if (i === count) return 1;
+    const t = (durationMs * i) / count / 1000;
+    return Number(
+      (
+        1 -
+        Math.exp(-decay * t) *
+          (Math.cos(frequency * t) +
+            (decay / frequency) * Math.sin(frequency * t))
+      ).toFixed(5),
+    );
+  });
+  return "linear(" + samples.join(",") + ")";
+}
+type VariantMotion = ReturnType<typeof captureVariant>;
+function playVariantMotion(
+  root: HTMLElement,
+  start: NonNullable<VariantMotion>,
+) {
+  const animations: Animation[] = [];
+  const spring = variantSpringEasing(start.duration);
+  const easing = CSS.supports("animation-timing-function", spring)
+    ? spring
+    : "ease-out";
+  for (const part of variantParts(root)) {
+    const prev = start.parts.get(part.dataset.designId);
+    const next = variantSample(root, part);
+    const from: Keyframe = {},
+      to: Keyframe = {};
+    if (prev && (prev.x !== next.x || prev.y !== next.y)) {
+      from.translate = prev.x - next.x + "px " + (prev.y - next.y) + "px";
+      to.translate = "0px 0px";
+    }
+    if (prev && prev.backgroundColor !== next.backgroundColor) {
+      from.backgroundColor = prev.backgroundColor;
+      to.backgroundColor = next.backgroundColor;
+    }
+    if (!prev || prev.opacity !== next.opacity) {
+      from.opacity = prev?.opacity ?? "0";
+      to.opacity = next.opacity;
+    }
+    if (Object.keys(from).length)
+      animations.push(
+        part.animate([from, to], { duration: start.duration, easing }),
+      );
+  }
+  return () => animations.forEach((animation) => animation.cancel());
+}
 export function DesignNodeContent({
   node: original,
   onAction,
@@ -1885,7 +1981,11 @@ export function DesignNodeContent({
   node: RuntimeNode;
   onAction?: DesignAction;
 }) {
-  const [state, setState] = useState<{ active: number; hover?: number }>();
+  const [state, setState] = useState<{
+    active: number;
+    hover?: number;
+    motion?: VariantMotion;
+  }>();
   const states = original.variantStates;
   const active = state?.active ?? 0;
   const current = states?.[state?.hover ?? active];
@@ -1896,6 +1996,10 @@ export function DesignNodeContent({
     ? applyVariantAppearance(original, current.patch)
     : original;
   const layout = useContainerLayout(node.gridBreakpoint);
+  useLayoutEffect(() => {
+    const root = layout.ref.current;
+    if (root && state?.motion) return playVariantMotion(root, state.motion);
+  }, [state, layout.ref]);
   const c = node.control;
   const session = useContext(InteractionContext);
   const [localValue, setValue] = useState<ControlValue>(c?.value ?? "");
@@ -1911,7 +2015,11 @@ export function DesignNodeContent({
   const hasHover = nodeRules.some((r) => r.trigger === "hover");
   const hotspot = !c && ((wired && hasClick) || click !== undefined);
   const activate = () => {
-    if (click !== undefined) setState({ active: click });
+    if (click !== undefined)
+      setState({
+        active: click,
+        motion: captureVariant(layout.ref.current, pressed),
+      });
     if (wired && hasClick) onAction?.(node.id, true);
   };
   if (node.type === "slice") return null;
@@ -2103,7 +2211,12 @@ export function DesignNodeContent({
       onPointerEnter={
         hover !== undefined
           ? (event) => {
-              if (event.pointerType !== "touch") setState({ active, hover });
+              if (event.pointerType !== "touch")
+                setState({
+                  active,
+                  hover,
+                  motion: captureVariant(event.currentTarget, current),
+                });
             }
           : undefined
       }

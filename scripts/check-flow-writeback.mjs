@@ -19,6 +19,11 @@ const local = (root) =>
   });
 const url = (server) => "http://127.0.0.1:" + server.httpServer.address().port;
 const engine = process.env.BROWSER_ENGINE || "chromium";
+// This test hashes whole PNGs. In Chrome, GPU tiles can round the same
+// overlapping glows differently after scrolling. Keep exact equality and
+// use a single raster path for both the preview and the delivered project.
+const softwareRaster =
+  engine === "chromium" && process.env.FORMA_FLOW_RASTER !== "default";
 const button = (page, name) =>
   page
     .getByRole("button", { name, exact: true })
@@ -260,6 +265,7 @@ async function run(browser, host, work) {
   const report = {
     version: JSON.parse(await readFile("package.json", "utf8")).version,
     browser: browser.version(),
+    raster: softwareRaster ? "software" : "default",
     engine,
     platform: process.platform,
     arch: process.arch,
@@ -333,7 +339,7 @@ const work = await mkdtemp(path.join(tmpdir(), "forma-flow-qa-"));
 let host, browser;
 try {
   host = await local(process.cwd());
-  browser = await launchQaBrowser(engine);
+  browser = await launchQaBrowser(engine, { softwareRaster });
   const report = await run(browser, host, work);
   const json = JSON.stringify(report, null, 2) + "\n";
   if (process.env.FORMA_FLOW_REPORT)

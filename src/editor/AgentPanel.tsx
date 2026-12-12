@@ -1,7 +1,6 @@
 import { useEffect, useId, useLayoutEffect, useRef } from "react";
 import { createPortal } from "react-dom";
 import { useAnchoredPopover } from "./useAnchoredPopover";
-import { PageTaskControls } from "./agent/PageTaskControls";
 import { DesignPlanBar } from "./agent/DesignPlanBar";
 import {
   AlertTriangle,
@@ -111,9 +110,6 @@ export function AgentPanel(props: AgentPanelProps) {
               plan={conversation.designPlan}
               tasks={conversation.activePageTasks}
               onFocusNode={conversation.onFocusNode}
-            />
-            <PageTaskControls
-              tasks={conversation.activePageTasks}
               onStop={conversation.onStopPageDraft}
             />
           </div>
@@ -361,6 +357,7 @@ function Conversation(view: AgentSession["conversation"]) {
       if (follow.current) el.scrollTop = el.scrollHeight;
     });
     observer.observe(thread);
+    observer.observe(el);
     return () => observer.disconnect();
   }, [view.busy, view.isEmptyConversation]);
   return (
@@ -694,7 +691,9 @@ function EnginePicker({ view }: { view: AgentSession["composer"] }) {
                     ))}
                   </select>
                 </label>
-                <small>首屏通过检查后，分头绘制其余页面。可能增加用量。</small>
+                <small>
+                  空白稿页数在上限内可同时起稿，超过上限先画首页。可能增加用量。
+                </small>
                 {view.engineMode === "builtin" ? (
                   <>
                     <label>
@@ -888,6 +887,7 @@ function Composer(view: AgentSession["composer"]) {
           )}
 
         <div className="agent-composer-footer agent-composer-actions">
+          {view.busy && <span className="agent-compact-progress">生成中</span>}
           <div className="agent-composer-tools">
             <CodexSourcePicker
               localCodex={view.localCodex}

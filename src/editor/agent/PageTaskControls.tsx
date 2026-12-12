@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { Check, Ellipsis, RotateCcw, Square } from "lucide-react";
 import type { PageTask } from "./page-task-copy";
 
 export async function cancelDraftRequest(
@@ -22,7 +23,7 @@ export async function cancelDraftRequest(
     );
 }
 
-function StopDraftButton({
+export function StopDraftButton({
   task,
   onStop,
 }: {
@@ -32,13 +33,27 @@ function StopDraftButton({
   const [state, setState] = useState<"idle" | "pending" | "stopped" | "failed">(
     "idle",
   );
+  const label =
+    state === "failed"
+      ? "停止失败，重试停止" + task.title + "的并行起稿"
+      : "停止" + task.title + "的并行起稿";
+  const Icon =
+    state === "pending"
+      ? Ellipsis
+      : state === "failed"
+        ? RotateCcw
+        : state === "stopped"
+          ? Check
+          : Square;
   return (
     <button
       className="agent-page-draft-stop"
       type="button"
       disabled={state === "pending" || state === "stopped"}
-      aria-label={"停止" + task.title + "的并行起稿"}
-      data-tip={"停止" + task.title + "的并行起稿"}
+      aria-label={label}
+      data-tip={label}
+      data-tip-side="bottom"
+      aria-busy={state === "pending"}
       data-tip-desc="保留现有画布，由主任务补齐。其他页会继续，已发生的用量仍计入本次。"
       onClick={async () => {
         setState("pending");
@@ -50,32 +65,11 @@ function StopDraftButton({
         }
       }}
     >
-      {state === "stopped"
-        ? "已交回主任务"
-        : state === "failed"
-          ? "停止失败 · 重试"
-          : state === "pending"
-            ? "正在停止"
-            : "停止起稿"}{" "}
-      · {task.title}
+      <Icon
+        aria-hidden="true"
+        size={11}
+        fill={state === "idle" ? "currentColor" : "none"}
+      />
     </button>
-  );
-}
-
-export function PageTaskControls({
-  tasks,
-  onStop,
-}: {
-  tasks?: PageTask[];
-  onStop(taskId: string): Promise<void>;
-}) {
-  const preparing = tasks?.filter((t) => t.phase === "preparing");
-  if (!preparing?.length) return null;
-  return (
-    <div className="agent-page-draft-controls" aria-label="并行起稿操作">
-      {preparing.map((t) => (
-        <StopDraftButton key={t.artboardId} task={t} onStop={onStop} />
-      ))}
-    </div>
   );
 }

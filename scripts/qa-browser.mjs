@@ -3,10 +3,11 @@ import { tmpdir } from "node:os";
 import path from "node:path";
 import { chromium, firefox, webkit } from "playwright";
 
-export async function launchQaBrowser(engine) {
+export async function launchQaBrowser(engine, { softwareRaster = false } = {}) {
   if (engine === "chromium")
     return chromium.launch({
       channel: process.env.BROWSER_CHANNEL || "chrome",
+      args: softwareRaster ? ["--disable-gpu-rasterization"] : undefined,
     });
   if (engine === "webkit") return webkit.launch();
   if (engine !== "firefox") throw Error("Unknown browser engine " + engine);

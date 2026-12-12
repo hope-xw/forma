@@ -39,6 +39,7 @@ export const instanceGeometryKeys = new Set([
   "rotation",
   "flipX",
   "flipY",
+  "clipPolygon",
   "layout",
   "alignX",
   "alignY",

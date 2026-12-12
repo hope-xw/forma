@@ -234,6 +234,7 @@ export interface AgentPanelProps {
   apply?(transaction: Transaction): DesignDocument | void;
   onApplyOperations?(ops: Operation[]): DesignDocument | void;
   onStreamingPreview?(doc: DesignDocument | null): void;
+  followDrawing?(): ((ids: string[], selection?: string[]) => void) | undefined;
   onFocusNodes?(ids: string[]): void;
   onCommitProposal?(
     proposal: PendingAgentProposal,
@@ -364,6 +365,7 @@ export function useAgentSession({
   onExplorationReady,
   onApplyOperations,
   onFocusNodes,
+  followDrawing,
   onCommitProposal,
   applyingProposal = false,
   lastAppliedProposalEvent,
@@ -1694,6 +1696,19 @@ export function useAgentSession({
     let applyingStep = false;
     let checkpoint = false;
     let focused = false;
+    const follow = followDrawing?.();
+    const draftBoards = new Set<string>();
+    let followFrame: number | undefined;
+    let firstSelection: string[] | undefined;
+    function frameDrawing(ids: string[]) {
+      if (!follow || !ids.length) return;
+      if (followFrame !== undefined) cancelAnimationFrame(followFrame);
+      followFrame = requestAnimationFrame(() => {
+        followFrame = undefined;
+        if (!controller.signal.aborted) follow(ids, firstSelection);
+        firstSelection = undefined;
+      });
+    }
     let wrote = false;
     const response = new LiveTextSource();
     const reasoning = new LiveTextSource();
@@ -1841,7 +1856,10 @@ export function useAgentSession({
     function focusOnce(ids?: string[]) {
       if (!focused && ids?.length) {
         focused = true;
-        onFocusNodes?.(ids);
+        if (follow) {
+          firstSelection = ids;
+          frameDrawing(ids);
+        } else onFocusNodes?.(ids);
       }
     }
 
@@ -2100,6 +2118,12 @@ export function useAgentSession({
           setLiveStatus(ev.state.currentLabel);
           setActivePageTasks(ev.state.tasks ?? []);
           onWorkingStateChange?.(ev.state);
+          if (ev.state.tasks?.length) {
+            const previous = draftBoards.size;
+            for (const task of ev.state.tasks) draftBoards.add(task.artboardId);
+            if (draftBoards.size >= 2 && draftBoards.size > previous)
+              frameDrawing([...new Set([...rootIds, ...draftBoards])]);
+          }
           break;
         case "canvas_op":
           applyStep(ev.operations);

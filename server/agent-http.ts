@@ -1775,9 +1775,28 @@ export function createAgentRequestHandler(options: AgentHttpOptions = {}) {
                     runId: ctx.runId,
                     signal,
                     onEvent: parallel?.onEvent ?? onEvent,
-                    afterFinish: parallel
-                      ? (step, taskSignal) =>
-                          parallel.run(executor, step, taskSignal, 90000)
+                    afterPageTool: parallel
+                      ? async (step, taskSignal, tool) => {
+                          if (
+                            tool === "set_design_plan" &&
+                            (executor.planManager.plan?.screens.length ?? 0) >
+                              parallel.limit
+                          )
+                            return;
+                          const receipt = await parallel.run(
+                            executor,
+                            step,
+                            taskSignal,
+                            90000,
+                          );
+                          if (!receipt) return;
+                          return {
+                            parallelPages: receipt,
+                            ...(tool === "set_design_plan" && {
+                              plan: executor.planManager.plan,
+                            }),
+                          };
+                        }
                       : undefined,
                     prompt: [
                       ctx.sessionSummary,
@@ -1794,7 +1813,7 @@ export function createAgentRequestHandler(options: AgentHttpOptions = {}) {
                       ...(parallel
                         ? [
                             parallel.instructions,
-                            "The finish_artboard result includes parallelPages when workers ran. Wait for it before making any more tool calls.",
+                            "A set_design_plan or finish_artboard result includes parallelPages when workers ran. Wait for it before other calls. Review actual renders, preserve successful compositions and fix only concrete defects. Do not reshape native artwork for stylistic uniformity. Use the returned IDs for missing links only. If checks and wiring are complete and the renders meet the brief, finish immediately.",
                           ]
                         : []),
                       ...(ctx.explorationCount === 3

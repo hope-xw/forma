@@ -111,6 +111,7 @@ type Call = {
   startMs: number;
   endMs?: number;
   firstDeltaMs?: number;
+  deltas?: number;
   inputTokens?: number;
   outputTokens?: number;
   tags?: string[];
@@ -183,7 +184,10 @@ async function run(
         calls.push(record);
         peak = Math.max(peak, ++inflight);
         const onDelta = (value: string) => {
-          if (value) record.firstDeltaMs ??= clock() - start;
+          if (value) {
+            record.firstDeltaMs ??= clock() - start;
+            record.deltas = (record.deltas ?? 0) + 1;
+          }
           delta(value);
         };
         try {
@@ -257,7 +261,16 @@ async function run(
       return current;
     },
   };
+  const previews = new Map<string, { firstMs: number; updates: number }>();
   const parallel = new ParallelPages(ctx, adapter, budget, (e) => {
+    if (start && e.type === "section_preview" && e.html) {
+      const row = previews.get(e.artboardId) ?? {
+        firstMs: clock() - start,
+        updates: 0,
+      };
+      row.updates++;
+      previews.set(e.artboardId, row);
+    }
     if (start && e.type === "canvas_op" && e.sectionLabel)
       firstLayerMs ??= clock() - start;
   });
@@ -345,6 +358,7 @@ async function run(
     );
     return {
       title: s.title,
+      preview: s.artboardId ? previews.get(s.artboardId) : undefined,
       layerCount: layers.length,
       action,
       status: s.status,

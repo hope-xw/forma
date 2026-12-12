@@ -9,7 +9,11 @@
 
 [原生解析](../../src/infrastructure/design-import/figma-prototype.ts) · [原型面板](../../src/editor/PrototypeInspector.tsx) · [状态编译](../../src/compiler/variant-change.ts) · [运行时](../../src/runtime/FormaRuntime.tsx) · [实测](../evidence/2026-12-12/streaming-and-parallel/REPORT.md)
 
-支持单个有效规则、单个本地 `SWAP_STATE` 动作以及可解析的源和目标。悬停移出时恢复，点击后保持到下一次切换。原型面板可改触发方式、选择目标或停用。保留实例覆盖、根位置及独立导航。保存重开、内置预览和 React 使用同一映射，状态链最多 16 个状态。缺失目标、无法等价映射的规则保留提示。弹簧动效使用即时切换并报告。核对源记录和实例展开结果时分别计数。状态变化不等于页面跳转。
+支持单个有效规则、单个本地 `SWAP_STATE` 动作以及可解析的源和目标。悬停移出时恢复，点击后保持到下一次切换。原型面板可改触发方式、选择目标或停用。保留实例覆盖、根位置及独立导航。保存重开、内置预览和 React 使用同一映射，状态链最多 16 个状态。缺失目标、无法等价映射的规则保留提示。不支持的动效在可保留目标时即时切换并报告。核对源记录和实例展开结果时分别计数。状态变化不等于页面跳转。
+
+- 0.29.0 保留单条 `SMART_ANIMATE` 的 `SPRING_PRESET_ONE`，系数须为 `[1,10800,120,0]`，时长 0.001 至 10 秒。`variantChange.motion` 保存预设名与毫秒数。预览和 React 对根及匹配的直接子层过渡位置、背景色和透明度。系统要求减少动态效果时直接到位。该范围不包括任意嵌套变形或全部 Figma 曲线。
+- 换行容器 `STACK_COUNTER_SPACING` 映射到 `rowGap`，保留与主间距各自的变量引用。原生矢量填充路径实际为空且描边为可见纯色时使用描边的模式变量。
+- [同一份 Simple Design System 原稿和复测](../evidence/2026-12-12/observed-workflows/SUMMARY.md)覆盖 11 处该预设、13 个间距和 4 个图标绑定。开关、Cards 及 Drag 图标从编辑器重开到预览与导出的 React 页面抽查。
 
 ## 2026-11-24 · 独立复核后的鲁棒性与交互体验加固
 

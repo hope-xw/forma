@@ -3,6 +3,26 @@ import type { SlotRef } from "../../domain/component-slots";
 import { maxComponentStates } from "../../domain/prototype";
 import { guid, obj, rows, type Fields, type Report } from "./figma-layer";
 
+// Limit playback to the measured preset. Never pass an arbitrary easing
+// string or coefficients from the archive into the browser.
+function springMotion(action: Fields) {
+  const curve = action.easingFunction;
+  const seconds = action.transitionDuration;
+  if (
+    action.transitionType !== "SMART_ANIMATE" ||
+    action.easingType !== "SPRING_PRESET_ONE" ||
+    typeof seconds !== "number" ||
+    !Number.isFinite(seconds) ||
+    seconds < 0.001 ||
+    seconds > 10 ||
+    !Array.isArray(curve) ||
+    curve.length !== 4 ||
+    ![1, 10800, 120, 0].every((n, i) => curve[i] === n)
+  )
+    return;
+  return { easing: "spring-preset-one" as const, durationMs: seconds * 1000 };
+}
+
 // The Kiwi document is untrusted. Accept only a single internal component
 // state edge. Never execute source actions, URLs or custom expressions.
 export function importVariantChange(
@@ -81,10 +101,20 @@ export function importVariantChange(
   const to = refs.get(guid(action.transitionNodeID));
   if (!from || !to || from.variantId === to.variantId)
     return unsupported("未找到可用的源或目标组件状态");
+  const motion = springMotion(action);
   node.interaction = {
-    variantChange: { trigger, from: { ...from }, to: { ...to } },
+    variantChange: {
+      trigger,
+      from: { ...from },
+      to: { ...to },
+      ...(motion && { motion }),
+    },
   };
-  if (action.transitionType && action.transitionType !== "INSTANT_TRANSITION")
+  if (
+    !motion &&
+    action.transitionType &&
+    action.transitionType !== "INSTANT_TRANSITION"
+  )
     report(id, "已迁移组件状态切换，动效按即时切换显示");
 }
 

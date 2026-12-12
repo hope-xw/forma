@@ -869,6 +869,24 @@ export function Canvas({
   useLayoutEffect(() => {
     e.api.current = {
       fit,
+      followDrawing() {
+        // Each camera command replaces the viewport. Stop following this turn
+        // as soon as a wheel, drag, explicit fit or page change takes over.
+        let last = viewRef.current;
+        const stage = surface.current;
+        return (ids) => {
+          if (
+            !stage ||
+            stage !== surface.current ||
+            last !== viewRef.current ||
+            handleDraggingRef.current
+          )
+            return false;
+          fit(ids);
+          last = viewRef.current;
+          return true;
+        };
+      },
       zoom: (factor) => {
         if (handleDraggingRef.current) return;
         const r = surface.current!.getBoundingClientRect();

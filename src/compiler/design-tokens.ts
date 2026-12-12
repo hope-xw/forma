@@ -174,6 +174,9 @@ export function symbolicNodeCss(
     (node.style.layout === "row" || node.style.layout === "column")
   )
     css.gap = `max(0px, ${px("gap")})`;
+  // Keep independent cross-axis references even if both resolve to the
+  // same value in the current mode. Inactive wraps must not affect columns.
+  if (base.rowGap !== undefined && px("rowGap")) css.rowGap = px("rowGap")!;
   const parent = findLayer(doc, node.parentId);
   if (
     parent &&

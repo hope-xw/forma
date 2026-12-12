@@ -64,6 +64,12 @@ export const interactionSchema = z.object({
       trigger: z.enum(["hover", "click"]),
       from: variantRef,
       to: variantRef,
+      motion: z
+        .object({
+          easing: z.literal("spring-preset-one"),
+          durationMs: z.number().finite().min(1).max(10000),
+        })
+        .optional(),
       disabled: z.literal(true).optional(),
     })
     .optional(),

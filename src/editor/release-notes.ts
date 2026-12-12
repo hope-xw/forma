@@ -442,6 +442,18 @@ export const releaseUpdates: ReleaseUpdate[] = [
       "导入 Figma 组件后，可以在预览和 React 工程里悬停或点击切换状态。",
     ],
   },
+  {
+    version: "0.29.0",
+    date: "2026-12-12",
+    title: "最多四页一起画",
+    summary:
+      "新建空白稿时，可让两到四页同时起稿。画布会显示每页进度，你也可以单独停下一页。",
+    highlights: [
+      "打开「多 Agent」，按页数选择并行上限。每页一个按钮、最后回到首页的流程可以自动连接。",
+      "本机 Codex 可逐步显示回复和并行草稿。小窗口也能看到各页进度和停止按钮。",
+      "修复几何插画导出变成色块、底部按钮上移、预览跳动和部分 Figma 开关动效、变量丢失。",
+    ],
+  },
 ];
 
 export function publishedReleaseNotes(updates: readonly ReleaseUpdate[]) {

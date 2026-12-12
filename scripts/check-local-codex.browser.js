@@ -27,6 +27,46 @@ async (page) => {
   const menu = () =>
     page.getByLabel("文件菜单", { exact: true }).last().click();
   const requests = [];
+  const streaming = [];
+  async function observeReply(inline) {
+    if (!real) return;
+    const response = page.waitForResponse(
+      (r) =>
+        r.url().endsWith("/api/agent/local-codex/chat") &&
+        r.request().method() === "POST",
+      { timeout: 185000 },
+    );
+    await page.evaluate((inline) => {
+      const selector = inline
+        ? ".canvas-agent-progress > span"
+        : "[data-agent-live-reply] .agent-msg-text";
+      const start = performance.now(),
+        frames = [];
+      const observer = new MutationObserver(() => {
+        const text = document.querySelector(selector)?.textContent ?? "";
+        if (text && frames.at(-1)?.chars !== text.length)
+          frames.push({
+            ms: Math.round(performance.now() - start),
+            chars: text.length,
+          });
+      });
+      observer.observe(document.querySelector(".app"), {
+        subtree: true,
+        childList: true,
+        characterData: true,
+      });
+      window.takeCodexFrames = () => {
+        observer.disconnect();
+        return frames;
+      };
+    }, inline);
+    return async () => {
+      const body = await (await response).text();
+      const deltas = (body.match(/^event: text_delta$/gm) ?? []).length;
+      const frames = await page.evaluate(() => window.takeCodexFrames());
+      streaming.push({ inline, deltas, frames });
+    };
+  }
   page.on("request", (r) => {
     if (r.url().endsWith("/api/agent/local-codex/chat"))
       requests.push(r.postDataJSON().executor);
@@ -188,8 +228,10 @@ async (page) => {
     await panel.getByLabel("设计助手来源").selectOption("codex");
     assert.equal(await proposal.count(), 0);
   }
+  const panelReply = await observeReply(false);
   await startPanel();
   await proposal.waitFor({ timeout: 185000 });
+  await panelReply?.();
   assert.deepEqual(rows((await save()).doc), original);
   await proposal.getByRole("button", { name: /丢弃|放弃|取消/ }).click();
   await proposal.waitFor({ state: "hidden" });
@@ -204,8 +246,10 @@ async (page) => {
   await bar.getByRole("button", { name: "将圆角设为 12" }).waitFor();
   assert.equal(await bar.getByText("新增功能亮点卡片区").count(), 0);
   await bar.getByLabel("画布 AI 指令").fill(prompt);
+  const inlineReply = await observeReply(true);
   await bar.getByRole("button", { name: "发送 AI 指令" }).click();
   await proposal.waitFor({ timeout: 185000 });
+  await inlineReply?.();
   await proposal.locator("summary").click();
   assert.match(await proposal.locator("details p").innerText(), /体验移动 H5/);
   if (out) {
@@ -273,7 +317,7 @@ async (page) => {
     browser: await page.evaluate(() => navigator.userAgent),
     prompt,
     ...(real
-      ? {}
+      ? { streaming }
       : {
           cancellation: true,
           selectionChange: true,

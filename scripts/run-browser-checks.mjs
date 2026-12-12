@@ -79,6 +79,7 @@ const names = chosen.length
       "agent-wave-ab",
       "agent-harness",
       "agent-live-stream",
+      "agent-pair",
       "agent-delivery",
       "agent-reload",
     ];
@@ -116,7 +117,9 @@ try {
   for (const name of names) {
     if (!/^[a-z][a-z0-9-]*$/.test(name)) throw new Error("Invalid check name");
     const file =
-      name === "agent-delivery" || name === "agent-reload"
+      name === "agent-delivery" ||
+      name === "agent-reload" ||
+      name === "agent-pair"
         ? "check-agent-incomplete.browser.js"
         : name === "layer-tree" || name === "complex"
           ? "bench-" + name + ".browser.js"
@@ -162,6 +165,7 @@ try {
               ? await run(page, { touch: true })
               : await run(page, {
                   delivery: name === "agent-delivery",
+                  pair: name === "agent-pair",
                   reload: name === "agent-reload",
                 }),
         }),

@@ -329,9 +329,15 @@ export function inspectNodeForDev(
       );
       tw.push(`gap-[${gapStr}]`);
     }
-    if (s.rowGap !== undefined && s.rowGap !== s.gap) {
+    if (
+      s.rowGap !== undefined &&
+      (s.layout === "grid" || (s.layout === "row" && s.wrap)) &&
+      (s.rowGap !== s.gap ||
+        varSyntaxByProp.has("rowGap") ||
+        varSyntaxByProp.has("gap"))
+    ) {
       const rowGapStr = fmtLength(s.rowGap, unit);
-      addDecl("row-gap", "rowGap", rowGapStr);
+      addDecl("row-gap", "rowGap", varSyntaxByProp.get("rowGap") ?? rowGapStr);
       tw.push(`gap-y-[${rowGapStr}]`);
     }
   } else if (resolved.type === "button") {

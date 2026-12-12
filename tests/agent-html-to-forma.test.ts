@@ -983,6 +983,59 @@ test("replays the entire measured mobile card as a single proposal with editable
   }
 });
 
+test("flex margins preserve the measured poster, synopsis and bottom action without flattening nested stacks", () => {
+  const { window, root } = layoutFixture(
+    '<main id="root"><header id="brand">放映计划</header><figure id="poster" aria-label="海报"></figure><section id="facts" aria-label="场次"></section><section id="about" aria-label="简介"><h2 id="headline">影片简介</h2><p id="desc">沿海公路</p></section><footer id="footer" aria-label="操作"><button id="back">返回清单</button></footer></main>',
+    {
+      root: [0, 0, 390, 844],
+      brand: [28, 35, 334, 28],
+      poster: [28, 89, 334, 252],
+      facts: [28, 341, 334, 187],
+      about: [28, 550, 334, 105],
+      headline: [28, 550, 334, 26],
+      desc: [28, 583, 334, 72],
+      footer: [28, 760, 334, 52],
+      back: [28, 760, 334, 52],
+    },
+    {
+      root: {
+        display: "flex",
+        "flex-direction": "column",
+        "padding-top": "35px",
+        "padding-bottom": "32px",
+        "padding-left": "28px",
+        "padding-right": "28px",
+      },
+      poster: { "margin-top": "26px" },
+      about: {
+        "margin-top": "22px",
+        display: "flex",
+        "flex-direction": "column",
+      },
+      desc: { "margin-top": "7px" },
+      footer: { "margin-top": "105px" },
+    },
+  );
+  try {
+    const result = compileRenderedDomToForma(root, { baseDocument: base });
+    const doc = transact(base, result.transaction);
+    const boxes = layoutBounds(doc);
+    const get = (name: string) => doc.nodes.find((n) => n.name === name)!;
+    const board = boxes.get(result.createdRootIds[0])!;
+    for (const [name, top] of [
+      ["海报", 89],
+      ["简介", 550],
+      ["返回清单", 760],
+    ] as const)
+      assert.equal(boxes.get(get(name).id)!.y - board.y, top, name);
+    assert.equal(get("简介").style.layout, "column");
+    assert.equal(get("简介").style.gap, 7);
+    assert.equal(get("海报").style.constraintX, "stretch");
+  } finally {
+    window.close();
+  }
+});
+
 test("infers block flow from measured siblings, keeps overlaps free and preserves a fill item's measured size", () => {
   const { window, root } = layoutFixture(
     `<main id="root"><section id="stack" aria-label="Stack"><p id="one">First</p><p id="two">Second</p></section><section id="overlap" aria-label="Overlap"><i id="a">A</i><i id="b">B</i></section><div id="row" aria-label="Row"><div id="grow">Grows</div><div id="fixed">Fixed</div></div><div id="repeat" aria-label="Repeated grid"></div></main>`,

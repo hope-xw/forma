@@ -79,6 +79,7 @@ export type Tool =
   | "comment";
 export interface CanvasApi {
   fit(ids?: string[]): void;
+  followDrawing(): (ids: string[]) => boolean;
   zoom(factor: number): void;
   zoom100(): void;
   center(): Point;

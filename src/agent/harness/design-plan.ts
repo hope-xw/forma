@@ -1,5 +1,6 @@
 import type { DesignDocument, DesignNode } from "../../domain/document";
 import { nodeInteractions } from "../../domain/prototype";
+import { confirmationReminder } from "../qa/confirmation-fields";
 import type { AdapterMessage } from "../adapters";
 import type { DesignPlanScreen, DesignTaskPlan } from "./types";
 
@@ -249,8 +250,12 @@ export class DesignPlanManager {
       screens,
       this.current?.flows ?? [],
     );
-    const allowStop = screensFinished && !missingFlows.length;
+    const conflict =
+      screensFinished &&
+      confirmationReminder(doc, this.current, createdRootIds);
+    const allowStop = screensFinished && !missingFlows.length && !conflict;
     const tasks = [
+      conflict,
       missingFlows.length &&
         "缺少计划连接，请调用 wire_prototype：" +
           missingFlows
@@ -278,8 +283,10 @@ export class DesignPlanManager {
       emptyArtboardIds,
       reminderMessage: allowStop
         ? undefined
-        : tasks.join("。") +
-          "。请立即继续建屏、补齐区块、完成质检并连接原型，再总结。",
+        : conflict && !missingFlows.length
+          ? conflict + "。仅修正这处冲突，保留已有画板与连接。"
+          : tasks.join("。") +
+            "。请立即继续建屏、补齐区块、完成质检并连接原型，再总结。",
     };
   }
 }

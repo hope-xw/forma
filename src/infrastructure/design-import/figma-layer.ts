@@ -120,6 +120,22 @@ function pathCommands(bytes: unknown) {
   decodedPaths.set(bytes, path);
   return path;
 }
+// A vector can have a fill paint but only an empty fill command buffer.
+// Its stroke outline is then the entire visible glyph, including in dark mode.
+export function emptyVectorFill(raw: Fields, ctx: LayerContext) {
+  if (raw.type !== "VECTOR" || !rows(raw.strokeGeometry).length) return false;
+  const fills = rows(raw.fillGeometry);
+  return (
+    fills.length > 0 &&
+    fills.every((g) => {
+      const bytes = ctx.blobs[num(g.commandsBlob, -1)]?.bytes;
+      return bytes instanceof Uint8Array && bytes.length === 0;
+    }) &&
+    rows(raw.strokePaints)
+      .filter((p) => p.visible !== false)
+      .at(-1)?.type === "SOLID"
+  );
+}
 export function makeLayer(
   raw: Fields,
   id: string,
@@ -703,8 +719,13 @@ export function makeLayer(
           });
       }
     }
-    if (!paths.length && rows(raw.strokeGeometry).length)
+    if (!paths.length && rows(raw.strokeGeometry).length) {
+      if (stroke && emptyVectorFill(raw, ctx)) {
+        s.color = hex(stroke.color);
+        s.colorOpacity = alpha(stroke);
+      }
       warn("描边保留为可编辑轮廓路径");
+    }
     if (!paths.length)
       for (const g of rows(raw.strokeGeometry)) {
         const path = pathCommands(ctx.blobs[num(g.commandsBlob, -1)]?.bytes);

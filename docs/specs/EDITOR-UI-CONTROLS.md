@@ -15,12 +15,14 @@
 
 ## 设计助手的引擎、联网参考与多页计划
 
-最近更新于 2026-12-02。已实施并通过工作区集成验收。[面板](../../src/editor/AgentPanel.tsx) · [会话](../../src/editor/agent/useAgentSession.ts) · [模型设置](../../src/editor/ModelConfigModal.tsx) · [实测记录](../evidence/2026-12-02/agent-wave2-integration/REPORT.md)
+最近更新于 2026-12-12。已实施并通过工作区集成验收。[面板](../../src/editor/AgentPanel.tsx) · [会话](../../src/editor/agent/useAgentSession.ts) · [模型设置](../../src/editor/ModelConfigModal.tsx) · [实测记录](../evidence/2026-12-02/agent-wave2-integration/REPORT.md)
 
 | 入口 | 状态与操作 | 验收方法 |
 | --- | --- | --- |
 | 助手输入栏「内置引擎」 | 默认使用内置模型。打开选择器才检查四种 CLI 的安装状态，未安装项禁用。选择已安装项后可直接发送文本需求。引擎和 CLI 分别存入 `forma.agent.engineMode` 和 `forma.agent.managedCli`，默认值为 `builtin` 和 `codex`。 | 在无 Forma 模型配置的空白文件打开助手，确认 Agent 请求数为 0。展开引擎列表后出现一次 `GET /api/agent/cli/status`。选择本机 CLI、绘制两个画板，用一次 `⌘Z` 撤回本轮。 |
 | 输入栏「多 Agent 并行绘制」 | 已选内置或托管 Codex CLI 时显示，悬停说明上限和用量。按钮在忙碌和三方案期间禁用。引擎菜单的「多 Agent」和「并行上限」分别对应 `forma.agent.parallelPages` 与 `forma.agent.parallelPageLimit`。画布快捷栏同步。见[分派条件](AGENT-DESIGN-DELIVERY.md)。 |
+| 侧栏「停止起稿」与「停止生成」 | 计划中的单路停止按钮为 24 × 24 CSS px，使用全局悬停提示。视口高度 ≤ 760 CSS px 且正在生成时收起禁用输入框和配置区，保留当前模型、进度和整轮停止。结束后恢复输入。 | 在 1200 × 460、520、600、720 的窗口检查整轮按钮命中，按任务定位后停一路，确认其他页继续、补位不抢回画布。[短窗口证据](../evidence/2026-12-12/observed-workflows/SUMMARY.md) |
+| 布局的换行间距 | 右侧布局面板可为 `rowGap` 单独绑定数值变量，水平间距与换行间距使用相同变量时也保留两条绑定。 | 从 Figma 的 Cards 同时改动 Space/1600，重开和预览核对两个方向。 |
 | 本机 Codex 提案切换 | 无待采纳提案时可按「切换到多 Agent 直绘」。切换到托管 Codex CLI 并启用分工，需按发送才执行。原模式仍可单独选择。 |
 | 原型 → 组件状态 | 支持的导入交互可选择「组件状态触发方式」与「目标组件状态」，支持悬停、点击、停用和撤销，详见[导入规格](DESIGN-FILE-IMPORT.md)。 |
 | 输入栏「联网参考」 | `forma.agent.webSearchEnabled` 默认为 `false`。在「联网与本机代理」中允许搜索并保存活动供应商后，开启本轮开关即可使用 Harness 的 `web_search` 与 `fetch_reference`。生成中禁用两个输入栏开关。 | 检查总开关和本轮开关的四种组合。关闭任一开关时，内置模型的工具列表不含这两项。打开设置的连接、已保存连接或图像生成页时，CLI / 搜索探测数为 0。 |
@@ -57,6 +59,14 @@
 | 左侧图层面板 | 常驻搜索框内嵌类型筛选图标按钮（`aria-label="筛选图层类型"`）；闲置画布隐藏「全部 / 画板 / 文本 / 组件 / 矢量」五枚胶囊，仅在点击筛选图标、激活筛选或输入关键词时展开。 |
 | 右侧任意图层 AI 入口 | 选中**任意图层或多选**时，右栏对象标题行（`.object-heading`）固定展示紫色轻胶囊按钮 `✦ AI`（`aria-label="用 AI 生成或编辑选中图层"`、`data-tip-kbd="⌘↵"`）；空选区时在 `.inspector-tabs` 右侧展示 `✦ AI`（`aria-label="用 AI 对话生成新画板"`）。点击立即唤起并聚焦画布悬浮对话条 [CanvasAgentBar.tsx](../../src/editor/CanvasAgentBar.tsx)，自动锁定当前选区并按图层类型（空白画板 / 已有内容画板 / 文本 / 按钮与形状 / 多选 / 画布）切换推荐提示词。 |
 | 右侧属性面板单屏降噪 | ①「布局」将自动布局流向置顶于 W/H 之上，纯自由根画板隐藏无意义的 `Fixed/Hug/Fill` 下拉行，「裁剪内容」与「跟随视口宽度」并排同行，「尺寸范围」与「容器断点」合并为单行静音折叠条；②「外观」将「混合模式」收进标题行幽灵下拉（`.header-ghost-select`）；③「填充」将「填充类型」、样式库四点图标 `⊞`（[TokenBinding.tsx](../../src/editor/TokenBinding.tsx) `placement="header"`）与「选择图像」触发图标收进标题行，无图时隐藏独立「图像填充」区块；④「描边」「布局参考网格」空态收拢为单行 `Title +` 并按 Figma 顺序将「布局参考网格」置于「效果」之下；⑤ 移除右栏底部与顶栏重复的「设计规范校验」按钮，将「导出」的预览与批量导出收为标题行图标。 |
+
+## 0.29.0 原型预览
+
+[PreviewDialog](../../src/editor/PreviewDialog.tsx) · [样式](../../src/editor/ui3-theme.css) · [固定原稿与复测](../evidence/2026-12-12/observed-workflows/SUMMARY.md)
+
+- 「适应屏幕」在可用空间内缩放。舞台左右各留 24 CSS px，上下各留 12 CSS px，计算时扣除设备框、相机、底部指示条或浏览器工具栏。地址文字过长时省略。100% 仍以设计尺寸显示，内容超出可滚动。「适应宽度」保留纵向滚动。
+- 舞台下沿的操作摘要常驻单行 24 CSS px，`aria-live="polite"`。有内容才显示背景，重置时清空。同尺寸原型首次点击、返回和重置不得改变画面位置或缩放。不同尺寸画板按各自内容计算。
+- 验收用 390 × 844 的清单和详情。1200 × 600 与 1440 × 900 适应屏幕，1440 × 1170 实际尺寸。比较根图层位置和宽高，误差上限 0.1 CSS px。1200 × 600 依次选 iPhone 16、iPad Pro、浏览器窗口与无边框，适应屏幕时检查舞台不产生横向或纵向滚动。
 
 ## 0.6.4 位图与原型输入
 

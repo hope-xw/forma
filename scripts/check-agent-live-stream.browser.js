@@ -282,6 +282,15 @@ async (page, { scenarios } = {}) => {
       ([key, goal]) => window.frameSamples[key].at(-1)?.value === goal,
       [name, goal],
     );
+    if (!text) {
+      // Keep sampling after the handoff to the layer's own style as well.
+      await page.evaluate(
+        () =>
+          new Promise((done) =>
+            requestAnimationFrame(() => requestAnimationFrame(done)),
+          ),
+      );
+    }
     const { rows, replacedHeader } = await page.evaluate(
       (key) => ({
         rows: window.frameSamples[key],
@@ -290,6 +299,7 @@ async (page, { scenarios } = {}) => {
       name,
     );
     const values = rows.map((row) => row.value);
+    assert.equal(values.at(-1), goal, name + " lost its final frame");
     assert.ok(
       values.filter((value) => value > 0 && value < goal).length >= 2,
       name + " expected distinct intermediate frames: " + values,
