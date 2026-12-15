@@ -1,0 +1,143 @@
+{
+  "browser": "158.0.8127.108",
+  "log": [
+    [
+      "已载入 1 个源码文件"
+    ],
+    [
+      "Journey.forma",
+      3201,
+      "c0b331893ba002fafc8dc7018fbde57e0c3ebc734924c0a1769bfaffdeb43069"
+    ],
+    [
+      "react-04dc07aea8ff38f9",
+      1,
+      {
+        "framework": "react",
+        "sourcePath": "Badge.tsx",
+        "importPath": "@mint/ui/Badge",
+        "exportName": "Badge",
+        "propsMap": {
+          "label": {
+            "propName": "label",
+            "kind": "text",
+            "defaultValue": "初版"
+          },
+          "variant": {
+            "propName": "variant",
+            "kind": "variant",
+            "values": [
+              "default",
+              "brand",
+              "success"
+            ],
+            "defaultValue": "brand"
+          },
+          "disabled": {
+            "propName": "disabled",
+            "kind": "boolean",
+            "defaultValue": false
+          }
+        },
+        "variantBindings": {
+          "variant-0888fef891e7ec9f": {
+            "label": "初版",
+            "variant": "brand",
+            "disabled": false
+          },
+          "variant-83b13a02e5c315df": {
+            "label": "初版",
+            "variant": "default",
+            "disabled": false
+          },
+          "variant-a61486a0ce356aed": {
+            "label": "初版",
+            "variant": "success",
+            "disabled": false
+          }
+        },
+        "snippetTemplate": "import { Badge } from \"@mint/ui/Badge\";\n\n<Badge label={label} variant={variant} disabled={disabled} />",
+        "syncedAt": "2026-12-14T13:08:10.463Z",
+        "sourceHash": "ff9e3f3b778f4ac3"
+      }
+    ],
+    [
+      "已载入 1 个源码文件"
+    ],
+    [
+      "Journey.forma",
+      3200,
+      "981bb090164c61ebb59a7bf01a5bdb1323b9e8172bee9062edf545c009ba9d8e"
+    ],
+    [
+      "react-04dc07aea8ff38f9",
+      2,
+      {
+        "framework": "react",
+        "sourcePath": "Badge.tsx",
+        "importPath": "@mint/ui/Badge",
+        "exportName": "Badge",
+        "propsMap": {
+          "label": {
+            "propName": "label",
+            "kind": "text",
+            "defaultValue": "新版"
+          },
+          "variant": {
+            "propName": "variant",
+            "kind": "variant",
+            "values": [
+              "default",
+              "brand",
+              "success"
+            ],
+            "defaultValue": "brand"
+          },
+          "disabled": {
+            "propName": "disabled",
+            "kind": "boolean",
+            "defaultValue": false
+          }
+        },
+        "variantBindings": {
+          "variant-0888fef891e7ec9f": {
+            "label": "新版",
+            "variant": "brand",
+            "disabled": false
+          },
+          "variant-83b13a02e5c315df": {
+            "label": "新版",
+            "variant": "default",
+            "disabled": false
+          },
+          "variant-a61486a0ce356aed": {
+            "label": "新版",
+            "variant": "success",
+            "disabled": false
+          }
+        },
+        "snippetTemplate": "import { Badge } from \"@mint/ui/Badge\";\n\n<Badge label={label} variant={variant} disabled={disabled} />",
+        "syncedAt": "2026-12-14T13:08:11.239Z",
+        "sourceHash": "48167be495be365b"
+      }
+    ],
+    [
+      "import { Badge } from \"@mint/ui/Badge\";"
+    ],
+    [
+      "import { Badge } from \"@mint/ui/Badge\";\n\n<Badge label={label} variant={variant} disabled={disabled} />"
+    ],
+    [
+      {
+        "state": "通过",
+        "proof": "scripts/check-follow-delivery.mjs 07.07-R04",
+        "result": "从浏览器扫描 Badge.tsx，以 @mint/ui 为包前缀安装再增量同步。原库 ID 不变，修订递增 1。已核对 Props、开发栏复制的导入语句与调用示例。"
+      }
+    ]
+  ],
+  "result": {
+    "state": "通过",
+    "proof": "scripts/check-follow-delivery.mjs 07.07-R04",
+    "result": "从浏览器扫描 Badge.tsx，以 @mint/ui 为包前缀安装再增量同步。原库 ID 不变，修订递增 1。已核对 Props、开发栏复制的导入语句与调用示例。"
+  }
+}

@@ -1,0 +1,288 @@
+{
+  "environment": {
+    "device": "iPhone 17 Simulator",
+    "iOS": "26.2 (23C54)",
+    "Xcode": "27.2 (27B52)",
+    "sdk": "iPhoneSimulator27.2",
+    "automation": "XCUITest",
+    "physical": false,
+    "devicePoints": [
+      402,
+      874
+    ],
+    "viewportCssAndDpr": [
+      402,
+      714,
+      3
+    ],
+    "htmlFont": "16px",
+    "userAgent": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.2 Mobile/15E148 Safari/604.1"
+  },
+  "events": 118,
+  "cases": {
+    "aura": {
+      "touchStarts": [
+        "mkt-mob-d-0",
+        "mkt-mob-cta-t",
+        "ws-brand-title",
+        "mkt-mob-v-1"
+      ],
+      "clicks": [
+        "mkt-mob-cta-t",
+        "ws-brand-title"
+      ],
+      "screenScrollFocus": [
+        [
+          "mkt-mobile",
+          0,
+          "BODY"
+        ],
+        [
+          "mkt-mobile",
+          100,
+          "BODY"
+        ],
+        [
+          "ws-desktop",
+          0,
+          "ws-desktop"
+        ],
+        [
+          "mkt-mobile",
+          100,
+          "mkt-mob-cta"
+        ],
+        [
+          "mkt-mobile",
+          30,
+          "mkt-mob-cta"
+        ]
+      ]
+    },
+    "dark": {
+      "touchStarts": [
+        "Open",
+        "Back",
+        "Home"
+      ],
+      "clicks": [
+        "Open",
+        "Back",
+        "Home"
+      ],
+      "paid": {
+        "lines": 1,
+        "color": "color(srgb 0.486275 0.360784 1)",
+        "bg": "color(srgb 0.043137 0.05098 0.078431)",
+        "size": "14px",
+        "order": true
+      },
+      "screens": [
+        [
+          "Orders",
+          "BODY"
+        ],
+        [
+          "Detail",
+          "Detail"
+        ],
+        [
+          "Orders",
+          "Open"
+        ],
+        [
+          "Detail",
+          "BODY"
+        ],
+        [
+          "Orders",
+          "Orders"
+        ]
+      ]
+    },
+    "form": {
+      "touchStarts": [
+        "Name",
+        "Card",
+        "Submit",
+        "Name",
+        "Card"
+      ],
+      "clicks": [
+        "Name",
+        "Card",
+        "Submit",
+        "Name",
+        "Card"
+      ],
+      "visualViewport": [
+        [
+          "BODY",
+          [
+            402,
+            714,
+            0,
+            1
+          ]
+        ],
+        [
+          "Name",
+          [
+            402,
+            377,
+            0,
+            1
+          ]
+        ],
+        [
+          "Name",
+          [
+            402,
+            377,
+            0,
+            1
+          ]
+        ],
+        [
+          "BODY",
+          [
+            402,
+            377,
+            0,
+            1
+          ]
+        ],
+        [
+          "BODY",
+          [
+            402,
+            714,
+            0,
+            1
+          ]
+        ],
+        [
+          "BODY",
+          [
+            402,
+            714,
+            0,
+            1
+          ]
+        ],
+        [
+          "BODY",
+          [
+            402,
+            714,
+            0,
+            1
+          ]
+        ],
+        [
+          "Name",
+          [
+            402,
+            377,
+            0,
+            1
+          ]
+        ],
+        [
+          "BODY",
+          [
+            402,
+            377,
+            0,
+            1
+          ]
+        ],
+        [
+          "BODY",
+          [
+            402,
+            714,
+            0,
+            1
+          ]
+        ]
+      ],
+      "postCount": 1,
+      "message": "已收到反馈"
+    },
+    "light": {
+      "touchStarts": [
+        "Open",
+        "Back",
+        "Home"
+      ],
+      "clicks": [
+        "Open",
+        "Back",
+        "Home"
+      ],
+      "paid": {
+        "lines": 1,
+        "color": "color(srgb 0.388235 0.266667 0.960784)",
+        "bg": "color(srgb 0.968627 0.972549 0.988235)",
+        "size": "14px",
+        "order": true
+      },
+      "screens": [
+        [
+          "Orders",
+          "BODY"
+        ],
+        [
+          "Detail",
+          "Detail"
+        ],
+        [
+          "Orders",
+          "Open"
+        ],
+        [
+          "Detail",
+          "BODY"
+        ],
+        [
+          "Orders",
+          "Orders"
+        ]
+      ]
+    },
+    "original": {
+      "touchStarts": [
+        "mkt-mob-d-0",
+        "mkt-mob-cta-t",
+        "ws-brand-title"
+      ],
+      "clicks": [
+        "mkt-mob-cta-t",
+        "ws-brand-title"
+      ],
+      "screenScrollFocus": [
+        [
+          "mkt-mobile",
+          0,
+          "BODY"
+        ],
+        [
+          "mkt-mobile",
+          100,
+          "BODY"
+        ],
+        [
+          "ws-desktop",
+          0,
+          "ws-desktop"
+        ],
+        [
+          "mkt-desktop",
+          0,
+          "mkt-desktop"
+        ]
+      ]
+    }
+  }
+}

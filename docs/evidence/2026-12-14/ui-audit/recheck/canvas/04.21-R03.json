@@ -1,0 +1,41 @@
+{
+  "browser": "158.0.8127.108",
+  "viewport": {
+    "width": 1460,
+    "height": 960
+  },
+  "entry": "http://127.0.0.1:5202/?editor=1",
+  "ids": "04.21-R03",
+  "notes": [
+    {
+      "label": "jpeg",
+      "value": {
+        "file": "B@2x.jpeg",
+        "dimensions": [
+          160,
+          128,
+          "image/jpeg"
+        ],
+        "header": "ffd8ffe000104a4649460001"
+      }
+    },
+    {
+      "label": "webp",
+      "value": {
+        "file": "B@2x.webp",
+        "dimensions": [
+          160,
+          128,
+          "image/webp"
+        ],
+        "header": "524946464a02000057454250"
+      }
+    }
+  ],
+  "errors": [],
+  "check": {
+    "state": "通过",
+    "result": "80×64 图层以 2× 分别导出 JPEG、WebP，文件后缀和签名相符，解码 160×128。第 16 组禁加，删后恢复。",
+    "proof": "scripts/check-follow-canvas.mjs 04.21-R03，04.21-R03.json"
+  }
+}

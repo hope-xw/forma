@@ -1,0 +1,35 @@
+{
+  "name": "textstyle",
+  "browser": "158.0.8127.108",
+  "steps": {
+    "applied": [
+      "20px",
+      {
+        "text": "cc05afbf-9b89-466f-9e24-90bcd392a7b7"
+      },
+      null
+    ],
+    "update": [
+      "26px",
+      {
+        "text": "cc05afbf-9b89-466f-9e24-90bcd392a7b7"
+      },
+      null
+    ],
+    "override": [
+      "31px",
+      {
+        "text": "cc05afbf-9b89-466f-9e24-90bcd392a7b7"
+      },
+      [
+        "fontSize"
+      ]
+    ],
+    "detach": [
+      "31px",
+      {},
+      []
+    ]
+  },
+  "completed": true
+}

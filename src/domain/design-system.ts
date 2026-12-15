@@ -22,7 +22,7 @@ import {
 export function styleForSlot(
   source: ReusableStyle,
   slot: string,
-): ReusableStyle {
+): ReusableStyle & { properties: Partial<NodeStyle> } {
   if (slot !== "stroke" || source.kind !== "paint") return source;
   return {
     ...source,

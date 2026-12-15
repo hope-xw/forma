@@ -2227,3 +2227,39 @@
     }
   }
 }
+
+.header-actions .flow-indicator {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 30px;
+  height: 30px;
+  gap: 5px;
+  border: 0;
+  padding: 0 7px;
+  border-radius: 6px;
+  background: transparent;
+  color: inherit;
+  font-size: 12px;
+}
+.header-actions .flow-indicator:hover,
+.header-actions .flow-indicator:has(b) {
+  color: #423dbb;
+  background: #efefff;
+}
+.flow-indicator span {
+  max-width: 75px;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+@media (max-width: 1250px) {
+  .flow-indicator span {
+    display: none;
+  }
+}
+@media (max-width: 1050px) {
+  .flow-indicator b {
+    display: none;
+  }
+}

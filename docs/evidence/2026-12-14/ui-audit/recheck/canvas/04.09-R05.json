@@ -1,0 +1,101 @@
+{
+  "browser": "158.0.8127.108",
+  "viewport": {
+    "width": 1460,
+    "height": 960
+  },
+  "entry": "http://127.0.0.1:5202/?editor=1",
+  "ids": "04.09-R05",
+  "notes": [
+    {
+      "label": "contrast",
+      "value": {
+        "rgb": 0,
+        "opacity": 50,
+        "bg": 255,
+        "expected": [
+          "3.95:1",
+          "AA ✕",
+          "AAA ✕"
+        ],
+        "actual": "Aa\n3.95:1\nAA ✕\nAAA ✕"
+      }
+    },
+    {
+      "label": "contrast",
+      "value": {
+        "rgb": 0,
+        "opacity": 50,
+        "bg": 30,
+        "expected": [
+          "1.15:1",
+          "AA ✕",
+          "AAA ✕"
+        ],
+        "actual": "Aa\n1.15:1\nAA ✕\nAAA ✕"
+      }
+    },
+    {
+      "label": "contrast",
+      "value": {
+        "rgb": 118,
+        "opacity": 100,
+        "bg": 255,
+        "expected": [
+          "4.54:1",
+          "AA ✓",
+          "AAA ✕"
+        ],
+        "actual": "Aa\n4.54:1\nAA ✓\nAAA ✕"
+      }
+    },
+    {
+      "label": "contrast",
+      "value": {
+        "rgb": 119,
+        "opacity": 100,
+        "bg": 255,
+        "expected": [
+          "4.48:1",
+          "AA ✕",
+          "AAA ✕"
+        ],
+        "actual": "Aa\n4.48:1\nAA ✕\nAAA ✕"
+      }
+    },
+    {
+      "label": "contrast",
+      "value": {
+        "rgb": 89,
+        "opacity": 100,
+        "bg": 255,
+        "expected": [
+          "7.00:1",
+          "AA ✓",
+          "AAA ✓"
+        ],
+        "actual": "Aa\n7.00:1\nAA ✓\nAAA ✓"
+      }
+    },
+    {
+      "label": "contrast",
+      "value": {
+        "rgb": 90,
+        "opacity": 100,
+        "bg": 255,
+        "expected": [
+          "6.90:1",
+          "AA ✓",
+          "AAA ✕"
+        ],
+        "actual": "Aa\n6.90:1\nAA ✓\nAAA ✕"
+      }
+    }
+  ],
+  "errors": [],
+  "check": {
+    "state": "通过",
+    "result": "黑色 50% 对白和深灰，实测与手算相符。118/119 灰跨 AA，89/90 灰跨 AAA，均按阈值切换。",
+    "proof": "scripts/check-follow-canvas.mjs 04.09-R05，04.09-R05.json"
+  }
+}

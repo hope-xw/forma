@@ -1,0 +1,80 @@
+{
+  "browser": "159.0.8154.59",
+  "scope": "0.29.1 本机生产预览。合成需求，模型列表由回环地址提供，所有聊天请求在浏览器内截停。",
+  "states": [
+    {
+      "key": "新文件",
+      "pressed": "false",
+      "hint": "允许本轮对话检索网页参考"
+    },
+    {
+      "key": "仅设置供应商",
+      "pressed": "false",
+      "hint": "允许本轮对话检索网页参考"
+    },
+    {
+      "key": "手动开一次",
+      "pressed": "true",
+      "hint": "允许本轮对话检索网页参考"
+    },
+    {
+      "key": "停止第1轮",
+      "pressed": "true",
+      "hint": "允许本轮对话检索网页参考"
+    },
+    {
+      "key": "停止第2轮",
+      "pressed": "true",
+      "hint": "允许本轮对话检索网页参考"
+    },
+    {
+      "key": "停止第3轮",
+      "pressed": "false",
+      "hint": "允许本轮对话检索网页参考"
+    },
+    {
+      "key": "停止第4轮",
+      "pressed": "false",
+      "hint": "允许本轮对话检索网页参考"
+    },
+    {
+      "key": "刷新",
+      "pressed": "true",
+      "hint": "允许本轮对话检索网页参考"
+    },
+    {
+      "key": "再次从工作台新建",
+      "pressed": "true",
+      "hint": "允许本轮对话检索网页参考"
+    },
+    {
+      "key": "点击切换",
+      "pressed": "false",
+      "hint": "允许本轮对话检索网页参考"
+    },
+    {
+      "key": "再次刷新",
+      "pressed": "false",
+      "hint": "允许本轮对话检索网页参考"
+    }
+  ],
+  "chat": [
+    {
+      "enabled": "true",
+      "route": "auto"
+    },
+    {
+      "enabled": "true",
+      "route": null
+    },
+    {
+      "enabled": "false",
+      "route": "fast"
+    },
+    {
+      "enabled": "false",
+      "route": "flagship"
+    }
+  ],
+  "external": 0
+}

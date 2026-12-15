@@ -43,6 +43,8 @@ async (page) => {
   await checkInput(field("重命名文件"), "复核原稿");
   await button("复制 复核原稿").click();
   await button("删除 复核原稿 副本").click();
+  await button("移至最近删除").click();
+  await button("删除 复核原稿 副本").waitFor({ state: "detached" });
   await button("关闭本机文件").click();
   assert.equal(await field("文件名").inputValue(), "复核原稿");
   await back();
@@ -68,6 +70,7 @@ async (page) => {
   await saved();
   await button("打开本机工作空间文件列表").click();
   await button("删除 独立副本").click();
+  await button("移至最近删除").click();
   await page.waitForFunction(
     () =>
       document.querySelector('input[aria-label="文件名"]')?.value ===

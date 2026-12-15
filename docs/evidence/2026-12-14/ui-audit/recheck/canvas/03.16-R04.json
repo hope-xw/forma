@@ -1,0 +1,62 @@
+{
+  "browser": "158.0.8127.108",
+  "viewport": {
+    "width": 1460,
+    "height": 960
+  },
+  "entry": "http://127.0.0.1:5202/?editor=1",
+  "ids": "03.16-R04",
+  "notes": [
+    {
+      "label": "move",
+      "value": [
+        100,
+        45,
+        80,
+        64
+      ]
+    },
+    {
+      "label": "move",
+      "value": [
+        98,
+        45,
+        80,
+        64
+      ]
+    },
+    {
+      "label": "move",
+      "value": [
+        100,
+        45,
+        80,
+        64
+      ]
+    },
+    {
+      "label": "e",
+      "value": [
+        30,
+        45,
+        94,
+        64
+      ]
+    },
+    {
+      "label": "se",
+      "value": [
+        30,
+        45,
+        97,
+        80
+      ]
+    }
+  ],
+  "errors": [],
+  "check": {
+    "state": "通过",
+    "result": "距邻边差 2 px 时普通拖动吸附至 X100，按 ⌘ 为 98，松开恢复 100。拖右边、右下角后各一次撤销恢复 80×64。",
+    "proof": "scripts/check-follow-canvas.mjs 03.16-R04，03.16-R04.json"
+  }
+}

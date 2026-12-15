@@ -10,6 +10,7 @@ import { HarnessBridgeHub } from "../server/agent-bridge";
 import { AgentConfigStore } from "../server/agent-config-store";
 import { createAgentRequestHandler } from "../server/agent-http";
 import { inferModelCapabilities } from "../src/agent/capabilities";
+import { FormaToolExecutor } from "../src/agent/forma-tools";
 import { runHarnessDesignChat } from "../src/agent/harness";
 import { HarnessCanvasToolExecutor } from "../src/agent/harness/canvas-tools";
 import { runDeterministicArtboardQa } from "../src/agent/qa/deterministic-qa";
@@ -191,6 +192,42 @@ test("create reuses only eligible empty frames and positions new artboards outsi
       )
     ).result.reused,
     true,
+  );
+});
+
+test("server HTML drafts and sections sanitize without replacing the host document", async (t) => {
+  const ctx = context();
+  const draft = new FormaToolExecutor(ctx);
+  const { call, executor } = execute(ctx);
+  const html = '<p onclick="bad()">保留文字</p><script>bad()</script>';
+  // Checking the descriptor only after each call misses temporary replacements.
+  const define = t.mock.method(Object, "defineProperty");
+  const proposal = await draft.executeAsync(
+    "propose_html_design",
+    { ...dimensions, reply: "完成", html },
+    { allowNetworkMedia: false },
+  );
+  const section = await call("append_html_section", {
+    artboardId: "phone",
+    sectionName: "正文",
+    html,
+  });
+  assert.equal(proposal.ok, true, JSON.stringify(proposal));
+  assert.equal(section.ok, true, section.error);
+  for (const output of [
+    draft.latestHtmlDraft,
+    executor.latestLegacyHtmlDraft,
+  ]) {
+    assert.ok(output);
+    assert.match(output.html, /保留文字/);
+    assert.doesNotMatch(output.html, /onclick|<script/i);
+  }
+  assert.equal(
+    define.mock.calls.some(
+      ({ arguments: [target, key] }) =>
+        target === globalThis && key === "document",
+    ),
+    false,
   );
 });
 

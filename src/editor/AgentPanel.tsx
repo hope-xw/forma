@@ -875,7 +875,6 @@ function Composer(view: AgentSession["composer"]) {
         />
 
         {!view.localCodex &&
-          view.webSearchEnabled &&
           view.engineMode === "builtin" &&
           view.searchNote && (
             <div className="harness-search-note" role="status">

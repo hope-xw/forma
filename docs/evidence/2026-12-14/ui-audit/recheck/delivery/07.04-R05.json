@@ -1,0 +1,59 @@
+{
+  "browser": "158.0.8127.108",
+  "log": [
+    [
+      [
+        "32"
+      ]
+    ],
+    [
+      [
+        256,
+        64,
+        "4px 12px 2px 32px"
+      ]
+    ],
+    [
+      "px",
+      "256px × 64px",
+      "盒模型 (Box Model)\n绝对定位\nBORDER\n0\n0\n0\n0\nPADDING\n4\n12\n2\n32\n256 × 64"
+    ],
+    [
+      "rem",
+      "16rem × 4rem",
+      "盒模型 (Box Model)\n绝对定位\nBORDER\n0\n0\n0\n0\nPADDING\n0.25rem\n0.75rem\n0.125rem\n2rem\n16rem × 4rem"
+    ],
+    [
+      "Web",
+      "calc(var(--indent) * 1px)",
+      "calc(var(--indent) * 1px)"
+    ],
+    [
+      "React",
+      "tokens[\"indent-32\"].value",
+      "tokens[\"indent-32\"].value"
+    ],
+    [
+      "iOS",
+      "DesignTokens.indent",
+      "DesignTokens.indent"
+    ],
+    [
+      "Android",
+      "DesignTokens.indent",
+      "DesignTokens.indent"
+    ],
+    [
+      {
+        "state": "通过",
+        "proof": "scripts/check-follow-delivery.mjs 07.04-R05",
+        "result": "悬停相邻层红线为 32，CTA 画布 256×64，盒模型左填充 32px，换为 16×4rem 和 2rem。四平台逐项比对显示与复制文本，React 保留变量 ID。"
+      }
+    ]
+  ],
+  "result": {
+    "state": "通过",
+    "proof": "scripts/check-follow-delivery.mjs 07.04-R05",
+    "result": "悬停相邻层红线为 32，CTA 画布 256×64，盒模型左填充 32px，换为 16×4rem 和 2rem。四平台逐项比对显示与复制文本，React 保留变量 ID。"
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "browser": "158.0.8127.108",
+  "log": [
+    [
+      "https://example.org/",
+      "https://example.org/"
+    ],
+    [
+      "http://127.0.0.1:5203/qa-link",
+      "http://127.0.0.1:5203/qa-link"
+    ],
+    [
+      "ftp://example.org",
+      "http://127.0.0.1:5203/qa-link"
+    ],
+    [
+      "mailto:a@example.org",
+      "http://127.0.0.1:5203/qa-link"
+    ],
+    [
+      "data:text/plain,a",
+      "http://127.0.0.1:5203/qa-link"
+    ],
+    [
+      false,
+      "Detail"
+    ],
+    [
+      true,
+      "Sheet"
+    ],
+    [
+      {
+        "state": "通过",
+        "proof": "scripts/check-follow-delivery.mjs 06.02-R06",
+        "result": "在线进 Detail，浏览器离线进 Sheet。HTTP 与 HTTPS 可设，FTP、mailto 和 data 回退。打开本地测试外链后新页 opener 为 null。"
+      }
+    ]
+  ],
+  "result": {
+    "state": "通过",
+    "proof": "scripts/check-follow-delivery.mjs 06.02-R06",
+    "result": "在线进 Detail，浏览器离线进 Sheet。HTTP 与 HTTPS 可设，FTP、mailto 和 data 回退。打开本地测试外链后新页 opener 为 null。"
+  }
+}

@@ -82,6 +82,10 @@ test("scope eligibility prioritizes explicit invalidation, selection, HTML capac
   assert.equal(findInstalledLibrary({ [lib.id]: lib }, ""), undefined);
   assert.equal(findInstalledLibrary(undefined, lib.id), undefined);
   assert.equal(findInstalledLibrary({}, "constructor"), undefined);
+  assert.equal(findInstalledLibrary({ [lib.id]: lib }, null), undefined);
+  const inherited = Object.create({ [lib.id]: lib });
+  assert.equal(findInstalledLibrary(inherited, lib.id), undefined);
+  assert.equal(findInstalledLibrary({ constructor: lib }, "constructor"), lib);
   const screens = Array.from({ length: 9 }, (_, i) => screen(String(i)));
   const scopeProposal = { ...scope, screens, targetLibraryId: lib.id };
   const card = { scopeProposal };

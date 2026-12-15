@@ -1,0 +1,111 @@
+{
+  "browser": "158.0.8127.108",
+  "log": [
+    [
+      "close",
+      "submitted",
+      null,
+      null,
+      false
+    ],
+    [
+      "newtab",
+      "submitted",
+      null,
+      null,
+      false
+    ],
+    [
+      "revision",
+      "submitted",
+      null,
+      null,
+      false
+    ],
+    [
+      "pin",
+      "submitted",
+      null,
+      null,
+      true
+    ],
+    [
+      "attachment",
+      "submitted",
+      1,
+      null,
+      false
+    ],
+    [
+      "mentions",
+      "submitted",
+      null,
+      1,
+      false
+    ],
+    [
+      "pin",
+      "reopened",
+      [
+        0,
+        false
+      ]
+    ],
+    [
+      "attachment",
+      "reopened",
+      [
+        0,
+        false
+      ]
+    ],
+    [
+      "revision",
+      "reopened",
+      [
+        0,
+        false
+      ]
+    ],
+    [
+      "mentions",
+      "reopened",
+      [
+        0,
+        false
+      ]
+    ],
+    [
+      "newtab",
+      "reopened",
+      [
+        0,
+        false
+      ]
+    ],
+    [
+      "close",
+      "reopened",
+      [
+        0,
+        true
+      ]
+    ],
+    [
+      "close",
+      "绘制一套首页和支付详情，两页流程\n\n请接着刚才的多页计划，继续完成剩余未画完的画板（待画详情），保留画布上已完成的内容不要重画，完成后对每页调用 finish_artboard 质检并连好原型。"
+    ],
+    [
+      {
+        "state": "通过",
+        "proof": "scripts/check-follow-delivery.mjs 08.21-R05",
+        "result": "浏览器本地拦截两页任务。新标签打开、完整关闭后重开、带附件、引用、图钉以及修订变化重载后均 0 自动请求。手动继续的请求明确列出待画详情。"
+      }
+    ]
+  ],
+  "result": {
+    "state": "通过",
+    "proof": "scripts/check-follow-delivery.mjs 08.21-R05",
+    "result": "浏览器本地拦截两页任务。新标签打开、完整关闭后重开、带附件、引用、图钉以及修订变化重载后均 0 自动请求。手动继续的请求明确列出待画详情。"
+  }
+}

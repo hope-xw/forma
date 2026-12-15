@@ -1,0 +1,220 @@
+{
+  "browser": "158.0.8127.108",
+  "log": [
+    [
+      "missing",
+      [
+        "api.openverse.org"
+      ],
+      "placeholder",
+      "placeholder",
+      0,
+      "img-693aab8cc6d1a140dfd4e69d53290768902ea6819bc3bd56e58607490a011d5e",
+      "未找到主题匹配且未使用的图片"
+    ],
+    [
+      "failed",
+      [
+        "api.openverse.org"
+      ],
+      "placeholder",
+      "placeholder",
+      0,
+      "img-693aab8cc6d1a140dfd4e69d53290768902ea6819bc3bd56e58607490a011d5e",
+      "未找到主题匹配且未使用的图片"
+    ],
+    [
+      "weak",
+      [
+        "api.openverse.org"
+      ],
+      "placeholder",
+      "placeholder",
+      0,
+      "img-693aab8cc6d1a140dfd4e69d53290768902ea6819bc3bd56e58607490a011d5e",
+      "未找到主题匹配且未使用的图片"
+    ],
+    [
+      "related",
+      [
+        "api.openverse.org",
+        "images.unsplash.com"
+      ],
+      "stock",
+      "bitmap",
+      1,
+      "img-9cddcfda2d5849a1e1839ff6c12fd2a066cc9fb61176ed4d7101f919bdb4034c",
+      null
+    ],
+    [
+      [
+        [
+          "missing",
+          "unresolved_placeholder"
+        ],
+        [
+          "failed",
+          "unresolved_placeholder"
+        ],
+        [
+          "weak",
+          "unresolved_placeholder"
+        ],
+        [
+          "Home",
+          "underfilled_artboard"
+        ],
+        [
+          "missing",
+          "duplicate_asset"
+        ]
+      ]
+    ],
+    [
+      "Journey.forma",
+      107216,
+      "b7d5285ba82ae1d93d7c85ff6f484491fa2b4cb169b7c7ecc79ede536a28ab88"
+    ],
+    [
+      {
+        "imageDims": [
+          [
+            480,
+            320
+          ],
+          [
+            480,
+            320
+          ],
+          [
+            480,
+            320
+          ],
+          [
+            13,
+            7
+          ]
+        ],
+        "faces": [
+          "loaded"
+        ],
+        "font": "font-487f106da69258cf77a653546ac603cd451c534ab8c8621307013bdd85974bac",
+        "paths": 2
+      }
+    ],
+    [
+      "forma-react-file.zip",
+      255573,
+      "4cea5f6a7eea39684b4b66a8727be3e7c7051f7e0132889acc0ac0bd5e3c6e10"
+    ],
+    [
+      {
+        "imageDims": [
+          [
+            480,
+            320
+          ],
+          [
+            480,
+            320
+          ],
+          [
+            480,
+            320
+          ],
+          [
+            13,
+            7
+          ]
+        ],
+        "faces": [
+          "loaded"
+        ],
+        "font": "font-487f106da69258cf77a653546ac603cd451c534ab8c8621307013bdd85974bac",
+        "paths": 2
+      }
+    ],
+    [
+      "forma-react-file.zip",
+      255581,
+      "a12266fed3dee179b6a4b212df07fb4fb1881ca82a1f2901cda24caa50ef4a76"
+    ],
+    [
+      [
+        "src/assets/img-693aab8cc6d1a140dfd4e69d53290768902ea6819bc3bd56e58607490a011d5e.png",
+        "src/assets/img-9cddcfda2d5849a1e1839ff6c12fd2a066cc9fb61176ed4d7101f919bdb4034c.png",
+        "src/assets/font-487f106da69258cf77a653546ac603cd451c534ab8c8621307013bdd85974bac.ttf"
+      ]
+    ],
+    [
+      "离线安装并构建",
+      22
+    ],
+    [
+      {
+        "imageDims": [
+          [
+            480,
+            320
+          ],
+          [
+            480,
+            320
+          ],
+          [
+            480,
+            320
+          ],
+          [
+            13,
+            7
+          ]
+        ],
+        "faces": [
+          "loaded"
+        ],
+        "font": "font-487f106da69258cf77a653546ac603cd451c534ab8c8621307013bdd85974bac",
+        "paths": 2
+      }
+    ],
+    [
+      {
+        "imageDims": [
+          [
+            480,
+            320
+          ],
+          [
+            480,
+            320
+          ],
+          [
+            480,
+            320
+          ],
+          [
+            13,
+            7
+          ]
+        ],
+        "faces": [
+          "loaded"
+        ],
+        "font": "font-487f106da69258cf77a653546ac603cd451c534ab8c8621307013bdd85974bac",
+        "paths": 2
+      }
+    ],
+    [
+      {
+        "state": "通过",
+        "proof": "scripts/check-follow-delivery.mjs 08.17-R03",
+        "result": "本地受控检索分别返回空、503、仅一词相似，均未下载无关图，生成可见占位并被 L1 逐层标出。相关对照图被正确本地化。断网重开 .forma 并导出，独立工程仅允许本机加载；相机图标、4 个位图层（3 个占位层共用同一张图）与内嵌字体均可用。"
+      }
+    ]
+  ],
+  "result": {
+    "state": "通过",
+    "proof": "scripts/check-follow-delivery.mjs 08.17-R03",
+    "result": "本地受控检索分别返回空、503、仅一词相似，均未下载无关图，生成可见占位并被 L1 逐层标出。相关对照图被正确本地化。断网重开 .forma 并导出，独立工程仅允许本机加载；相机图标、4 个位图层（3 个占位层共用同一张图）与内嵌字体均可用。"
+  }
+}

@@ -610,8 +610,18 @@ function signalProcess(child: ManagedChild, signal: NodeJS.Signals | 0) {
 async function stopProcess(child: ManagedChild) {
   if (!signalProcess(child, "SIGTERM")) return;
   const deadline = performance.now() + 400;
-  while (performance.now() < deadline && signalProcess(child, 0))
+  // On macOS a disappearing group can briefly deny the existence probe.
+  // Retry that probe once. Never mask a failure to send a signal.
+  let retryProbe = process.platform === "darwin";
+  while (performance.now() < deadline) {
+    try {
+      if (!signalProcess(child, 0)) return;
+    } catch (error) {
+      if (!retryProbe || record(error).code !== "EPERM") throw error;
+      retryProbe = false;
+    }
     await delay(20);
+  }
   if (signalProcess(child, 0)) {
     const exited = new Promise<void>((resolve) => {
       if (child.exitCode !== null || child.signalCode !== null) resolve();

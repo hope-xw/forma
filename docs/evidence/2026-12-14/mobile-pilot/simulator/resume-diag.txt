@@ -1,0 +1,17 @@
+getpwuid_r did not find a match for uid 501
+Timestamp               Ty Process[PID:TID]
+2026-12-14 16:24:52.536 E  MobileSafari[97228:22ccfef] [com.apple.WebKit:Process] 0x1130d2ec0 - [PID=99571] WebProcessProxy::didClose: (web process 0 crash)
+2026-12-14 16:24:52.536 E  MobileSafari[97228:22ccfef] [com.apple.WebKit:Process] 0x1130d2ec0 - [PID=99571] WebProcessProxy::processDidTerminateOrFailedToLaunch: reason=Crash
+2026-12-14 16:24:52.537 E  MobileSafari[97228:22ccfef] [com.apple.WebKit:Process] 0x1030c9a18 - [pageProxyID=96, webPageID=97, PID=99571] WebPageProxy::processDidTerminate: (pid 99571), reason=Crash
+2026-12-14 16:24:52.540 E  MobileSafari[97228:22ccfef] [com.apple.WebKit:Loading] 0x1030c9a18 - [pageProxyID=96, webPageID=97, PID=99571] WebPageProxy::dispatchProcessDidTerminate: reason=Crash
+2026-12-14 16:24:52.548 Df launchd_sim[97044:22cfd35] [pid/97228/com.apple.WebKit.WebContent.6370C5F2-6F4D-4791-8BE7-C2BDF7B29BEB [99571]:] exited due to SIGBUS | sent by exc handler[99571], ran for 10258ms
+2026-12-14 16:24:52.548 Df launchd_sim[97044:22cfd35] [pid/97228/com.apple.WebKit.WebContent.6370C5F2-6F4D-4791-8BE7-C2BDF7B29BEB [99571]:] service has crashed 1 times in a row (last was not dirty)
+2026-12-14 16:24:52.548 Df launchd_sim[97044:22cfd35] [pid/97228/com.apple.WebKit.WebContent.6370C5F2-6F4D-4791-8BE7-C2BDF7B29BEB [99571]:] service has crashed into the shared cache area
+2026-12-14 16:24:52.554 E  MobileSafari[97228:22ccfef] [com.apple.mobilesafari:PageLoading] 0x60000304ebe0: WebContent for <private> crashed, crash count: 1
+2026-12-14 16:24:52.554 Df MobileSafari[97228:22cd013] [com.apple.runningboard:process] Firing exit handlers for 99571 with context <RBSProcessExitContext| specific, status:<RBSProcessExitStatus| domain:signal(2) code:SIGBUS(10)>>
+2026-12-14 16:24:52.633 Df MobileSafari[97228:22ccfef] [com.apple.mobilesafari:PageLoading] 0x60000304ebe0: resetting WebContent crash count soon
+2026-12-14 16:24:52.755 Df launchd_sim[97044:22cfd35] [pid/97228/com.apple.WebKit.WebContent.F5A39216-3E5C-41F0-987B-333B69A637F8 [99686]:] exited due to SIGBUS | sent by exc handler[99686], ran for 106ms
+2026-12-14 16:24:52.755 Df launchd_sim[97044:22cfd35] [pid/97228/com.apple.WebKit.WebContent.F5A39216-3E5C-41F0-987B-333B69A637F8 [99686]:] service has crashed 1 times in a row (last was not dirty)
+2026-12-14 16:24:52.755 Df launchd_sim[97044:22cfd35] [pid/97228/com.apple.WebKit.WebContent.F5A39216-3E5C-41F0-987B-333B69A637F8 [99686]:] service has crashed into the shared cache area
+2026-12-14 16:24:52.755 E  MobileSafari[97228:22ccfef] [com.apple.WebKit:Process] 0x1130d2ec0 - [PID=0] WebProcessProxy::processDidTerminateOrFailedToLaunch: reason=Crash
+2026-12-14 16:24:52.757 Df MobileSafari[97228:22d0059] [com.apple.runningboard:process] Firing exit handlers for 99686 with context <RBSProcessExitContext| specific, status:<RBSProcessExitStatus| domain:signal(2) code:SIGBUS(10)>>

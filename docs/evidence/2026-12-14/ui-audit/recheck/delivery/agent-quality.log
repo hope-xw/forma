@@ -1,0 +1,25 @@
+(node:52521) Warning: `--localstorage-file` was provided without a valid path
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ timeline keeps distinct tools, their outcomes and focus targets alongside the thought drawer (5.639458ms)
+✔ streamed writes survive their own revisions, update one tool row, and stop as one persisted undoable turn (90.217542ms)
+✔ completion gate names each empty, active and pending board, including unplanned roots and hidden children (3.658292ms)
+✔ finish_artboard enforces the empty-board baseline even with an injected passing L1 and rechecks after repair (14.1535ms)
+✔ an explicitly disabled critic never captures via a vision-capable routed fallback (2.166667ms)
+✔ partial turns include QA failures, prior-format plans and interruptions without a plan (0.953ms)
+✔ delivery verifies exact interaction direction, source label, visible ancestors, trigger and actual overlay return (0.678ms)
+✔ updating a plan cannot silently rename a deliverable, drop an edge, or reset known QA failure (0.297042ms)
+✔ declared primary frame stays the export start even when detail was built first; other prototype triggers survive rewiring (22.065584ms)
+✔ resuming a failed visual review with the critic disabled keeps the defect open (0.536375ms)
+✔ missing, hidden and empty boards block; hidden subtrees do not participate in the gate (2.384416ms)
+✔ coverage uses clipped content bounds in artboard coordinates and excludes backgrounds and transparent wrappers (0.681458ms)
+✔ fixed height and clipped text detect excess rendered lines, including explicit breaks; clamps and nowrap suppress soft wrapping (1.725917ms)
+✔ clipping checks bottom and right beyond 6px, including absolute content; excludes decorative bleeds and scroll frames (0.447334ms)
+✔ clipping follows auto-layout placements for appended sections with identical stored origins (0.187167ms)
+ℹ tests 15
+ℹ suites 0
+ℹ pass 15
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 731.178833

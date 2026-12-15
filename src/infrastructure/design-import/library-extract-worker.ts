@@ -1,4 +1,5 @@
 import pdfiumUrl from "@embedpdf/pdfium/pdfium.wasm?url";
+import { assetHash } from "../../domain/asset-bytes";
 import { importReportSchema, parseDocument } from "../../domain/document";
 import { extractLibrariesFromDocument } from "../../domain/library-packaging";
 import { openDesignArchive } from "./archive";
@@ -44,10 +45,7 @@ self.onmessage = async ({ data: file }: MessageEvent<File>) => {
     );
     // importSketch already calls parseDocument before returning.
     const doc = sketch ? result.document : parseDocument(result.document);
-    const digest = await crypto.subtle.digest("SHA-256", bytes);
-    const sha256 = Array.from(new Uint8Array(digest), (n) =>
-      n.toString(16).padStart(2, "0"),
-    ).join("");
+    const sha256 = await assetHash(bytes);
     doc.importReport = importReportSchema.parse({
       version: 1,
       filename: file.name,

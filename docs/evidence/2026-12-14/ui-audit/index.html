@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="color-scheme" content="light" />
+    <title>Forma · 界面验收</title>
+    <link rel="stylesheet" href="viewer.css" />
+  </head>
+  <body>
+    <a class="skip" href="#main">跳至主要内容</a>
+    <header>
+      <div class="wrap top">
+        <div class="signature">
+          <a class="brand" href="#catalog">Forma</a><span>界面验收</span>
+        </div>
+        <div class="sources">
+          <a href="../../../initiatives/2026-12-15-forma-product/index.html#review">12.15 复审与方案</a>
+          <a href="../../../specs/ui/README.md">总索引</a
+          ><a href="recheck/README.md">本轮复验</a
+          ><a href="recheck/EXTERNAL.md">待补证据</a
+          ><a href="../../../initiatives/2026-12-14-ui-audit/PLAN.md"
+            >优化方案</a
+          >
+        </div>
+      </div>
+    </header>
+    <main class="wrap" id="main" tabindex="-1">
+      <div class="bar">
+        <nav aria-label="验收视图">
+          <a href="#catalog">功能清单 <span id="n-mod"></span></a>
+          <a href="#issues">问题与方案 <span id="n-issue"></span></a>
+          <a href="#walk">实拍走查 <span id="n-walk"></span></a>
+        </nav>
+        <span class="edition">Web 0.29.1　/　2026.12.14</span>
+      </div>
+      <section id="pane-catalog">
+        <div class="intro">
+          <div>
+            <h1>功能与需求</h1>
+            <p id="overview"></p>
+          </div>
+          <label class="search"
+            ><span class="sr">搜索编号、功能、需求或证据</span>
+            <svg
+              width="18"
+              height="18"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              aria-hidden="true"
+            >
+              <circle cx="10" cy="10" r="7" />
+              <path d="m15 15 6 6" />
+            </svg>
+            <input
+              type="search"
+              placeholder="搜索编号、功能、需求或证据"
+              id="query"
+              autocomplete="off"
+            />
+            <kbd aria-hidden="true">/</kbd>
+          </label>
+        </div>
+        <div id="meter" aria-hidden="true"></div>
+        <div class="scope-tools">
+          <div
+            id="states"
+            class="states"
+            role="group"
+            aria-label="按需求状态筛选"
+          ></div>
+          <label class="cohort"
+            >验收范围<select id="scope">
+              <option value="">全部需求 · 604</option>
+              <option value="all-rechecks">本轮复验 · 238</option>
+              <option value="待验">原待验 · 229</option>
+              <option value="历史">原仅历史 · 9</option>
+            </select></label
+          >
+        </div>
+        <div class="layout">
+          <aside>
+            <div class="section-title" id="category-title">功能分类</div>
+            <div
+              id="groups"
+              role="group"
+              aria-labelledby="category-title"
+            ></div>
+            <label class="mobile-group"
+              >功能分类<select id="group-select"></select
+            ></label>
+            <p class="hint">
+              选择验收范围后可再按当前状态筛选。模块标签始终反映整组需求，观察记录仅覆盖实测样本。
+            </p>
+          </aside>
+          <div class="results">
+            <div class="result-tools">
+              <span id="matches" role="status"></span
+              ><button type="button" id="reset">清除筛选</button
+              ><button type="button" id="expand">展开全部</button>
+            </div>
+            <div id="modules"></div>
+            <noscript
+              >请启用 JavaScript 查看清单，或使用页首的总索引。</noscript
+            >
+          </div>
+        </div>
+      </section>
+      <section hidden id="pane-issues">
+        <div class="intro">
+          <div>
+            <h1>问题与优化方案</h1>
+            <p>按失败后果排序。点击需求编号或实拍查看依据，优化方案待确认。</p>
+          </div>
+        </div>
+        <div
+          id="priority"
+          class="states"
+          role="group"
+          aria-label="筛选优先级"
+        ></div>
+        <div id="issue-list"></div>
+      </section>
+      <section hidden id="pane-walk">
+        <div class="intro">
+          <div>
+            <h1>从续作到交付</h1>
+            <p>按操作顺序查看 Chrome 实拍。点击图片可在新标签页查看原图。</p>
+          </div>
+        </div>
+        <div class="walk-links" aria-label="按步骤跳转" id="steps"></div>
+        <div id="walk-list"></div>
+      </section>
+    </main>
+    <footer class="wrap">
+      <span>Forma Web 0.29.1　·　安装版 0.29.0 离屏　·　macOS arm64</span
+      ><a href="#main">返回顶部 ↑</a>
+    </footer>
+    <script src="catalog/01.js"></script>
+    <script src="catalog/02.js"></script>
+    <script src="catalog/03.js"></script>
+    <script src="catalog/04.js"></script>
+    <script src="catalog/05.js"></script>
+    <script src="catalog/06.js"></script>
+    <script src="catalog/07.js"></script>
+    <script src="catalog/08.js"></script>
+    <script src="catalog/review.js"></script>
+    <script src="viewer.js"></script>
+  </body>
+</html>

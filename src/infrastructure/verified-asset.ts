@@ -1,6 +1,6 @@
 import type { DesignDocument } from "../domain/document";
 import { assetHash, decodeBase64 } from "../domain/asset-bytes";
-import { inspectImageBytes } from "./design-import/image";
+import { inspectImageBytes } from "../domain/image-bytes";
 import { inspectFontBytes } from "./font-import";
 export async function verifyEncodedAsset(id: string, data: string) {
   const bytes = decodeBase64(data);

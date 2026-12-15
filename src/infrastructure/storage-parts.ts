@@ -5,6 +5,9 @@ import {
   splitDocument,
   type DocumentPart,
 } from "./document-parts";
+import { query } from "./indexed-db";
+
+export { query, transactionDone } from "./indexed-db";
 
 export const partStore = "document-parts",
   assetStore = "document-assets";
@@ -21,18 +24,6 @@ export function isPartitioned(
   return (
     !!s && typeof s === "object" && "format" in s && s.format === "parts-v1"
   );
-}
-export function query<T>(req: IDBRequest<T>): Promise<T> {
-  return new Promise((res, rej) => {
-    req.onsuccess = () => res(req.result);
-    req.onerror = () => rej(req.error);
-  });
-}
-export function transactionDone(tx: IDBTransaction): Promise<void> {
-  return new Promise((res, rej) => {
-    tx.oncomplete = () => res();
-    tx.onabort = () => rej(tx.error ?? Error("写入中断"));
-  });
 }
 export function isValidGeneration(value: unknown): value is number {
   return typeof value === "number" && Number.isSafeInteger(value) && value >= 0;

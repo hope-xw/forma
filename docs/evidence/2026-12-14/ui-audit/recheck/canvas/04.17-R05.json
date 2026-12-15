@@ -1,0 +1,74 @@
+{
+  "browser": "158.0.8127.108",
+  "viewport": {
+    "width": 1460,
+    "height": 960
+  },
+  "entry": "http://127.0.0.1:5202/?editor=1",
+  "ids": "04.17-R05",
+  "notes": [
+    {
+      "label": "busy master",
+      "value": "aa3de214-1722-4a06-a5e6-b768b3f93d2e"
+    },
+    {
+      "label": "published",
+      "value": {
+        "loopback": true
+      }
+    },
+    {
+      "label": "protected",
+      "value": "Busy in use"
+    },
+    {
+      "label": "axes",
+      "value": {
+        "before": [
+          [
+            null,
+            {
+              "State": "Normal"
+            }
+          ],
+          [
+            "aa3de214-1722-4a06-a5e6-b768b3f93d2e",
+            {
+              "State": "Busy"
+            }
+          ]
+        ],
+        "after": [
+          [
+            null,
+            {
+              "State": "Normal"
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "label": "locate",
+      "value": {
+        "id": "4227b7f7-d026-4005-9724-39527720353d",
+        "text": "旧实例",
+        "master": "master"
+      }
+    },
+    {
+      "label": "locate",
+      "value": {
+        "id": "510efe2d-8c82-49fb-b53c-a8f2474c8ac5",
+        "text": "新实例",
+        "master": "master"
+      }
+    }
+  ],
+  "errors": [],
+  "check": {
+    "state": "通过",
+    "result": "向一次性本机组件库发布 Normal/Busy。Busy 在用时移出被阻止，旧实例切回 Normal 后可移出。撤销恢复原轴，重做后新旧实例定位同一主件，文案覆盖各自保留。",
+    "proof": "scripts/check-follow-canvas.mjs 04.17-R05，04.17-R05.json"
+  }
+}

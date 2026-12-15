@@ -1,0 +1,37 @@
+{
+  "browser": "158.0.8127.108",
+  "log": [
+    [
+      "上一画面",
+      "Sheet"
+    ],
+    [
+      "下一画面",
+      "Home"
+    ],
+    [
+      "ArrowLeft",
+      "Sheet"
+    ],
+    [
+      "ArrowRight",
+      "Home"
+    ],
+    [
+      "ArrowRight",
+      "Detail"
+    ],
+    [
+      {
+        "state": "通过",
+        "proof": "scripts/check-follow-delivery.mjs 06.03-R06",
+        "result": "上一画面、下一画面和左右键跨首尾循环。Detail 输入框内左右移动并输入 R 得 abRc，仍留在当前屏；失焦按 R 清空当前起点输入。"
+      }
+    ]
+  ],
+  "result": {
+    "state": "通过",
+    "proof": "scripts/check-follow-delivery.mjs 06.03-R06",
+    "result": "上一画面、下一画面和左右键跨首尾循环。Detail 输入框内左右移动并输入 R 得 abRc，仍留在当前屏；失焦按 R 清空当前起点输入。"
+  }
+}

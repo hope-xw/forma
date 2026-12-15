@@ -14,6 +14,25 @@ import { splitDocument, useLargeDocumentFormat } from "./document-parts";
 import { verifyEncodedAsset, checkImageMetadata } from "./verified-asset";
 import { nativeDocumentBlob } from "./native-document";
 import {
+  clearDeletedFile,
+  deletedFiles,
+  prepareDeletion,
+  readDeletedFile,
+  restoredFileName,
+  sameDocument,
+  stageDeletion,
+  trashPrefix,
+} from "./local-trash";
+import {
+  ensureReplacementCurrent,
+  stageReplacementBackup,
+  verifyReplacementAssets,
+  type ReplacementBackup,
+} from "./replacement-backup";
+import {
+  assignFileToProject,
+  getFileProjectSpace,
+  listProjectSpaces,
   removeFileMemoryState,
   clearFileMemoryTombstone,
   FileLifetimeMismatchError,
@@ -148,12 +167,13 @@ async function pruneDocumentParts(
   });
 }
 
+interface SaveOptions {
+  replacedDocument?: boolean;
+  backup?: ReplacementBackup;
+}
 export interface DocumentRepository {
   load(): Promise<DesignDocument | null>;
-  save(
-    document: DesignDocument,
-    options?: { replacedDocument?: boolean },
-  ): Promise<void>;
+  save(document: DesignDocument, options?: SaveOptions): Promise<void>;
   getLifetimeToken?(): string | undefined;
   getDocumentEpoch?(): number | undefined;
   recovery(): Promise<DesignDocument | null>;
@@ -207,6 +227,7 @@ type RetiredLegacyKeys = {
 
 function internalKey(key: IDBValidKey) {
   return (
+    (typeof key === "string" && key.startsWith(trashPrefix)) ||
     key === committedOpsRecordKey ||
     (typeof key === "string" && key.startsWith(commitRecordPrefix)) ||
     key === pendingCleanupRecordKey ||
@@ -1145,7 +1166,7 @@ export class BrowserDocumentRepository implements DocumentRepository {
     return new Blob(pieces, { type: "application/json" });
   }
 
-  save(document: DesignDocument, options?: { replacedDocument?: boolean }) {
+  save(document: DesignDocument, options?: SaveOptions) {
     const pending = this.queue
       .then(() =>
         withCleanupLock(async () => {
@@ -1171,10 +1192,15 @@ export class BrowserDocumentRepository implements DocumentRepository {
   }
   private async write(
     document: DesignDocument,
-    options?: { replacedDocument?: boolean },
+    options?: SaveOptions,
     migratingLegacy = false,
   ): Promise<boolean> {
     return withDocumentIdentityGuard(this.key, async () => {
+      const backup = options?.backup;
+      if (backup) {
+        ensureReplacementCurrent(backup);
+        await verifyReplacementAssets(backup.document);
+      }
       const split = useLargeDocumentFormat(document)
         ? splitDocument(document)
         : undefined;
@@ -1194,6 +1220,7 @@ export class BrowserDocumentRepository implements DocumentRepository {
         if (entry.dimensions) incomingSizes.set(id, entry.dimensions);
       }
       if (split) checkImageMetadata(document, incomingSizes);
+      else if (backup) await verifyReplacementAssets(document);
       const db = await this.database();
       const cleanupReady = await flushFileCleanup(db, this.key).then(
         () => true,
@@ -1218,6 +1245,7 @@ export class BrowserDocumentRepository implements DocumentRepository {
         void done.catch(() => {});
         const store = tx.objectStore(storeName);
         let entry: FileSummary;
+        let backupEntry: FileSummary | undefined;
         let next: number;
         let nextEpoch: number;
         let fenceIntent: FenceIntent | undefined;
@@ -1353,6 +1381,20 @@ export class BrowserDocumentRepository implements DocumentRepository {
             options?.replacedDocument,
           );
           nextEpoch = old ? prevEpoch + Number(isReplacement) : 1;
+          if (backup) {
+            ensureReplacementCurrent(backup);
+            const key = "forma.file." + crypto.randomUUID();
+            const token = crypto.randomUUID();
+            await stageReplacementBackup(
+              tx,
+              store,
+              key,
+              token,
+              backup.document,
+            );
+            backupEntry = summary(key, backup.document, Date.now(), token);
+            await query(tx.objectStore(catalogName).add(backupEntry));
+          }
           if (isReplacement) {
             const intents = await fenceIntents(store);
             fenceIntent = {
@@ -1407,6 +1449,7 @@ export class BrowserDocumentRepository implements DocumentRepository {
           if (isPartitioned(current)) live.add(current.generation);
           if (retainedGeneration !== undefined) live.add(retainedGeneration);
           await pruneDocumentParts(parts, this.key, live);
+          if (backup) ensureReplacementCurrent(backup);
           await done;
         } catch (error) {
           try {
@@ -1423,6 +1466,7 @@ export class BrowserDocumentRepository implements DocumentRepository {
         this.failedLoadBaseline = undefined;
         this.lifetimeToken = entry.lifetimeToken;
         this.knownAssets = incomingAssets;
+        if (backupEntry) upsertCatalog(backupEntry);
         upsertCatalog(entry);
         if (fenceIntent)
           await flushFenceIntent(db, fenceIntent).catch(() => {});
@@ -1562,15 +1606,140 @@ export async function readLocalPreview(key: string) {
   await readFileLifetime(db, key);
   return preview;
 }
-export async function deleteLocalFile(
+interface RecycleRequest {
+  file: FileSummary;
+  projectId: string | null;
+  active?: DesignDocument;
+}
+
+async function snapshotBeforeRemoval(
+  db: IDBDatabase,
+  { file, projectId, active }: RecycleRequest,
+) {
+  const project = await getFileProjectSpace(file.key, {
+    expectedLifetimeToken: file.lifetimeToken,
+    requireBoundLifetime: true,
+    requireDurable: true,
+  });
+  if ((project?.id ?? null) !== projectId)
+    throw new Error("文件所属项目已改变，请刷新列表后重试");
+  const tx = db.transaction([storeName, partStore, assetStore]);
+  const record = await query<FileRecord | undefined>(
+    tx.objectStore(storeName).get(file.key),
+  );
+  if (!record?.current) throw new Error("无法读取文件，请刷新文件列表后重试");
+  const current = await readSnapshot(tx, file.key, record.current);
+  const previous = record.previous
+    ? await readSnapshot(tx, file.key, record.previous)
+    : undefined;
+  return prepareDeletion(current, previous, {
+    name: file.name,
+    generation: record.generation,
+    updatedAt: file.updatedAt,
+    project,
+    active,
+  });
+}
+
+export function recycleLocalFile(request: RecycleRequest) {
+  if (!request.file.lifetimeToken) throw new Error("请刷新文件列表后重试");
+  return removeLocalFile(
+    request.file.key,
+    { expectedLifetimeToken: request.file.lifetimeToken },
+    request,
+  );
+}
+
+export async function listDeletedFiles() {
+  return deletedFiles(
+    (await openDatabase()).transaction(storeName).objectStore(storeName),
+  );
+}
+
+function discardDeletedFile(db: IDBDatabase, id: string) {
+  return clearDeletedFile(
+    db.transaction(storeName, "readwrite").objectStore(storeName),
+    id,
+  );
+}
+
+export function permanentlyDeleteFile(id: string) {
+  return withFileProjectScopeLock(trashPrefix + id, async () =>
+    discardDeletedFile(await openDatabase(), id),
+  );
+}
+
+export function restoreDeletedFile(id: string) {
+  return withFileProjectScopeLock(trashPrefix + id, async () => {
+    const db = await openDatabase();
+    const { info, current, previous } = await readDeletedFile(
+      db.transaction(storeName).objectStore(storeName),
+      id,
+    );
+    const [files, projects] = await Promise.all([
+      recentFiles(),
+      listProjectSpaces(),
+    ]);
+    const project = projects.find((p) => p.id === info.project?.id);
+    const name = restoredFileName(
+      current.name,
+      new Set(files.map((f) => f.name)),
+    );
+    // A new key prevents stale tabs and native save paths from owning the restored file.
+    const key = "forma.file." + crypto.randomUUID();
+    const repo = new BrowserDocumentRepository(key);
+    try {
+      if (previous) await repo.save(previous);
+      const expected = { ...current, name };
+      await repo.save(expected);
+      const restored = await repo.load();
+      if (!restored || !sameDocument(expected, restored))
+        throw new Error("无法核对恢复结果");
+      if (project)
+        await assignFileToProject(key, project.id, {
+          expectedLifetimeToken: repo.getLifetimeToken(),
+          migrateDraftEpisodes: false,
+          requireDurable: true,
+        });
+    } catch (error) {
+      const token = repo.getLifetimeToken();
+      if (token)
+        await deleteLocalFile(key, { expectedLifetimeToken: token }).catch(
+          () => {},
+        );
+      throw error;
+    }
+    // The backup can only be released after both stores acknowledge the restore.
+    const retained = await discardDeletedFile(db, id).then(
+      () => false,
+      () => true,
+    );
+    return { key, name, project, retained };
+  });
+}
+
+// Internal rollbacks still use a hard delete. User-initiated removals always
+// enter through recycleLocalFile and publish the recovery copy atomically.
+export function deleteLocalFile(
   fileKey: string,
   options?: { expectedLifetimeToken?: string },
+): Promise<void> {
+  return removeLocalFile(fileKey, options);
+}
+
+async function removeLocalFile(
+  fileKey: string,
+  options?: { expectedLifetimeToken?: string },
+  recycle?: RecycleRequest,
 ): Promise<void> {
   checkFileKey(fileKey);
   const db = await openDatabase();
   const remove = () =>
     withCleanupLock(() =>
       withFenceOpClaim(deletionFenceClaims(db), "delete", async (opId) => {
+        const copy = recycle
+          ? await snapshotBeforeRemoval(db, recycle)
+          : undefined;
         const fenceOp = await beginWorkspaceScopeFence({ fileKey }, opId).catch(
           () => undefined,
         );
@@ -1592,6 +1761,15 @@ export async function deleteLocalFile(
               tx.objectStore(catalogName).get(fileKey),
             );
             const liveToken = entry?.lifetimeToken ?? old?.lifetimeToken;
+            if (
+              copy &&
+              (old?.generation !== copy.generation ||
+                entry?.updatedAt !== copy.updatedAt ||
+                liveToken !== options?.expectedLifetimeToken)
+            )
+              throw new FileLifetimeMismatchError(
+                "文件已在其他窗口更新，请刷新列表后重试",
+              );
             if (options?.expectedLifetimeToken !== undefined) {
               if (!old && !entry)
                 throw new FileLifetimeMismatchError(
@@ -1604,6 +1782,7 @@ export async function deleteLocalFile(
             }
             const rows = await cleanupIntents(store);
             const priorIntent = rows.find((row) => row.fileKey === fileKey);
+            if (copy) await stageDeletion(store, copy);
             const deletedDocId = await storedDocumentId(
               tx,
               fileKey,
@@ -1662,7 +1841,7 @@ export async function deleteLocalFile(
       committed = true;
     });
   } catch (error) {
-    if (!started) await remove();
+    if (!started && !recycle) await remove();
     else if (!committed) throw error;
   }
 }

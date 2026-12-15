@@ -1,0 +1,26 @@
+{
+  "name": "inherit",
+  "browser": "158.0.8127.108",
+  "steps": {
+    "override": [
+      "rgb(34, 85, 170)",
+      "20px",
+      {
+        "Palette": "a"
+      }
+    ],
+    "density": [
+      "rgb(34, 85, 170)",
+      "30px",
+      {
+        "Palette": "a"
+      }
+    ],
+    "inherited": [
+      "rgb(221, 68, 0)",
+      "30px",
+      {}
+    ]
+  },
+  "completed": true
+}

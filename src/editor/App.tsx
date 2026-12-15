@@ -1,8 +1,16 @@
+import { useFlowComparison } from "./useFlowComparison";
+import { compareProtectedFlow } from "../domain/protected-flow";
+import type { DraftSession } from "./useTabGuard";
 import type { WritebackReview } from "../infrastructure/project-writeback";
 import { sourceNameFonts } from "./SourceName";
 import { readNativeDocument } from "../infrastructure/native-document";
+import { verifyReplacementAssets } from "../infrastructure/replacement-backup";
 import { displayColor, profileLabel } from "../domain/color-profile";
 import { ColorProfileDialog, FileColorContext } from "./ColorProfileDialog";
+import {
+  ReplaceDesignDialog,
+  type ReplacementRequest,
+} from "./ReplaceDesignDialog";
 import {
   loadFonts,
   retainDocumentFonts,
@@ -24,6 +32,7 @@ import { getWorkspaceLibraryRecord } from "../infrastructure/library-catalog-sto
 import { parseLibrary } from "../domain/library-schema";
 import { ModeSelectors } from "./TokenBinding";
 import {
+  GitCompareArrows,
   Variable,
   Cable,
   Check,
@@ -278,6 +287,7 @@ const CodePreviewModal = lazy(() =>
     default: m.CodePreviewModal,
   })),
 );
+const FlowComparisonDialog = lazy(() => import("./FlowComparisonDialog"));
 const ProjectWritebackDialog = lazy(() => import("./ProjectWritebackDialog"));
 const ProjectUpdateModal = lazy(() =>
   import("./CodeAndUpdateModals").then((m) => ({
@@ -344,6 +354,7 @@ export interface AppProps extends EditorFileOptions {
   activeWorkspaceTabId?: string | null;
   initialPreset?: QuickStartPreset;
   initialViews?: Map<string, Viewport>;
+  registerDraft?(session: DraftSession): () => void;
   onTabMetaChange?(meta: {
     title: string;
     dirty: boolean;
@@ -379,6 +390,8 @@ export interface AppProps extends EditorFileOptions {
 type FileChooserOrigin = {
   originSession: number;
   originActivationToken: number;
+  originDocument: DesignDocument;
+  mode: "open" | "replace" | "embedded";
 };
 
 function findTopLevelRootIds(
@@ -964,6 +977,7 @@ export function App(options: AppProps) {
   const [preview, setPreview] = useState<{
     open: boolean;
     startFrameId?: string;
+    check?: boolean;
   }>({ open: false });
   const [releaseNotesOpen, setReleaseNotesOpen] = useState(false);
   const [profileOpen, setProfileOpen] = useState(false);
@@ -971,6 +985,11 @@ export function App(options: AppProps) {
   const { doc, getLifetimeToken, getDocumentEpoch, setError } = editor;
   const currentDocumentEpoch = editor.getCurrentDocumentEpoch();
   const currentFileKey = options.fileKey ?? "forma.document.v1";
+  const comparison = useFlowComparison(
+    editor,
+    currentFileKey,
+    tabActive && !devMode,
+  );
   const editingFailedDocument = editor.protectCache;
   const [fileLifetimeInvalid, setFileLifetimeInvalid] = useState(
     editingFailedDocument,
@@ -1413,12 +1432,14 @@ export function App(options: AppProps) {
   } | null>(null);
   const projectFile = useRef<HTMLInputElement>(null);
   const file = useRef<HTMLInputElement>(null);
-  const openAsFile = useRef(false);
-  const pendingFileChooserRef = useRef<
-    (FileChooserOrigin & { asFile: boolean }) | null
-  >(null);
+  const [replacement, setReplacement] = useState<ReplacementRequest | null>(
+    null,
+  );
+  const pendingFileChooserRef = useRef<FileChooserOrigin | null>(null);
   const latestInPlaceImportSeqRef = useRef(0);
-  const activeInPlaceImportOriginRef = useRef<FileChooserOrigin | null>(null);
+  useEffect(() => {
+    if (!tabActive) setReplacement(null);
+  }, [tabActive]);
   useEffect(() => {
     const input = file.current;
     const cancel = () => {
@@ -1427,14 +1448,20 @@ export function App(options: AppProps) {
     input?.addEventListener("cancel", cancel);
     return () => input?.removeEventListener("cancel", cancel);
   }, []);
-  const snapshotFileChooser = (asFile: boolean) => ({
-    asFile,
+  const snapshotFileChooser = (
+    mode: FileChooserOrigin["mode"],
+  ): FileChooserOrigin => ({
+    mode,
     originSession: documentSessionRef.current,
     originActivationToken: editor.activationTokenRef.current,
+    originDocument: editor.historyRef.current.present,
   });
-  const showFileChooser = (asFile: boolean) => {
-    openAsFile.current = asFile;
-    pendingFileChooserRef.current = snapshotFileChooser(asFile);
+  const showFileChooser = (mode: "open" | "replace" = "open") => {
+    if (editor.isReplacingFile()) return;
+    pendingFileChooserRef.current = snapshotFileChooser(mode);
+    if (file.current)
+      file.current.accept =
+        mode === "replace" ? ".forma,.json" : acceptedDesignFiles;
     file.current?.click();
   };
   const [externalFile, setExternalFile] = useState<File | undefined>(
@@ -1449,12 +1476,21 @@ export function App(options: AppProps) {
     setShowImportReport(false);
     setExternalFile(next);
   };
+  const openIndependentDesign = async (content: DesignDocument) => {
+    await verifyReplacementAssets(content);
+    await loadFonts(content.fonts);
+    if (options.onOpenFileTab) {
+      const { key } = await createLocalFileWithKey(content);
+      options.onOpenFileTab({ fileKey: key, title: content.name });
+    } else {
+      location.assign(await createLocalFile(content));
+    }
+  };
   const openNativeDroppedFile = async (selected: File) => {
     try {
       checkDesignFileSize(selected.size, false);
       const content = await readNativeDocument(selected);
-      await loadFonts(content.fonts);
-      location.assign(await createLocalFile(content));
+      await openIndependentDesign(content);
     } catch (error) {
       editor.setError(
         `导入失败：${error instanceof Error ? error.message : String(error)}`,
@@ -1616,9 +1652,23 @@ export function App(options: AppProps) {
     : mcpSessionActive
       ? "mcp"
       : null;
+  const draftSession = useMemo<DraftSession>(
+    () => ({
+      current: () => editorRef.current.historyRef.current.present,
+      unsaved: () => editorRef.current.hasUnsavedChanges(),
+      replacing: () => editorRef.current.isReplacingFile(),
+      flush: () => editorRef.current.flushSave(),
+      release: (doc) => editorRef.current.releaseDraft(doc),
+    }),
+    [],
+  );
+  useLayoutEffect(
+    () => options.registerDraft?.(draftSession),
+    [options.registerDraft, draftSession],
+  );
   const tabMetaCbRef = useRef(options.onTabMetaChange);
   tabMetaCbRef.current = options.onTabMetaChange;
-  useEffect(() => {
+  useLayoutEffect(() => {
     tabMetaCbRef.current?.({
       title: doc.name,
       dirty: !editor.saved,
@@ -2422,9 +2472,16 @@ export function App(options: AppProps) {
                 <FilePlus2 size={13} />
                 <span>新建空白文件</span>
               </button>
-              <button onClick={() => showFileChooser(true)}>
+              <button onClick={() => showFileChooser()}>
                 <FolderOpen size={13} />
                 <span>打开设计文件…</span>
+              </button>
+              <button
+                disabled={devMode || editor.protectCache || Boolean(busyReason)}
+                onClick={() => showFileChooser("replace")}
+              >
+                <FolderSync size={13} />
+                <span>替换当前设计…</span>
               </button>
               <RecentFilesSubmenu
                 currentFileKey={currentFileKey}
@@ -2907,6 +2964,25 @@ export function App(options: AppProps) {
             >
               <Code2 size={15} />
             </button>
+            {!devMode && (comparison.flow || comparison.problem) && (
+              <button
+                className="flow-indicator"
+                aria-label="改版对照"
+                data-tip="改版对照"
+                data-tip-side="bottom"
+                data-tip-desc={comparison.problem || comparison.flow?.name}
+                disabled={editor.hasPreview}
+                onClick={comparison.show}
+              >
+                <GitCompareArrows size={15} />
+                {comparison.affected > 0 && (
+                  <>
+                    <span>{comparison.flow?.name}</span>
+                    <b>{comparison.affected} 处变化</b>
+                  </>
+                )}
+              </button>
+            )}
             <button
               className="icon-btn"
               title="预览"
@@ -2993,9 +3069,9 @@ export function App(options: AppProps) {
               disabled={devMode}
               aria-label="导入设计文件"
               data-tip="导入设计文件"
-              data-tip-desc="载入 Forma 文件，或从 Sketch、Figma 原档创建新文件"
+              data-tip-desc="在新标签中打开 Forma、Sketch 或 Figma 文件，保留当前稿"
               data-tip-side="bottom"
-              onClick={() => showFileChooser(false)}
+              onClick={() => showFileChooser()}
             >
               <Upload size={14} />
               <span>导入</span>
@@ -3341,7 +3417,7 @@ export function App(options: AppProps) {
             setWelcomeDismissed(true);
             openInlineAgent();
           }}
-          onImportFile={() => showFileChooser(false)}
+          onImportFile={() => showFileChooser()}
           onDismiss={() => setWelcomeDismissed(true)}
         />
         <CanvasChatDraft
@@ -4145,6 +4221,38 @@ export function App(options: AppProps) {
           />
         )}
         {editor.help && <ShortcutHelp close={() => editor.setHelp(false)} />}
+        {comparison.opened && tabActive && !devMode && (
+          <ErrorBoundary
+            scope="modal"
+            title="改版对照窗口异常"
+            onReset={comparison.close}
+          >
+            <Suspense fallback={null}>
+              <FlowComparisonDialog
+                key={comparison.flow?.id}
+                comparison={comparison}
+                doc={editor.committed}
+                locate={(id) => {
+                  comparison.close();
+                  editor.setSelection([id]);
+                  setInspectorTab("prototype");
+                  requestAnimationFrame(() => editor.api.current?.fit([id]));
+                }}
+                check={() =>
+                  editor.attempt(() => {
+                    prototypeProgram(linkedPrototypeScene(editor.committed));
+                    comparison.close();
+                    setPreview({
+                      open: true,
+                      check: true,
+                      startFrameId: comparison.flow?.steps[0].sourceId,
+                    });
+                  })
+                }
+              />
+            </Suspense>
+          </ErrorBoundary>
+        )}
         {preview.open && (
           <ErrorBoundary
             scope="modal"
@@ -4159,6 +4267,12 @@ export function App(options: AppProps) {
               }
             >
               <PreviewDialog
+                flowControl={
+                  comparison.control && {
+                    ...comparison.control,
+                    startCheck: preview.check,
+                  }
+                }
                 document={editor.committed}
                 selection={
                   preview.startFrameId
@@ -4195,6 +4309,11 @@ export function App(options: AppProps) {
           <Suspense fallback={null}>
             <ProjectWritebackDialog
               review={writeback.review}
+              impact={
+                comparison.flow
+                  ? compareProtectedFlow(writeback.review.next, comparison.flow)
+                  : undefined
+              }
               close={() => setWriteback(null)}
               apply={() => {
                 if (
@@ -4251,16 +4370,39 @@ export function App(options: AppProps) {
           onClose={closeStyleSliders}
         />
         <TooltipHost />
+        {replacement && (
+          <ReplaceDesignDialog
+            request={replacement}
+            close={() => setReplacement(null)}
+            replace={async (copy) => {
+              await editor.replaceFromFile(
+                replacement.incoming,
+                replacement.original,
+                copy,
+                replacement.stillCurrent,
+              );
+              setPromoteModalOpen(false);
+              editor.setSelection([]);
+              setStatusToast(`旧稿已保存在本机文件「${copy.name}」`);
+              requestAnimationFrame(() => editor.api.current?.fit());
+            }}
+          />
+        )}
         <input
           ref={file}
           data-testid="design-file-input"
           type="file"
           accept={acceptedDesignFiles}
           hidden
+          onClick={() => {
+            // Even activation of the input itself opens a new file by default.
+            pendingFileChooserRef.current ??= snapshotFileChooser("open");
+          }}
           onChange={async (event) => {
+            // Direct file injection by existing embedded callers bypasses the
+            // picker entirely. No UI, keyboard or drop handler uses this path.
             const chooser =
-              pendingFileChooserRef.current ??
-              snapshotFileChooser(openAsFile.current);
+              pendingFileChooserRef.current ?? snapshotFileChooser("embedded");
             pendingFileChooserRef.current = null;
             const input = event.currentTarget;
             const selected = input.files?.[0];
@@ -4273,37 +4415,55 @@ export function App(options: AppProps) {
               documentSessionRef.current === chooser.originSession &&
               // History is published synchronously, even before the session render.
               editorRef.current.committed === editor.historyRef.current.present;
-            if (!chooser.asFile && !originIsCurrent()) return;
-            const importSeq = chooser.asFile
-              ? undefined
-              : ++latestInPlaceImportSeqRef.current;
-            if (!chooser.asFile) activeInPlaceImportOriginRef.current = chooser;
+            if (!originIsCurrent() || editor.isReplacingFile()) return;
+            const importSeq =
+              chooser.mode === "open"
+                ? undefined
+                : ++latestInPlaceImportSeqRef.current;
             const canFinish = () =>
-              chooser.asFile ||
+              chooser.mode === "open" ||
               (latestInPlaceImportSeqRef.current === importSeq &&
-                activeInPlaceImportOriginRef.current === chooser &&
                 originIsCurrent());
             try {
               const external = await isExternalDesign(selected);
               if (!canFinish()) return;
               checkDesignFileSize(selected.size, external);
               if (external) {
+                if (
+                  chooser.mode === "replace" &&
+                  /\.forma$/i.test(selected.name)
+                )
+                  throw new Error(
+                    "无法读取这份 Forma 文件，请检查文件是否完整。原稿未变更。",
+                  );
+                if (chooser.mode === "replace")
+                  throw new Error(
+                    "替换仅支持 Forma 文件。请用「打开设计文件」导入其他格式。",
+                  );
                 openExternalFile(selected);
                 return;
               }
               const content = await readNativeDocument(selected);
               if (!canFinish()) return;
-              await loadFonts(content.fonts);
-              if (!canFinish()) return;
-              if (chooser.asFile) {
-                if (options.onOpenFileTab) {
-                  const { key } = await createLocalFileWithKey(content);
-                  options.onOpenFileTab({ fileKey: key, title: content.name });
-                } else {
-                  location.assign(await createLocalFile(content));
-                }
+              if (chooser.mode === "replace") {
+                if (
+                  chooser.originDocument !== editor.historyRef.current.present
+                )
+                  throw new Error("当前稿已变更，请重新选择文件。");
+                setReplacement({
+                  original: chooser.originDocument,
+                  incoming: content,
+                  filename: selected.name,
+                  stillCurrent: canFinish,
+                });
                 return;
               }
+              if (chooser.mode === "open") {
+                await openIndependentDesign(content);
+                return;
+              }
+              await loadFonts(content.fonts);
+              if (!canFinish()) return;
               editor.importDocument(content, { replacedDocument: true });
               setPromoteModalOpen(false);
               editor.setSelection([]);
@@ -4313,9 +4473,6 @@ export function App(options: AppProps) {
               editor.setError(
                 `导入失败：${error instanceof Error ? error.message : String(error)}`,
               );
-            } finally {
-              if (activeInPlaceImportOriginRef.current === chooser)
-                activeInPlaceImportOriginRef.current = null;
             }
           }}
         />

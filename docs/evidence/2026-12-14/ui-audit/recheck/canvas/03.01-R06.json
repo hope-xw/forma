@@ -1,0 +1,35 @@
+{
+  "browser": "158.0.8127.108",
+  "viewport": {
+    "width": 1460,
+    "height": 960
+  },
+  "entry": "http://127.0.0.1:5202/?editor=1",
+  "ids": "03.01-R06",
+  "notes": [
+    {
+      "label": "pan",
+      "value": {
+        "b": {
+          "x": 372,
+          "y": 294,
+          "width": 720,
+          "height": 480
+        },
+        "a": {
+          "x": 410,
+          "y": 323,
+          "width": 720,
+          "height": 480
+        },
+        "tool": "true"
+      }
+    }
+  ],
+  "errors": [],
+  "check": {
+    "state": "通过",
+    "result": "矩形工具下空格平移 38×29 px，松手恢复矩形。收左栏后两次 ⌘\\，左栏仍收起，右栏仍选 B。",
+    "proof": "scripts/check-follow-canvas.mjs 03.01-R06，03.01-R06.json"
+  }
+}

@@ -1,0 +1,536 @@
+{
+  "agent-harness": {
+    "coldAgentRequests": 0,
+    "reusedEmptyIphone16": true,
+    "midStreamProgressiveObserved": true,
+    "workingHudObserved": true,
+    "noLegacyAcceptGate": true,
+    "noPermanentSkillDrawer": true,
+    "singleStepUndoAndRedoVerified": true,
+    "turn2ManualDiffPreserved": true,
+    "reloadSessionPersisted": true,
+    "darkThemeOverflowFree": true,
+    "exportZipBytes": 38359
+  },
+  "agent-reload": [
+    {
+      "theme": "light",
+      "finiteRequestCap": null,
+      "explicitStop": false,
+      "interruptedModelRequestClosed": true,
+      "userSubmissions": 1,
+      "generationRequests": 2,
+      "finished": 4,
+      "preservedFirstPageNodes": 4,
+      "visibleUserTurns": 1
+    },
+    {
+      "theme": "dark",
+      "finiteRequestCap": null,
+      "explicitStop": true,
+      "interruptedModelRequestClosed": true,
+      "userSubmissions": 1,
+      "generationRequests": 1,
+      "finished": 1,
+      "preservedFirstPageNodes": 4,
+      "visibleUserTurns": 1
+    },
+    {
+      "theme": "light",
+      "finiteRequestCap": 12,
+      "explicitStop": false,
+      "interruptedModelRequestClosed": true,
+      "userSubmissions": 1,
+      "generationRequests": 1,
+      "finished": 1,
+      "preservedFirstPageNodes": 4,
+      "visibleUserTurns": 1
+    }
+  ],
+  "agent-live-stream": [
+    {
+      "theme": "light",
+      "viewport": {
+        "width": 1460,
+        "height": 960
+      },
+      "measurements": [
+        {
+          "phase": "intro",
+          "visibleBeforeRelease": true,
+          "observedMs": 283,
+          "frames": {
+            "firstFrameMs": 18,
+            "firstToFullMs": 233,
+            "visibleCharacters": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              14,
+              16,
+              17
+            ]
+          }
+        },
+        {
+          "phase": "header",
+          "visibleBeforeRelease": true,
+          "observedMs": 57,
+          "frames": {
+            "firstFrameMs": 28,
+            "firstToFullMs": 181,
+            "opacity": [
+              0.36,
+              0.467,
+              0.565,
+              0.655,
+              0.738,
+              0.812,
+              0.877,
+              0.931,
+              0.971,
+              0.996,
+              1
+            ]
+          }
+        },
+        {
+          "phase": "tea",
+          "visibleBeforeRelease": true,
+          "observedMs": 5,
+          "frames": {
+            "firstFrameMs": 15,
+            "firstToFullMs": 167,
+            "opacity": [
+              0.36,
+              0.467,
+              0.565,
+              0.656,
+              0.738,
+              0.812,
+              0.877,
+              0.931,
+              0.972,
+              0.996,
+              1
+            ]
+          }
+        },
+        {
+          "phase": "native",
+          "visibleBeforeRelease": true,
+          "observedMs": 35,
+          "frames": {
+            "firstFrameMs": 41,
+            "firstToFullMs": 165,
+            "opacity": [
+              0.36,
+              0.467,
+              0.565,
+              0.655,
+              0.738,
+              0.812,
+              0.877,
+              0.931,
+              0.971,
+              0.996,
+              1
+            ]
+          }
+        },
+        {
+          "phase": "outro",
+          "visibleBeforeRelease": true,
+          "observedMs": 287,
+          "frames": {
+            "firstFrameMs": 67,
+            "firstToFullMs": 133,
+            "visibleCharacters": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9
+            ]
+          }
+        }
+      ],
+      "undoRestoredEmptyBoard": true,
+      "inlineStreamAndAbort": true,
+      "inlineFrames": {
+        "firstFrameMs": 12,
+        "firstToFullMs": 233,
+        "visibleCharacters": [
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          17
+        ]
+      }
+    },
+    {
+      "theme": "dark",
+      "viewport": {
+        "width": 1200,
+        "height": 600
+      },
+      "measurements": [
+        {
+          "phase": "intro",
+          "visibleBeforeRelease": true,
+          "observedMs": 284,
+          "frames": {
+            "firstFrameMs": 6,
+            "firstToFullMs": 249,
+            "visibleCharacters": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              16,
+              17
+            ]
+          }
+        },
+        {
+          "phase": "header",
+          "visibleBeforeRelease": true,
+          "observedMs": 36,
+          "frames": {
+            "firstFrameMs": 23,
+            "firstToFullMs": 166,
+            "opacity": [
+              0.36,
+              0.467,
+              0.565,
+              0.655,
+              0.738,
+              0.812,
+              0.877,
+              0.931,
+              0.971,
+              0.996,
+              1
+            ]
+          }
+        },
+        {
+          "phase": "tea",
+          "visibleBeforeRelease": true,
+          "observedMs": 5,
+          "frames": {
+            "firstFrameMs": 14,
+            "firstToFullMs": 167,
+            "opacity": [
+              0.36,
+              0.467,
+              0.565,
+              0.656,
+              0.738,
+              0.812,
+              0.877,
+              0.931,
+              0.972,
+              0.996,
+              1
+            ]
+          }
+        },
+        {
+          "phase": "native",
+          "visibleBeforeRelease": true,
+          "observedMs": 32,
+          "frames": {
+            "firstFrameMs": 39,
+            "firstToFullMs": 166,
+            "opacity": [
+              0.36,
+              0.467,
+              0.565,
+              0.656,
+              0.738,
+              0.812,
+              0.877,
+              0.931,
+              0.971,
+              0.996,
+              1
+            ]
+          }
+        },
+        {
+          "phase": "outro",
+          "visibleBeforeRelease": true,
+          "observedMs": 284,
+          "frames": {
+            "firstFrameMs": 69,
+            "firstToFullMs": 132,
+            "visibleCharacters": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9
+            ]
+          }
+        }
+      ],
+      "undoRestoredEmptyBoard": true,
+      "inlineStreamAndAbort": true,
+      "inlineFrames": {
+        "firstFrameMs": 15,
+        "firstToFullMs": 233,
+        "visibleCharacters": [
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          17
+        ]
+      }
+    }
+  ],
+  "agent-wave-ab": {
+    "coldAgentRequests": 0,
+    "offlineCutoutVerified": true,
+    "imageGeneratedVerified": true,
+    "designDirectionAppliedAndUndone": true,
+    "streamingPartialCount": 3,
+    "streamingPreviewObserved": true,
+    "interactivePrototypeVerified": true,
+    "fastRoutingModelUsed": "wave-mini",
+    "explorationVerified": true,
+    "slidersNonCompoundingVerified": true,
+    "codeConnectScannedComponents": 2,
+    "devModeCodeConnectVerified": true,
+    "pinContextVerified": true,
+    "sketchReconstructVerified": true,
+    "darkThemeContrastChecked": true,
+    "exportZipBytes": 62749
+  },
+  "agent-delivery": [
+    {
+      "theme": "light",
+      "dual": false,
+      "parallelPageLimit": 0,
+      "peak": 0,
+      "draftPages": [],
+      "coordinatorCalls": 23,
+      "autoResumes": 1,
+      "canceledDetailDraft": false,
+      "finished": 4,
+      "submitted": 1,
+      "undoFrames": 1
+    },
+    {
+      "theme": "dark",
+      "dual": true,
+      "parallelPageLimit": 2,
+      "peak": 2,
+      "draftPages": [
+        "s1",
+        "s2",
+        "s3"
+      ],
+      "coordinatorCalls": 8,
+      "autoResumes": 0,
+      "canceledDetailDraft": true,
+      "finished": 4,
+      "submitted": 1,
+      "undoFrames": 1
+    },
+    {
+      "theme": "light",
+      "dual": false,
+      "parallelPageLimit": 3,
+      "peak": 3,
+      "draftPages": [
+        "s1",
+        "s2",
+        "s3"
+      ],
+      "coordinatorCalls": 6,
+      "autoResumes": 0,
+      "canceledDetailDraft": false,
+      "finished": 4,
+      "submitted": 1,
+      "undoFrames": 1
+    },
+    {
+      "theme": "light",
+      "dual": false,
+      "parallelPageLimit": 4,
+      "peak": 4,
+      "draftPages": [
+        "s0",
+        "s1",
+        "s2",
+        "s3"
+      ],
+      "coordinatorCalls": 3,
+      "autoResumes": 0,
+      "canceledDetailDraft": false,
+      "finished": 4,
+      "submitted": 1,
+      "undoFrames": 1
+    }
+  ],
+  "agent-canvas-chat": {
+    "projectMemory": {
+      "migratedEpisodes": 6,
+      "selectedBoardsArchived": 2,
+      "durableCommittedRoots": 2,
+      "promotionRetriedAfterQuotaError": true,
+      "crossFileTools": [
+        "search_project_episodes",
+        "get_episode_details"
+      ]
+    },
+    "guideContrast": {
+      "light": {
+        "status": 6.406530849084771,
+        "error": 6.4700447145121895
+      },
+      "dark": {
+        "status": 7.310717861923301,
+        "error": 7.357978071216264
+      }
+    },
+    "officialGuideAndAnnotationsPreserved": true,
+    "compiledCampaignArtboards": 2,
+    "exportedProject": {
+      "path": "output/playwright/agent-canvas-chat-check.zip",
+      "bytes": 88880
+    },
+    "editedInstanceTextAndVariant": true,
+    "reopenedExportedDesign": true,
+    "libraryPlaybookEdited": true,
+    "assetAnnotationsUndoable": true,
+    "scopeConfirmOneShot": true,
+    "hybridMultiArtboardVerified": true,
+    "hybridTokenBindings": 2,
+    "startupAgentRequests": 0,
+    "explicitProvider": true,
+    "prefixConflict": true,
+    "metadataSource": "provider-api",
+    "refreshPreservedOverrides": true,
+    "importedSkill": true,
+    "loginToolCallsPerPrompt": [
+      4,
+      3
+    ],
+    "activatedSkillsPerPrompt": [
+      2,
+      1
+    ],
+    "appliedNodes": 5,
+    "singleStepUndo": true,
+    "htmlFirstCompiled": true,
+    "htmlFirstLayers": 5,
+    "automaticCritiqueRequests": 0,
+    "staleConfirmationStopped": true
+  },
+  "mcp-agent-runtime": {
+    "startupAgentRequests": 0,
+    "mcpHttpToolCount": 11,
+    "mcpPreviewSvg": true,
+    "mcpExportReact": true,
+    "readOnlyBlockedWrite": true,
+    "a2aAgentCardSkills": [
+      "audit_design_system",
+      "design_to_react",
+      "generate_ui",
+      "refine_artboard"
+    ],
+    "a2aOfflineAuditAndExport": true,
+    "a2aHitlEditedDelivery": true,
+    "a2aTrustedAutoApplyAndUndo": true,
+    "shortWindowFit": true
+  },
+  "agent-incomplete": [
+    {
+      "theme": "light",
+      "viewport": [
+        1200,
+        600
+      ],
+      "coldRequests": 0,
+      "stalledAfter": 8,
+      "steeredAfter": 5,
+      "remaining": 3,
+      "resumed": 4,
+      "afterUndo": 1,
+      "preservedNodes": 4,
+      "colors": {
+        "background": "rgb(255, 244, 221)",
+        "foreground": "rgb(112, 64, 0)"
+      }
+    },
+    {
+      "theme": "dark",
+      "viewport": [
+        1200,
+        600
+      ],
+      "coldRequests": 0,
+      "stalledAfter": 8,
+      "steeredAfter": 5,
+      "remaining": 3,
+      "resumed": 4,
+      "afterUndo": 1,
+      "preservedNodes": 4,
+      "colors": {
+        "background": "rgb(54, 42, 28)",
+        "foreground": "rgb(255, 212, 139)"
+      }
+    }
+  ]
+}

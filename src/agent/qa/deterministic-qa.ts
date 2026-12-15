@@ -2,7 +2,7 @@ import type { DesignDocument, DesignNode } from "../../domain/document";
 import { resolveNode } from "../../domain/design-system";
 import { layoutBounds, type Rect } from "../../domain/geometry";
 import { nodeInteractions } from "../../domain/prototype";
-import { hexToRgb } from "../../domain/color";
+import { srgbContrastRatio } from "../../domain/color";
 import { convertColor } from "../../domain/color-profile";
 import { compositeSurface } from "../../domain/surface-color";
 import { canBleedIntoMask, indexArtwork } from "../../domain/artwork";
@@ -89,16 +89,6 @@ type AddIssue = (
   suggestedFix: string,
 ) => void;
 
-// The editor's displayed ratio is rounded. Compare luminances at full
-// precision so e.g. 4.496:1 cannot pass a 4.5:1 threshold.
-function luminance(hex: string) {
-  const [r, g, b] = hexToRgb(hex).map((byte) => {
-    const v = byte / 255;
-    return v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4;
-  });
-  return 0.2126 * r + 0.7152 * g + 0.0722 * b;
-}
-
 function checkCopy(
   node: DesignNode,
   box: Rect,
@@ -173,9 +163,11 @@ function checkCopy(
       (s.colorOpacity ?? 1) * (s.opacity ?? 1),
       background,
     );
-    const fg = luminance(convertColor(ink, profile ?? "srgb", "srgb"));
-    const bg = luminance(convertColor(background, profile ?? "srgb", "srgb"));
-    const ratio = (Math.max(fg, bg) + 0.05) / (Math.min(fg, bg) + 0.05);
+    // Keep the unrounded ratio so 4.496:1 cannot pass a 4.5:1 threshold.
+    const ratio = srgbContrastRatio(
+      convertColor(ink, profile ?? "srgb", "srgb"),
+      convertColor(background, profile ?? "srgb", "srgb"),
+    );
     const threshold =
       s.fontSize >= 18 || (s.fontSize >= 14 && (s.fontWeight ?? 400) >= 700)
         ? 3

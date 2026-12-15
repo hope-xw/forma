@@ -1,0 +1,32 @@
+{
+  "browser": "158.0.8127.108",
+  "viewport": {
+    "width": 1460,
+    "height": 960
+  },
+  "entry": "http://127.0.0.1:5202/?editor=1",
+  "ids": "04.03-R07",
+  "notes": [
+    {
+      "label": "clip",
+      "value": [
+        [
+          "hidden"
+        ],
+        [
+          "hidden"
+        ]
+      ]
+    },
+    {
+      "label": "protected frame clip",
+      "value": true
+    }
+  ],
+  "errors": [],
+  "check": {
+    "state": "通过",
+    "result": "混选两画板显示 indeterminate，点击后均 overflow:hidden，越界点不命中，实例内部无法切换。",
+    "proof": "scripts/check-follow-canvas.mjs 04.03-R07，04.03-R07.json"
+  }
+}

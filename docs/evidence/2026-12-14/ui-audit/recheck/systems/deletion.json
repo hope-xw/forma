@@ -1,0 +1,18 @@
+{
+  "name": "deletion",
+  "browser": "158.0.8127.108",
+  "steps": {
+    "删除变量 Ink": [
+      "变量绑定类型或作用域不匹配\n×",
+      true
+    ],
+    "删除集合": [
+      "变量绑定类型或作用域不匹配\n×",
+      true
+    ],
+    "unboundDelete": true,
+    "collectionDelete": true,
+    "undo": true
+  },
+  "completed": true
+}

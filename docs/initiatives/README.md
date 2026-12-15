@@ -35,6 +35,9 @@ docs/initiatives/<YYYY-MM-DD>-<slug>/
 
 | 课题目录 | 状态 | 启动日期 | 核心目标 | 关联长期规格 |
 | --- | --- | --- | --- | --- |
+| [2026-12-15-forma-product](2026-12-15-forma-product/PRD.md) | P0、改版对照首版已验，独立试用待补 | 2026-12-15 | [改版对照](2026-12-15-forma-product/index.html) · [124 模块与 609 条](../evidence/2026-12-15/product-review/ledger/index.html) · [品牌](../../brand/forma/index.html) | [排期与验收](2026-12-15-forma-product/TASKS.md) · [技术边界](2026-12-15-forma-product/ENGINEERING.md) |
+| [2026-12-15-code-health](2026-12-15-code-health/PRD.md) | 首轮清理已复验，随 0.30.0 集成 | 2026-12-15 | [依赖、基础接口与工程检查](../evidence/2026-12-15/code-health/REPORT.md) | [架构](../ARCHITECTURE.md) · [任务与结果](2026-12-15-code-health/TASKS.md) |
+| [2026-12-14-ui-audit](2026-12-14-ui-audit/PRD.md) | 已复核 238 条，10 条待补外部证据，方案草案 | 2026-12-14 | [123 个模块、604 条需求](../specs/ui/README.md) · [用户实拍](../evidence/2026-12-14/ui-audit/index.html) · [38 项优化](2026-12-14-ui-audit/PLAN.md) · [复验](../evidence/2026-12-14/ui-audit/recheck/README.md) | [分组索引](../specs/ui/README.md) · [任务与决定](2026-12-14-ui-audit/TASKS.md) |
 | [2026-12-12-observed-workflows](2026-12-12-observed-workflows/PRD.md) | 已实施并验收 | 2026-12-12 | 2 至 4 页同时绘制、本机增量、海报截取与预览稳定、Figma 开关和变量 | [0.29.0 任务记录](2026-12-12-observed-workflows/TASKS.md) |
 | [2026-12-12-streaming-and-parallel](2026-12-12-streaming-and-parallel/PRD.md) | 已实施并验收 | 2026-12-12 | 连贯对话、画布分段、多 Agent 调度及改版验证 | [AI 生成](../specs/AGENT-LIVE-GENERATION.md) |
 | [2026-12-12-delivery-reliability](2026-12-12-delivery-reliability/PRD.md) | 0.27.0 首期已验收，扩大试点待测 | 2026-12-12 | [16 项工作流与 14 组问题](../evidence/2026-12-12/project-audit/REPORT.md)，防误改、回写保真与二次改版试点 | [React 工程](../specs/REACT-PROJECT-UPDATES.md) · [多页交付](../specs/AGENT-DESIGN-DELIVERY.md) |

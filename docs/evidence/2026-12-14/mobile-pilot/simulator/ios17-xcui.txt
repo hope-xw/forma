@@ -1,0 +1,109 @@
+Test Case '-[Pilot.Pilot testOriginal1]' started.
+PILOT open http://127.0.0.1:45875/?run=2670906D-E53A-43D4-8EA6-E6F2E3E27DE1#screen=mkt-mobile
+PILOT screen (0.0, 0.0, 393.0, 852.0) web (0.0, 0.0, 393.0, 852.0)
+PILOT check 移动主按钮 at (21.0, 366.0, 348.0, 48.0)
+PILOT shot aura-original-start
+PILOT tap 移动主按钮 (21.0, 266.0, 348.0, 48.0)
+PILOT check 工作区切换器 at (15.0, 80.0, 218.0, 44.0)
+PILOT shot aura-original-workspace
+PILOT tap 工作区切换器 (15.0, 80.0, 218.0, 44.0)
+PILOT check 查看移动版原型 at (743.0, 476.0, 164.0, 48.0)
+PILOT shot aura-original-desktop
+Test Case '-[Pilot.Pilot testOriginal1]' passed (7.798 seconds).
+Test Case '-[Pilot.Pilot testOriginal2]' started.
+PILOT open http://127.0.0.1:45875/?run=3AF97FEE-4D29-4D48-80BC-CD66FC1CABF2#screen=mkt-mobile
+PILOT screen (0.0, 0.0, 393.0, 852.0) web (0.0, 0.0, 393.0, 852.0)
+PILOT check 移动主按钮 at (21.0, 366.0, 348.0, 48.0)
+PILOT shot aura-original-start
+PILOT tap 移动主按钮 (21.0, 266.0, 348.0, 48.0)
+PILOT check 工作区切换器 at (15.0, 80.0, 218.0, 44.0)
+PILOT shot aura-original-workspace
+PILOT tap 工作区切换器 (15.0, 80.0, 218.0, 44.0)
+PILOT check 查看移动版原型 at (743.0, 476.0, 164.0, 48.0)
+PILOT shot aura-original-desktop
+Test Case '-[Pilot.Pilot testOriginal2]' passed (7.031 seconds).
+	 Executed 2 tests, with 0 failures (0 unexpected) in 14.829 (14.830) seconds
+	 Executed 2 tests, with 0 failures (0 unexpected) in 14.829 (14.830) seconds
+	 Executed 2 tests, with 0 failures (0 unexpected) in 14.829 (14.831) seconds
+** TEST SUCCEEDED **
+Test Case '-[Pilot.Pilot testAura]' started.
+PILOT open http://127.0.0.1:45873/?run=4F358547-8672-41A3-B838-0436ED26BFC8#screen=mkt-mobile
+PILOT screen (0.0, 0.0, 393.0, 852.0) web (0.0, 0.0, 393.0, 852.0)
+PILOT check 移动主按钮 at (21.0, 366.0, 348.0, 48.0)
+PILOT shot aura-start
+PILOT check 移动主按钮 at (21.0, 266.0, 348.0, 48.0)
+PILOT shot aura-scroll
+PILOT tap 移动主按钮 (21.0, 266.0, 348.0, 48.0)
+PILOT check 工作区切换器 at (15.0, 80.0, 218.0, 44.0)
+PILOT shot aura-workspace
+PILOT tap 工作区切换器 (15.0, 80.0, 218.0, 44.0)
+PILOT check 移动主按钮 at (21.0, 266.0, 348.0, 48.0)
+PILOT shot aura-back
+PILOT check 移动主按钮 at (21.0, 336.0, 348.0, 48.0)
+PILOT shot aura-resume
+Test Case '-[Pilot.Pilot testAura]' passed (9.328 seconds).
+Test Case '-[Pilot.Pilot testDark]' started.
+PILOT open http://127.0.0.1:45872/?run=FC8E2DC2-8405-46CD-86BB-255D28DA719F#screen=Orders
+PILOT screen (0.0, 0.0, 393.0, 852.0) web (0.0, 0.0, 393.0, 852.0)
+PILOT check 已付款 at (293.0, 239.0, 44.0, 18.0)
+PILOT shot dark-start
+PILOT tap Open (16.0, 325.0, 140.0, 44.0)
+PILOT check 订单 A-1024 详情 at (16.0, 76.0, 128.0, 20.0)
+PILOT shot dark-detail
+PILOT tap Back (16.0, 175.0, 140.0, 44.0)
+PILOT check 已付款 at (293.0, 239.0, 44.0, 18.0)
+PILOT shot dark-back
+PILOT open http://127.0.0.1:45872/?direct=1&run=86FB13DD-B3A7-4582-AB79-424B90B552B0#screen=Detail
+PILOT screen (0.0, 0.0, 393.0, 852.0) web (0.0, 0.0, 393.0, 852.0)
+PILOT check 订单 A-1024 详情 at (16.0, 76.0, 128.0, 20.0)
+PILOT shot dark-direct
+PILOT tap Home (16.0, 119.0, 140.0, 44.0)
+PILOT check 已付款 at (293.0, 239.0, 44.0, 18.0)
+PILOT shot dark-home
+Test Case '-[Pilot.Pilot testDark]' passed (7.667 seconds).
+Test Case '-[Pilot.Pilot testForm]' started.
+PILOT open http://127.0.0.1:45874/?run=46A90A94-CCB0-43B9-8BBD-8A48D292A6F6
+PILOT screen (0.0, 0.0, 393.0, 852.0) web (0.0, 0.0, 393.0, 852.0)
+PILOT check 联系邮箱 at (12.0, 171.0, 369.0, 40.0)
+PILOT shot form-start
+PILOT tap 联系邮箱 (12.0, 171.0, 369.0, 40.0)
+PILOT shot form-focused
+PILOT keyboard shown true
+PILOT shot form-typed
+PILOT keyboard hidden true
+PILOT shot form-dismissed
+PILOT tap 提交表单 (0.0, 227.0, 393.0, 40.0)
+PILOT check 已收到反馈 at (0.0, 459.0, 80.0, 23.0)
+PILOT shot form-sent
+Test Case '-[Pilot.Pilot testForm]' passed (8.645 seconds).
+Test Case '-[Pilot.Pilot testLight]' started.
+PILOT open http://127.0.0.1:45871/?run=84A006F1-3532-44A0-8FB7-4F4B2EA8F4E4#screen=Orders
+PILOT screen (0.0, 0.0, 393.0, 852.0) web (0.0, 0.0, 393.0, 852.0)
+PILOT check 已付款 at (293.0, 239.0, 44.0, 18.0)
+PILOT shot light-start
+PILOT tap Open (16.0, 325.0, 140.0, 44.0)
+PILOT check 订单 A-1024 详情 at (16.0, 76.0, 128.0, 20.0)
+PILOT shot light-detail
+PILOT tap Back (16.0, 175.0, 140.0, 44.0)
+PILOT check 已付款 at (293.0, 239.0, 44.0, 18.0)
+PILOT shot light-back
+PILOT open http://127.0.0.1:45871/?direct=1&run=A9870D4D-DC02-4B80-B09A-90F464540A9F#screen=Detail
+PILOT screen (0.0, 0.0, 393.0, 852.0) web (0.0, 0.0, 393.0, 852.0)
+PILOT check 订单 A-1024 详情 at (16.0, 76.0, 128.0, 20.0)
+PILOT shot light-direct
+PILOT tap Home (16.0, 119.0, 140.0, 44.0)
+PILOT check 已付款 at (293.0, 239.0, 44.0, 18.0)
+PILOT shot light-home
+Test Case '-[Pilot.Pilot testLight]' passed (7.377 seconds).
+Test Case '-[Pilot.Pilot testRightEdge]' started.
+PILOT open http://127.0.0.1:45874/?run=D9946976-8048-4A00-A953-8B0373D2FD8F
+PILOT screen (0.0, 0.0, 393.0, 852.0) web (0.0, 0.0, 393.0, 852.0)
+PILOT check 联系邮箱 at (12.0, 171.0, 369.0, 40.0)
+PILOT shot form-right-start
+PILOT right-side keyboard shown true
+PILOT shot form-right-tap
+Test Case '-[Pilot.Pilot testRightEdge]' passed (4.980 seconds).
+	 Executed 5 tests, with 0 failures (0 unexpected) in 37.997 (38.002) seconds
+	 Executed 5 tests, with 0 failures (0 unexpected) in 37.997 (38.003) seconds
+	 Executed 5 tests, with 0 failures (0 unexpected) in 37.997 (38.004) seconds
+** TEST SUCCEEDED **

@@ -1,0 +1,289 @@
+.modal-backdrop.fd-overlay {
+  z-index: 85;
+  background: #12172066;
+}
+.fd-dialog,
+.fd-problem {
+  background: white;
+  color: #202430;
+  border-radius: 14px;
+  box-shadow: 0 16px 60px #15192833;
+  overflow: hidden;
+  font-size: 12px;
+}
+.fd-problem {
+  padding: 22px;
+  max-width: min(460px, 90vw);
+}
+.fd-dialog {
+  display: flex;
+  flex-direction: column;
+  width: min(1020px, 96vw);
+  height: min(800px, 94vh);
+}
+.fd-top,
+.fd-heading,
+.fd-actions,
+.fd-success,
+.fd-dialog button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.fd-top {
+  padding: 10px 18px;
+  border-bottom: 1px solid #e4e7ef;
+  font-size: 14px;
+}
+.fd-top > span {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.fd-dialog small,
+.fd-note,
+.fd-heading span,
+.fd-checks span {
+  color: #596372;
+  font-size: 12px;
+  line-height: 1.5;
+}
+.fd-body,
+.fd-pair,
+.fd-pair > div,
+.fd-detail {
+  display: grid;
+  min-height: 0;
+  min-width: 0;
+}
+.fd-body {
+  grid-template-columns: 240px minmax(0, 1fr);
+  flex: 1;
+}
+.fd-path {
+  overflow: auto;
+  padding: 12px;
+  border-right: 1px solid #e4e7ef;
+}
+.fd-dialog h3 {
+  margin: 4px 5px 12px;
+  font-size: 12px;
+  color: #596372;
+  font-weight: 500;
+}
+.fd-dialog button,
+.fd-problem button {
+  justify-content: center;
+  border: 1px solid #dce0e8;
+  background: white;
+  min-height: 30px;
+  color: #292f39;
+  padding: 5px 10px;
+  font-size: 12px;
+  border-radius: 7px;
+  flex-shrink: 0;
+}
+.fd-dialog button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+.fd-dialog button:hover:not(:disabled) {
+  background: #f0f2f6;
+}
+.fd-dialog button:focus-visible {
+  outline: 2px solid #5358df;
+  outline-offset: 1px;
+}
+.fd-top button,
+.fd-dialog .fd-remove,
+.fd-route button,
+.fd-actions button:first-child {
+  border-color: transparent;
+}
+.fd-route button {
+  width: 100%;
+  justify-content: flex-start;
+  text-align: left;
+  padding: 9px 7px;
+  margin-bottom: 3px;
+}
+.fd-route b {
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border: 1px solid #dce0e8;
+  border-radius: 50%;
+  font-weight: 500;
+  background: #fff;
+  flex: none;
+}
+.fd-route span,
+.fd-route small {
+  display: block;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  overflow: hidden;
+}
+.fd-dialog button[aria-pressed="true"] {
+  color: #373aba;
+  background: #eeefff;
+  border-color: #dcdfff;
+}
+.fd-dialog [data-warn="true"],
+.fd-warning,
+.fd-dialog .fd-remove {
+  color: #a43e12;
+}
+.fd-checks {
+  padding: 14px 4px;
+  border-block: 1px solid #e4e7ef;
+  display: grid;
+  gap: 4px;
+  overflow-wrap: anywhere;
+  margin: 10px 0;
+}
+.fd-checks h3 {
+  margin: 0;
+}
+.fd-checks strong {
+  margin-top: 8px;
+}
+.fd-checks button {
+  margin-top: 4px;
+}
+.fd-detail {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 18px 22px;
+  overflow: auto;
+}
+.fd-heading {
+  justify-content: space-between;
+  overflow-wrap: anywhere;
+}
+.fd-heading h2 {
+  font-size: 19px;
+  margin: 0 0 5px;
+  letter-spacing: -0.4px;
+}
+.fd-pair {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  flex: 1;
+  min-height: 150px;
+}
+.fd-pair > div {
+  grid-template-rows: auto 1fr;
+  gap: 8px;
+}
+.fd-pair strong {
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+.fd-board {
+  display: grid;
+  place-items: center;
+  position: relative;
+  overflow: hidden;
+  padding: 12px;
+  min-height: 0;
+  min-width: 0;
+  border-radius: 9px;
+  background-color: #f2f4f7;
+  background-image: radial-gradient(#dfe4ea 0.75px, transparent 0.85px);
+  background-size: 12px 12px;
+}
+.fd-detail > .fd-board {
+  flex: 1;
+  min-height: 150px;
+}
+.fd-board [data-fd-pin] {
+  outline: 4px solid #5c54ff !important;
+  outline-offset: 3px;
+  box-shadow: 0 0 0 8px #ffffffa6 !important;
+}
+.fd-note {
+  text-align: center;
+  font-size: 11px;
+}
+.fd-actions {
+  flex-wrap: wrap;
+}
+.fd-actions button:first-child {
+  margin-right: auto;
+}
+.fd-actions button.fd-primary {
+  background: #4c46dd;
+  color: white;
+  border-color: transparent;
+}
+.fd-actions button.fd-primary:hover:not(:disabled) {
+  background: #3733bd;
+}
+.fd-warning,
+.fd-success {
+  padding: 9px 16px;
+  background: #fff4ea;
+  overflow-wrap: anywhere;
+}
+.fd-success {
+  color: #116d55;
+  background: #edfaf5;
+}
+.fd-switch {
+  display: none;
+}
+@media (max-width: 820px) {
+  .fd-body {
+    grid-template-columns: 196px minmax(0, 1fr);
+  }
+  .fd-detail {
+    padding: 12px;
+  }
+  .fd-switch {
+    display: flex;
+    gap: 5px;
+  }
+  .fd-pair {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .fd-pair[data-side="actual"] > :first-child,
+  .fd-pair[data-side="expected"] > :last-child {
+    display: none;
+  }
+}
+@media (max-width: 600px) {
+  .fd-dialog {
+    height: 96dvh;
+  }
+  .fd-body {
+    display: flex;
+    overflow: auto;
+    flex-direction: column-reverse;
+    justify-content: flex-end;
+  }
+  .fd-detail,
+  .fd-path {
+    overflow: visible;
+    flex: none;
+  }
+  .fd-top small {
+    display: none;
+  }
+  .fd-pair,
+  .fd-detail > .fd-board {
+    min-height: 310px;
+    height: 40dvh;
+    flex: none;
+  }
+  .fd-heading h2 {
+    font-size: 15px;
+  }
+  .fd-top {
+    padding: 6px 12px;
+  }
+}

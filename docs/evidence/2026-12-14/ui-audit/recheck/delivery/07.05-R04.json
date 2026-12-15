@@ -1,0 +1,61 @@
+{
+  "browser": "158.0.8127.108",
+  "log": [
+    [
+      "forma-react-file.zip",
+      44485,
+      "aaf8224cb5f3f2627509b547a940f7a03ae4ec654cf70b3d16fef85d78eb02ac"
+    ],
+    [
+      {
+        "margin": 0,
+        "boxSizing": "border-box",
+        "width": 230,
+        "height": 32,
+        "position": "absolute",
+        "left": 35,
+        "top": 20,
+        "display": "block",
+        "flexShrink": 0,
+        "background": "transparent",
+        "color": "#222222",
+        "borderRadius": 0,
+        "fontSize": 16,
+        "padding": 0,
+        "border": 0,
+        "fontFamily": "system-ui, sans-serif",
+        "fontWeight": 400,
+        "lineHeight": 1.4,
+        "letterSpacing": 0,
+        "whiteSpace": "pre-wrap",
+        "overflowWrap": "break-word"
+      }
+    ],
+    [
+      "React 工程回写\n1 项改动\n写入设计稿\nsrc/Page1.tsx · Mutable · text → 工程侧\n与当前设计冲突\nsrc/Page1.tsx · Mutable · x → 35\n\n请核对上述字段，统一工程和原稿中的取值后重新选择 ZIP。\n\n关闭\n应用到原设计稿"
+    ],
+    [
+      "React 工程回写\n1 项改动\n写入设计稿\nsrc/Page1.tsx · Locked · text → 禁止\n与当前设计冲突\n页面 1 · 图层或父图层已锁定\n\n请核对上述字段，统一工程和原稿中的取值后重新选择 ZIP。\n\n关闭\n应用到原设计稿"
+    ],
+    [
+      "React 工程回写\n1 项改动\n写入设计稿\nsrc/Page1.tsx · Toolbar · children → [\"21c96555-4cad-4c4e-8abb-9c9ecf2acdd2\",\"455e823b-0ca4-417f-885a-97c0186901eb\"]\n与当前设计冲突\n页面 1 · 组件结构受保护：可修改文字和外观，改动结构或内部几何请先显式分离组件\n\n请核对上述字段，统一工程和原稿中的取值后重新选择 ZIP。\n\n关闭\n应用到原设计稿"
+    ],
+    [
+      "Nested.forma",
+      2489,
+      "e139aad8d048653f54398cc565cda1c3b14522b3d5b702e833ce16ba58e4f751"
+    ],
+    [
+      {
+        "state": "通过",
+        "proof": "scripts/check-follow-delivery.mjs 07.05-R04",
+        "result": "同一图层 x 在原稿右移 1、工程改至 35，审阅显示冲突，附带的文字改动也不可应用。独立试改锁定层文字与实例内部层序均拒写，保存检查正文未变。"
+      }
+    ]
+  ],
+  "result": {
+    "state": "通过",
+    "proof": "scripts/check-follow-delivery.mjs 07.05-R04",
+    "result": "同一图层 x 在原稿右移 1、工程改至 35，审阅显示冲突，附带的文字改动也不可应用。独立试改锁定层文字与实例内部层序均拒写，保存检查正文未变。"
+  }
+}

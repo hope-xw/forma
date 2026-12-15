@@ -1,0 +1,17 @@
+{
+  "name": "picker",
+  "browser": "158.0.8127.108",
+  "steps": {
+    "样式": [
+      "Library/Accent\n样式"
+    ],
+    "画板": [
+      "专属画板\n画板"
+    ],
+    "remaining": [
+      1,
+      "保留草稿"
+    ]
+  },
+  "completed": true
+}

@@ -22,7 +22,7 @@ import {
   checkDeleteFenceOp,
 } from "./storage";
 import { stableHash } from "../domain/stable-hash";
-import { transactionDone } from "./storage-parts";
+import { query as requestResult, transactionDone } from "./indexed-db";
 import {
   UNSAVED_EPISODE_TIMESTAMP,
   designEpisodeSchema,
@@ -209,10 +209,7 @@ async function changeLease(
   action: "acquire" | "renew" | "release",
 ) {
   const tx = db.transaction(["tombstones"], "readwrite");
-  const done = new Promise<void>((resolve, reject) => {
-    tx.oncomplete = () => resolve();
-    tx.onabort = () => reject(tx.error ?? new Error("项目记忆锁事务已取消"));
-  });
+  const done = transactionDone(tx, "项目记忆锁事务已取消");
   void done.catch(() => {});
   const store = tx.objectStore("tombstones");
   const lease: Lease | undefined = await requestResult(store.get(key));
@@ -1712,12 +1709,6 @@ export class MemoryProjectMemoryRepository extends ProjectMemoryOperations {
   }
 }
 
-function requestResult<T>(request: IDBRequest<T>): Promise<T> {
-  return new Promise((resolve, reject) => {
-    request.onsuccess = () => resolve(request.result);
-    request.onerror = () => reject(request.error);
-  });
-}
 function parseRow<K extends Store>(store: K, raw: unknown): Records[K] | null {
   if (
     store === "tombstones" &&
@@ -2998,10 +2989,7 @@ export class IndexedDbProjectMemoryRepository extends MemoryProjectMemoryReposit
       mode,
     );
     let changed = false;
-    const complete = new Promise<void>((resolve, reject) => {
-      tx.oncomplete = () => resolve();
-      tx.onabort = () => reject(tx.error ?? new Error("项目记忆事务已取消"));
-    });
+    const complete = transactionDone(tx, "项目记忆事务已取消");
     // Only IndexedDB requests are awaited within the transaction. Concurrent tabs
     // serialize on these stores, including validation, migration and eviction.
     const tables: Tables = {

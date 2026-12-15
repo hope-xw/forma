@@ -1,0 +1,20 @@
+{
+  "name": "skills",
+  "browser": "158.0.8127.108",
+  "steps": {
+    "active": 1,
+    "missing": [
+      "SKILL.md 必须包含非空的 name 和 description"
+    ],
+    "remote": [
+      "remote-study\n用户导入\n外部依赖受限\n已启用\n\napply remote rules\n\n0 份参考资源\n该技能要求联网拉取远端规则且未包含本地参考文件；可补充本地参考文档后离线使用\n查看完整指令\n删除"
+    ],
+    "import": [
+      "layout-study\n用户导入\n完全兼容\n已启用\n\nQA layout guide\n\n0 份参考资源\n查看完整指令\n删除"
+    ],
+    "removed": true,
+    "next": true,
+    "deleted": true
+  },
+  "completed": true
+}

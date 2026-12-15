@@ -1,0 +1,47 @@
+✔ a linked, QA-passed form cannot claim a known masked contact was never provided (32.397292ms)
+✔ confirmation review skips unrelated, protected and ambiguous fields and never requests raw personal data (50.979041ms)
+✔ page worker can use a known asset, local typography and vector paths (1.341666ms)
+✔ worker accepts product facts, child selectors and an inert button from a Codex draft (0.256667ms)
+✔ geometric poster drafts can declare SVG viewport alignment and per-paint opacity (0.307541ms)
+✔ workers cannot choose target IDs, navigation, component slots, network resources or executable markup (0.773333ms)
+✔ two workers and independent cancellation: cancelOne=false (27.592333ms)
+✔ two workers and independent cancellation: cancelOne=true (3.475167ms)
+✔ watchdog switches context automatically without a second user request (2.016375ms)
+✔ segment budget switches context automatically without a second user request (0.2545ms)
+✔ same checkpoint does not repeat indefinitely, and user abort issues no recovery request (0.609542ms)
+✔ a shared two-request budget never dispatches a third provider POST (1.272042ms)
+✔ real SDK coordinator returns partial output and observed usage at the user's request limit (31.553917ms)
+✔ confirmed scope seeds required page IDs, a prose-only generation cannot finish, and ordinary advice remains chat (164.698167ms)
+✔ explicitly requested files survive declared plans, plain editing stays lightweight and exclusions win (2.56125ms)
+✔ completed turn retains its editable snapshot and requested project even after editing or reloading the session (18.928542ms)
+✔ a packaging error cannot turn into an empty download and leaves the other file available (3.444541ms)
+✔ whole-file delivery keeps a disconnected state and sibling design pages while opening on the requested home screen (5.5135ms)
+✔ a new two-page plan shares its brief, reuses the selected blank and can finish the detail first (30.295667ms)
+✔ the coordinator connects both validated click buttons together, even with a hidden duplicate (10.576375ms)
+✔ the museum and signup plans connect end to end even with unordered edges (10.9795ms)
+✔ two disconnected pairs and a cycle that skips a page get no automatic wiring (10.832333ms)
+✔ no partial button wiring for other triggers, canceled pages or missing controls (5.47ms)
+✔ receipts identify the unique visible planned button on each page and leave ambiguous wiring to the coordinator (1.643083ms)
+✔ a clipped page illustration keeps its path coordinate system during coordinator repairs (4.888375ms)
+✔ all three or four fresh screens can start while the first is still waiting (8.040125ms)
+✔ a fresh plan never launches a partial batch or supplants a reference under construction (1.402792ms)
+✔ drafting without a reference cannot consume the last request or extend an existing design (0.848917ms)
+✔ three streams refill freed lanes across waves without waiting for slow peers or another coordinator round (9.693625ms)
+✔ a stalled or truncated draft cannot publish late content or delay its replacement (3.738583ms)
+✔ abort cancels all four active workers and leaves queued boards unallocated (2.896625ms)
+✔ workers only fan out from an unrestricted session or a single editable blank (0.873209ms)
+✔ worker transport retries cannot take the last coordinator request (0.271208ms)
+✔ worker caps keep a coordinator slot, and a provider throttle suspends the pending queue (8.665ms)
+✔ malformed bridge operations are rejected atomically and other page QA remains independent (3.70625ms)
+✔ 08.19-R04: dropping a confirmed page, changing a flow destination or leaving a blank cannot complete (4.12575ms)
+✔ 08.19-R05: a prewired button or branching plan leaves routing to the coordinator (7.17475ms)
+✔ 08.20-R04: pins, alternatives, unsupported bridge and inadequate allowance do not start workers (0.364708ms)
+✔ 08.21-R04: retries, continuation, workers and coordinator share cap, non-generation services never consume slots (0.230125ms)
+ℹ tests 39
+ℹ suites 0
+ℹ pass 39
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 941.07825

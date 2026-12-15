@@ -1,0 +1,32 @@
+{
+  "browser": "158.0.8127.108",
+  "viewport": {
+    "width": 1460,
+    "height": 960
+  },
+  "entry": "http://127.0.0.1:5202/?editor=1",
+  "ids": "04.03-R05",
+  "notes": [
+    {
+      "label": "size",
+      "value": {
+        "before": [
+          30,
+          100,
+          230
+        ],
+        "after": [
+          30,
+          160,
+          230
+        ]
+      }
+    }
+  ],
+  "errors": [],
+  "check": {
+    "state": "通过",
+    "result": "锁比例 80×64 改为 100×80，点击右边再 ⇧点左边得到 stretch，父宽加 60 后子宽 160，两边不动。",
+    "proof": "scripts/check-follow-canvas.mjs 04.03-R05，04.03-R05.json"
+  }
+}

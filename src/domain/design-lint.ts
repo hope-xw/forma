@@ -1,7 +1,12 @@
 import type { DesignDocument, DesignNode } from "./document";
 import type { Operation } from "./commands";
 import type { ReusableStyle } from "./design-system-schema";
-import { hexToRgb, rgbToHex } from "./color";
+import {
+  hexToRgb,
+  parseColorInput,
+  rgbToHex,
+  srgbContrastRatio,
+} from "./color";
 import { layoutBounds, type Rect } from "./geometry";
 import { effectiveModes, resolveNode, resolveVariable } from "./design-system";
 import { applyReusableStyle, bindVariable } from "./design-system-actions";
@@ -30,36 +35,13 @@ export interface LintIssue {
 }
 
 function normalizeHex(hex: string): string {
-  const raw = hex.trim().replace(/^#/, "");
-  if (/^[0-9a-f]{3}$/i.test(raw))
-    return (
-      "#" +
-      raw[0] +
-      raw[0] +
-      raw[1] +
-      raw[1] +
-      raw[2] +
-      raw[2]
-    ).toLowerCase();
-  if (/^[0-9a-f]{6}$/i.test(raw)) return "#" + raw.toLowerCase();
-  return "#000000";
-}
-
-function relativeLuminance(hex: string): number {
-  const [r, g, b] = hexToRgb(normalizeHex(hex)).map((channel) => {
-    const s = channel / 255;
-    return s <= 0.03928 ? s / 12.92 : ((s + 0.055) / 1.055) ** 2.4;
-  });
-  return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+  return parseColorInput(hex, "HEX") ?? "#000000";
 }
 
 /** WCAG 2.1 contrast ratio between two sRGB hex colors, rounded to 2 decimals. */
 export function contrastRatio(fgHex: string, bgHex: string): number {
-  const l1 = relativeLuminance(fgHex);
-  const l2 = relativeLuminance(bgHex);
-  const lighter = Math.max(l1, l2);
-  const darker = Math.min(l1, l2);
-  return Math.round(((lighter + 0.05) / (darker + 0.05)) * 100) / 100;
+  const ratio = srgbContrastRatio(normalizeHex(fgHex), normalizeHex(bgHex));
+  return Math.round(ratio * 100) / 100;
 }
 
 /** WCAG 2.1 grade evaluation for normal or large text. */

@@ -1,0 +1,24 @@
+{
+  "browser": "158.0.8127.108",
+  "viewport": {
+    "width": 1460,
+    "height": 960
+  },
+  "entry": "http://127.0.0.1:5202/?editor=1",
+  "ids": "04.27-R02",
+  "notes": [
+    {
+      "label": "controls",
+      "value": {
+        "mixed": false,
+        "disabled": true
+      }
+    }
+  ],
+  "errors": [],
+  "check": {
+    "state": "通过",
+    "result": "文本框单选读到 Email，混选普通矩形不显示可访问名称，锁定文本框后输入禁用。",
+    "proof": "scripts/check-follow-canvas.mjs 04.27-R02，04.27-R02.json"
+  }
+}

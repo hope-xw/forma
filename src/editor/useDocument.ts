@@ -56,11 +56,12 @@ export function useDocument({
   // A callback obtained before entering inspection must not write even after leaving it.
   const mode = useMemo(() => ({ devMode }), [devMode]);
   const liveMode = useRef(mode);
+  const replacingFile = useRef(false);
   useLayoutEffect(() => {
     liveMode.current = mode;
   }, [mode]);
   const canDesign = useCallback(
-    () => !mode.devMode && liveMode.current === mode,
+    () => !mode.devMode && liveMode.current === mode && !replacingFile.current,
     [mode],
   );
   const [inspectionPage, setInspectionPage] = useState<string>();
@@ -214,6 +215,15 @@ export function useDocument({
       );
     return repository.getDocumentEpoch?.();
   }, [repository, hasUncommittedReplacementBoundary]);
+  const released = useRef<DesignDocument | null>(null);
+  const hasUnsavedChanges = useCallback(() => {
+    if (protectCacheRef.current)
+      return historyRef.current.present !== initial.document;
+    return (
+      historyRef.current.present !== savedDocumentRef.current ||
+      (!!pending.current && pending.current.doc !== historyRef.current.present)
+    );
+  }, [initial.document]);
   const saved = !protectCache && savedDocument === history.present;
   useEffect(() => {
     if (protectCache || saved) return;
@@ -241,6 +251,7 @@ export function useDocument({
     return () => {
       if (
         !protectCacheRef.current &&
+        released.current !== historyRef.current.present &&
         historyRef.current.present !== savedDocumentRef.current
       ) {
         void saveLatest(historyRef.current.present).catch(() => {});
@@ -249,12 +260,12 @@ export function useDocument({
   }, [saveLatest]);
   const flushSave = useCallback(async () => {
     if (protectCacheRef.current) return;
-    if (historyRef.current.present !== savedDocumentRef.current) {
+    if (hasUnsavedChanges()) {
       await saveLatest(historyRef.current.present);
     } else if (pending.current) {
       await pending.current.promise;
     }
-  }, [saveLatest]);
+  }, [saveLatest, hasUnsavedChanges]);
   useEffect(() => {
     if (saved || protectCache) return;
     const guard = (event: BeforeUnloadEvent) => {
@@ -353,6 +364,7 @@ export function useDocument({
     ): false | void => {
       if (
         mode !== liveMode.current ||
+        replacingFile.current ||
         !operations.length ||
         documentSession !== documentSessionRef.current ||
         (isExternalPreviewRef.current && !options?.allowOverExternalPreview)
@@ -476,6 +488,56 @@ export function useDocument({
     },
     [canDesign, branchOf, replaceHistory, saveReplacement, takeFinishedHistory],
   );
+  // A file replacement publishes history only after BOTH documents commit.
+  // Until then, all edit sources (including async tool replies) see the old file.
+  const replaceFromFile = useCallback(
+    async (
+      incoming: DesignDocument,
+      original: DesignDocument,
+      backup: DesignDocument,
+      stillCurrent: () => boolean,
+    ) => {
+      const current = historyRef.current;
+      if (!canDesign() || current.present !== original || !stillCurrent())
+        throw new Error("当前稿已变更，请重新选择文件。");
+      if (
+        protectCacheRef.current ||
+        recoveryInProgress.current ||
+        previewRef.current ||
+        activeAgentTurnRef.current
+      )
+        throw new Error("请先完成恢复、预览或生成，再替换当前设计。");
+      if (savedDocumentRef.current !== original)
+        throw new Error("当前稿尚未保存。请先保存或另存副本，再替换。");
+      const next = { ...incoming, revision: original.revision + 1 };
+      replacingFile.current = true;
+      try {
+        const promise = repository.save(next, {
+          replacedDocument: true,
+          backup: {
+            document: backup,
+            stillCurrent: () =>
+              current === historyRef.current &&
+              mode === liveMode.current &&
+              stillCurrent(),
+          },
+        });
+        pending.current = { doc: next, promise };
+        await promise;
+        const branch = nextBranchIdRef.current++;
+        branchIdsRef.current.set(next, branch);
+        lastSavedBranchRef.current = branch;
+        savedDocumentRef.current = next;
+        setSavedDocument(next);
+        replaceHistory(commit(current, next), true);
+        setError("");
+      } finally {
+        if (pending.current?.doc === next) pending.current = null;
+        replacingFile.current = false;
+      }
+    },
+    [canDesign, mode, repository, replaceHistory],
+  );
   return {
     devMode,
     hasActiveAgentTurn: () => !!activeAgentTurnRef.current,
@@ -506,6 +568,8 @@ export function useDocument({
     undo,
     redo,
     importDocument,
+    replaceFromFile,
+    isReplacingFile: () => replacingFile.current,
     async recoverPrevious() {
       if (!canDesign() || recoveryInProgress.current) return;
       let recoverySession = documentSessionRef.current;
@@ -570,7 +634,7 @@ export function useDocument({
       }
     },
     switchPage(id: string) {
-      if (mode !== liveMode.current) return;
+      if (mode !== liveMode.current || replacingFile.current) return;
       if (mode.devMode) {
         if (historyRef.current.present.pages?.some((page) => page.id === id))
           setInspectionPage(id);
@@ -589,6 +653,10 @@ export function useDocument({
     setError,
     saved,
     flushSave,
+    hasUnsavedChanges,
+    releaseDraft: (doc: DesignDocument) => {
+      released.current = doc;
+    },
     canUndo:
       !devMode &&
       (history.past.length > 0 || !!activeAgentTurnRef.current?.stepCount),

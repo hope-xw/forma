@@ -1,0 +1,53 @@
+{
+  "browser": "158.0.8127.108",
+  "viewport": {
+    "width": 1460,
+    "height": 960
+  },
+  "entry": "http://127.0.0.1:5202/?editor=1",
+  "ids": "04.04-R06",
+  "notes": [
+    {
+      "label": "wrap",
+      "value": [
+        [
+          "A",
+          null,
+          "free",
+          null
+        ],
+        [
+          "0d412347-81a9-47e1-a303-3edfacefa6b4",
+          "A",
+          "column",
+          null
+        ],
+        [
+          "B",
+          "0d412347-81a9-47e1-a303-3edfacefa6b4",
+          "free",
+          null
+        ],
+        [
+          "C",
+          "0d412347-81a9-47e1-a303-3edfacefa6b4",
+          "free",
+          null
+        ]
+      ]
+    },
+    {
+      "label": "offsetTop",
+      "value": {
+        "before": 76,
+        "after": 0
+      }
+    }
+  ],
+  "errors": [],
+  "check": {
+    "state": "通过",
+    "result": "⇧A 后 B/C 共同进入新容器。B 绝对定位后 C 上移 76 px，两步撤销分别恢复间隙和同级顺序。",
+    "proof": "scripts/check-follow-canvas.mjs 04.04-R06，04.04-R06.json"
+  }
+}

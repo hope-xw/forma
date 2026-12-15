@@ -1,5 +1,44 @@
 # Forma 手动设计与交付验收
 
+**0.30.0 · 2026-12-15**　[改版对照与保稿实测](evidence/2026-12-15/flow/README.md) · [复验样例包](evidence/2026-12-15/flow/teahouse-demo.zip) · [73 个浏览器场景和 42 份工程](evidence/2026-12-15/flow/regression.json) · [macOS arm64 桌面验收](evidence/2026-12-15/desktop-0.30.0.json)。发布检查 1,962 通过、2 跳过。桌面为临时签名，未公证。
+
+## 2026-12-15 · 文件、授权与改版对照
+
+[五项 P0](evidence/2026-12-15/p0/README.md)从用户入口复验通过，涉及 7 条需求。原 605 条中 552 通过。新增 [06.07 改版对照](specs/FLOW-COMPARISON.md)四条通过，[当前台账](evidence/2026-12-15/product-review/ledger/index.html)合计 124 模块、609 条，556 通过、39 未满足、10 待验、3 待补证、1 需澄清。其余 598 条沿用复审结果。
+
+[茶单实测](evidence/2026-12-15/flow/README.md)覆盖录制、工程回写、定位、恢复、撤销重做、刷新与四步独立交付，优先于下列修复前记录。执行 `python3 scripts/check-forma-current.py` 复核，`--write` 重建当前台账。外部真机、盲评、独立用户工时未补。
+
+## 2026-12-15 · 0.29.1 Web 重点复审
+
+[复审报告](evidence/2026-12-15/product-review/README.md) · [原编号对照](evidence/2026-12-15/product-review/ledger/index.html) · [处理顺序](initiatives/2026-12-15-forma-product/TASKS.md)
+
+Chrome 159，macOS arm64，隔离生产预览。五条文件路径各两次，确认非当前副本单击删除、原位导入后旧稿不可恢复、冲突后切工作台即可丢失未保存内容。[跨页保护](evidence/2026-12-15/product-review/manual/ui/README.md)四组中一组失守，立即撤销可恢复。受控请求表明联网许可跨轮保留，未执行真实外发。原 604 条建议调整 5 条，另列 08.06-R04。[茶单工程](evidence/2026-12-15/product-review/replay/README.md)的错误跳转由实验注入，原导出正向路径可用。全表未在本日重跑。
+
+## 2026-12-14 · 0.29.1 Web 与 0.29.0 安装版离屏复验
+
+[第二轮 238 条](evidence/2026-12-14/ui-audit/recheck/README.md) · [待补证据](evidence/2026-12-14/ui-audit/recheck/EXTERNAL.md) · [分组索引](specs/ui/README.md) · [实拍和检索](evidence/2026-12-14/ui-audit/index.html) · [新增 25 项方案](initiatives/2026-12-14-ui-audit/RECHECK-PLAN.md)
+
+macOS arm64，Chrome 158 为主。229 条原待验中 195 通过、24 未满足、10 项仍缺外部证据。9 条历史中 8 通过、1 未满足。累计 604 条中 551 通过、43 未满足、10 待验。先处理满签淘汰未保存稿的风险。实测还发现换图丢焦点、属性拖动回退、工程缺失文件误判、助手草稿切换中断等问题。真实茶室工程第二次下载构建后闭环通过，第一次中断保留为未满足。实体机与独立盲评未补齐。
+
+[复跑说明](evidence/2026-12-14/ui-audit/recheck/RUN.md)区分受控模型、实际 CLI、独立工程、系统及仿真范围。两引擎均验证离线报告，不能外推为 238 条跨引擎通过。无运行时修复或新安装包。
+
+## 2026-12-14 · 首轮 0.29.1 Web 全入口盘点与任务抽验
+
+[清单与状态](specs/ui/README.md) · [走查实拍](evidence/2026-12-14/ui-audit/REVIEW.md) · [结果与复跑](evidence/2026-12-14/ui-audit/REPORT.md) · [问题及复测条件](initiatives/2026-12-14-ui-audit/PLAN.md)
+
+macOS arm64，原表 61 个编号保留，合计 123 个模块、604 条需求。检查 69 条旧控件、54 条命令和 105 份 TSX 的归属。348 项通过、229 项待验、9 项仅有历史依据，18 项未满足中 17 项归并为本轮 13 个问题，另 1 项沿用下方 iOS 模拟器重载记录。
+
+Chrome 158 默认 73 场通过，42 份界面导出的 React 工程独立安装、构建和浏览器验证通过。另跑 7 个具名场景，含观察脚本。Chrome 与 WebKit 27.2 分别走查前 24 步，后 11 个专项观察点限 Chrome。单击删除、原位替换、画板重合、评论不可达、输入值漏检、错误描边读数和同名动效跳动仍可复现。两份往返稿 20 板 1,828 层几何最大差为 0 CSS px，仍有逐像素差异。未复验桌面、实体手机及真实模型质量。
+
+## 2026-12-14 · 0.29.1 移动原型与表单
+
+[环境、原始记录和复跑](evidence/2026-12-14/mobile-pilot/REPORT.md) · [可编辑返回副本](evidence/2026-12-14/mobile-pilot/aura-back.forma) · [门禁及版本判定](evidence/2026-12-14/mobile-pilot/release.json)
+
+- 在图层树和原型面板设置重置与返回，保存重开。100% 预览从 Y=120 进入工作台顶部，返回 120 后继续滚到 55，重置到 0。另测详情输入不重放重置。反馈表单五档宽度均保留左右 12 px，字号 16 px。
+- macOS arm64，Chrome 158 和 WebKit 27.2 各跑 6 个指定场景与 6 份独立工程，均通过。0.29.1 重新导出五份试点工程，Pixel 7 与 iPhone 14 档案各通过五份。Chrome 订单仿真为竖横竖视口切换，输入只模拟缩小视口。
+- Safari 模拟器验证两主题点按、滚动返回、软件键盘和一次本地提交。iOS 17.5 六项共七次通过。iOS 26.2 首轮五项通过，额外的原稿桌面官网路径在修复后六次有三次 WebContent 收到 SIGBUS，换回旧运行时也复现。实体设备 0 台，3B 未关闭。
+- 单测 1,922 通过，2 跳过，0 失败。常规 Web 修订，暂缓桌面打包。尚无 0.29.1 桌面验收。
+
 ## 2026-12-12 · 0.29.0 从空白稿到工程改版
 
 [操作与测量口径](evidence/2026-12-12/observed-workflows/SUMMARY.md) · [并行耗时](evidence/2026-12-12/observed-workflows/SUMMARY.md#等待与并行) · [实机验收](evidence/2026-12-12/desktop-0.29.0.json)

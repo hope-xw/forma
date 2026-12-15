@@ -1,0 +1,9 @@
+{
+  "date": "2026-12-14",
+  "platform": "macOS",
+  "online": {
+    "xcrun xctrace list devices (Devices, excluding host and simulators)": { "iPhone": 0 },
+    "adb devices -l": { "Android": 0 }
+  },
+  "identifiers": "设备标识已省略"
+}

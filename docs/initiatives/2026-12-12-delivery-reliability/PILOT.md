@@ -1,10 +1,14 @@
 # 0.27.0 二轮改版试验记录单
 
-最近更新日期 2026-12-12 · 状态 **草案，未收集真实试用数据** · 关联源码 [编辑器](../../../src/editor/) · [Agent](../../../src/agent/harness/) · [React 工程](../../../src/compiler/) · [回写](../../../src/infrastructure/project-writeback.ts)
+最近更新日期 2026-12-14 · 状态 **草案，未收集真实试用数据** · 关联源码 [编辑器](../../../src/editor/) · [Agent](../../../src/agent/harness/) · [React 工程](../../../src/compiler/) · [回写](../../../src/infrastructure/project-writeback.ts)
 
 本页用于记录[下一阶段三项试验](TASKS.md#三项试验和决策规则)。以下为建议题目。每次用原始测试文件的独立副本，复制空白记录单，给样本分配本地编号。保留失败、中断和放弃的记录。校验时凭样本号关联原稿、改版后原稿、工程、操作记录及差异。公开材料移除参与者姓名、业务数据和访问凭据。
 
 ## 一、移动真机
+
+**3B 阶段记录**　[2026-12-14 移动验证](../../evidence/2026-12-14/mobile-pilot/REPORT.md)分列 iOS Simulator 上的 Safari、桌面 Chrome 和 WebKit 移动仿真。实体机 0 台，下表留给实体机实测。下文结对题 3B 是另一项任务。
+
+Aura 原稿中「移动主按钮」跳转到工作台，左上角「工作区切换器」进入桌面官网。要测历史返回，请另开[带返回动作的副本](../../evidence/2026-12-14/mobile-pilot/aura-back.forma)，勾选「重置目标滚动位置」的移动主按钮应进入工作台顶部，轻点切换器应恢复原滚动位置和按钮焦点。输入用[反馈表单工程](../../evidence/2026-12-14/mobile-pilot/form.zip)，在字段靠右处点按，键入 `designer@example.test`，收起键盘后提交到本地模拟接口。实测时另记系统与浏览器版本、字号、屏幕方向、视口和 DPR、焦点、键盘前后可视高度、每次跳转和提交次数及异常。
 
 使用[浅色订单稿](../../evidence/2026-12-12/delivery-reliability/samples/orders-light.forma)、[深色订单稿](../../evidence/2026-12-12/delivery-reliability/samples/orders-dark.forma)及[配套工程](../../evidence/2026-12-12/delivery-reliability/index.html#sample)。另用 [Aura](../../../public/examples/aura-showcase.forma.json) 的移动落地页验证长页面。先在测试网络本地运行独立工程。记录设备实际视口和 DPR，避免把电脑窗口宽度图当成硬件结果。
 

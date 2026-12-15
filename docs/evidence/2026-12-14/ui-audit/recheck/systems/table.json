@@ -1,0 +1,26 @@
+{
+  "name": "table",
+  "browser": "158.0.8127.108",
+  "steps": {
+    "edges": [
+      {
+        "x": 6,
+        "y": 6,
+        "width": 697,
+        "height": 444
+      },
+      {
+        "x": 18,
+        "y": 30,
+        "width": 697,
+        "height": 444
+      }
+    ],
+    "last": [
+      183,
+      "变量名称 Row30"
+    ],
+    "escape": true
+  },
+  "completed": true
+}

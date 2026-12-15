@@ -1,3 +1,4 @@
+import { useTurnSearch } from "./useTurnSearch";
 import { agentTargets, assertAgentWrite } from "../../agent/edit-scope";
 import {
   matchesConfirmedDraft,
@@ -48,6 +49,7 @@ import type {
   PersistedAgentSession,
 } from "../../agent/harness/types";
 import {
+  captureManualEditBaseline,
   captureNodeDigest,
   computeManualEditDiff,
   manualEditBaseline,
@@ -97,7 +99,6 @@ import {
 import {
   fetchAgentStatus,
   fetchManagedCliStatus,
-  fetchSearchProviders,
   type DetectedManagedCliPublic,
   fetchSkills,
   hasConfiguredAgentHint,
@@ -424,11 +425,6 @@ export function useAgentSession({
     const id = readPreference("managedCli");
     return id === "claude" || id === "opencode" || id === "dsh" ? id : "codex";
   });
-  const [webSearchEnabled, setWebSearchEnabled] = useState(
-    () => readPreference("webSearchEnabled") === "true",
-  );
-  const [searchNote, setSearchNote] = useState("");
-  const searchCheck = useRef<AbortController | null>(null);
   const [engineOpen, setEngineOpen] = useState(false);
   const [detectedClis, setDetectedClis] = useState<
     DetectedManagedCliPublic[] | null
@@ -448,7 +444,6 @@ export function useAgentSession({
       });
     return () => controller.abort();
   }, [engineOpen]);
-  useEffect(() => () => searchCheck.current?.abort(), []);
   function chooseEngine(cli?: ManagedCliId) {
     const mode = cli ? "managed-cli" : "builtin";
     setEngineMode(mode);
@@ -458,29 +453,6 @@ export function useAgentSession({
       writePreference("managedCli", cli);
     }
     setEngineOpen(false);
-  }
-  function toggleWebSearch() {
-    searchCheck.current?.abort();
-    const enabled = !webSearchEnabled;
-    setWebSearchEnabled(enabled);
-    writePreference("webSearchEnabled", String(enabled));
-    setSearchNote("");
-    if (!enabled || engineMode !== "builtin") return;
-    const controller = new AbortController();
-    searchCheck.current = controller;
-    void fetchSearchProviders(controller.signal)
-      .then((status) => {
-        const active = status.activeProvider
-          ? status.providers[status.activeProvider].configured
-          : Object.values(status.providers).some((p) => p.configured);
-        if (!controller.signal.aborted && (!status.enabled || !active))
-          setSearchNote(
-            "在模型设置中启用 Tavily、Brave Search 或 Exa 后即可联网参考。",
-          );
-      })
-      .catch((err: Error) => {
-        if (!controller.signal.aborted) setSearchNote(err.message);
-      });
   }
   const [localConfigOpen, setLocalConfigOpen] = useState(false);
   const [skillsOpen, setSkillsOpen] = useState(false);
@@ -619,6 +591,14 @@ export function useAgentSession({
   const drawerToggleRef = useRef<HTMLButtonElement>(null);
   const composerRef = useRef<HTMLTextAreaElement>(null);
   const scopeId = memoryScope.scopeProjectId;
+  const turnSearch = useTurnSearch(
+    effectiveFileKey,
+    document.id,
+    scopeId,
+    tabActive,
+    localCodex,
+    engineMode === "managed-cli",
+  );
 
   useLayoutEffect(() => {
     setMentions([]);
@@ -1055,7 +1035,7 @@ export function useAgentSession({
   }
 
   function openModelConfig() {
-    setSearchNote("");
+    turnSearch.reset();
     if (onOpenConfig) {
       onOpenConfig();
     } else {
@@ -1145,6 +1125,7 @@ export function useAgentSession({
   }
 
   function activateSession(session: StoredSession) {
+    turnSearch.reset();
     activeSession.current = session;
     setMessages(session.turns);
     setUndoableTurn(null);
@@ -1496,6 +1477,7 @@ export function useAgentSession({
 
     let liveEpisodes: DesignEpisode[];
     let sessionIdentity: SessionIdentity;
+    let webSearchEnabled: boolean;
     setBusy(true);
     stopDraftRef.current = null;
     setActivePageTasks([]);
@@ -1507,6 +1489,11 @@ export function useAgentSession({
     setLiveStatus("");
     setElapsedSec(0);
     try {
+      webSearchEnabled = await turnSearch.consume(
+        inputReq.clearComposer === true,
+        !forceGateway && engineMode === "managed-cli",
+        controller.signal,
+      );
       await loadingSessions.current;
       if (controller.signal.aborted) return;
       sessionIdentity = await resolveSessionIdentity();
@@ -1625,6 +1612,7 @@ export function useAgentSession({
       createdAt: inputReq.restoredTurn?.createdAt ?? new Date().toISOString(),
       id: userMsgId,
       role: "user",
+      webSearchRequested: effectiveLocalCodex ? undefined : webSearchEnabled,
       text: trimmed,
       mentions: inputReq.mentions.length ? inputReq.mentions : undefined,
       attachments:
@@ -2214,11 +2202,12 @@ export function useAgentSession({
         title: session.turns.length ? session.title : trimmed.slice(0, 48),
         updatedAt: now,
         lastRevision: liveDoc.revision,
-        lastNodeDigest: captureNodeDigest(liveDoc),
-        lastDigestPageId: liveDoc.activePage,
-        lastDigestEpoch: sessionIdentity.expectedDocumentEpoch,
-        lastDigestLifetime: sessionIdentity.expectedLifetimeToken,
-        protectedEdits,
+        ...captureManualEditBaseline(
+          session,
+          liveDoc,
+          sessionIdentity,
+          protectedEdits,
+        ),
         nodeLedger: ledger,
         sessionSummary: summary,
         compactedThroughId,
@@ -2679,12 +2668,7 @@ export function useAgentSession({
   const incompleteSummary = busy ? null : incompleteTurnSummary(latestTurn);
   const recoveryPolicy =
     !localCodex && engineMode === "builtin" && !requestCap
-      ? reloadPolicy(
-          activeProfile,
-          webSearchEnabled,
-          parallelPages,
-          parallelPageLimit,
-        )
+      ? reloadPolicy(activeProfile, false, parallelPages, parallelPageLimit)
       : "";
   const liveRecoveryPolicy = useRef(recoveryPolicy);
   liveRecoveryPolicy.current = recoveryPolicy;
@@ -3488,9 +3472,9 @@ export function useAgentSession({
       chooseEngine,
       detectedClis,
       cliError,
-      webSearchEnabled,
-      toggleWebSearch,
-      searchNote,
+      webSearchEnabled: turnSearch.enabled,
+      toggleWebSearch: turnSearch.toggle,
+      searchNote: turnSearch.note,
       openModelConfig,
       localCodex,
       onLocalCodexChange,

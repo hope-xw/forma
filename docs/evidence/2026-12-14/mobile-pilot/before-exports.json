@@ -1,0 +1,114 @@
+{
+  "Pixel 7": {
+    "browser": "158.0.8127.108",
+    "start": {
+      "id": "mkt-mobile",
+      "viewport": [
+        412,
+        839
+      ],
+      "visualHeight": 839,
+      "scroll": [
+        0,
+        120
+      ],
+      "focus": "BODY"
+    },
+    "workspace": {
+      "id": "ws-desktop",
+      "viewport": [
+        412,
+        839
+      ],
+      "visualHeight": 839,
+      "scroll": [
+        0,
+        61
+      ],
+      "focus": "ws-desktop",
+      "backY": -40
+    },
+    "back": {
+      "id": "mkt-mobile",
+      "viewport": [
+        412,
+        839
+      ],
+      "visualHeight": 839,
+      "scroll": [
+        0,
+        21
+      ],
+      "focus": "mkt-mob-cta"
+    },
+    "after": {
+      "id": "mkt-mobile",
+      "viewport": [
+        412,
+        839
+      ],
+      "visualHeight": 839,
+      "scroll": [
+        0,
+        0
+      ],
+      "focus": "mkt-mob-cta"
+    }
+  },
+  "iPhone 14": {
+    "browser": "27.2",
+    "start": {
+      "id": "mkt-mobile",
+      "viewport": [
+        390,
+        664
+      ],
+      "visualHeight": 664,
+      "scroll": [
+        0,
+        120
+      ],
+      "focus": "BODY"
+    },
+    "workspace": {
+      "id": "ws-desktop",
+      "viewport": [
+        390,
+        664
+      ],
+      "visualHeight": 664,
+      "scroll": [
+        0,
+        120
+      ],
+      "focus": "ws-desktop",
+      "backY": -99
+    },
+    "back": {
+      "id": "mkt-mobile",
+      "viewport": [
+        390,
+        664
+      ],
+      "visualHeight": 664,
+      "scroll": [
+        0,
+        0
+      ],
+      "focus": "mkt-mob-cta"
+    },
+    "after": {
+      "id": "mkt-mobile",
+      "viewport": [
+        390,
+        664
+      ],
+      "visualHeight": 664,
+      "scroll": [
+        0,
+        0
+      ],
+      "focus": "mkt-mob-cta"
+    }
+  }
+}

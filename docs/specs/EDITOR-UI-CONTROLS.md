@@ -1,6 +1,6 @@
 # 编辑器功能入口、图标按钮与悬停提示规格
 
-- **最近更新**：2026-12-12
+- **最近更新**：2026-12-15
 - **状态**：已实施并验收
 - **核心实现**：[TooltipHost.tsx](../../src/editor/TooltipHost.tsx)、[ui3-theme.css](../../src/editor/ui3-theme.css)、[canvas-feel.css](../../src/editor/canvas-feel.css)、[agent-wave-a.css](../../src/editor/agent-wave-a.css)、[agent-wave-b.css](../../src/editor/agent-wave-b.css)、[Inspector.tsx](../../src/editor/Inspector.tsx)、[Canvas.tsx](../../src/editor/Canvas.tsx)及各编辑器区域组件
 - **关联验收**：[编辑器验收记录](../EDITOR-ACCEPTANCE.md)
@@ -12,6 +12,10 @@
 **0.25.0 生效的多页行为**见[多页设计任务的执行与交付](AGENT-DESIGN-DELIVERY.md)。下文早期版本中的步数终止与连接描述仅用于历史对照。
 
 ---
+
+## 2026-12-15 生效的入口与限制
+
+左栏导入与文件菜单打开默认独立文件；「替换当前设计…」先确认并保留独立旧稿。删除确认后进入最近删除，清除另行确认。切签、关闭、新建遇保存冲突时留在原稿，可下载、另存或二次确认放弃。跨页手改子层受保护，联网许可只供本次发送。详见[逐条实测](../evidence/2026-12-15/p0/README.md)。预览中主动记录，保护后在预览按钮旁打开[改版对照](FLOW-COMPARISON.md)。若和早期入口描述不一致，以此段为准。
 
 ## 设计助手的引擎、联网参考与多页计划
 
@@ -218,11 +222,13 @@
 
 ## 五、全产品功能入口完整台账
 
+本节保留原七区控件分组。按当前实际位置查[模块及需求](ui/README.md)，或从[本节各控件](ui/CONTROLS.md)、[编辑命令表](ui/COMMANDS.md)反查。验收时同时测试展开左栏、收起左栏和紧凑布局。
+
 以下 7 大区域清单与源码属性一一对应，作为全站入口基线。
 
 ### 1. 顶部全局栏 — [App.tsx](../../src/editor/App.tsx)
 
-顶栏文件名区域新增「图层与资源面板」「属性面板」，带 `aria-expanded` 和 `aria-controls`。顶栏右侧按钮采用 `.toolbar-sep` 分为三组：`[新建 | 命令面板 | 变量与样式]` · `[下载源文件 | 查看代码 | 原型预览]` · `[快捷键指南 | 导出]`。
+顶栏文件名区域提供「图层与资源面板」「属性面板」，带 `aria-expanded` 和 `aria-controls`。常规宽度展开左栏时，「操作」「变量」在左栏且提示向右。左栏收起或进入紧凑布局时，命令面板和变量与样式在顶栏提示向下。开发检查时禁用变量编辑。
 
 | 控件 | 样式类 | 弹出方向 | `data-tip` | `data-tip-kbd` | `data-tip-desc` |
 | --- | --- | --- | --- | --- | --- |
@@ -232,7 +238,7 @@
 | 快捷键指南 | `.icon-btn` | `bottom` | 快捷键指南 | `?` | 查看画布导航、选择、编辑与绘图快捷键 |
 | 新建空白文件 | `.icon-btn` | `bottom` | 新建空白文件 | — | 在独立存储空间创建一份新的空白设计文件 |
 | 命令面板 | `.icon-btn` | `bottom` | 命令面板 | `⌘K` | 搜索并快速执行编组、对齐、图层和视图命令 |
-| 下载设计源文件 | `.icon-btn` | `bottom` | 下载设计源文件 | — | 保存可继续编辑的 design.forma.json 本地文件 |
+| 下载设计源文件 | `.icon-btn` | `bottom` | 下载设计源文件 | — | 保存可双击直接打开的 .forma 原生设计文件 |
 | 查看 React 代码 | `.icon-btn` | `bottom` | 查看 React 代码 | — | 预览当前画板的 React + TypeScript 源码 |
 | 原型交互预览 | `.icon-btn` | `bottom` | 原型交互预览 | — | 在播放器中测试跨页跳转、浮层与响应式视口 |
 | 导出独立工程 | `.header-export-btn` | `bottom` | 导出独立 React 工程 | — | 打包选中画板与原型依赖为可直接构建的 Vite + TS ZIP |

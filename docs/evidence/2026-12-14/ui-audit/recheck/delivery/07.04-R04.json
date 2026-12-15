@@ -1,0 +1,26 @@
+{
+  "browser": "158.0.8127.108",
+  "log": [
+    [
+      "开发标注\n1\n规范 Spec\n开发 Dev\n交互 Interaction\n无障碍 A11y\n尺寸\n间距\n圆角\n字体\n颜色\n阴影\n保存标注\n取消\n无障碍 A11y\n\n核对字号与颜色\n\n颜色\n字体"
+    ],
+    [
+      "画板\nHome\nReady for dev\n320 × 300 px\n1 条标注"
+    ],
+    [
+      "画板\nHome\nCompleted\n320 × 300 px\n1 条标注"
+    ],
+    [
+      {
+        "state": "通过",
+        "proof": "scripts/check-follow-delivery.mjs 07.04-R04",
+        "result": "Home 标记 Ready 后空选区可定位；Completed 更新列表，未标记后移除。无障碍标注关联颜色与字体，删除后消失，按只读约定退出检查再撤销后恢复。"
+      }
+    ]
+  ],
+  "result": {
+    "state": "通过",
+    "proof": "scripts/check-follow-delivery.mjs 07.04-R04",
+    "result": "Home 标记 Ready 后空选区可定位；Completed 更新列表，未标记后移除。无障碍标注关联颜色与字体，删除后消失，按只读约定退出检查再撤销后恢复。"
+  }
+}

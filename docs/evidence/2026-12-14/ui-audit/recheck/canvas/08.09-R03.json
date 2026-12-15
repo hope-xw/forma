@@ -1,0 +1,94 @@
+{
+  "browser": "158.0.8127.108",
+  "viewport": {
+    "width": 1460,
+    "height": 960
+  },
+  "entry": "http://127.0.0.1:5202/?editor=1",
+  "ids": "08.09-R03",
+  "captures": [
+    "08.09-R03-scroll.png"
+  ],
+  "notes": [
+    {
+      "label": "connected",
+      "value": {
+        "rev": 1
+      }
+    },
+    {
+      "label": "send",
+      "value": {
+        "name": "Task0",
+        "state": "input-required"
+      }
+    },
+    {
+      "label": "send",
+      "value": {
+        "name": "Task1",
+        "state": "input-required"
+      }
+    },
+    {
+      "label": "send",
+      "value": {
+        "name": "Task2",
+        "state": "input-required"
+      }
+    },
+    {
+      "label": "send",
+      "value": {
+        "name": "Task3",
+        "state": "input-required"
+      }
+    },
+    {
+      "label": "send",
+      "value": {
+        "name": "Task4",
+        "state": "input-required"
+      }
+    },
+    {
+      "label": "manual accepts",
+      "value": "Task3"
+    },
+    {
+      "label": "last",
+      "value": {
+        "bounds": [
+          350,
+          883,
+          533
+        ],
+        "hit": true,
+        "count": 5
+      }
+    },
+    {
+      "label": "polled",
+      "value": [
+        "rejected",
+        "input-required",
+        "input-required",
+        "input-required",
+        "rejected"
+      ]
+    },
+    {
+      "label": "after disconnect",
+      "value": {
+        "visible": false
+      }
+    }
+  ],
+  "errors": [],
+  "check": {
+    "state": "通过",
+    "result": "空收件箱及断开后均可进连接设置。1024×480 下 5 条待办（前 4 条已采纳未回传），滚动 533 px 后可拒绝末项和最新待采纳提案，服务端记录拒绝，下载内容未改。",
+    "proof": "scripts/check-follow-canvas.mjs 08.09-R03，08.09-R03.json",
+    "image": "08.09-R03-scroll.png"
+  }
+}

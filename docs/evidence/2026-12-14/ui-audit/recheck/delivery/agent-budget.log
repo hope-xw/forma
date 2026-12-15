@@ -1,0 +1,18 @@
+{
+  step: 5,
+  assets: 1,
+  review: 1,
+  captures: 1,
+  used: 5,
+  reason: 'request_limit',
+  retained: true
+}
+✔ 08.21-R04: SDK turn with five coordinator requests, one asset and one visual review keeps the completed board on exhaustion (86.741333ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 831.401375

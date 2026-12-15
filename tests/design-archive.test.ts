@@ -12,6 +12,9 @@ import fs from "node:fs";
 import { importFigma } from "../src/infrastructure/design-import/figma";
 import { checkImportedFonts } from "../src/infrastructure/design-import/font-check";
 import { inspectImageBytes } from "../src/infrastructure/design-import/image";
+import { inspectImageBytes as inspectHeader } from "../src/domain/image-bytes";
+import { assetHash } from "../src/domain/asset-bytes";
+import { createHash } from "node:crypto";
 import {
   configurePdfReader,
   rasterizeSketchPdf,
@@ -123,6 +126,48 @@ test("font checks accept embedded resource keys and quoted family names", async 
     },
   };
   assert.deepEqual(await checkImportedFonts(doc), []);
+});
+
+test("bitmap checks and content IDs use the exact view, including byte offsets", async () => {
+  assert.equal(inspectImageBytes, inspectHeader);
+  const bytes = Buffer.from("prefixGIF89a\x02\x00\x03\x00suffix").subarray(
+    6,
+    16,
+  );
+  assert.deepEqual(inspectHeader(bytes), { mime: "gif", width: 2, height: 3 });
+  assert.equal(
+    await assetHash(bytes),
+    createHash("sha256").update(bytes).digest("hex"),
+  );
+  assert.throws(() => inspectHeader(bytes.subarray(1)), /无法识别位图格式/);
+});
+
+test("PNG and WebP headers apply the same editable pixel budget", () => {
+  const png = Buffer.alloc(24);
+  png.write("\x89PNG\r\n\x1a\n", "latin1");
+  png.write("IHDR", 12);
+  png.writeUInt32BE(8000, 16);
+  png.writeUInt32BE(8000, 20);
+  assert.deepEqual(inspectHeader(png), {
+    mime: "png",
+    width: 8000,
+    height: 8000,
+  });
+  png.writeUInt32BE(8001, 20);
+  assert.throws(() => inspectHeader(png), /图像尺寸超出可编辑范围/);
+
+  const webp = Buffer.alloc(30);
+  webp.write("RIFF");
+  webp.write("WEBPVP8X", 8);
+  webp.writeUIntLE(7999, 24, 3);
+  webp.writeUIntLE(7999, 27, 3);
+  assert.deepEqual(inspectHeader(webp), {
+    mime: "webp",
+    width: 8000,
+    height: 8000,
+  });
+  webp.writeUIntLE(8000, 27, 3);
+  assert.throws(() => inspectHeader(webp), /图像尺寸超出可编辑范围/);
 });
 
 test("JPEG dimensions tolerate standalone markers and report truncated marker lengths as unreadable images", () => {

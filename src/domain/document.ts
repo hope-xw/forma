@@ -6,7 +6,7 @@ import {
 } from "./asset-bytes";
 import { materializeSlots } from "./component-slots";
 import { fontAssets } from "./fonts";
-import { designSystemSchema, type ReusableStyle } from "./design-system-schema";
+import { designSystemSchema } from "./design-system-schema";
 import { validateDesignSystem } from "./design-system";
 import { designDirectionSchema } from "./design-direction";
 import { z } from "zod";
@@ -32,15 +32,6 @@ export { nodeStyleSchema as styleSchema };
 export const nodeSchema = baseNodeSchema.extend({ style: nodeStyleSchema });
 export type NodeStyle = z.infer<typeof nodeStyleSchema>;
 export type DesignNode = z.infer<typeof nodeSchema>;
-
-// Slot styles are partial node styles. A document-only property can be
-// absent when the resolver indexes a reusable style by a document style key.
-declare module "./design-system" {
-  function styleForSlot(
-    source: ReusableStyle,
-    slot: string,
-  ): ReusableStyle & { properties: Partial<NodeStyle> };
-}
 
 export function createNode(
   type: DesignNode["type"],

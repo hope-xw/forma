@@ -1,0 +1,58 @@
+{
+  "browser": "158.0.8127.108",
+  "log": [
+    [
+      "parallel",
+      "39"
+    ],
+    [
+      "quality",
+      "15"
+    ],
+    [
+      "未通过 L1 检查：2 项阻断，0 项建议。 优先检查「Clipped」：增加容器尺寸、调整内容位置，或为滚动内容配置滚动方向。",
+      [
+        {
+          "nodeId": "Clipped",
+          "nodeName": "Clipped",
+          "code": "card_bottom_clip",
+          "severity": "p0",
+          "message": "内容超出裁剪容器「Card」的底边或右边超过 6px。",
+          "suggestedFix": "增加容器尺寸、调整内容位置，或为滚动内容配置滚动方向。"
+        },
+        {
+          "nodeId": "Card",
+          "nodeName": "Card",
+          "code": "underfilled_artboard",
+          "severity": "p0",
+          "message": "可见内容仅覆盖画板 5%。",
+          "suggestedFix": "补齐该屏的主要内容，或缩小画板以贴合实际内容。"
+        }
+      ]
+    ],
+    [
+      "L1 画板检查 · Card\n\n第 1 轮 · P0 2 · P1 0 · 未通过 L1 检查：2 项阻断，0 项建议。 优先检查「Clipped」：增加容器尺寸、调整内容位置，或为滚动内容配置滚动方向。\n\n定位图层\n需修复"
+    ],
+    [
+      [
+        "Card"
+      ]
+    ],
+    [
+      {
+        "state": "未满足",
+        "proof": "scripts/check-follow-delivery.mjs 08.22-R03",
+        "issue": "助手质检只定位到画板",
+        "image": "08.22-R03.png",
+        "result": "确定性检查实际识别越界文字层 Clipped，按真实 QA 回执结构模拟事件，点击「定位图层」选中 Card 整板。质量失败阻断结项、布局通过与视觉未复核可区分。"
+      }
+    ]
+  ],
+  "result": {
+    "state": "未满足",
+    "proof": "scripts/check-follow-delivery.mjs 08.22-R03",
+    "issue": "助手质检只定位到画板",
+    "image": "08.22-R03.png",
+    "result": "确定性检查实际识别越界文字层 Clipped，按真实 QA 回执结构模拟事件，点击「定位图层」选中 Card 整板。质量失败阻断结项、布局通过与视觉未复核可区分。"
+  }
+}

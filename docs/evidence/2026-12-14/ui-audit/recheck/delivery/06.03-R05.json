@@ -1,0 +1,42 @@
+{
+  "browser": "158.0.8127.108",
+  "log": [
+    [
+      "Journey.forma",
+      1287,
+      "a15f10b418a8fc1b385c842004a8252b5afdec353cd4db9ba51dfe48bbb26203"
+    ],
+    [
+      "none"
+    ],
+    [
+      "iphone16"
+    ],
+    [
+      "ipad-pro"
+    ],
+    [
+      "browser"
+    ],
+    [
+      "none"
+    ],
+    [
+      "Journey.forma",
+      1287,
+      "6c882beea0d59eca0a4f0b62a8ff394d79a44a041920ae66264661ae80e13554"
+    ],
+    [
+      {
+        "state": "通过",
+        "proof": "scripts/check-follow-delivery.mjs 06.03-R05",
+        "result": "无边框、iPhone 16、iPad Pro、浏览器、无边框五轮均可点入并返回；预览前后保存的全部图层坐标与样式一致。"
+      }
+    ]
+  ],
+  "result": {
+    "state": "通过",
+    "proof": "scripts/check-follow-delivery.mjs 06.03-R05",
+    "result": "无边框、iPhone 16、iPad Pro、浏览器、无边框五轮均可点入并返回；预览前后保存的全部图层坐标与样式一致。"
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "browser": "158.0.8127.108",
+  "viewport": {
+    "width": 1460,
+    "height": 960
+  },
+  "entry": "http://127.0.0.1:5202/?editor=1",
+  "ids": "04.18-R06",
+  "notes": [
+    {
+      "label": "picked",
+      "value": {
+        "libraryId": "follow-lib",
+        "componentId": "owner",
+        "variantId": "default",
+        "slots": {
+          "slot": {
+            "libraryId": "follow-lib",
+            "componentId": "Icon-63",
+            "variantId": "Icon-63-base"
+          }
+        }
+      }
+    },
+    {
+      "label": "default",
+      "value": {
+        "libraryId": "follow-lib",
+        "componentId": "owner",
+        "variantId": "default"
+      }
+    }
+  ],
+  "errors": [],
+  "check": {
+    "state": "通过",
+    "result": "搜索列表第 60 项之外的 Icon-63，下载确认插槽引用。主组件默认清空覆盖，换无公开插槽的 Icon-62 后入口消失。",
+    "proof": "scripts/check-follow-canvas.mjs 04.18-R06，04.18-R06.json"
+  }
+}

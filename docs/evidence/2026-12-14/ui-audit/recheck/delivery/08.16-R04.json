@@ -1,0 +1,70 @@
+{
+  "browser": "158.0.8127.108",
+  "log": [
+    [
+      "Journey.forma",
+      1358,
+      "2eb3cd8fdbda8b88030a5f94743308f2b4e0ec49064824c25ba69cf8aa432d4c"
+    ],
+    [
+      "Label",
+      [
+        "Label"
+      ],
+      1,
+      "journey"
+    ],
+    [
+      "deleted",
+      false,
+      "update：节点 Label 超出当前选区 Removed",
+      "update：节点 Label 超出当前选区 Removed",
+      0
+    ],
+    [
+      "locked",
+      false,
+      "图层或父图层已锁定",
+      "图层或父图层已锁定",
+      0
+    ],
+    [
+      "crossPage",
+      false,
+      "update：节点 Label 超出当前选区 Title",
+      "update：节点 Label 超出当前选区 Title",
+      0
+    ],
+    [
+      "mismatched",
+      false,
+      "图钉与选区不一致，请重新确认局部修改范围",
+      "图钉与选区不一致，请重新确认局部修改范围",
+      0
+    ],
+    [
+      "countOnly",
+      false,
+      "选区已变化或缺少目标图层，请重新选择后再试",
+      "选区已变化或缺少目标图层，请重新选择后再试",
+      0
+    ],
+    [
+      "Journey.forma",
+      1358,
+      "1b33675204dfa0af7a129162c6d23251cb071a419997d75e20381d4aac168c92"
+    ],
+    [
+      {
+        "state": "通过",
+        "proof": "scripts/check-follow-delivery.mjs 08.16-R04",
+        "result": "编辑器两页稿实际删除一层后选中 Label，用拦截到的请求在本地运行写稿工具，分别注入已删、锁定、跨页、图钉 ID 不符与计数 1 缺 ID。五次均拒写、无画布事务。原稿与前后 .forma 副本修订、图层及兄弟页完全一致。"
+      }
+    ]
+  ],
+  "result": {
+    "state": "通过",
+    "proof": "scripts/check-follow-delivery.mjs 08.16-R04",
+    "result": "编辑器两页稿实际删除一层后选中 Label，用拦截到的请求在本地运行写稿工具，分别注入已删、锁定、跨页、图钉 ID 不符与计数 1 缺 ID。五次均拒写、无画布事务。原稿与前后 .forma 副本修订、图层及兄弟页完全一致。"
+  }
+}

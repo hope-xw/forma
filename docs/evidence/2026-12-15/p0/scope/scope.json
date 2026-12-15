@@ -1,0 +1,196 @@
+{
+  "browser": "159.0.8154.59",
+  "scope": "0.29.1 本机生产预览。合成需求，模型列表由回环地址提供，成功轮使用回环地址固定回复，停止与失败轮由浏览器拦截。",
+  "states": [
+    {
+      "key": "新文件",
+      "pressed": "false",
+      "hint": "允许本轮对话检索网页参考"
+    },
+    {
+      "key": "无供应商",
+      "pressed": "false",
+      "hint": "允许本轮对话检索网页参考"
+    },
+    {
+      "key": "仅设置供应商",
+      "pressed": "false",
+      "hint": "允许本轮对话检索网页参考"
+    },
+    {
+      "key": "手动开一次",
+      "pressed": "true",
+      "hint": "允许本轮对话检索网页参考"
+    },
+    {
+      "key": "发送后未结束",
+      "pressed": "false",
+      "hint": "允许本轮对话检索网页参考"
+    },
+    {
+      "key": "停止",
+      "pressed": "false",
+      "hint": "允许本轮对话检索网页参考"
+    },
+    {
+      "key": "停止后下一次",
+      "pressed": "false",
+      "hint": "允许本轮对话检索网页参考"
+    },
+    {
+      "key": "成功",
+      "pressed": "false",
+      "hint": "允许本轮对话检索网页参考"
+    },
+    {
+      "key": "成功后下一次",
+      "pressed": "false",
+      "hint": "允许本轮对话检索网页参考"
+    },
+    {
+      "key": "失败",
+      "pressed": "false",
+      "hint": "允许本轮对话检索网页参考"
+    },
+    {
+      "key": "失败后原文重发",
+      "pressed": "false",
+      "hint": "允许本轮对话检索网页参考"
+    },
+    {
+      "key": "关闭服务",
+      "pressed": "false",
+      "hint": "允许本轮对话检索网页参考"
+    },
+    {
+      "key": "关闭服务后尝试开启",
+      "pressed": "false",
+      "hint": "允许本轮对话检索网页参考"
+    },
+    {
+      "key": "服务未开启",
+      "pressed": "false",
+      "hint": "允许本轮对话检索网页参考"
+    },
+    {
+      "key": "重新打开服务",
+      "pressed": "false",
+      "hint": "允许本轮对话检索网页参考"
+    },
+    {
+      "key": "刷新",
+      "pressed": "false",
+      "hint": "允许本轮对话检索网页参考"
+    },
+    {
+      "key": "刷新后下一次",
+      "pressed": "false",
+      "hint": "允许本轮对话检索网页参考"
+    },
+    {
+      "key": "新建标签",
+      "pressed": "false",
+      "hint": "允许本轮对话检索网页参考"
+    },
+    {
+      "key": "新文件首轮",
+      "pressed": "false",
+      "hint": "允许本轮对话检索网页参考"
+    },
+    {
+      "key": "手动取消",
+      "pressed": "false",
+      "hint": "允许本轮对话检索网页参考"
+    },
+    {
+      "key": "取消后下一次",
+      "pressed": "false",
+      "hint": "允许本轮对话检索网页参考"
+    }
+  ],
+  "chat": [
+    {
+      "key": "停止",
+      "mode": "stop",
+      "enabled": true,
+      "route": "auto",
+      "receipt": "已请求联网"
+    },
+    {
+      "key": "停止后下一次",
+      "mode": "success",
+      "enabled": false,
+      "route": null,
+      "webTools": [],
+      "receipt": "未请求联网"
+    },
+    {
+      "key": "成功",
+      "mode": "success",
+      "enabled": true,
+      "route": "fast",
+      "webTools": [
+        "fetch_reference",
+        "web_search"
+      ],
+      "receipt": "已请求联网"
+    },
+    {
+      "key": "成功后下一次",
+      "mode": "success",
+      "enabled": false,
+      "route": "flagship",
+      "webTools": [],
+      "receipt": "未请求联网"
+    },
+    {
+      "key": "失败",
+      "mode": "fail",
+      "enabled": true,
+      "route": null,
+      "receipt": "已请求联网"
+    },
+    {
+      "key": "失败后原文重发",
+      "mode": "success",
+      "enabled": false,
+      "route": null,
+      "webTools": [],
+      "receipt": "未请求联网"
+    },
+    {
+      "key": "服务未开启",
+      "mode": "success",
+      "enabled": false,
+      "route": null,
+      "webTools": [],
+      "receipt": "未请求联网"
+    },
+    {
+      "key": "刷新后下一次",
+      "mode": "success",
+      "enabled": false,
+      "route": null,
+      "webTools": [],
+      "receipt": "未请求联网"
+    },
+    {
+      "key": "新文件首轮",
+      "mode": "success",
+      "enabled": false,
+      "route": null,
+      "webTools": [],
+      "receipt": "未请求联网"
+    },
+    {
+      "key": "取消后下一次",
+      "mode": "success",
+      "enabled": false,
+      "route": null,
+      "webTools": [],
+      "receipt": "未请求联网"
+    }
+  ],
+  "external": 0,
+  "legacyPreference": null
+}

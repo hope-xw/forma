@@ -1,0 +1,109 @@
+{
+  "browser": "158.0.8127.108",
+  "viewport": {
+    "width": 1460,
+    "height": 960
+  },
+  "entry": "http://127.0.0.1:5202/?editor=1",
+  "ids": "03.08-R03",
+  "captures": [
+    "03.08-R03-tool.png",
+    "03.08-R03-menu.png",
+    "03.08-R03.png"
+  ],
+  "notes": [
+    {
+      "label": "shiftS",
+      "value": {
+        "count": 0,
+        "selection": 2
+      }
+    },
+    {
+      "label": "section",
+      "value": {
+        "a": [
+          {
+            "x": 344,
+            "y": 462.916015625,
+            "width": 213.25189208984375,
+            "height": 142.16796875
+          },
+          {
+            "x": 640.1832275390625,
+            "y": 462.916015625,
+            "width": 213.2518310546875,
+            "height": 142.16796875
+          },
+          {
+            "x": 361.77099609375,
+            "y": 486.61065673828125,
+            "width": 47.389312744140625,
+            "height": 37.91143798828125
+          }
+        ],
+        "b": [
+          {
+            "x": 344,
+            "y": 462.916015625,
+            "width": 213.25189208984375,
+            "height": 142.16796875
+          },
+          {
+            "x": 640.1832275390625,
+            "y": 462.916015625,
+            "width": 213.2518310546875,
+            "height": 142.16796875
+          },
+          {
+            "x": 361.77099609375,
+            "y": 486.61065673828125,
+            "width": 47.389312744140625,
+            "height": 37.91143798828125
+          }
+        ],
+        "sec": {
+          "id": "40a23666-f6e8-4ace-a749-115c5b241836",
+          "parentId": null,
+          "type": "section",
+          "name": "分区",
+          "text": "",
+          "style": {
+            "width": 956,
+            "height": 336,
+            "x": -48,
+            "y": -48,
+            "fill": "#eef2ff",
+            "color": "#1e293b",
+            "radius": 8,
+            "fontSize": 16,
+            "padding": 16,
+            "gap": 12,
+            "layout": "free",
+            "fillOpacity": 0.65,
+            "stroke": "#525866",
+            "strokeWidth": 1
+          },
+          "hidden": false,
+          "locked": false
+        }
+      }
+    },
+    {
+      "label": "options",
+      "value": [
+        "__mixed__",
+        "",
+        "Other"
+      ]
+    }
+  ],
+  "errors": [],
+  "check": {
+    "state": "未满足",
+    "result": "两块根画板右键包裹后父级和位置正确。快捷键帮助和菜单标注的 ⇧S 仅切换分区工具，未包裹所选画板。",
+    "proof": "scripts/check-follow-canvas.mjs 03.08-R03，03.08-R03.json",
+    "issue": "分区包裹快捷键与帮助不一致",
+    "image": "03.08-R03-menu.png"
+  }
+}

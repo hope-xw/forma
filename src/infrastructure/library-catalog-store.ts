@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { query, transactionDone } from "./storage-parts";
+import { query, transactionDone } from "./indexed-db";
 import {
   isSafeIdentifierKey,
   migratedLibraryId,

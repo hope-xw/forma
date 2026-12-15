@@ -1,0 +1,69 @@
+{
+  "browser": "158.0.8127.108",
+  "log": [
+    [
+      "forma-react-file.zip",
+      40943,
+      "558422f381def4a12eb296e462b9a28663f5e47de1c134c12eae0affa2a2d205"
+    ],
+    [
+      "forma-react-file.zip",
+      40962,
+      "64bfdf78ce366db0657a23dba669db6fb8eb4fe8302de4b6a10287782f7f8e6e"
+    ],
+    [
+      [
+        "src/Page1.tsx",
+        "design.forma.json"
+      ]
+    ],
+    [
+      "forma-react-updated.zip",
+      40950,
+      "72682049041fc0d7c22c11a8e9b1bf67b1f09fa787ef5da5a7db14e0ef81a4f2"
+    ],
+    [
+      "mixed",
+      [
+        "403d7a3249dc458be4dfebefa1f8ac62e63b9e30c583136de6e37d539a8cf446",
+        "f9aec4784e029bb522fa9335b944a3343b56c2dfbb454ef29c2be83eccd7b952"
+      ]
+    ],
+    [
+      "forma-react-updated.zip",
+      40946,
+      "550b73ea1b556037a2c63f5a953162e1e3ed4d0bdf67ccb93234026d8b1c5a6f"
+    ],
+    [
+      "local",
+      [
+        "403d7a3249dc458be4dfebefa1f8ac62e63b9e30c583136de6e37d539a8cf446",
+        "a4b1d117170f9b78bc68e31dec85949152dfc6bd0d1362d15faa730163104c9e"
+      ]
+    ],
+    [
+      "forma-react-updated.zip",
+      40953,
+      "7e373fa4f1ddd3654d273818dd0a68e5db3b0caede3baf9ecca33f1d8d31cc12"
+    ],
+    [
+      "incoming",
+      [
+        "26d1200e7d9baa6d1f4c4f9d2fbd3fd6ff4307bec0c785b1b8c4d6f01e818df6",
+        "f9aec4784e029bb522fa9335b944a3343b56c2dfbb454ef29c2be83eccd7b952"
+      ]
+    ],
+    [
+      {
+        "state": "通过",
+        "proof": "scripts/check-follow-delivery.mjs 07.03-R04",
+        "result": "Page1.tsx 和设计副本同时冲突。剩 2、1 处未选都禁用。逐项一留一换与两个批量选项共导出三包，逐项比对 SHA-256 一致。"
+      }
+    ]
+  ],
+  "result": {
+    "state": "通过",
+    "proof": "scripts/check-follow-delivery.mjs 07.03-R04",
+    "result": "Page1.tsx 和设计副本同时冲突。剩 2、1 处未选都禁用。逐项一留一换与两个批量选项共导出三包，逐项比对 SHA-256 一致。"
+  }
+}

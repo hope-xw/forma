@@ -1,0 +1,45 @@
+{
+  "browser": "158.0.8127.108",
+  "log": [
+    [
+      "forma-react-file.zip",
+      40943,
+      "558422f381def4a12eb296e462b9a28663f5e47de1c134c12eae0affa2a2d205"
+    ],
+    [
+      "Error: 请选择含 forma-project.json 的 Forma 源码工程 ZIP。旧版工程请先导出新工程，再接入原有业务入口。"
+    ],
+    [
+      "Error: 工程来自另一份设计文件"
+    ],
+    [
+      "Error: invalid zip data"
+    ],
+    [
+      "Error: 工程解压后超过 1 GiB"
+    ],
+    [
+      "Error: 源码 ZIP 超过 512 MiB"
+    ],
+    [
+      "forma-react-project.zip",
+      37891,
+      "f3a9324f8bf54d8e98e13fd073142d48d6a1e1371629885b5ee74a367ceef425"
+    ],
+    [
+      "Error: 请切换至首次导出的页面并确认原选区仍存在"
+    ],
+    [
+      {
+        "state": "通过",
+        "proof": "scripts/check-follow-delivery.mjs 07.03-R05",
+        "result": "单层 repo 目录可更新。缺清单、错稿、破损 ZIP、已删选区均报错；用稀疏文件 512 MiB+1 和 ZIP 目录声明 1 GiB+1 验证两个拒绝上限。"
+      }
+    ]
+  ],
+  "result": {
+    "state": "通过",
+    "proof": "scripts/check-follow-delivery.mjs 07.03-R05",
+    "result": "单层 repo 目录可更新。缺清单、错稿、破损 ZIP、已删选区均报错；用稀疏文件 512 MiB+1 和 ZIP 目录声明 1 GiB+1 验证两个拒绝上限。"
+  }
+}

@@ -1,0 +1,62 @@
+{
+  "browser": "158.0.8127.108",
+  "viewport": {
+    "width": 1460,
+    "height": 960
+  },
+  "entry": "http://127.0.0.1:5202/?editor=1",
+  "ids": "04.20-R02",
+  "notes": [
+    {
+      "label": "guide",
+      "value": [
+        {
+          "id": "09eabd58-26ae-4e11-acfc-23583f3abc81",
+          "kind": "columns",
+          "visible": true,
+          "color": "#226688",
+          "opacity": 0.35,
+          "size": 8,
+          "count": 12,
+          "gutter": 9,
+          "offset": 12,
+          "alignment": "center"
+        }
+      ]
+    },
+    {
+      "label": "geometry",
+      "value": [
+        30,
+        40,
+        80,
+        64,
+        0
+      ]
+    },
+    {
+      "label": "React bundle",
+      "value": {
+        "id": "guides",
+        "errors": [],
+        "codeSha256": "04da0c3fded991db1dc1d42028e391a2fd22921687c99434626f14341766c545"
+      }
+    },
+    {
+      "label": "geometry",
+      "value": [
+        30,
+        40,
+        80,
+        64,
+        0
+      ]
+    }
+  ],
+  "errors": [],
+  "check": {
+    "state": "通过",
+    "result": "改槽宽 9、边距 12、色值、透明度 35 与居中对齐后，单条显隐和全局显隐均生效。预览、运行的导出工程无参考层，B 尺寸位置均为 30/40/80/64。",
+    "proof": "scripts/check-follow-canvas.mjs 04.20-R02，04.20-R02.json"
+  }
+}

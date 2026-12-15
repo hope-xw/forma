@@ -5,6 +5,7 @@ import { tmpdir } from "node:os";
 import path from "node:path";
 import test, { type TestContext } from "node:test";
 import { fileURLToPath } from "node:url";
+import { build } from "esbuild";
 import { exportNodeToSvg } from "../src/compiler/svg-export";
 import {
   BUILTIN_LIBRARIES,
@@ -128,6 +129,132 @@ test("layer checks resolve imports from nested files and report the specifier's 
       ["src/runtime/ui/view.tsx", 2, "layer"],
     ],
   );
+});
+
+test("layer rules cover all eight source extensions and Node builtins", (t) => {
+  const extensions = ["ts", "tsx", "mts", "cts", "js", "jsx", "mjs", "cjs"];
+  const root = fixture(t, {
+    ...Object.fromEntries(
+      extensions.map((ext) => [
+        `src/domain/nested/file.${ext}`,
+        'export * from "../../editor/view?raw";',
+      ]),
+    ),
+    "src/compiler/index.tsx": 'import fs from "node:fs";',
+    "src/application/client.js": 'const os = require("os");',
+    "src/runtime/preview.jsx": 'import React from "react";',
+  });
+  const { violations } = checkArchitecture(root);
+  assert.deepEqual(
+    violations.map(({ file }) => file),
+    [
+      "src/application/client.js",
+      "src/compiler/index.tsx",
+      ...extensions.map((ext) => `src/domain/nested/file.${ext}`).sort(),
+    ],
+  );
+});
+
+test("runtime adapters stay separate from tools and host-only code", (t) => {
+  const root = fixture(t, {
+    "src/editor/client.ts": [
+      'type Status = import("../../server/search").Status;',
+      'import { type Provider } from "../../server/providers";',
+      'export type { Result } from "../../server/tools";',
+      'import { type Result, run } from "../../server/tools";',
+      'import("../../electron/main.mjs");',
+    ].join("\n"),
+    "src/agent/nested/request.ts": 'import "../../editor/App";',
+    "src/domain/barrel.ts": 'export * from "../editor";',
+    "src/editor/legacy.cts":
+      'import type Search = require("../../server/search");',
+    "src/main.tsx": 'import "/server/api";',
+    "src/infrastructure/store.ts": 'import "../../scripts/build";',
+    "server/generate.mts": [
+      'import "node:fs";',
+      'import "../src/compiler/runtime";',
+      'import "../src/infrastructure/design-import/image";',
+    ].join("\n"),
+    "electron/main.mjs": [
+      'import "electron";',
+      'import("../out-electron/agent-service.mjs");',
+      'import "../server/agent-service";',
+    ].join("\n"),
+  });
+  assert.deepEqual(
+    checkArchitecture(root).violations.map(({ file, line }) => [file, line]),
+    [
+      ["electron/main.mjs", 3],
+      ["server/generate.mts", 3],
+      ["src/agent/nested/request.ts", 1],
+      ["src/domain/barrel.ts", 1],
+      ["src/editor/client.ts", 4],
+      ["src/editor/client.ts", 5],
+      ["src/infrastructure/store.ts", 1],
+      ["src/main.tsx", 1],
+    ],
+  );
+});
+
+test("inventory distinguishes static cycles from type, lazy and raw source edges", (t) => {
+  const root = fixture(t, {
+    "src/agent/a.ts": 'import "./b.js"; import("../editor/view");',
+    "src/agent/b.ts": 'export { c } from "./c";',
+    "src/agent/c.ts": 'require("./a");',
+    "src/editor/view.tsx":
+      'import "../agent/a"; import { type X } from "../domain/types";',
+    "src/domain/types.ts": "export type X = string;",
+    "scripts/build.mjs":
+      'import "../src/editor/view.tsx?raw"; import "./missing";',
+  });
+  const report = new URL("./report-dependencies.mjs", checker);
+  const cli = spawnSync(process.execPath, [fileURLToPath(report)], {
+    cwd: root,
+    encoding: "utf8",
+  });
+  assert.equal(cli.status, 0, cli.stderr);
+  const result = JSON.parse(cli.stdout);
+  assert.equal(result.fileCount, 6);
+  assert.deepEqual(result.cycles, [
+    ["src/agent/a.ts", "src/agent/b.ts", "src/agent/c.ts"],
+  ]);
+  assert.deepEqual(result.imports["agent -> editor"], { dynamic: 1 });
+  assert.deepEqual(result.imports["editor -> domain"], { type: 1 });
+  assert.deepEqual(result.imports["scripts -> editor"], { raw: 1 });
+  assert.deepEqual(result.unresolved, [
+    { file: "scripts/build.mjs", specifier: "./missing" },
+  ]);
+});
+
+test("session and service bundles exclude unrelated adapters even through re-exports", async () => {
+  for (const [entry, forbidden] of [
+    [
+      "src/application/agent-session.ts",
+      /^src\/(infrastructure|editor|compiler)\//,
+    ],
+    [
+      "src/infrastructure/agent-session-store.ts",
+      /^src\/(domain|editor|compiler)\//,
+    ],
+    ["server/agent-service.ts", /^src\/(infrastructure|editor)\//],
+  ] as const) {
+    const result = await build({
+      entryPoints: [entry],
+      platform: entry.startsWith("server/") ? "node" : "browser",
+      format: "esm",
+      bundle: true,
+      packages: "external",
+      write: false,
+      metafile: true,
+    });
+    const inputs = Object.keys(result.metafile.inputs);
+    assert.ok(inputs.includes(entry));
+    assert.deepEqual(
+      inputs.filter((file) => forbidden.test(file)),
+      [],
+      entry,
+    );
+  }
 });
 
 test("type budgets span renderer, server and Electron sources even with --skip-css", (t) => {

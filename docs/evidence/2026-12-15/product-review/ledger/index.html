@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>需求复审 · Forma</title>
+    <link rel="icon" href="../../../../../brand/forma/web/favicon.svg" />
+    <link rel="stylesheet" href="index.css" />
+  </head>
+  <body>
+    <header>
+      <a href="../../../../initiatives/2026-12-15-forma-product/index.html"
+        ><img
+          src="../../../../../brand/forma/logo.svg"
+          width="102"
+          alt="Forma"
+        />
+        <span>← 产品方案</span></a
+      >
+      <nav aria-label="原始记录">
+        <a href="../../../2026-12-14/ui-audit/index.html">原验收</a>
+        <a href="../../../2026-12-14/ui-audit/recheck/EXTERNAL.md">外部待验</a>
+        <a id="mode" href="?baseline=1">修复前</a
+        ><a id="json" href="current.json" download>下载 JSON ↓</a>
+      </nav>
+    </header>
+    <main>
+      <section class="intro">
+        <h1>需求复审</h1>
+        <p>2026.12.15 <span>／</span> 8 组 · 123 个模块</p>
+      </section>
+      <p id="scope"></p>
+      <nav id="states" aria-label="按复审状态筛选"></nav>
+      <section class="tools" aria-label="查找需求">
+        <input
+          id="query"
+          type="search"
+          aria-label="搜索需求号、任务号、模块或证据"
+          placeholder="搜索需求号、任务号、模块或证据"
+        />
+        <select id="group" aria-label="功能组">
+          <option value="">全部功能组</option>
+        </select>
+        <select id="module" aria-label="功能模块">
+          <option value="">全部模块</option>
+        </select>
+        <button id="reset" type="button">重置</button>
+      </section>
+      <aside id="supplement" aria-label="本次补充需求" hidden></aside>
+      <div class="matches">
+        <p id="count" aria-live="polite"></p>
+        <button id="expand" type="button" aria-controls="list">全部展开</button>
+      </div>
+      <div id="list"></div>
+      <noscript
+        >打开此离线索引需允许本地脚本。也可直接查看
+        <a href="index.json">JSON 清单</a>。</noscript
+      >
+    </main>
+    <footer>
+      12 月 14 日的原始记录保持不变。调整项可展开查看原因与回归条件。
+    </footer>
+    <script src="../../../2026-12-14/ui-audit/catalog/01.js"></script>
+    <script src="../../../2026-12-14/ui-audit/catalog/02.js"></script>
+    <script src="../../../2026-12-14/ui-audit/catalog/03.js"></script>
+    <script src="../../../2026-12-14/ui-audit/catalog/04.js"></script>
+    <script src="../../../2026-12-14/ui-audit/catalog/05.js"></script>
+    <script src="../../../2026-12-14/ui-audit/catalog/06.js"></script>
+    <script src="../../../2026-12-14/ui-audit/catalog/07.js"></script>
+    <script src="../../../2026-12-14/ui-audit/catalog/08.js"></script>
+    <script src="review.js"></script>
+    <script src="current.js"></script>
+    <script src="index.js"></script>
+  </body>
+</html>

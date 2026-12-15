@@ -1,0 +1,124 @@
+{
+  "version": "0.29.1",
+  "revision": "5cc2a94 + workspace",
+  "esbuild": "0.28.2",
+  "entries": {
+    "before": {
+      "src/application/agent-session.ts": {
+        "totalInputs": 164,
+        "projectInputs": 54,
+        "bytes": 936758,
+        "adapters": [
+          "src/infrastructure/static-export.ts"
+        ]
+      },
+      "src/infrastructure/agent-session-store.ts": {
+        "totalInputs": 116,
+        "projectInputs": 21,
+        "bytes": 476853,
+        "adapters": [
+          "src/infrastructure/document-parts.ts",
+          "src/infrastructure/storage-parts.ts",
+          "src/infrastructure/agent-session-store.ts"
+        ]
+      },
+      "server/agent-service.ts": {
+        "totalInputs": 152,
+        "projectInputs": 151,
+        "bytes": 1052042,
+        "adapters": [
+          "src/infrastructure/design-import/image.ts"
+        ]
+      }
+    },
+    "after": {
+      "src/application/agent-session.ts": {
+        "totalInputs": 4,
+        "projectInputs": 4,
+        "bytes": 5121,
+        "adapters": []
+      },
+      "src/infrastructure/agent-session-store.ts": {
+        "totalInputs": 2,
+        "projectInputs": 2,
+        "bytes": 2604,
+        "adapters": [
+          "src/infrastructure/indexed-db.ts",
+          "src/infrastructure/agent-session-store.ts"
+        ]
+      },
+      "server/agent-service.ts": {
+        "totalInputs": 152,
+        "projectInputs": 151,
+        "bytes": 1051202,
+        "adapters": []
+      }
+    }
+  },
+  "typescript": "5.9.3",
+  "moduleExports": {
+    "fileCount": 27,
+    "exportCount": 274,
+    "added": {
+      "src/agent/html-to-forma.ts": [
+        "sanitizeDesignTemplate"
+      ],
+      "src/domain/color.ts": [
+        "linearizeSrgbByte",
+        "relativeLuminance",
+        "srgbContrastRatio"
+      ]
+    },
+    "missing": {},
+    "unchangedEmit": [
+      "src/domain/design-system.ts",
+      "src/domain/document.ts"
+    ]
+  },
+  "colors": {
+    "before": "33e377d6c2b7f02d1f2568a992652a23a57f923ce83835cc0549bce88e5519ce",
+    "after": "33e377d6c2b7f02d1f2568a992652a23a57f923ce83835cc0549bce88e5519ce"
+  },
+  "files": [
+    "scripts/check-architecture.mjs",
+    "scripts/report-dependencies.mjs",
+    "server/image-pipeline.ts",
+    "server/managed-harness.ts",
+    "src/agent/episode-identity.ts",
+    "src/agent/forma-tools.ts",
+    "src/agent/harness/canvas-tools.ts",
+    "src/agent/html-to-forma.ts",
+    "src/agent/media-assets.ts",
+    "src/agent/project-memory.ts",
+    "src/agent/qa/deterministic-qa.ts",
+    "src/application/agent-session.ts",
+    "src/application/style-sliders.ts",
+    "src/domain/color-profile.ts",
+    "src/domain/color.ts",
+    "src/domain/design-lint.ts",
+    "src/domain/design-system.ts",
+    "src/domain/document.ts",
+    "src/domain/image-bytes.ts",
+    "src/domain/library-lookup.ts",
+    "src/editor/file-actions.ts",
+    "src/editor/html-draft-layout.ts",
+    "src/infrastructure/agent-session-store.ts",
+    "src/infrastructure/design-import/image.ts",
+    "src/infrastructure/design-import/library-extract-worker.ts",
+    "src/infrastructure/design-import/worker.ts",
+    "src/infrastructure/image-import.ts",
+    "src/infrastructure/indexed-db.ts",
+    "src/infrastructure/library-catalog-store.ts",
+    "src/infrastructure/native-document.ts",
+    "src/infrastructure/project-memory-store.ts",
+    "src/infrastructure/storage-parts.ts",
+    "src/infrastructure/verified-asset.ts",
+    "tests/agent-harness-bridge.test.ts",
+    "tests/agent-session-application.test.ts",
+    "tests/architecture-boundaries.test.ts",
+    "tests/color-math.test.ts",
+    "tests/design-archive.test.ts",
+    "tests/indexed-db.test.ts",
+    "tests/managed-harness.test.ts"
+  ]
+}

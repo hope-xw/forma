@@ -1,0 +1,31 @@
+{
+  "browser": "158.0.8127.108",
+  "viewport": {
+    "width": 1460,
+    "height": 960
+  },
+  "entry": "http://127.0.0.1:5202/?editor=1",
+  "ids": "03.19-R03",
+  "notes": [
+    {
+      "label": "example",
+      "value": {
+        "url": "http://127.0.0.1:5202/?example=aura-showcase",
+        "count": 125
+      }
+    },
+    {
+      "label": "example",
+      "value": {
+        "url": "http://127.0.0.1:5202/?example=mobile-studio&edition=atlas&page=atlas&node=atlas-tablet-root",
+        "count": 259
+      }
+    }
+  ],
+  "errors": [],
+  "check": {
+    "state": "通过",
+    "result": "空白页取消文件选择、打开并关闭快捷 AI 栏，两份示例分别进入新标签且画布有内容，返回后原稿节点逐字段一致。",
+    "proof": "scripts/check-follow-canvas.mjs 03.19-R03，03.19-R03.json"
+  }
+}

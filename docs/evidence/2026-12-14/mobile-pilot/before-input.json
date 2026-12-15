@@ -1,0 +1,22 @@
+{
+  "Pixel 7": {
+    "width": 412,
+    "input": 224,
+    "x": 12,
+    "fieldSize": "16px",
+    "inputSize": "13.3333px",
+    "xTap": 390,
+    "yTap": 132,
+    "focused": false
+  },
+  "iPhone 14": {
+    "width": 390,
+    "input": 224,
+    "x": 12,
+    "fieldSize": "16px",
+    "inputSize": "11px",
+    "xTap": 368,
+    "yTap": 132,
+    "focused": false
+  }
+}

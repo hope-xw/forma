@@ -1,0 +1,71 @@
+{
+  "browser": "158.0.8127.108",
+  "viewport": {
+    "width": 1460,
+    "height": 960
+  },
+  "entry": "http://127.0.0.1:5202/?editor=1",
+  "ids": "03.01-R04",
+  "notes": [
+    {
+      "label": "1",
+      "value": {
+        "b": {
+          "x": 344,
+          "y": 467.95745849609375,
+          "width": 198.127685546875,
+          "height": 132.0850830078125
+        },
+        "viewport": {
+          "x": 296,
+          "y": 108,
+          "width": 872,
+          "height": 852
+        },
+        "zoom": 0.550354609929078
+      }
+    },
+    {
+      "label": "2",
+      "value": {
+        "b": {
+          "x": 372,
+          "y": 294,
+          "width": 720,
+          "height": 480
+        },
+        "viewport": {
+          "x": 296,
+          "y": 108,
+          "width": 872,
+          "height": 852
+        },
+        "zoom": 2
+      }
+    },
+    {
+      "label": "0",
+      "value": {
+        "b": {
+          "x": 552,
+          "y": 414,
+          "width": 360,
+          "height": 240
+        },
+        "viewport": {
+          "x": 296,
+          "y": 108,
+          "width": 872,
+          "height": 852
+        },
+        "zoom": 1
+      }
+    }
+  ],
+  "errors": [],
+  "check": {
+    "state": "通过",
+    "result": "两块画板跨 1410 px。⇧1 全部进入视口，⇧2 将 A 居中，⇧0 还原 360×240，实测倍率 0.550 → 2.000 → 1.000",
+    "proof": "scripts/check-follow-canvas.mjs 03.01-R04，03.01-R04.json"
+  }
+}

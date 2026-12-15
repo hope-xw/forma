@@ -1,0 +1,72 @@
+{
+  "id": "RV-06",
+  "version": "0.29.1",
+  "node": "v25.8.0",
+  "platform": "darwin",
+  "arch": "arm64",
+  "scope": "pure-functions, simulated session digest, no UI or model",
+  "pass": false,
+  "cases": [
+    {
+      "scenario": "samePage",
+      "lastDigestPageId": "A",
+      "selection": "a",
+      "protectedEdits": [
+        {
+          "nodeId": "at",
+          "fields": [
+            "text"
+          ]
+        }
+      ],
+      "expected": "block",
+      "actual": "block",
+      "rejection": "已保留手动修改：标题（text）。如需覆盖，请直接选中该图层后重新发送。",
+      "pass": true
+    },
+    {
+      "scenario": "switchOnly",
+      "lastDigestPageId": "A",
+      "selection": "a",
+      "protectedEdits": [
+        {
+          "nodeId": "at",
+          "fields": [
+            "text"
+          ]
+        }
+      ],
+      "expected": "block",
+      "actual": "block",
+      "rejection": "已保留手动修改：标题（text）。如需覆盖，请直接选中该图层后重新发送。",
+      "pass": true
+    },
+    {
+      "scenario": "turnOnB",
+      "lastDigestPageId": "B",
+      "selection": "a",
+      "protectedEdits": [],
+      "expected": "block",
+      "actual": "allow",
+      "rejection": null,
+      "pass": false
+    },
+    {
+      "scenario": "directTarget",
+      "lastDigestPageId": "A",
+      "selection": "at",
+      "protectedEdits": [
+        {
+          "nodeId": "at",
+          "fields": [
+            "text"
+          ]
+        }
+      ],
+      "expected": "allow",
+      "actual": "allow",
+      "rejection": null,
+      "pass": true
+    }
+  ]
+}

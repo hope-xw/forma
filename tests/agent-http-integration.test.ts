@@ -2846,6 +2846,57 @@ test("built-in Harness offers web reference tools only with both search switches
   }
 });
 
+test("turn permission cannot use search tools after the global service is disabled mid-turn", async (t) => {
+  const rejected: string[] = [];
+  let calls = 0;
+  const { json, send } = fixture(
+    t,
+    async (url, init) => {
+      assert.ok(
+        String(url).endsWith("/chat/completions"),
+        "No search or page request should leave the service",
+      );
+      const body = JSON.parse(String(init?.body));
+      if (++calls === 1) {
+        await json("PATCH", "/search-providers", { enabled: false });
+        return streamedDelta({
+          tool_calls: [
+            toolCall(0, "web_search", { query: "菜单" }),
+            toolCall(1, "fetch_reference", { url: "https://example.com/" }),
+          ],
+        });
+      }
+      for (const item of body.messages)
+        if (item.role === "tool") rejected.push(JSON.parse(item.content).error);
+      return streamedDelta({ content: "已取消搜索" });
+    },
+    {
+      MODEL_BASE_URL: "https://api.openai.com/v1",
+      MODEL_ID: "gpt-4.1",
+      MODEL_API_KEY: apiKey,
+    },
+  );
+  await json("PATCH", "/search-providers", {
+    enabled: true,
+    provider: { id: "brave", apiKey },
+  });
+  const result = await send(
+    "POST",
+    "/chat",
+    JSON.stringify({
+      document: createStarter(),
+      selection: null,
+      prompt: "查找参考",
+      harnessMode: true,
+      engineMode: "builtin",
+      webSearchEnabled: true,
+    }),
+    { accept: "text/event-stream", "content-type": "application/json" },
+  );
+  assert.match(result.text, /event: result/);
+  assert.deepEqual(rejected, ["联网搜索尚未开启", "联网搜索尚未开启"]);
+});
+
 test("image status reuses the injected chat store and persists the reuse switch without exposing keys", async (t) => {
   const { json } = fixture(t, noUpstream, {
     MODEL_BASE_URL: "https://api.openai.com/v1",

@@ -1,0 +1,21 @@
+{
+  "browser": "158.0.8127.108",
+  "viewport": {
+    "width": 1460,
+    "height": 960
+  },
+  "entry": "http://127.0.0.1:5202/?editor=1",
+  "ids": "03.11-R03",
+  "notes": [
+    {
+      "label": "class",
+      "value": "canvas editor-canvas canvas-stage   is-outline-mode  "
+    }
+  ],
+  "errors": [],
+  "check": {
+    "state": "通过",
+    "result": "切到线框前后预览 B 的 PNG 字节一致，下载的设计节点逐项相同。",
+    "proof": "scripts/check-follow-canvas.mjs 03.11-R03，03.11-R03.json"
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "browser": "158.0.8127.108",
+  "viewport": {
+    "width": 1460,
+    "height": 960
+  },
+  "entry": "http://127.0.0.1:5202/?editor=1",
+  "ids": "04.19-R05",
+  "notes": [
+    {
+      "label": "flat",
+      "value": {
+        "id": "B",
+        "parentId": "A",
+        "type": "rectangle",
+        "name": "B",
+        "text": "",
+        "style": {
+          "width": 80,
+          "height": 64,
+          "x": 30,
+          "y": 40,
+          "fill": "#637196",
+          "color": "#17191f",
+          "radius": 0,
+          "fontSize": 16,
+          "padding": 0,
+          "gap": 0,
+          "layout": "free"
+        },
+        "hidden": true,
+        "locked": false,
+        "variableBindings": {}
+      }
+    }
+  ],
+  "errors": [],
+  "check": {
+    "state": "通过",
+    "result": "手工隐藏再显示，visible 绑定 Tone，Night 隐藏，解除后仍 hidden，撤销恢复引用，Day 下再次可见。",
+    "proof": "scripts/check-follow-canvas.mjs 04.19-R05，04.19-R05.json"
+  }
+}

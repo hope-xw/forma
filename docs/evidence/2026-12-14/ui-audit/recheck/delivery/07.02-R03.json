@@ -1,0 +1,73 @@
+{
+  "browser": "158.0.8127.108",
+  "log": [
+    [
+      "forma-react-file.zip",
+      45637,
+      "2bd21e1ceab2d5fd96cce26fc9b3be5ae0216795a29f4c77abc1441c743789e3"
+    ],
+    [
+      [
+        "package.json",
+        "tsconfig.json",
+        "index.html",
+        "src/main.tsx",
+        "src/business.ts",
+        "src/FormaRuntime.tsx",
+        "src/design-images.ts",
+        "design-system.json",
+        "src/tokens.css",
+        "src/tokens.ts",
+        "README.md",
+        "src/PrototypePlayer.tsx",
+        "src/prototype-machine.ts",
+        "src/FileRouter.tsx",
+        "src/Page1.tsx",
+        "src/Page2.nodes.json",
+        "src/Page2.tsx",
+        "src/pages.ts",
+        "src/DesignPage.tsx",
+        "design.forma.json",
+        "src/assets/img-9b3885500e5c5809181ed8749c0e364580915b09bbeba817cfedafeb3bf27ca6.png",
+        "forma-project.json"
+      ],
+      "file",
+      132
+    ],
+    [
+      "离线安装并构建",
+      22
+    ],
+    [
+      [
+        "index-DjioWRpF.js",
+        "Page1--xRXgIMp.js",
+        "design-images-CHMO73G-.js"
+      ]
+    ],
+    [
+      "first",
+      ""
+    ],
+    [
+      [
+        "index-DjioWRpF.js",
+        "Page1--xRXgIMp.js",
+        "design-images-CHMO73G-.js",
+        "Page2-DaF0uJYO.js"
+      ]
+    ],
+    [
+      {
+        "state": "通过",
+        "proof": "scripts/check-follow-delivery.mjs 07.02-R03",
+        "result": "整稿两页 ZIP 中逐项比对清单摘要、设计副本、CSS 与 TS 变量、运行时和 PNG 原始字节。小页内联，大页 132 层生成 Page2.nodes.json，独立构建切页后按需载入并显示末层。"
+      }
+    ]
+  ],
+  "result": {
+    "state": "通过",
+    "proof": "scripts/check-follow-delivery.mjs 07.02-R03",
+    "result": "整稿两页 ZIP 中逐项比对清单摘要、设计副本、CSS 与 TS 变量、运行时和 PNG 原始字节。小页内联，大页 132 层生成 Page2.nodes.json，独立构建切页后按需载入并显示末层。"
+  }
+}

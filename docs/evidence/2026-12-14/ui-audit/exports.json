@@ -1,0 +1,212 @@
+{
+  "agent-canvas-chat": {
+    "bytes": 88872,
+    "sha256": "c2a39c4f002219141f102e179f2bfdb2380d06b618ebc0b737c47645a6b2d86b",
+    "installBuildBrowser": "passed"
+  },
+  "agent-delivery": {
+    "bytes": 42452,
+    "sha256": "cc8344d99e10325acd8333f0b9ba28a3589670bee1726413d42333fd48b078c0",
+    "installBuildBrowser": "passed"
+  },
+  "agent-harness": {
+    "bytes": 38350,
+    "sha256": "659ba362db17e9fef383ac0fd8269bf97aeadb00fd19b175485bd397bd4037bd",
+    "installBuildBrowser": "passed"
+  },
+  "agent-wave-ab": {
+    "bytes": 62755,
+    "sha256": "04ad87a76ed0cdde2e19d9940390f7d78402f33c8a32ff2e82a83bfd41a1e36b",
+    "installBuildBrowser": "passed"
+  },
+  "assets-libraries": {
+    "bytes": 206754,
+    "sha256": "9058d5cecf4a74108756dbca72e5d444c81bf8916e9970e2727a085ed16f384b",
+    "installBuildBrowser": "passed"
+  },
+  "atlas": {
+    "bytes": 211855,
+    "sha256": "bc53b286631b2b1ef80ebae186985b16d884253d2a4a137e627848885349052c",
+    "installBuildBrowser": "passed"
+  },
+  "aura": {
+    "bytes": 69784,
+    "sha256": "1c405ce807b8966d431d4b6626e2ab4c987146b223d3249513d1a5ee94518270",
+    "installBuildBrowser": "passed"
+  },
+  "boolean": {
+    "bytes": 26561,
+    "sha256": "af2dfe5e161eeb07f8772a19bc594c04a7463184819dfaa08d1fd3a51bd524fa",
+    "installBuildBrowser": "passed"
+  },
+  "canvas-phase2": {
+    "bytes": 31472,
+    "sha256": "a74c5b9b88b3a81912e186e41a92593a55ea095fe2a87a279a9e15e00d09b90a",
+    "installBuildBrowser": "passed"
+  },
+  "canvas-pro-feel": {
+    "bytes": 26229,
+    "sha256": "cdbc0790f0243bdf38871ad2c0b903b5889319be97c1a6ff7a076c971ac44586",
+    "installBuildBrowser": "passed"
+  },
+  "color-profile": {
+    "bytes": 29497,
+    "sha256": "fc2d6ebde156a7c020b070b8b47efe8bf41ff92478cfd6efa638db2f85f75149",
+    "installBuildBrowser": "passed"
+  },
+  "color-profile-srgb": {
+    "bytes": 29440,
+    "sha256": "c2df6ac4c6d0e8ca363e32ee9bf6b80d9f36735c0bccd8217097ba8ce6bef4bd",
+    "installBuildBrowser": "passed"
+  },
+  "component-properties": {
+    "bytes": 31093,
+    "sha256": "64dbc9342b82ba1e58b3e9237f997d488165422613bf9d7a7b69cf82360ea0e6",
+    "installBuildBrowser": "passed"
+  },
+  "container-rules": {
+    "bytes": 38174,
+    "sha256": "0e8c5e439f3b5df09b6d3386c1a70900b2e63ba96c3d656c645f674fb8027d91",
+    "installBuildBrowser": "passed"
+  },
+  "cross": {
+    "bytes": 37548,
+    "sha256": "9a33e376971a53ecc280ceddce8fa0cd9f69d184c6891080d61c84db5114769d",
+    "installBuildBrowser": "passed"
+  },
+  "designer-delivery": {
+    "bytes": 44422,
+    "sha256": "259ae8ce14dd290eb5ad1a3becfe4fcd521deac2b2a48e38bc8cfc136ca6f714",
+    "installBuildBrowser": "passed"
+  },
+  "file": {
+    "bytes": 42724,
+    "sha256": "c9e8fb0a265d172a7ed40c632cb8360830de3f42aacc7506e4811998ed7bcf27",
+    "installBuildBrowser": "passed"
+  },
+  "forwarded-instances": {
+    "bytes": 34506,
+    "sha256": "d41b8c390843502c211ba804e7fee5ff82cf76528225b07ec76e53e2cea28a17",
+    "installBuildBrowser": "passed"
+  },
+  "image": {
+    "bytes": 30792,
+    "sha256": "facaa18577d4a09ee2f57e5db413de25fb6f7e40bf3e59035d55c1d498105b31",
+    "installBuildBrowser": "passed"
+  },
+  "image-paint": {
+    "bytes": 28783,
+    "sha256": "50165c32f6e894c5d1b751c0a8a96a1c3f23c22fcbe13b92f84e8919569f9dd0",
+    "installBuildBrowser": "passed"
+  },
+  "limits": {
+    "bytes": 26286,
+    "sha256": "04f5314e576435c825656aa005d2880e03cf2b21e59707729db10356799e4339",
+    "installBuildBrowser": "passed"
+  },
+  "mask": {
+    "bytes": 26539,
+    "sha256": "1cee5936ff28aee0d2e2302b941ee164976d34d35a5ede4665da1105cb35bfad",
+    "installBuildBrowser": "passed"
+  },
+  "nested-instances": {
+    "bytes": 31726,
+    "sha256": "1841fb2b59bf3bbb7eab0ced22e80ee12eca7aea9e8861e479cd53b6e92f3f3f",
+    "installBuildBrowser": "passed"
+  },
+  "professional-editor": {
+    "bytes": 246451,
+    "sha256": "d1ed9cb04f68668e8b994ec47dde6940a09a83ece164758e543a25f608bd39de",
+    "installBuildBrowser": "passed"
+  },
+  "prototype": {
+    "bytes": 38614,
+    "sha256": "ab7c06e11329825f96a7e3a0fe33bcbddc8dbaa59f01f59177ccd8bdc8777ece",
+    "installBuildBrowser": "passed"
+  },
+  "prototype-input": {
+    "bytes": 38287,
+    "sha256": "b595793ddf4f704c46cb92c010100358463826b6d1c486e450c641de4982dfab",
+    "installBuildBrowser": "passed"
+  },
+  "renamed-library": {
+    "bytes": 40862,
+    "sha256": "a0f73e4cac87a12670d814493d90583dd7a427af0a1c1e8fc92f6fff74751939",
+    "installBuildBrowser": "passed"
+  },
+  "responsive": {
+    "bytes": 26821,
+    "sha256": "d85b5e3a8a771d0144669b817c7c7b1b3ef7a617ad540eced1c2d7dfcb4b93a7",
+    "installBuildBrowser": "passed"
+  },
+  "responsive-player": {
+    "bytes": 37230,
+    "sha256": "a21efadea84e6dc975db474316dc103bf317f024e47f9e22be6c6d7555c99123",
+    "installBuildBrowser": "passed"
+  },
+  "rich": {
+    "bytes": 26393,
+    "sha256": "00c951d8ed097a8903c764b36029af522553ab7dd77bce0a6f93294e4105bfea",
+    "installBuildBrowser": "passed"
+  },
+  "route-upgrade": {
+    "bytes": 42986,
+    "sha256": "bfd7272cf21921797c6ef4b776ee1817f2873fff0f8ff504a18a994e968663f1",
+    "installBuildBrowser": "passed"
+  },
+  "shapes": {
+    "bytes": 27179,
+    "sha256": "a055a9ebf600f0e8f98e4cd70a67d112cff1eb98be70425e1480d570fe40225d",
+    "installBuildBrowser": "passed"
+  },
+  "sizing": {
+    "bytes": 26597,
+    "sha256": "4a5fcf98a292e4e02bb345404ad466d05da32946f207a2e7452a84dc0e59d1d1",
+    "installBuildBrowser": "passed"
+  },
+  "span": {
+    "bytes": 26520,
+    "sha256": "75a37d6474467d840b502d2e542475519344b09e063b2fef8145e30278197696",
+    "installBuildBrowser": "passed"
+  },
+  "stroke": {
+    "bytes": 26218,
+    "sha256": "8b91dc2b982e805b4730dd43878b65c4441b6e38b37c1211d94bb6e11f8844e5",
+    "installBuildBrowser": "passed"
+  },
+  "stroke-paints": {
+    "bytes": 26712,
+    "sha256": "fe4d49320b84a4fda9531b5ac47aac1a479131d5a03e9e34d019e1316914a238",
+    "installBuildBrowser": "passed"
+  },
+  "studio-file": {
+    "bytes": 518708,
+    "sha256": "abecd5f368ffd11904a5bf9d21e0005355d03a05858291c5da13d609046b1338",
+    "installBuildBrowser": "passed"
+  },
+  "text-position": {
+    "bytes": 27863,
+    "sha256": "0e4190d19a31588b7219dfdcfd6ee2ea5f511273a08b2f5726259ca0efb086ee",
+    "installBuildBrowser": "passed"
+  },
+  "variant-authoring": {
+    "bytes": 32617,
+    "sha256": "f87c4110b418c8fdb5632d6f8a3354714d8e3f2f8fef3e4b194f8868f84537eb",
+    "installBuildBrowser": "passed"
+  },
+  "vector": {
+    "bytes": 26707,
+    "sha256": "65aa102ad1c82ce5ca2a1c6ef03e9cf70628dd879edd74d72cd087b928250749",
+    "installBuildBrowser": "passed"
+  },
+  "vector-network": {
+    "bytes": 26740,
+    "sha256": "720c17ce9ff743d0a8acc72a0dd673d1d47241488a1dadf74eec641c6ffd0d7d",
+    "installBuildBrowser": "passed"
+  },
+  "wrap": {
+    "bytes": 26641,
+    "sha256": "18719f7f2dee2dc01d505058a0796cb5d4bed96cc69015beaa66f867082dec21",
+    "installBuildBrowser": "passed"
+  }
+}

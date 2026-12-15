@@ -1,0 +1,279 @@
+// Forma standalone flow check. Load the exported data as JSON, never as code.
+import { createHash } from "node:crypto";
+import { readFile, readdir, writeFile, rm } from "node:fs/promises";
+import { createServer } from "node:http";
+import { createRequire } from "node:module";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+
+const root = fileURLToPath(new URL(".", import.meta.url));
+const output = path.join(root, "forma.receipt.json");
+const hash = (bytes) => createHash("sha256").update(bytes).digest("hex");
+const digest = (value) => hash(JSON.stringify(value));
+const ensure = (condition, message) => {
+  if (!condition) throw new Error(message);
+};
+const exclusions = new Set([
+  "node_modules",
+  "dist",
+  ".git",
+  "package-lock.json",
+  "forma.flow.json",
+  "forma.receipt.json",
+]);
+const receipt = {
+  version: 1,
+  runAt: new Date().toISOString(),
+  passed: false,
+  stage: "source",
+  completed: 0,
+  trace: [],
+  engine: "",
+  artifactHash: null,
+};
+let server, browser;
+async function projectHash() {
+  const pairs = [];
+  async function walk(folder) {
+    for (const file of await readdir(path.join(root, folder), {
+      withFileTypes: true,
+    })) {
+      if (file.name === ".DS_Store" || (!folder && exclusions.has(file.name)))
+        continue;
+      const name = folder ? folder + "/" + file.name : file.name;
+      if (file.isDirectory()) await walk(name);
+      else {
+        ensure(file.isFile(), "工程包含无法核对的链接或文件。");
+        pairs.push([name, hash(await readFile(path.join(root, name)))]);
+      }
+    }
+  }
+  await walk("");
+  return digest(pairs.sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0)));
+}
+
+async function verifyBuild() {
+  // Reproduce the build in memory. Never overwrite dist or trust timestamps.
+  const index = await readFile(path.join(root, "dist", "index.html")).catch(
+    () => null,
+  );
+  ensure(index, "尚未构建。请先执行 npm run build。");
+  const { build } = await import("vite");
+  const fresh = await build({
+    root,
+    configFile: false,
+    envFile: false,
+    logLevel: "silent",
+    build: { write: false },
+  });
+  const assets = new Map();
+  for (const result of [fresh].flat()) {
+    for (const item of result.output) {
+      const bytes = Buffer.from(
+        item.type === "chunk" ? item.code : item.source,
+      );
+      const actual = await readFile(
+        path.join(root, "dist", item.fileName),
+      ).catch(() => null);
+      ensure(
+        bytes.equals(actual ?? Buffer.alloc(0)) && actual,
+        "构建产物缺失、已过期或已修改，请重新构建。",
+      );
+      assets.set("/" + item.fileName, actual);
+    }
+  }
+  ensure(assets.has("/index.html"), "构建没有可打开的入口。");
+  receipt.artifactHash = digest(
+    [...assets.keys()].sort().map((k) => [k, hash(assets.get(k))]),
+  );
+  return assets;
+}
+
+async function serve(assets) {
+  const types = {
+    ".html": "text/html; charset=utf-8",
+    ".js": "text/javascript",
+    ".css": "text/css",
+    ".svg": "image/svg+xml",
+    ".png": "image/png",
+    ".jpg": "image/jpeg",
+    ".webp": "image/webp",
+    ".woff2": "font/woff2",
+    ".ttf": "font/ttf",
+    ".otf": "font/otf",
+  };
+  server = createServer((request, response) => {
+    const key = request.url === "/" ? "/index.html" : request.url;
+    const value = assets.get(key);
+    if (!value) {
+      response.writeHead(404);
+      response.end();
+      return;
+    }
+    response.writeHead(200, {
+      "Content-Type": types[path.extname(key)] || "application/octet-stream",
+      "Cache-Control": "no-store",
+    });
+    response.end(value);
+  });
+  await new Promise((resolve, reject) =>
+    server.once("error", reject).listen(0, "127.0.0.1", resolve),
+  );
+  return "http://127.0.0.1:" + server.address().port;
+}
+
+async function replay(flow, origin) {
+  const require = createRequire(
+    process.env.FORMA_PLAYWRIGHT_ROOT
+      ? path.resolve(process.env.FORMA_PLAYWRIGHT_ROOT, "package.json")
+      : import.meta.url,
+  );
+  const { chromium } = require("playwright");
+  browser = await chromium.launch({
+    channel: process.env.BROWSER_CHANNEL || undefined,
+    headless: true,
+  });
+  receipt.engine = "Chromium " + browser.version();
+  const context = await browser.newContext({
+    viewport: flow.viewport,
+    serviceWorkers: "block",
+  });
+  await context.route("**/*", (route) =>
+    route
+      .request()
+      .url()
+      .startsWith(origin + "/")
+      ? route.continue()
+      : route.abort(),
+  );
+  const page = await context.newPage();
+  const errors = [];
+  page.on("pageerror", (e) => errors.push(e.message));
+  page.setDefaultTimeout(5000);
+  const screen = page.locator("[data-active-screen]");
+  await page.goto(
+    origin + "/#screen=" + encodeURIComponent(flow.steps[0].sourceId),
+  );
+  await screen.waitFor({ state: "visible" });
+  receipt.stage = "click";
+  for (const step of flow.steps) {
+    const n = receipt.completed + 1;
+    const sourceId = await screen.getAttribute("data-screen");
+    ensure(
+      sourceId === step.sourceId,
+      "第 " + n + " 步起点不符，当前画板为 " + sourceId,
+    );
+    const selector = await page.evaluate(
+      (id) => "[data-design-id=" + CSS.escape(id) + "]",
+      step.nodeId,
+    );
+    const control = screen.locator(selector);
+    ensure((await control.count()) === 1, "第 " + n + " 步图层缺失或重复。");
+    await page.evaluate(() => {
+      window.formaHit = null;
+      document.addEventListener(
+        "click",
+        (event) => {
+          const target = event.target.closest("[data-forma-hotspot]");
+          window.formaHit = event.isTrusted
+            ? target?.getAttribute("data-design-id")
+            : null;
+        },
+        { capture: true, once: true },
+      );
+    });
+    try {
+      await control.click();
+    } catch {
+      throw new Error("第 " + n + " 步无法点按，请检查遮挡、隐藏和禁用状态。");
+    }
+    const nodeId = await page.evaluate(() => window.formaHit);
+    ensure(
+      nodeId === step.nodeId,
+      "第 " + n + " 步实际触发的图层不符或被遮挡。",
+    );
+    await page
+      .waitForFunction((from) => {
+        const active = document.querySelector("[data-active-screen]");
+        return active && active.getAttribute("data-screen") !== from;
+      }, sourceId)
+      .catch(() => {
+        throw new Error("第 " + n + " 步没有离开当前画板。");
+      });
+    const targetId = await screen.getAttribute("data-screen");
+    ensure(
+      targetId === step.targetId,
+      "第 " +
+        n +
+        " 步预期到达 " +
+        step.targetId +
+        "，实际到达 " +
+        targetId +
+        "。",
+    );
+    ensure(!errors.length, "运行页面发生错误。");
+    receipt.trace.push({ sourceId, nodeId, targetId });
+    receipt.completed++;
+  }
+}
+
+try {
+  await rm(output, { force: true });
+  const { flowHash, ...flow } = JSON.parse(
+    await readFile(path.join(root, "forma.flow.json"), "utf8"),
+  );
+  const {
+    exportId,
+    documentId,
+    pageId,
+    revision,
+    flowId,
+    projectHash: project,
+  } = flow;
+  Object.assign(receipt, {
+    exportId,
+    documentId,
+    pageId,
+    revision,
+    flowId,
+    projectHash: project,
+    flowHash,
+  });
+  ensure(
+    flow.version === 1 && digest(flow) === flowHash,
+    "流程或步骤校验失败，请重新导出。",
+  );
+  ensure(
+    Array.isArray(flow.steps) &&
+      flow.steps.length >= 1 &&
+      flow.steps.length <= 64,
+    "流程步骤无效。",
+  );
+  ensure(
+    (await projectHash()) === project,
+    "工程内容已变化，请重新导出并构建。",
+  );
+  receipt.stage = "build";
+  const assets = await verifyBuild();
+  receipt.stage = "browser";
+  await replay(flow, await serve(assets));
+  ensure(
+    (await projectHash()) === project,
+    "执行期间工程内容发生变化，请重新检查。",
+  );
+  receipt.stage = "complete";
+  receipt.passed = true;
+} catch (error) {
+  receipt.error = (
+    error instanceof Error ? error.message : String(error)
+  ).slice(0, 1500);
+  process.exitCode = 1;
+} finally {
+  await browser?.close().catch(() => {});
+  server?.close();
+  await writeFile(output, JSON.stringify(receipt, null, 2) + "\n");
+  console.log(
+    receipt.passed ? "通过 " + receipt.completed + " 步" : receipt.error,
+    "→ forma.receipt.json",
+  );
+}

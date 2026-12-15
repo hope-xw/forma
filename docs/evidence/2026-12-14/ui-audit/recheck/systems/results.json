@@ -1,0 +1,93 @@
+{
+  "05.01-R03": {
+    "state": "通过",
+    "proof": "table.json",
+    "result": "721×480 下建 30 行。两次拖至边角后窗口为 697×444，左上坐标分别为 (6,6)、(18,30)。Tab 183 次到 Row30，Esc 关闭。",
+    "image": "table.png"
+  },
+  "05.01-R04": {
+    "state": "通过",
+    "proof": "types.json",
+    "result": "四类变量改名后搜索，再切其他集合返回。两列依次保留 #a057bb / #44aacc、44 / 9、Open / Close、false / true。",
+    "image": "types.png"
+  },
+  "05.01-R05": {
+    "state": "通过",
+    "proof": "modes.json",
+    "result": "添加后复制 #2255AA，改名 Contrast。默认模式禁删，切为新默认后删除 Day，再撤销，三列和值恢复。",
+    "image": "modes.png"
+  },
+  "05.01-R06": {
+    "state": "未满足",
+    "proof": "deletion.json",
+    "result": "Ink 有绑定时删变量、删集合都保留数据，却均报「变量绑定类型或作用域不匹配」。解除后可以删，撤销恢复。样式也误报类型，见 05.03-R06。",
+    "issue": "删除受引用资源误报为类型错误",
+    "image": "in-use.png"
+  },
+  "05.02-R03": {
+    "state": "通过",
+    "proof": "inherit.json",
+    "result": "子画板覆盖配色后为 #2255AA，父级切密度时子间距从 20 变 30 px，颜色不变。取消覆盖后随父级变为 #DD4400。",
+    "image": "inherit.png"
+  },
+  "05.02-R04": {
+    "state": "通过",
+    "proof": "mixed.json",
+    "result": "Mixed 状态保留 Ink 和 Brand。解除后两层分别保持 #2255AA、#BB6644，撤销一次恢复原引用。",
+    "image": "mixed.png"
+  },
+  "05.02-R05": {
+    "state": "通过",
+    "proof": "bindings.json",
+    "result": "从带五类绑定的文件进编辑器，切模式后 First 变 Second、Flag 隐藏、行距 20→46、左内边距与右上圆角 20→30 px。重开、预览和两份独立运行的工程复核。覆盖读取与更新，未逐个手建绑定。",
+    "image": "bindings.png"
+  },
+  "05.02-R06": {
+    "state": "通过",
+    "proof": "gradient.json",
+    "result": "第一色标 Alpha 改到 57% 后仍指向 Ink。输入 #acadef 只解开第一项，另一项仍引用 Brand。",
+    "image": "gradient.png"
+  },
+  "05.02-R07": {
+    "state": "通过",
+    "proof": "bindings.json",
+    "result": "导出工程中列距使用 --ui-size，行距使用 --ui-rows。两者从 20/20 变 30/46 px，重新生成后独立浏览器与画布一致。",
+    "image": "bindings.png"
+  },
+  "05.02-R08": {
+    "state": "通过",
+    "proof": "strokeicon.json",
+    "result": "原版 Simple Design System 由界面导入。抽出 fig-565-15434 的原矢量和绑定复测，Gray/400 从 #B3B3B3 改为 #23A477。填充为 none，描边在画布、重开、预览、独立工程均跟随。",
+    "image": "strokeicon.png"
+  },
+  "05.03-R05": {
+    "state": "通过",
+    "proof": "textstyle.json",
+    "result": "字号引用源从 20 改到 26 px，局部改为 31 后有 fontSize 覆盖。分离后仍为 31，样式和覆盖表清空。",
+    "image": "textstyle.png"
+  },
+  "05.03-R06": {
+    "state": "通过",
+    "proof": "styledelete.json",
+    "result": "按斜杠分组查找并从选区更新为 #8899AA。引用中删除被拦截，解除后可删、撤销恢复。删除保护符合本条，阻止原因误报「样式引用类型不匹配」并入 05.01-R06。",
+    "image": "styledelete.png"
+  },
+  "05.03-R09": {
+    "state": "通过",
+    "proof": "archived.json",
+    "result": "原稿 30 页，269 条归档样式、5 条旧引用。原文件展开归档及管理器计数相符。隔离抽查 Body/Base/Bold，18 个新候选不含它，旧引用 fig-7782-32229 保留。另见 sds.json。",
+    "image": "archived.png"
+  },
+  "05.07-R02": {
+    "state": "通过",
+    "proof": "merge.json",
+    "result": "两套同 ID 不同值合并得到 6 集合、6 变量、2 样式。新别名指向 Other 的 #EEF144，既有层合并前后同为 #2255AA。",
+    "image": "merge.png"
+  },
+  "05.08-R03": {
+    "state": "通过",
+    "proof": "bindings.json",
+    "result": "独立工程改子树 --ui-ink，跨集合别名生效为 #11AA66。改字符串、布尔 CSS 不改变既有文字与显隐，切回编辑器切模式再导出后才改变。",
+    "image": "bindings.png"
+  }
+}

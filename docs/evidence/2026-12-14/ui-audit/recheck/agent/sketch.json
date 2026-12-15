@@ -1,0 +1,23 @@
+{
+  "name": "sketch",
+  "browser": "158.0.8127.108",
+  "steps": {
+    "uploadOffline": [
+      true,
+      null,
+      "连接支持识图的模型后可上传参考图"
+    ],
+    "switch": true,
+    "format": [
+      "仅支持 PNG、JPG、WebP 格式的参考截图或草图。",
+      "参考截图或草图（≤ 8 MB）"
+    ],
+    "size": [
+      "参考图片体积不能超过 8 MB，请压缩后重试。",
+      "参考截图或草图（≤ 8 MB）"
+    ],
+    "dragAndPaste": true,
+    "removed": true
+  },
+  "completed": true
+}

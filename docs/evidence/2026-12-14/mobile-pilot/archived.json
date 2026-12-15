@@ -1,0 +1,655 @@
+{
+  "physical": false,
+  "archives": {
+    "light": {
+      "src": "docs/evidence/2026-12-12/delivery-reliability/samples/orders-light-react.zip",
+      "sha256": "a264021ff2e81191e4650a19fbd0c722df51262320474d8dea415d229753e24e",
+      "filesChecked": 21,
+      "chromium": {
+        "profile": "Pixel 7",
+        "version": "158.0.8127.108",
+        "data": [
+          {
+            "viewport": [
+              412,
+              839
+            ],
+            "landscape": false,
+            "dpr": 2.625,
+            "boardWidth": 412,
+            "rootSize": "16px",
+            "labelSize": "14px",
+            "label": "已付款",
+            "lines": 1,
+            "canvas": "#f7f8fcff",
+            "state": "#6344f5ff",
+            "button": "#6344f5ff",
+            "order": "订单 A-1024",
+            "open": {
+              "x": 86,
+              "y": 288,
+              "inputs": [
+                [
+                  "touchstart",
+                  "Open",
+                  true
+                ],
+                [
+                  "click",
+                  "Open",
+                  true
+                ]
+              ],
+              "screens": [
+                "Detail"
+              ],
+              "focus": "Detail"
+            },
+            "back": {
+              "x": 86,
+              "y": 138,
+              "inputs": [
+                [
+                  "touchstart",
+                  "Back",
+                  true
+                ],
+                [
+                  "click",
+                  "Back",
+                  true
+                ]
+              ],
+              "screens": [
+                "Orders"
+              ],
+              "focus": "Open"
+            },
+            "home": {
+              "x": 86,
+              "y": 82,
+              "inputs": [
+                [
+                  "touchstart",
+                  "Home",
+                  true
+                ],
+                [
+                  "click",
+                  "Home",
+                  true
+                ]
+              ],
+              "screens": [
+                "Orders"
+              ],
+              "focus": "Orders"
+            }
+          },
+          {
+            "viewport": [
+              839,
+              412
+            ],
+            "landscape": true,
+            "dpr": 2.625,
+            "boardWidth": 839,
+            "rootSize": "16px",
+            "labelSize": "14px",
+            "label": "已付款",
+            "lines": 1,
+            "canvas": "#f7f8fcff",
+            "state": "#6344f5ff",
+            "button": "#6344f5ff",
+            "order": "订单 A-1024",
+            "open": {
+              "x": 102,
+              "y": 316,
+              "inputs": [
+                [
+                  "touchstart",
+                  "Open",
+                  true
+                ],
+                [
+                  "click",
+                  "Open",
+                  true
+                ]
+              ],
+              "screens": [
+                "Detail"
+              ],
+              "focus": "Detail"
+            },
+            "back": {
+              "x": 102,
+              "y": 162,
+              "inputs": [
+                [
+                  "touchstart",
+                  "Back",
+                  true
+                ],
+                [
+                  "click",
+                  "Back",
+                  true
+                ]
+              ],
+              "screens": [
+                "Orders"
+              ],
+              "focus": "Open"
+            },
+            "home": {
+              "x": 102,
+              "y": 102,
+              "inputs": [
+                [
+                  "touchstart",
+                  "Home",
+                  true
+                ],
+                [
+                  "click",
+                  "Home",
+                  true
+                ]
+              ],
+              "screens": [
+                "Orders"
+              ],
+              "focus": "Orders"
+            }
+          },
+          {
+            "viewport": [
+              412,
+              839
+            ],
+            "landscape": false,
+            "dpr": 2.625,
+            "boardWidth": 412,
+            "rootSize": "16px",
+            "labelSize": "14px",
+            "label": "已付款",
+            "lines": 1,
+            "canvas": "#f7f8fcff",
+            "state": "#6344f5ff",
+            "button": "#6344f5ff",
+            "order": "订单 A-1024",
+            "open": {
+              "x": 86,
+              "y": 288,
+              "inputs": [
+                [
+                  "touchstart",
+                  "Open",
+                  true
+                ],
+                [
+                  "click",
+                  "Open",
+                  true
+                ]
+              ],
+              "screens": [
+                "Detail"
+              ],
+              "focus": "Detail"
+            },
+            "back": {
+              "x": 86,
+              "y": 138,
+              "inputs": [
+                [
+                  "touchstart",
+                  "Back",
+                  true
+                ],
+                [
+                  "click",
+                  "Back",
+                  true
+                ]
+              ],
+              "screens": [
+                "Orders"
+              ],
+              "focus": "Open"
+            },
+            "home": {
+              "x": 86,
+              "y": 82,
+              "inputs": [
+                [
+                  "touchstart",
+                  "Home",
+                  true
+                ],
+                [
+                  "click",
+                  "Home",
+                  true
+                ]
+              ],
+              "screens": [
+                "Orders"
+              ],
+              "focus": "Orders"
+            }
+          }
+        ]
+      },
+      "webkit": {
+        "profile": "iPhone 14",
+        "version": "27.2",
+        "data": [
+          {
+            "viewport": [
+              390,
+              664
+            ],
+            "landscape": false,
+            "dpr": 3,
+            "boardWidth": 390,
+            "rootSize": "16px",
+            "labelSize": "14px",
+            "label": "已付款",
+            "lines": 1,
+            "canvas": "#f7f8fcff",
+            "state": "#6344f5ff",
+            "button": "#6344f5ff",
+            "order": "订单 A-1024",
+            "open": {
+              "x": 86,
+              "y": 288,
+              "inputs": [
+                [
+                  "touchstart",
+                  "Open",
+                  true
+                ],
+                [
+                  "click",
+                  "Open",
+                  true
+                ]
+              ],
+              "screens": [
+                "Detail"
+              ],
+              "focus": "Detail"
+            },
+            "back": {
+              "x": 86,
+              "y": 138,
+              "inputs": [
+                [
+                  "touchstart",
+                  "Back",
+                  true
+                ],
+                [
+                  "click",
+                  "Back",
+                  true
+                ]
+              ],
+              "screens": [
+                "Orders"
+              ],
+              "focus": "Open"
+            },
+            "home": {
+              "x": 86,
+              "y": 82,
+              "inputs": [
+                [
+                  "touchstart",
+                  "Home",
+                  true
+                ],
+                [
+                  "click",
+                  "Home",
+                  true
+                ]
+              ],
+              "screens": [
+                "Orders"
+              ],
+              "focus": "Orders"
+            }
+          }
+        ]
+      }
+    },
+    "dark": {
+      "src": "docs/evidence/2026-12-12/delivery-reliability/samples/orders-dark-react.zip",
+      "sha256": "cc94c7f011336490d1a261239a9a231682e490c8ee5e26207cfc43197ad7feac",
+      "filesChecked": 21,
+      "chromium": {
+        "profile": "Pixel 7",
+        "version": "158.0.8127.108",
+        "data": [
+          {
+            "viewport": [
+              412,
+              839
+            ],
+            "landscape": false,
+            "dpr": 2.625,
+            "boardWidth": 412,
+            "rootSize": "16px",
+            "labelSize": "14px",
+            "label": "已付款",
+            "lines": 1,
+            "canvas": "#0b0d14ff",
+            "state": "#7c5cffff",
+            "button": "#7c5cffff",
+            "order": "订单 A-1024",
+            "open": {
+              "x": 86,
+              "y": 288,
+              "inputs": [
+                [
+                  "touchstart",
+                  "Open",
+                  true
+                ],
+                [
+                  "click",
+                  "Open",
+                  true
+                ]
+              ],
+              "screens": [
+                "Detail"
+              ],
+              "focus": "Detail"
+            },
+            "back": {
+              "x": 86,
+              "y": 138,
+              "inputs": [
+                [
+                  "touchstart",
+                  "Back",
+                  true
+                ],
+                [
+                  "click",
+                  "Back",
+                  true
+                ]
+              ],
+              "screens": [
+                "Orders"
+              ],
+              "focus": "Open"
+            },
+            "home": {
+              "x": 86,
+              "y": 82,
+              "inputs": [
+                [
+                  "touchstart",
+                  "Home",
+                  true
+                ],
+                [
+                  "click",
+                  "Home",
+                  true
+                ]
+              ],
+              "screens": [
+                "Orders"
+              ],
+              "focus": "Orders"
+            }
+          },
+          {
+            "viewport": [
+              839,
+              412
+            ],
+            "landscape": true,
+            "dpr": 2.625,
+            "boardWidth": 839,
+            "rootSize": "16px",
+            "labelSize": "14px",
+            "label": "已付款",
+            "lines": 1,
+            "canvas": "#0b0d14ff",
+            "state": "#7c5cffff",
+            "button": "#7c5cffff",
+            "order": "订单 A-1024",
+            "open": {
+              "x": 102,
+              "y": 316,
+              "inputs": [
+                [
+                  "touchstart",
+                  "Open",
+                  true
+                ],
+                [
+                  "click",
+                  "Open",
+                  true
+                ]
+              ],
+              "screens": [
+                "Detail"
+              ],
+              "focus": "Detail"
+            },
+            "back": {
+              "x": 102,
+              "y": 162,
+              "inputs": [
+                [
+                  "touchstart",
+                  "Back",
+                  true
+                ],
+                [
+                  "click",
+                  "Back",
+                  true
+                ]
+              ],
+              "screens": [
+                "Orders"
+              ],
+              "focus": "Open"
+            },
+            "home": {
+              "x": 102,
+              "y": 102,
+              "inputs": [
+                [
+                  "touchstart",
+                  "Home",
+                  true
+                ],
+                [
+                  "click",
+                  "Home",
+                  true
+                ]
+              ],
+              "screens": [
+                "Orders"
+              ],
+              "focus": "Orders"
+            }
+          },
+          {
+            "viewport": [
+              412,
+              839
+            ],
+            "landscape": false,
+            "dpr": 2.625,
+            "boardWidth": 412,
+            "rootSize": "16px",
+            "labelSize": "14px",
+            "label": "已付款",
+            "lines": 1,
+            "canvas": "#0b0d14ff",
+            "state": "#7c5cffff",
+            "button": "#7c5cffff",
+            "order": "订单 A-1024",
+            "open": {
+              "x": 86,
+              "y": 288,
+              "inputs": [
+                [
+                  "touchstart",
+                  "Open",
+                  true
+                ],
+                [
+                  "click",
+                  "Open",
+                  true
+                ]
+              ],
+              "screens": [
+                "Detail"
+              ],
+              "focus": "Detail"
+            },
+            "back": {
+              "x": 86,
+              "y": 138,
+              "inputs": [
+                [
+                  "touchstart",
+                  "Back",
+                  true
+                ],
+                [
+                  "click",
+                  "Back",
+                  true
+                ]
+              ],
+              "screens": [
+                "Orders"
+              ],
+              "focus": "Open"
+            },
+            "home": {
+              "x": 86,
+              "y": 82,
+              "inputs": [
+                [
+                  "touchstart",
+                  "Home",
+                  true
+                ],
+                [
+                  "click",
+                  "Home",
+                  true
+                ]
+              ],
+              "screens": [
+                "Orders"
+              ],
+              "focus": "Orders"
+            }
+          }
+        ]
+      },
+      "webkit": {
+        "profile": "iPhone 14",
+        "version": "27.2",
+        "data": [
+          {
+            "viewport": [
+              390,
+              664
+            ],
+            "landscape": false,
+            "dpr": 3,
+            "boardWidth": 390,
+            "rootSize": "16px",
+            "labelSize": "14px",
+            "label": "已付款",
+            "lines": 1,
+            "canvas": "#0b0d14ff",
+            "state": "#7c5cffff",
+            "button": "#7c5cffff",
+            "order": "订单 A-1024",
+            "open": {
+              "x": 86,
+              "y": 288,
+              "inputs": [
+                [
+                  "touchstart",
+                  "Open",
+                  true
+                ],
+                [
+                  "click",
+                  "Open",
+                  true
+                ]
+              ],
+              "screens": [
+                "Detail"
+              ],
+              "focus": "Detail"
+            },
+            "back": {
+              "x": 86,
+              "y": 138,
+              "inputs": [
+                [
+                  "touchstart",
+                  "Back",
+                  true
+                ],
+                [
+                  "click",
+                  "Back",
+                  true
+                ]
+              ],
+              "screens": [
+                "Orders"
+              ],
+              "focus": "Open"
+            },
+            "home": {
+              "x": 86,
+              "y": 82,
+              "inputs": [
+                [
+                  "touchstart",
+                  "Home",
+                  true
+                ],
+                [
+                  "click",
+                  "Home",
+                  true
+                ]
+              ],
+              "screens": [
+                "Orders"
+              ],
+              "focus": "Orders"
+            }
+          }
+        ]
+      }
+    }
+  }
+}

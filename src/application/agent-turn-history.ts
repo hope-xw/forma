@@ -127,23 +127,86 @@ export function captureNodeDigest(doc: DesignDocument): NodeDigest {
   );
 }
 
+type FileIdentity = {
+  expectedDocumentEpoch?: number;
+  expectedLifetimeToken?: string;
+};
+
 /** An explicit import (even with identical IDs), or undo across that import,
  * advances the storage epoch. Ordinary edits and their undo keep the epoch. */
+function matchesFile(
+  session: PersistedAgentSession | null,
+  doc: DesignDocument,
+  identity: FileIdentity,
+): session is PersistedAgentSession {
+  return (
+    session?.documentId === doc.id &&
+    session.lastDigestEpoch === identity.expectedDocumentEpoch &&
+    session.lastDigestLifetime === identity.expectedLifetimeToken
+  );
+}
+
 export function manualEditBaseline(
   session: PersistedAgentSession | null,
   doc: DesignDocument,
-  identity: { expectedDocumentEpoch?: number; expectedLifetimeToken?: string },
+  identity: FileIdentity,
 ) {
-  const sameDocument =
-    session?.documentId === doc.id &&
-    session.lastDigestEpoch === identity.expectedDocumentEpoch &&
-    session.lastDigestLifetime === identity.expectedLifetimeToken;
+  if (!matchesFile(session, doc, identity))
+    return { priorDigest: undefined, carried: undefined };
+  // The first page of a legacy single-page document becomes "first" when
+  // another page is added (domain/pages.ts).
+  const pageId = doc.activePage ?? "first";
+  if ((session.lastDigestPageId ?? "first") === pageId)
+    return {
+      priorDigest: session.lastNodeDigest,
+      carried: session.protectedEdits,
+    };
+  const pages = session.inactivePageBaselines;
+  const prior =
+    pages && Object.hasOwn(pages, pageId) ? pages[pageId] : undefined;
+  if (prior)
+    return { priorDigest: prior.digest, carried: prior.protectedEdits };
+  // Old sessions kept already detected fields in one cross-page list.
+  const ids = new Set(doc.nodes.map((node) => node.id));
   return {
-    priorDigest:
-      sameDocument && session.lastDigestPageId === doc.activePage
-        ? session.lastNodeDigest
-        : undefined,
-    carried: sameDocument ? session.protectedEdits : undefined,
+    priorDigest: undefined,
+    carried: session.protectedEdits?.filter((edit) => ids.has(edit.nodeId)),
+  };
+}
+
+/** Retain one local baseline per visited page. Do not duplicate the active
+ * page, retain deleted pages or reuse a checkpoint across file replacements. */
+export function captureManualEditBaseline(
+  session: PersistedAgentSession,
+  doc: DesignDocument,
+  identity: FileIdentity,
+  protectedEdits: ProtectedEdit[],
+) {
+  const current = doc.activePage ?? "first";
+  const previous = session.lastDigestPageId ?? "first";
+  const others = new Map<
+    string,
+    NonNullable<PersistedAgentSession["inactivePageBaselines"]>[string]
+  >();
+  if (matchesFile(session, doc, identity)) {
+    const pages = session.inactivePageBaselines;
+    for (const { id } of doc.pages ?? []) {
+      if (id === current) continue;
+      if (id === previous && session.lastNodeDigest)
+        others.set(id, {
+          digest: session.lastNodeDigest,
+          protectedEdits: session.protectedEdits,
+        });
+      else if (pages && Object.hasOwn(pages, id)) others.set(id, pages[id]);
+    }
+  }
+  return {
+    lastNodeDigest: captureNodeDigest(doc),
+    lastDigestPageId: doc.activePage,
+    lastDigestEpoch: identity.expectedDocumentEpoch,
+    lastDigestLifetime: identity.expectedLifetimeToken,
+    protectedEdits,
+    inactivePageBaselines: others.size ? Object.fromEntries(others) : undefined,
   };
 }
 

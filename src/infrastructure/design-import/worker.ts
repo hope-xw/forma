@@ -1,4 +1,5 @@
 import pdfiumUrl from "@embedpdf/pdfium/pdfium.wasm?url";
+import { assetHash } from "../../domain/asset-bytes";
 import { configurePdfReader } from "./sketch-image";
 import { checkImportedFonts } from "./font-check";
 import {
@@ -60,10 +61,7 @@ self.onmessage = async ({ data: file }: MessageEvent<File | "save">) => {
       file.name,
     );
     self.postMessage({ stage: "正在校验页面、组件和资源引用" });
-    const sha256 = Array.from(
-      new Uint8Array(await crypto.subtle.digest("SHA-256", bytes)),
-      (n) => n.toString(16).padStart(2, "0"),
-    ).join("");
+    const sha256 = await assetHash(bytes);
     const fontIssues = await checkImportedFonts(result.document);
     const report = importReportSchema.parse({
       version: 1,

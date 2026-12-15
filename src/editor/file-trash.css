@@ -1,0 +1,91 @@
+.file-trash-overlay.modal-backdrop {
+  z-index: 400;
+  padding: 14px;
+}
+.file-trash-dialog {
+  max-height: calc(100dvh - 36px);
+  overflow: auto;
+  width: min(390px, calc(100vw - 32px));
+  padding: 18px;
+  background: var(--bg-panel);
+  color: var(--text-primary);
+  box-shadow: 0 16px 60px #0003;
+  border: 1px solid var(--border-subtle);
+  border-radius: 12px;
+  font-size: 13px;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+.file-trash-list {
+  width: min(620px, calc(100vw - 32px));
+}
+.file-trash-dialog :is(h2, p) {
+  margin: 0;
+}
+.file-trash-dialog h2 {
+  font-size: 15px;
+  font-weight: 600;
+}
+.file-trash-dialog :is(p, small) {
+  display: block;
+  margin-top: 8px;
+  color: var(--text-secondary);
+  font-size: 12px;
+}
+.file-trash-dialog [role="alert"] {
+  color: var(--text-danger, #d45242);
+}
+.file-trash-actions,
+.file-trash-heading,
+.file-trash-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  justify-content: space-between;
+}
+.file-trash-actions {
+  justify-content: flex-end;
+  margin-top: 18px;
+  flex-shrink: 0;
+}
+.file-trash-item {
+  border-top: 1px solid var(--border-subtle);
+  margin-top: 12px;
+  padding-top: 12px;
+}
+.file-trash-item .file-trash-actions {
+  margin-top: 0;
+}
+.file-trash-item small {
+  margin-top: 3px;
+}
+.file-trash-dialog button {
+  background: var(--bg-panel-alt);
+  border: 1px solid var(--border-subtle);
+  border-radius: 6px;
+  padding: 6px 10px;
+  color: var(--text-primary);
+  font-size: 12px;
+}
+.file-trash-dialog button.file-trash-danger {
+  background: #c13828;
+  color: #fff;
+  border-color: transparent;
+}
+.file-trash-dialog button:focus-visible,
+.file-trash-dialog[role="alertdialog"] button:focus {
+  outline: 2px solid var(--accent, #0d99ff);
+  outline-offset: 2px;
+}
+.file-trash-dialog button:hover:not(:disabled) {
+  filter: brightness(0.9);
+}
+@media (max-width: 520px) {
+  .file-trash-item {
+    align-items: start;
+    flex-direction: column;
+  }
+  .file-trash-item .file-trash-actions {
+    align-self: flex-end;
+  }
+}

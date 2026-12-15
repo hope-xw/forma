@@ -1,0 +1,134 @@
+{
+  "findings": [
+    {
+      "mode": "managed-login",
+      "requirement": "08.08-R05",
+      "expected": "在会话中提示登录",
+      "observed": "标准错误已明确提示登录，界面仅报会话提前结束。",
+      "suggestsContinuing": true
+    }
+  ],
+  "run": "FORMA_URL=http://127.0.0.1:5203 node --import tsx scripts/check-follow-cli.mjs",
+  "scope": "独立本机 Agent API + 真实浏览器。仅模拟 CLI 可执行文件和安装目录可见性，账户与网关均未接入。真机证据见 ../agent/network.json、../agent/tea.json。",
+  "platform": "darwin arm64",
+  "node": "v25.8.0",
+  "version": "0.29.1",
+  "chromium": "158.0.8127.108",
+  "controlled": {
+    "missing": {
+      "refreshed": "Codex CLI\n未安装",
+      "disabled": true,
+      "hint": "安装 @openai/codex 并运行 codex login。",
+      "image": "missing.png",
+      "visibleHint": true
+    },
+    "login": {
+      "refreshed": "Codex CLI\n已安装",
+      "image": "login.png",
+      "ui": "Forma AI\n当前页面\n我\n请用一句话评价当前设计，不修改画布\n\n请先在本机运行 codex login 登录\n\n模型服务\n本机 Codex\n切换到多 Agent 直绘",
+      "apiCalls": 1,
+      "commands": [
+        "--version",
+        "app-server",
+        "exec"
+      ],
+      "fixtureStderr": "not logged in; run codex login"
+    },
+    "managed-login": {
+      "disabled": false,
+      "hint": "使用本机登录的 CLI",
+      "image": "managed-login.png",
+      "ui": "Forma AI\nDESIGN.md 美术指导\n未设定\n我\n请用一句话评价当前设计，不修改画布\nForma AI\nCodex 流式会话提前结束，未确认本轮完成\n均衡 · 使用本机 CLI · cli:codex\n\nCodex 流式会话提前结束，未确认本轮完成\n\n本轮中途停止，可继续完成设计\n继续完成剩余页面\n撤回本轮 (⌘Z)\n模型服务\n本机 Codex\n本机 CLI · codex\n多 Agent\n联网参考\n自动匹配\n3方案",
+      "apiCalls": 1,
+      "commands": [
+        "--version",
+        "app-server"
+      ],
+      "fixtureStderr": "not logged in; run codex login",
+      "loginExplained": false
+    },
+    "failed": {
+      "disabled": false,
+      "hint": "使用本机登录的 CLI",
+      "image": "failed.png",
+      "ui": "Forma AI\nDESIGN.md 美术指导\n未设定\n我\n请用一句话评价当前设计，不修改画布\nForma AI\nmodel not available after dispatch\n生成过程\n均衡 · 使用本机 CLI · cli:codex\n\nmodel not available after dispatch\n\n本轮中途停止，可继续完成设计\n继续完成剩余页面\n撤回本轮 (⌘Z)\n模型服务\n本机 Codex\n本机 CLI · codex\n多 Agent\n联网参考\n自动匹配\n3方案",
+      "apiCalls": 1,
+      "commands": [
+        "--version",
+        "app-server",
+        "initialize",
+        "initialized",
+        "thread/start",
+        "model/list",
+        "turn/start gpt-default"
+      ],
+      "inherited": "gpt-expired",
+      "completeModelList": [
+        "gpt-default"
+      ],
+      "autoRetries": 0
+    },
+    "fallback": {
+      "disabled": false,
+      "hint": "使用本机登录的 CLI",
+      "image": "fallback.png",
+      "timelineInitiallyCollapsed": true,
+      "ui": "Forma AI\nDESIGN.md 美术指导\n未设定\n我\n请用一句话评价当前设计，不修改画布\nForma AI\n层级清晰。\n生成过程\n已切换到当前账户的默认模型\n\n本机配置的模型未列在当前账户中，本轮使用 Codex 默认模型 gpt-default\n\n提醒\n均衡 · 使用本机 CLI · cli:codex\n模型服务\n本机 Codex\n本机 CLI · codex\n多 Agent\n联网参考\n自动匹配\n3方案",
+      "apiCalls": 1,
+      "commands": [
+        "--version",
+        "app-server",
+        "initialize",
+        "initialized",
+        "thread/start",
+        "model/list",
+        "turn/start gpt-default"
+      ],
+      "interrupted": false,
+      "eperm": false,
+      "inherited": "gpt-expired",
+      "completeModelList": [
+        "gpt-default"
+      ],
+      "autoRetries": 0
+    },
+    "rpc-login": {
+      "disabled": false,
+      "hint": "使用本机登录的 CLI",
+      "image": "rpc-login.png",
+      "ui": "Forma AI\nDESIGN.md 美术指导\n未设定\n我\n请用一句话评价当前设计，不修改画布\nForma AI\nnot logged in; run codex login\n均衡 · 使用本机 CLI · cli:codex\n\nnot logged in; run codex login\n\n本轮中途停止，可继续完成设计\n继续完成剩余页面\n撤回本轮 (⌘Z)\n模型服务\n本机 Codex\n本机 CLI · codex\n多 Agent\n联网参考\n自动匹配\n3方案",
+      "apiCalls": 1,
+      "commands": [
+        "--version",
+        "app-server",
+        "initialize"
+      ],
+      "fixtureRpcError": "401 not logged in; run codex login",
+      "loginExplained": true
+    },
+    "fast-exit": {
+      "disabled": false,
+      "hint": "使用本机登录的 CLI",
+      "image": "fast-exit.png",
+      "timelineInitiallyCollapsed": true,
+      "ui": "Forma AI\nDESIGN.md 美术指导\n未设定\n我\n请用一句话评价当前设计，不修改画布\nForma AI\n层级清晰。\n生成过程\n已切换到当前账户的默认模型\n\n本机配置的模型未列在当前账户中，本轮使用 Codex 默认模型 gpt-default\n\n提醒\n均衡 · 使用本机 CLI · cli:codex\n模型服务\n本机 Codex\n本机 CLI · codex\n多 Agent\n联网参考\n自动匹配\n3方案",
+      "apiCalls": 1,
+      "commands": [
+        "--version",
+        "app-server",
+        "initialize",
+        "initialized",
+        "thread/start",
+        "model/list",
+        "turn/start gpt-default"
+      ],
+      "interrupted": false,
+      "eperm": false,
+      "inherited": "gpt-expired",
+      "completeModelList": [
+        "gpt-default"
+      ],
+      "autoRetries": 0
+    }
+  }
+}

@@ -1,0 +1,77 @@
+{
+  "browser": "158.0.8127.108",
+  "log": [
+    [
+      "Journey.forma",
+      1358,
+      "656b148c4b9613b0d0a634a7aa6660c27db0ebea488ce8a423add093fe72b263"
+    ],
+    [
+      [
+        {
+          "id": "A",
+          "x": 150,
+          "y": 130,
+          "author": "青苔",
+          "text": "先调整间距",
+          "createdAt": "2026-12-14T06:22:06.000Z",
+          "resolved": false,
+          "replies": []
+        },
+        {
+          "id": "B",
+          "x": 150,
+          "y": 130,
+          "author": "云鹤",
+          "text": "检查对齐",
+          "createdAt": "2026-12-14T06:22:06.000Z",
+          "resolved": true,
+          "replies": [
+            {
+              "id": "r0",
+              "author": "同行",
+              "text": "可以",
+              "createdAt": "2026-12-14T07:02:08.000Z"
+            },
+            {
+              "id": "r1",
+              "author": "同行",
+              "text": "已验",
+              "createdAt": "2026-12-14T07:02:08.000Z"
+            },
+            {
+              "id": "r2",
+              "author": "同行",
+              "text": "回看",
+              "createdAt": "2026-12-14T07:02:08.000Z"
+            }
+          ]
+        }
+      ],
+      [
+        {
+          "id": "C",
+          "x": 150,
+          "y": 130,
+          "author": "云朵",
+          "text": "独立讨论",
+          "createdAt": "2026-12-14T06:22:06.000Z",
+          "resolved": false,
+          "replies": []
+        }
+      ]
+    ],
+    [
+      {
+        "state": "通过",
+        "proof": "scripts/check-follow-delivery.mjs 06.04-R06",
+        "result": "删第二条回复后剩首末两条，撤销恢复；删除整个已解决讨论再撤销。保存 .forma 重开后已解决列表仍有该讨论，三回复顺序不变，切 Mobile 只有独立讨论。"
+      }
+    ]
+  ],
+  "result": {
+    "state": "通过",
+    "proof": "scripts/check-follow-delivery.mjs 06.04-R06",
+    "result": "删第二条回复后剩首末两条，撤销恢复；删除整个已解决讨论再撤销。保存 .forma 重开后已解决列表仍有该讨论，三回复顺序不变，切 Mobile 只有独立讨论。"
+  }
+}

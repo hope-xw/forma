@@ -1,0 +1,38 @@
+{
+  "browser": "158.0.8127.108",
+  "viewport": {
+    "width": 1460,
+    "height": 960
+  },
+  "entry": "http://127.0.0.1:5202/?editor=1",
+  "ids": "04.10-R03",
+  "notes": [
+    {
+      "label": "references",
+      "value": {
+        "counts": "4",
+        "ids": [
+          "R",
+          "T",
+          "V"
+        ]
+      }
+    },
+    {
+      "label": "after",
+      "value": [
+        "#913377",
+        "#913377",
+        "#913377",
+        "#913377",
+        "#4488aa"
+      ]
+    }
+  ],
+  "errors": [],
+  "check": {
+    "state": "通过",
+    "result": "同色矢量填充、笔触、富文本片段和单边描边共 4 处，反选 3 层。批量改色后四处变为 #913377，锁定层仍为 #4488AA。",
+    "proof": "scripts/check-follow-canvas.mjs 04.10-R03，04.10-R03.json"
+  }
+}

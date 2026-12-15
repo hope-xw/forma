@@ -4,7 +4,7 @@ import {
   maxEncodedAssetLength,
 } from "../domain/asset-bytes";
 import type { ImageAsset } from "../domain/images";
-import { inspectImageBytes } from "../infrastructure/design-import/image";
+import { inspectImageBytes } from "../domain/image-bytes";
 
 /** Measure viewport visibility before exposing hidden variants to the layer compiler. */
 export function measureViewportVariants(

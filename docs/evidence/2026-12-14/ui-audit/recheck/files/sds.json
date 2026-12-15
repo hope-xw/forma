@@ -1,0 +1,73 @@
+{
+  "pages": 30,
+  "layers": 18360,
+  "issues": 118,
+  "checked": {
+    "source": 227,
+    "hover": 216,
+    "click": 11,
+    "symbols": 119,
+    "instances": 108,
+    "targetMatches": 227,
+    "springs": 11,
+    "affectedPages": 13,
+    "wrappedSpacingBindings": 13,
+    "strokeInkBindings": 4,
+    "pageOccurrences": 499,
+    "animationFallbacks": 0
+  },
+  "engines": {
+    "chromium": {
+      "browser": "158.0.8127.108",
+      "targets": [
+        "fig-48-19987",
+        "fig-48-20093",
+        "fig-48-20244",
+        "fig-48-20249",
+        "fig-9762-1205",
+        "fig-9762-1245",
+        "fig-9762-1455",
+        "fig-9762-1459",
+        "fig-9762-1547",
+        "fig-9762-1702",
+        "fig-9762-1746"
+      ],
+      "errors": []
+    },
+    "firefox": {
+      "browser": "159.0",
+      "targets": [
+        "fig-48-19987",
+        "fig-48-20093",
+        "fig-48-20244",
+        "fig-48-20249",
+        "fig-9762-1205",
+        "fig-9762-1245",
+        "fig-9762-1455",
+        "fig-9762-1459",
+        "fig-9762-1547",
+        "fig-9762-1702",
+        "fig-9762-1746"
+      ],
+      "errors": []
+    },
+    "webkit": {
+      "browser": "27.2",
+      "targets": [
+        "fig-48-19987",
+        "fig-48-20093",
+        "fig-48-20244",
+        "fig-48-20249",
+        "fig-9762-1205",
+        "fig-9762-1245",
+        "fig-9762-1455",
+        "fig-9762-1459",
+        "fig-9762-1547",
+        "fig-9762-1702",
+        "fig-9762-1746"
+      ],
+      "errors": []
+    }
+  },
+  "sha256": "baf0a1b1154a8e4ad98b2143482fddbcbeee13415f7fd672af71d973a67e1c2b"
+}

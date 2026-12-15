@@ -1,0 +1,14 @@
+{
+  "name": "guide",
+  "browser": "158.0.8127.108",
+  "steps": {
+    "preset": "# DESIGN.md — 极简留白\n\n## 色彩与表面\n- 主画布采用柔和冷灰 (#F7F8FA)，卡片纯白 (#FFFFFF) 配合 1px 细描",
+    "extracted": "# DESIGN.md — 未命名设计文件\n\n## Palette & Tokens\n- Surface Fills: `#FFFFFF`, `#F2F0FF`\n- Primary / Accent Colors: `#635BFF`\n- Typography Ink: `#1E293B`, `#64748B`, `#FFFFFF`\n- 品牌 / 主色: `#635BFF`\n\n## Typography\n- Font Mood: `modern` (现代无衬线 (Modern))\n- Default Stack: 'Inter', 'SF Pro Text', 'PingFang SC', -apple-system, sans-serif\n\n## Spacing & Geometry\n- Typical Container Padding: `28px` · Gap: `20px`\n- Typical Corner Radius: `8px`",
+    "returned": [
+      true,
+      true
+    ],
+    "reopened": true
+  },
+  "completed": true
+}

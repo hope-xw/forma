@@ -1,4 +1,5 @@
 import { readFileSync } from "node:fs";
+import { isBuiltin } from "node:module";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
 import ts from "typescript";
@@ -20,8 +21,15 @@ const forbiddenLayers = new Map([
   ["application", adapterLayers],
   ["compiler", adapterLayers],
   ["runtime", adapterLayers],
+  ["agent", ["editor", "server", "electron"]],
+  ["design-system", adapterLayers],
+  ["infrastructure", ["editor", "server"]],
+  ["editor", ["server", "electron"]],
+  ["src", ["server", "electron"]],
+  ["server", ["editor", "infrastructure", "electron"]],
+  ["electron", ["server"]],
 ]);
-const sourceExtensions = [
+export const sourceExtensions = [
   ".ts",
   ".tsx",
   ".mts",
@@ -37,7 +45,11 @@ function importSpecifier(node) {
     return node.moduleSpecifier;
   if (ts.isImportTypeNode(node) && ts.isLiteralTypeNode(node.argument))
     return node.argument.literal;
-  if (ts.isExternalModuleReference(node)) return node.expression;
+  if (
+    ts.isImportEqualsDeclaration(node) &&
+    ts.isExternalModuleReference(node.moduleReference)
+  )
+    return node.moduleReference.expression;
   if (
     ts.isCallExpression(node) &&
     (node.expression.kind === ts.SyntaxKind.ImportKeyword ||
@@ -46,21 +58,67 @@ function importSpecifier(node) {
     return node.arguments[0];
 }
 
-function forbiddenImport(file, layer, specifier) {
+function importKind(node) {
+  if (ts.isImportTypeNode(node)) return "type";
+  if (
+    ts.isCallExpression(node) &&
+    node.expression.kind === ts.SyntaxKind.ImportKeyword
+  )
+    return "dynamic";
+  const clause = node.importClause ?? node;
+  if (clause.isTypeOnly) return "type";
+  const bindings = clause.namedBindings ?? node.exportClause;
+  if (
+    !clause.name &&
+    bindings?.elements?.length &&
+    bindings.elements.every((item) => item.isTypeOnly)
+  )
+    return "type";
+  return "static";
+}
+
+export function sourceImports(parsed) {
+  const imports = [];
+  function visit(node) {
+    const spec = importSpecifier(node);
+    if (spec && ts.isStringLiteralLike(spec))
+      imports.push({
+        specifier: spec.text,
+        position: spec.getStart(parsed),
+        kind: importKind(node),
+      });
+    ts.forEachChild(node, visit);
+  }
+  visit(parsed);
+  return imports;
+}
+
+export function sourceLayer(file) {
+  const [root, layer] = file.split("/");
+  // A layer may be imported by its directory name, without an explicit index.
+  return root === "src" && layer && !path.posix.extname(layer) ? layer : root;
+}
+
+export function localTarget(file, specifier) {
+  const name = specifier.split(/[?#]/, 1)[0];
+  if (name.startsWith("."))
+    return path.posix.join(path.posix.dirname(file), name);
+  if (name.startsWith("/")) return path.posix.normalize(name).slice(1);
+}
+
+function forbiddenImport(file, layer, { specifier, kind }) {
   if (/^react(?:-dom)?(?:\/|$)/.test(specifier))
     return layer === "domain" || layer === "application";
-  if (!specifier.startsWith(".")) return false;
-  // Resolve from the importing file, including nested layers and top-level server/electron.
-  const target = path.posix.join(
-    path.posix.dirname(file),
-    specifier.split(/[?#]/, 1)[0],
-  );
-  const [root, targetLayer] = target.split("/");
-  return (
-    root === "server" ||
-    root === "electron" ||
-    (root === "src" && forbiddenLayers.get(layer).includes(targetLayer))
-  );
+  if (isBuiltin(specifier) || specifier === "electron")
+    return !["server", "electron", "agent"].includes(layer);
+  const target = localTarget(file, specifier);
+  if (!target) return false;
+  if (sourceLayer(target) === "scripts") return true;
+  // The editor shares type-only contracts with the local service.
+  if (layer === "editor" && kind === "type" && target.startsWith("server/"))
+    return false;
+  if (layer === "electron" && target.startsWith("src/")) return true;
+  return forbiddenLayers.get(layer).includes(sourceLayer(target));
 }
 
 /** Check source dependencies and repository-wide occurrence budgets without writing files. */
@@ -84,32 +142,21 @@ export function checkArchitecture(rootDir, { checkCss = true } = {}) {
     "electron/**/*",
   ])) {
     const source = readFileSync(path.join(root, file), "utf8");
-    const [base, layer] = file.split("/");
+    const layer = sourceLayer(file);
     const parsed = ts.createSourceFile(file, source, ts.ScriptTarget.Latest);
     function report(position, rule, message) {
       const { line } = parsed.getLineAndCharacterOfPosition(position);
       violations.push({ file, line: line + 1, rule, message });
     }
-    if (
-      base === "src" &&
-      forbiddenLayers.has(layer) &&
-      (file.endsWith(".ts") || (layer === "runtime" && file.endsWith(".tsx")))
-    ) {
-      function visit(node) {
-        const spec = importSpecifier(node);
-        if (
-          spec &&
-          ts.isStringLiteralLike(spec) &&
-          forbiddenImport(file, layer, spec.text)
-        )
+    if (forbiddenLayers.has(layer)) {
+      for (const edge of sourceImports(parsed)) {
+        if (forbiddenImport(file, layer, edge))
           report(
-            spec.getStart(parsed),
+            edge.position,
             "layer",
-            `${layer} cannot import ${JSON.stringify(spec.text)}`,
+            `${layer} cannot import ${JSON.stringify(edge.specifier)}`,
           );
-        ts.forEachChild(node, visit);
       }
-      visit(parsed);
     }
     for (const match of source.matchAll(
       /:\s*any\b|\bas\s+any\b|@ts-(?:ignore|expect-error)\b/g,

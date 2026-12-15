@@ -1,9 +1,13 @@
 # 检查、局部改稿与工程交付的一致性
 
-- **最近更新日期**　2026-12-12
-- **状态**　已实施并验收（0.27.0 指定样本，[实测及限制](../evidence/2026-12-12/delivery-reliability/REPORT.md)）
-- **关联源码**　[文档事务入口](../../src/editor/useDocument.ts) · [局改范围](../../src/agent/edit-scope.ts) · [手动修改](../../src/application/agent-turn-history.ts) · [工程回写](../../src/infrastructure/project-writeback.ts) · [工程导出](../../src/compiler/runtime.ts) · [外部交付](../../server/runtime-capabilities.ts)
+- **最近更新日期**　2026-12-15
+- **状态**　已实施并验收（0.29.1 移动原型指定场景，实体机待测。0.27.0 指定样本，[实测及限制](../evidence/2026-12-12/delivery-reliability/REPORT.md)）
+- **关联源码**　[原型播放](../../src/runtime/PrototypePlayer.tsx) · [输入控件](../../src/runtime/FormaRuntime.tsx) · [文档事务入口](../../src/editor/useDocument.ts) · [局改范围](../../src/agent/edit-scope.ts) · [手动修改](../../src/application/agent-turn-history.ts) · [工程回写](../../src/infrastructure/project-writeback.ts) · [工程导出](../../src/compiler/runtime.ts) · [外部交付](../../server/runtime-capabilities.ts)
 - **原始问题**　[0.26.0 盘点 A01–14](../evidence/2026-12-12/project-audit/REPORT.md) · [实施与复测](../initiatives/2026-12-12-delivery-reliability/TASKS.md)
+
+## 2026-12-15 生效的入口与限制
+
+左栏导入与文件菜单打开默认独立文件；「替换当前设计…」先确认并保留独立旧稿。删除确认后进入最近删除，清除另行确认。切签、关闭、新建遇保存冲突时留在原稿，可下载、另存或二次确认放弃。跨页手改子层受保护，联网许可只供本次发送。详见[逐条实测](../evidence/2026-12-15/p0/README.md)。预览中主动记录，保护后在预览按钮旁打开[改版对照](FLOW-COMPARISON.md)。若和早期入口描述不一致，以此段为准。
 
 ## 设计师可以修改的范围
 
@@ -23,6 +27,13 @@
 3. 无单位行高按已知字号计算。16px × 1.5 写成 24px，审阅列明此后不随字号变化。显式 22px 仍为 22px。无法解析字号、目标超出 1–1000px 或富文本不确定时提示。受支持的 `calc(var(--name) * 1px)` 继续绑定数值变量。
 4. 编辑跳转时合并动作和条件，保留流程名、起点与滚动。跨页预览及工程保留目标画板所在分区的继承关系。验证路径覆盖直达、进入外页、返回和重复回写 0 项。
 5. 界面工程 ZIP 具备 `design.forma.json`、`forma-project.json` 及独立二进制资源，支持审阅和更新。MCP `export_react_code` 与 A2A `design_to_react` 的默认结果是可安装的 React 源文件集合，内嵌引用的图片和字体。保留 `files`、`filePaths`，增加 `delivery`。只要关闭 `includeComponents` 或 `includeTokens` 之一，结果为 `kind: snippet`，按 `requiredFiles` 补齐宿主文件。两类外部结果均为 `writeback: false`。需要回写时从文件菜单获取原工程 ZIP。
+
+## 移动原型与独立 H5
+
+- 在「原型」为图层设置「跳转至画板」时，可勾选「重置目标滚动位置」。编辑器预览与整页独立工程按画板 ID 分别记住外层横、纵滚动偏移。首次进入或要求重置时到原点。返回目标画板时恢复已记录的位置和仍可用的触发控件焦点。浮层开关不切换底层画板。重置预览清空记录。嵌入业务页面的播放器不接管外层宿主页面滚动。
+- 目标滚动重置和滚到指定图层的指令只对当前动作生效。在可纵向滚动的详情内滚到邮箱框，输入后不得再次执行先前的重置。再次通过带重置的跳转进入时从顶部开始。
+- 原生文本框保留显式 `value` 子层尺寸与字号。无指定宽度时按当前容器宽度减 24 CSS px，默认左侧 12 px，无指定字号时继承容器。375、390、768、1024、1440 px 检查输入框实际尺寸；移动视口在右边缘向左 22 px 处点按验证输入、失焦和提交。
+- [3B 复测](../evidence/2026-12-14/mobile-pilot/REPORT.md)使用 `node scripts/check-mobile-pilot.mjs` 从编辑器生成并独立运行五份工程。原型「返回」依赖播放器历史，未声明返回的跨页导航只按目标执行。移动仿真与实体机分别验收。
 
 ## 如何验收
 

@@ -1,0 +1,206 @@
+{
+  "browser": "158.0.8127.108",
+  "log": [
+    [
+      "forma-react-file.zip",
+      45359,
+      "943ded34fddbbcefd450d71131ac54ecee61fcbbe36ad81d4c268730a47a0a4a"
+    ],
+    [
+      [
+        "package.json",
+        "tsconfig.json",
+        "index.html",
+        "src/main.tsx",
+        "src/business.ts",
+        "src/FormaRuntime.tsx",
+        "design-system.json",
+        "src/tokens.css",
+        "src/tokens.ts",
+        "README.md",
+        "src/PrototypePlayer.tsx",
+        "src/prototype-machine.ts",
+        "src/FileRouter.tsx",
+        "src/Page1.tsx",
+        "src/Page2.nodes.json",
+        "src/Page2.tsx",
+        "src/pages.ts",
+        "src/DesignPage.tsx",
+        "design.forma.json",
+        "forma-project.json"
+      ]
+    ],
+    [
+      "/* Numbers are unitless; use calc(var(--token) * 1px) for dimensions. */\n\n:root {\n  --radius: 6;\n}\n\n[data-collection-75-69=\"default\"] {\n  --radius: 6;\n}"
+    ],
+    [
+      "Home",
+      {
+        "rules": [
+          {
+            "maxWidth": 640,
+            "opacity": 0.96
+          }
+        ],
+        "hasExplicitRowGap": false,
+        "variable": "--forma-grid-48-6f-6d-65"
+      },
+      {
+        "width": 60,
+        "height": 60,
+        "paths": [
+          {
+            "d": "M0 0L40 0L40 60Z",
+            "fill": true,
+            "strokeWidth": 0
+          }
+        ]
+      }
+    ],
+    [
+      "Small",
+      {
+        "rules": [
+          {
+            "maxWidth": 640,
+            "opacity": 0.96
+          }
+        ],
+        "hasExplicitRowGap": false,
+        "variable": "--forma-grid-53-6d-61-6c-6c"
+      },
+      {
+        "width": 60,
+        "height": 60,
+        "paths": [
+          {
+            "d": "M0 0L40 0L40 60Z",
+            "fill": true,
+            "strokeWidth": 0
+          }
+        ]
+      }
+    ],
+    [
+      "React 工程回写\n11 项改动\n写入设计稿\nsrc/Page1.tsx · Home · layoutBreakpoints → [{\"maxWidth\":640,\"opacity\":0.96}]\nsrc/Page1.tsx · Home · children → [\"HomeVector\",\"HomeInput\",\"HomeLabel\"]\nsrc/Page1.tsx · HomeVector · vector → {\"width\":60,\"height\":60,\"paths\":[{\"d\":\"M0 0L40 0L40 60Z\",\"fill\":true,\"strokeWidth\":0}]}\nsrc/Page1.tsx · HomeInput · control → {\"kind\":\"textfield\",\"label\":\"HomeInput\",\"value\":\"已改Home\"}\nsrc/Page1.tsx · HomeLabel · text → 改版Home\nsrc/Page2.nodes.json · Small · layoutBreakpoints → [{\"maxWidth\":640,\"opacity\":0.96}]\nsrc/Page2.nodes.json · Small · children → [\"SmallVector\",\"SmallInput\",\"SmallLabel\",\"extra0\",\"extra1\",\"extra2\",\"extra3\",\"extra4\",\"extra5\",\"extra6\",\"extra7\",\"extra8\",\"extra9\",\"extra10\",\"extra11\",\"extra12\",\"extra13\",\"extra14\",\"extra15\",\"extra16\",\"extra17\",\"extra18\",\"extra19\",\"extra20\",\"extra21\",\"extra22\",\"extra23\",\"extra24\",\"extra25\",\"extra26\",\"extra27\",\"extra28\",\"extra29\",\"extra30\",\"extra31\",\"extra32\",\"extra33\",\"extra34\",\"extra35\",\"extra36\",\"extra37\",\"extra38\",\"extra39\",\"extra40\",\"extra41\",\"extra42\",\"extra43\",\"extra44\",\"extra45\",\"extra46\",\"extra47\",\"extra48\",\"extra49\",\"extra50\",\"extra51\",\"extra52\",\"extra53\",\"extra54\",\"extra55\",\"extra56\",\"extra57\",\"extra58\",\"extra59\",\"extra60\",\"extra61\",\"extra62\",\"extra63\",\"extra64\",\"extra65\",\"extra66\",\"extra67\",\"extra68\",\"extra69\",\"extra70\",\"extra71\",\"extra72\",\"extra73\",\"extra74\",\"extra75\",\"extra76\",\"extra77\",\"extra78\",\"extra79\",\"extra80\",\"extra81\",\"extra82\",\"extra83\",\"extra84\",\"extra85\",\"extra86\",\"extra87\",\"extra88\",\"extra89\",\"extra90\",\"extra91\",\"extra92\",\"extra93\",\"extra94\",\"extra95\",\"extra96\",\"extra97\",\"extra98\",\"extra99\",\"extra100\",\"extra101\",\"extra102\",\"extra103\",\"extra104\",\"extra105\",\"extra106\",\"extra107\",\"extra108\",\"extra109\",\"extra110\",\"extra111\",\"extra112\",\"extra113\",\"extra114\",\"extra115\",\"extra116\",\"extra117\",\"extra"
+    ],
+    [
+      "Journey.forma",
+      3218,
+      "a32da336c3f945fb0c997fce2def60a3336857573e4c5615024197d2be30dfc8"
+    ],
+    [
+      "forma-react-file.zip",
+      45345,
+      "e11b04944e46ea42f28b8418d76ddea74f161424f99462e5a01de0ea9ebcac3f"
+    ],
+    [
+      "离线安装并构建",
+      20
+    ],
+    [
+      {
+        "name": "Home",
+        "width": 390,
+        "rows": 4,
+        "shot": "b22cc319ab68e8d5edb97c2cb1fa616636f79f79eccdf071caddbf98c3fa5171",
+        "dom": "d3d118296f177ea7146fd2357c719885958be0424d7f103d4521b184a3a903d3",
+        "input": "已改Home",
+        "glyph": "M0 0L40 0L40 60Z"
+      }
+    ],
+    [
+      {
+        "name": "Home",
+        "width": 900,
+        "rows": 4,
+        "shot": "b22cc319ab68e8d5edb97c2cb1fa616636f79f79eccdf071caddbf98c3fa5171",
+        "dom": "d3d118296f177ea7146fd2357c719885958be0424d7f103d4521b184a3a903d3",
+        "input": "已改Home",
+        "glyph": "M0 0L40 0L40 60Z"
+      }
+    ],
+    [
+      {
+        "name": "Small",
+        "width": 390,
+        "rows": 130,
+        "shot": "d746bdf1947e7708df735ce17b4269b3367e625a207936dbb48b4e14024e66ac",
+        "dom": "175792599177d3eab2b14070cfefd868caf868b5542b473c26e1b60bc5070375",
+        "input": "已改Small",
+        "glyph": "M0 0L40 0L40 60Z"
+      }
+    ],
+    [
+      {
+        "name": "Small",
+        "width": 900,
+        "rows": 130,
+        "shot": "d746bdf1947e7708df735ce17b4269b3367e625a207936dbb48b4e14024e66ac",
+        "dom": "175792599177d3eab2b14070cfefd868caf868b5542b473c26e1b60bc5070375",
+        "input": "已改Small",
+        "glyph": "M0 0L40 0L40 60Z"
+      }
+    ],
+    [
+      "离线安装并构建",
+      20
+    ],
+    [
+      {
+        "name": "Home",
+        "width": 390,
+        "rows": 4,
+        "shot": "b22cc319ab68e8d5edb97c2cb1fa616636f79f79eccdf071caddbf98c3fa5171",
+        "dom": "d3d118296f177ea7146fd2357c719885958be0424d7f103d4521b184a3a903d3",
+        "input": "已改Home",
+        "glyph": "M0 0L40 0L40 60Z"
+      }
+    ],
+    [
+      {
+        "name": "Home",
+        "width": 900,
+        "rows": 4,
+        "shot": "b22cc319ab68e8d5edb97c2cb1fa616636f79f79eccdf071caddbf98c3fa5171",
+        "dom": "d3d118296f177ea7146fd2357c719885958be0424d7f103d4521b184a3a903d3",
+        "input": "已改Home",
+        "glyph": "M0 0L40 0L40 60Z"
+      }
+    ],
+    [
+      {
+        "name": "Small",
+        "width": 390,
+        "rows": 130,
+        "shot": "d746bdf1947e7708df735ce17b4269b3367e625a207936dbb48b4e14024e66ac",
+        "dom": "175792599177d3eab2b14070cfefd868caf868b5542b473c26e1b60bc5070375",
+        "input": "已改Small",
+        "glyph": "M0 0L40 0L40 60Z"
+      }
+    ],
+    [
+      {
+        "name": "Small",
+        "width": 900,
+        "rows": 130,
+        "shot": "d746bdf1947e7708df735ce17b4269b3367e625a207936dbb48b4e14024e66ac",
+        "dom": "175792599177d3eab2b14070cfefd868caf868b5542b473c26e1b60bc5070375",
+        "input": "已改Small",
+        "glyph": "M0 0L40 0L40 60Z"
+      }
+    ],
+    [
+      {
+        "state": "通过",
+        "proof": "scripts/check-follow-delivery.mjs 07.05-R06",
+        "result": "同稿 TSX 小页与 130 层 nodes.json 大页改同父顺序、输入框、矢量路径、断点和文字，共用 CSS 变量 6→12。保存 .forma 重开并再导出，改版工程和回写工程独立构建，两板在 390 / 900 宽下 DOM、输入值和整板 PNG 摘要逐项一致。"
+      }
+    ]
+  ],
+  "result": {
+    "state": "通过",
+    "proof": "scripts/check-follow-delivery.mjs 07.05-R06",
+    "result": "同稿 TSX 小页与 130 层 nodes.json 大页改同父顺序、输入框、矢量路径、断点和文字，共用 CSS 变量 6→12。保存 .forma 重开并再导出，改版工程和回写工程独立构建，两板在 390 / 900 宽下 DOM、输入值和整板 PNG 摘要逐项一致。"
+  }
+}

@@ -1,0 +1,174 @@
+{
+  "requirement": "01.09-R07",
+  "browser": "159.0.8154.59",
+  "version": "0.29.1",
+  "viewport": {
+    "width": 1360,
+    "height": 800
+  },
+  "cases": [
+    {
+      "full": false,
+      "paths": [
+        "工作台",
+        "关闭",
+        "新建",
+        "Alt+W",
+        "Ctrl+Tab",
+        "关闭其他",
+        "保留本窗"
+      ],
+      "startTabs": 2,
+      "peer": {
+        "name": "另窗新版本",
+        "nodes": 1,
+        "frames": [
+          [
+            393,
+            852
+          ]
+        ],
+        "hash": "279b5f4b07568770606be78863f09cad7d494fcc6e025941d63f29a94bfb83f3"
+      },
+      "draft": {
+        "name": "双窗原稿",
+        "nodes": 2,
+        "frames": [
+          [
+            393,
+            852
+          ],
+          [
+            390,
+            844
+          ]
+        ],
+        "hash": "f87291fcc8f1e566c405f1c453af011e292dd147b9967c9d426406f917e19f53"
+      },
+      "quota": "blocked",
+      "download": {
+        "name": "双窗原稿",
+        "nodes": 2,
+        "frames": [
+          [
+            393,
+            852
+          ],
+          [
+            390,
+            844
+          ]
+        ],
+        "hash": "f87291fcc8f1e566c405f1c453af011e292dd147b9967c9d426406f917e19f53"
+      },
+      "copy": {
+        "name": "双窗原稿 · 保留副本",
+        "nodes": 2,
+        "frames": [
+          [
+            393,
+            852
+          ],
+          [
+            390,
+            844
+          ]
+        ],
+        "hash": "f87291fcc8f1e566c405f1c453af011e292dd147b9967c9d426406f917e19f53"
+      },
+      "finalTabs": 3,
+      "peerAfter": {
+        "name": "另窗新版本",
+        "nodes": 1,
+        "frames": [
+          [
+            393,
+            852
+          ]
+        ],
+        "hash": "279b5f4b07568770606be78863f09cad7d494fcc6e025941d63f29a94bfb83f3"
+      }
+    },
+    {
+      "full": true,
+      "paths": [
+        "工作台",
+        "关闭",
+        "新建",
+        "Alt+W",
+        "Ctrl+Tab",
+        "关闭其他",
+        "保留本窗"
+      ],
+      "startTabs": 24,
+      "peer": {
+        "name": "另窗新版本",
+        "nodes": 1,
+        "frames": [
+          [
+            393,
+            852
+          ]
+        ],
+        "hash": "2225b9236b74bcf0fbcf9668c73497500ad8b1f2b4351fe094249e9f52b238ca"
+      },
+      "draft": {
+        "name": "双窗原稿",
+        "nodes": 2,
+        "frames": [
+          [
+            393,
+            852
+          ],
+          [
+            390,
+            844
+          ]
+        ],
+        "hash": "602b403ba91443214dab1503fda9f62f8d35e6132146b4d205ee83b741a0952c"
+      },
+      "download": {
+        "name": "双窗原稿",
+        "nodes": 2,
+        "frames": [
+          [
+            393,
+            852
+          ],
+          [
+            390,
+            844
+          ]
+        ],
+        "hash": "602b403ba91443214dab1503fda9f62f8d35e6132146b4d205ee83b741a0952c"
+      },
+      "copy": {
+        "name": "双窗原稿 · 保留副本",
+        "nodes": 2,
+        "frames": [
+          [
+            393,
+            852
+          ],
+          [
+            390,
+            844
+          ]
+        ],
+        "hash": "602b403ba91443214dab1503fda9f62f8d35e6132146b4d205ee83b741a0952c"
+      },
+      "finalTabs": 24,
+      "peerAfter": {
+        "name": "另窗新版本",
+        "nodes": 1,
+        "frames": [
+          [
+            393,
+            852
+          ]
+        ],
+        "hash": "2225b9236b74bcf0fbcf9668c73497500ad8b1f2b4351fe094249e9f52b238ca"
+      }
+    }
+  ]
+}

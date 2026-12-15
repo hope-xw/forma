@@ -6,6 +6,7 @@ import { createRoot } from "react-dom/client";
 import {
   applyAgentTurnStep,
   beginAgentTurn,
+  captureManualEditBaseline,
   captureNodeDigest,
   computeManualEditDiff,
   finishAgentTurn,
@@ -530,6 +531,86 @@ test("importing or undoing a whole-file replacement starts a fresh baseline even
   assert.deepEqual(guards(3), []);
   assert.deepEqual(guards(1, "recreated"), []);
   assert.equal(manualEditBaseline(null, edited, {}).priorDigest, undefined);
+});
+
+test("switching pages, persisting another turn and returning preserves hand edits by file lifetime and page", async () => {
+  const { openPage, removePage } = await import("../src/domain/pages");
+  const { createEmptyAgentSession, saveAgentSession, getAgentSession } =
+    await import("../src/infrastructure/agent-session-store");
+  const identity = {
+    expectedDocumentEpoch: 2,
+    expectedLifetimeToken: "lifetime",
+  };
+  const title = { ...createNode("text"), text: "初稿" };
+  const second = createNode("text");
+  const original = { ...initial().present, nodes: [title] };
+  const session = createEmptyAgentSession({
+    fileKey: crypto.randomUUID(),
+    documentId: original.id,
+    revision: original.revision,
+  });
+  const afterFirstTurn = {
+    ...session,
+    ...captureManualEditBaseline(session, original, identity, []),
+  };
+  const manual = {
+    ...original,
+    activePage: "first",
+    pages: [
+      { id: "first", name: "页面 A" },
+      { id: "__proto__", name: "页面 B", nodes: [second] },
+    ],
+    nodes: [{ ...title, text: "手改" }],
+  };
+  const b = openPage(manual, "__proto__");
+  const afterSecondTurn = {
+    ...afterFirstTurn,
+    ...captureManualEditBaseline(afterFirstTurn, b, identity, []),
+  };
+  assert.deepEqual(Object.keys(afterSecondTurn.inactivePageBaselines ?? {}), [
+    "first",
+  ]);
+  await saveAgentSession(afterSecondTurn);
+  const restored = await getAgentSession(afterSecondTurn.id);
+  assert.ok(restored);
+  const a = openPage(b, "first");
+  const baseline = manualEditBaseline(restored, a, identity);
+  const guards = protectManualEdits(baseline.priorDigest, a, baseline.carried);
+  assert.deepEqual(guards, [{ nodeId: title.id, fields: ["text"] }]);
+  const afterThirdTurn = {
+    ...restored,
+    ...captureManualEditBaseline(restored, a, identity, guards),
+  };
+  assert.deepEqual(Object.keys(afterThirdTurn.inactivePageBaselines ?? {}), [
+    "__proto__",
+  ]);
+  const secondAgain = manualEditBaseline(afterThirdTurn, b, identity);
+  assert.equal(secondAgain.priorDigest?.[second.id].name, second.name);
+  assert.deepEqual(secondAgain.carried, []);
+  const afterFourthTurn = {
+    ...afterThirdTurn,
+    ...captureManualEditBaseline(afterThirdTurn, b, identity, []),
+  };
+  assert.deepEqual(
+    manualEditBaseline(afterFourthTurn, a, identity).carried,
+    guards,
+  );
+  for (const next of [
+    { ...identity, expectedDocumentEpoch: 3 },
+    { ...identity, expectedLifetimeToken: "replacement" },
+  ]) {
+    assert.equal(manualEditBaseline(restored, a, next).priorDigest, undefined);
+    assert.equal(
+      captureManualEditBaseline(restored, a, next, []).inactivePageBaselines,
+      undefined,
+    );
+  }
+  const pruned = removePage(b);
+  assert.equal(
+    captureManualEditBaseline(restored, pruned, identity, guards)
+      .inactivePageBaselines,
+    undefined,
+  );
 });
 
 test("manual field protection extends beyond 600 layers and 20 summaries and survives unrelated turns", async () => {

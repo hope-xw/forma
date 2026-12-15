@@ -1,0 +1,51 @@
+{
+  "browser": "158.0.8127.108",
+  "log": [
+    [
+      "DesignPage.tsx",
+      4514,
+      "26919884fde7dad88000d43c693edb84c75f4a7f5e2c8f628ef428054f7e1b39"
+    ],
+    [
+      "forma-react-project.zip",
+      38409,
+      "159d603a333c11afe551b5ac83853c5dcb4ab28e693d4650aad09d33f3eab6b4"
+    ],
+    [
+      "selection",
+      [
+        "Home"
+      ],
+      15
+    ],
+    [
+      "DesignPage.tsx",
+      4514,
+      "26919884fde7dad88000d43c693edb84c75f4a7f5e2c8f628ef428054f7e1b39"
+    ],
+    [
+      "forma-react-project.zip",
+      38409,
+      "159d603a333c11afe551b5ac83853c5dcb4ab28e693d4650aad09d33f3eab6b4"
+    ],
+    [
+      "selection",
+      [
+        "Home"
+      ],
+      15
+    ],
+    [
+      {
+        "state": "通过",
+        "proof": "scripts/check-follow-delivery.mjs 07.04-R08",
+        "result": "选中子层 CTA，设计与检查栏分别下载完整 React 代码及 ZIP。两包范围同为 Home，源码和解压后每个文件的 SHA-256 均一致。"
+      }
+    ]
+  ],
+  "result": {
+    "state": "通过",
+    "proof": "scripts/check-follow-delivery.mjs 07.04-R08",
+    "result": "选中子层 CTA，设计与检查栏分别下载完整 React 代码及 ZIP。两包范围同为 Home，源码和解压后每个文件的 SHA-256 均一致。"
+  }
+}

@@ -1,0 +1,745 @@
+{
+  "browser": "158.0.8127.108",
+  "fixture": "临时目录、同源 Agent HTTP 与生产构建，供应商通过进程内 fetchImpl 受控，无外发。适配器独立调用保存的模型，未在聊天面板发消息。",
+  "records": [
+    {
+      "service": "Ollama 本地模型",
+      "id": "ollama",
+      "label": "ollama",
+      "protocol": "openai-chat",
+      "model": "qa-local:3b",
+      "mode": "仅受控响应，未连接真实供应商",
+      "detected": "local",
+      "activeOnSave": true,
+      "capabilities": {
+        "vision": true,
+        "tools": true,
+        "context": 65536
+      },
+      "adapterReply": "ok-ollama",
+      "requests": [
+        {
+          "pathname": "/v1/models",
+          "method": "GET",
+          "status": 404,
+          "auth": "none"
+        },
+        {
+          "pathname": "/api/tags",
+          "method": "GET",
+          "status": 200,
+          "auth": "none"
+        },
+        {
+          "pathname": "/api/show",
+          "method": "POST",
+          "status": 200,
+          "auth": "none",
+          "model": "qa-local:3b"
+        },
+        {
+          "pathname": "/api/show",
+          "method": "POST",
+          "status": 200,
+          "auth": "none",
+          "model": "qa-second:1b"
+        },
+        {
+          "pathname": "/v1/models",
+          "method": "GET",
+          "status": 404,
+          "auth": "none"
+        },
+        {
+          "pathname": "/api/tags",
+          "method": "GET",
+          "status": 200,
+          "auth": "none"
+        },
+        {
+          "pathname": "/api/show",
+          "method": "POST",
+          "status": 200,
+          "auth": "none",
+          "model": "qa-local:3b"
+        },
+        {
+          "pathname": "/api/show",
+          "method": "POST",
+          "status": 200,
+          "auth": "none",
+          "model": "qa-second:1b"
+        },
+        {
+          "pathname": "/v1/chat/completions",
+          "method": "POST",
+          "status": 200,
+          "auth": "none",
+          "model": "qa-local:3b"
+        }
+      ]
+    },
+    {
+      "service": "豆包 / 火山方舟",
+      "id": "doubao",
+      "label": "doubao",
+      "protocol": "openai-chat",
+      "model": "ep-20261214-qa",
+      "mode": "仅受控响应，未连接真实供应商",
+      "detected": "preset",
+      "note": "该网关限制了模型列表接口，已自动载入推荐模型",
+      "activeOnSave": true,
+      "adapterReply": "ok-doubao",
+      "requests": [
+        {
+          "pathname": "/api/v3/models",
+          "method": "GET",
+          "status": 403,
+          "auth": "openai-chat"
+        },
+        {
+          "pathname": "/api/v3/models",
+          "method": "GET",
+          "status": 403,
+          "auth": "openai-chat"
+        },
+        {
+          "pathname": "/api/v3/chat/completions",
+          "method": "POST",
+          "status": 200,
+          "auth": "openai-chat",
+          "model": "ep-20261214-qa"
+        }
+      ]
+    },
+    {
+      "service": "Claude / Anthropic",
+      "id": "anthropic",
+      "label": "anthropic",
+      "protocol": "anthropic-messages",
+      "model": "qa-anthropic",
+      "mode": "仅受控响应，未连接真实供应商",
+      "detected": "preset",
+      "activeOnSave": true,
+      "adapterReply": "ok-anthropic",
+      "requests": [
+        {
+          "pathname": "/v1/models",
+          "method": "GET",
+          "status": 200,
+          "auth": "anthropic-messages"
+        },
+        {
+          "pathname": "/v1/models",
+          "method": "GET",
+          "status": 200,
+          "auth": "anthropic-messages"
+        },
+        {
+          "pathname": "/v1/messages",
+          "method": "POST",
+          "status": 200,
+          "auth": "anthropic-messages",
+          "model": "qa-anthropic"
+        }
+      ]
+    },
+    {
+      "service": "Google Gemini",
+      "id": "gemini",
+      "label": "gemini",
+      "protocol": "gemini-native",
+      "model": "gemini-qa-local",
+      "mode": "仅受控响应，未连接真实供应商",
+      "detected": "preset",
+      "activeOnSave": true,
+      "adapterReply": "ok-gemini",
+      "requests": [
+        {
+          "pathname": "/v1beta/models",
+          "method": "GET",
+          "status": 200,
+          "auth": "gemini-native"
+        },
+        {
+          "pathname": "/v1beta/models",
+          "method": "GET",
+          "status": 200,
+          "auth": "gemini-native"
+        },
+        {
+          "pathname": "/v1beta/models/gemini-qa-local:generateContent",
+          "method": "POST",
+          "status": 200,
+          "auth": "gemini-native"
+        }
+      ]
+    },
+    {
+      "service": "OpenAI",
+      "id": "openai",
+      "label": "openai",
+      "protocol": "openai-chat",
+      "model": "qa-openai",
+      "mode": "仅受控响应，未连接真实供应商",
+      "detected": "preset",
+      "activeOnSave": true,
+      "adapterReply": "ok-openai",
+      "requests": [
+        {
+          "pathname": "/v1/models",
+          "method": "GET",
+          "status": 200,
+          "auth": "openai-chat"
+        },
+        {
+          "pathname": "/v1/models",
+          "method": "GET",
+          "status": 200,
+          "auth": "openai-chat"
+        },
+        {
+          "pathname": "/v1/chat/completions",
+          "method": "POST",
+          "status": 200,
+          "auth": "openai-chat",
+          "model": "qa-openai"
+        }
+      ]
+    },
+    {
+      "service": "自定义兼容网关",
+      "id": "custom",
+      "label": "custom-openai-chat",
+      "protocol": "openai-chat",
+      "model": "qa-custom",
+      "mode": "仅受控响应，未连接真实供应商",
+      "detected": "custom-probe",
+      "activeOnSave": true,
+      "adapterReply": "ok-custom-openai-chat",
+      "requests": [
+        {
+          "pathname": "/mock/v1/models",
+          "method": "GET",
+          "status": 200,
+          "auth": "openai-chat"
+        },
+        {
+          "pathname": "/mock/v1/models",
+          "method": "GET",
+          "status": 200,
+          "auth": "openai-chat"
+        },
+        {
+          "pathname": "/mock/v1/chat/completions",
+          "method": "POST",
+          "status": 200,
+          "auth": "openai-chat",
+          "model": "qa-custom"
+        }
+      ]
+    },
+    {
+      "service": "自定义兼容网关",
+      "id": "custom",
+      "label": "custom-anthropic-messages",
+      "protocol": "anthropic-messages",
+      "model": "qa-custom",
+      "mode": "仅受控响应，未连接真实供应商",
+      "detected": "custom-probe",
+      "activeOnSave": true,
+      "adapterReply": "ok-custom-anthropic-messages",
+      "requests": [
+        {
+          "pathname": "/mock/v1/models",
+          "method": "GET",
+          "status": 401,
+          "auth": "openai-chat"
+        },
+        {
+          "pathname": "/mock/v1/models",
+          "method": "GET",
+          "status": 200,
+          "auth": "anthropic-messages"
+        },
+        {
+          "pathname": "/mock/v1/models",
+          "method": "GET",
+          "status": 401,
+          "auth": "openai-chat"
+        },
+        {
+          "pathname": "/mock/v1/models",
+          "method": "GET",
+          "status": 200,
+          "auth": "anthropic-messages"
+        },
+        {
+          "pathname": "/mock/v1/messages",
+          "method": "POST",
+          "status": 200,
+          "auth": "anthropic-messages",
+          "model": "qa-custom"
+        }
+      ]
+    },
+    {
+      "service": "自定义兼容网关",
+      "id": "custom",
+      "label": "custom-gemini-native",
+      "protocol": "gemini-native",
+      "model": "gemini-qa-local",
+      "mode": "仅受控响应，未连接真实供应商",
+      "detected": "custom-probe",
+      "activeOnSave": true,
+      "adapterReply": "ok-custom-gemini-native",
+      "requests": [
+        {
+          "pathname": "/mock/v1/models",
+          "method": "GET",
+          "status": 401,
+          "auth": "openai-chat"
+        },
+        {
+          "pathname": "/mock/v1/models",
+          "method": "GET",
+          "status": 401,
+          "auth": "anthropic-messages"
+        },
+        {
+          "pathname": "/mock/v1/models",
+          "method": "GET",
+          "status": 200,
+          "auth": "gemini-native"
+        },
+        {
+          "pathname": "/mock/v1/models",
+          "method": "GET",
+          "status": 401,
+          "auth": "openai-chat"
+        },
+        {
+          "pathname": "/mock/v1/models",
+          "method": "GET",
+          "status": 401,
+          "auth": "anthropic-messages"
+        },
+        {
+          "pathname": "/mock/v1/models",
+          "method": "GET",
+          "status": 200,
+          "auth": "gemini-native"
+        },
+        {
+          "pathname": "/mock/v1/models/gemini-qa-local:generateContent",
+          "method": "POST",
+          "status": 200,
+          "auth": "gemini-native"
+        }
+      ]
+    },
+    {
+      "service": "Kimi / 月之暗面",
+      "id": "kimi",
+      "label": "kimi",
+      "protocol": "openai-chat",
+      "model": "qa-kimi",
+      "mode": "仅受控响应，未连接真实供应商",
+      "detected": "preset",
+      "activeOnSave": true,
+      "adapterReply": "ok-kimi",
+      "requests": [
+        {
+          "pathname": "/v1/models",
+          "method": "GET",
+          "status": 200,
+          "auth": "openai-chat"
+        },
+        {
+          "pathname": "/v1/models",
+          "method": "GET",
+          "status": 200,
+          "auth": "openai-chat"
+        },
+        {
+          "pathname": "/v1/chat/completions",
+          "method": "POST",
+          "status": 200,
+          "auth": "openai-chat",
+          "model": "qa-kimi"
+        }
+      ]
+    },
+    {
+      "service": "DeepSeek",
+      "id": "deepseek",
+      "label": "deepseek",
+      "protocol": "openai-chat",
+      "model": "qa-deepseek",
+      "mode": "仅受控响应，未连接真实供应商",
+      "detected": "preset",
+      "activeOnSave": true,
+      "adapterReply": "ok-deepseek",
+      "requests": [
+        {
+          "pathname": "/v1/models",
+          "method": "GET",
+          "status": 200,
+          "auth": "openai-chat"
+        },
+        {
+          "pathname": "/v1/models",
+          "method": "GET",
+          "status": 200,
+          "auth": "openai-chat"
+        },
+        {
+          "pathname": "/v1/chat/completions",
+          "method": "POST",
+          "status": 200,
+          "auth": "openai-chat",
+          "model": "qa-deepseek"
+        }
+      ]
+    },
+    {
+      "service": "通义千问 / DashScope",
+      "id": "qwen",
+      "label": "qwen",
+      "protocol": "openai-chat",
+      "model": "qa-qwen",
+      "mode": "仅受控响应，未连接真实供应商",
+      "detected": "preset",
+      "activeOnSave": true,
+      "adapterReply": "ok-qwen",
+      "requests": [
+        {
+          "pathname": "/compatible-mode/v1/models",
+          "method": "GET",
+          "status": 200,
+          "auth": "openai-chat"
+        },
+        {
+          "pathname": "/compatible-mode/v1/models",
+          "method": "GET",
+          "status": 200,
+          "auth": "openai-chat"
+        },
+        {
+          "pathname": "/compatible-mode/v1/chat/completions",
+          "method": "POST",
+          "status": 200,
+          "auth": "openai-chat",
+          "model": "qa-qwen"
+        }
+      ]
+    },
+    {
+      "service": "智谱 GLM",
+      "id": "zhipu",
+      "label": "zhipu",
+      "protocol": "openai-chat",
+      "model": "qa-zhipu",
+      "mode": "仅受控响应，未连接真实供应商",
+      "detected": "preset",
+      "activeOnSave": true,
+      "adapterReply": "ok-zhipu",
+      "requests": [
+        {
+          "pathname": "/api/paas/v4/models",
+          "method": "GET",
+          "status": 200,
+          "auth": "openai-chat"
+        },
+        {
+          "pathname": "/api/paas/v4/models",
+          "method": "GET",
+          "status": 200,
+          "auth": "openai-chat"
+        },
+        {
+          "pathname": "/api/paas/v4/chat/completions",
+          "method": "POST",
+          "status": 200,
+          "auth": "openai-chat",
+          "model": "qa-zhipu"
+        }
+      ]
+    },
+    {
+      "service": "MiniMax",
+      "id": "minimax",
+      "label": "minimax",
+      "protocol": "openai-chat",
+      "model": "qa-minimax",
+      "mode": "仅受控响应，未连接真实供应商",
+      "detected": "preset",
+      "activeOnSave": true,
+      "adapterReply": "ok-minimax",
+      "requests": [
+        {
+          "pathname": "/v1/models",
+          "method": "GET",
+          "status": 200,
+          "auth": "openai-chat"
+        },
+        {
+          "pathname": "/v1/models",
+          "method": "GET",
+          "status": 200,
+          "auth": "openai-chat"
+        },
+        {
+          "pathname": "/v1/chat/completions",
+          "method": "POST",
+          "status": 200,
+          "auth": "openai-chat",
+          "model": "qa-minimax"
+        }
+      ]
+    },
+    {
+      "service": "OpenRouter",
+      "id": "openrouter",
+      "label": "openrouter",
+      "protocol": "openai-chat",
+      "model": "qa-openrouter",
+      "mode": "仅受控响应，未连接真实供应商",
+      "detected": "preset",
+      "activeOnSave": true,
+      "adapterReply": "ok-openrouter",
+      "requests": [
+        {
+          "pathname": "/api/v1/models",
+          "method": "GET",
+          "status": 200,
+          "auth": "openai-chat"
+        },
+        {
+          "pathname": "/api/v1/models",
+          "method": "GET",
+          "status": 200,
+          "auth": "openai-chat"
+        },
+        {
+          "pathname": "/api/v1/chat/completions",
+          "method": "POST",
+          "status": 200,
+          "auth": "openai-chat",
+          "model": "qa-openrouter"
+        }
+      ]
+    },
+    {
+      "service": "硅基流动 SiliconFlow",
+      "id": "siliconflow",
+      "label": "siliconflow",
+      "protocol": "openai-chat",
+      "model": "qa-siliconflow",
+      "mode": "仅受控响应，未连接真实供应商",
+      "detected": "preset",
+      "activeOnSave": true,
+      "adapterReply": "ok-siliconflow",
+      "requests": [
+        {
+          "pathname": "/v1/models",
+          "method": "GET",
+          "status": 200,
+          "auth": "openai-chat"
+        },
+        {
+          "pathname": "/v1/models",
+          "method": "GET",
+          "status": 200,
+          "auth": "openai-chat"
+        },
+        {
+          "pathname": "/v1/chat/completions",
+          "method": "POST",
+          "status": 200,
+          "auth": "openai-chat",
+          "model": "qa-siliconflow"
+        }
+      ]
+    }
+  ],
+  "expired": {
+    "message": "OpenAI 鉴权失败（HTTP 401），请检查 API Key 是否正确或已启用",
+    "refreshLayouts": [
+      {
+        "viewport": [
+          1480,
+          980
+        ],
+        "height": 18.609375,
+        "textHeight": 13,
+        "overflowY": "auto",
+        "scrollHeight": 31,
+        "clientHeight": 17,
+        "pastBottom": 3.4
+      },
+      {
+        "viewport": [
+          1024,
+          640
+        ],
+        "height": 18.328125,
+        "textHeight": 13,
+        "overflowY": "auto",
+        "scrollHeight": 31,
+        "clientHeight": 16,
+        "pastBottom": 3.7
+      },
+      {
+        "viewport": [
+          1280,
+          720
+        ],
+        "height": 18.609375,
+        "textHeight": 13,
+        "overflowY": "auto",
+        "scrollHeight": 31,
+        "clientHeight": 17,
+        "pastBottom": 3.4
+      },
+      {
+        "viewport": [
+          1480,
+          980
+        ],
+        "height": 18.609375,
+        "textHeight": 13,
+        "overflowY": "auto",
+        "scrollHeight": 31,
+        "clientHeight": 17,
+        "pastBottom": 3.4
+      }
+    ],
+    "retryLayout": {
+      "viewport": [
+        1480,
+        980
+      ],
+      "height": 32.5,
+      "textHeight": 13,
+      "overflowY": "auto",
+      "scrollHeight": 31,
+      "clientHeight": 31,
+      "pastBottom": -10.5
+    },
+    "requests": [
+      {
+        "pathname": "/v1/models",
+        "method": "GET",
+        "status": 401,
+        "auth": "openai-chat"
+      }
+    ],
+    "reconnect": "OpenAI 鉴权失败（HTTP 401），请检查 API Key 是否正确或已启用",
+    "canSaveAfterFailure": false
+  },
+  "switch": [
+    "openai",
+    "ollama",
+    "qa-second:1b"
+  ],
+  "deleted": [
+    "openai",
+    "ollama"
+  ],
+  "remainingAfterInitialPair": 13,
+  "reduced": [
+    {
+      "count": 8,
+      "target": "siliconflow",
+      "message": "硅基流动 鉴权失败（HTTP 401），请检查 API Key 是否正确或已启用",
+      "viewport": [
+        1480,
+        980
+      ],
+      "height": 20.84375,
+      "textHeight": 13,
+      "overflowY": "auto",
+      "scrollHeight": 31,
+      "clientHeight": 19,
+      "pastBottom": 1.2
+    },
+    {
+      "count": 5,
+      "target": "siliconflow",
+      "message": "硅基流动 鉴权失败（HTTP 401），请检查 API Key 是否正确或已启用",
+      "viewport": [
+        1480,
+        980
+      ],
+      "height": 23.65625,
+      "textHeight": 13,
+      "overflowY": "auto",
+      "scrollHeight": 31,
+      "clientHeight": 22,
+      "pastBottom": -1.7
+    },
+    {
+      "count": 4,
+      "target": "siliconflow",
+      "message": "硅基流动 鉴权失败（HTTP 401），请检查 API Key 是否正确或已启用",
+      "viewport": [
+        1480,
+        980
+      ],
+      "height": 25.46875,
+      "textHeight": 13,
+      "overflowY": "auto",
+      "scrollHeight": 31,
+      "clientHeight": 23,
+      "pastBottom": -3.5
+    },
+    {
+      "count": 3,
+      "target": "siliconflow",
+      "message": "硅基流动 鉴权失败（HTTP 401），请检查 API Key 是否正确或已启用",
+      "viewport": [
+        1480,
+        980
+      ],
+      "height": 28.4375,
+      "textHeight": 13,
+      "overflowY": "auto",
+      "scrollHeight": 31,
+      "clientHeight": 26,
+      "pastBottom": -6.4
+    },
+    {
+      "count": 2,
+      "target": "siliconflow",
+      "message": "硅基流动 鉴权失败（HTTP 401），请检查 API Key 是否正确或已启用",
+      "viewport": [
+        1480,
+        980
+      ],
+      "height": 32.5,
+      "textHeight": 13,
+      "overflowY": "auto",
+      "scrollHeight": 31,
+      "clientHeight": 31,
+      "pastBottom": -10.5
+    },
+    {
+      "count": 1,
+      "target": "siliconflow",
+      "message": "硅基流动 鉴权失败（HTTP 401），请检查 API Key 是否正确或已启用",
+      "viewport": [
+        1480,
+        980
+      ],
+      "height": 32.5,
+      "textHeight": 13,
+      "overflowY": "auto",
+      "scrollHeight": 31,
+      "clientHeight": 31,
+      "pastBottom": -10.5
+    }
+  ],
+  "remainingAfterLastDelete": 0,
+  "activeAfterDelete": "siliconflow"
+}

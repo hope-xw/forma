@@ -1,0 +1,48 @@
+{
+  "chromium": {
+    "stats": [
+      8,
+      123,
+      604,
+      38,
+      68
+    ],
+    "totals": [
+      238,
+      9,
+      229,
+      true
+    ],
+    "images": 68,
+    "errors": [],
+    "viewportWidths": [
+      1280,
+      721,
+      390
+    ],
+    "protocol": "file:"
+  },
+  "webkit": {
+    "stats": [
+      8,
+      123,
+      604,
+      38,
+      68
+    ],
+    "totals": [
+      238,
+      9,
+      229,
+      true
+    ],
+    "images": 68,
+    "errors": [],
+    "viewportWidths": [
+      1280,
+      721,
+      390
+    ],
+    "protocol": "file:"
+  }
+}

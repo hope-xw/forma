@@ -1,0 +1,16 @@
+{
+  "name": "manual",
+  "browser": "158.0.8127.108",
+  "steps": {
+    "export": [
+      12,
+      0,
+      null
+    ],
+    "invalid": "目标图层不存在",
+    "cancel": true,
+    "commit": "专项改名",
+    "undo": true
+  },
+  "completed": true
+}

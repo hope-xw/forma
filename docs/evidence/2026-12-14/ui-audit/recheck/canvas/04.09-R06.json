@@ -1,0 +1,53 @@
+{
+  "browser": "158.0.8127.108",
+  "viewport": {
+    "width": 1460,
+    "height": 960
+  },
+  "entry": "http://127.0.0.1:5202/?editor=1",
+  "ids": "04.09-R06",
+  "notes": [
+    {
+      "label": "色相",
+      "value": {
+        "before": "224",
+        "after": "84"
+      }
+    },
+    {
+      "label": "颜色透明度",
+      "value": {
+        "before": "100",
+        "after": "23"
+      }
+    },
+    {
+      "label": "EyeDropper",
+      "value": {
+        "supported": true,
+        "disabled": false
+      }
+    },
+    {
+      "label": "WebKit",
+      "value": {
+        "version": "27.2",
+        "has": false,
+        "state": true
+      }
+    },
+    {
+      "label": "controlled API",
+      "value": {
+        "cancel": "FFFFFF",
+        "selected": "1234AB"
+      }
+    }
+  ],
+  "errors": [],
+  "check": {
+    "state": "待验",
+    "result": "RGB、HSL、HEX、拖动色相和透明度、文件白色均可用。Chrome 吸管启用，WebKit 禁用。受控接口取消保留原色、回填 1234AB；系统取色浮窗实机操作未验。",
+    "proof": "scripts/check-follow-canvas.mjs 04.09-R06，04.09-R06.json"
+  }
+}

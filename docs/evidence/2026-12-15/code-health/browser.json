@@ -1,0 +1,307 @@
+{
+  "version": "0.29.1",
+  "browser": "Chrome 159.0.8154.59",
+  "viewport": [
+    1460,
+    960
+  ],
+  "scenarios": [
+    {
+      "check": "workspace-home",
+      "result": {
+        "homeBoot": true,
+        "startupAgentRequests": 0,
+        "formaPackageBytes": 1133,
+        "formaFormat": "forma/package",
+        "hasPreviewSvg": true,
+        "autoHydratedAcrossNewFile": true,
+        "composerSettingsRemoved": true,
+        "integrationsModalReady": true
+      }
+    },
+    {
+      "check": "storage",
+      "result": {
+        "reopened": true,
+        "recovered": true,
+        "staleTab": "preserved winning revision"
+      }
+    },
+    {
+      "check": "files",
+      "result": {
+        "originalCount": 12,
+        "switchedTwice": true,
+        "separateContents": true
+      }
+    },
+    {
+      "check": "images",
+      "result": {
+        "id": "b5d2a9da-d41b-43df-9440-c5541083a74b",
+        "asset": "240x120",
+        "zoom": 1.6,
+        "x": 75
+      }
+    },
+    {
+      "check": "color-profile",
+      "result": {
+        "original": {
+          "css": "rgb(255, 0, 0)",
+          "bufferSpace": "display-p3",
+          "bytes": [
+            234,
+            51,
+            35,
+            255
+          ]
+        },
+        "assigned": {
+          "css": "color(display-p3 1 0 0)",
+          "bufferSpace": "display-p3",
+          "bytes": [
+            255,
+            0,
+            0,
+            255
+          ]
+        },
+        "converted": {
+          "css": "color(display-p3 0.917647 0.2 0.137255)",
+          "bufferSpace": "display-p3",
+          "bytes": [
+            234,
+            51,
+            35,
+            255
+          ]
+        },
+        "preview": {
+          "css": "color(display-p3 0.917647 0.2 0.137255)",
+          "bufferSpace": "display-p3",
+          "bytes": [
+            234,
+            51,
+            35,
+            255
+          ]
+        },
+        "bitmap": "8×8 P3 PNG",
+        "convertedHex": "EA3323",
+        "exports": [
+          "file",
+          "srgb"
+        ],
+        "newFile": "display-p3"
+      }
+    },
+    {
+      "check": "library-tokens",
+      "result": {
+        "linkedRevision": {
+          "originalWidth": 64,
+          "updatedWidth": 88,
+          "keptName": true,
+          "undo": true
+        },
+        "exportedAndReimported": true,
+        "light": "#0066ff",
+        "dark": "#ff7733",
+        "saved": true
+      }
+    },
+    {
+      "check": "assets-libraries",
+      "result": {
+        "layout": {
+          "dark": {
+            "rowCount": 10,
+            "rowHeight": 28,
+            "minSwatchGap": 14,
+            "indent": 0
+          },
+          "light": {
+            "rowCount": 10,
+            "rowHeight": 28,
+            "minSwatchGap": 14,
+            "indent": 0
+          }
+        },
+        "official": [
+          "Forma Mobile",
+          "Material Design 3",
+          "Ant Design 5",
+          "shadcn/ui"
+        ],
+        "instances": {
+          "table": "34a3efb8-a747-41d4-8f7b-ac2e5f0190b7",
+          "fab": "b210df50-f576-4f62-9716-f9a740c2be17",
+          "command": "53f6c538-8283-4e30-a0f1-e7b47264c0b4"
+        },
+        "variant": "Extended",
+        "protectedLibrary": "Ant Design 5",
+        "restoredLibrary": "shadcn/ui",
+        "draggedFromPartialLibrary": "m3-fab",
+        "workspaceLibrary": "企业演示库",
+        "zipPath": "output/playwright/assets-libraries-check.zip"
+      }
+    },
+    {
+      "check": "optional-gateway",
+      "result": {
+        "modelRequests": 0,
+        "manualEditor": true
+      }
+    },
+    {
+      "check": "agent-scope",
+      "result": {
+        "selected": [
+          "mkt-nav-link-0",
+          "mkt-nav-link-1"
+        ],
+        "wire": [
+          {
+            "selection": null,
+            "selectionCount": 2,
+            "selectionIds": [
+              "mkt-nav-link-0",
+              "mkt-nav-link-1"
+            ]
+          }
+        ],
+        "calls": 2,
+        "before": {
+          "revision": 0,
+          "texts": {
+            "mkt-brand-name": "Aura Studio",
+            "mkt-nav-link-0": "核心能力",
+            "mkt-nav-link-1": "设计系统"
+          }
+        },
+        "after": {
+          "revision": 0,
+          "texts": {
+            "mkt-brand-name": "Aura Studio",
+            "mkt-nav-link-0": "核心能力",
+            "mkt-nav-link-1": "设计系统"
+          }
+        },
+        "trace": [
+          {
+            "mutate": true,
+            "toolFeedback": []
+          },
+          {
+            "mutate": true,
+            "toolFeedback": [
+              "{\"ok\":false,\"error\":\"Agent 修改超出当前选区\"}"
+            ]
+          }
+        ],
+        "context": "我\n只把已选的两个导航文字改为大写，不要修改其他图层。\nForma AI\n2 次生成请求\n已结束测试。\n生成过程 · 1 步操作\n极速 · 选区局部调整 · deepseek-flash"
+      }
+    },
+    {
+      "check": "agent-harness",
+      "result": {
+        "coldAgentRequests": 0,
+        "reusedEmptyIphone16": true,
+        "midStreamProgressiveObserved": true,
+        "workingHudObserved": true,
+        "noLegacyAcceptGate": true,
+        "noPermanentSkillDrawer": true,
+        "singleStepUndoAndRedoVerified": true,
+        "turn2ManualDiffPreserved": true,
+        "reloadSessionPersisted": true,
+        "darkThemeOverflowFree": true,
+        "exportZipBytes": 38330
+      }
+    },
+    {
+      "check": "agent-canvas-chat",
+      "result": {
+        "projectMemory": {
+          "migratedEpisodes": 6,
+          "selectedBoardsArchived": 2,
+          "durableCommittedRoots": 2,
+          "promotionRetriedAfterQuotaError": true,
+          "crossFileTools": [
+            "search_project_episodes",
+            "get_episode_details"
+          ]
+        },
+        "guideContrast": {
+          "light": {
+            "status": 6.406530849084771,
+            "error": 6.4700447145121895
+          },
+          "dark": {
+            "status": 7.310717861923301,
+            "error": 7.357978071216264
+          }
+        },
+        "officialGuideAndAnnotationsPreserved": true,
+        "compiledCampaignArtboards": 2,
+        "exportedProject": {
+          "path": "output/playwright/agent-canvas-chat-check.zip",
+          "bytes": 88854
+        },
+        "editedInstanceTextAndVariant": true,
+        "reopenedExportedDesign": true,
+        "libraryPlaybookEdited": true,
+        "assetAnnotationsUndoable": true,
+        "scopeConfirmOneShot": true,
+        "hybridMultiArtboardVerified": true,
+        "hybridTokenBindings": 2,
+        "startupAgentRequests": 0,
+        "explicitProvider": true,
+        "prefixConflict": true,
+        "metadataSource": "provider-api",
+        "refreshPreservedOverrides": true,
+        "importedSkill": true,
+        "loginToolCallsPerPrompt": [
+          4,
+          3
+        ],
+        "activatedSkillsPerPrompt": [
+          2,
+          1
+        ],
+        "appliedNodes": 5,
+        "singleStepUndo": true,
+        "htmlFirstCompiled": true,
+        "htmlFirstLayers": 5,
+        "automaticCritiqueRequests": 0,
+        "staleConfirmationStopped": true
+      }
+    }
+  ],
+  "installedBuiltAndOpened": {
+    "image": {
+      "bytes": 30796,
+      "sha256": "8a7d8688f82a16d0590bd44567d9acd1f842f99a7e0f08d9d61cc08150fd54dc"
+    },
+    "color-profile": {
+      "bytes": 29493,
+      "sha256": "b927fd2ff4489a57f6d4a47575f9e6efbed15e8fe7300f6a8acd4d2e023c7513"
+    },
+    "color-profile-srgb": {
+      "bytes": 29440,
+      "sha256": "746c2635e63cd4839f4b351356195a8fb23c2a22290357cc14fe0807cc0dd40a"
+    },
+    "assets-libraries": {
+      "bytes": 206719,
+      "sha256": "b1d60d9dbf28e1737e838f0b11fb5a1723c5414b3a99e938f73e40ac90421c92"
+    },
+    "agent-harness": {
+      "bytes": 38330,
+      "sha256": "18d2bf6a23c91233c902870bae7915536b9823fb614ad1f24465a3fff28265f0"
+    },
+    "agent-canvas-chat": {
+      "bytes": 88854,
+      "sha256": "85e5e75c5440c7154dbd70d2688ee214a100682ddb6680266f6d334f3bff9cfa"
+    }
+  }
+}

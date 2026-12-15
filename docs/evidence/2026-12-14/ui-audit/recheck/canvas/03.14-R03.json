@@ -1,0 +1,31 @@
+{
+  "browser": "158.0.8127.108",
+  "viewport": {
+    "width": 1460,
+    "height": 960
+  },
+  "entry": "http://127.0.0.1:5202/?editor=1",
+  "ids": "03.14-R03",
+  "notes": [
+    {
+      "label": "all",
+      "value": [
+        "A",
+        "D"
+      ]
+    },
+    {
+      "label": "match",
+      "value": [
+        "B",
+        "C"
+      ]
+    }
+  ],
+  "errors": [],
+  "check": {
+    "state": "通过",
+    "result": "⌘A 选根级 A、D，选 B 再 ⌥⌘A 仅选 B、C，同名同类根级 D 未混入。",
+    "proof": "scripts/check-follow-canvas.mjs 03.14-R03，03.14-R03.json"
+  }
+}

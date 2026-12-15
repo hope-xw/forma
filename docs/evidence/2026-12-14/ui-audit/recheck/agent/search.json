@@ -1,0 +1,19 @@
+{
+  "name": "search",
+  "browser": "158.0.8127.108",
+  "steps": {
+    "initial": [
+      true,
+      "false",
+      "允许本轮对话检索网页参考"
+    ],
+    "after": [
+      "true",
+      [
+        "在模型设置中启用 Tavily、Brave Search 或 Exa 后即可联网参考。 模型设置",
+        "联网参考"
+      ]
+    ]
+  },
+  "completed": true
+}

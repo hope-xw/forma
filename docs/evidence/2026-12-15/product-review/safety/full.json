@@ -1,0 +1,117 @@
+{
+  "name": "full",
+  "browser": "159.0.8154.59",
+  "environment": "isolated Web, 1360x800",
+  "dialogs": [],
+  "pageErrors": [],
+  "observations": {
+    "initial": {
+      "name": "同步原稿",
+      "revision": 2,
+      "nodes": 1,
+      "frames": [
+        [
+          "iPhone 16",
+          393,
+          852
+        ]
+      ],
+      "nodeHash": "54c747d4df76c5b2bd32a2e11aef5e8e9c1bca6417fcadc23bd68885173c9bc0"
+    },
+    "peer": {
+      "name": "另窗新版本",
+      "revision": 3,
+      "nodes": 1,
+      "frames": [
+        [
+          "iPhone 16",
+          393,
+          852
+        ]
+      ],
+      "nodeHash": "54c747d4df76c5b2bd32a2e11aef5e8e9c1bca6417fcadc23bd68885173c9bc0"
+    },
+    "failure": {
+      "count": 2,
+      "unsaved": "未保存",
+      "warning": [
+        "此文件已在另一个标签页更新。请先下载当前设计，再重新打开文件。"
+      ]
+    },
+    "rescueDownload": {
+      "name": "同步原稿",
+      "revision": 3,
+      "nodes": 2,
+      "frames": [
+        [
+          "iPhone 16",
+          393,
+          852
+        ],
+        [
+          "画板",
+          390,
+          844
+        ]
+      ],
+      "nodeHash": "3900e89e2f11bb8ac17c45770457cb1bd4b7640a204a2a78245d21cb0392fc5f"
+    },
+    "switched": {
+      "count": 3,
+      "unsaved": "未保存",
+      "warning": []
+    },
+    "atCapacity": {
+      "count": 24,
+      "unsaved": "未保存",
+      "warning": []
+    },
+    "opened": {
+      "count": 24,
+      "first": "新稿 02",
+      "last": "新稿 24",
+      "active": "新稿 24"
+    },
+    "reopenShortcut": {
+      "count": 24,
+      "first": "新稿 02",
+      "last": "新稿 24",
+      "active": "新稿 24"
+    },
+    "catalog": 1,
+    "persisted": {
+      "current": {
+        "name": "另窗新版本",
+        "revision": 3,
+        "nodes": 1,
+        "frames": [
+          [
+            "iPhone 16",
+            393,
+            852
+          ]
+        ],
+        "nodeHash": "54c747d4df76c5b2bd32a2e11aef5e8e9c1bca6417fcadc23bd68885173c9bc0"
+      },
+      "previous": {
+        "name": "同步原稿",
+        "revision": 2,
+        "nodes": 1,
+        "frames": [
+          [
+            "iPhone 16",
+            393,
+            852
+          ]
+        ],
+        "nodeHash": "54c747d4df76c5b2bd32a2e11aef5e8e9c1bca6417fcadc23bd68885173c9bc0"
+      }
+    }
+  },
+  "screenshots": [
+    "04-conflict-full.png",
+    "05-capacity.png",
+    "06-eviction.png"
+  ],
+  "completed": true
+}

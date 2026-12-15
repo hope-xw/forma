@@ -1,4 +1,5 @@
 import { useModalDialog } from "./useModalDialog";
+import { usePreviewFlow, type PreviewFlowControl } from "./PreviewFlow";
 import { layoutBounds } from "../domain/geometry";
 import {
   useEffect,
@@ -23,10 +24,12 @@ import { ancestors } from "../domain/tree";
 export function PreviewDialog({
   document: activePage,
   selection,
+  flowControl,
   close,
 }: {
   document: DesignDocument;
   selection: string[];
+  flowControl?: PreviewFlowControl;
   close(): void;
 }) {
   const document = useMemo(
@@ -136,6 +139,7 @@ export function PreviewDialog({
     setRevision((n) => n + 1);
     setLastAction("");
   }, []);
+  const flow = usePreviewFlow(flowControl, activePage, screen, show, !!program);
   const step = useCallback(
     (delta: number) => {
       if (boards.length > 1)
@@ -150,6 +154,7 @@ export function PreviewDialog({
   useEffect(() => {
     const onKey = (ev: KeyboardEvent) => {
       if (
+        flow.locked ||
         ev.defaultPrevented ||
         ev.isComposing ||
         (ev.target as Element)?.closest?.(
@@ -168,7 +173,7 @@ export function PreviewDialog({
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [start, step, show]);
+  }, [start, step, show, flow.locked]);
 
   const nodes = useMemo(
     () =>
@@ -219,6 +224,7 @@ export function PreviewDialog({
           {program ? (
             <select
               aria-label="预览流程"
+              disabled={flow.locked}
               value={start}
               onChange={(e) => {
                 show(e.target.value);
@@ -244,6 +250,7 @@ export function PreviewDialog({
                 type="button"
                 className="icon-btn icon-btn-sm"
                 aria-label="上一画面"
+                disabled={flow.locked}
                 data-tip="上一画面"
                 data-tip-kbd="←"
                 onClick={() => step(-1)}
@@ -262,6 +269,7 @@ export function PreviewDialog({
                 type="button"
                 className="icon-btn icon-btn-sm"
                 aria-label="下一画面"
+                disabled={flow.locked}
                 data-tip="下一画面"
                 data-tip-kbd="→"
                 onClick={() => step(1)}
@@ -270,6 +278,7 @@ export function PreviewDialog({
               </button>
             </div>
           )}
+          {flow.toolbar}
           <div
             style={{
               marginLeft: "auto",
@@ -331,6 +340,7 @@ export function PreviewDialog({
               className="icon-btn icon-btn-sm"
               title="重置预览"
               aria-label="重置预览"
+              disabled={flow.locked}
               data-tip="重置原型状态"
               data-tip-kbd="R"
               data-tip-desc="恢复初始页面、变量与交互控件状态"
@@ -353,6 +363,7 @@ export function PreviewDialog({
             </button>
           </div>
         </div>
+        {flow.status}
         <ImageResources.Provider value={document.images ?? {}}>
           <div ref={stage} tabIndex={-1} className="runtime-stage">
             <div
@@ -498,11 +509,15 @@ export function PreviewDialog({
                   <PrototypePlayer
                     key={start + ":" + revision}
                     onScreenChange={setScreen}
+                    onNavigation={flow.observe}
                     nodes={nodes}
                     program={program}
                     start={start}
                     previewWidth={responsiveWidth}
-                    onAction={(summary) => setLastAction(summary)}
+                    onAction={(summary) => {
+                      if (!flow.locked) flow.clearNotice?.();
+                      setLastAction(summary);
+                    }}
                     fit={{ width: stageW, height: stageH, mode: zoomMode }}
                     style={documentRuntimeStyle(document, true)}
                   />
@@ -556,8 +571,9 @@ export function PreviewDialog({
           </div>
         </ImageResources.Provider>
         <footer aria-live="polite" className="theater-status">
-          {lastAction}
+          {flow.locked ? "" : flow.notice || lastAction}
         </footer>
+        {flow.review}
       </div>
     </div>
   );

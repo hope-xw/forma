@@ -1,0 +1,160 @@
+{
+  "browser": "159.0.8154.59",
+  "viewport": {
+    "width": 1360,
+    "height": 800
+  },
+  "errors": [],
+  "paths": {
+    "incoming": {
+      "name": "桌面活动页",
+      "revision": 2,
+      "nodeCount": 1,
+      "frames": [
+        [
+          1440,
+          900
+        ]
+      ],
+      "nodeHash": "2649bf2aa87b12f93e6d0454f1260cf7138f09f3fe2231f794e31f18cc0819dc",
+      "assets": []
+    },
+    "original": {
+      "name": "春日手机稿",
+      "revision": 4,
+      "nodeCount": 3,
+      "frames": [
+        [
+          393,
+          852
+        ],
+        [
+          390,
+          844
+        ]
+      ],
+      "nodeHash": "5b3b0da5ff488c4fb49b45c9a070aaede4ac20cd6993a8eee003e9a23665762f",
+      "assets": [
+        {
+          "key": "assets/images/img-9cddcfda2d5849a1e1839ff6c12fd2a066cc9fb61176ed4d7101f919bdb4034c.png",
+          "bytes": 78,
+          "sha256": "9cddcfda2d5849a1e1839ff6c12fd2a066cc9fb61176ed4d7101f919bdb4034c"
+        }
+      ]
+    },
+    "defaultOpen": {
+      "newTab": true,
+      "originalUnchanged": true
+    },
+    "fileMenuOpen": {
+      "newTab": true,
+      "originalUnchanged": true
+    },
+    "confirm": "替换当前设计？\n当前稿「春日手机稿」将替换为「桌面活动页」。\n来源文件　桌面活动页.forma\n旧稿将另存为「替换前 · 春日手机稿 · 10:12:20」（约 3 KB）。可在「本机文件」中打开或手动删除。\n取消\n备份并替换",
+    "escape": {
+      "unchanged": true,
+      "files": 4
+    },
+    "cancel": {
+      "unchanged": true,
+      "files": 4
+    },
+    "truncatedPackage": {
+      "unchanged": true,
+      "files": 4
+    },
+    "injectedQuotaError": "未替换原稿。浏览器本地存储空间不足，请先清理旧设计文件或下载本地副本后重试。",
+    "quotaRollback": {
+      "unchanged": true,
+      "files": 4
+    },
+    "replaced": {
+      "name": "桌面活动页",
+      "revision": 5,
+      "nodeCount": 1,
+      "frames": [
+        [
+          1440,
+          900
+        ]
+      ],
+      "nodeHash": "2649bf2aa87b12f93e6d0454f1260cf7138f09f3fe2231f794e31f18cc0819dc",
+      "assets": []
+    },
+    "undo": {
+      "name": "春日手机稿",
+      "revision": 6,
+      "nodeCount": 3,
+      "frames": [
+        [
+          393,
+          852
+        ],
+        [
+          390,
+          844
+        ]
+      ],
+      "nodeHash": "5b3b0da5ff488c4fb49b45c9a070aaede4ac20cd6993a8eee003e9a23665762f",
+      "assets": [
+        {
+          "key": "assets/images/img-9cddcfda2d5849a1e1839ff6c12fd2a066cc9fb61176ed4d7101f919bdb4034c.png",
+          "bytes": 78,
+          "sha256": "9cddcfda2d5849a1e1839ff6c12fd2a066cc9fb61176ed4d7101f919bdb4034c"
+        }
+      ]
+    },
+    "twoSavesAndReload": {
+      "name": "桌面改版二",
+      "revision": 9,
+      "nodeCount": 1,
+      "frames": [
+        [
+          1440,
+          900
+        ]
+      ],
+      "nodeHash": "2649bf2aa87b12f93e6d0454f1260cf7138f09f3fe2231f794e31f18cc0819dc",
+      "assets": []
+    },
+    "independentCopy": {
+      "name": "替换前 · 春日手机稿 · 10:12:22",
+      "revision": 4,
+      "nodeCount": 3,
+      "frames": [
+        [
+          393,
+          852
+        ],
+        [
+          390,
+          844
+        ]
+      ],
+      "nodeHash": "5b3b0da5ff488c4fb49b45c9a070aaede4ac20cd6993a8eee003e9a23665762f",
+      "assets": [
+        {
+          "key": "assets/images/img-9cddcfda2d5849a1e1839ff6c12fd2a066cc9fb61176ed4d7101f919bdb4034c.png",
+          "bytes": 78,
+          "sha256": "9cddcfda2d5849a1e1839ff6c12fd2a066cc9fb61176ed4d7101f919bdb4034c"
+        }
+      ]
+    },
+    "replacedPreserved": true,
+    "concurrentUpdate": {
+      "warning": "未替换原稿。此文件已在另一个标签页更新。请先下载当前设计，再重新打开文件。",
+      "noOrphan": true,
+      "peerPreserved": true
+    }
+  },
+  "screenshots": [
+    "01-import.png",
+    "02-confirm.png",
+    "03-corrupt.png",
+    "04-quota.png",
+    "05-replaced.png",
+    "06-catalog.png",
+    "07-reopened.png",
+    "08-conflict.png"
+  ]
+}

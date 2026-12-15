@@ -1,0 +1,51 @@
+Test Case '-[Pilot.Pilot testAura]' started.
+PILOT open http://127.0.0.1:45873/?run=BDAD1827-5600-4FE2-8D86-DFD9A1CAC58C#screen=mkt-mobile
+PILOT screen (0.0, 0.0, 402.0, 874.0) web (0.0, 0.0, 402.0, 874.0)
+PILOT check 移动主按钮 at (21.0, 369.0, 348.0, 48.0)
+PILOT shot aura-start
+PILOT check 移动主按钮 at (21.0, 269.0, 348.0, 48.0)
+PILOT shot aura-scroll
+PILOT tap 移动主按钮 (21.0, 269.0, 348.0, 48.0)
+PILOT check 工作区切换器 at (15.0, 83.0, 218.0, 44.0)
+PILOT shot aura-workspace
+PILOT tap 工作区切换器 (15.0, 83.0, 218.0, 44.0)
+PILOT check 移动主按钮 at (21.0, 269.0, 348.0, 48.0)
+PILOT shot aura-back
+PILOT check 移动主按钮 at (21.0, 339.0, 348.0, 48.0)
+PILOT shot aura-resume
+Test Case '-[Pilot.Pilot testAura]' passed (10.852 seconds).
+Test Case '-[Pilot.Pilot testDark]' started.
+PILOT open http://127.0.0.1:45872/?run=955FB44D-04ED-4D61-A1BE-9E5A9E84CA6B#screen=Orders
+PILOT screen (0.0, 0.0, 402.0, 874.0) web (0.0, 0.0, 402.0, 874.0)
+PILOT check 已付款 at (303.0, 242.0, 42.0, 18.0)
+PILOT shot dark-start
+PILOT tap Open (16.0, 328.0, 140.0, 44.0)
+PILOT check 订单 A-1024 详情 at (16.0, 79.0, 126.0, 20.0)
+PILOT shot dark-detail
+PILOT tap Back (16.0, 178.0, 140.0, 44.0)
+PILOT check 已付款 at (303.0, 242.0, 42.0, 18.0)
+PILOT shot dark-back
+PILOT open http://127.0.0.1:45872/?direct=1&run=81AD5E1B-8D09-4613-B240-A6EE3AD9C8C7#screen=Detail
+PILOT screen (0.0, 0.0, 402.0, 874.0) web (0.0, 0.0, 402.0, 874.0)
+PILOT check 订单 A-1024 详情 at (16.0, 79.0, 126.0, 20.0)
+PILOT shot dark-direct
+PILOT tap Home (16.0, 122.0, 140.0, 44.0)
+PILOT check 已付款 at (303.0, 242.0, 42.0, 18.0)
+PILOT shot dark-home
+Test Case '-[Pilot.Pilot testDark]' passed (8.870 seconds).
+Test Case '-[Pilot.Pilot testOriginal]' started.
+PILOT open http://127.0.0.1:45875/?run=472F0D9C-1B36-42A9-BD4F-900B3B8F2306#screen=mkt-mobile
+PILOT screen (0.0, 0.0, 402.0, 874.0) web (0.0, 0.0, 402.0, 874.0)
+PILOT check 移动主按钮 at (21.0, 369.0, 348.0, 48.0)
+PILOT shot aura-original-start
+PILOT tap 移动主按钮 (21.0, 269.0, 348.0, 48.0)
+PILOT check 工作区切换器 at (15.0, 83.0, 218.0, 44.0)
+PILOT shot aura-original-workspace
+PILOT tap 工作区切换器 (15.0, 83.0, 218.0, 44.0)
+PILOT shot missing-aura-original-desktop
+PILOT missing 查看移动版原型 Attributes: Application, 0x102e15910, pid: 97228, label: 'Safari'
+Test Case '-[Pilot.Pilot testOriginal]' failed (15.086 seconds).
+	 Executed 3 tests, with 1 failure (0 unexpected) in 34.807 (34.809) seconds
+	 Executed 3 tests, with 1 failure (0 unexpected) in 34.807 (34.810) seconds
+	 Executed 3 tests, with 1 failure (0 unexpected) in 34.807 (34.810) seconds
+** TEST FAILED **

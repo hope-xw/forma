@@ -1,0 +1,29 @@
+{
+  "browser": "158.0.8127.108",
+  "log": [
+    [
+      "parallel",
+      "39"
+    ],
+    [
+      "quality",
+      "15"
+    ],
+    [
+      "legacy",
+      "2"
+    ],
+    [
+      {
+        "state": "通过",
+        "proof": "scripts/check-follow-delivery.mjs 08.20-R04",
+        "result": "浏览器首次启用为 3，保留已启用偏好并移除旧上限后重载为 2。模拟本机 Claude 可用，切换后无并行入口。调度合同验证三方案、图钉、无桥及额度不足均启动 0 分支。"
+      }
+    ]
+  ],
+  "result": {
+    "state": "通过",
+    "proof": "scripts/check-follow-delivery.mjs 08.20-R04",
+    "result": "浏览器首次启用为 3，保留已启用偏好并移除旧上限后重载为 2。模拟本机 Claude 可用，切换后无并行入口。调度合同验证三方案、图钉、无桥及额度不足均启动 0 分支。"
+  }
+}

@@ -1,0 +1,65 @@
+{
+  "browser": "158.0.8127.108",
+  "log": [
+    [
+      "parallel",
+      "39"
+    ],
+    [
+      "quality",
+      "15"
+    ],
+    [
+      "缩放与视图选项 (100%)"
+    ],
+    [
+      "未命名设计文件.forma",
+      2388,
+      "f4ebf71b4a5c890b96b27128e9808b31c4dddaf34d78db6befc86a7491886c73"
+    ],
+    [
+      [
+        "5f7b6e30-9bd4-4d7a-a505-1c8b83ce170f",
+        "2584f88b-6705-4030-bd90-654881ffb266",
+        "eae4644a-51e6-44ed-b9fd-398ecec1dd1b",
+        "2bb20654-7f10-4da6-b6bc-f8833d674987",
+        "13bc2d49-eaaa-47ba-9aab-9f28756527ca",
+        "c84a4e19-0e21-4147-9c84-5035e70ca718",
+        "cda016d1-ba2c-4fcd-a257-81d5dae25e85",
+        "bcb427a0-8efe-4fff-a571-7b3b708e1013",
+        "2f77e806-882b-4913-816e-a4c4ea14a8d1",
+        "c8bb9b45-3b5f-4921-873f-de8bd1ebdb23",
+        "7d2e01fe-49df-42aa-8f32-0ccb8ee5e204",
+        "6a71ec06-d2f6-43b6-b7ee-8653e5e41475",
+        "Recorded",
+        "Remote"
+      ]
+    ],
+    [
+      "Different.forma",
+      1264,
+      "8649609d5734dd1d1a10fe0e345a3a64755703793002a5ad40ac37b15c80caa2"
+    ],
+    [
+      "another",
+      [
+        "Home",
+        "Detail",
+        "Sheet",
+        "Different"
+      ]
+    ],
+    [
+      {
+        "state": "通过",
+        "proof": "scripts/check-follow-delivery.mjs 08.20-R05",
+        "result": "调度合同整轮取消 4 路并清空队列。浏览器双画板模拟流手动缩放后不再跟随，停止后保存保留两板、忽略迟到图层。第二轮换文件后再发旧流，保存副本仍为新文件且不含任何旧节点。"
+      }
+    ]
+  ],
+  "result": {
+    "state": "通过",
+    "proof": "scripts/check-follow-delivery.mjs 08.20-R05",
+    "result": "调度合同整轮取消 4 路并清空队列。浏览器双画板模拟流手动缩放后不再跟随，停止后保存保留两板、忽略迟到图层。第二轮换文件后再发旧流，保存副本仍为新文件且不含任何旧节点。"
+  }
+}

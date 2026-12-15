@@ -89,11 +89,12 @@ async (page) => {
     const applyButton = page.getByRole("button", { name: "应用到画布" });
     await applyButton.click();
     await applyButton.waitFor({ state: "hidden" });
-    await page.getByText("MCP revised", { exact: false }).first().waitFor();
+    // The assistant may collapse its scope badge. Check the actual layer instead.
+    await page.getByRole("button", { name: "图层", exact: true }).click();
+    await row.filter({ hasText: "MCP revised" }).waitFor();
     await page.keyboard.press(
       process.platform === "darwin" ? "Meta+z" : "Control+z",
     );
-    await page.getByRole("button", { name: "图层", exact: true }).click();
     await page
       .getByRole("button", { name: "选择图层 " + title, exact: true })
       .waitFor();

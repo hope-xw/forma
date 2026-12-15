@@ -1,0 +1,28 @@
+{
+  "browser": "158.0.8127.108",
+  "log": [
+    [
+      [
+        "toggle",
+        "input",
+        "toggle",
+        "input"
+      ]
+    ],
+    [
+      "Detail > reset > Sheet"
+    ],
+    [
+      {
+        "state": "通过",
+        "proof": "scripts/check-follow-delivery.mjs 06.02-R05",
+        "result": "输入 Hi 写入字符串变量，另一输入框变为 ok，条件命中 Detail。重新开始后两框清空，同一条件转到 Sheet。无布尔变量时不能选择切换动作。"
+      }
+    ]
+  ],
+  "result": {
+    "state": "通过",
+    "proof": "scripts/check-follow-delivery.mjs 06.02-R05",
+    "result": "输入 Hi 写入字符串变量，另一输入框变为 ok，条件命中 Detail。重新开始后两框清空，同一条件转到 Sheet。无布尔变量时不能选择切换动作。"
+  }
+}

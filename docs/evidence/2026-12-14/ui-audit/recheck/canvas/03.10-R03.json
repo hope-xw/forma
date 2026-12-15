@@ -1,0 +1,43 @@
+{
+  "browser": "158.0.8127.108",
+  "viewport": {
+    "width": 1460,
+    "height": 960
+  },
+  "entry": "http://127.0.0.1:5202/?editor=1",
+  "ids": "03.10-R03",
+  "notes": [
+    {
+      "label": "preview",
+      "value": {
+        "text": "UNIQUE123",
+        "content": 1,
+        "helper": 0,
+        "title": false
+      }
+    },
+    {
+      "label": "React bundle",
+      "value": {
+        "id": "03.10-R03",
+        "errors": [],
+        "codeSha256": "2218bffbe50739f825e45699734eb0e8c8da759b31d1903a12860c4a90ee6202"
+      }
+    },
+    {
+      "label": "React",
+      "value": {
+        "text": "UNIQUE123",
+        "content": 1,
+        "helper": 0,
+        "title": false
+      }
+    }
+  ],
+  "errors": [],
+  "check": {
+    "state": "通过",
+    "result": "预览和实际运行的导出 React 均只渲染一份 UNIQUE123，均无辅助节点、标题或徽标。",
+    "proof": "scripts/check-follow-canvas.mjs 03.10-R03，03.10-R03.json"
+  }
+}

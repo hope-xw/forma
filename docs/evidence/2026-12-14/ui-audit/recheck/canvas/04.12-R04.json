@@ -1,0 +1,53 @@
+{
+  "browser": "158.0.8127.108",
+  "viewport": {
+    "width": 1460,
+    "height": 960
+  },
+  "entry": "http://127.0.0.1:5202/?editor=1",
+  "ids": "04.12-R04",
+  "notes": [
+    {
+      "label": "effects",
+      "value": [
+        "rgba(34, 51, 68, 0.16) 0px 5px 10px 2px, rgba(85, 119, 136, 0.16) 0px 6px 11px 3px inset",
+        "blur(6px)"
+      ]
+    },
+    {
+      "label": "hidden",
+      "value": [
+        "rgba(85, 119, 136, 0.16) 0px 6px 11px 3px inset",
+        "none"
+      ]
+    },
+    {
+      "label": "preview",
+      "value": [
+        "rgba(34, 51, 68, 0.16) 0px 5px 10px 2px, rgba(85, 119, 136, 0.16) 0px 6px 11px 3px inset",
+        "blur(6px)"
+      ]
+    },
+    {
+      "label": "React bundle",
+      "value": {
+        "id": "effects",
+        "errors": [],
+        "codeSha256": "27bda37d42d556064325056654422db5ef575944fc056b282354a75f8ad20ace"
+      }
+    },
+    {
+      "label": "react",
+      "value": [
+        "rgba(34, 51, 68, 0.16) 0px 5px 10px 2px, rgba(85, 119, 136, 0.16) 0px 6px 11px 3px inset",
+        "blur(6px)"
+      ]
+    }
+  ],
+  "errors": [],
+  "check": {
+    "state": "通过",
+    "result": "两层阴影分别改颜色与 Y/模糊/扩散 5/10/2、6/11/3。隐藏投影和背景模糊后只剩内阴影，重显后预览和运行的 React 与画布相同。",
+    "proof": "scripts/check-follow-canvas.mjs 04.12-R04，04.12-R04.json"
+  }
+}

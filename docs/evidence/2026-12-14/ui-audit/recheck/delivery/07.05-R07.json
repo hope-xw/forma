@@ -1,0 +1,34 @@
+{
+  "browser": "158.0.8127.108",
+  "log": [
+    [
+      "forma-react-file.zip",
+      40943,
+      "97692987bb1d5c53701e482a923756b4231ebdf5eacb69e2bcc2621168014548"
+    ],
+    [
+      "Error: 工程来自另一份设计文件"
+    ],
+    [
+      "Error: 原始设计基线缺失或已被修改，请使用导出时附带的原稿"
+    ],
+    [
+      "React 工程回写\n0 项改动\n\n当前设计与工程一致。\n\n关闭\n应用到原设计稿"
+    ],
+    [
+      "React 工程回写\n0 项改动\n未映射的代码\nsrc/business.ts · 自定义入口或业务逻辑\n关闭\n仅应用已识别改动"
+    ],
+    [
+      {
+        "state": "通过",
+        "proof": "scripts/check-follow-delivery.mjs 07.05-R07",
+        "result": "错稿和设计副本多 1 个空格的 ZIP 均被拒写。原包审阅为 0 项改动、当前设计与工程一致，应用禁用。另加 business.ts 函数和主动调用时，函数未执行，提示自定义业务逻辑且不能应用。"
+      }
+    ]
+  ],
+  "result": {
+    "state": "通过",
+    "proof": "scripts/check-follow-delivery.mjs 07.05-R07",
+    "result": "错稿和设计副本多 1 个空格的 ZIP 均被拒写。原包审阅为 0 项改动、当前设计与工程一致，应用禁用。另加 business.ts 函数和主动调用时，函数未执行，提示自定义业务逻辑且不能应用。"
+  }
+}

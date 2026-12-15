@@ -1,0 +1,25 @@
+{
+  "browser": "158.0.8127.108",
+  "log": [
+    [
+      "DesignPage.tsx",
+      3608,
+      "aeffddc124945782594813dd0c0d760c364fabb6077b3692d43345dddb6b90cc"
+    ],
+    [
+      "浏览器未允许复制，可以下载当前源码文件。"
+    ],
+    [
+      {
+        "state": "通过",
+        "proof": "scripts/check-follow-delivery.mjs 07.01-R03",
+        "result": "隔离剪贴板回执成功后显示「已复制到剪贴板」，复制内容与下载一致。模拟 writeText 抛出 NotAllowedError，提示可下载当前源码文件，面板仍可读且内容未变。"
+      }
+    ]
+  ],
+  "result": {
+    "state": "通过",
+    "proof": "scripts/check-follow-delivery.mjs 07.01-R03",
+    "result": "隔离剪贴板回执成功后显示「已复制到剪贴板」，复制内容与下载一致。模拟 writeText 抛出 NotAllowedError，提示可下载当前源码文件，面板仍可读且内容未变。"
+  }
+}

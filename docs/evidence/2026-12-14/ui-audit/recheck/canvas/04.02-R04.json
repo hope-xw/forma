@@ -1,0 +1,81 @@
+{
+  "browser": "158.0.8127.108",
+  "viewport": {
+    "width": 1460,
+    "height": 960
+  },
+  "entry": "http://127.0.0.1:5202/?editor=1",
+  "ids": "04.02-R04",
+  "notes": [
+    {
+      "label": "顺时针旋转 90°",
+      "value": [
+        90,
+        false,
+        false
+      ]
+    },
+    {
+      "label": "垂直翻转",
+      "value": [
+        90,
+        false,
+        true
+      ]
+    },
+    {
+      "label": "Shift+h",
+      "value": [
+        90,
+        true,
+        true
+      ]
+    },
+    {
+      "label": "Shift+v",
+      "value": [
+        90,
+        true,
+        false
+      ]
+    },
+    {
+      "label": "撤销",
+      "value": [
+        90,
+        true,
+        true
+      ]
+    },
+    {
+      "label": "撤销",
+      "value": [
+        90,
+        false,
+        true
+      ]
+    },
+    {
+      "label": "撤销",
+      "value": [
+        90,
+        false,
+        false
+      ]
+    },
+    {
+      "label": "撤销",
+      "value": [
+        0,
+        false,
+        false
+      ]
+    }
+  ],
+  "errors": [],
+  "check": {
+    "state": "通过",
+    "result": "90°、垂直翻转、⇧H、⇧V 后分别核对 .forma 的旋转和翻转方向，中心未动。4 次撤销逐步复原。",
+    "proof": "scripts/check-follow-canvas.mjs 04.02-R04，04.02-R04.json"
+  }
+}

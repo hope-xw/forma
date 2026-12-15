@@ -1,0 +1,46 @@
+{
+  "browser": "158.0.8127.108",
+  "viewport": {
+    "width": 1460,
+    "height": 960
+  },
+  "entry": "http://127.0.0.1:5202/?editor=1",
+  "ids": "04.25-R02",
+  "notes": [
+    {
+      "label": "group",
+      "value": {
+        "id": "G",
+        "parentId": "A",
+        "type": "frame",
+        "name": "G",
+        "text": "",
+        "style": {
+          "width": 160,
+          "height": 160,
+          "x": 0,
+          "y": 0,
+          "fill": "#637196",
+          "color": "#17191f",
+          "radius": 0,
+          "fontSize": 16,
+          "padding": 0,
+          "gap": 0,
+          "layout": "free",
+          "tint": {
+            "color": "#ff0000",
+            "opacity": 0.6
+          }
+        },
+        "hidden": false,
+        "locked": false
+      }
+    }
+  ],
+  "errors": [],
+  "check": {
+    "state": "通过",
+    "result": "移除红色整体着色后子层仍以 tone 引用绘制 #637196，.forma 子节点逐字段未变，撤销后所有节点与原稿相同。",
+    "proof": "scripts/check-follow-canvas.mjs 04.25-R02，04.25-R02.json"
+  }
+}

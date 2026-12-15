@@ -1,0 +1,45 @@
+{
+  "browser": "158.0.8127.108",
+  "viewport": {
+    "width": 1460,
+    "height": 960
+  },
+  "entry": "http://127.0.0.1:5202/?editor=1",
+  "ids": "03.03-R04",
+  "notes": [
+    {
+      "label": "r",
+      "value": {
+        "mid": "A\n88 × 70",
+        "x": 577,
+        "y": 494,
+        "r": {
+          "x": 533,
+          "y": 459,
+          "width": 88,
+          "height": 70
+        }
+      }
+    },
+    {
+      "label": "o",
+      "value": {
+        "mid": "A\n88 × 70\n88 × 70",
+        "x": 837,
+        "y": 494,
+        "r": {
+          "x": 793,
+          "y": 459,
+          "width": 88,
+          "height": 70
+        }
+      }
+    }
+  ],
+  "errors": [],
+  "check": {
+    "state": "通过",
+    "result": "Alt 拖 44×35，矩形与椭圆读数均为 88×70，松手后均以落笔点为中心。",
+    "proof": "scripts/check-follow-canvas.mjs 03.03-R04，03.03-R04.json"
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "name": "network",
+  "browser": "158.0.8127.108",
+  "steps": {
+    "active": 1,
+    "cli": [
+      "本机 CLI 代理探测状态",
+      "Claude Code",
+      "未安装",
+      "Codex CLI",
+      "已安装",
+      "已安装",
+      "DeepSeek dsh",
+      "未安装"
+    ],
+    "default": false,
+    "config": [
+      true,
+      "brave"
+    ],
+    "switch0": "false",
+    "switch1": "true",
+    "switch2": "false",
+    "sent": [
+      "\"webSearchEnabled\":false",
+      "\"webSearchEnabled\":true",
+      "\"webSearchEnabled\":false"
+    ],
+    "removed": true
+  },
+  "completed": true
+}

@@ -1,0 +1,133 @@
+{
+  "browser": "158.0.8127.108",
+  "viewport": {
+    "width": 1460,
+    "height": 960
+  },
+  "entry": "http://127.0.0.1:5202/?editor=1",
+  "ids": "04.21-R04 04.26-R04",
+  "captures": [
+    "04.21-R04.png",
+    "04.26-R04.png"
+  ],
+  "notes": [
+    {
+      "label": "tab switch",
+      "value": {
+        "gone": true,
+        "focus": {
+          "visible": true,
+          "role": "关闭标签页 follow-1"
+        }
+      }
+    },
+    {
+      "label": "connected",
+      "value": {
+        "rev": 2
+      }
+    },
+    {
+      "label": "send",
+      "value": {
+        "name": "unapproved",
+        "state": "input-required"
+      }
+    },
+    {
+      "label": "disabled",
+      "value": {
+        "宽度": true,
+        "X": true,
+        "填充 HEX": true,
+        "导出后缀": true,
+        "导出格式": true,
+        "添加导出配置": true,
+        "导出所选图层": false
+      }
+    },
+    {
+      "label": "before vs during",
+      "value": {
+        "before": {
+          "id": "B",
+          "parentId": "A",
+          "type": "rectangle",
+          "name": "B",
+          "text": "",
+          "style": {
+            "width": 80,
+            "height": 64,
+            "x": 30,
+            "y": 40,
+            "fill": "#637196",
+            "color": "#17191f",
+            "radius": 0,
+            "fontSize": 16,
+            "padding": 0,
+            "gap": 0,
+            "layout": "free"
+          },
+          "hidden": false,
+          "locked": false,
+          "exportSettings": [
+            {
+              "id": "f108022c-0fe3-49de-ab37-7cefc7a1b773",
+              "format": "png",
+              "scale": 1,
+              "suffix": "-before"
+            }
+          ]
+        },
+        "current": {
+          "id": "B",
+          "parentId": "A",
+          "type": "rectangle",
+          "name": "B",
+          "text": "",
+          "style": {
+            "width": 80,
+            "height": 64,
+            "x": 30,
+            "y": 40,
+            "fill": "#637196",
+            "color": "#17191f",
+            "radius": 0,
+            "fontSize": 16,
+            "padding": 0,
+            "gap": 0,
+            "layout": "free"
+          },
+          "hidden": false,
+          "locked": false,
+          "exportSettings": [
+            {
+              "id": "f108022c-0fe3-49de-ab37-7cefc7a1b773",
+              "format": "png",
+              "scale": 1,
+              "suffix": "-before"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "label": "static file",
+      "value": {
+        "original": "B-before.png",
+        "actual": "unapproved-before.png",
+        "sameBytes": true,
+        "preview": [
+          "rgb(254, 0, 153)"
+        ]
+      }
+    }
+  ],
+  "errors": [],
+  "check": {
+    "state": "通过",
+    "result": "开色板切新标签再返回，弹层已关闭，Tab 落到可见控件，外部提案待采纳时宽度、X 和填充均禁用。",
+    "proof": "scripts/check-follow-canvas.mjs 04.26-R04，04.26-R04.json",
+    "image": "04.26-R04.png"
+  }
+}

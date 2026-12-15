@@ -450,6 +450,8 @@ export interface RunHarnessChatOptions {
 
 /** Structure of a persisted multi-turn session stored in IndexedDB per fileKey. */
 export interface PersistedAgentTurn {
+  /** Read-only receipt of the request, not a setting for future turns. */
+  webSearchRequested?: boolean;
   /** Local IndexedDB blobs, retained with the turn and never part of model requests. */
   delivery?: { files: TurnDeliveryFile[]; revision: number; startId?: string };
   requestedFiles?: DeliveryFileKind[];
@@ -497,6 +499,14 @@ export interface PersistedAgentSession {
   lastDigestEpoch?: number;
   lastDigestLifetime?: string;
   protectedEdits?: import("../edit-scope").ProtectedEdit[];
+  /** Local checkpoints for other pages visited by this session. Never sent to the model. */
+  inactivePageBaselines?: Record<
+    string,
+    {
+      digest: NonNullable<PersistedAgentSession["lastNodeDigest"]>;
+      protectedEdits?: import("../edit-scope").ProtectedEdit[];
+    }
+  >;
   lastNodeDigest?: Record<
     string,
     {

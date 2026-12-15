@@ -15,7 +15,7 @@ import {
   type ImagePipelineResult,
 } from "../src/agent/image-providers";
 import { imageId, imageSchema } from "../src/domain/images";
-import { inspectImageBytes } from "../src/infrastructure/design-import/image";
+import { inspectImageBytes } from "../src/domain/image-bytes";
 import {
   ImageConfigStore,
   type ResolvedImageProviderProfile,

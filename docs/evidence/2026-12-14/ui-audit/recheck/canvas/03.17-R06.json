@@ -1,0 +1,83 @@
+{
+  "browser": "158.0.8127.108",
+  "viewport": {
+    "width": 1460,
+    "height": 960
+  },
+  "entry": "http://127.0.0.1:5202/?editor=1",
+  "ids": "03.17-R06",
+  "notes": [
+    {
+      "label": "radius",
+      "value": {
+        "alerts": [
+          "变量「Tone」的作用域不含 corners.tr。请在设计系统中调整该变量的作用域后再局部拖动。已保存设计文件「follow-1.forma」"
+        ],
+        "after": {
+          "id": "A",
+          "parentId": null,
+          "type": "frame",
+          "name": "A",
+          "text": "",
+          "style": {
+            "width": 360,
+            "height": 240,
+            "x": 0,
+            "y": 0,
+            "fill": "#ffffff",
+            "color": "#17191f",
+            "radius": 6,
+            "fontSize": 16,
+            "padding": 20,
+            "gap": 16,
+            "layout": "row"
+          },
+          "hidden": false,
+          "locked": false,
+          "variableBindings": {
+            "radius": "tone"
+          }
+        }
+      }
+    },
+    {
+      "label": "padding",
+      "value": {
+        "alerts": [
+          "变量「Tone」的作用域不含 insets.top。请在设计系统中调整该变量的作用域后再局部拖动。已保存设计文件「follow-2.forma」"
+        ],
+        "after": {
+          "id": "A",
+          "parentId": null,
+          "type": "frame",
+          "name": "A",
+          "text": "",
+          "style": {
+            "width": 360,
+            "height": 240,
+            "x": 0,
+            "y": 0,
+            "fill": "#ffffff",
+            "color": "#17191f",
+            "radius": 6,
+            "fontSize": 16,
+            "padding": 20,
+            "gap": 16,
+            "layout": "row"
+          },
+          "hidden": false,
+          "locked": false,
+          "variableBindings": {
+            "padding": "tone"
+          }
+        }
+      }
+    }
+  ],
+  "errors": [],
+  "check": {
+    "state": "通过",
+    "result": "仅允许 radius 或 padding 的 Tone 分别 Alt 拖单角和拖左内距，均提示变量及分项，导出的原节点完全未变。",
+    "proof": "scripts/check-follow-canvas.mjs 03.17-R06，03.17-R06.json"
+  }
+}

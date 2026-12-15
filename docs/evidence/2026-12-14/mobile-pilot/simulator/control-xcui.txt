@@ -1,0 +1,28 @@
+Test Case '-[Pilot.Pilot testControl1Old]' started.
+PILOT open http://127.0.0.1:45877/?run=64BD6768-EB47-430A-91F9-07F9438459A5#screen=mkt-mobile
+PILOT check 移动主按钮 at (21.0, 369.0, 348.0, 48.0)
+PILOT tap 移动主按钮 (21.0, 269.0, 348.0, 48.0)
+PILOT check 工作区切换器 at (15.0, -17.0, 218.0, 44.0)
+Test Case '-[Pilot.Pilot testControl1Old]' failed (8.049 seconds).
+Test Case '-[Pilot.Pilot testControl2New]' started.
+PILOT open http://127.0.0.1:45876/?run=72415231-854E-4579-A47F-9AAED605B27F#screen=mkt-mobile
+PILOT check 移动主按钮 at (21.0, 369.0, 348.0, 48.0)
+PILOT tap 移动主按钮 (21.0, 269.0, 348.0, 48.0)
+PILOT check 工作区切换器 at (15.0, 83.0, 218.0, 44.0)
+PILOT tap 工作区切换器 (15.0, 83.0, 218.0, 44.0)
+PILOT check 查看移动版原型 at (743.0, 479.0, 164.0, 48.0)
+Test Case '-[Pilot.Pilot testControl2New]' passed (8.236 seconds).
+Test Case '-[Pilot.Pilot testControl3Old]' started.
+PILOT open http://127.0.0.1:45877/?run=3A481E3F-8BED-4C1F-8401-B169D7D91CBC#screen=mkt-mobile
+PILOT check 移动主按钮 at (21.0, 369.0, 348.0, 48.0)
+PILOT tap 移动主按钮 (21.0, 269.0, 348.0, 48.0)
+PILOT check 工作区切换器 at (15.0, -17.0, 218.0, 44.0)
+Test Case '-[Pilot.Pilot testControl3Old]' failed (10.805 seconds).
+Test Case '-[Pilot.Pilot testControl4New]' started.
+PILOT open http://127.0.0.1:45876/?run=9318A2E7-638E-4C7F-BA8E-3E7FA2101E97#screen=mkt-mobile
+PILOT check 移动主按钮 at (21.0, 369.0, 348.0, 48.0)
+PILOT tap 移动主按钮 (21.0, 269.0, 348.0, 48.0)
+PILOT check 工作区切换器 at (15.0, 83.0, 218.0, 44.0)
+PILOT tap 工作区切换器 (15.0, 83.0, 218.0, 44.0)
+Test Case '-[Pilot.Pilot testControl4New]' failed (14.851 seconds).
+** TEST FAILED **

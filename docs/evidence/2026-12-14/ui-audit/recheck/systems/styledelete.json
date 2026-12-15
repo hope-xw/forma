@@ -1,0 +1,14 @@
+{
+  "name": "styledelete",
+  "browser": "158.0.8127.108",
+  "steps": {
+    "updated": "#8899AA",
+    "blocked": [
+      "样式引用类型不匹配\n×",
+      true
+    ],
+    "deleted": true,
+    "restored": "#8899AA"
+  },
+  "completed": true
+}

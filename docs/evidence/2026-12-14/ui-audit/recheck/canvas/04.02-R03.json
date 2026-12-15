@@ -1,0 +1,157 @@
+{
+  "browser": "158.0.8127.108",
+  "viewport": {
+    "width": 1460,
+    "height": 960
+  },
+  "entry": "http://127.0.0.1:5202/?editor=1",
+  "ids": "04.02-R03",
+  "captures": [
+    "04.02-R03-mid.png",
+    "04.02-R03-after.png",
+    "04.02-R03.png"
+  ],
+  "notes": [
+    {
+      "label": "mid",
+      "value": 37
+    },
+    {
+      "label": "after",
+      "value": {
+        "draft": "31",
+        "actual": {
+          "width": 80,
+          "height": 64,
+          "x": 31,
+          "y": 40,
+          "fill": "#637196",
+          "color": "#17191f",
+          "radius": 0,
+          "fontSize": 16,
+          "padding": 0,
+          "gap": 0,
+          "layout": "free"
+        }
+      }
+    },
+    {
+      "label": "X",
+      "value": {
+        "val": 31,
+        "changed": 31,
+        "undone": 31
+      }
+    },
+    {
+      "label": "mid",
+      "value": 48
+    },
+    {
+      "label": "after",
+      "value": {
+        "draft": "42",
+        "actual": {
+          "width": 80,
+          "height": 64,
+          "x": 31,
+          "y": 42,
+          "fill": "#637196",
+          "color": "#17191f",
+          "radius": 0,
+          "fontSize": 16,
+          "padding": 0,
+          "gap": 0,
+          "layout": "free"
+        }
+      }
+    },
+    {
+      "label": "Y",
+      "value": {
+        "val": 42,
+        "changed": 42,
+        "undone": 42
+      }
+    },
+    {
+      "label": "mid",
+      "value": 96
+    },
+    {
+      "label": "after",
+      "value": {
+        "draft": "90",
+        "actual": {
+          "width": 90,
+          "height": 64,
+          "x": 31,
+          "y": 42,
+          "fill": "#637196",
+          "color": "#17191f",
+          "radius": 0,
+          "fontSize": 16,
+          "padding": 0,
+          "gap": 0,
+          "layout": "free"
+        }
+      }
+    },
+    {
+      "label": "宽度",
+      "value": {
+        "val": 90,
+        "changed": 90,
+        "undone": 90
+      }
+    },
+    {
+      "label": "mid",
+      "value": 66
+    },
+    {
+      "label": "after",
+      "value": {
+        "draft": "60",
+        "actual": {
+          "width": 90,
+          "height": 60,
+          "x": 31,
+          "y": 42,
+          "fill": "#637196",
+          "color": "#17191f",
+          "radius": 0,
+          "fontSize": 16,
+          "padding": 0,
+          "gap": 0,
+          "layout": "free"
+        }
+      }
+    },
+    {
+      "label": "高度",
+      "value": {
+        "val": 60,
+        "changed": 60,
+        "undone": 60
+      }
+    },
+    {
+      "label": "invalid",
+      "value": [
+        31,
+        42,
+        90,
+        60
+      ]
+    }
+  ],
+  "errors": [],
+  "check": {
+    "state": "未满足",
+    "result": "四则运算和非法输入回滚正常。横拖标签 12 px 后，以下字段在松手时回到原值，下载 .forma 仍为原数值。X 31→37→31，Y 42→48→42，宽度 90→96→90，高度 60→66→60",
+    "proof": "scripts/check-follow-canvas.mjs 04.02-R03，04.02-R03.json",
+    "issue": "属性数值拖动松手后回退",
+    "image": "04.02-R03-mid.png"
+  }
+}

@@ -1,0 +1,8 @@
+2026-12-14 16:20:37.770 E  MobileSafari[93540:22c5c60] [com.apple.WebKit:Process] 0x1150e2340 - [PID=94724] WebProcessProxy::didClose: (web process 0 crash)
+2026-12-14 16:20:37.770 E  MobileSafari[93540:22c5c60] [com.apple.WebKit:Process] 0x1150e2340 - [PID=94724] WebProcessProxy::processDidTerminateOrFailedToLaunch: reason=Crash
+2026-12-14 16:20:37.787 Df com.apple.WebKit.GPU[93555:22c5d18] [com.apple.WebKit:Process] GPUProcess::lowMemoryHandler: critical=1, synchronous=1
+2026-12-14 16:20:37.787 E  MobileSafari[93540:22c5c60] [com.apple.WebKit:Process] 0x1078c8018 - [pageProxyID=361, webPageID=362, PID=94724] WebPageProxy::processDidTerminate: (pid 94724), reason=Crash
+2026-12-14 16:20:37.789 E  MobileSafari[93540:22c5c60] [com.apple.WebKit:Loading] 0x1078c8018 - [pageProxyID=361, webPageID=362, PID=94724] WebPageProxy::dispatchProcessDidTerminate: reason=Crash
+2026-12-14 16:20:37.789 E  MobileSafari[93540:22c5c60] [com.apple.mobilesafari:PageLoading] 0x60000303d170: WebContent for <private> crashed, crash count: 1
+2026-12-14 16:20:37.783 Df launchd_sim[93221:22cae82] [pid/93540/com.apple.WebKit.WebContent.9C128F02-0BF7-4469-A473-5E25F0E02D2E [94724]:] exited due to SIGBUS | sent by exc handler[94724], ran for 165831ms
+2026-12-14 16:20:37.784 Df runningboardd[93242:22ca68c] [com.apple.runningboard:process] Notifying connection [osservice<com.apple.SpringBoard>:93239] that process [xpcservice<com.apple.WebKit.WebContent([app<com.apple.mobilesafari((null))>:93540])>{vt hash: 71395982}[uuid:9C128F02-0BF7-4469-A473-5E25F0E02D2E]{definition:com.apple.WebKit.WebContent[extension][client]}:94724] exited with context <RBSProcessExitContext| specific, status:<RBSProcessExitStatus| domain:signal(2) code:SIGBUS(10)>>

@@ -1635,15 +1635,20 @@ export function createAgentRequestHandler(options: AgentHttpOptions = {}) {
               input.model,
               input.criticModel,
             ),
+            // Re-read the global switch on every call, including later calls in this turn.
             webSearch: searchReady
               ? (query, opts) =>
-                  runWebSearch(query, { ...opts, config: search, fetchImpl })
+                  runWebSearch(query, {
+                    ...opts,
+                    store: searchStore,
+                    fetchImpl,
+                  })
               : undefined,
             fetchReference: searchReady
               ? (url, signal) =>
                   fetchReferenceSummary(url, {
                     signal,
-                    config: search,
+                    store: searchStore,
                     fetchImpl,
                   })
               : undefined,

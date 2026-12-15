@@ -1,0 +1,54 @@
+{
+  "name": "delete",
+  "browser": "159.0.8154.59",
+  "environment": "isolated Web, 1360x800",
+  "dialogs": [],
+  "pageErrors": [],
+  "observations": {
+    "initial": {
+      "name": "临时稿件",
+      "revision": 2,
+      "nodes": 1,
+      "frames": [
+        [
+          "iPhone 16",
+          393,
+          852
+        ]
+      ],
+      "nodeHash": "7b663b46ed7f6de771ce03d8ddd0d71052e79b35b683ef14f99d139a394e53ba"
+    },
+    "before": {
+      "count": 1,
+      "original": 1
+    },
+    "after": {
+      "count": 0,
+      "confirmation": 0,
+      "restoration": []
+    },
+    "afterReload": {
+      "count": 0,
+      "original": 1
+    },
+    "remaining": {
+      "name": "临时稿件",
+      "revision": 2,
+      "nodes": 1,
+      "frames": [
+        [
+          "iPhone 16",
+          393,
+          852
+        ]
+      ],
+      "nodeHash": "7b663b46ed7f6de771ce03d8ddd0d71052e79b35b683ef14f99d139a394e53ba"
+    }
+  },
+  "screenshots": [
+    "10-delete.png",
+    "11-deleted.png",
+    "12-delete-reload.png"
+  ],
+  "completed": true
+}

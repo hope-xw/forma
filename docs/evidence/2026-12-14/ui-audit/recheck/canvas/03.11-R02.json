@@ -1,0 +1,32 @@
+{
+  "browser": "158.0.8127.108",
+  "viewport": {
+    "width": 1460,
+    "height": 960
+  },
+  "entry": "http://127.0.0.1:5202/?editor=1",
+  "ids": "03.11-R02",
+  "notes": [
+    {
+      "label": "afterArrowDown",
+      "value": "缩放与视图选项"
+    },
+    {
+      "label": "active",
+      "value": [
+        "缩放至 25%",
+        "缩放至 50%",
+        "缩放至 25%",
+        "隐藏界面⌘\\",
+        "缩放至 25%",
+        "缩放与视图选项"
+      ]
+    }
+  ],
+  "errors": [],
+  "check": {
+    "state": "通过",
+    "result": "Enter 打开后按 Tab 进入菜单，Home、↓、↑、End 依次聚焦 25%、50%、25%、隐藏界面。Esc 返回触发器，选择 50% 后读数及实际倍率均为 50%。",
+    "proof": "scripts/check-follow-canvas.mjs 03.11-R02，03.11-R02.json"
+  }
+}

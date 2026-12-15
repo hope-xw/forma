@@ -1,0 +1,59 @@
+{
+  "browser": "158.0.8127.108",
+  "viewport": {
+    "width": 1460,
+    "height": 960
+  },
+  "entry": "http://127.0.0.1:5202/?editor=1",
+  "ids": "04.11-R05",
+  "notes": [
+    {
+      "label": "sides",
+      "value": {
+        "width": 80,
+        "height": 64,
+        "x": 30,
+        "y": 40,
+        "fill": "#637196",
+        "color": "#17191f",
+        "radius": 0,
+        "fontSize": 16,
+        "padding": 0,
+        "gap": 0,
+        "layout": "free",
+        "strokeStyle": "dashed",
+        "stroke": "#334455",
+        "strokeSides": {
+          "top": 8,
+          "right": 6,
+          "bottom": 2,
+          "left": 2
+        },
+        "strokeDash": "7 3",
+        "strokeWidth": 2
+      }
+    },
+    {
+      "label": "overlay",
+      "value": {
+        "id": "ad3e1f29-9117-44f1-807a-4ed318faa0c8",
+        "colorVariableId": "tone",
+        "opacityVariableId": "alpha",
+        "color": "#336699",
+        "opacity": 0.72,
+        "visible": true,
+        "blendMode": "multiply"
+      }
+    },
+    {
+      "label": "multi",
+      "value": 0
+    }
+  ],
+  "errors": [],
+  "check": {
+    "state": "通过",
+    "result": "上右边 8、6 px，虚线 7 3，统一再撤销恢复分边。描边叠层保存 tone/alpha 引用与 multiply，删除后叠层消失，16 层及多选时不可添加。",
+    "proof": "scripts/check-follow-canvas.mjs 04.11-R05，04.11-R05.json"
+  }
+}

@@ -1,0 +1,96 @@
+{
+  "browser": "27.2",
+  "source": {
+    "file": "teahouse.forma",
+    "sha256": "eded3f7778e1221f258a49659feca25c60d1663c8549264cd54e5e134bd7c6af",
+    "bytes": 18636
+  },
+  "errors": [],
+  "checks": [
+    {
+      "name": "protected",
+      "steps": 4,
+      "reloaded": true
+    },
+    {
+      "name": "changed",
+      "label": "去结算",
+      "dest": "f1e0813f-1e16-473f-91dd-7b3b59f59a38",
+      "revision": 19,
+      "hash": "cc32e5d4309b5fa16b0d41204612930d1d5c66734e28ac29edc05d710b2cd18f"
+    },
+    {
+      "name": "restored",
+      "label": "去结算",
+      "dest": "36ce093f-cb90-4ca5-bc64-b85b90a860ff",
+      "revision": 20,
+      "hash": "568d5a69244ec297861079709f91e6365aaece8f53d321deb7eca4be77d0a706"
+    },
+    {
+      "name": "undo",
+      "label": "去结算",
+      "dest": "f1e0813f-1e16-473f-91dd-7b3b59f59a38",
+      "revision": 21,
+      "hash": "cc32e5d4309b5fa16b0d41204612930d1d5c66734e28ac29edc05d710b2cd18f"
+    },
+    {
+      "name": "redo",
+      "label": "去结算",
+      "dest": "36ce093f-cb90-4ca5-bc64-b85b90a860ff",
+      "revision": 22,
+      "hash": "568d5a69244ec297861079709f91e6365aaece8f53d321deb7eca4be77d0a706"
+    },
+    {
+      "name": "preview",
+      "passed": true,
+      "completed": 4,
+      "failedAtBeforeRecovery": 2
+    },
+    {
+      "name": "export",
+      "hash": "2857513d803122ed1c865de6f739eabda0eb96b112fd2bf70e5ec1b581456367",
+      "receipt": {
+        "version": 1,
+        "runAt": "2026-12-15T02:24:13.493Z",
+        "passed": true,
+        "stage": "complete",
+        "completed": 4,
+        "trace": [
+          {
+            "sourceId": "9dcd218c-2bac-4a12-b02e-e6cc260997c1",
+            "nodeId": "html-8522e42b-cb69-4115-8f4a-e2e401cfec93",
+            "targetId": "e5ccbe76-88e2-421c-80ca-8f113f4087ae"
+          },
+          {
+            "sourceId": "e5ccbe76-88e2-421c-80ca-8f113f4087ae",
+            "nodeId": "html-e2c04f1d-bc7f-4581-8615-f27d657cb28e",
+            "targetId": "36ce093f-cb90-4ca5-bc64-b85b90a860ff"
+          },
+          {
+            "sourceId": "36ce093f-cb90-4ca5-bc64-b85b90a860ff",
+            "nodeId": "html-d4e05a1d-1d36-4e69-97bb-50d452403628",
+            "targetId": "f1e0813f-1e16-473f-91dd-7b3b59f59a38"
+          },
+          {
+            "sourceId": "f1e0813f-1e16-473f-91dd-7b3b59f59a38",
+            "nodeId": "html-e20e919a-e845-4bc4-aeff-bae4618a2846",
+            "targetId": "9dcd218c-2bac-4a12-b02e-e6cc260997c1"
+          }
+        ],
+        "engine": "Chromium 159.0.8154.59",
+        "artifactHash": "fdfbb0276c6c5618ae2d1775994163c9d4cb4daecc6a2be88165d6c4d931080e",
+        "exportId": "54c80f1a-e315-4162-8375-ffebb2e0e41d",
+        "documentId": "3b9548c2-3e51-4b6a-b2ed-004895240833",
+        "pageId": "first",
+        "revision": 22,
+        "flowId": "ab99f5d7-2508-414e-8dad-3f23ad99dfa2",
+        "projectHash": "a756dd8498eae4083de5d0148fde912b1d61c8c0bb14368db0be41891354a3e3",
+        "flowHash": "c68fb3cb343d4de018767267e5ed327636eca586c99cc92265d73db46b86dbe5"
+      }
+    },
+    {
+      "name": "oldReceiptRejected"
+    }
+  ],
+  "passed": true
+}

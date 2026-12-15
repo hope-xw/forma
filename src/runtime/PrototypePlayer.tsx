@@ -186,6 +186,41 @@ function applySmartAnimateTree(
   };
 }
 
+// Kept local to the player so exported React projects remain self-contained.
+export type NavigationHop = {
+  sourceId: string;
+  nodeId: string;
+  targetId: string;
+};
+
+export function observedNavigation(
+  program: Program,
+  before: Session,
+  next: Session,
+  nodeId: string,
+  event: Trigger,
+): NavigationHop | null {
+  const rules = rulesFor(program, nodeId);
+  const rule = rules[0];
+  const action = rule?.actions?.[0];
+  if (
+    event !== "click" ||
+    rules.length !== 1 ||
+    (rule.trigger ?? "click") !== "click" ||
+    rule.condition ||
+    rule.requiresOnline ||
+    rule.otherwise?.length ||
+    rule.actions?.length !== 1 ||
+    action?.kind !== "navigate" ||
+    before.overlays.length ||
+    next.overlays.length ||
+    next.screen === before.screen ||
+    action.target !== next.screen
+  )
+    return null;
+  return { sourceId: before.screen, nodeId, targetId: next.screen };
+}
+
 export interface PrototypePlayerProps {
   nodes: RuntimeNode[];
   program: Program;
@@ -194,6 +229,8 @@ export interface PrototypePlayerProps {
   onControlAction?: DesignAction;
   fit?: { width: number; height: number; mode?: "fit" | "100" | "fill" };
   onScreenChange?(id: string): void;
+  /** A committed, rendered navigation. Null marks an unsupported action. */
+  onNavigation?(hop: NavigationHop | null): void;
   previewWidth?: number;
   style?: CSSProperties;
 }
@@ -205,6 +242,27 @@ type Motion = {
   sequence: number;
 };
 const focusable = 'button,input,select,textarea,a[href],[tabindex="0"]';
+// A tall artboard can scroll outside its design layers. Only own the document
+// when the player fills the standalone export root, never in a nested embed.
+function playerViewport(host: HTMLElement, preview: boolean) {
+  const container = host.parentElement?.parentElement;
+  if (!preview)
+    return container?.matches("body > #root") &&
+      container.childElementCount === 1
+      ? host.ownerDocument.scrollingElement
+      : null;
+  for (
+    let el = container;
+    el && el !== host.ownerDocument.body;
+    el = el.parentElement
+  ) {
+    const { overflowX, overflowY } = getComputedStyle(el);
+    if ([overflowX, overflowY].some((v) => v === "auto" || v === "scroll"))
+      return el;
+  }
+  return null;
+}
+
 function layerControls(layer: HTMLElement) {
   return layer.matches(focusable)
     ? [layer]
@@ -287,6 +345,7 @@ export function PrototypePlayer({
   onAction,
   onControlAction,
   onScreenChange,
+  onNavigation,
   fit,
   previewWidth,
   style,
@@ -316,6 +375,8 @@ export function PrototypePlayer({
   const screen = nodes.find((n) => n.id === session.screen);
   const host = useRef<HTMLDivElement>(null);
   const scroll = useRef(new Map<string, [number, number]>());
+  const viewportScroll = useRef(new Map<string, [number, number]>());
+  const previousScreen = useRef<string | undefined>(undefined);
   const wired = useMemo(
     () =>
       new Set([
@@ -348,8 +409,49 @@ export function PrototypePlayer({
   const opener = useRef(new Map<string, { id: string; control: number }>());
   const hovered = useRef<{ id?: string; x: number; y: number } | null>(null);
   const activationTarget = useRef<Element | null>(null);
-  function commit(next: typeof session) {
+  function captureActivation(target: Element, activating: boolean) {
+    activationTarget.current = target;
+    if (!onNavigation || !activating) return;
+    // Variant-only controls handle the event locally, without dispatching a
+    // prototype rule. They still interrupt a sequence of plain navigations.
+    const hotspot = target.closest<HTMLElement>("[data-forma-hotspot]");
+    if (
+      hotspot?.dataset.formaVariant !== undefined &&
+      !rulesFor(program, hotspot.dataset.designId ?? "").some(
+        (rule) => (rule.trigger ?? "click") === "click",
+      )
+    )
+      onNavigation(null);
+  }
+  const pendingNavigation = useRef<NavigationHop | null | undefined>(undefined);
+  useLayoutEffect(() => {
+    const hop = pendingNavigation.current;
+    if (hop === undefined) return;
+    pendingNavigation.current = undefined;
+    const rendered = host.current?.querySelector<HTMLElement>(
+      "[data-active-screen]",
+    );
+    onNavigation?.(
+      hop && rendered?.dataset.screen === hop.targetId ? hop : null,
+    );
+  }, [session, onNavigation]);
+  function commit(next: typeof session, hop: NavigationHop | null = null) {
     const before = live.current;
+    if (onNavigation) {
+      // A batched jump cannot prove that its intermediate screen was visible.
+      pendingNavigation.current =
+        pendingNavigation.current === undefined ? hop : null;
+    }
+    // Read before React replaces the board. A shorter destination can clamp
+    // the outgoing offset during layout, before a scroll event is delivered.
+    if (before.screen !== next.screen && host.current) {
+      const viewport = playerViewport(host.current, !!fit);
+      if (viewport)
+        viewportScroll.current.set(before.screen, [
+          viewport.scrollLeft,
+          viewport.scrollTop,
+        ]);
+    }
     const topBefore = before.overlays.at(-1)?.target ?? before.screen;
     const topAfter = next.overlays.at(-1)?.target ?? next.screen;
     if (topBefore !== topAfter) {
@@ -379,7 +481,10 @@ export function PrototypePlayer({
     if (!matching.length) {
       // An input still edits its own value when its prototype rule uses another trigger.
       if (event === "click") {
-        commit({ ...before, controls: { ...before.controls, [id]: value } });
+        commit({
+          ...act(program, before, []),
+          controls: { ...before.controls, [id]: value },
+        });
         if (onAction && onAction.length >= 2)
           (onAction as DesignAction)(id, value);
         else (onAction as PrototypePlayerProps["onAction"])?.("input · " + id);
@@ -445,7 +550,12 @@ export function PrototypePlayer({
       opener.current.set(from, { id, control });
     }
     activationTarget.current = null;
-    commit(next);
+    commit(
+      next,
+      onNavigation
+        ? observedNavigation(program, before, next, id, event)
+        : null,
+    );
     for (const action of actions)
       if (action.kind === "openLink" && /^https?:\/\//i.test(action.url))
         window.open(action.url, "_blank", "noopener,noreferrer");
@@ -518,14 +628,28 @@ export function PrototypePlayer({
     return () => clearTimeout(timer);
   }, [motion]);
   useLayoutEffect(() => {
-    if (reset.current !== session.resetCount) {
+    const restarting = reset.current !== session.resetCount;
+    if (restarting) {
       scroll.current.clear();
+      viewportScroll.current.clear();
       opener.current.clear();
       returningTo.current = undefined;
       reset.current = session.resetCount;
     }
     const region = host.current;
     if (!region) return;
+    if (session.scrollReset) viewportScroll.current.delete(session.scrollReset);
+    if (
+      restarting ||
+      session.scrollReset === session.screen ||
+      previousScreen.current !== session.screen
+    ) {
+      const viewport = playerViewport(region, !!fit);
+      const [x, y] = viewportScroll.current.get(session.screen) ?? [0, 0];
+      if (viewport && (viewport.scrollLeft !== x || viewport.scrollTop !== y))
+        viewport.scrollTo({ left: x, top: y, behavior: "instant" });
+      previousScreen.current = session.screen;
+    }
     const elements = Array.from(
       region.querySelectorAll<HTMLElement>("[data-screen] [data-design-id]"),
     );
@@ -712,10 +836,13 @@ export function PrototypePlayer({
         ref={host}
         data-forma-hints={hint ? "" : undefined}
         onClickCapture={(e) => {
-          activationTarget.current = e.target as Element;
+          captureActivation(e.target as Element, true);
         }}
         onKeyDownCapture={(e) => {
-          activationTarget.current = e.target as Element;
+          captureActivation(
+            e.target as Element,
+            e.key === "Enter" || e.key === " ",
+          );
         }}
         onPointerMove={(e) => {
           if (e.pointerType === "touch" || e.buttons) return;
@@ -740,6 +867,8 @@ export function PrototypePlayer({
             )
           )
             return;
+          if (onNavigation && (e.target as Element).closest("[data-design-id]"))
+            onNavigation(null);
           clearTimeout(hintTimer.current);
           setHint(true);
           hintTimer.current = setTimeout(() => setHint(false), 450);

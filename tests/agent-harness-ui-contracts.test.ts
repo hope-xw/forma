@@ -780,3 +780,94 @@ test("bridge compiles against the current canvas, applies before acknowledging, 
   assert.equal(session.lastNodeDigest?.["measured-section"].name, "目录区块");
   assert.equal(live.nodes.filter((n) => n.id === board.id).length, 1);
 });
+
+test("scope retry, canvas submission and revoked service cannot inherit an armed panel search", async (t) => {
+  const ui = await mountSession(t);
+  const fileKey = crypto.randomUUID();
+  const doc = createStarter();
+  const props = {
+    fileKey,
+    document: doc,
+    activeProject: null,
+    projectEpisodes: [],
+    selection: null,
+    selectionCount: 0,
+  };
+  let serviceEnabled = true;
+  const requests: { prompt: string; webSearchEnabled: boolean }[] = [];
+  t.mock.method(globalThis, "fetch", async (url: string, init: RequestInit) => {
+    if (url === "/api/agent/search-providers")
+      return Response.json({
+        enabled: serviceEnabled,
+        activeProvider: "brave",
+        providers: { brave: { configured: true } },
+      });
+    assert.equal(url, "/api/agent/chat");
+    const { prompt, webSearchEnabled } = JSON.parse(String(init.body));
+    requests.push({ prompt, webSearchEnabled });
+    return Response.json({ error: "模拟网络错误" }, { status: 503 });
+  });
+  await ui.render(props);
+  const arm = async () => {
+    await act(async () => {
+      await ui.view().composer.toggleWebSearch();
+    });
+    assert.equal(ui.view().composer.webSearchEnabled, true);
+  };
+  await arm();
+  await act(async () => {
+    ui.view()
+      .conversation.messageProps({
+        id: "failed",
+        role: "assistant",
+        text: "请重试",
+        scopeProposal: {
+          summary: "茶单",
+          screens: [
+            {
+              name: "茶单",
+              role: "primary",
+              refId: "menu",
+              width: 390,
+              height: 844,
+              summary: "菜单",
+            },
+          ],
+          reusedAssets: [],
+          customModules: [],
+        },
+        sourcePrompt: "原始需求",
+        scopeRetryInput: { prompt: "重试任务", mentions: [] },
+      })
+      .onScopeConfirm();
+  });
+  assert.equal(ui.view().composer.webSearchEnabled, false);
+  await arm();
+  await ui.render({
+    ...props,
+    externalChatRequest: {
+      id: 1,
+      pageId: doc.activePage,
+      scopeProjectId: resolveProjectMemoryScope({ fileKey }).scopeProjectId,
+      prompt: "画布任务",
+      mentions: [],
+    },
+  });
+  assert.equal(ui.view().composer.webSearchEnabled, false);
+  await arm();
+  serviceEnabled = false;
+  await act(async () => {
+    ui.view().composer.setPrompt("服务已停止");
+  });
+  await act(async () => {
+    ui.view().composer.submit();
+  });
+  assert.equal(ui.view().composer.webSearchEnabled, false);
+  assert.deepEqual(
+    requests,
+    ["重试任务", "画布任务", "服务已停止"].map((prompt) => ({
+      prompt,
+      webSearchEnabled: false,
+    })),
+  );
+});

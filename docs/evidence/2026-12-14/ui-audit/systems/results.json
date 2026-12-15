@@ -1,0 +1,179 @@
+{
+  "status": "completed",
+  "browser": "158.0.8127.108",
+  "viewport": {
+    "width": 1460,
+    "height": 960
+  },
+  "alias": {
+    "cycle": "变量别名循环\n×",
+    "detached": "#DD7700"
+  },
+  "scopes": {
+    "restricted": [
+      1,
+      0
+    ],
+    "unrestricted": [
+      1,
+      0
+    ]
+  },
+  "syntax": {
+    "Web": "var(--ui-brand)",
+    "React": "tokens.brand",
+    "iOS": "Color.brand",
+    "Android": "R.color.brand"
+  },
+  "foundations": {
+    "primitives": [
+      "Base"
+    ],
+    "semantic": [
+      "Light",
+      "Dark"
+    ],
+    "layout": [
+      "Comfortable",
+      "Compact"
+    ]
+  },
+  "strokes": {
+    "hidden": [
+      "0px",
+      "0px",
+      "rgb(255, 255, 255)"
+    ],
+    "strokes": [
+      [
+        "4px",
+        "7px",
+        "rgb(51, 102, 238)"
+      ],
+      [
+        "4px",
+        "7px",
+        "rgb(51, 102, 238)"
+      ]
+    ]
+  },
+  "strokeReadback": {
+    "order": [
+      "上",
+      "右",
+      "下",
+      "左"
+    ],
+    "readback": [
+      7,
+      0,
+      0,
+      0
+    ],
+    "drawn": [
+      7,
+      4,
+      4,
+      4
+    ],
+    "consistent": false,
+    "blendControl": "number",
+    "blendError": "[ { \"code\": \"invalid_value\", \"values\": [ \"pass-through\", \"normal\", \"multiply\", \"screen\", \"overlay\", \"darken\", \"lighten\", \"color-dodge\", \"color-burn\", \"hard-light\", \"soft-light\", \"difference\", \"exclusion\", \"hue\", \"saturation\", \"color\", \"luminosity\", \"plus-darker\", \"plus-lighter\" ], \"path\": [ \"operations\", 0, \"system\", \"styles\", \"e81e5d6c-1d4b-423a-9757-8f977771aded\", \"properties\", \"strokeBlendMode\" ], \"message\": \"Invalid option: expected one of \\\"pass-through\\\"|\\\"normal\\\"|\\\"multiply\\\"|\\\"screen\\\"|\\\"overlay\\\"|\\\"darken\\\"|\\\"lighten\\\"|\\\"color-dodge\\\"|\\\"color-burn\\\"|\\\"hard-light\\\"|\\\"soft-light\\\"|\\\"difference\\\"|\\\"exclusion\\\"|\\\"hue\\\"|\\\"saturation\\\"|\\\"color\\\"|\\\"luminosity\\\"|\\\"plus-darker\\\"|\\\"plus-lighter\\\"\" } ]\n×"
+  },
+  "legacy": {
+    "migrated": {
+      "base": "#556677"
+    },
+    "reopened": "rgb(85, 102, 119)"
+  },
+  "rejections": {
+    "tooLarge": "无法读取设计系统文件\n×",
+    "version": "设计系统文件格式不支持\n×",
+    "schema": "[ { \"expected\": \"record\", \"code\": \"invalid_type\", \"path\": [ \"collections\" ], \"message\": \"Invalid input: expected record, received undefined\" }, { \"expected\": \"record\", \"code\": \"invalid_type\", \"path\": [ \"variables\" ], \"message\": \"Invalid input: expected record, received undefined\" }, { \"expected\": \"record\", \"code\": \"invalid_type\", \"path\": [ \"styles\" ], \"message\": \"Invalid input: expected record, received undefined\" }, { \"expected\": \"record\", \"code\": \"invalid_type\", \"path\": [ \"activeModes\" ], \"message\": \"Invalid input: expected record, received undefined\" } ]\n×",
+    "missing": "变量别名类型不匹配\n×",
+    "type": "变量别名类型不匹配\n×"
+  },
+  "codeNames": {
+    "first": {
+      "brand": "--brand-primary",
+      "ink": "--forma-69-6e-6b",
+      "gap": "--forma-67-61-70",
+      "brandName": "--brand-primary"
+    },
+    "second": {
+      "brand": "--forma-62-72-61-6e-64",
+      "ink": "--forma-69-6e-6b",
+      "gap": "--forma-67-61-70",
+      "brandName": "--brand-primary"
+    }
+  },
+  "移动端画板": [
+    393,
+    852
+  ],
+  "桌面端画板": [
+    1440,
+    900
+  ],
+  "收起引导": [
+    0,
+    0
+  ],
+  "group": {
+    "before": [
+      [
+        676,
+        506,
+        112,
+        56
+      ],
+      [
+        690,
+        520,
+        112,
+        56
+      ]
+    ],
+    "after": [
+      [
+        676,
+        506,
+        112,
+        56
+      ],
+      [
+        690,
+        520,
+        112,
+        56
+      ]
+    ]
+  },
+  "stylePaste": {
+    "initial": [
+      20,
+      20,
+      72,
+      80,
+      "block",
+      "normal",
+      "0px"
+    ],
+    "changed": [
+      20,
+      20,
+      72,
+      80,
+      "block",
+      "normal",
+      "0px"
+    ],
+    "color": "rgb(37, 67, 233)"
+  },
+  "findings": {
+    "sideWidthMismatch": true,
+    "numericBlendControl": true,
+    "rawValidationError": true,
+    "oversizedReasonMissing": true
+  }
+}

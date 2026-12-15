@@ -1,0 +1,66 @@
+Test Case '-[Pilot.Pilot testAura]' started.
+PILOT open http://127.0.0.1:45873/?run=BED95E74-0AF2-41D4-9002-1AA9004ECC96#screen=mkt-mobile
+PILOT screen (0.0, 0.0, 402.0, 874.0) web (0.0, 0.0, 402.0, 874.0)
+PILOT shot missing-aura-start
+PILOT missing 移动主按钮 Attributes: Application, 0x101e21d90, pid: 93540, label: 'Safari'
+Test Case '-[Pilot.Pilot testAura]' failed (7.514 seconds).
+Test Case '-[Pilot.Pilot testDark]' started.
+PILOT open http://127.0.0.1:45872/?run=1B70275B-D12E-4FC0-B1F2-5AF75CCFC0AA#screen=Orders
+Test Case '-[Pilot.Pilot testForm]' started.
+PILOT open http://127.0.0.1:45874/?run=E0A868F8-069C-4796-ABAB-633809A76BEA
+PILOT screen (0.0, 0.0, 402.0, 874.0) web (0.0, 0.0, 402.0, 874.0)
+PILOT check 联系邮箱 at (12.0, 174.0, 378.0, 40.0)
+PILOT shot form-start
+PILOT tap 联系邮箱 (12.0, 174.0, 378.0, 40.0)
+PILOT shot form-focused
+PILOT keyboard shown true
+PILOT shot form-typed
+PILOT keyboard hidden true
+PILOT shot form-dismissed
+PILOT tap 提交表单 (0.0, 230.0, 402.0, 40.0)
+PILOT check 已收到反馈 at (0.0, 462.0, 80.0, 23.0)
+PILOT shot form-sent
+Test Case '-[Pilot.Pilot testForm]' passed (9.291 seconds).
+Test Case '-[Pilot.Pilot testLight]' started.
+PILOT open http://127.0.0.1:45871/?run=08951386-29DF-400A-A0F4-16274E22720C#screen=Orders
+PILOT screen (0.0, 0.0, 402.0, 874.0) web (0.0, 0.0, 402.0, 874.0)
+PILOT check 已付款 at (303.0, 242.0, 42.0, 18.0)
+PILOT shot light-start
+PILOT tap Open (16.0, 328.0, 140.0, 44.0)
+PILOT check 订单 A-1024 详情 at (16.0, 79.0, 126.0, 20.0)
+PILOT shot light-detail
+PILOT tap Back (16.0, 178.0, 140.0, 44.0)
+PILOT check 已付款 at (303.0, 242.0, 42.0, 18.0)
+PILOT shot light-back
+PILOT open http://127.0.0.1:45871/?direct=1&run=EFA7EE53-1FC0-49D9-8F74-6355F891C5E7#screen=Detail
+PILOT screen (0.0, 0.0, 402.0, 874.0) web (0.0, 0.0, 402.0, 874.0)
+PILOT check 订单 A-1024 详情 at (16.0, 79.0, 126.0, 20.0)
+PILOT shot light-direct
+PILOT tap Home (16.0, 122.0, 140.0, 44.0)
+PILOT check 已付款 at (303.0, 242.0, 42.0, 18.0)
+PILOT shot light-home
+Test Case '-[Pilot.Pilot testLight]' passed (7.697 seconds).
+Test Case '-[Pilot.Pilot testOriginal]' started.
+PILOT open http://127.0.0.1:45875/?run=86581736-2614-4761-9B43-2C409924F9F7#screen=mkt-mobile
+PILOT screen (0.0, 0.0, 402.0, 874.0) web (0.0, 0.0, 402.0, 874.0)
+PILOT check 移动主按钮 at (21.0, 369.0, 348.0, 48.0)
+PILOT shot aura-original-start
+PILOT tap 移动主按钮 (21.0, 269.0, 348.0, 48.0)
+PILOT check 工作区切换器 at (15.0, 83.0, 218.0, 44.0)
+PILOT shot aura-original-workspace
+PILOT tap 工作区切换器 (15.0, 83.0, 218.0, 44.0)
+PILOT check 查看移动版原型 at (743.0, 479.0, 164.0, 48.0)
+PILOT shot aura-original-desktop
+Test Case '-[Pilot.Pilot testOriginal]' passed (7.626 seconds).
+Test Case '-[Pilot.Pilot testRightEdge]' started.
+PILOT open http://127.0.0.1:45874/?run=894EB767-559C-4541-B270-D145861005A2
+PILOT screen (0.0, 0.0, 402.0, 874.0) web (0.0, 0.0, 402.0, 874.0)
+PILOT check 联系邮箱 at (12.0, 174.0, 378.0, 40.0)
+PILOT shot form-right-start
+PILOT right-side keyboard shown true
+PILOT shot form-right-tap
+Test Case '-[Pilot.Pilot testRightEdge]' passed (7.524 seconds).
+	 Executed 4 tests, with 0 failures (0 unexpected) in 32.138 (32.140) seconds
+	 Executed 4 tests, with 0 failures (0 unexpected) in 32.138 (32.140) seconds
+	 Executed 4 tests, with 0 failures (0 unexpected) in 32.138 (32.141) seconds
+** TEST FAILED **

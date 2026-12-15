@@ -1,0 +1,270 @@
+{
+  "decision": {
+    "currentVersion": "0.29.0",
+    "nextVersion": "0.29.1",
+    "recommendedBump": "patch",
+    "shippedInitiatives": [],
+    "bump": "patch",
+    "packageDesktop": false,
+    "publishInReleaseNotes": false,
+    "subsystems": [
+      "docs",
+      "runtime",
+      "scripts"
+    ],
+    "coreSubsystems": [
+      "runtime"
+    ],
+    "runtimeFileCount": 2,
+    "score": 4,
+    "reasons": [
+      "影响分 4（2 个运行时文件 + 2 × 1 个核心子系统）",
+      "产品修复、体验改进或局部运行时变更，符合修订版条件。"
+    ],
+    "warnings": []
+  },
+  "releaseEntry": {
+    "version": "0.29.1",
+    "date": "2026-12-14",
+    "summary": "长页面跳转后能回到原来的阅读位置，随容器变宽的输入框也能点按右侧输入。"
+  },
+  "filesUpdated": [
+    "package.json",
+    "docs/CHANGELOG.md",
+    "src/editor/release-notes.ts",
+    "package-lock.json"
+  ],
+  "artifacts": [],
+  "gatesExecuted": [
+    "tsx --test tests/release-notes.test.ts",
+    "npm run format:check",
+    "npm test",
+    "npm run build",
+    "npm run desktop:service",
+    "npm run desktop:agent"
+  ],
+  "unit": {
+    "tests": 1924,
+    "pass": 1922,
+    "fail": 0,
+    "skipped": 2
+  },
+  "skips": [
+    "﹣ installed Codex emits native answer deltas and uses the scoped Forma server (0.575125ms) # SKIP",
+    "﹣ IndexedDB transactions coordinate independent connections, ignore corrupt records and persist after reopen (0.036584ms) # SKIP"
+  ],
+  "browserChecks": {
+    "Chrome": {
+      "editor": [
+        {
+          "check": "designer-delivery",
+          "result": {
+            "samples": [
+              [
+                375,
+                104,
+                112
+              ],
+              [
+                390,
+                104,
+                112
+              ],
+              [
+                768,
+                108,
+                120
+              ],
+              [
+                1024,
+                108,
+                120
+              ],
+              [
+                1440,
+                108,
+                120
+              ]
+            ],
+            "verified": "designer edit, undo, reopen, update, conflict and preview"
+          }
+        },
+        {
+          "check": "prototype-input",
+          "result": {
+            "touch": true,
+            "mouseHover": true,
+            "nestedKeyboard": true,
+            "restored": "件数 增加"
+          }
+        },
+        {
+          "check": "prototype",
+          "result": {
+            "conditional": [
+              "Sheet",
+              "Detail"
+            ],
+            "keyboard": "Enter/Escape",
+            "back": "Home",
+            "flowSwitch": true
+          }
+        },
+        {
+          "check": "cross-page",
+          "result": {
+            "navigate": "Web → Mobile",
+            "overlay": "Mobile → Overlays",
+            "back": "Web"
+          }
+        },
+        {
+          "check": "responsive-player",
+          "result": {
+            "fluidWidths": [
+              375,
+              390,
+              768,
+              1024,
+              1440
+            ],
+            "anchored": true,
+            "fixedTarget": 300
+          }
+        },
+        {
+          "check": "aura",
+          "result": {
+            "theme": "Cloud Light",
+            "mobileFlow": true,
+            "navigation": "marketing → workspace → overlay → workspace → marketing"
+          }
+        }
+      ],
+      "projects": [
+        "designer-delivery · install, build and browser passed",
+        "prototype-input · install, build and browser passed",
+        "prototype · install, build and browser passed",
+        "cross · install, build and browser passed",
+        "responsive-player · install, build and browser passed",
+        "aura · install, build and browser passed"
+      ]
+    },
+    "WebKit": {
+      "editor": [
+        {
+          "check": "prototype-input",
+          "result": {
+            "touch": true,
+            "mouseHover": true,
+            "nestedKeyboard": true,
+            "restored": "件数 增加"
+          }
+        },
+        {
+          "check": "designer-delivery",
+          "result": {
+            "samples": [
+              [
+                375,
+                104,
+                112
+              ],
+              [
+                390,
+                104,
+                112
+              ],
+              [
+                768,
+                108,
+                120
+              ],
+              [
+                1024,
+                108,
+                120
+              ],
+              [
+                1440,
+                108,
+                120
+              ]
+            ],
+            "verified": "designer edit, undo, reopen, update, conflict and preview"
+          }
+        },
+        {
+          "check": "cross-page",
+          "result": {
+            "navigate": "Web → Mobile",
+            "overlay": "Mobile → Overlays",
+            "back": "Web"
+          }
+        },
+        {
+          "check": "responsive-player",
+          "result": {
+            "fluidWidths": [
+              375,
+              390,
+              768,
+              1024,
+              1440
+            ],
+            "anchored": true,
+            "fixedTarget": 300
+          }
+        },
+        {
+          "check": "prototype",
+          "result": {
+            "conditional": [
+              "Sheet",
+              "Detail"
+            ],
+            "keyboard": "Enter/Escape",
+            "back": "Home",
+            "flowSwitch": true
+          }
+        },
+        {
+          "check": "aura",
+          "result": {
+            "theme": "Cloud Light",
+            "mobileFlow": true,
+            "navigation": "marketing → workspace → overlay → workspace → marketing"
+          }
+        }
+      ],
+      "projects": [
+        "prototype-input · install, build and browser passed",
+        "designer-delivery · install, build and browser passed",
+        "cross · install, build and browser passed",
+        "responsive-player · install, build and browser passed",
+        "prototype · install, build and browser passed",
+        "aura · install, build and browser passed"
+      ]
+    }
+  },
+  "postReleaseAssessment": {
+    "currentVersion": "0.29.1",
+    "nextVersion": "0.29.1",
+    "recommendedBump": "none",
+    "shippedInitiatives": [],
+    "bump": "none",
+    "packageDesktop": false,
+    "publishInReleaseNotes": false,
+    "subsystems": [
+      "docs"
+    ],
+    "coreSubsystems": [],
+    "runtimeFileCount": 0,
+    "score": 0,
+    "reasons": [
+      "影响分 0（0 个运行时文件 + 2 × 0 个核心子系统）",
+      "仅涉及文档、测试、脚本或内部整理，保持当前版本。"
+    ],
+    "warnings": []
+  }
+}

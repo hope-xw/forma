@@ -1,5 +1,5 @@
 import type { PersistedAgentSession } from "../agent/harness/types";
-import { query, transactionDone } from "./storage-parts";
+import { query, transactionDone } from "./indexed-db";
 
 const perFileLimit = 20;
 const sessions = new Map<string, PersistedAgentSession>();

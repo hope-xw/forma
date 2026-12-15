@@ -1,0 +1,21 @@
+{
+  "browser": "158.0.8127.108",
+  "viewport": {
+    "width": 1460,
+    "height": 960
+  },
+  "entry": "http://127.0.0.1:5202/?editor=1",
+  "ids": "04.01-R04",
+  "notes": [
+    {
+      "label": "style",
+      "value": "Brand card"
+    }
+  ],
+  "errors": [],
+  "check": {
+    "state": "通过",
+    "result": "空选区打开 Tone 变量详情和 Brand card 样式详情，关闭后选择矩形，右栏显示 B 及对象属性，管理样式入口退出。",
+    "proof": "scripts/check-follow-canvas.mjs 04.01-R04，04.01-R04.json"
+  }
+}

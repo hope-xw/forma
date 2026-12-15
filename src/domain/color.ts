@@ -8,6 +8,28 @@ export function hexToRgb(hex: string) {
     number,
   ];
 }
+
+/** sRGB and Display P3 share this transfer curve for encoded 8-bit channels. */
+export function linearizeSrgbByte(byte: number): number {
+  const v = byte / 255;
+  return v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4;
+}
+
+export function relativeLuminance(r: number, g: number, b: number): number {
+  return (
+    0.2126 * linearizeSrgbByte(r) +
+    0.7152 * linearizeSrgbByte(g) +
+    0.0722 * linearizeSrgbByte(b)
+  );
+}
+
+/** Full precision for threshold checks. Inputs are opaque sRGB hex colors. */
+export function srgbContrastRatio(fgHex: string, bgHex: string): number {
+  const fg = relativeLuminance(...hexToRgb(fgHex));
+  const bg = relativeLuminance(...hexToRgb(bgHex));
+  return (Math.max(fg, bg) + 0.05) / (Math.min(fg, bg) + 0.05);
+}
+
 export function rgbToHex(r: number, g: number, b: number) {
   return (
     "#" +

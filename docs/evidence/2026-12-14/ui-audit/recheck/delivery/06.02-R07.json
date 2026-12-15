@@ -1,0 +1,22 @@
+{
+  "browser": "158.0.8127.108",
+  "log": [
+    [
+      [
+        "目标已删除"
+      ]
+    ],
+    [
+      {
+        "state": "通过",
+        "proof": "scripts/check-follow-delivery.mjs 06.02-R07",
+        "result": "删除目标 Detail 后回选来源，目标显示「目标已删除」，换成 Sheet 后预览点击到达 Sheet。"
+      }
+    ]
+  ],
+  "result": {
+    "state": "通过",
+    "proof": "scripts/check-follow-delivery.mjs 06.02-R07",
+    "result": "删除目标 Detail 后回选来源，目标显示「目标已删除」，换成 Sheet 后预览点击到达 Sheet。"
+  }
+}

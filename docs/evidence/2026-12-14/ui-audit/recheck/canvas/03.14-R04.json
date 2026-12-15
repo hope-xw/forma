@@ -1,0 +1,53 @@
+{
+  "browser": "158.0.8127.108",
+  "viewport": {
+    "width": 1460,
+    "height": 960
+  },
+  "entry": "http://127.0.0.1:5202/?editor=1",
+  "ids": "03.14-R04",
+  "notes": [
+    {
+      "label": "Enter",
+      "value": "B"
+    },
+    {
+      "label": "Shift+Enter",
+      "value": "A"
+    },
+    {
+      "label": "Enter",
+      "value": "B"
+    },
+    {
+      "label": "Escape",
+      "value": "A"
+    },
+    {
+      "label": "Enter",
+      "value": "B"
+    },
+    {
+      "label": "Tab",
+      "value": "C"
+    },
+    {
+      "label": "Shift+Tab",
+      "value": "B"
+    },
+    {
+      "label": "ArrowRight",
+      "value": "B"
+    },
+    {
+      "label": "Shift+ArrowDown",
+      "value": "B"
+    }
+  ],
+  "errors": [],
+  "check": {
+    "state": "通过",
+    "result": "Enter 两次进入 B，⇧Enter 和 Esc 均返回 A。Tab 来回切换兄弟，→ 加 1，⇧↓ 加 10。",
+    "proof": "scripts/check-follow-canvas.mjs 03.14-R04，03.14-R04.json"
+  }
+}

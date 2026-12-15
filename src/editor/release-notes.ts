@@ -454,6 +454,24 @@ export const releaseUpdates: ReleaseUpdate[] = [
       "修复几何插画导出变成色块、底部按钮上移、预览跳动和部分 Figma 开关动效、变量丢失。",
     ],
   },
+  {
+    version: "0.29.1",
+    date: "2026-12-14",
+    summary:
+      "长页面跳转后能回到原来的阅读位置，随容器变宽的输入框也能点按右侧输入。",
+  },
+  {
+    version: "0.30.0",
+    date: "2026-12-15",
+    title: "改版对照",
+    summary:
+      "在原型预览中保护一条点击流程。改稿后，找出第一次跳错的地方，只恢复跳转，保留新文案。",
+    highlights: [
+      "同页普通点按支持重新走查。导出附带检查文件的 React 工程，可在本机运行并导入本次回执。",
+      "删除文件可从最近删除恢复。导入默认另开，替换前保留原稿，切换文件遇到保存冲突时可先另存。",
+      "助手的联网参考只对本次发送有效，跨页返回后继续保护手改文字。",
+    ],
+  },
 ];
 
 export function publishedReleaseNotes(updates: readonly ReleaseUpdate[]) {

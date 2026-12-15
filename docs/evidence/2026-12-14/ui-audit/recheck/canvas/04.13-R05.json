@@ -1,0 +1,58 @@
+{
+  "browser": "158.0.8127.108",
+  "viewport": {
+    "width": 1460,
+    "height": 960
+  },
+  "entry": "http://127.0.0.1:5202/?editor=1",
+  "ids": "04.13-R05",
+  "notes": [
+    {
+      "label": "自动宽度",
+      "value": [
+        "561.031px",
+        "22.3906px"
+      ]
+    },
+    {
+      "label": "自动高度",
+      "value": [
+        "561.031px",
+        "22.3906px"
+      ]
+    },
+    {
+      "label": "固定尺寸",
+      "value": [
+        "561.031px",
+        "22.3906px"
+      ]
+    },
+    {
+      "label": "design",
+      "value": [
+        [
+          115,
+          95,
+          134
+        ]
+      ]
+    },
+    {
+      "label": "preview",
+      "value": [
+        [
+          115,
+          95,
+          134
+        ]
+      ]
+    }
+  ],
+  "errors": [],
+  "check": {
+    "state": "通过",
+    "result": "切自动宽度、自动高度、固定尺寸后设 2 行，画布及预览同宽同高、实际文长超出两行，重新打开文本内容 80 余字符完整。",
+    "proof": "scripts/check-follow-canvas.mjs 04.13-R05，04.13-R05.json"
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "browser": "158.0.8127.108",
+  "log": [
+    [
+      "forma-react-file.zip",
+      40943,
+      "49cd0270a44497a51c489c78116a3e70f64b24e5f1c21aa23b389f5c8cbec9e1"
+    ],
+    [
+      "React 工程回写\n1 项改动\n写入设计稿\nsrc/Page1.tsx · Label · text → 可识别新值\n未映射的代码\nsrc/main.tsx · 自定义入口或业务逻辑\n关闭\n仅应用已识别改动"
+    ],
+    [
+      "Journey.forma",
+      1362,
+      "91d1b00b728af5374abd59f17a46da99f03287eb79498ac9add6cf730733eeee"
+    ],
+    [
+      "Error: 设计稿在读取工程期间发生变化，请重新选择工程"
+    ],
+    [
+      "Alt.forma",
+      1262,
+      "9d243eb88a6ce3b3cb5779e0a9dd005e1f1b11345423ba619cfb354b1d7437c7"
+    ],
+    [
+      "different document ignored"
+    ],
+    [
+      "tab roundtrip ignored"
+    ],
+    [
+      "React 工程回写\n1 项改动\n写入设计稿\nsrc/Page1.tsx · Label · text → 可识别新值\n未映射的代码\nsrc/main.tsx · 自定义入口或业务逻辑\n关闭\n仅应用已识别改动"
+    ],
+    [
+      {
+        "state": "通过",
+        "proof": "scripts/check-follow-delivery.mjs 07.05-R05",
+        "result": "审阅单列 main.tsx 未映射代码，显式仅应用后保存核对只写目标文本。选包期间更改修订提示重新选择；换稿或标签往返后旧包不能应用，重新选包才可审阅。"
+      }
+    ]
+  ],
+  "result": {
+    "state": "通过",
+    "proof": "scripts/check-follow-delivery.mjs 07.05-R05",
+    "result": "审阅单列 main.tsx 未映射代码，显式仅应用后保存核对只写目标文本。选包期间更改修订提示重新选择；换稿或标签往返后旧包不能应用，重新选包才可审阅。"
+  }
+}

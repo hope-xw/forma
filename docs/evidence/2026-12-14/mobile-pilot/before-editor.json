@@ -1,0 +1,32 @@
+{
+  "before": {
+    "screen": "mkt-mobile",
+    "x": 0,
+    "y": 120,
+    "focus": "DIV"
+  },
+  "workspace": {
+    "screen": "ws-desktop",
+    "x": 0,
+    "y": 120,
+    "focus": "ws-desktop"
+  },
+  "back": {
+    "screen": "mkt-mobile",
+    "x": 0,
+    "y": 0,
+    "focus": "mkt-mob-cta"
+  },
+  "continued": {
+    "screen": "mkt-mobile",
+    "x": 0,
+    "y": 0,
+    "focus": "mkt-mob-cta"
+  },
+  "restart": {
+    "screen": "mkt-mobile",
+    "x": 0,
+    "y": 0,
+    "focus": "BUTTON"
+  }
+}

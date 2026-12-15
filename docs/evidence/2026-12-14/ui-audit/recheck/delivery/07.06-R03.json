@@ -1,0 +1,40 @@
+{
+  "browser": "158.0.8127.108",
+  "log": [
+    [
+      "forma-react-project.zip",
+      32777,
+      "c92b66186b7979951a60d72aa46a40d5ea277f63f4512584186b95d271f92d88"
+    ],
+    [
+      "离线安装并构建",
+      13
+    ],
+    [
+      "one",
+      200,
+      "工具一",
+      "新版标识",
+      "one/root/Switch:0=true"
+    ],
+    [
+      "two",
+      250,
+      "工具二",
+      "新版标识",
+      "two/root/Switch:0=true"
+    ],
+    [
+      {
+        "state": "通过",
+        "proof": "scripts/check-follow-delivery.mjs 07.06-R03",
+        "result": "从嵌套实例稿导出组件。独立业务页挂载 one、two 两份 Toolbar，S/Light 与 L/Dark 宽 200 / 250，标题和嵌套 Badge 分别替换。点击开关分别回调 one 与 two 的子层 ID，状态独立。"
+      }
+    ]
+  ],
+  "result": {
+    "state": "通过",
+    "proof": "scripts/check-follow-delivery.mjs 07.06-R03",
+    "result": "从嵌套实例稿导出组件。独立业务页挂载 one、two 两份 Toolbar，S/Light 与 L/Dark 宽 200 / 250，标题和嵌套 Badge 分别替换。点击开关分别回调 one 与 two 的子层 ID，状态独立。"
+  }
+}

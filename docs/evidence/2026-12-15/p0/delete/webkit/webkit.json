@@ -1,0 +1,66 @@
+{
+  "id": "01.02-R05",
+  "issue": "UI-01",
+  "version": "0.29.1",
+  "engine": "webkit",
+  "browser": "27.2",
+  "platform": "darwin arm64",
+  "viewport": {
+    "width": 1280,
+    "height": 760
+  },
+  "screens": [
+    "01-confirm.png",
+    "02-no-space.png",
+    "03-removed.png",
+    "04-after-reload.png",
+    "05-restored.png",
+    "06-stale.png",
+    "07-purge.png",
+    "08-empty.png"
+  ],
+  "results": {
+    "before": {
+      "name": "移动组件库校对 副本",
+      "id": "a6fed315-39a5-40ec-8c5c-37e069e0e21c",
+      "revision": 0,
+      "pages": 4,
+      "activeNodes": 452,
+      "nodeHash": "b312bbd0c524982cae4121f1d03159dcdcb1d943b1400416594f89bd0285235b",
+      "libraryHash": "064aaf9c6498b8936d64096b92c82943a29c9e432e77d4d9d2c67411f715fa46",
+      "designHash": "eb2ae923a09e5de4d48fc75e204377180f80e7f5e17c637365a9e0039a38968d",
+      "assetHashes": [],
+      "previewHash": "dadb4170b3f0ed094f9076136ad5505df1d719bc5f9a1bc8df28cdb52a46eb6d",
+      "documentHash": "170dfcc20c15b1114041aca89297774f210e043de14e9fddec6c2410a02f603f",
+      "cover": [
+        1210,
+        834
+      ]
+    },
+    "prompt": {
+      "message": "删除「移动组件库校对 副本」？\n\n产品设计 · 可在本机「最近删除」中恢复。不会删除磁盘上的原文件。\n\n取消\n移至最近删除",
+      "focus": "取消"
+    },
+    "cancelAndEscapeUnchanged": true,
+    "quotaAbortPreservedSource": true,
+    "purgePrompt": {
+      "message": "永久删除「移动组件库校对 副本」？\n\n产品设计 · 将清除本机恢复副本和其中的资源。此操作无法撤销。\n\n取消\n永久删除",
+      "focus": "取消"
+    },
+    "restoreMessage": "已将「移动组件库校对 副本」恢复到「产品设计」。",
+    "restored": {
+      "newKey": true,
+      "project": "产品设计",
+      "cover": [
+        1210,
+        834
+      ],
+      "allHashesMatch": true
+    },
+    "conflict": "该设计文件已在其他窗口更新或替换，请刷新文件列表后重试",
+    "staleWriterRejected": true,
+    "manualPurgeSurvivedReload": true
+  },
+  "errors": [],
+  "passed": true
+}

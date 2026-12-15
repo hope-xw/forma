@@ -1,0 +1,49 @@
+{
+  "browser": "158.0.8127.108",
+  "viewport": {
+    "width": 1460,
+    "height": 960
+  },
+  "entry": "http://127.0.0.1:5202/?editor=1",
+  "ids": "04.22-R02",
+  "notes": [
+    {
+      "label": "未绑定颜色",
+      "value": {
+        "count": 2,
+        "target": "Rectangle 1",
+        "selected": "B"
+      }
+    },
+    {
+      "label": "未绑定字体",
+      "value": {
+        "count": 1,
+        "target": "T",
+        "selected": "T"
+      }
+    },
+    {
+      "label": "对比度告警",
+      "value": {
+        "count": 1,
+        "target": "T",
+        "selected": "T"
+      }
+    },
+    {
+      "label": "图层命名",
+      "value": {
+        "count": 2,
+        "target": "Rectangle 1",
+        "selected": "B"
+      }
+    }
+  ],
+  "errors": [],
+  "check": {
+    "state": "通过",
+    "result": "空选区时当前选区禁用，按颜色、字体、对比度、通用命名筛出 2/1/1/2 项，逐类点选均定位目标。",
+    "proof": "scripts/check-follow-canvas.mjs 04.22-R02，04.22-R02.json"
+  }
+}

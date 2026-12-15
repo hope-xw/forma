@@ -1,0 +1,93 @@
+{
+  "browser": "159.0.8154.59",
+  "base": "http://127.0.0.1:39772/",
+  "assets": {
+    "worker-DVAkobl-.js": "018a4285275c631f38eb8be54e10c342f237d269ff5c283e4d6e54ebf84b17e0",
+    "library-extract-worker-BVQsaGF9.js": "9fc31493864c46523c99b7f807d04e05b6becdad3c2700338ec7fd020c964718"
+  },
+  "samples": [
+    {
+      "name": "shared-paint.fig",
+      "size": 458,
+      "sha256": "5ef901a1829f3013cfb218ec7a376ae4e6dc463314bd4b2586622089b3df8eab",
+      "workers": [
+        "worker-DVAkobl-.js",
+        "library-extract-worker-BVQsaGF9.js",
+        "library-extract-worker-BVQsaGF9.js"
+      ],
+      "reopened": {
+        "name": "shared-paint.fig",
+        "sha256": "5ef901a1829f3013cfb218ec7a376ae4e6dc463314bd4b2586622089b3df8eab",
+        "sourceNodes": 6,
+        "issues": 0,
+        "layers": 2,
+        "components": 0
+      },
+      "notice": "此文件不包含可提取的组件或符号定义",
+      "replay": {
+        "error": "此文件不包含可提取的组件或符号定义"
+      },
+      "digestObservations": [
+        {
+          "algorithm": "SHA-256",
+          "length": 458,
+          "hash": "5ef901a1829f3013cfb218ec7a376ae4e6dc463314bd4b2586622089b3df8eab"
+        },
+        {
+          "algorithm": "SHA-256",
+          "length": 458,
+          "hash": "5ef901a1829f3013cfb218ec7a376ae4e6dc463314bd4b2586622089b3df8eab"
+        }
+      ]
+    },
+    {
+      "name": "single-symbol.fig",
+      "size": 460,
+      "sha256": "a6c2a7b8d19fffddd8274b5fd94a9402718473cdb5a17266874e80524d5c8533",
+      "workers": [
+        "worker-DVAkobl-.js",
+        "library-extract-worker-BVQsaGF9.js",
+        "library-extract-worker-BVQsaGF9.js"
+      ],
+      "reopened": {
+        "name": "single-symbol.fig",
+        "sha256": "a6c2a7b8d19fffddd8274b5fd94a9402718473cdb5a17266874e80524d5c8533",
+        "sourceNodes": 6,
+        "issues": 0,
+        "layers": 2,
+        "components": 1
+      },
+      "notice": "已提取并保存「single-symbol 组件库」 · 1 组件 · 1 变体",
+      "savedLibraries": [
+        {
+          "name": "single-symbol 组件库",
+          "sourceKind": "figma",
+          "components": [
+            {
+              "name": "蓝底白卡",
+              "variants": 1
+            }
+          ]
+        }
+      ],
+      "replay": {
+        "components": 1,
+        "variants": 1
+      },
+      "digestObservations": [
+        {
+          "algorithm": "SHA-256",
+          "length": 460,
+          "hash": "a6c2a7b8d19fffddd8274b5fd94a9402718473cdb5a17266874e80524d5c8533"
+        },
+        {
+          "algorithm": "SHA-256",
+          "length": 460,
+          "hash": "a6c2a7b8d19fffddd8274b5fd94a9402718473cdb5a17266874e80524d5c8533"
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "ok": true
+}

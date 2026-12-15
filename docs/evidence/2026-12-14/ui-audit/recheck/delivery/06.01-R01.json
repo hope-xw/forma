@@ -1,0 +1,23 @@
+{
+  "browser": "158.0.8127.108",
+  "log": [
+    [
+      [
+        "结算",
+        "More"
+      ]
+    ],
+    [
+      {
+        "state": "通过",
+        "proof": "scripts/check-follow-delivery.mjs 06.01-R01",
+        "result": "Home 按 Enter 改名为「结算」，Esc 放弃「已弃用」。预览可切到 More，再选「结算」回 Home。"
+      }
+    ]
+  ],
+  "result": {
+    "state": "通过",
+    "proof": "scripts/check-follow-delivery.mjs 06.01-R01",
+    "result": "Home 按 Enter 改名为「结算」，Esc 放弃「已弃用」。预览可切到 More，再选「结算」回 Home。"
+  }
+}

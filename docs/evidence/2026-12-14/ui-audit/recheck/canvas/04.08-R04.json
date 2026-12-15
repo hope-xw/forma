@@ -1,0 +1,29 @@
+{
+  "browser": "158.0.8127.108",
+  "viewport": {
+    "width": 1460,
+    "height": 960
+  },
+  "entry": "http://127.0.0.1:5202/?editor=1",
+  "ids": "04.08-R04",
+  "notes": [
+    {
+      "label": "before",
+      "value": [
+        {
+          "id": "af978411-aa88-47a7-a27d-04baa9997808",
+          "color": "#000000",
+          "opacity": 0.16,
+          "visible": true,
+          "blendMode": "multiply"
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "check": {
+    "state": "通过",
+    "result": "将首个叠加填充改为正片叠底，删除后 .forma 无该层，撤销恢复相同 ID 和混合模式，16 层后禁加。",
+    "proof": "scripts/check-follow-canvas.mjs 04.08-R04，04.08-R04.json"
+  }
+}

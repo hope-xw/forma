@@ -1,0 +1,52 @@
+{
+  "browser": "158.0.8127.108",
+  "viewport": {
+    "width": 1460,
+    "height": 960
+  },
+  "entry": "http://127.0.0.1:5202/?editor=1",
+  "ids": "04.06-R04",
+  "notes": [
+    {
+      "label": "width",
+      "value": {
+        "input": "767",
+        "css": [
+          "767px"
+        ]
+      }
+    },
+    {
+      "label": "width",
+      "value": {
+        "input": "768",
+        "css": [
+          "768px"
+        ]
+      }
+    },
+    {
+      "label": "width",
+      "value": {
+        "input": "769",
+        "css": [
+          "769px"
+        ]
+      }
+    },
+    {
+      "label": "padding@767/768/769",
+      "value": [
+        "17px",
+        "17px",
+        "0px"
+      ]
+    }
+  ],
+  "errors": [],
+  "check": {
+    "state": "通过",
+    "result": "阈值 768 下，宽度 767/768/769 分别渲染 17/17/0 px 内距。第 8 条禁加，删第 5 条可再添加。",
+    "proof": "scripts/check-follow-canvas.mjs 04.06-R04，04.06-R04.json"
+  }
+}

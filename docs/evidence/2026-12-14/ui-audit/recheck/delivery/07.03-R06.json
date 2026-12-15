@@ -1,0 +1,48 @@
+{
+  "browser": "158.0.8127.108",
+  "log": [
+    [
+      "forma-react-file.zip",
+      40943,
+      "5e646343b9686ead5701b1c874ca562c4740247ecaaafc0f2ec39be4474e534b"
+    ],
+    [
+      "检测到 1 处生成文件被本地修改（src/Page1.tsx）。请为每个冲突文件选择保留本地版本或采用设计新版："
+    ],
+    [
+      "forma-react-updated.zip",
+      40943,
+      "85fef5da2edad53ec064e9f314b7af3eca47122a8ff90e4f1accef109cee8c63"
+    ],
+    [
+      [
+        null,
+        "复制页面",
+        "重命名页面",
+        "删除此页（可撤销）"
+      ]
+    ],
+    [
+      "removed",
+      "src/Page2.tsx",
+      "preserved",
+      "src/FormaRuntime.tsx"
+    ],
+    [
+      {
+        "state": "未满足",
+        "proof": "scripts/check-follow-delivery.mjs 07.03-R06",
+        "issue": "更新工程未区分文件缺失与本地修改",
+        "image": "07.03-R06.png",
+        "result": "丢失 Page1.tsx 后可选设计新版恢复，删除设计页后 Page2.tsx 随更新移除，仅本地改动的 FormaRuntime.tsx 保留。但丢失文件被提示为「被本地修改」，无缺失或恢复说明。"
+      }
+    ]
+  ],
+  "result": {
+    "state": "未满足",
+    "proof": "scripts/check-follow-delivery.mjs 07.03-R06",
+    "issue": "更新工程未区分文件缺失与本地修改",
+    "image": "07.03-R06.png",
+    "result": "丢失 Page1.tsx 后可选设计新版恢复，删除设计页后 Page2.tsx 随更新移除，仅本地改动的 FormaRuntime.tsx 保留。但丢失文件被提示为「被本地修改」，无缺失或恢复说明。"
+  }
+}

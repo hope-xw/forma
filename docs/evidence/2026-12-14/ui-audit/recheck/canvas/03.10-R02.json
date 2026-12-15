@@ -1,0 +1,32 @@
+{
+  "browser": "158.0.8127.108",
+  "viewport": {
+    "width": 1460,
+    "height": 960
+  },
+  "entry": "http://127.0.0.1:5202/?editor=1",
+  "ids": "03.10-R02",
+  "notes": [
+    {
+      "label": "paths",
+      "value": [
+        "Icons/Play-v2.svg",
+        "Shots/Card-v2.svg",
+        "Ignore/Off-v2.svg"
+      ]
+    },
+    {
+      "label": "zip",
+      "value": [
+        "Icons/Play-v2.svg",
+        "Shots/Card-v2.svg"
+      ]
+    }
+  ],
+  "errors": [],
+  "check": {
+    "state": "通过",
+    "result": "勾选图层和切片，取消 Ignore/Off，ZIP 只有 Icons/Play-v2.svg 与 Shots/Card-v2.svg，文件均非空。",
+    "proof": "scripts/check-follow-canvas.mjs 03.10-R02，03.10-R02.json"
+  }
+}

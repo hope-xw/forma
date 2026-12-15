@@ -1,0 +1,334 @@
+{
+  "web": [
+    "22 23 TAB-1",
+    "23 24 TAB-1",
+    "24 24 TAB-2",
+    "25 24 TAB-3",
+    "close 25 23",
+    "close 24 22",
+    "close 23 21",
+    "close 22 20",
+    "close 21 19",
+    "close 20 18",
+    "close 19 17",
+    "close 18 16",
+    "close 17 15",
+    "close 16 14",
+    "close 15 13",
+    "close 14 12",
+    "reopen 14 13 TAB-14",
+    "reopen 15 14 TAB-15",
+    "reopen 16 15 TAB-16",
+    "reopen 17 16 TAB-17",
+    "reopen 18 17 TAB-18",
+    "reopen 19 18 TAB-19",
+    "reopen 20 19 TAB-20",
+    "reopen 21 20 TAB-21",
+    "reopen 22 21 TAB-22",
+    "reopen 23 22 TAB-23",
+    "reopen 24 22 TAB-23"
+  ],
+  "simulation": {
+    "before": {
+      "tabs": [
+        {
+          "id": "home",
+          "kind": "home",
+          "title": "工作台"
+        },
+        {
+          "fileKey": "file0",
+          "id": "file:file0",
+          "kind": "file",
+          "title": "未命名设计文件",
+          "busyReason": "mcp"
+        },
+        {
+          "fileKey": "file1",
+          "id": "file:file1",
+          "kind": "file",
+          "title": "未命名设计文件",
+          "dirty": true
+        },
+        {
+          "fileKey": "file2",
+          "id": "file:file2",
+          "kind": "file",
+          "title": "未命名设计文件"
+        },
+        {
+          "fileKey": "file3",
+          "id": "file:file3",
+          "kind": "file",
+          "title": "未命名设计文件"
+        },
+        {
+          "fileKey": "file4",
+          "id": "file:file4",
+          "kind": "file",
+          "title": "未命名设计文件"
+        },
+        {
+          "fileKey": "file5",
+          "id": "file:file5",
+          "kind": "file",
+          "title": "未命名设计文件"
+        },
+        {
+          "fileKey": "file6",
+          "id": "file:file6",
+          "kind": "file",
+          "title": "未命名设计文件"
+        },
+        {
+          "fileKey": "file7",
+          "id": "file:file7",
+          "kind": "file",
+          "title": "未命名设计文件"
+        },
+        {
+          "fileKey": "file8",
+          "id": "file:file8",
+          "kind": "file",
+          "title": "未命名设计文件"
+        },
+        {
+          "fileKey": "file9",
+          "id": "file:file9",
+          "kind": "file",
+          "title": "未命名设计文件"
+        },
+        {
+          "fileKey": "file10",
+          "id": "file:file10",
+          "kind": "file",
+          "title": "未命名设计文件"
+        },
+        {
+          "fileKey": "file11",
+          "id": "file:file11",
+          "kind": "file",
+          "title": "未命名设计文件"
+        },
+        {
+          "fileKey": "file12",
+          "id": "file:file12",
+          "kind": "file",
+          "title": "未命名设计文件"
+        },
+        {
+          "fileKey": "file13",
+          "id": "file:file13",
+          "kind": "file",
+          "title": "未命名设计文件"
+        },
+        {
+          "fileKey": "file14",
+          "id": "file:file14",
+          "kind": "file",
+          "title": "未命名设计文件"
+        },
+        {
+          "fileKey": "file15",
+          "id": "file:file15",
+          "kind": "file",
+          "title": "未命名设计文件"
+        },
+        {
+          "fileKey": "file16",
+          "id": "file:file16",
+          "kind": "file",
+          "title": "未命名设计文件"
+        },
+        {
+          "fileKey": "file17",
+          "id": "file:file17",
+          "kind": "file",
+          "title": "未命名设计文件"
+        },
+        {
+          "fileKey": "file18",
+          "id": "file:file18",
+          "kind": "file",
+          "title": "未命名设计文件"
+        },
+        {
+          "fileKey": "file19",
+          "id": "file:file19",
+          "kind": "file",
+          "title": "未命名设计文件"
+        },
+        {
+          "fileKey": "file20",
+          "id": "file:file20",
+          "kind": "file",
+          "title": "未命名设计文件"
+        },
+        {
+          "fileKey": "file21",
+          "id": "file:file21",
+          "kind": "file",
+          "title": "未命名设计文件"
+        },
+        {
+          "fileKey": "file22",
+          "id": "file:file22",
+          "kind": "file",
+          "title": "未命名设计文件"
+        }
+      ],
+      "activeTabId": "file:file2",
+      "closedStack": []
+    },
+    "after": {
+      "tabs": [
+        {
+          "id": "home",
+          "kind": "home",
+          "title": "工作台"
+        },
+        {
+          "fileKey": "file0",
+          "id": "file:file0",
+          "kind": "file",
+          "title": "未命名设计文件",
+          "busyReason": "mcp"
+        },
+        {
+          "fileKey": "file2",
+          "id": "file:file2",
+          "kind": "file",
+          "title": "未命名设计文件"
+        },
+        {
+          "fileKey": "file3",
+          "id": "file:file3",
+          "kind": "file",
+          "title": "未命名设计文件"
+        },
+        {
+          "fileKey": "file4",
+          "id": "file:file4",
+          "kind": "file",
+          "title": "未命名设计文件"
+        },
+        {
+          "fileKey": "file5",
+          "id": "file:file5",
+          "kind": "file",
+          "title": "未命名设计文件"
+        },
+        {
+          "fileKey": "file6",
+          "id": "file:file6",
+          "kind": "file",
+          "title": "未命名设计文件"
+        },
+        {
+          "fileKey": "file7",
+          "id": "file:file7",
+          "kind": "file",
+          "title": "未命名设计文件"
+        },
+        {
+          "fileKey": "file8",
+          "id": "file:file8",
+          "kind": "file",
+          "title": "未命名设计文件"
+        },
+        {
+          "fileKey": "file9",
+          "id": "file:file9",
+          "kind": "file",
+          "title": "未命名设计文件"
+        },
+        {
+          "fileKey": "file10",
+          "id": "file:file10",
+          "kind": "file",
+          "title": "未命名设计文件"
+        },
+        {
+          "fileKey": "file11",
+          "id": "file:file11",
+          "kind": "file",
+          "title": "未命名设计文件"
+        },
+        {
+          "fileKey": "file12",
+          "id": "file:file12",
+          "kind": "file",
+          "title": "未命名设计文件"
+        },
+        {
+          "fileKey": "file13",
+          "id": "file:file13",
+          "kind": "file",
+          "title": "未命名设计文件"
+        },
+        {
+          "fileKey": "file14",
+          "id": "file:file14",
+          "kind": "file",
+          "title": "未命名设计文件"
+        },
+        {
+          "fileKey": "file15",
+          "id": "file:file15",
+          "kind": "file",
+          "title": "未命名设计文件"
+        },
+        {
+          "fileKey": "file16",
+          "id": "file:file16",
+          "kind": "file",
+          "title": "未命名设计文件"
+        },
+        {
+          "fileKey": "file17",
+          "id": "file:file17",
+          "kind": "file",
+          "title": "未命名设计文件"
+        },
+        {
+          "fileKey": "file18",
+          "id": "file:file18",
+          "kind": "file",
+          "title": "未命名设计文件"
+        },
+        {
+          "fileKey": "file19",
+          "id": "file:file19",
+          "kind": "file",
+          "title": "未命名设计文件"
+        },
+        {
+          "fileKey": "file20",
+          "id": "file:file20",
+          "kind": "file",
+          "title": "未命名设计文件"
+        },
+        {
+          "fileKey": "file21",
+          "id": "file:file21",
+          "kind": "file",
+          "title": "未命名设计文件"
+        },
+        {
+          "fileKey": "file22",
+          "id": "file:file22",
+          "kind": "file",
+          "title": "未命名设计文件"
+        },
+        {
+          "fileKey": "new",
+          "id": "file:new",
+          "kind": "file",
+          "title": "未命名设计文件"
+        }
+      ],
+      "closedStack": [],
+      "activeTabId": "file:new"
+    }
+  }
+}

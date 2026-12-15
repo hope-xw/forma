@@ -1,0 +1,59 @@
+{
+  "browser": "158.0.8127.108",
+  "viewport": {
+    "width": 1460,
+    "height": 960
+  },
+  "entry": "http://127.0.0.1:5202/?editor=1",
+  "ids": "03.16-R03",
+  "notes": [
+    {
+      "label": "100A",
+      "value": [
+        30,
+        40,
+        136,
+        250
+      ]
+    },
+    {
+      "label": "100C",
+      "value": [
+        55
+      ]
+    },
+    {
+      "label": "100D",
+      "value": [
+        47
+      ]
+    },
+    {
+      "label": "200A",
+      "value": [
+        30,
+        40,
+        136,
+        250
+      ]
+    },
+    {
+      "label": "200C",
+      "value": [
+        55
+      ]
+    },
+    {
+      "label": "200D",
+      "value": [
+        47
+      ]
+    }
+  ],
+  "errors": [],
+  "check": {
+    "state": "通过",
+    "result": "100% 和 200% 下父级四边均读到 30、40、250、136；横向净距 55、纵向 47。",
+    "proof": "scripts/check-follow-canvas.mjs 03.16-R03，03.16-R03.json"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "branch": "history",
+  "observations": {
+    "card": [],
+    "editing": [
+      "SPAN",
+      true
+    ],
+    "manual": [
+      "手改购买按钮"
+    ],
+    "undoControl": [],
+    "finished": true
+  }
+}

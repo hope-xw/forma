@@ -483,6 +483,11 @@ export function ChatMessageItem({
               ? msg.providerName
               : "Forma AI"}
         </span>
+        {msg.role === "user" && msg.webSearchRequested !== undefined && (
+          <small data-tip="本轮发送时的联网参考选项" data-tip-side="top">
+            {msg.webSearchRequested ? "已请求联网" : "未请求联网"}
+          </small>
+        )}
         {msg.modelRequests !== undefined && (
           <small
             data-tip="主模型生成请求，含并行起稿与自动续做"

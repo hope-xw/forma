@@ -1,0 +1,323 @@
+{
+  "browser": "158.0.8127.108",
+  "dialogs": [],
+  "errors": [],
+  "steps": [
+    {
+      "image": "01-home.png",
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "image": "02-mobile.png",
+      "width": 1280,
+      "height": 720,
+      "file": "评审原稿 A",
+      "tabs": [
+        "",
+        "未命名设计文件",
+        "评审原稿 A"
+      ],
+      "boards": 1,
+      "undo": true
+    },
+    {
+      "image": "03-delete-ready.png",
+      "width": 1280,
+      "height": 720,
+      "target": {
+        "x": 597.328125,
+        "y": 277.59375,
+        "width": 24,
+        "height": 24,
+        "hit": true
+      }
+    },
+    {
+      "image": "04-deleted.png",
+      "width": 1280,
+      "height": 720,
+      "remainingCopy": 0,
+      "confirm": 0,
+      "dialogs": []
+    },
+    {
+      "image": "05-before-import.png",
+      "width": 1280,
+      "height": 720,
+      "file": "续作稿 B",
+      "tabs": [
+        "",
+        "未命名设计文件",
+        "续作稿 B"
+      ],
+      "boards": 2,
+      "undo": true,
+      "rects": [
+        {
+          "x": 528.5281982421875,
+          "y": 168,
+          "width": 226.943603515625,
+          "height": 491.99993896484375
+        },
+        {
+          "x": 529.68310546875,
+          "y": 170.3098602294922,
+          "width": 225.21124267578125,
+          "height": 487.38018798828125
+        }
+      ]
+    },
+    {
+      "image": "06-in-place.png",
+      "width": 1280,
+      "height": 720,
+      "file": "评审原稿 A",
+      "tabs": [
+        "",
+        "未命名设计文件",
+        "评审原稿 A"
+      ],
+      "boards": 1,
+      "undo": true,
+      "sameKey": true,
+      "dialogs": []
+    },
+    {
+      "image": "07-open.png",
+      "width": 1280,
+      "height": 720,
+      "file": "评审原稿 A",
+      "tabs": [
+        "",
+        "未命名设计文件",
+        "续作稿 B",
+        "评审原稿 A"
+      ],
+      "boards": 1,
+      "undo": false,
+      "sameKey": false
+    },
+    {
+      "image": "08-find-export.png",
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "image": "09-first-comment.png",
+      "width": 1280,
+      "height": 720,
+      "first": "#1\n待处理\n设\n设计师\n刚刚\n\n请查看此处设计细节",
+      "input": "输入回复… (Enter 发送)",
+      "focus": false
+    },
+    {
+      "image": "10-search.png",
+      "width": 1280,
+      "height": 720,
+      "card": "#1\n设计师\n刚刚\n\n请查看此处设计细节\n\n1 条回复",
+      "before": {
+        "x": 954.78125,
+        "y": 228.03125,
+        "width": 26,
+        "height": 26
+      },
+      "canvas": {
+        "x": 296,
+        "y": 108,
+        "width": 692,
+        "height": 612
+      }
+    },
+    {
+      "image": "11-locate.png",
+      "width": 1280,
+      "height": 720,
+      "after": {
+        "x": 954.78125,
+        "y": 228.03125,
+        "width": 26,
+        "height": 26
+      },
+      "reply": {
+        "x": 998.78125,
+        "y": 409.53125,
+        "width": 244,
+        "height": 28,
+        "hit": false
+      }
+    },
+    {
+      "image": "12-edge.png",
+      "width": 1080,
+      "height": 540,
+      "canvas": {
+        "x": 224,
+        "y": 108,
+        "width": 584,
+        "height": 432
+      },
+      "popover": {
+        "x": 785.921875,
+        "y": 430.84375,
+        "width": 296,
+        "height": 143.25
+      },
+      "input": {
+        "x": 796.921875,
+        "y": 537.09375,
+        "width": 244,
+        "height": 28,
+        "hit": false
+      },
+      "close": {
+        "x": 1046.921875,
+        "y": 439.84375,
+        "width": 24,
+        "height": 24,
+        "hit": false
+      },
+      "send": {
+        "x": 1046.921875,
+        "y": 539.09375,
+        "width": 24,
+        "height": 24,
+        "hit": false
+      }
+    },
+    {
+      "image": "13-reopen.png",
+      "width": 1080,
+      "height": 540,
+      "cards": [
+        "#1设计师刚刚请查看此处设计细节1 条回复",
+        "#2设计师刚刚请查看此处设计细节点击定位并回复"
+      ]
+    },
+    {
+      "image": "14-aura.png",
+      "width": 1200,
+      "height": 600,
+      "panels": "设计\n原型\nAI\n位置\nX\nY\n°\n布局\nW\nH\nMixed\nFixed · 固定\nHug · 适应内容\nFill · 填满容器\nMixed\nFixed · 固定\nHug · 适应内容\nFill · 填满容器\n裁剪内容\n跟随视口宽度\n图层间距\n左边距\n上边距\n右边距\n下边距\n尺寸范围\n容器断点\n外观\nMixed\n穿透\n正常\n正片叠底\n滤色\n叠加\n变暗\n变亮\n颜色减淡\n颜色加深\n强光\n柔光\n差值\n排除\n色相\n饱和度\n颜色\n明度\nplus-darker\nplus-lighter\n%\n圆角平滑\n0%\n填充\nMixed\n纯色\n线性渐变\n径向渐变\n角度渐变\n菱形渐变\n%\nCard\n描边\n%\nSubtle\nMixed\n实线\n虚线\n点线\n双线\n效果\n投影\n0, 24, 64\n模糊\n布局参考网格\n变量模式\nTheme\n继承\nObsidian Dark\nCloud Light\n选区纯色\n导出\n0.5x\n1x\n1.5x\n2x\n3x\n4x\nPNG\nJPG\nWebP\nSVG\n导出 新建部署任务 · 浮层\n更多属性"
+    },
+    {
+      "image": "15-variables.png",
+      "width": 1200,
+      "height": 600
+    },
+    {
+      "image": "16-preview.png",
+      "width": 1200,
+      "height": 600,
+      "value": "aura-release-v2",
+      "color": "rgb(30, 41, 59)",
+      "background": "color(srgb 0.101961 0.12549 0.2)",
+      "font": "16px",
+      "contrast": 1.1056760951993523
+    },
+    {
+      "image": "17-dev-empty.png",
+      "width": 1200,
+      "height": 600,
+      "welcome": 1,
+      "canPress": true,
+      "addEnabled": true
+    },
+    {
+      "image": "18-dev-after.png",
+      "width": 1200,
+      "height": 600,
+      "welcome": 0,
+      "layers": 0,
+      "devVisible": true
+    },
+    {
+      "image": "19-ai.png",
+      "width": 1080,
+      "height": 540,
+      "focused": true
+    },
+    {
+      "image": "20-ai-draft.png",
+      "width": 1080,
+      "height": 540,
+      "retained": "设计一个活动报名页"
+    },
+    {
+      "image": "21-menu-recent.png",
+      "width": 1280,
+      "height": 720,
+      "order": [
+        "无标题设计草稿12/14",
+        "无标题设计草稿12/14",
+        "Aura Studio · SaaS 产品与营销界面草稿12/14",
+        "评审原稿 A草稿12/14",
+        "续作稿 B当前草稿12/14",
+        "未命名设计文件草稿12/14",
+        "在工作台查看全部…"
+      ]
+    },
+    {
+      "image": "22-home-recent.png",
+      "width": 1280,
+      "height": 720,
+      "order": [
+        "续作稿 B",
+        "无标题设计",
+        "无标题设计",
+        "Aura Studio · SaaS 产品与营销界面",
+        "评审原稿 A",
+        "未命名设计文件"
+      ]
+    },
+    {
+      "image": "23-tooltip.png",
+      "width": 1280,
+      "height": 720,
+      "enabled": true,
+      "label": "组件内部图层需先分离实例",
+      "tips": [
+        "组件内部图层需先分离实例"
+      ]
+    },
+    {
+      "image": "24-lint.png",
+      "width": 1200,
+      "height": 600,
+      "issues": "设计规范校验\n0\n全部自动修复\n当前页面\n当前选区\n1\n全部\n未绑定颜色\n未绑定字体\n对比度告警\n图层命名\n未发现设计规范问题\n\n颜色绑定、文字样式、WCAG 对比度与图层命名均符合规范",
+      "selected": "设计\n原型\nAI\n位置\nX\nY\n°\n布局\nW\nH\nMixed\nFixed · 固定\nHug · 适应内容\nFill · 填满容器\nMixed\nFixe"
+    }
+  ],
+  "copyAfterReload": 0,
+  "undoImport": {
+    "file": "续作稿 B",
+    "tabs": [
+      "",
+      "未命名设计文件",
+      "续作稿 B"
+    ],
+    "boards": 2,
+    "undo": true
+  },
+  "searches": {
+    "复制样式": [
+      "复制样式⌥ ⌘ C"
+    ],
+    "画布评论": [
+      "画布评论工具C"
+    ],
+    "导出": [
+      "插入导出切片S"
+    ],
+    "导出 React 项目": [],
+    "预览": [],
+    "变量与样式": [],
+    "组件库": [],
+    "设计规范校验": [],
+    "快捷键": [],
+    "文件颜色配置": [],
+    "切换开发模式": [],
+    "原型": []
+  },
+  "afterEscape": 0
+}

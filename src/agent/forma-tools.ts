@@ -5,7 +5,7 @@ import {
   HtmlComponentSlotError,
   validateArtboardRelations,
   resolveHtmlComponentSlot,
-  sanitizeDesignHtml,
+  sanitizeDesignTemplate,
   type HtmlArtboardSpec,
   type HtmlDesignDraft,
 } from "./html-to-forma";
@@ -1248,11 +1248,7 @@ function elementImageUsage(el: Element) {
     el.hasAttribute("data-stock-query") ||
     el.hasAttribute("data-image-prompt") ||
     el.hasAttribute("data-forma-asset-id");
-  const placement =
-    hasSource ||
-    tag === "img" ||
-    stock ||
-    el.hasAttribute("data-forma-asset-id");
+  const placement = hasSource || tag === "img" || stock;
   // A source, stock query and asset marker on one styled element share a
   // position. The localizer can still visit both the CSS and source URLs.
   return {
@@ -1313,7 +1309,7 @@ function prepareHtmlDraft(
   let fragment: Element;
   const elements = () => Array.from(fragment.getElementsByTagName("*"));
   // Node has no inert HTMLTemplateElement. Back just the synchronous template
-  // operations used by sanitizeDesignHtml with the bundled, non-executing DOM.
+  // operations used by sanitizeDesignTemplate with the bundled, non-executing DOM.
   const template = {
     set innerHTML(value: string) {
       fragment = serverDomParser.parseFromString(
@@ -1412,29 +1408,23 @@ function prepareHtmlDraft(
       );
     },
   };
-  const original = Object.getOwnPropertyDescriptor(globalThis, "document");
-  Object.defineProperty(globalThis, "document", {
-    configurable: true,
-    value: { createElement: () => template },
-  });
-  try {
-    const clean = sanitizeDesignHtml(board.html, protect(board.css ?? ""));
-    const css = restore(clean.css);
-    const cssReferences = cssImageCount(css);
-    return {
-      ...board,
-      html: clean.html,
-      css,
-      imageCount: imageCount + cssReferences,
-      mediaReferences: mediaReferences + cssReferences,
-      iconsHydrated,
-      componentSlotsResolved,
-      diagnostics,
-    };
-  } finally {
-    if (original) Object.defineProperty(globalThis, "document", original);
-    else Reflect.deleteProperty(globalThis, "document");
-  }
+  const clean = sanitizeDesignTemplate(
+    template,
+    board.html,
+    protect(board.css ?? ""),
+  );
+  const css = restore(clean.css);
+  const cssReferences = cssImageCount(css);
+  return {
+    ...board,
+    html: clean.html,
+    css,
+    imageCount: imageCount + cssReferences,
+    mediaReferences: mediaReferences + cssReferences,
+    iconsHydrated,
+    componentSlotsResolved,
+    diagnostics,
+  };
 }
 
 const episodeToolBudget = 16_000;

@@ -13,14 +13,7 @@ import {
 } from "../infrastructure/storage";
 import { preferredProfile } from "./ColorProfileDialog";
 
-export function ownLibrary(
-  libraries: DesignDocument["libraries"],
-  id?: string | null,
-) {
-  return id && libraries && Object.hasOwn(libraries, id)
-    ? libraries[id]
-    : undefined;
-}
+export { findInstalledLibrary as ownLibrary } from "../domain/library-lookup";
 
 export async function createBrowserFile(
   doc: DesignDocument,

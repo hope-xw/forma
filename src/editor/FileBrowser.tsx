@@ -45,7 +45,7 @@ import {
   readLocalDocument,
   readLocalPreview,
   cachedRecentFiles,
-  deleteLocalFile,
+  recycleLocalFile,
   fileUrl,
   recentFiles,
   renameLocalFile,
@@ -56,6 +56,7 @@ import { cloneDocument, type DesignDocument } from "../domain/document";
 import { createStarter } from "../domain/seed";
 import { preferredProfile } from "./ColorProfileDialog";
 import { useModalDialog } from "./useModalDialog";
+import { DeleteConfirmation, FileTrash } from "./FileTrash";
 import { isDesktopRuntime, storageUnavailableCopy } from "./ux-copy";
 import {
   createBrowserFile,
@@ -251,6 +252,7 @@ export function LibraryOptions({
 }
 
 function ProjectSidebar({
+  openTrash,
   projects,
   filter,
   selectFilter,
@@ -262,6 +264,7 @@ function ProjectSidebar({
   run,
   notify,
 }: {
+  openTrash(): void;
   projects: ProjectSpace[];
   filter: string;
   selectFilter(filter: string): void;
@@ -394,6 +397,9 @@ function ProjectSidebar({
     <nav ref={sidebar} className="project-sidebar" aria-label="项目空间">
       {filterButton("all", "全部文件", total)}
       {filterButton("drafts", "未归类草稿", fileCounts.get("drafts") ?? 0)}
+      <button className="project-nav-item" type="button" onClick={openTrash}>
+        <span className="project-name">最近删除</span>
+      </button>
       <div className="project-sidebar-heading">项目空间</div>
       {projects.map((project) => (
         <div className="project-item" key={project.id}>
@@ -498,6 +504,11 @@ export function FileBrowser({
     [error, setError] = useState("");
 
   const [projects, setProjects] = useState<ProjectSpace[]>([]);
+  const [removal, setRemoval] = useState<{
+    file: FileSummary;
+    project?: ProjectSpace;
+  }>();
+  const [trash, setTrash] = useState(false);
   const [assignments, setAssignments] = useState<Record<string, string>>({});
   const [episodeCounts, setEpisodeCounts] = useState<Record<string, number>>(
     {},
@@ -685,24 +696,24 @@ export function FileBrowser({
     );
   }
 
-  const removeFile = async (target: FileSummary) => {
-    try {
-      await deleteLocalFile(
-        target.key,
-        target.lifetimeToken
-          ? { expectedLifetimeToken: target.lifetimeToken }
-          : undefined,
-      );
-      if (target.key === currentKey) {
-        const remaining = files.find((f) => f.key !== target.key);
-        if (remaining) location.replace(editorFileUrl(fileUrl(remaining.key)));
-        else await newBlankFile();
-        return;
-      }
-    } catch (err) {
-      reportError(err);
+  const removeFile = async () => {
+    if (!removal) return;
+    const target = removal.file;
+    await recycleLocalFile({
+      file: target,
+      projectId: removal.project?.id ?? null,
+      active: target.key === currentKey ? current : undefined,
+    });
+    if (target.key === currentKey) {
+      const remaining = files.find((f) => f.key !== target.key);
+      if (remaining) location.replace(editorFileUrl(fileUrl(remaining.key)));
+      else await newBlankFile().catch(() => location.replace("./"));
+      return;
     }
+    setNotice("已移至最近删除，可从左侧恢复。");
+    setError("");
     await refreshCatalog.current?.();
+    searchRef.current?.focus();
   };
 
   const commitRename = async (target: FileSummary, nextName: string) => {
@@ -817,9 +828,14 @@ export function FileBrowser({
         type="button"
         className="icon-btn icon-btn-sm"
         aria-label={`删除 ${f.name}`}
-        data-tip="删除文件"
+        data-tip="移至最近删除"
         data-tip-side="top"
-        onClick={() => void removeFile(f)}
+        onClick={() =>
+          setRemoval({
+            file: f,
+            project: projects.find((p) => p.id === assignedProjectId(f.key)),
+          })
+        }
       >
         <Trash2 size={12} />
       </button>
@@ -884,6 +900,7 @@ export function FileBrowser({
         </div>
         <div className="file-browser-shell">
           <ProjectSidebar
+            openTrash={() => setTrash(true)}
             projects={projects}
             filter={activeFilter}
             selectFilter={setFilter}
@@ -1084,6 +1101,21 @@ export function FileBrowser({
             )}
           </div>
         </div>
+        {removal && (
+          <DeleteConfirmation
+            name={removal.file.name}
+            project={removal.project?.name}
+            active={removal.file.key === currentKey}
+            close={() => setRemoval(undefined)}
+            confirm={removeFile}
+          />
+        )}
+        {trash && (
+          <FileTrash
+            close={() => setTrash(false)}
+            refresh={() => void refreshCatalog.current?.()}
+          />
+        )}
         {notice && (
           <p className="file-browser-notice" role="status">
             {notice}

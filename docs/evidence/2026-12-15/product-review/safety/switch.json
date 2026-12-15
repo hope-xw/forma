@@ -1,0 +1,112 @@
+{
+  "name": "switch",
+  "browser": "159.0.8154.59",
+  "environment": "isolated Web, 1360x800",
+  "dialogs": [],
+  "pageErrors": [],
+  "observations": {
+    "initial": {
+      "name": "同步原稿",
+      "revision": 2,
+      "nodes": 1,
+      "frames": [
+        [
+          "iPhone 16",
+          393,
+          852
+        ]
+      ],
+      "nodeHash": "0a66bf46390cced379282bab9bbca4d6086d859bf5c656fb95d846298c801d31"
+    },
+    "peer": {
+      "name": "另窗新版本",
+      "revision": 3,
+      "nodes": 1,
+      "frames": [
+        [
+          "iPhone 16",
+          393,
+          852
+        ]
+      ],
+      "nodeHash": "0a66bf46390cced379282bab9bbca4d6086d859bf5c656fb95d846298c801d31"
+    },
+    "failure": {
+      "count": 2,
+      "unsaved": "未保存",
+      "warning": [
+        "此文件已在另一个标签页更新。请先下载当前设计，再重新打开文件。"
+      ]
+    },
+    "rescueDownload": {
+      "name": "同步原稿",
+      "revision": 3,
+      "nodes": 2,
+      "frames": [
+        [
+          "iPhone 16",
+          393,
+          852
+        ],
+        [
+          "画板",
+          390,
+          844
+        ]
+      ],
+      "nodeHash": "5c2a28ec606fa2e5620c06f67b11d4bd746c5cfd197540d19328cc545f0d576b"
+    },
+    "switched": {
+      "count": 3,
+      "unsaved": "未保存",
+      "warning": []
+    },
+    "returned": {
+      "name": "另窗新版本",
+      "revision": 3,
+      "nodes": 1,
+      "frames": [
+        [
+          "iPhone 16",
+          393,
+          852
+        ]
+      ],
+      "nodeHash": "0a66bf46390cced379282bab9bbca4d6086d859bf5c656fb95d846298c801d31"
+    },
+    "stored": {
+      "current": {
+        "name": "另窗新版本",
+        "revision": 3,
+        "nodes": 1,
+        "frames": [
+          [
+            "iPhone 16",
+            393,
+            852
+          ]
+        ],
+        "nodeHash": "0a66bf46390cced379282bab9bbca4d6086d859bf5c656fb95d846298c801d31"
+      },
+      "previous": {
+        "name": "同步原稿",
+        "revision": 2,
+        "nodes": 1,
+        "frames": [
+          [
+            "iPhone 16",
+            393,
+            852
+          ]
+        ],
+        "nodeHash": "0a66bf46390cced379282bab9bbca4d6086d859bf5c656fb95d846298c801d31"
+      }
+    }
+  },
+  "screenshots": [
+    "01-conflict.png",
+    "02-after-switch.png",
+    "03-returned.png"
+  ],
+  "completed": true
+}

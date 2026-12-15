@@ -2310,7 +2310,7 @@ export function DesignNodeContent({
             position: "absolute",
             left: field?.style.left ?? 12,
             top: field?.style.top ?? 0,
-            width: field?.style.width ?? width - 24,
+            width: field?.style.width ?? "calc(100% - 24px)",
             height: field?.style.height ?? height,
             padding: 0,
             border: 0,
@@ -2318,6 +2318,7 @@ export function DesignNodeContent({
             color: node.style.color,
             fontFamily:
               field?.style.fontFamily ?? node.style.fontFamily ?? "inherit",
+            fontSize: field?.style.fontSize ?? "inherit",
             outlineOffset: 3,
           }}
         />

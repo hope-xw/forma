@@ -1,0 +1,6 @@
+2026-12-14 16:22:04.303 Df launchd_sim[93221:22cbb05] [pid/93540/com.apple.WebKit.WebContent.A02853D3-08C1-4B18-BAB8-D69CB017F03A [96285]:] exited due to SIGBUS | sent by exc handler[96285], ran for 102ms
+2026-12-14 16:22:04.303 Df launchd_sim[93221:22cbb05] [pid/93540/com.apple.WebKit.WebContent.A02853D3-08C1-4B18-BAB8-D69CB017F03A [96285]:] service has crashed into the shared cache area
+2026-12-14 16:22:04.452 Df launchd_sim[93221:22cbb05] [pid/93540/com.apple.WebKit.WebContent.E6C2072C-8064-469C-8C63-FA9197F685C5 [96286]:] exited due to SIGBUS | sent by exc handler[96286], ran for 101ms
+2026-12-14 16:22:04.452 Df launchd_sim[93221:22cbb05] [pid/93540/com.apple.WebKit.WebContent.E6C2072C-8064-469C-8C63-FA9197F685C5 [96286]:] service has crashed into the shared cache area
+2026-12-14 16:22:04.603 Df launchd_sim[93221:22cbb05] [pid/93540/com.apple.WebKit.WebContent.03EDD23F-0D50-4E93-8B89-FC9E5F2F5734 [96287]:] exited due to SIGBUS | sent by exc handler[96287], ran for 99ms
+2026-12-14 16:22:04.603 Df launchd_sim[93221:22cbb05] [pid/93540/com.apple.WebKit.WebContent.03EDD23F-0D50-4E93-8B89-FC9E5F2F5734 [96287]:] service has crashed into the shared cache area

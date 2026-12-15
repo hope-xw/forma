@@ -1,0 +1,19 @@
+{
+  "name": "chat",
+  "browser": "158.0.8127.108",
+  "steps": {
+    "active": 1,
+    "three": [
+      3,
+      true
+    ],
+    "remove-two": 2,
+    "remove-one": 1,
+    "remove-three": 0,
+    "text": [
+      true,
+      "当前模型未开启识图，可在模型设置中调整"
+    ]
+  },
+  "completed": true
+}

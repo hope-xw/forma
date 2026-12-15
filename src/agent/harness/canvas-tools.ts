@@ -34,7 +34,7 @@ import {
 } from "../forma-tools";
 import {
   resolveHtmlComponentSlot,
-  sanitizeDesignHtml,
+  sanitizeDesignTemplate,
   type HtmlArtboardSpec,
 } from "../html-to-forma";
 import { iconToInlineSvg, searchIcons } from "../icon-library";
@@ -290,8 +290,7 @@ export function emptyArtboards(doc: DesignDocument) {
   );
 }
 
-// The shared sanitizer needs only an inert template. Keep its server DOM adapter
-// synchronous, restoring the global descriptor before media resolution can yield.
+// The section adapter keeps the parsed fragment local to this tool call.
 function prepareSection(
   args: CompileHtmlSectionBridgePayload,
   doc: DesignDocument,
@@ -423,18 +422,12 @@ function prepareSection(
         ),
     },
   };
-  const original = Object.getOwnPropertyDescriptor(globalThis, "document");
-  Object.defineProperty(globalThis, "document", {
-    configurable: true,
-    value: { createElement: () => template },
-  });
-  try {
-    const clean = sanitizeDesignHtml(args.html, protect(args.css ?? ""));
-    return { html: clean.html, css: restore(clean.css) };
-  } finally {
-    if (original) Object.defineProperty(globalThis, "document", original);
-    else Reflect.deleteProperty(globalThis, "document");
-  }
+  const clean = sanitizeDesignTemplate(
+    template,
+    args.html,
+    protect(args.css ?? ""),
+  );
+  return { html: clean.html, css: restore(clean.css) };
 }
 
 function usedHeight(doc: DesignDocument, board: DesignNode) {

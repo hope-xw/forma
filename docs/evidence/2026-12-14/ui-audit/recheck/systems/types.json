@@ -1,0 +1,26 @@
+{
+  "name": "types",
+  "browser": "158.0.8127.108",
+  "steps": {
+    "other": 1,
+    "values": {
+      "Spec-color": {
+        "a": "#a057bb",
+        "b": "#44aacc"
+      },
+      "Spec-number": {
+        "a": 44,
+        "b": 9
+      },
+      "Spec-string": {
+        "a": "Open",
+        "b": "Close"
+      },
+      "Spec-boolean": {
+        "a": false,
+        "b": true
+      }
+    }
+  },
+  "completed": true
+}

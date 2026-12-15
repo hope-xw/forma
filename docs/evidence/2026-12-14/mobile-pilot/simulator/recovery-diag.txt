@@ -1,0 +1,10 @@
+getpwuid_r did not find a match for uid 501
+Timestamp               Ty Process[PID:TID]
+2026-12-14 16:29:44.949 E  MobileSafari[6180:22d702d] [com.apple.WebKit:Process] 0x1480c80c0 - [PID=6188] WebProcessProxy::processDidTerminateOrFailedToLaunch: reason=Crash
+2026-12-14 16:29:44.958 E  MobileSafari[6180:22d702d] [com.apple.WebKit:Process] 0x106035018 - [pageProxyID=29, webPageID=30, PID=6188] WebPageProxy::processDidTerminate: (pid 6188), reason=Crash
+2026-12-14 16:29:44.960 E  MobileSafari[6180:22d702d] [com.apple.WebKit:Loading] 0x106035018 - [pageProxyID=29, webPageID=30, PID=6188] WebPageProxy::dispatchProcessDidTerminate: reason=Crash
+2026-12-14 16:29:44.971 Df launchd_sim[5935:22d7488] [pid/6180/com.apple.WebKit.WebContent.0835E343-1A91-4A23-A148-CBEE32708E0A [6188]:] exited due to SIGBUS | sent by exc handler[6188], ran for 13528ms
+2026-12-14 16:29:44.975 Df MobileSafari[6180:22d7081] [com.apple.runningboard:process] Firing exit handlers for 6188 with context <RBSProcessExitContext| specific, status:<RBSProcessExitStatus| domain:signal(2) code:SIGBUS(10)>>
+2026-12-14 16:29:45.598 Df launchd_sim[5935:22d6fe5] [pid/6180/com.apple.WebKit.WebContent.D34FDEB5-4821-45AF-AEB6-968835BCBB27 [6302]:] exited due to SIGBUS | sent by exc handler[6302], ran for 105ms
+2026-12-14 16:29:45.599 E  MobileSafari[6180:22d702d] [com.apple.WebKit:Process] 0x1480c80c0 - [PID=0] WebProcessProxy::processDidTerminateOrFailedToLaunch: reason=Crash
+2026-12-14 16:29:45.602 Df MobileSafari[6180:22d7080] [com.apple.runningboard:process] Firing exit handlers for 6302 with context <RBSProcessExitContext| specific, status:<RBSProcessExitStatus| domain:signal(2) code:SIGBUS(10)>>

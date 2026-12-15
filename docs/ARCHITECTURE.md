@@ -1,5 +1,7 @@
 # 设计平台架构与实现约定
 
+**2026-12-15 · 依赖检查与会话隔离。** `npm run lint:arch` 检查源码分层，`node scripts/report-dependencies.mjs` 输出直接依赖与静态循环。应用会话只读取[历史记录标识](../src/agent/episode-identity.ts)，会话存储使用[独立 IndexedDB 操作](../src/infrastructure/indexed-db.ts)。服务与浏览器共用[图片头检查](../src/domain/image-bytes.ts)。服务端 HTML 清洗接收当前调用的模板，保留浏览器入口。[依赖契约与复跑](initiatives/2026-12-15-code-health/ENGINEERING.md) · [已知互引与后续](initiatives/2026-12-15-code-health/TASKS.md)
+
 **2026-12-12 · 0.29.0 同时起稿与视觉复核**　[页面调度器](../src/agent/harness/parallel-pages.ts)允许空白稿的 2 至 4 页在建立计划后各自请求模型。超出上限仍由已完成的实际画板提供参考。分支仅生成隔离草稿，分派、收稿、文档版本校验和原型连接共用主任务执行器。[本机结构化增量](../server/structured-codex.ts)只向上层交付隔离会话的文本快照与用量。画布的临时层及视角跟随不修改设计文档。[具体协议](AGENT-PROTOCOL.md)
 
 [HTML 转换](../src/agent/html-to-forma.ts)根据同轴实际间隙决定保留原生自动布局或使用测量位置。[多边形几何](../src/domain/artwork.ts)由 SVG、静态图、AI 复核和设计检查共用，交互命中规则独立。组件状态新增可选 `motion`。读入和编译均限于已映射预设，预览与独立 React 共用 [FormaRuntime](../src/runtime/FormaRuntime.tsx)。[覆盖与边界](evidence/2026-12-12/observed-workflows/SUMMARY.md)

@@ -1,0 +1,68 @@
+{
+  "browser": "158.0.8127.108",
+  "viewport": {
+    "width": 1460,
+    "height": 960
+  },
+  "entry": "http://127.0.0.1:5202/?editor=1",
+  "ids": "04.15-R04",
+  "notes": [
+    {
+      "label": "path0",
+      "value": [
+        {
+          "d": "M0 0L140 0L140 100L0 100Z",
+          "fill": true,
+          "fillColor": "#17191f",
+          "strokeColor": "#17191f",
+          "lineCap": "square",
+          "lineJoin": "round",
+          "fillOpacity": 0.64,
+          "strokeOpacity": 0.56,
+          "fillRule": "evenodd",
+          "strokeWidth": 4
+        },
+        {
+          "d": "M20 30L70 30L70 90Z",
+          "fill": true,
+          "strokeWidth": 2
+        }
+      ]
+    },
+    {
+      "label": "path1",
+      "value": [
+        {
+          "d": "M0 0L140 0L140 100L0 100Z",
+          "fill": true,
+          "fillColor": "#17191f",
+          "strokeColor": "#17191f",
+          "lineCap": "square",
+          "lineJoin": "round",
+          "fillOpacity": 0.64,
+          "strokeOpacity": 0.56,
+          "fillRule": "evenodd",
+          "strokeWidth": 4
+        },
+        {
+          "d": "M20 30L70 30L70 90Z",
+          "fill": true,
+          "fillColor": "#17191f",
+          "strokeColor": "#17191f",
+          "lineCap": "round",
+          "lineJoin": "bevel",
+          "fillOpacity": 0.65,
+          "strokeOpacity": 0.57,
+          "fillRule": "nonzero",
+          "strokeWidth": 5
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "check": {
+    "state": "通过",
+    "result": "两路径分别改奇偶/非零、64/65% 填充、56/57% 描边、4/5 px 线宽、两组端点和连接。每次下载均核对另一条路径未变。",
+    "proof": "scripts/check-follow-canvas.mjs 04.15-R04，04.15-R04.json"
+  }
+}

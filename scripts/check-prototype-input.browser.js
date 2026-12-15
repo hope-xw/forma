@@ -56,7 +56,11 @@ async (page, { touch = false } = {}) => {
           {
             type: "button",
             text: "Details",
-            interaction: rule("navigate", "Detail"),
+            interaction: {
+              actions: [
+                { kind: "navigate", target: "Detail", resetScroll: true },
+              ],
+            },
           },
         ),
         n(
@@ -75,7 +79,15 @@ async (page, { touch = false } = {}) => {
             interaction: rule("overlay", "Sheet"),
           },
         ),
-        n("Detail", null, { x: 360 }),
+        n("Detail", null, { x: 360 }, { interaction: { scroll: "vertical" } }),
+        n(
+          "Email",
+          "Detail",
+          { x: 12, y: 224, width: 220, height: 44 },
+          {
+            control: { kind: "textfield", label: "邮箱", value: "" },
+          },
+        ),
         n(
           "GoBack",
           "Detail",
@@ -132,6 +144,18 @@ async (page, { touch = false } = {}) => {
   if (touch) {
     await layer("Details").tap();
     await layer("GoBack").waitFor({ timeout: 3500 });
+    const field = page.getByRole("textbox", { name: "邮箱" });
+    await field.tap();
+    const top = () => layer("Detail").evaluate((el) => el.scrollTop);
+    const offset = await top();
+    assert.ok(offset > 0);
+    await page.keyboard.type("qa");
+    assert.equal(await field.inputValue(), "qa");
+    assert.equal(await top(), offset, "typing repeated the navigation reset");
+    await layer("GoBack").tap();
+    await layer("Details").tap();
+    await layer("GoBack").waitFor();
+    assert.equal(await top(), 0);
     await layer("GoBack").tap();
     await layer("Home").waitFor();
   }

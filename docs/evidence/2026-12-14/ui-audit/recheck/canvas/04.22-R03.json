@@ -1,0 +1,54 @@
+{
+  "browser": "158.0.8127.108",
+  "viewport": {
+    "width": 1460,
+    "height": 960
+  },
+  "entry": "http://127.0.0.1:5202/?editor=1",
+  "ids": "04.22-R03",
+  "notes": [
+    {
+      "label": "remaining",
+      "value": [
+        "Rectangle 2"
+      ]
+    },
+    {
+      "label": "bindings",
+      "value": [
+        [
+          "A",
+          null,
+          null,
+          "A"
+        ],
+        [
+          "B",
+          {
+            "fill": "tone"
+          },
+          null,
+          "Rectangle 1"
+        ],
+        [
+          "C",
+          null,
+          null,
+          "Rectangle 2"
+        ],
+        [
+          "T",
+          null,
+          null,
+          "T"
+        ]
+      ]
+    }
+  ],
+  "errors": [],
+  "check": {
+    "state": "通过",
+    "result": "仅筛未绑定颜色后全部自动修复，B 绑定到 tone，锁定 C 和未筛选的文字样式未改，低对比文字与通用命名保留。",
+    "proof": "scripts/check-follow-canvas.mjs 04.22-R03，04.22-R03.json"
+  }
+}

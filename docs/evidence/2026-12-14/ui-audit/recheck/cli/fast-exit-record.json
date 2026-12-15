@@ -1,0 +1,56 @@
+{
+  "version": "0.29.1",
+  "chromium": "158.0.8127.108",
+  "scope": "独立本机服务 + 受控二进制，Codex app-server 发送 turn/completed 后立即正常退出。第一轮脚本该分支名为 fallback，增加进程保持对照后更名 fast-exit。只记录伴随现象，不能据此断言真机根因或复现概率。",
+  "first": {
+    "disabled": false,
+    "hint": "使用本机登录的 CLI",
+    "ui": "Forma AI\nDESIGN.md 美术指导\n未设定\n我\n请用一句话评价当前设计，不修改画布\nForma AI\n层级清晰。\nkill EPERM\n生成过程\n已切换到当前账户的默认模型\n\n本机配置的模型未列在当前账户中，本轮使用 Codex 默认模型 gpt-default\n\n提醒\n均衡 · 使用本机 CLI · cli:codex\n\nkill EPERM\n\n本轮中途停止，可继续完成设计\n继续完成剩余页面\n撤回本轮 (⌘Z)\n模型服务\n本机 Codex\n本机 CLI · codex\n多 Agent\n联网参考\n自动匹配\n3方案",
+    "apiCalls": 1,
+    "commands": [
+      "--version",
+      "app-server",
+      "initialize",
+      "initialized",
+      "thread/start",
+      "model/list",
+      "turn/start gpt-default"
+    ]
+  },
+  "second": {
+    "disabled": false,
+    "hint": "使用本机登录的 CLI",
+    "ui": "Forma AI\nDESIGN.md 美术指导\n未设定\n我\n请用一句话评价当前设计，不修改画布\nForma AI\n层级清晰。\n生成过程\n已切换到当前账户的默认模型\n\n本机配置的模型未列在当前账户中，本轮使用 Codex 默认模型 gpt-default\n\n提醒\n均衡 · 使用本机 CLI · cli:codex\n模型服务\n本机 Codex\n本机 CLI · codex\n多 Agent\n联网参考\n自动匹配\n3方案",
+    "apiCalls": 1,
+    "commands": [
+      "--version",
+      "app-server",
+      "initialize",
+      "initialized",
+      "thread/start",
+      "model/list",
+      "turn/start gpt-default"
+    ],
+    "interrupted": false,
+    "eperm": false
+  },
+  "control": {
+    "disabled": false,
+    "hint": "使用本机登录的 CLI",
+    "ui": "Forma AI\nDESIGN.md 美术指导\n未设定\n我\n请用一句话评价当前设计，不修改画布\nForma AI\n层级清晰。\n生成过程\n已切换到当前账户的默认模型\n\n本机配置的模型未列在当前账户中，本轮使用 Codex 默认模型 gpt-default\n\n提醒\n均衡 · 使用本机 CLI · cli:codex\n模型服务\n本机 Codex\n本机 CLI · codex\n多 Agent\n联网参考\n自动匹配\n3方案",
+    "apiCalls": 1,
+    "commands": [
+      "--version",
+      "app-server",
+      "initialize",
+      "initialized",
+      "thread/start",
+      "model/list",
+      "turn/start gpt-default"
+    ],
+    "interrupted": false,
+    "eperm": false
+  },
+  "image": "first-fast-exit.png",
+  "related": "../agent/tea.json"
+}

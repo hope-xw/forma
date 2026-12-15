@@ -276,7 +276,8 @@ export function openTab(
       (item) =>
         item.id !== HOME_TAB_ID &&
         item.id !== state.activeTabId &&
-        !item.busyReason,
+        !item.busyReason &&
+        !item.dirty,
     );
     if (!oldest) return state;
     tabs = tabs.filter((item) => item !== oldest);
@@ -388,6 +389,8 @@ export function pruneMissingFileTabs(
     (tab) =>
       tab.kind !== "file" ||
       tab.id === state.activeTabId ||
+      tab.dirty ||
+      tab.busyReason ||
       tab.fileKey === LEGACY_DEFAULT_FILE_KEY ||
       (!!tab.fileKey && existingKeys.has(tab.fileKey)),
   );

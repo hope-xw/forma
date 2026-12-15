@@ -1,0 +1,267 @@
+{
+  "scenarios": [
+    {
+      "check": "layer-tree",
+      "result": [
+        {
+          "count": 100,
+          "importMs": 81,
+          "selectMs": 100,
+          "mountedRows": 100,
+          "treeScroll": 1890,
+          "zoomMs": 66,
+          "dragMs": 142,
+          "nativeDownloadMs": 68,
+          "reactDownloadMs": 72,
+          "heapMiB": 20
+        },
+        {
+          "count": 1000,
+          "importMs": 82,
+          "selectMs": 57,
+          "mountedRows": 38,
+          "treeScroll": 25290,
+          "zoomMs": 70,
+          "dragMs": 142,
+          "nativeDownloadMs": 48,
+          "reactDownloadMs": 74,
+          "heapMiB": 32
+        },
+        {
+          "count": 10000,
+          "importMs": 523,
+          "selectMs": 103,
+          "mountedRows": 38,
+          "treeScroll": 259290,
+          "zoomMs": 73,
+          "dragMs": 223,
+          "nativeDownloadMs": 106,
+          "reactDownloadMs": 231,
+          "heapMiB": 63
+        }
+      ]
+    },
+    {
+      "check": "complex",
+      "result": [
+        {
+          "layers": 259,
+          "boards": 4,
+          "vectors": 130,
+          "instances": 6,
+          "importMs": 210,
+          "initialDomNodes": 259,
+          "dragSamplesMs": [
+            252,
+            240,
+            247,
+            245,
+            245,
+            246
+          ],
+          "dragP50": 245,
+          "dragP95": 252,
+          "rafSamples": 85,
+          "rafMax": 17,
+          "rafOver25ms": 0,
+          "rafP50": 17,
+          "rafP95": 17,
+          "heapMiB": 58
+        },
+        {
+          "layers": 8288,
+          "boards": 128,
+          "vectors": 4160,
+          "instances": 192,
+          "importMs": 1073,
+          "initialDomNodes": 128,
+          "dragSamplesMs": [
+            251,
+            242,
+            240,
+            241,
+            239,
+            257
+          ],
+          "dragP50": 241,
+          "dragP95": 257,
+          "rafSamples": 86,
+          "rafMax": 17,
+          "rafOver25ms": 0,
+          "rafP50": 17,
+          "rafP95": 17,
+          "heapMiB": 168
+        }
+      ]
+    }
+  ],
+  "tea": {
+    "browser": "159.0.8154.59",
+    "source": {
+      "file": "teahouse.forma",
+      "sha256": "eded3f7778e1221f258a49659feca25c60d1663c8549264cd54e5e134bd7c6af",
+      "bytes": 18636
+    },
+    "errors": [],
+    "checks": [
+      {
+        "name": "protected",
+        "steps": 4,
+        "reloaded": true
+      },
+      {
+        "name": "withProtection",
+        "move": {
+          "p50": 242,
+          "p95": 244,
+          "samples": [
+            241,
+            241,
+            241,
+            242,
+            240,
+            244,
+            243,
+            240,
+            238,
+            242,
+            242,
+            235,
+            242,
+            241,
+            243,
+            241,
+            242,
+            243,
+            242,
+            244,
+            238,
+            241,
+            250,
+            241,
+            240,
+            242,
+            242,
+            241,
+            242,
+            243
+          ]
+        },
+        "release": {
+          "p50": 30,
+          "p95": 30,
+          "samples": [
+            29,
+            29,
+            30,
+            30,
+            29,
+            30,
+            30,
+            27,
+            29,
+            30,
+            30,
+            29,
+            30,
+            30,
+            30,
+            29,
+            29,
+            29,
+            30,
+            30,
+            29,
+            30,
+            29,
+            29,
+            30,
+            30,
+            30,
+            30,
+            30,
+            30
+          ]
+        },
+        "frames": 513
+      },
+      {
+        "name": "withoutProtection",
+        "move": {
+          "p50": 247,
+          "p95": 295,
+          "samples": [
+            242,
+            240,
+            243,
+            247,
+            249,
+            241,
+            243,
+            246,
+            253,
+            239,
+            251,
+            242,
+            242,
+            244,
+            287,
+            286,
+            267,
+            246,
+            251,
+            251,
+            273,
+            295,
+            276,
+            243,
+            256,
+            364,
+            274,
+            236,
+            247,
+            261
+          ]
+        },
+        "release": {
+          "p50": 30,
+          "p95": 44,
+          "samples": [
+            30,
+            30,
+            30,
+            33,
+            30,
+            30,
+            30,
+            35,
+            33,
+            30,
+            29,
+            29,
+            30,
+            31,
+            29,
+            46,
+            29,
+            31,
+            30,
+            29,
+            44,
+            31,
+            39,
+            29,
+            37,
+            31,
+            32,
+            30,
+            29,
+            43
+          ]
+        },
+        "frames": 536
+      }
+    ],
+    "passed": true
+  }
+}

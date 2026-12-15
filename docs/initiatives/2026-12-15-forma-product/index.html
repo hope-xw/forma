@@ -1,0 +1,305 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Forma · 改版对照与产品复审</title>
+    <link rel="icon" href="../../../brand/forma/web/favicon.svg" />
+    <link rel="stylesheet" href="product.css" />
+    <script defer src="data.js"></script>
+    <script defer src="product.js"></script>
+  </head>
+  <body>
+    <header>
+      <div class="wrap top">
+        <a class="brand" href="#demo"
+          ><img src="../../../brand/forma/logo.svg" alt="Forma"
+        /></a>
+        <nav aria-label="产品方案">
+          <a href="#direction">产品方向</a><a href="#demo">改版对照</a
+          ><a href="#review">验收复审</a><a href="#plan">优化排期</a
+          ><a href="../../../brand/forma/index.html">品牌设计 ↗</a>
+        </nav>
+        <span class="date">产品提案 &nbsp; / &nbsp; 2026.12.15</span>
+      </div>
+    </header>
+    <main class="wrap">
+      <section id="direction" hidden>
+        <div class="spot">
+          <div>
+            <small>FORMA &nbsp; / &nbsp; 产品方向提案</small>
+            <h1>改版，保留你的决定。</h1>
+            <p>
+              把一条正确的流程走给 Forma
+              看。以后无论自己改、交给助手，还是接回开发的工程，都能看见哪一步变了，并只改回那一步。
+            </p>
+            <a href="#demo" class="cta">试试一份四屏茶单 &nbsp; →</a>
+          </div>
+          <img alt="" src="../../../brand/forma/mark-dark.svg" />
+        </div>
+        <div class="brief">
+          <div>
+            <h2>先帮谁解决什么问题？</h2>
+            <p>
+              给反复交付 Web 和 H5
+              的设计师。需求是“按钮文案短一点”。设计师最需要知道的是，之前定下的“顾客必须先确认再下单”还算不算数？
+            </p>
+          </div>
+          <div>
+            <h2>为什么要从这里开始？</h2>
+            <p>
+              实验里，两张详情页图片逐字节相同。点击同一处，一版给你确认订单，另一版直接给取茶号。改动发生在链接里，静态稿看不出来。
+            </p>
+          </div>
+        </div>
+        <div class="sequence">
+          <div>
+            <small>01 &nbsp; 保护</small>
+            <h2>记住一次正确操作</h2>
+            <p>
+              在预览里选中“确认订单”这一步，保存下单流程。没有配置模型也能用。
+            </p>
+          </div>
+          <div>
+            <small>02 &nbsp; 取舍</small>
+            <h2>只改回错的那一处</h2>
+            <p>
+              从首次偏差返回按钮。文案保留“去结算”，只恢复到确认页的链接。撤销时也只退这一步。
+            </p>
+          </div>
+          <div>
+            <small>03 &nbsp; 交付</small>
+            <h2>再点一次导出的工程</h2>
+            <p>
+              两份结果分开看。工程没运行，明确写“未运行”。换了版本，上一次通过只作历史参考。
+            </p>
+          </div>
+        </div>
+        <div class="brief">
+          <div>
+            <h2>建议先做哪几件事？</h2>
+            <p>
+              先关掉 5
+              个会丢稿、越权或改变授权范围的风险。再做只读对照、单项恢复和工程回放。首轮估计
+              29–44 工程人日，暂不扩展到任意脚本和跨文件流程。
+            </p>
+            <a href="#plan">查看 45 项排期 →</a>
+          </div>
+          <div>
+            <h2>什么结果值得扩大试点？</h2>
+            <p>
+              建议邀请 6 名设计师做交叉对照，至少 5
+              人独立完成，成功配对的耗时中位数下降至少
+              25%，无误写或错误放行。这些是试用目标，尚无实测工时。
+            </p>
+            <a href="PRD.md">竞品依据与试用设计 ↗</a>
+          </div>
+        </div>
+      </section>
+      <section id="demo">
+        <div class="heading">
+          <div>
+            <p class="kicker">01 &nbsp; / &nbsp; 交互演示</p>
+            <h1>改了按钮，下单还对吗？</h1>
+          </div>
+          <p>
+            山茶茶室 &nbsp; / &nbsp; 4 屏移动稿 &nbsp; / &nbsp; React
+            工程实测回放
+          </p>
+        </div>
+        <div class="studio">
+          <div class="canvas">
+            <div class="phones">
+              <figure>
+                <figcaption>原版 <b id="originalTitle"></b></figcaption>
+                <div class="device">
+                  <img id="originalImage" alt="" /><button
+                    class="hit"
+                    id="originalButton"
+                  ></button>
+                </div>
+              </figure>
+              <figure>
+                <figcaption id="currentLabel">
+                  <span id="version">改版</span><b id="currentTitle"></b>
+                </figcaption>
+                <div class="device">
+                  <img id="currentImage" alt="" /><button
+                    class="hit"
+                    id="currentButton"
+                  ></button>
+                </div>
+              </figure>
+            </div>
+            <div class="timeline">
+              <button id="start">从头看</button
+              ><button id="detail">点击前</button
+              ><button id="result">点击后</button
+              ><button id="next">下一步 →</button>
+            </div>
+          </div>
+          <aside>
+            <div class="mini">
+              <img
+                src="../../../brand/forma/mark.svg"
+                alt=""
+                width="22"
+              />保护的流程 &nbsp; / &nbsp; 下单
+            </div>
+            <div aria-live="polite" aria-atomic="true">
+              <h2 id="finding"></h2>
+              <p id="why"></p>
+            </div>
+            <ol class="steps" aria-label="改版路径">
+              <li>茶单首页</li>
+              <li>茶品详情</li>
+              <li>确认订单</li>
+              <li>下单成功</li>
+            </ol>
+            <div class="diff">
+              <div>
+                <span>按钮文字</span><strong>加入订单 <i>→</i> 去结算</strong>
+              </div>
+              <div><span>跳转目标</span><strong id="target"></strong></div>
+            </div>
+            <div class="controls">
+              <button id="repair" class="cta">只恢复跳转</button
+              ><button id="undo" hidden>撤销</button>
+            </div>
+            <p id="actionHint"></p>
+            <details>
+              <summary>查看节点与证据</summary>
+              <p>
+                茶品详情 / 去结算<br />按钮 <code>html-e2c04f1d…</code
+                ><br />目标 <code id="targetId"></code>
+              </p>
+              <a
+                href="../../evidence/2026-12-15/product-review/replay/replay.json"
+                >11 次点击与节点 ID ↗</a
+              >
+            </details>
+          </aside>
+        </div>
+        <div class="note">
+          <p>
+            <b>这是一个可操作的产品提案。</b>
+            原工程路径正确。演示主动注入错连，用三组真实点击截图回放，操作只切换已测版本，不写入稿件。
+          </p>
+          <a href="#direction">查看产品方向 →</a>
+        </div>
+      </section>
+      <section id="review" hidden>
+        <div class="heading">
+          <div>
+            <p class="kicker">02 &nbsp; / &nbsp; 证据与判断</p>
+            <h1>先保护正在做的改动。</h1>
+          </div>
+          <a
+            class="cta"
+            href="../../evidence/2026-12-15/product-review/ledger/index.html"
+            >查询 609 条需求 →</a
+          >
+        </div>
+        <div class="stats">
+          <div><b>556</b>通过</div>
+          <div><b>39</b>未满足</div>
+          <div><b>10</b>外部待验</div>
+          <div><b>3</b>待补证</div>
+          <div><b>1</b>需澄清</div>
+        </div>
+        <p>
+          <a href="../../evidence/2026-12-15/p0/README.md">五项 P0 已复验通过</a>。<a href="../../evidence/2026-12-15/flow/README.md">改版对照新增四条实测</a>。下方保留修复前的问题与判断。
+        </p>
+        <div class="findings">
+          <article>
+            <small>01 &nbsp; / &nbsp; 界面复现</small>
+            <h2>两签也会丢改动</h2>
+            <p>
+              同稿另窗保存后，本窗改名，返回工作台再切回，未保存的名字消失。另测开新稿后切回，新增画板消失。遇到冲突，先下载当前稿再离开。
+            </p>
+            <a
+              href="../../evidence/2026-12-15/product-review/safety/01-conflict.png"
+              >冲突现场 ↗</a
+            ><a
+              href="../../evidence/2026-12-15/product-review/safety/03-returned.png"
+              >切回后 ↗</a
+            ><a href="#UI-16">处理方案 →</a>
+          </article>
+          <article>
+            <small>02 &nbsp; / &nbsp; 请求拦截</small>
+            <h2>一次授权跨到下一轮</h2>
+            <p>
+              点开一次联网，停止后再发，连续两轮带有联网许可。刷新和另建文件后仍开。所有聊天请求均已截停，没有观察到实际外发。
+            </p>
+            <a href="../../evidence/2026-12-15/product-review/scope/02-once.png"
+              >本轮提示 ↗</a
+            ><a href="../../evidence/2026-12-15/product-review/scope/scope.json"
+              >请求读数 ↗</a
+            ><a href="#RV-01">处理方案 →</a>
+          </article>
+          <article>
+            <small>03 &nbsp; / &nbsp; 跨页复现</small>
+            <h2>切页后还认得手改吗？</h2>
+            <p>
+              在 B 页完成一轮再回
+              A，只选画板却覆盖了手改标题。受控模型回复，已下载前后两版，立即撤销可恢复。新增
+              08.06-R04 单列。
+            </p>
+            <a href="../../evidence/2026-12-15/product-review/manual/ui/ui.json"
+              >四组读数 ↗</a
+            ><a href="#RV-06">处理方案 →</a>
+          </article>
+        </div>
+        <div class="note">
+          <p>原版回执、未满足的根因与下一步验证分别保留。</p>
+          <a href="../../evidence/2026-12-15/product-review/README.md"
+            >完整复审 ↗</a
+          >
+        </div>
+      </section>
+      <section id="plan" hidden>
+        <div class="heading">
+          <div>
+            <p class="kicker">03 &nbsp; / &nbsp; 执行方案</p>
+            <h1>先保稿，再让流程能复验。</h1>
+          </div>
+          <a class="cta" href="TASKS.md">里程碑与验收条件 ↗</a>
+        </div>
+        <p>
+          45 项建议包含原 38 项、移动专项、5 项复审和 1
+          项新增跨页需求。点击需求编号查看旧结论与新判断。
+        </p>
+        <div class="filters">
+          <input
+            id="query"
+            type="search"
+            aria-label="搜索优化项"
+            placeholder="搜索编号、需求、改动或负责方向"
+          /><select id="stage" aria-label="批次">
+            <option value="">全部批次</option>
+            <option value="A">A · 保稿与授权</option>
+            <option value="B">B · 编辑与交付</option>
+            <option value="C">C · 边界与一致性</option></select
+          ><select id="rank" aria-label="优先级">
+            <option value="">全部级别</option>
+            <option>P0</option>
+            <option>P1</option>
+            <option>P2</option></select
+          ><button id="reset">清除筛选</button><output id="count"></output>
+        </div>
+        <div class="row titles">
+          <b>批次 / 编号</b><b>要交付的改动</b><b>关闭条件</b><b>需求与证据</b>
+        </div>
+        <div id="tasks"></div>
+      </section>
+    </main>
+    <footer class="wrap">
+      <span>Forma &nbsp; / &nbsp; 产品方向</span>
+      <nav aria-label="交付资料">
+        <a href="PRD.md">产品方案</a><a href="ENGINEERING.md">工程设计</a
+        ><a href="../2026-12-15-code-health/TASKS.md">独立代码审查</a
+        ><a href="../../../brand/forma-assets.zip" download>品牌素材 ↓</a>
+      </nav>
+    </footer>
+  </body>
+</html>

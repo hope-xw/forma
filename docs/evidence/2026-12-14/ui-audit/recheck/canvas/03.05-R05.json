@@ -1,0 +1,25 @@
+{
+  "browser": "158.0.8127.108",
+  "viewport": {
+    "width": 1460,
+    "height": 960
+  },
+  "entry": "http://127.0.0.1:5202/?editor=1",
+  "ids": "03.05-R05",
+  "notes": [
+    {
+      "label": "composition",
+      "value": "nihao"
+    },
+    {
+      "label": "reopen",
+      "value": "你好"
+    }
+  ],
+  "errors": [],
+  "check": {
+    "state": "待验",
+    "result": "用 Chrome 组合输入协议送入 nihao，再确认「你好」、Esc、重开，只有「你好」。无头环境无法调起系统拼音候选窗并实测 Enter 选词。",
+    "proof": "scripts/check-follow-canvas.mjs 03.05-R05，03.05-R05.json"
+  }
+}

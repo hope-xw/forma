@@ -1,0 +1,37 @@
+{
+  "browser": "158.0.8127.108",
+  "log": [
+    [
+      "tokens.css",
+      124,
+      "dd9baca78a72fc88610c08905ffbc10e984e98ef8943b66aa95eb1ca4d0a2c71"
+    ],
+    [
+      "StaticComponent.tsx",
+      1932,
+      "63a6bb1c31995aca4be8d5a32ffb3bd974cede1a6231886109bc96a2c074c8c7"
+    ],
+    [
+      "tokens.css",
+      124,
+      "dd9baca78a72fc88610c08905ffbc10e984e98ef8943b66aa95eb1ca4d0a2c71"
+    ],
+    [
+      "DesignPage.tsx",
+      3608,
+      "aeffddc124945782594813dd0c0d760c364fabb6077b3692d43345dddb6b90cc"
+    ],
+    [
+      {
+        "state": "通过",
+        "proof": "scripts/check-follow-delivery.mjs 07.01-R02",
+        "result": "右键、End、左键、Home 依次到 tokens.css、StaticComponent.tsx、tokens.css、DesignPage.tsx。焦点、面板标题、下载名和逐行内容一致。"
+      }
+    ]
+  ],
+  "result": {
+    "state": "通过",
+    "proof": "scripts/check-follow-delivery.mjs 07.01-R02",
+    "result": "右键、End、左键、Home 依次到 tokens.css、StaticComponent.tsx、tokens.css、DesignPage.tsx。焦点、面板标题、下载名和逐行内容一致。"
+  }
+}

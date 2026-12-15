@@ -1,0 +1,35 @@
+{
+  "browser": "158.0.8127.108",
+  "viewport": {
+    "width": 1460,
+    "height": 960
+  },
+  "entry": "http://127.0.0.1:5202/?editor=1",
+  "ids": "04.23-R03",
+  "notes": [
+    {
+      "label": "availability",
+      "value": {
+        "inspector": {
+          "shown": false
+        },
+        "context": {
+          "shown": false
+        },
+        "command": {
+          "shown": true,
+          "disabled": true,
+          "reason": null
+        }
+      }
+    }
+  ],
+  "errors": [],
+  "check": {
+    "state": "未满足",
+    "result": "选择流内 B/C，右栏、右键和操作搜索均不能执行智能整理，各处均未说明自动布局限制。",
+    "proof": "scripts/check-follow-canvas.mjs 04.23-R03，04.23-R03.json",
+    "issue": "智能整理无法说明不可用原因",
+    "image": "04.23-R03.png"
+  }
+}

@@ -1,0 +1,336 @@
+{
+  "environment": {
+    "device": "iPhone 15 Simulator",
+    "iOS": "17.5 (21F79)",
+    "Xcode": "27.2 (27B52)",
+    "sdk": "iPhoneSimulator27.2",
+    "automation": "XCUITest",
+    "physical": false,
+    "devicePoints": [
+      393,
+      852
+    ],
+    "viewportCssAndDpr": [
+      393,
+      659,
+      3
+    ],
+    "htmlFont": "16px",
+    "userAgent": "Mozilla/5.0 (iPhone; CPU iPhone OS 17_5 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.5 Mobile/15E148 Safari/604.1"
+  },
+  "events": 140,
+  "cases": {
+    "original": {
+      "touchStarts": [
+        "mkt-mob-d-0",
+        "mkt-mob-cta-t",
+        "ws-brand-title",
+        "mkt-mob-d-0",
+        "mkt-mob-cta-t",
+        "ws-brand-title"
+      ],
+      "clicks": [
+        "mkt-mob-cta-t",
+        "ws-brand-title",
+        "mkt-mob-cta-t",
+        "ws-brand-title"
+      ],
+      "screenScrollFocus": [
+        [
+          "mkt-mobile",
+          0,
+          "BODY"
+        ],
+        [
+          "mkt-mobile",
+          100,
+          "BODY"
+        ],
+        [
+          "ws-desktop",
+          0,
+          "ws-desktop"
+        ],
+        [
+          "mkt-desktop",
+          0,
+          "mkt-desktop"
+        ],
+        [
+          "mkt-mobile",
+          0,
+          "BODY"
+        ],
+        [
+          "mkt-mobile",
+          100,
+          "BODY"
+        ],
+        [
+          "ws-desktop",
+          0,
+          "ws-desktop"
+        ],
+        [
+          "mkt-desktop",
+          0,
+          "mkt-desktop"
+        ]
+      ]
+    },
+    "aura": {
+      "touchStarts": [
+        "mkt-mob-d-0",
+        "mkt-mob-cta-t",
+        "ws-brand-title",
+        "mkt-mob-v-1"
+      ],
+      "clicks": [
+        "mkt-mob-cta-t",
+        "ws-brand-title"
+      ],
+      "screenScrollFocus": [
+        [
+          "mkt-mobile",
+          0,
+          "BODY"
+        ],
+        [
+          "mkt-mobile",
+          100,
+          "BODY"
+        ],
+        [
+          "ws-desktop",
+          0,
+          "ws-desktop"
+        ],
+        [
+          "mkt-mobile",
+          100,
+          "mkt-mob-cta"
+        ],
+        [
+          "mkt-mobile",
+          30,
+          "mkt-mob-cta"
+        ],
+        [
+          "mkt-mobile",
+          30,
+          "mkt-mob-cta"
+        ]
+      ]
+    },
+    "dark": {
+      "touchStarts": [
+        "Open",
+        "Back",
+        "Home"
+      ],
+      "clicks": [
+        "Open",
+        "Back",
+        "Home"
+      ],
+      "paid": {
+        "lines": 1,
+        "color": "color(srgb 0.4862745 0.36078432 1)",
+        "bg": "color(srgb 0.043137256 0.050980393 0.078431375)",
+        "size": "14px",
+        "order": true
+      },
+      "screens": [
+        [
+          "Orders",
+          "BODY"
+        ],
+        [
+          "Detail",
+          "Detail"
+        ],
+        [
+          "Orders",
+          "Open"
+        ],
+        [
+          "Detail",
+          "BODY"
+        ],
+        [
+          "Orders",
+          "Orders"
+        ]
+      ]
+    },
+    "form": {
+      "touchStarts": [
+        "Name",
+        "Card",
+        "Submit",
+        "Name",
+        "Card"
+      ],
+      "clicks": [
+        "Name",
+        "Card",
+        "Submit",
+        "Name",
+        "Card"
+      ],
+      "visualViewport": [
+        [
+          "BODY",
+          [
+            393,
+            659,
+            0,
+            1
+          ]
+        ],
+        [
+          "Name",
+          [
+            393,
+            659,
+            0,
+            1
+          ]
+        ],
+        [
+          "Name",
+          [
+            393,
+            390.65625,
+            0,
+            1
+          ]
+        ],
+        [
+          "Name",
+          [
+            393,
+            390.65625,
+            0,
+            1
+          ]
+        ],
+        [
+          "BODY",
+          [
+            393,
+            390.65625,
+            0,
+            1
+          ]
+        ],
+        [
+          "BODY",
+          [
+            393,
+            659,
+            0,
+            1
+          ]
+        ],
+        [
+          "BODY",
+          [
+            393,
+            659,
+            0,
+            1
+          ]
+        ],
+        [
+          "BODY",
+          [
+            393,
+            659,
+            0,
+            1
+          ]
+        ],
+        [
+          "Name",
+          [
+            393,
+            659,
+            0,
+            1
+          ]
+        ],
+        [
+          "Name",
+          [
+            393,
+            390.65625,
+            0,
+            1
+          ]
+        ],
+        [
+          "BODY",
+          [
+            393,
+            390.65625,
+            0,
+            1
+          ]
+        ],
+        [
+          "BODY",
+          [
+            393,
+            659,
+            0,
+            1
+          ]
+        ]
+      ],
+      "postCount": 1,
+      "message": "已收到反馈"
+    },
+    "light": {
+      "touchStarts": [
+        "Open",
+        "Back",
+        "Home"
+      ],
+      "clicks": [
+        "Open",
+        "Back",
+        "Home"
+      ],
+      "paid": {
+        "lines": 1,
+        "color": "color(srgb 0.3882353 0.26666668 0.9607843)",
+        "bg": "color(srgb 0.96862745 0.972549 0.9882353)",
+        "size": "14px",
+        "order": true
+      },
+      "screens": [
+        [
+          "Orders",
+          "BODY"
+        ],
+        [
+          "Detail",
+          "Detail"
+        ],
+        [
+          "Orders",
+          "Open"
+        ],
+        [
+          "Detail",
+          "BODY"
+        ],
+        [
+          "Orders",
+          "Orders"
+        ]
+      ]
+    }
+  }
+}

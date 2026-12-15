@@ -1,0 +1,18 @@
+{"name":"original","at":1797236477098,"event":"load","focus":"BODY","scroll":[0,0],"viewport":[402,714,3],"visual":[402,714,0,1],"ua":"Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.2 Mobile/15E148 Safari/604.1","screenSize":[402,874],"font":"16px"}
+{"name":"original","at":1797236477711,"event":"settled","screen":"mkt-mobile","focus":"BODY","scroll":[0,0],"viewport":[402,714,3],"visual":[402,714,0,1]}
+{"name":"original","at":1797236479300,"event":"touchstart","screen":"mkt-mobile","focus":"BODY","target":"mkt-mob-d-0","scroll":[0,0],"viewport":[402,714,3],"visual":[402,714,0,1]}
+{"name":"original","at":1797236480394,"event":"touchend","screen":"mkt-mobile","focus":"BODY","target":"mkt-mob-d-0","scroll":[0,100],"viewport":[402,754,3],"visual":[402,754,0,1]}
+{"name":"original","at":1797236480696,"event":"settled","screen":"mkt-mobile","focus":"BODY","scroll":[0,100],"viewport":[402,754,3],"visual":[402,754,0,1]}
+{"name":"original","at":1797236481463,"event":"touchstart","screen":"mkt-mobile","focus":"BODY","target":"mkt-mob-cta-t","scroll":[0,100],"viewport":[402,754,3],"visual":[402,754,0,1]}
+{"name":"original","at":1797236481545,"event":"touchend","screen":"mkt-mobile","focus":"BODY","target":"mkt-mob-cta-t","scroll":[0,100],"viewport":[402,754,3],"visual":[402,754,0,1]}
+{"name":"original","at":1797236481547,"event":"focusin","screen":"mkt-mobile","focus":"mkt-mob-cta","target":"mkt-mob-cta","scroll":[0,100],"viewport":[402,754,3],"visual":[402,754,0,1]}
+{"name":"original","at":1797236481551,"event":"click","screen":"mkt-mobile","focus":"mkt-mob-cta","target":"mkt-mob-cta-t","scroll":[0,100],"viewport":[402,754,3],"visual":[402,754,0,1]}
+{"name":"original","at":1797236481579,"event":"focusin","screen":"ws-desktop","focus":"ws-desktop","scroll":[0,0],"viewport":[402,754,3],"visual":[402,754,0,1]}
+{"name":"original","at":1797236481928,"event":"settled","screen":"ws-desktop","focus":"ws-desktop","scroll":[0,0],"viewport":[402,714,3],"visual":[402,714,0,1]}
+{"name":"original","at":1797236483622,"event":"touchstart","screen":"ws-desktop","focus":"ws-desktop","target":"ws-brand-title","scroll":[0,0],"viewport":[402,714,3],"visual":[402,714,0,1]}
+{"name":"original","at":1797236483695,"event":"touchend","screen":"ws-desktop","focus":"ws-desktop","target":"ws-brand-title","scroll":[0,0],"viewport":[402,714,3],"visual":[402,714,0,1]}
+{"name":"original","at":1797236483696,"event":"focusout","screen":"ws-desktop","focus":"BODY","scroll":[0,0],"viewport":[402,714,3],"visual":[402,714,0,1]}
+{"name":"original","at":1797236483697,"event":"focusin","screen":"ws-desktop","focus":"ws-brand-row","target":"ws-brand-row","scroll":[0,0],"viewport":[402,714,3],"visual":[402,714,0,1]}
+{"name":"original","at":1797236483697,"event":"click","screen":"ws-desktop","focus":"ws-brand-row","target":"ws-brand-title","scroll":[0,0],"viewport":[402,714,3],"visual":[402,714,0,1]}
+{"name":"original","at":1797236483796,"event":"focusin","screen":"mkt-desktop","focus":"mkt-desktop","scroll":[0,0],"viewport":[402,714,3],"visual":[402,714,0,1]}
+{"name":"original","at":1797236484097,"event":"settled","screen":"mkt-desktop","focus":"mkt-desktop","scroll":[0,0],"viewport":[402,714,3],"visual":[402,714,0,1]}

@@ -1,0 +1,137 @@
+{
+  "browser": "158.0.8127.108",
+  "viewport": {
+    "width": 1668,
+    "height": 648
+  },
+  "entry": "http://127.0.0.1:5202/?editor=1",
+  "ids": "03.12-R05",
+  "notes": [
+    {
+      "label": "boundary",
+      "value": {
+        "count": 5,
+        "w": 1080,
+        "h": 540,
+        "v": {
+          "x": 296,
+          "y": 108,
+          "width": 1080,
+          "height": 540
+        },
+        "seen": false
+      }
+    },
+    {
+      "label": "boundary",
+      "value": {
+        "count": 5,
+        "w": 1079,
+        "h": 540,
+        "v": {
+          "x": 296,
+          "y": 108,
+          "width": 1079,
+          "height": 540
+        },
+        "seen": false
+      }
+    },
+    {
+      "label": "boundary",
+      "value": {
+        "count": 5,
+        "w": 1080,
+        "h": 539,
+        "v": {
+          "x": 296,
+          "y": 108,
+          "width": 1080,
+          "height": 539
+        },
+        "seen": false
+      }
+    },
+    {
+      "label": "boundary",
+      "value": {
+        "count": 5,
+        "w": 1080,
+        "h": 540,
+        "v": {
+          "x": 296,
+          "y": 108,
+          "width": 1080,
+          "height": 540
+        },
+        "seen": false
+      }
+    },
+    {
+      "label": "boundary",
+      "value": {
+        "count": 6,
+        "w": 1080,
+        "h": 540,
+        "v": {
+          "x": 296,
+          "y": 108,
+          "width": 1080,
+          "height": 540
+        },
+        "seen": true
+      }
+    },
+    {
+      "label": "boundary",
+      "value": {
+        "count": 6,
+        "w": 1079,
+        "h": 540,
+        "v": {
+          "x": 296,
+          "y": 108,
+          "width": 1079,
+          "height": 540
+        },
+        "seen": false
+      }
+    },
+    {
+      "label": "boundary",
+      "value": {
+        "count": 6,
+        "w": 1080,
+        "h": 539,
+        "v": {
+          "x": 296,
+          "y": 108,
+          "width": 1080,
+          "height": 539
+        },
+        "seen": false
+      }
+    },
+    {
+      "label": "boundary",
+      "value": {
+        "count": 6,
+        "w": 1080,
+        "h": 540,
+        "v": {
+          "x": 296,
+          "y": 108,
+          "width": 1080,
+          "height": 540
+        },
+        "seen": true
+      }
+    }
+  ],
+  "errors": [],
+  "check": {
+    "state": "通过",
+    "result": "5 和 6 个根画板各跨 4 次临界值。仅 6 板且绘图区达到 1080×540 时展开。",
+    "proof": "scripts/check-follow-canvas.mjs 03.12-R05，03.12-R05.json"
+  }
+}

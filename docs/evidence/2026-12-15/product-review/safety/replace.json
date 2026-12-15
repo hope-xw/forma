@@ -1,0 +1,136 @@
+{
+  "name": "replace",
+  "browser": "159.0.8154.59",
+  "environment": "isolated Web, 1360x800",
+  "dialogs": [],
+  "pageErrors": [],
+  "observations": {
+    "mobile": {
+      "name": "手机原件",
+      "revision": 2,
+      "nodes": 1,
+      "frames": [
+        [
+          "iPhone 16",
+          393,
+          852
+        ]
+      ],
+      "nodeHash": "3d5228c3b369afc53ceaac6913af27c18911be0fd8c35db381cc7ef0eafeeb41"
+    },
+    "imported": {
+      "sameUrl": true,
+      "sameTabs": true,
+      "rollback": true,
+      "backup": {
+        "current": {
+          "name": "桌面来稿",
+          "revision": 3,
+          "nodes": 1,
+          "frames": [
+            [
+              "Desktop 1440×900",
+              1440,
+              900
+            ]
+          ],
+          "nodeHash": "48df68e64e2eb118c8de292716807ab9a2d5ccd3f156dd44bac51781eb831266"
+        },
+        "previous": {
+          "name": "手机原件",
+          "revision": 2,
+          "nodes": 1,
+          "frames": [
+            [
+              "iPhone 16",
+              393,
+              852
+            ]
+          ],
+          "nodeHash": "3d5228c3b369afc53ceaac6913af27c18911be0fd8c35db381cc7ef0eafeeb41"
+        }
+      }
+    },
+    "undo": {
+      "name": "手机原件",
+      "revision": 4,
+      "nodes": 1,
+      "frames": [
+        [
+          "iPhone 16",
+          393,
+          852
+        ]
+      ],
+      "nodeHash": "3d5228c3b369afc53ceaac6913af27c18911be0fd8c35db381cc7ef0eafeeb41"
+    },
+    "postSave": {
+      "undo": false,
+      "backup": {
+        "current": {
+          "name": "桌面来稿 第二次保存",
+          "revision": 6,
+          "nodes": 1,
+          "frames": [
+            [
+              "Desktop 1440×900",
+              1440,
+              900
+            ]
+          ],
+          "nodeHash": "48df68e64e2eb118c8de292716807ab9a2d5ccd3f156dd44bac51781eb831266"
+        },
+        "previous": {
+          "name": "桌面来稿",
+          "revision": 5,
+          "nodes": 1,
+          "frames": [
+            [
+              "Desktop 1440×900",
+              1440,
+              900
+            ]
+          ],
+          "nodeHash": "48df68e64e2eb118c8de292716807ab9a2d5ccd3f156dd44bac51781eb831266"
+        }
+      }
+    },
+    "postRestore": {
+      "name": "桌面来稿",
+      "revision": 7,
+      "nodes": 1,
+      "frames": [
+        [
+          "Desktop 1440×900",
+          1440,
+          900
+        ]
+      ],
+      "nodeHash": "48df68e64e2eb118c8de292716807ab9a2d5ccd3f156dd44bac51781eb831266"
+    },
+    "menuOpen": {
+      "newUrl": true,
+      "tabDelta": 1,
+      "details": {
+        "name": "桌面来稿",
+        "revision": 2,
+        "nodes": 1,
+        "frames": [
+          [
+            "Desktop 1440×900",
+            1440,
+            900
+          ]
+        ],
+        "nodeHash": "48df68e64e2eb118c8de292716807ab9a2d5ccd3f156dd44bac51781eb831266"
+      }
+    },
+    "controlRetained": true
+  },
+  "screenshots": [
+    "13-before.png",
+    "14-import.png",
+    "15-restored.png"
+  ],
+  "completed": true
+}

@@ -1,0 +1,41 @@
+{
+  "browser": "158.0.8127.108",
+  "viewport": {
+    "width": 1460,
+    "height": 960
+  },
+  "entry": "http://127.0.0.1:5202/?editor=1",
+  "ids": "03.15-R05 04.18-R05",
+  "notes": [
+    {
+      "label": "delete L",
+      "value": [
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "label": "delete 3e5cf4db-6abc-4fb9-8765-26a9347af49a",
+      "value": [
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "label": "detached-delete",
+      "value": [
+        true,
+        false,
+        false
+      ]
+    }
+  ],
+  "errors": [],
+  "check": {
+    "state": "通过",
+    "result": "公开标题 Changed 重置回 Original，分离前内部删除被阻止，分离后可删，两次撤销恢复原子层 ID 与 instance 关系。",
+    "proof": "scripts/check-follow-canvas.mjs 04.18-R05，04.18-R05.json"
+  }
+}

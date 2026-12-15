@@ -22,6 +22,9 @@ import { reactFileProject, wireProjectActions } from "../compiler/file-project";
 import { openPage, pageList } from "../domain/pages";
 import { ancestors } from "../domain/tree";
 import type { DesignDocument } from "../domain/document";
+import type { ProtectedFlow } from "../domain/protected-flow";
+import { attachFlowCheck, type FlowExport } from "./flow-check";
+import checker from "./flow-check.mjs.txt?raw";
 
 async function projectArchive(
   document: DesignDocument,
@@ -138,11 +141,18 @@ export async function downloadReactProject(
   document: DesignDocument,
   selection: string[] = [],
   scope: "selection" | "file" = "selection",
-) {
+  flow?: ProtectedFlow,
+): Promise<FlowExport | undefined> {
+  const entries = await projectArchive(document, selection, scope);
+  const verification =
+    scope === "file" && flow
+      ? await attachFlowCheck(entries, document, flow, checker)
+      : undefined;
   await saveArchive(
-    await projectArchive(document, selection, scope),
+    entries,
     scope === "file" ? "forma-react-file.zip" : "forma-react-project.zip",
   );
+  return verification;
 }
 async function prepareUpdate(document: DesignDocument, zipBytes: Uint8Array) {
   const previous = readSourceProject(zipBytes);

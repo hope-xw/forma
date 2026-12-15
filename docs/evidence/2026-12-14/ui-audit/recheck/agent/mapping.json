@@ -1,0 +1,422 @@
+{
+  "branch": "mapping",
+  "observations": {
+    "竞品截图高保真重构 严格映射组件实例": [
+      "react-885c39bae743f403",
+      true,
+      [
+        [
+          "逆向重构商品总览",
+          "frame",
+          -1,
+          2190,
+          -11,
+          0,
+          "",
+          null
+        ],
+        [
+          "main",
+          "frame",
+          0,
+          0,
+          0,
+          16,
+          "",
+          null
+        ],
+        [
+          "Badge",
+          "frame",
+          1,
+          24,
+          24,
+          8,
+          "",
+          {
+            "libraryId": "react-885c39bae743f403",
+            "componentId": "react-511673db1a974714",
+            "variantId": "variant-0888fef891e7ec9f"
+          }
+        ],
+        [
+          "label",
+          "text",
+          2,
+          12,
+          4,
+          12,
+          "精选推荐",
+          null
+        ],
+        [
+          "截图逆向重构面板",
+          "text",
+          1,
+          24,
+          66,
+          0,
+          "截图逆向重构面板",
+          null
+        ],
+        [
+          "100% 映射 @acme/ui 原生组件实例与 Token",
+          "text",
+          1,
+          24,
+          115,
+          0,
+          "100% 映射 @acme/ui 原生组件实例与 Token",
+          null
+        ],
+        [
+          "ActionCard",
+          "frame",
+          1,
+          24,
+          150.5,
+          8,
+          "",
+          {
+            "libraryId": "react-885c39bae743f403",
+            "componentId": "react-abd0f7d8dc2b3696",
+            "variantId": "variant-cde0ceaccb02c631"
+          }
+        ],
+        [
+          "title",
+          "text",
+          6,
+          16,
+          16,
+          12,
+          "Acme 会员专享",
+          null
+        ],
+        [
+          "subtitle",
+          "text",
+          6,
+          16,
+          45,
+          12,
+          "即时开启双端同步与自动化流水线",
+          null
+        ]
+      ]
+    ],
+    "竞品截图高保真重构 组件库与原生自定义模块混排": [
+      "react-885c39bae743f403",
+      true,
+      [
+        [
+          "逆向重构商品总览",
+          "frame",
+          -1,
+          2660,
+          -11,
+          0,
+          "",
+          null
+        ],
+        [
+          "main",
+          "frame",
+          0,
+          0,
+          0,
+          16,
+          "",
+          null
+        ],
+        [
+          "Badge",
+          "frame",
+          1,
+          24,
+          24,
+          8,
+          "",
+          {
+            "libraryId": "react-885c39bae743f403",
+            "componentId": "react-511673db1a974714",
+            "variantId": "variant-0888fef891e7ec9f"
+          }
+        ],
+        [
+          "label",
+          "text",
+          2,
+          12,
+          4,
+          12,
+          "精选推荐",
+          null
+        ],
+        [
+          "截图逆向重构面板",
+          "text",
+          1,
+          24,
+          66,
+          0,
+          "截图逆向重构面板",
+          null
+        ],
+        [
+          "100% 映射 @acme/ui 原生组件实例与 Token",
+          "text",
+          1,
+          24,
+          115,
+          0,
+          "100% 映射 @acme/ui 原生组件实例与 Token",
+          null
+        ],
+        [
+          "ActionCard",
+          "frame",
+          1,
+          24,
+          150.5,
+          8,
+          "",
+          {
+            "libraryId": "react-885c39bae743f403",
+            "componentId": "react-abd0f7d8dc2b3696",
+            "variantId": "variant-cde0ceaccb02c631"
+          }
+        ],
+        [
+          "title",
+          "text",
+          6,
+          16,
+          16,
+          12,
+          "Acme 会员专享",
+          null
+        ],
+        [
+          "subtitle",
+          "text",
+          6,
+          16,
+          45,
+          12,
+          "即时开启双端同步与自动化流水线",
+          null
+        ]
+      ]
+    ],
+    "白板/草图语义成稿 严格映射组件实例": [
+      "react-885c39bae743f403",
+      true,
+      [
+        [
+          "逆向重构商品总览",
+          "frame",
+          -1,
+          3130,
+          -11,
+          0,
+          "",
+          null
+        ],
+        [
+          "main",
+          "frame",
+          0,
+          0,
+          0,
+          16,
+          "",
+          null
+        ],
+        [
+          "Badge",
+          "frame",
+          1,
+          24,
+          24,
+          8,
+          "",
+          {
+            "libraryId": "react-885c39bae743f403",
+            "componentId": "react-511673db1a974714",
+            "variantId": "variant-0888fef891e7ec9f"
+          }
+        ],
+        [
+          "label",
+          "text",
+          2,
+          12,
+          4,
+          12,
+          "精选推荐",
+          null
+        ],
+        [
+          "截图逆向重构面板",
+          "text",
+          1,
+          24,
+          66,
+          0,
+          "截图逆向重构面板",
+          null
+        ],
+        [
+          "100% 映射 @acme/ui 原生组件实例与 Token",
+          "text",
+          1,
+          24,
+          115,
+          0,
+          "100% 映射 @acme/ui 原生组件实例与 Token",
+          null
+        ],
+        [
+          "ActionCard",
+          "frame",
+          1,
+          24,
+          150.5,
+          8,
+          "",
+          {
+            "libraryId": "react-885c39bae743f403",
+            "componentId": "react-abd0f7d8dc2b3696",
+            "variantId": "variant-cde0ceaccb02c631"
+          }
+        ],
+        [
+          "title",
+          "text",
+          6,
+          16,
+          16,
+          12,
+          "Acme 会员专享",
+          null
+        ],
+        [
+          "subtitle",
+          "text",
+          6,
+          16,
+          45,
+          12,
+          "即时开启双端同步与自动化流水线",
+          null
+        ]
+      ]
+    ],
+    "白板/草图语义成稿 组件库与原生自定义模块混排": [
+      "react-885c39bae743f403",
+      true,
+      [
+        [
+          "逆向重构商品总览",
+          "frame",
+          -1,
+          3600,
+          -11,
+          0,
+          "",
+          null
+        ],
+        [
+          "main",
+          "frame",
+          0,
+          0,
+          0,
+          16,
+          "",
+          null
+        ],
+        [
+          "Badge",
+          "frame",
+          1,
+          24,
+          24,
+          8,
+          "",
+          {
+            "libraryId": "react-885c39bae743f403",
+            "componentId": "react-511673db1a974714",
+            "variantId": "variant-0888fef891e7ec9f"
+          }
+        ],
+        [
+          "label",
+          "text",
+          2,
+          12,
+          4,
+          12,
+          "精选推荐",
+          null
+        ],
+        [
+          "截图逆向重构面板",
+          "text",
+          1,
+          24,
+          66,
+          0,
+          "截图逆向重构面板",
+          null
+        ],
+        [
+          "100% 映射 @acme/ui 原生组件实例与 Token",
+          "text",
+          1,
+          24,
+          115,
+          0,
+          "100% 映射 @acme/ui 原生组件实例与 Token",
+          null
+        ],
+        [
+          "ActionCard",
+          "frame",
+          1,
+          24,
+          150.5,
+          8,
+          "",
+          {
+            "libraryId": "react-885c39bae743f403",
+            "componentId": "react-abd0f7d8dc2b3696",
+            "variantId": "variant-cde0ceaccb02c631"
+          }
+        ],
+        [
+          "title",
+          "text",
+          6,
+          16,
+          16,
+          12,
+          "Acme 会员专享",
+          null
+        ],
+        [
+          "subtitle",
+          "text",
+          6,
+          16,
+          45,
+          12,
+          "即时开启双端同步与自动化流水线",
+          null
+        ]
+      ]
+    ],
+    "finished": true
+  }
+}

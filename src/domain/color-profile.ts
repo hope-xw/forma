@@ -1,6 +1,6 @@
 import type { DesignDocument, DesignNode } from "./document";
 import type { DesignSystem } from "./design-system-schema";
-import { hexToRgb, rgbToHex } from "./color";
+import { hexToRgb, linearizeSrgbByte, rgbToHex } from "./color";
 import { nodeInteractions } from "./prototype";
 
 export type ColorProfile = "srgb" | "display-p3";
@@ -34,10 +34,7 @@ export function convertColor(
   to: ColorProfile,
 ) {
   if (from === to) return hex;
-  const linear = hexToRgb(hex).map((byte) => {
-    const value = byte / 255;
-    return value <= 0.04045 ? value / 12.92 : ((value + 0.055) / 1.055) ** 2.4;
-  });
+  const linear = hexToRgb(hex).map(linearizeSrgbByte);
   const rgb = (from === "srgb" ? srgbToP3 : p3ToSrgb).map((row) => {
     const value = Math.max(
       0,

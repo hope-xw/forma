@@ -1,0 +1,47 @@
+{
+  "browser": "158.0.8127.108",
+  "viewport": {
+    "width": 1460,
+    "height": 960
+  },
+  "entry": "http://127.0.0.1:5202/?editor=1",
+  "ids": "04.13-R04",
+  "notes": [
+    {
+      "label": "design",
+      "value": [
+        "Arial",
+        "22px",
+        "700",
+        "29px",
+        "2px",
+        "right",
+        "italic",
+        "line-through",
+        "uppercase",
+        58
+      ]
+    },
+    {
+      "label": "preview",
+      "value": [
+        "Arial",
+        "22px",
+        "700",
+        "29px",
+        "2px",
+        "right",
+        "italic",
+        "line-through",
+        "uppercase",
+        58
+      ]
+    }
+  ],
+  "errors": [],
+  "check": {
+    "state": "通过",
+    "result": "Arial 22 px、700、行高 29、字距 2、靠右底对齐，切换斜体、下划线、删除线、大写，画布与预览文字样式和行框位置一致。",
+    "proof": "scripts/check-follow-canvas.mjs 04.13-R04，04.13-R04.json"
+  }
+}

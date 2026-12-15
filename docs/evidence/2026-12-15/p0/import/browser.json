@@ -1,0 +1,71 @@
+[
+  {
+    "check": "files",
+    "result": {
+      "originalCount": 12,
+      "switchedTwice": true,
+      "separateContents": true
+    }
+  },
+  {
+    "check": "storage",
+    "result": {
+      "reopened": true,
+      "recovered": true,
+      "staleTab": "preserved winning revision"
+    }
+  },
+  {
+    "check": "workspace-home",
+    "result": {
+      "homeBoot": true,
+      "startupAgentRequests": 0,
+      "formaPackageBytes": 1133,
+      "formaFormat": "forma/package",
+      "hasPreviewSvg": true,
+      "autoHydratedAcrossNewFile": true,
+      "composerSettingsRemoved": true,
+      "integrationsModalReady": true
+    }
+  },
+  {
+    "check": "asset-import",
+    "result": {
+      "paths": [
+        {
+          "d": "M20 4H68A16 16 0 0 1 84 20V68A16 16 0 0 1 68 84H20A16 16 0 0 1 4 68V20A16 16 0 0 1 20 4Z",
+          "fill": "#1166ff",
+          "opacity": "1",
+          "width": "0",
+          "join": "miter"
+        },
+        {
+          "d": "M16 56L48 16 40 56Z",
+          "fill": "#ffaa11",
+          "opacity": "0.65",
+          "width": "6",
+          "join": "bevel"
+        }
+      ],
+      "unsupportedRejected": true,
+      "clipboard": true,
+      "rasterDropUndo": true
+    }
+  },
+  {
+    "check": "variant-authoring",
+    "result": {
+      "variants": 3,
+      "axes": [
+        "State",
+        "尺寸"
+      ],
+      "override": "待发送",
+      "width": 232,
+      "uniqueCombinations": true,
+      "reopened": true,
+      "crossFile": true,
+      "combinedExistingDrawings": true
+    }
+  }
+]

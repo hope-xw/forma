@@ -1,0 +1,62 @@
+{"name":"aura","at":1797236666179,"event":"load","focus":"BODY","scroll":[0,0],"viewport":[402,714,3],"visual":[402,714,0,1],"ua":"Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.2 Mobile/15E148 Safari/604.1","screenSize":[402,874],"font":"16px"}
+{"name":"aura","at":1797236666810,"event":"settled","screen":"mkt-mobile","focus":"BODY","scroll":[0,0],"viewport":[402,714,3],"visual":[402,714,0,1]}
+{"name":"aura","at":1797236668400,"event":"touchstart","screen":"mkt-mobile","focus":"BODY","target":"mkt-mob-d-0","scroll":[0,0],"viewport":[402,714,3],"visual":[402,714,0,1]}
+{"name":"aura","at":1797236669494,"event":"touchend","screen":"mkt-mobile","focus":"BODY","target":"mkt-mob-d-0","scroll":[0,100],"viewport":[402,754,3],"visual":[402,754,0,1]}
+{"name":"aura","at":1797236669795,"event":"settled","screen":"mkt-mobile","focus":"BODY","scroll":[0,100],"viewport":[402,754,3],"visual":[402,754,0,1]}
+{"name":"aura","at":1797236670825,"event":"touchstart","screen":"mkt-mobile","focus":"BODY","target":"mkt-mob-cta-t","scroll":[0,100],"viewport":[402,754,3],"visual":[402,754,0,1]}
+{"name":"aura","at":1797236670911,"event":"touchend","screen":"mkt-mobile","focus":"BODY","target":"mkt-mob-cta-t","scroll":[0,100],"viewport":[402,754,3],"visual":[402,754,0,1]}
+{"name":"aura","at":1797236670914,"event":"focusin","screen":"mkt-mobile","focus":"mkt-mob-cta","target":"mkt-mob-cta","scroll":[0,100],"viewport":[402,754,3],"visual":[402,754,0,1]}
+{"name":"aura","at":1797236670921,"event":"click","screen":"mkt-mobile","focus":"mkt-mob-cta","target":"mkt-mob-cta-t","scroll":[0,100],"viewport":[402,754,3],"visual":[402,754,0,1]}
+{"name":"aura","at":1797236670947,"event":"focusin","screen":"ws-desktop","focus":"ws-desktop","scroll":[0,0],"viewport":[402,754,3],"visual":[402,754,0,1]}
+{"name":"aura","at":1797236671278,"event":"settled","screen":"ws-desktop","focus":"ws-desktop","scroll":[0,0],"viewport":[402,714,3],"visual":[402,714,0,1]}
+{"name":"aura","at":1797236672971,"event":"touchstart","screen":"ws-desktop","focus":"ws-desktop","target":"ws-brand-title","scroll":[0,0],"viewport":[402,714,3],"visual":[402,714,0,1]}
+{"name":"aura","at":1797236673044,"event":"touchend","screen":"ws-desktop","focus":"ws-desktop","target":"ws-brand-title","scroll":[0,0],"viewport":[402,714,3],"visual":[402,714,0,1]}
+{"name":"aura","at":1797236673046,"event":"focusout","screen":"ws-desktop","focus":"BODY","scroll":[0,0],"viewport":[402,714,3],"visual":[402,714,0,1]}
+{"name":"aura","at":1797236673046,"event":"focusin","screen":"ws-desktop","focus":"ws-brand-row","target":"ws-brand-row","scroll":[0,0],"viewport":[402,714,3],"visual":[402,714,0,1]}
+{"name":"aura","at":1797236673047,"event":"click","screen":"ws-desktop","focus":"ws-brand-row","target":"ws-brand-title","scroll":[0,0],"viewport":[402,714,3],"visual":[402,714,0,1]}
+{"name":"aura","at":1797236673051,"event":"focusin","screen":"mkt-mobile","focus":"mkt-mob-cta","target":"mkt-mob-cta","scroll":[0,100],"viewport":[402,714,3],"visual":[402,714,0,1]}
+{"name":"aura","at":1797236673353,"event":"settled","screen":"mkt-mobile","focus":"mkt-mob-cta","scroll":[0,100],"viewport":[402,714,3],"visual":[402,714,0,1]}
+{"name":"aura","at":1797236674656,"event":"touchstart","screen":"mkt-mobile","focus":"mkt-mob-cta","target":"mkt-mob-v-1","scroll":[0,100],"viewport":[402,714,3],"visual":[402,714,0,1]}
+{"name":"aura","at":1797236675546,"event":"touchend","screen":"mkt-mobile","focus":"mkt-mob-cta","target":"mkt-mob-v-1","scroll":[0,30],"viewport":[402,714,3],"visual":[402,714,0,1]}
+{"name":"aura","at":1797236675847,"event":"settled","screen":"mkt-mobile","focus":"mkt-mob-cta","scroll":[0,30],"viewport":[402,714,3],"visual":[402,714,0,1]}
+{"name":"dark","at":1797236677015,"event":"load","focus":"BODY","scroll":[0,0],"viewport":[402,714,3],"visual":[402,714,0,1],"ua":"Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.2 Mobile/15E148 Safari/604.1","screenSize":[402,874],"font":"16px"}
+{"name":"dark","at":1797236677640,"event":"settled","screen":"Orders","focus":"BODY","scroll":[0,0],"viewport":[402,714,3],"visual":[402,714,0,1],"metrics":{"lines":1,"color":"color(srgb 0.486275 0.360784 1)","bg":"color(srgb 0.043137 0.05098 0.078431)","size":"14px","order":true}}
+{"name":"dark","at":1797236680214,"event":"touchstart","screen":"Orders","focus":"BODY","target":"Open","scroll":[0,0],"viewport":[402,714,3],"visual":[402,714,0,1],"metrics":{"lines":1,"color":"color(srgb 0.486275 0.360784 1)","bg":"color(srgb 0.043137 0.05098 0.078431)","size":"14px","order":true}}
+{"name":"dark","at":1797236680294,"event":"touchend","screen":"Orders","focus":"BODY","target":"Open","scroll":[0,0],"viewport":[402,714,3],"visual":[402,714,0,1],"metrics":{"lines":1,"color":"color(srgb 0.486275 0.360784 1)","bg":"color(srgb 0.043137 0.05098 0.078431)","size":"14px","order":true}}
+{"name":"dark","at":1797236680296,"event":"focusin","screen":"Orders","focus":"Open","target":"Open","scroll":[0,0],"viewport":[402,714,3],"visual":[402,714,0,1],"metrics":{"lines":1,"color":"color(srgb 0.486275 0.360784 1)","bg":"color(srgb 0.043137 0.05098 0.078431)","size":"14px","order":true}}
+{"name":"dark","at":1797236680300,"event":"click","screen":"Orders","focus":"Open","target":"Open","scroll":[0,0],"viewport":[402,714,3],"visual":[402,714,0,1],"metrics":{"lines":1,"color":"color(srgb 0.486275 0.360784 1)","bg":"color(srgb 0.043137 0.05098 0.078431)","size":"14px","order":true}}
+{"name":"dark","at":1797236680303,"event":"focusin","screen":"Detail","focus":"Detail","scroll":[0,0],"viewport":[402,714,3],"visual":[402,714,0,1]}
+{"name":"dark","at":1797236680605,"event":"settled","screen":"Detail","focus":"Detail","scroll":[0,0],"viewport":[402,714,3],"visual":[402,714,0,1]}
+{"name":"dark","at":1797236681278,"event":"touchstart","screen":"Detail","focus":"Detail","target":"Back","scroll":[0,0],"viewport":[402,714,3],"visual":[402,714,0,1]}
+{"name":"dark","at":1797236681344,"event":"touchend","screen":"Detail","focus":"Detail","target":"Back","scroll":[0,0],"viewport":[402,714,3],"visual":[402,714,0,1]}
+{"name":"dark","at":1797236681346,"event":"focusout","screen":"Detail","focus":"BODY","scroll":[0,0],"viewport":[402,714,3],"visual":[402,714,0,1]}
+{"name":"dark","at":1797236681349,"event":"focusin","screen":"Orders","focus":"Open","target":"Open","scroll":[0,0],"viewport":[402,714,3],"visual":[402,714,0,1],"metrics":{"lines":1,"color":"color(srgb 0.486275 0.360784 1)","bg":"color(srgb 0.043137 0.05098 0.078431)","size":"14px","order":true}}
+{"name":"dark","at":1797236681346,"event":"focusin","screen":"Detail","focus":"Back","target":"Back","scroll":[0,0],"viewport":[402,714,3],"visual":[402,714,0,1]}
+{"name":"dark","at":1797236681347,"event":"click","screen":"Detail","focus":"Back","target":"Back","scroll":[0,0],"viewport":[402,714,3],"visual":[402,714,0,1]}
+{"name":"dark","at":1797236681651,"event":"settled","screen":"Orders","focus":"Open","scroll":[0,0],"viewport":[402,714,3],"visual":[402,714,0,1],"metrics":{"lines":1,"color":"color(srgb 0.486275 0.360784 1)","bg":"color(srgb 0.043137 0.05098 0.078431)","size":"14px","order":true}}
+{"name":"dark","at":1797236682301,"event":"load","focus":"BODY","scroll":[0,0],"viewport":[402,714,3],"visual":[402,714,0,1],"ua":"Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.2 Mobile/15E148 Safari/604.1","screenSize":[402,874],"font":"16px"}
+{"name":"dark","at":1797236682918,"event":"settled","screen":"Detail","focus":"BODY","scroll":[0,0],"viewport":[402,714,3],"visual":[402,714,0,1]}
+{"name":"dark","at":1797236684814,"event":"touchstart","screen":"Detail","focus":"BODY","target":"Home","scroll":[0,0],"viewport":[402,714,3],"visual":[402,714,0,1]}
+{"name":"dark","at":1797236684895,"event":"touchend","screen":"Detail","focus":"BODY","target":"Home","scroll":[0,0],"viewport":[402,714,3],"visual":[402,714,0,1]}
+{"name":"dark","at":1797236684896,"event":"focusin","screen":"Detail","focus":"Home","target":"Home","scroll":[0,0],"viewport":[402,714,3],"visual":[402,714,0,1]}
+{"name":"dark","at":1797236684901,"event":"click","screen":"Detail","focus":"Home","target":"Home","scroll":[0,0],"viewport":[402,714,3],"visual":[402,714,0,1]}
+{"name":"dark","at":1797236684911,"event":"focusin","screen":"Orders","focus":"Orders","scroll":[0,0],"viewport":[402,714,3],"visual":[402,714,0,1],"metrics":{"lines":1,"color":"color(srgb 0.486275 0.360784 1)","bg":"color(srgb 0.043137 0.05098 0.078431)","size":"14px","order":true}}
+{"name":"dark","at":1797236685213,"event":"settled","screen":"Orders","focus":"Orders","scroll":[0,0],"viewport":[402,714,3],"visual":[402,714,0,1],"metrics":{"lines":1,"color":"color(srgb 0.486275 0.360784 1)","bg":"color(srgb 0.043137 0.05098 0.078431)","size":"14px","order":true}}
+{"name":"original","at":1797236685890,"event":"load","focus":"BODY","scroll":[0,0],"viewport":[402,714,3],"visual":[402,714,0,1],"ua":"Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.2 Mobile/15E148 Safari/604.1","screenSize":[402,874],"font":"16px"}
+{"name":"original","at":1797236686516,"event":"settled","screen":"mkt-mobile","focus":"BODY","scroll":[0,0],"viewport":[402,714,3],"visual":[402,714,0,1]}
+{"name":"original","at":1797236688081,"event":"touchstart","screen":"mkt-mobile","focus":"BODY","target":"mkt-mob-d-0","scroll":[0,0],"viewport":[402,714,3],"visual":[402,714,0,1]}
+{"name":"original","at":1797236689177,"event":"touchend","screen":"mkt-mobile","focus":"BODY","target":"mkt-mob-d-0","scroll":[0,100],"viewport":[402,754,3],"visual":[402,754,0,1]}
+{"name":"original","at":1797236689478,"event":"settled","screen":"mkt-mobile","focus":"BODY","scroll":[0,100],"viewport":[402,754,3],"visual":[402,754,0,1]}
+{"name":"original","at":1797236690237,"event":"touchstart","screen":"mkt-mobile","focus":"BODY","target":"mkt-mob-cta-t","scroll":[0,100],"viewport":[402,754,3],"visual":[402,754,0,1]}
+{"name":"original","at":1797236690310,"event":"touchend","screen":"mkt-mobile","focus":"BODY","target":"mkt-mob-cta-t","scroll":[0,100],"viewport":[402,754,3],"visual":[402,754,0,1]}
+{"name":"original","at":1797236690313,"event":"focusin","screen":"mkt-mobile","focus":"mkt-mob-cta","target":"mkt-mob-cta","scroll":[0,100],"viewport":[402,754,3],"visual":[402,754,0,1]}
+{"name":"original","at":1797236690317,"event":"click","screen":"mkt-mobile","focus":"mkt-mob-cta","target":"mkt-mob-cta-t","scroll":[0,100],"viewport":[402,754,3],"visual":[402,754,0,1]}
+{"name":"original","at":1797236690345,"event":"focusin","screen":"ws-desktop","focus":"ws-desktop","scroll":[0,0],"viewport":[402,754,3],"visual":[402,754,0,1]}
+{"name":"original","at":1797236690677,"event":"settled","screen":"ws-desktop","focus":"ws-desktop","scroll":[0,0],"viewport":[402,714,3],"visual":[402,714,0,1]}
+{"name":"original","at":1797236692450,"event":"touchstart","screen":"ws-desktop","focus":"ws-desktop","target":"ws-brand-title","scroll":[0,0],"viewport":[402,714,3],"visual":[402,714,0,1]}
+{"name":"original","at":1797236692527,"event":"touchend","screen":"ws-desktop","focus":"ws-desktop","target":"ws-brand-title","scroll":[0,0],"viewport":[402,714,3],"visual":[402,714,0,1]}
+{"name":"original","at":1797236692529,"event":"focusout","screen":"ws-desktop","focus":"BODY","scroll":[0,0],"viewport":[402,714,3],"visual":[402,714,0,1]}
+{"name":"original","at":1797236692529,"event":"focusin","screen":"ws-desktop","focus":"ws-brand-row","target":"ws-brand-row","scroll":[0,0],"viewport":[402,714,3],"visual":[402,714,0,1]}
+{"name":"original","at":1797236692530,"event":"click","screen":"ws-desktop","focus":"ws-brand-row","target":"ws-brand-title","scroll":[0,0],"viewport":[402,714,3],"visual":[402,714,0,1]}
+{"name":"original","at":1797236692625,"event":"load","focus":"BODY","scroll":[0,0],"viewport":[402,682,3],"visual":[402,682,0,1],"ua":"Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.2 Mobile/15E148 Safari/604.1","screenSize":[402,874],"font":"16px"}
+{"name":"original","at":1797236693253,"event":"settled","screen":"mkt-mobile","focus":"BODY","scroll":[0,0],"viewport":[402,714,3],"visual":[402,714,0,1]}

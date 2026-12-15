@@ -1,0 +1,40 @@
+{
+  "first": {
+    "image": "tea-interrupted.png",
+    "observed": [
+      "多页计划 4/4",
+      "视觉未复核",
+      "kill EPERM",
+      "本轮中途停止"
+    ],
+    "harness": "Network.getResponseBody: No data found for resource with given identifier",
+    "cardDownloadVerified": false
+  },
+  "second": {
+    "mode": "card",
+    "eperm": false,
+    "visualUnreviewed": true,
+    "four": true,
+    "interrupted": false,
+    "frameLayerCountIncludingNested": 130
+  },
+  "hashes": {
+    "teahouse-react.zip": "f4df3009dad968373081606355053da52f9c01474b045bccd9f8d567f0a1c917",
+    "teahouse.forma": "eded3f7778e1221f258a49659feca25c60d1663c8549264cd54e5e134bd7c6af"
+  },
+  "verification": {
+    "historicalZip": [
+      "agent-delivery-live · install, build and browser passed"
+    ],
+    "liveChatZip": [
+      "agent-delivery-live · install, build and browser passed"
+    ]
+  },
+  "route": [
+    "茶单首页 / 查看茶品",
+    "茶品详情 / 加入订单",
+    "确认订单 / 确认下单",
+    "下单成功 / 返回茶单",
+    "茶单首页"
+  ]
+}

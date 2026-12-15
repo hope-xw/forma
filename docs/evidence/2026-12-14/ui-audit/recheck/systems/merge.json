@@ -1,0 +1,18 @@
+{
+  "name": "merge",
+  "browser": "158.0.8127.108",
+  "steps": {
+    "counts": [
+      6,
+      6,
+      2
+    ],
+    "chain": [
+      "#EEF144",
+      "Other",
+      "rgb(34, 85, 170)",
+      "rgb(34, 85, 170)"
+    ]
+  },
+  "completed": true
+}

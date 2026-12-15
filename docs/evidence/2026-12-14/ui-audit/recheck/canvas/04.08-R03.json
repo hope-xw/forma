@@ -1,0 +1,93 @@
+{
+  "browser": "158.0.8127.108",
+  "viewport": {
+    "width": 1460,
+    "height": 960
+  },
+  "entry": "http://127.0.0.1:5202/?editor=1",
+  "ids": "04.08-R03",
+  "notes": [
+    {
+      "label": "linear",
+      "value": {
+        "type": "linear",
+        "angle": 42,
+        "stops": [
+          {
+            "offset": 0.12,
+            "color": "#637196",
+            "opacity": 1
+          },
+          {
+            "offset": 1,
+            "color": "#9383ff",
+            "opacity": 1
+          }
+        ]
+      }
+    },
+    {
+      "label": "radial",
+      "value": {
+        "type": "radial",
+        "angle": 42,
+        "stops": [
+          {
+            "offset": 0.13,
+            "color": "#637196",
+            "opacity": 1
+          },
+          {
+            "offset": 1,
+            "color": "#9383ff",
+            "opacity": 1
+          }
+        ]
+      }
+    },
+    {
+      "label": "angular",
+      "value": {
+        "type": "angular",
+        "angle": 44,
+        "stops": [
+          {
+            "offset": 0.14,
+            "color": "#637196",
+            "opacity": 1
+          },
+          {
+            "offset": 1,
+            "color": "#9383ff",
+            "opacity": 1
+          }
+        ]
+      }
+    },
+    {
+      "label": "diamond",
+      "value": {
+        "type": "diamond",
+        "angle": 44,
+        "stops": [
+          {
+            "offset": 0.15,
+            "color": "#637196",
+            "opacity": 1
+          },
+          {
+            "offset": 1,
+            "color": "#9383ff",
+            "opacity": 1
+          }
+        ]
+      }
+    }
+  ],
+  "errors": [],
+  "check": {
+    "state": "通过",
+    "result": "四种渐变首色标逐项写入 12–15%，线性、角度分别写入 42°、44°。两色标禁删，64 个禁加，删到 63 恢复。",
+    "proof": "scripts/check-follow-canvas.mjs 04.08-R03，04.08-R03.json"
+  }
+}

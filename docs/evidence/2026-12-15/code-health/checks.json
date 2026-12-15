@@ -1,0 +1,110 @@
+{
+  "version": "0.29.1",
+  "platform": "darwin-arm64",
+  "node": "25.8.0",
+  "npmTest": {
+    "baseline": {
+      "tests": 1924,
+      "pass": 1922,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 2,
+      "duration_ms": 187774.312958
+    },
+    "firstIntegration": {
+      "tests": 1938,
+      "pass": 1936,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 2,
+      "duration_ms": 184535.335208
+    },
+    "beforeShutdownFix": {
+      "tests": 1938,
+      "pass": 1935,
+      "fail": 1,
+      "cancelled": 0,
+      "skipped": 2,
+      "duration_ms": 166290.58975
+    },
+    "verified": {
+      "tests": 1940,
+      "pass": 1938,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 2,
+      "duration_ms": 167697.175458
+    }
+  },
+  "skipped": [
+    "installed Codex emits native answer deltas and uses the scoped Forma server",
+    "IndexedDB transactions coordinate independent connections, ignore corrupt records and persist after reopen"
+  ],
+  "exitCodes": {
+    "before": {
+      "lint:arch": 0,
+      "format:check": 0,
+      "build": 0
+    },
+    "verified": {
+      "lint:arch": 0,
+      "format:check": 0,
+      "build": 0
+    }
+  },
+  "focused": {
+    "architecture": {
+      "tests": 10,
+      "pass": 10,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "duration_ms": 2216.939
+    },
+    "hostDocument": {
+      "tests": 3,
+      "pass": 3,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "duration_ms": 755.892083
+    },
+    "beforeMacFix": {
+      "tests": 2,
+      "pass": 0,
+      "fail": 2,
+      "cancelled": 0,
+      "skipped": 0,
+      "duration_ms": 821.437
+    },
+    "afterMacFixAndRelated": {
+      "tests": 6,
+      "pass": 6,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "duration_ms": 4081.233209
+    },
+    "managedCLI": {
+      "tests": 46,
+      "pass": 45,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 1,
+      "duration_ms": 6162.00025
+    }
+  },
+  "macOSGroupTermination": {
+    "rounds": 80,
+    "immediate": {
+      "EPERM": 1,
+      "present": 79
+    },
+    "recheck20ms": {
+      "ESRCH": 1
+    },
+    "transient": 1
+  },
+  "browserCheckExitCode": 0,
+  "exportCheckExitCode": 0
+}

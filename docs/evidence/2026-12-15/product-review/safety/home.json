@@ -1,0 +1,57 @@
+{
+  "name": "home",
+  "browser": "159.0.8154.59",
+  "environment": "isolated Web, 1360x800",
+  "dialogs": [],
+  "pageErrors": [],
+  "observations": {
+    "beforeHome": {
+      "tabCount": 2,
+      "title": "本窗未落盘改名",
+      "unsaved": "未保存"
+    },
+    "inHome": {
+      "tabCount": 2,
+      "marker": 1,
+      "unsaved": "未保存"
+    },
+    "afterHome": {
+      "title": "同步后稿名",
+      "undo": false,
+      "copies": {
+        "current": {
+          "name": "同步后稿名",
+          "revision": 3,
+          "nodes": 1,
+          "frames": [
+            [
+              "iPhone 16",
+              393,
+              852
+            ]
+          ],
+          "nodeHash": "3c767e605defad2a4e64205f8a7d48d2927518993ca9e9eb82c653160e0a8b7e"
+        },
+        "previous": {
+          "name": "双窗原稿",
+          "revision": 2,
+          "nodes": 1,
+          "frames": [
+            [
+              "iPhone 16",
+              393,
+              852
+            ]
+          ],
+          "nodeHash": "3c767e605defad2a4e64205f8a7d48d2927518993ca9e9eb82c653160e0a8b7e"
+        }
+      }
+    }
+  },
+  "screenshots": [
+    "07-home-start.png",
+    "08-home-tab.png",
+    "09-home-reopen.png"
+  ],
+  "completed": true
+}

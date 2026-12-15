@@ -1,0 +1,28 @@
+{
+  "browser": "158.0.8127.108",
+  "viewport": {
+    "width": 1460,
+    "height": 960
+  },
+  "entry": "http://127.0.0.1:5202/?editor=1",
+  "ids": "03.17-R04",
+  "notes": [
+    {
+      "label": "55/56",
+      "value": [
+        false,
+        true
+      ]
+    },
+    {
+      "label": "protected corner",
+      "value": false
+    }
+  ],
+  "errors": [],
+  "check": {
+    "state": "通过",
+    "result": "100% 下短边 55 隐藏、56 显示，space-between 隐藏间距拖点，锁定与受保护插槽均无圆角拖点。",
+    "proof": "scripts/check-follow-canvas.mjs 03.17-R04，03.17-R04.json"
+  }
+}

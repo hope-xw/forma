@@ -1,0 +1,163 @@
+{
+  "name": "bindings",
+  "browser": "158.0.8127.108",
+  "steps": {
+    "initialCanvas": [
+      "20px",
+      "20px",
+      "20px",
+      "20px",
+      "20px",
+      "First",
+      "rgb(34, 85, 170)",
+      true
+    ],
+    "initialPreview": [
+      "20px",
+      "20px",
+      "20px",
+      "20px",
+      "20px",
+      "First",
+      "rgb(34, 85, 170)",
+      true
+    ],
+    "initialCss": [
+      "  --ui-ink: #DD4400;",
+      "  --ui-brand: var(--ui-ink);",
+      "  --ui-size: 20;",
+      "  --ui-rows: 20;",
+      "  --ui-word: \"First\";",
+      "  --ui-shown: true;",
+      "  --ui-ink: #2255AA;",
+      "  --ui-ink: #DD4400;",
+      "  --ui-brand: var(--ui-ink);",
+      "  --ui-brand: var(--ui-ink);",
+      "  --ui-size: 20;",
+      "  --ui-rows: 20;",
+      "  --ui-word: \"First\";",
+      "  --ui-shown: true;",
+      "  --ui-size: 30;",
+      "  --ui-rows: 46;",
+      "  --ui-word: \"Second\";",
+      "  --ui-shown: false;"
+    ],
+    "initialProject": [
+      "20px",
+      "20px",
+      "20px",
+      "20px",
+      "20px",
+      "First",
+      "color(srgb 0.133333 0.333333 0.666667)",
+      true
+    ],
+    "initialStyle": [
+      "max(0px, calc(var(--ui-size) * 1px))",
+      "calc(var(--ui-rows) * 1px)",
+      ""
+    ],
+    "initialEdited": [
+      "20px",
+      "20px",
+      "20px",
+      "20px",
+      "20px",
+      "First",
+      "color(srgb 0.0666667 0.666667 0.4)",
+      true
+    ],
+    "beforeReload": [
+      "30px",
+      "46px",
+      "30px",
+      "30px",
+      "46px",
+      "Second",
+      "rgb(34, 85, 170)",
+      false
+    ],
+    "reopenedCanvas": [
+      "30px",
+      "46px",
+      "30px",
+      "30px",
+      "46px",
+      "Second",
+      "rgb(34, 85, 170)",
+      false
+    ],
+    "reopenedPreview": [
+      "30px",
+      "46px",
+      "30px",
+      "30px",
+      "46px",
+      "Second",
+      "rgb(34, 85, 170)",
+      false
+    ],
+    "reopenedCss": [
+      "  --ui-ink: #DD4400;",
+      "  --ui-brand: var(--ui-ink);",
+      "  --ui-size: 20;",
+      "  --ui-rows: 20;",
+      "  --ui-word: \"First\";",
+      "  --ui-shown: true;",
+      "  --ui-ink: #2255AA;",
+      "  --ui-ink: #DD4400;",
+      "  --ui-brand: var(--ui-ink);",
+      "  --ui-brand: var(--ui-ink);",
+      "  --ui-size: 20;",
+      "  --ui-rows: 20;",
+      "  --ui-word: \"First\";",
+      "  --ui-shown: true;",
+      "  --ui-size: 30;",
+      "  --ui-rows: 46;",
+      "  --ui-word: \"Second\";",
+      "  --ui-shown: false;"
+    ],
+    "reopenedProject": [
+      "30px",
+      "46px",
+      "30px",
+      "30px",
+      "46px",
+      "Second",
+      "color(srgb 0.133333 0.333333 0.666667)",
+      false
+    ],
+    "reopenedStyle": [
+      "max(0px, calc(var(--ui-size) * 1px))",
+      "calc(var(--ui-rows) * 1px)",
+      ""
+    ],
+    "reopenedEdited": [
+      "30px",
+      "46px",
+      "30px",
+      "30px",
+      "46px",
+      "Second",
+      "color(srgb 0.0666667 0.666667 0.4)",
+      false
+    ],
+    "savedBindings": [
+      {
+        "gap": "Size",
+        "rowGap": "Rows",
+        "insets.left": "Size",
+        "corners.tr": "Size"
+      },
+      {
+        "lineHeight": "Rows",
+        "text": "Word",
+        "color": "Brand"
+      },
+      {
+        "visible": "Shown"
+      }
+    ]
+  },
+  "completed": true
+}

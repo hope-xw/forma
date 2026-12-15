@@ -2,6 +2,7 @@ import "./editor/layers.css";
 import "./editor/styles.css";
 import "./editor/design-system.css";
 import "./editor/ui3-theme.css";
+import "./editor/file-trash.css";
 import React, { lazy, Suspense } from "react";
 import { createRoot } from "react-dom/client";
 import { configureTextMetrics } from "./domain/sizing";

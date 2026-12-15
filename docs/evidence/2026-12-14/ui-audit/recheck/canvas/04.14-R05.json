@@ -1,0 +1,64 @@
+{
+  "browser": "158.0.8127.108",
+  "viewport": {
+    "width": 1460,
+    "height": 960
+  },
+  "entry": "http://127.0.0.1:5202/?editor=1",
+  "ids": "04.14-R05",
+  "captures": [
+    "04.14-R05-before.png",
+    "04.14-R05-after.png",
+    "04.14-R05.png"
+  ],
+  "notes": [
+    {
+      "label": "contain",
+      "value": "contain"
+    },
+    {
+      "label": "fill",
+      "value": "fill"
+    },
+    {
+      "label": "cover",
+      "value": "cover"
+    },
+    {
+      "label": "replace",
+      "value": {
+        "first": {
+          "assetId": "img-c9e56c56fcefa1898b563e4a90093a8302d4b6811de46150a225f895b92678a2",
+          "opacity": 0.65,
+          "fit": "cover",
+          "x": 75,
+          "y": 50,
+          "zoom": 1,
+          "rotation": 90
+        },
+        "changed": {
+          "assetId": "img-ea9f5fe061b15f2cfbf83f49c56dc71690c194d3b0118b0212507d66bbf27d16",
+          "fit": "cover",
+          "x": 50,
+          "y": 50,
+          "zoom": 1
+        },
+        "restored": {
+          "assetId": "img-ea9f5fe061b15f2cfbf83f49c56dc71690c194d3b0118b0212507d66bbf27d16",
+          "fit": "cover",
+          "x": 50,
+          "y": 50,
+          "zoom": 1
+        }
+      }
+    }
+  ],
+  "errors": [],
+  "check": {
+    "state": "未满足",
+    "result": "75% 水平焦点、65% 不透明度并旋转 90° 后更换图像，变为焦点 50%、不透明度 100%、旋转 0°。移除再撤销只恢复换图后的值。",
+    "proof": "scripts/check-follow-canvas.mjs 04.14-R05，04.14-R05.json",
+    "issue": "换图丢失焦点与不透明度",
+    "image": "04.14-R05-after.png"
+  }
+}

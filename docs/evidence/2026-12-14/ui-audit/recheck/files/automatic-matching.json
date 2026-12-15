@@ -1,0 +1,42 @@
+{
+  "noLibrary": {
+    "ok": false,
+    "diagnostics": [
+      {
+        "severity": "error",
+        "code": "unknown-component",
+        "message": "无法定位组件：missing/Demo",
+        "suggestion": "用 search_components 核对库与组件。候选：无"
+      }
+    ],
+    "error": "无法定位组件：missing/Demo 用 search_components 核对库与组件。候选：无",
+    "sources": []
+  },
+  "stale": {
+    "ok": false,
+    "diagnostics": [
+      {
+        "severity": "error",
+        "code": "unknown-component",
+        "message": "无法定位组件：two/gone",
+        "suggestion": "用 search_components 核对库与组件。候选：Demo (Demo), Out (Out)"
+      }
+    ],
+    "error": "无法定位组件：two/gone 用 search_components 核对库与组件。候选：Demo (Demo), Out (Out)",
+    "sources": []
+  },
+  "sameNameA": {
+    "ok": true,
+    "diagnostics": [],
+    "sources": [
+      "demo-9465ebbf-fd2b-4f6d-92ff-1db89d3ee1f1"
+    ]
+  },
+  "sameNameB": {
+    "ok": true,
+    "diagnostics": [],
+    "sources": [
+      "two-a2ed9cdf-5f17-48f9-8d17-5430decb6691"
+    ]
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "name": "gradient",
+  "browser": "158.0.8127.108",
+  "steps": {
+    "alpha": [
+      {
+        "variableId": "Ink",
+        "offset": 0,
+        "color": "#2255AA",
+        "opacity": 0.57
+      },
+      {
+        "variableId": "Brand",
+        "offset": 1,
+        "color": "#2255AA",
+        "opacity": 1
+      }
+    ],
+    "hex": [
+      {
+        "offset": 0,
+        "color": "#acadef",
+        "opacity": 0.57
+      },
+      {
+        "variableId": "Brand",
+        "offset": 1,
+        "color": "#2255AA",
+        "opacity": 1
+      }
+    ]
+  },
+  "completed": true
+}

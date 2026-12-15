@@ -766,11 +766,15 @@ for (const mode of [
       (b) => b.textContent === "打开设计文件…",
     );
     assert.ok(open);
+    const replace = Array.from(ui.body.getElementsByTagName("button")).find(
+      (b) => b.textContent === "替换当前设计…",
+    );
+    assert.ok(replace);
     const asTab = mode === "open then cancel import";
-    await act(() => ui.fire("click", asTab ? open : ui.named("导入设计文件")));
+    await act(() => ui.fire("click", asTab ? open : replace));
     await act(() => ui.fire("change", input));
     assert.equal(read.mock.callCount(), 1);
-    await act(() => ui.fire("click", ui.named("导入设计文件")));
+    await act(() => ui.fire("click", replace));
     assert.equal(click.mock.callCount(), 2);
     const cancelled = mode.endsWith("cancel import");
     const cGate = deferred<string>();
@@ -791,6 +795,14 @@ for (const mode of [
       assert.equal(save.mock.callCount(), 0);
       await act(() => cGate.resolve(JSON.stringify(newer)));
     }
+    if (!asTab) {
+      assert.equal(save.mock.callCount(), 0);
+      const confirm = Array.from(ui.body.getElementsByTagName("button")).find(
+        (b) => b.textContent === "备份并替换",
+      );
+      assert.ok(confirm);
+      await act(() => ui.fire("click", confirm));
+    }
     assert.equal(onOpenFileTab.mock.callCount(), asTab ? 1 : 0);
     assert.equal(save.mock.callCount(), 1);
     const saved = save.mock.calls[0];
@@ -807,7 +819,13 @@ for (const mode of [
       });
       assert.match(target.fileKey, /^forma\.file\./);
       assert.equal(saved.arguments[1]?.replacedDocument, undefined);
-    } else assert.equal(saved.arguments[1]?.replacedDocument, true);
+    } else {
+      assert.equal(saved.arguments[1]?.replacedDocument, true);
+      assert.equal(
+        saved.arguments[1]?.backup?.document.pageBackground,
+        "#123456",
+      );
+    }
     await act(() => ui.fire("click", ui.named("编辑页面背景色颜色")));
     assert.equal(
       ui.named("页面背景色 HEX").value,
@@ -924,7 +942,8 @@ test("R6 recovery guard keeps imported C saved when A's pending restore finishes
     click() {},
     files: [new File([JSON.stringify(imported)], "C.forma.json")],
   });
-  await act(() => ui.fire("click", ui.named("导入设计文件")));
+  // Feed an embedded replacement directly. The visible import button now
+  // opens an independent file and cannot exercise this recovery interleaving.
   await act(() => ui.fire("change", input));
   assert.equal(save.mock.callCount(), 0);
   await act(() => gate.resolve({ ...initialDocument, name: "Recovered A" }));

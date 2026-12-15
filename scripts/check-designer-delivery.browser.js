@@ -1,4 +1,7 @@
-async (page) => {
+async (
+  page,
+  { feedbackZip = "output/playwright/designer-delivery-check.zip" } = {},
+) => {
   const assert = (test, message) => {
     if (!test) throw Error(message);
   };
@@ -204,7 +207,7 @@ async (page) => {
         strFromU8(merged["src/handwritten.txt"]) === "developer file",
       "business code lost",
     );
-    await changed.saveAs("output/playwright/designer-delivery-check.zip");
+    await changed.saveAs(feedbackZip);
     await button("预览").click();
   }
   const samples = [];
@@ -238,6 +241,17 @@ async (page) => {
       "grid spacing " + JSON.stringify(metrics),
     );
     assert(metrics[3].includes("gradient"), "missing gradient after merge");
+    const field = await byId("Name").evaluate((el) => {
+      const input = el.querySelector("input");
+      return [
+        el.clientWidth - input.offsetWidth,
+        getComputedStyle(input).fontSize,
+      ];
+    });
+    assert(
+      field[0] === 24 && field[1] === "16px",
+      "input bounds/font at " + width + ": " + field,
+    );
     samples.push(metrics.slice(0, 3));
   }
   if (!editing) {

@@ -1,0 +1,81 @@
+{
+  "browser": "158.0.8127.108",
+  "log": [
+    [
+      [
+        [
+          "总是执行",
+          ""
+        ],
+        [
+          "如果 · 布尔/New 1",
+          "f2c0f696-73ee-480e-be1b-af3252616c65"
+        ],
+        [
+          "如果 · 数值/New 1",
+          "3a51fae2-ac68-4c80-b2a1-6e63b3461962"
+        ]
+      ]
+    ],
+    [
+      "equals",
+      true,
+      false,
+      "Detail"
+    ],
+    [
+      "equals",
+      true,
+      true,
+      "Sheet"
+    ],
+    [
+      "different",
+      true,
+      true,
+      "Detail"
+    ],
+    [
+      "different",
+      true,
+      false,
+      "Sheet"
+    ],
+    [
+      "greater",
+      15,
+      false,
+      "Detail"
+    ],
+    [
+      "greater",
+      16,
+      false,
+      "Sheet"
+    ],
+    [
+      "less",
+      17,
+      false,
+      "Detail"
+    ],
+    [
+      "less",
+      16,
+      false,
+      "Sheet"
+    ],
+    [
+      {
+        "state": "通过",
+        "proof": "scripts/check-follow-delivery.mjs 06.02-R04",
+        "result": "从「管理原型变量」创建布尔和数值变量。切换布尔值验等于与不等于，数值 16 分别与 15、16、17 比较大小，8 次分支都到预期画板。"
+      }
+    ]
+  ],
+  "result": {
+    "state": "通过",
+    "proof": "scripts/check-follow-delivery.mjs 06.02-R04",
+    "result": "从「管理原型变量」创建布尔和数值变量。切换布尔值验等于与不等于，数值 16 分别与 15、16、17 比较大小，8 次分支都到预期画板。"
+  }
+}

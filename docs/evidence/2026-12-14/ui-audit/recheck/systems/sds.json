@@ -1,0 +1,27 @@
+{
+  "name": "sds",
+  "browser": "158.0.8127.108",
+  "steps": {
+    "import": [
+      "baf0a1b1154a8e4ad98b2143482fddbcbeee13415f7fd672af71d973a67e1c2b",
+      30
+    ],
+    "archived": [
+      269,
+      5,
+      {
+        "text": "fig-7782-32229"
+      }
+    ],
+    "icon": [
+      "fig-565-15434",
+      {
+        "color": "fig-3919-36484",
+        "colorOpacity": "alpha-fig-3919-36484-1"
+      },
+      "#b3b3b3"
+    ],
+    "manager": 269
+  },
+  "completed": true
+}

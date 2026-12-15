@@ -7,11 +7,12 @@ import type {
 } from "../agent/context-builder";
 import type { AgentChatResult } from "../agent/design-engine";
 import type { HtmlArtboardSpec } from "../agent/html-to-forma";
-import {
-  episodeIdentityKey,
-  type DesignEpisode,
-} from "../agent/project-memory";
+import { episodeIdentityKey } from "../agent/episode-identity";
+import type { DesignEpisode } from "../agent/project-memory";
 import type { Transaction } from "../agent/provider";
+import { findInstalledLibrary } from "../domain/library-lookup";
+
+export { findInstalledLibrary };
 
 type GenerationMode = NonNullable<DesignChatContext["generationMode"]>;
 type ComposerMention = AgentMention & { identityKey?: string };
@@ -45,15 +46,6 @@ export function hasAgentSelection(
   selectionCount: number,
 ) {
   return Boolean(selection || selectionCount > 0);
-}
-
-export function findInstalledLibrary(
-  libraries: DesignDocument["libraries"],
-  id?: string | null,
-) {
-  return id && libraries && Object.hasOwn(libraries, id)
-    ? libraries[id]
-    : undefined;
 }
 
 export function scopeProblem(

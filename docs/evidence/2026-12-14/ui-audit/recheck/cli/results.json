@@ -1,0 +1,9 @@
+{
+  "08.08-R05": {
+    "state": "未满足",
+    "result": "真实刷新显示 Codex CLI 已安装，真机完成茶室。独立服务接受控 CLI 时，未安装禁选并给安装提示，旧型号改用 gpt-default 且生成过程明确提示，派发后报错仅发一次。未登录仅写入标准错误并退出时，本机提案提示 codex login，托管直绘只报会话提前结束并误给「继续完成剩余页面」。同样错误经 JSON-RPC 返回可见登录提示。",
+    "proof": "receipt.json、fast-exit-record.json、../agent/network.json、../agent/tea.json、../agent/units.json",
+    "issue": "托管 Codex 丢失未登录提示，误引导继续画页面",
+    "image": "managed-login.png"
+  }
+}

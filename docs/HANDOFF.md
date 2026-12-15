@@ -1,5 +1,20 @@
 # Forma 设计工具交接文档
 
+**0.30.0 · 2026-12-15**　[改版对照与保稿实测](evidence/2026-12-15/flow/README.md) · [复验样例包](evidence/2026-12-15/flow/teahouse-demo.zip) · [73 个浏览器场景和 42 份工程](evidence/2026-12-15/flow/regression.json) · [macOS arm64 桌面验收](evidence/2026-12-15/desktop-0.30.0.json)。发布检查 1,962 通过、2 跳过。桌面为临时签名，未公证。
+
+## 2026-12-15 · 文件、授权与改版对照
+
+[五项 P0](evidence/2026-12-15/p0/README.md)从用户入口复验通过，涉及 7 条需求。原 605 条中 552 通过。新增 [06.07 改版对照](specs/FLOW-COMPARISON.md)四条通过，[当前台账](evidence/2026-12-15/product-review/ledger/index.html)合计 124 模块、609 条，556 通过、39 未满足、10 待验、3 待补证、1 需澄清。其余 598 条沿用复审结果。
+
+[茶单实测](evidence/2026-12-15/flow/README.md)覆盖录制、工程回写、定位、恢复、撤销重做、刷新与四步独立交付，优先于下列修复前记录。执行 `python3 scripts/check-forma-current.py` 复核，`--write` 重建当前台账。外部真机、盲评、独立用户工时未补。
+
+**2026-12-15 · 产品复审。** 从[改版对照与优化排期](initiatives/2026-12-15-forma-product/index.html)进入。[逐号索引](evidence/2026-12-15/product-review/ledger/index.html)保留原 604 条，复审建议 546 沿用通过、44 未满足、10 外部待验、3 待补证、1 需澄清。另列 08.06-R04 跨页后覆盖手改。[五个 P0 与应急办法](evidence/2026-12-15/product-review/README.md)优先。新品牌为[可用素材](../brand/forma/index.html)，工作流为提案。底层治理单列[代码清理课题](initiatives/2026-12-15-code-health/TASKS.md)。
+
+**2026-12-14 · UI 盘点与设计师验收。** 先看[离线查询](evidence/2026-12-14/ui-audit/index.html)或[八组索引](specs/ui/README.md)。沿用原 61 号，补录 62 个模块。[第二轮复核 238 条](evidence/2026-12-14/ui-audit/recheck/README.md)。604 条需求累计 551 通过、43 未满足、[10 条待补外部证据](evidence/2026-12-14/ui-audit/recheck/EXTERNAL.md)，仅历史 0 条。[实测边界与复跑](evidence/2026-12-14/ui-audit/recheck/RUN.md)。更新分册后用 `python3 scripts/check-ui-inventory.py --write` 重建，再无参检查。
+
+
+**2026-12-14 · 0.29.1 移动原型修订。** 在[可编辑副本](evidence/2026-12-14/mobile-pilot/aura-back.forma)预览移动页，滚动后点主按钮进入工作台顶部，再点左上角切换器返回原位置。反馈表单右侧可点按输入。详见[操作、五份工程及逐次记录](evidence/2026-12-14/mobile-pilot/REPORT.md)。[3B](initiatives/2026-12-12-delivery-reliability/TASKS.md) 仍需实体 iOS Safari 和 Android Chrome。iOS 26.2 模拟器在 Aura 原稿进入桌面官网时新旧运行时均有间歇重载，原因待查。0.29.1 为工作区 Web 修订，暂缓打包，桌面下载沿用下方 0.29.0。
+
 **2026-12-12 · 0.29.0 多页同时起稿。** [GitHub 正式版](https://github.com/hope-xw/forma/releases/tag/v0.29.0) · [公开下载核验](evidence/2026-12-12/observed-workflows/publication.json) · [实测与复跑](evidence/2026-12-12/observed-workflows/SUMMARY.md) · [入口与上限](specs/AGENT-DESIGN-DELIVERY.md) · [实施与进度](initiatives/2026-12-12-observed-workflows/TASKS.md)
 
 设计助手内置或托管 Codex，显式开启「多 Agent」。新空白文件、额度满足且并行上限覆盖整批时，计划后可同步起稿 2 至 4 屏，默认首次开启为 3。按屏取消，文档仍依序写入。文字与工作页使用实际收到的增量。托管主任务的 MCP 参数仍整包到达。首批 11 稿加实机和复测 3 稿，共 43 屏分别核对原稿与工程，详见[验收记录](EDITOR-ACCEPTANCE.md)。五题双路次页合计用时减少 34.54%，没有真实账单、外部盲评与团队人时。SDS 同一份 18,360 层原稿有 122 条兼容提示，逐项结构核对和具体画面抽查分开记录。后文的 0.28.0 及更早数据仅代表当时版本。
@@ -169,6 +184,8 @@
 | 6 | **后续能力** · 团队权限与协作、真实模型质量 | 已验证在线与文件式修订、发布凭证、逐组件接收、冲突处理和撤销。团队角色管理与审批单独验收。模型服务按需启用后，再验「生成 → 人工改 A/B → Agent 只改 C → 撤销 C」并评审设计质量。团队协作和企业部署按后续里程碑推进。[迭代计划](ROADMAP.md) |
 
 ## 五、工程入口与复测
+
+**2026-12-15 · 0.29.1 底层清理。** [依赖图与验证记录](evidence/2026-12-15/code-health/REPORT.md)覆盖会话、存储、颜色、图片和服务端 HTML 清洗。另修复 macOS 托管进程结束时偶发的状态查询失败。用 `node scripts/report-dependencies.mjs` 复查静态循环。文件存储与项目记忆仍互引，拆分前先按[后续清单](initiatives/2026-12-15-code-health/TASKS.md)验证跨窗口删除与恢复。未发版。
 
 在 Apple Silicon 的 macOS 安装包上运行 `node scripts/check-desktop-workflows.mjs` 可复测键盘创作、材质多选、网格与蒙版、嵌入字体、创建变体集、系统打开文件和跨重启发布。测试使用临时用户目录及实际 Electron 下载。
 

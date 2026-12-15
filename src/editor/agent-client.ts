@@ -923,6 +923,15 @@ export function fetchSearchProviders(signal?: AbortSignal) {
     signal,
   );
 }
+const searchProviderChanges = new EventTarget();
+export function onSearchProvidersChanged(listener: () => void) {
+  searchProviderChanges.addEventListener("change", listener);
+  return () => searchProviderChanges.removeEventListener("change", listener);
+}
+function notifySearchProviderChange(status: SearchProvidersStatusResponse) {
+  searchProviderChanges.dispatchEvent(new Event("change"));
+  return status;
+}
 export function updateSearchProviders(
   patch: SearchProviderPatch,
   signal?: AbortSignal,
@@ -932,7 +941,7 @@ export function updateSearchProviders(
     "PATCH",
     signal,
     patch,
-  );
+  ).then(notifySearchProviderChange);
 }
 export function deleteSearchProvider(
   id: SearchProviderId,
@@ -942,7 +951,7 @@ export function deleteSearchProvider(
     "search-providers/" + encodeURIComponent(id),
     "DELETE",
     signal,
-  );
+  ).then(notifySearchProviderChange);
 }
 
 export interface ImageProvidersStatusResponse {

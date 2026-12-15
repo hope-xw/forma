@@ -1,0 +1,21 @@
+{
+  "name": "handoff",
+  "browser": "158.0.8127.108",
+  "steps": {
+    "active": 1,
+    "bar": [
+      2,
+      [
+        true,
+        true
+      ]
+    ],
+    "full": [
+      "",
+      0,
+      null
+    ],
+    "blank": "给卡片加标题"
+  },
+  "completed": true
+}

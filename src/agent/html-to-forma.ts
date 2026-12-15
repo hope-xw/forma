@@ -295,7 +295,18 @@ export function sanitizeDesignHtml(
   css = "",
 ): { html: string; css: string } {
   // Template contents belong to an inert document, including image elements.
-  const template = document.createElement("template");
+  return sanitizeDesignTemplate(document.createElement("template"), html, css);
+}
+
+/** Server callers provide a local, non-executing DOM adapter. */
+export function sanitizeDesignTemplate(
+  template: {
+    innerHTML: string;
+    content: { querySelectorAll(selector: "*"): Iterable<Element> };
+  },
+  html: string,
+  css: string,
+) {
   template.innerHTML = html;
   for (const el of template.content.querySelectorAll("*")) {
     const tag = el.localName.toLowerCase();

@@ -1,0 +1,327 @@
+{
+  "inputs": [
+    {
+      "file": "teahouse-react.zip",
+      "sha256": "f4df3009dad968373081606355053da52f9c01474b045bccd9f8d567f0a1c917",
+      "bytes": 73304
+    },
+    {
+      "file": "teahouse.forma",
+      "sha256": "eded3f7778e1221f258a49659feca25c60d1663c8549264cd54e5e134bd7c6af",
+      "bytes": 18636
+    }
+  ],
+  "document": {
+    "id": "3b9548c2-3e51-4b6a-b2ed-004895240833",
+    "revision": 18,
+    "nodes": 207,
+    "equalsProjectDocument": true,
+    "matchingInteractionRules": 6
+  },
+  "environment": {
+    "viewport": {
+      "width": 393,
+      "height": 852
+    },
+    "deviceScaleFactor": 1,
+    "browser": "159.0.8154.59",
+    "node": "v25.8.0",
+    "vite": "7.3.8",
+    "react": "19.3.1",
+    "reactDom": "19.3.1"
+  },
+  "screens": [
+    {
+      "name": "茶单首页",
+      "rootId": "9dcd218c-2bac-4a12-b02e-e6cc260997c1",
+      "label": "查看茶品",
+      "buttonId": "html-8522e42b-cb69-4115-8f4a-e2e401cfec93",
+      "textId": "html-297675a1-44e6-4b51-b1ff-13da7659f58a",
+      "target": "e5ccbe76-88e2-421c-80ca-8f113f4087ae"
+    },
+    {
+      "name": "茶品详情",
+      "rootId": "e5ccbe76-88e2-421c-80ca-8f113f4087ae",
+      "label": "加入订单",
+      "buttonId": "html-e2c04f1d-bc7f-4581-8615-f27d657cb28e",
+      "textId": "html-c3aa5be7-2684-4738-a75e-0b56387c6796",
+      "target": "36ce093f-cb90-4ca5-bc64-b85b90a860ff"
+    },
+    {
+      "name": "确认订单",
+      "rootId": "36ce093f-cb90-4ca5-bc64-b85b90a860ff",
+      "label": "确认下单",
+      "buttonId": "html-d4e05a1d-1d36-4e69-97bb-50d452403628",
+      "textId": "html-cffda848-2e74-4eda-9c51-4fffbca64d14",
+      "target": "f1e0813f-1e16-473f-91dd-7b3b59f59a38"
+    },
+    {
+      "name": "下单成功",
+      "rootId": "f1e0813f-1e16-473f-91dd-7b3b59f59a38",
+      "label": "返回茶单",
+      "buttonId": "html-e20e919a-e845-4bc4-aeff-bae4618a2846",
+      "textId": "html-785b1702-3422-4413-b719-c2654c9da053",
+      "target": "9dcd218c-2bac-4a12-b02e-e6cc260997c1"
+    }
+  ],
+  "variants": {
+    "original": {
+      "injectedFault": false,
+      "pageSha256": "2189dc91ce299490cbb9156f8e3be404743f855c8a1ce2dfcb7e15cd9258c875",
+      "nodesSha256": "0cdafcebfc240ce41bf8ed482efffe6073428ec9cbc114d6d813933a73c89b4e",
+      "steps": [
+        {
+          "png": "original-1.png",
+          "sha256": "d3ab7ea0f62b6b16863277b6c7cb773f95554639d20a63cdad0607db8fc0e6b3",
+          "name": "茶单首页",
+          "rootId": "9dcd218c-2bac-4a12-b02e-e6cc260997c1",
+          "buttonId": "html-8522e42b-cb69-4115-8f4a-e2e401cfec93",
+          "label": "查看茶品",
+          "rect": {
+            "x": 24,
+            "y": 635,
+            "width": 345,
+            "height": 52
+          },
+          "center": {
+            "x": 196.5,
+            "y": 661
+          },
+          "declaredTarget": "e5ccbe76-88e2-421c-80ca-8f113f4087ae",
+          "actualTarget": "e5ccbe76-88e2-421c-80ca-8f113f4087ae",
+          "agreesWithOriginal": true
+        },
+        {
+          "png": "original-2.png",
+          "sha256": "f4cd9373a2632279b6a320036c48f2e9c4a88645b2fe416dfd6901ece39eb728",
+          "name": "茶品详情",
+          "rootId": "e5ccbe76-88e2-421c-80ca-8f113f4087ae",
+          "buttonId": "html-e2c04f1d-bc7f-4581-8615-f27d657cb28e",
+          "label": "加入订单",
+          "rect": {
+            "x": 24,
+            "y": 754,
+            "width": 345,
+            "height": 52
+          },
+          "center": {
+            "x": 196.5,
+            "y": 780
+          },
+          "declaredTarget": "36ce093f-cb90-4ca5-bc64-b85b90a860ff",
+          "actualTarget": "36ce093f-cb90-4ca5-bc64-b85b90a860ff",
+          "agreesWithOriginal": true
+        },
+        {
+          "png": "original-3.png",
+          "sha256": "10d36ba60839a5a0946c1aca0459e1dc1613869a9853a846a495d7dcb58c54e1",
+          "name": "确认订单",
+          "rootId": "36ce093f-cb90-4ca5-bc64-b85b90a860ff",
+          "buttonId": "html-d4e05a1d-1d36-4e69-97bb-50d452403628",
+          "label": "确认下单",
+          "rect": {
+            "x": 24,
+            "y": 736,
+            "width": 345,
+            "height": 52
+          },
+          "center": {
+            "x": 196.5,
+            "y": 762
+          },
+          "declaredTarget": "f1e0813f-1e16-473f-91dd-7b3b59f59a38",
+          "actualTarget": "f1e0813f-1e16-473f-91dd-7b3b59f59a38",
+          "agreesWithOriginal": true
+        },
+        {
+          "png": "original-4.png",
+          "sha256": "b4a0c4f5674c264bbc4d0f39c629a9a4ba842964dff019ba142d57157455ce51",
+          "name": "下单成功",
+          "rootId": "f1e0813f-1e16-473f-91dd-7b3b59f59a38",
+          "buttonId": "html-e20e919a-e845-4bc4-aeff-bae4618a2846",
+          "label": "返回茶单",
+          "rect": {
+            "x": 24,
+            "y": 736,
+            "width": 345,
+            "height": 52
+          },
+          "center": {
+            "x": 196.5,
+            "y": 762
+          },
+          "declaredTarget": "9dcd218c-2bac-4a12-b02e-e6cc260997c1",
+          "actualTarget": "9dcd218c-2bac-4a12-b02e-e6cc260997c1",
+          "agreesWithOriginal": true
+        }
+      ],
+      "returnedHome": true,
+      "errors": []
+    },
+    "broken": {
+      "injectedFault": true,
+      "pageSha256": "0c70cc0cc6e209c1ec5a58ab619279fd90e1bf5e8c3ddf76ab00e3012ca5e898",
+      "nodesSha256": "4f9dfdc91eb9f126979f0a132e1b14ed563b3a80b3406abc6b457bc655ec25a2",
+      "steps": [
+        {
+          "png": "broken-1.png",
+          "sha256": "d3ab7ea0f62b6b16863277b6c7cb773f95554639d20a63cdad0607db8fc0e6b3",
+          "name": "茶单首页",
+          "rootId": "9dcd218c-2bac-4a12-b02e-e6cc260997c1",
+          "buttonId": "html-8522e42b-cb69-4115-8f4a-e2e401cfec93",
+          "label": "查看茶品",
+          "rect": {
+            "x": 24,
+            "y": 635,
+            "width": 345,
+            "height": 52
+          },
+          "center": {
+            "x": 196.5,
+            "y": 661
+          },
+          "declaredTarget": "e5ccbe76-88e2-421c-80ca-8f113f4087ae",
+          "actualTarget": "e5ccbe76-88e2-421c-80ca-8f113f4087ae",
+          "agreesWithOriginal": true
+        },
+        {
+          "png": "broken-2.png",
+          "sha256": "80726153366579bd2fd81e437fc1b41c75771e751bb61586cb7e5456259f6cb7",
+          "name": "茶品详情",
+          "rootId": "e5ccbe76-88e2-421c-80ca-8f113f4087ae",
+          "buttonId": "html-e2c04f1d-bc7f-4581-8615-f27d657cb28e",
+          "label": "去结算",
+          "rect": {
+            "x": 24,
+            "y": 754,
+            "width": 345,
+            "height": 52
+          },
+          "center": {
+            "x": 196.5,
+            "y": 780
+          },
+          "declaredTarget": "36ce093f-cb90-4ca5-bc64-b85b90a860ff",
+          "actualTarget": "f1e0813f-1e16-473f-91dd-7b3b59f59a38",
+          "agreesWithOriginal": false
+        },
+        {
+          "png": "broken-3.png",
+          "sha256": "b4a0c4f5674c264bbc4d0f39c629a9a4ba842964dff019ba142d57157455ce51",
+          "name": "下单成功",
+          "rootId": "f1e0813f-1e16-473f-91dd-7b3b59f59a38",
+          "buttonId": "html-e20e919a-e845-4bc4-aeff-bae4618a2846",
+          "label": "返回茶单",
+          "rect": {
+            "x": 24,
+            "y": 736,
+            "width": 345,
+            "height": 52
+          },
+          "center": {
+            "x": 196.5,
+            "y": 762
+          },
+          "declaredTarget": "9dcd218c-2bac-4a12-b02e-e6cc260997c1",
+          "actualTarget": "9dcd218c-2bac-4a12-b02e-e6cc260997c1",
+          "agreesWithOriginal": true
+        }
+      ],
+      "returnedHome": true,
+      "errors": []
+    },
+    "fixed": {
+      "injectedFault": false,
+      "pageSha256": "2189dc91ce299490cbb9156f8e3be404743f855c8a1ce2dfcb7e15cd9258c875",
+      "nodesSha256": "4f9dfdc91eb9f126979f0a132e1b14ed563b3a80b3406abc6b457bc655ec25a2",
+      "steps": [
+        {
+          "png": "fixed-1.png",
+          "sha256": "d3ab7ea0f62b6b16863277b6c7cb773f95554639d20a63cdad0607db8fc0e6b3",
+          "name": "茶单首页",
+          "rootId": "9dcd218c-2bac-4a12-b02e-e6cc260997c1",
+          "buttonId": "html-8522e42b-cb69-4115-8f4a-e2e401cfec93",
+          "label": "查看茶品",
+          "rect": {
+            "x": 24,
+            "y": 635,
+            "width": 345,
+            "height": 52
+          },
+          "center": {
+            "x": 196.5,
+            "y": 661
+          },
+          "declaredTarget": "e5ccbe76-88e2-421c-80ca-8f113f4087ae",
+          "actualTarget": "e5ccbe76-88e2-421c-80ca-8f113f4087ae",
+          "agreesWithOriginal": true
+        },
+        {
+          "png": "fixed-2.png",
+          "sha256": "80726153366579bd2fd81e437fc1b41c75771e751bb61586cb7e5456259f6cb7",
+          "name": "茶品详情",
+          "rootId": "e5ccbe76-88e2-421c-80ca-8f113f4087ae",
+          "buttonId": "html-e2c04f1d-bc7f-4581-8615-f27d657cb28e",
+          "label": "去结算",
+          "rect": {
+            "x": 24,
+            "y": 754,
+            "width": 345,
+            "height": 52
+          },
+          "center": {
+            "x": 196.5,
+            "y": 780
+          },
+          "declaredTarget": "36ce093f-cb90-4ca5-bc64-b85b90a860ff",
+          "actualTarget": "36ce093f-cb90-4ca5-bc64-b85b90a860ff",
+          "agreesWithOriginal": true
+        },
+        {
+          "png": "fixed-3.png",
+          "sha256": "10d36ba60839a5a0946c1aca0459e1dc1613869a9853a846a495d7dcb58c54e1",
+          "name": "确认订单",
+          "rootId": "36ce093f-cb90-4ca5-bc64-b85b90a860ff",
+          "buttonId": "html-d4e05a1d-1d36-4e69-97bb-50d452403628",
+          "label": "确认下单",
+          "rect": {
+            "x": 24,
+            "y": 736,
+            "width": 345,
+            "height": 52
+          },
+          "center": {
+            "x": 196.5,
+            "y": 762
+          },
+          "declaredTarget": "f1e0813f-1e16-473f-91dd-7b3b59f59a38",
+          "actualTarget": "f1e0813f-1e16-473f-91dd-7b3b59f59a38",
+          "agreesWithOriginal": true
+        },
+        {
+          "png": "fixed-4.png",
+          "sha256": "b4a0c4f5674c264bbc4d0f39c629a9a4ba842964dff019ba142d57157455ce51",
+          "name": "下单成功",
+          "rootId": "f1e0813f-1e16-473f-91dd-7b3b59f59a38",
+          "buttonId": "html-e20e919a-e845-4bc4-aeff-bae4618a2846",
+          "label": "返回茶单",
+          "rect": {
+            "x": 24,
+            "y": 736,
+            "width": 345,
+            "height": 52
+          },
+          "center": {
+            "x": 196.5,
+            "y": 762
+          },
+          "declaredTarget": "9dcd218c-2bac-4a12-b02e-e6cc260997c1",
+          "actualTarget": "9dcd218c-2bac-4a12-b02e-e6cc260997c1",
+          "agreesWithOriginal": true
+        }
+      ],
+      "returnedHome": true,
+      "errors": []
+    }
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "before Pixel 7": {
+    "start": 68,
+    "end": 54,
+    "value": "qa"
+  },
+  "before iPhone 14": {
+    "start": 68,
+    "end": 68,
+    "value": "qa"
+  },
+  "after Pixel 7": {
+    "start": 68,
+    "end": 68,
+    "value": "qa"
+  },
+  "after iPhone 14": {
+    "start": 68,
+    "end": 68,
+    "value": "qa"
+  }
+}

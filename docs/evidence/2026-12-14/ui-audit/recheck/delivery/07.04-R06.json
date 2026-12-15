@@ -1,0 +1,29 @@
+{
+  "browser": "158.0.8127.108",
+  "log": [
+    [
+      ".cta {\n  box-sizing: border-box;\n  display: flex;\n  align-items: center;\n  justify-content: center;\n  width: 256px;\n  height: 64px;\n  padding: 4px 12px 2px 32px;\n  padding-left: calc(var(--indent) * 1px);\n  background-color: #f5f6f8;\n  color: #222222;\n  font-size: 16px;\n}"
+    ],
+    [
+      [
+        "32px",
+        "24px"
+      ]
+    ],
+    [
+      "<button\n  style={{\n    boxSizing: \"border-box\",\n    display: \"flex\",\n    alignItems: \"center\",\n    justifyContent: \"center\",\n    width: \"256px\",\n    height: \"64px\",\n    padding: \"4px 12px 2px 32px\",\n    paddingLeft: \"calc(var(--indent) * 1px)\",\n    backgroundColor: \"#f5f6f8\",\n    color: \"#222222\",\n    fontSize: \"16px\",\n  }}\n>{\"增长 < 1% > {\\\"目标\\\"}\"}</button>"
+    ],
+    [
+      {
+        "state": "通过",
+        "proof": "scripts/check-follow-delivery.mjs 07.04-R06",
+        "result": "含 <、>、花括号与引号正文复制为 TSX 后 esbuild 编译通过。复制的 CSS 在隔离 DOM 将 32、24 解析为 32px、24px，React 语法取真实键 indent-32。"
+      }
+    ]
+  ],
+  "result": {
+    "state": "通过",
+    "proof": "scripts/check-follow-delivery.mjs 07.04-R06",
+    "result": "含 <、>、花括号与引号正文复制为 TSX 后 esbuild 编译通过。复制的 CSS 在隔离 DOM 将 32、24 解析为 32px、24px，React 语法取真实键 indent-32。"
+  }
+}

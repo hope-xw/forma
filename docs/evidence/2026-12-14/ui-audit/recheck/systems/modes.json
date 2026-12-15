@@ -1,0 +1,35 @@
+{
+  "name": "modes",
+  "browser": "158.0.8127.108",
+  "steps": {
+    "clone": [
+      "#2255AA",
+      "#2255AA",
+      true
+    ],
+    "removed": {
+      "id": "Palette",
+      "name": "Palette",
+      "defaultModeId": "d352fb58-04c3-49ed-8fd3-d0e253b39311",
+      "modes": [
+        {
+          "id": "b",
+          "name": "Night"
+        },
+        {
+          "id": "d352fb58-04c3-49ed-8fd3-d0e253b39311",
+          "name": "Contrast"
+        }
+      ]
+    },
+    "restored": [
+      [
+        "Day",
+        "Night",
+        "Contrast"
+      ],
+      "#2255AA"
+    ]
+  },
+  "completed": true
+}

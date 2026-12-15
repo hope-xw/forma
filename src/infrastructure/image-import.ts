@@ -1,3 +1,4 @@
+import { assetHash } from "../domain/asset-bytes";
 import type { ImageAsset } from "../domain/images";
 export async function readImage(
   file: File,
@@ -21,7 +22,7 @@ export async function readImage(
   const { width, height } = bitmap;
   bitmap.close();
   if (width > 32768 || height > 32768) throw new Error("图片边长超过 32768px");
-  const digest = new Uint8Array(await crypto.subtle.digest("SHA-256", bytes));
+  const digest = await assetHash(view);
   const data = await new Promise<string>((resolve, reject) => {
     const reader = new FileReader();
     reader.onerror = () => reject(reader.error);
@@ -29,9 +30,7 @@ export async function readImage(
     reader.readAsDataURL(blob);
   });
   return {
-    id:
-      "img-" +
-      Array.from(digest, (n) => n.toString(16).padStart(2, "0")).join(""),
+    id: "img-" + digest,
     image: { name: file.name.slice(0, 255) || "图片", width, height, data },
   };
 }

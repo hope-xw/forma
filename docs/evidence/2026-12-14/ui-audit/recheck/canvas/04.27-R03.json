@@ -1,0 +1,24 @@
+{
+  "browser": "158.0.8127.108",
+  "viewport": {
+    "width": 1460,
+    "height": 960
+  },
+  "entry": "http://127.0.0.1:5202/?editor=1",
+  "ids": "04.27-R03",
+  "notes": [
+    {
+      "label": "keyboard+AX",
+      "value": {
+        "snapshot": "- switch \"News\" [checked]",
+        "active": "<button aria-label=\"News\" type=\"button\" role=\"switch\" aria-checked=\"true\" style=\"position: absolute; inset: 0px; width: 100%; height: 100%; padding: 0px; margin: 0px; border: 0px; border-radius: inher"
+      }
+    }
+  ],
+  "errors": [],
+  "check": {
+    "state": "待验",
+    "result": "预览中聚焦 Email 输入框读到 hello，Tab 后记录焦点及 News 开关无障碍树，aria-checked 为 true。隔离无头浏览器不能核对系统读屏实际播报。",
+    "proof": "scripts/check-follow-canvas.mjs 04.27-R03，04.27-R03.json"
+  }
+}

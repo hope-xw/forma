@@ -1,0 +1,20 @@
+{
+  "name": "snapshot",
+  "steps": {
+    "before": [
+      "0dea796772ab812b6fcb9fda615fea00bbec49e079e38fdaf09ab3f11f98ca96",
+      "1941e9b9b7531df94e87a8fcbdff6ebf987e4a8a92948ec7b9064e25d504561a",
+      20,
+      "本轮交付物\n文件保留本轮完成时的版本\n下载可编辑设计稿当前设计文件 · .forma · 3 KB\n下载 React 工程整文件源码 ZIP 已生成 · 未执行独立构建 · 42 KB\n定位当前画板\n试玩当前原型"
+    ],
+    "after": [
+      "0dea796772ab812b6fcb9fda615fea00bbec49e079e38fdaf09ab3f11f98ca96",
+      "1941e9b9b7531df94e87a8fcbdff6ebf987e4a8a92948ec7b9064e25d504561a",
+      0,
+      "本轮交付物\n文件保留本轮完成时的版本\n下载可编辑设计稿当前设计文件 · .forma · 3 KB\n下载 React 工程整文件源码 ZIP 已生成 · 未执行独立构建 · 42 KB"
+    ],
+    "rollback": [],
+    "finished": true
+  },
+  "completed": true
+}

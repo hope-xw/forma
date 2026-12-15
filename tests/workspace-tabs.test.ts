@@ -258,6 +258,24 @@ test("at 24 tabs only the oldest eligible tab is displaced; fully protected tabs
   assert.equal(openTab(blocked, file("1")).activeTabId, "file:1");
 });
 
+test("capacity and boot pruning keep dirty tabs even when no save or stream is active", () => {
+  const full = opened(...files(23));
+  const guarded = updateTabMeta(full, "file:1", { dirty: true });
+  const next = openTab(guarded, file("new"));
+  assert.equal(next.tabs.length, 24);
+  assert.ok(next.tabs.some((item) => item.id === "file:1" && item.dirty));
+  assert.equal(
+    next.tabs.some((item) => item.id === "file:2"),
+    false,
+  );
+  const occupied = guarded.tabs.reduce(
+    (state, tab) => updateTabMeta(state, tab.id, { dirty: true }),
+    guarded,
+  );
+  assert.equal(openTab(occupied, file("new")), occupied);
+  assert.equal(pruneMissingFileTabs(occupied, new Set()), occupied);
+});
+
 test("closing the active tab selects its right neighbor, then its left neighbor and Home", () => {
   const state = activateTab(opened(file("A"), sample, file("C")), sample.id);
   assert.equal(closeTab(state, "file:A").activeTabId, sample.id);

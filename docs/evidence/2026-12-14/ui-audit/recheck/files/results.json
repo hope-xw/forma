@@ -1,0 +1,699 @@
+{
+  "01.01-R05": {
+    "state": "通过",
+    "result": "文件菜单 21 个可用入口实测首末、上下循环和 Esc 关闭，焦点回文件菜单。",
+    "proof": "scripts/check-follow-files.mjs menu"
+  },
+  "01.01-R06": {
+    "state": "通过",
+    "result": "新建空稿无前版时提示本机没有更早的保存版本，进入开发检查后恢复和颜色配置均禁用。",
+    "proof": "scripts/check-follow-files.mjs menu"
+  },
+  "01.02-R06": {
+    "state": "通过",
+    "result": "从本机文件列表逐行下载当前主件稿和已保存副本，均为 .forma，解包名和主件 documentId 与选中行相符。",
+    "proof": "scripts/check-follow-files.mjs files"
+  },
+  "01.02-R07": {
+    "state": "通过",
+    "result": "复制含本地和外部主件的稿，副本文档 ID 更新，本地主件改指副本，外部主件仍指 other。",
+    "proof": "scripts/check-follow-files.mjs files"
+  },
+  "01.03-R03": {
+    "state": "通过",
+    "result": "全选、group、ugrp 中英文与顺序检索命中，六种命令执行七次后最近区仅五项，再次适应画布移至首位。",
+    "proof": "scripts/check-follow-files.mjs commands"
+  },
+  "01.03-R04": {
+    "state": "通过",
+    "result": "四态共查 12 项，受保护子层允许名称覆盖，其余 11 项均禁用，方向键跳过禁用项，退出选区保持。",
+    "proof": "scripts/check-follow-files.mjs guard"
+  },
+  "01.04-R04": {
+    "state": "通过",
+    "result": "Chrome 用 CDP 输入法组合 rft 后提交中文rft，改名与画布原位文字均仅写入目标层，下载仍为单文本层。",
+    "proof": "scripts/check-follow-files.mjs ime"
+  },
+  "01.05-R04": {
+    "state": "未满足",
+    "result": "单选复制 CSS 和 SVG 可读。多选两个宽度不同的层，两份剪贴板文本都与首层完全相同，菜单未提示只复制首层。",
+    "proof": "scripts/check-follow-files.mjs copy",
+    "issue": "多选复制 CSS 或 SVG 未说明仅取首层",
+    "image": "01.05-R04.png"
+  },
+  "01.05-R05": {
+    "state": "通过",
+    "result": "右击实例定位至主件，受保护实例无法改结构，分离后允许。锁定层不可沉淀，单选普通可复用层可通过组织菜单打开沉淀窗口。",
+    "proof": "scripts/check-follow-files.mjs protect"
+  },
+  "01.07-R03": {
+    "state": "通过",
+    "result": "移动、桌面各从首页与空白稿引导创建，下载核对 393×852、1440×900，四稿切回后各仅一个画板。",
+    "proof": "scripts/check-follow-files.mjs frames"
+  },
+  "01.07-R04": {
+    "state": "通过",
+    "result": "空稿收起引导、AI 起稿打开助手后，未配置模型也能用 R 拖绘矩形，两稿下载均有 rectangle。",
+    "proof": "scripts/check-follow-files.mjs ai"
+  },
+  "01.07-R05": {
+    "state": "通过",
+    "result": "两份同项目稿在最近、全部和项目均列出，未归类为空。名称排序、单稿检索、清空无结果、两种视图均正确，卡片标注项目和 1 页。",
+    "proof": "scripts/check-follow-files.mjs projects"
+  },
+  "01.07-R06": {
+    "state": "通过",
+    "result": "首页提示须在具体文件配对。返回后仍仅工作台，按新建设计进入文件菜单可得到非空配对密钥，关闭独立浏览器上下文结束测试。",
+    "proof": "scripts/check-follow-files.mjs mcp"
+  },
+  "01.07-R08": {
+    "state": "未满足",
+    "result": "阻断目录能提示检查本地存储权限。完全无 IndexedDB 时可建项目，点项目内新建移动稿直接显示 Cannot read properties of undefined (reading open)，未提示分组持久化限制。",
+    "proof": "scripts/check-follow-files.mjs storage",
+    "issue": "本地存储不可用时首页泄露底层异常",
+    "image": "01.07-R08.png"
+  },
+  "01.08-R05": {
+    "state": "通过",
+    "result": "删除提示说明移除历史档案、文件转入未归类。取消后两稿仍在，再确认后项目消失，未归类保留两稿。",
+    "proof": "scripts/check-follow-files.mjs projects"
+  },
+  "01.08-R06": {
+    "state": "通过",
+    "result": "项目默认库改为 Material，移出乙稿后乙切到个人空间、甲仍归原项目且安装定义未变，首页显示原项目仅一稿。结合本轮历史档案回归验证迁移、同项目召回与跨项目隔离。",
+    "proof": "scripts/check-follow-files.mjs browse + scripts/check-agent-canvas-chat.browser.js 历史需求档案"
+  },
+  "01.09-R06": {
+    "state": "通过",
+    "result": "C 拖至 A 前且工作台固定，工作台不可关、末项不可关右侧。新窗口打开 A 地址，先关右侧 B 再关其他 C，顺序撤回 C、B。",
+    "proof": "scripts/check-follow-files.mjs tabs"
+  },
+  "01.09-R07": {
+    "state": "未满足",
+    "result": "Web 新开 25 稿，24 签含工作台，替换前两稿。Alt+W 连关 12 稿仅恢复后 10 稿。另对实际标签状态函数注入忙碌首项与未保存次项，次项被淘汰且未入可恢复栈。",
+    "proof": "scripts/check-follow-files.mjs tablimit capacity · capacity.json",
+    "issue": "标签满额淘汰未保存稿且未入恢复栈"
+  },
+  "01.09-R08": {
+    "state": "通过",
+    "result": "拖至标签栏，原生包打开并读回文件名，Figma 弹出报告，取消后拖坏文件可见失败提示并能回首页。",
+    "proof": "scripts/check-follow-files.mjs drop"
+  },
+  "01.10-R04": {
+    "state": "通过",
+    "result": "在 B 的文件浏览器导入 A 后新增独立标签，下载确认 A 为 393 宽，返回 B 后 URL 与下载文档深比较均不变。",
+    "proof": "scripts/check-follow-files.mjs independent"
+  },
+  "01.10-R06": {
+    "state": "通过",
+    "result": "工作台项目内拖原生稿后归属正确，下载字体字节一致。批量拖入被拒绝。",
+    "proof": "scripts/check-follow-files.mjs dropFont"
+  },
+  "01.10-R07": {
+    "state": "通过",
+    "result": "拦住原位文件读取后分别切稿、重新选择替代稿，释放迟到结果均未改写。清空后重选同一个原件仍能载入。",
+    "proof": "scripts/check-follow-files.mjs late"
+  },
+  "01.11-R02": {
+    "state": "通过",
+    "result": "原版 Apple iOS 27 Sketch 从界面重导入、保存、刷新并下载复读。36 页、13,914 源层、4,798 关联实例，名称、文字、主件、父子、层序与来源引用均零偏差。",
+    "proof": "scripts/check-follow-files-sources.mjs apple · apple.json"
+  },
+  "01.11-R03": {
+    "state": "通过",
+    "result": "SDS 固定哈希原稿 30 页、18,360 层，227/227 状态目标匹配，独立运行时在 Chrome、Firefox、WebKit 各测 11 个开关与中断。118 条兼容提示仍需按稿复核。",
+    "proof": "scripts/check-follow-files-sources.mjs sds · sds.json"
+  },
+  "01.11-R04": {
+    "state": "通过",
+    "result": "延迟 worker 后预检禁止提交，取消目录仍空。保存中关闭及提交禁用、Esc 无效。制造项目写入失败后重试，仅一次 worker 保存，项目最终仅一稿。",
+    "proof": "scripts/check-follow-files.mjs saveGate"
+  },
+  "01.11-R05": {
+    "state": "通过",
+    "result": "SDS 新导入 118 条默认归类，163 条旧报告默认明细。类别、图层与说明检索、零结果清空有效，显示更多逐次 50→100→150。",
+    "proof": "scripts/check-follow-files.mjs reports"
+  },
+  "01.11-R06": {
+    "state": "通过",
+    "result": "110 条同类展开 30，余 80。完整 JSON 与原 163 条诊断深比较一致，点击已映射层选中 map。",
+    "proof": "scripts/check-follow-files.mjs reports"
+  },
+  "01.11-R07": {
+    "state": "通过",
+    "result": "自建 Sketch 含空名矩形、缺失字体的 U+E000 文本、末矩形。导入后导出 .forma 的层序、空名与原文均保留，报告标出缺字库。",
+    "proof": "scripts/check-follow-files.mjs glyph",
+    "meta": [
+      {
+        "node": "text",
+        "detail": "此环境未能载入本机字体 FormaMissingQaFace，改字或调整排版时将使用替代字体。",
+        "count": 1
+      }
+    ]
+  },
+  "01.12-R01": {
+    "state": "通过",
+    "result": "使用中央目录前补齐空间的真实有效 ZIP，256 MiB Figma 可预检，512 MiB 包可重读。各超 1 字节分别提示上限，原稿保留。",
+    "proof": "scripts/check-follow-files.mjs limit"
+  },
+  "01.12-R02": {
+    "state": "通过",
+    "result": "含 2,112 条诊断、两个共享同图层、字体与实例的稿经编辑器导出为 document.parts.ndjson，重读后逐层 ID、实例、媒体、字体与完整报告一致。",
+    "proof": "scripts/check-follow-files.mjs big"
+  },
+  "01.12-R03": {
+    "state": "通过",
+    "result": "诊断 2,112 条的稿改名、改层、刷新再恢复，层名退回，稿名保留。截断包、损坏媒体均被阻止，重开后字体、媒体字节与两层同图引用不变。",
+    "proof": "scripts/check-follow-files.mjs big"
+  },
+  "01.13-R01": {
+    "state": "通过",
+    "result": "安装版 0.29.0 离屏隔离数据目录，原生 open-file 加载 shared-paint.fig，保存刷新后读取 forma:、Figma、1 页、6 源记录、2 节点。",
+    "proof": "scripts/check-follow-files-sources.mjs desktop · desktop.json"
+  },
+  "01.13-R02": {
+    "state": "待验",
+    "result": "离屏安装版注入 open-file，四种文件均在独立窗口进入画布，菜单取消保留原地址。未操作 Finder、冷启动关联及真实系统快捷键。",
+    "proof": "scripts/check-follow-files-desktop.mjs（安装版 0.29.0）"
+  },
+  "01.13-R03": {
+    "state": "待验",
+    "result": "隔离安装版原生菜单保存、原路径更新、取消另存再保存、另存、保存本地副本、再次保存后解包三份文件，原/副本保留取消后，新路径为另存后。选择器返回值由测试注入，未操作系统快捷键与真实保存窗口。",
+    "proof": "scripts/check-follow-files-desktop.mjs（安装版 0.29.0）"
+  },
+  "01.13-R04": {
+    "state": "待验",
+    "result": "离屏安装版触发新标签、关闭、重开、新窗口，指定焦点时仅目标窗口减少一签。尚未验证真实前台快捷键与系统窗口关闭。",
+    "proof": "scripts/check-follow-files-desktop.mjs（安装版 0.29.0）"
+  },
+  "01.13-R05": {
+    "state": "待验",
+    "result": "离屏安装版原生菜单撤销、重做后画板数分别减一、恢复，标尺显示，触发 100% 缩放，输入框全选。未操作系统剪贴板、全屏与实际前台焦点。",
+    "proof": "scripts/check-follow-files-desktop.mjs（安装版 0.29.0）"
+  },
+  "01.14-R04": {
+    "state": "通过",
+    "result": "首页、编辑器均显示当前版本 v0.29.1，逐项核对 35 条公开记录，含 0.29.0，未单列 0.29.1。",
+    "proof": "scripts/check-follow-files.mjs version"
+  },
+  "01.15-R03": {
+    "state": "通过",
+    "result": "Chrome 首次悬停测到 265 ms 出现，500 ms 窗内换目标与冷态 Tab 均即时显示，触摸指针事件等待 340 ms 无提示。",
+    "proof": "scripts/check-follow-files.mjs tooltip"
+  },
+  "01.15-R04": {
+    "state": "未满足",
+    "result": "四角均翻转，最小边距 3 px，低于 8 px，禁用按钮也可提示，实测四处间隔 9、4、9、8 px，未均为 9 px。",
+    "proof": "scripts/check-follow-files.mjs corners · tooltip.json",
+    "issue": "提示翻转后与目标间距不一致",
+    "image": "01.15-R04.png",
+    "meta": [
+      {
+        "requested": "top",
+        "actual": "bottom",
+        "anchor": {
+          "x": 1,
+          "y": 1,
+          "width": 36,
+          "height": 36
+        },
+        "tooltip": {
+          "x": 8,
+          "y": 46,
+          "width": 248,
+          "height": 63.4375
+        },
+        "gap": 9,
+        "padding": 8
+      },
+      {
+        "requested": "right",
+        "actual": "left",
+        "anchor": {
+          "x": 1455,
+          "y": 1,
+          "width": 36,
+          "height": 36
+        },
+        "tooltip": {
+          "x": 1203,
+          "y": 8,
+          "width": 248,
+          "height": 63.4375
+        },
+        "gap": 4,
+        "padding": 8
+      },
+      {
+        "requested": "left",
+        "actual": "right",
+        "anchor": {
+          "x": 1,
+          "y": 904,
+          "width": 36,
+          "height": 36
+        },
+        "tooltip": {
+          "x": 46,
+          "y": 880,
+          "width": 248,
+          "height": 63.4375
+        },
+        "gap": 9,
+        "padding": 6.5625
+      },
+      {
+        "requested": "bottom",
+        "actual": "top",
+        "anchor": {
+          "x": 1455,
+          "y": 904,
+          "width": 36,
+          "height": 36
+        },
+        "tooltip": {
+          "x": 1249,
+          "y": 833,
+          "width": 248,
+          "height": 63.4375
+        },
+        "gap": 7.5625,
+        "padding": 3
+      }
+    ]
+  },
+  "01.15-R05": {
+    "state": "通过",
+    "result": "首页切换浅色后新建甲乙，切换并刷新，两个编辑器均保持浅色。逐稿比较前后设计文档，主题和色域相关字段没有变化。",
+    "proof": "scripts/check-follow-files.mjs theme"
+  },
+  "01.16-R04": {
+    "state": "通过",
+    "result": "浏览器独立挂载实际 ToastHost，以可控时钟验证普通 4.5 秒、警告 8 秒（前 400 ms 在、后 100 ms 消失），悬停及焦点暂停，三来源同文单条，错误可手动关。",
+    "proof": "scripts/check-follow-files.mjs toast"
+  },
+  "01.16-R05": {
+    "state": "通过",
+    "result": "库管理嵌套 Code Connect，Tab 十次均在最上层，Esc 仅退一层。关闭后切甲稿，焦点没有落入隐藏标签。",
+    "proof": "scripts/check-follow-files.mjs modal"
+  },
+  "01.17-R01": {
+    "state": "通过",
+    "result": "真实资源侧栏与本机文件弹窗分别注入渲染错误，展开可见详情，取消故障后重新加载并返回图层，两次均能新增画板及下载。",
+    "proof": "scripts/check-follow-files.mjs faultPanel"
+  },
+  "01.17-R02": {
+    "state": "通过",
+    "result": "独立渲染真实恢复边界注入异常，首包无 preview.svg，阻断首个下载后回退 .forma.json，两者均在编辑器重新载入。两次下载均失败时显示原因。",
+    "proof": "scripts/check-follow-files.mjs fault"
+  },
+  "02.01-R05": {
+    "state": "通过",
+    "result": "26 页折叠显示活动页卷0，拖至上下限对应 360 和 56 px，滚至末页时图层滚动值仍为 0。",
+    "proof": "scripts/check-follow-files.mjs scroll"
+  },
+  "02.01-R06": {
+    "state": "通过",
+    "result": "右击非活动乙页改名并复制，下载可见辅助线新 ID 同坐标、跳转指向副本画板。删另乙、甲页后仅一页时删除禁用。",
+    "proof": "scripts/check-follow-files.mjs pages"
+  },
+  "02.02-R05": {
+    "state": "通过",
+    "result": "名称组合画板、文本、矢量、组件四种筛选，祖先保留，组件筛出主件与实例，清空后完整可见层序恢复。",
+    "proof": "scripts/check-follow-files.mjs filters"
+  },
+  "02.02-R06": {
+    "state": "通过",
+    "result": "351 层重开根层折叠，展开 26 px 行滚至末层 i0，↑ 到 i1，Home 选择首层。",
+    "proof": "scripts/check-follow-files.mjs virtual"
+  },
+  "02.02-R07": {
+    "state": "未满足",
+    "result": "方向键和首末项正常。Shift 选 c、b 后按 ⌘ 增选 a 再取消 b，画布和树均选 c、a，键盘焦点仍在未选的 b。",
+    "proof": "scripts/check-follow-files.mjs tree",
+    "issue": "取消多选后图层树焦点滞留",
+    "image": "02.02-R07.png"
+  },
+  "02.03-R04": {
+    "state": "通过",
+    "result": "名称、输入与操作类别、次操作说明均可找到按钮，筛选后清空恢复分类数量，零结果有提示，列表、两列网格与所选详情一致。",
+    "proof": "scripts/check-follow-files.mjs search"
+  },
+  "02.03-R05": {
+    "state": "通过",
+    "result": "预览 Dark/Large/Pressed 时图层数匹配、画布仍仅 1 层。确认后选中正确变体，在锁定画板上再次插入提示锁定且下载节点不变。",
+    "proof": "scripts/check-follow-files.mjs detail"
+  },
+  "02.04-R04": {
+    "state": "通过",
+    "result": "保存普通画板后生成主件，保存其实例生成无 master 的独立快照。点击即保存，无取消步骤，撤销后原实例引用不变。",
+    "proof": "scripts/check-follow-files.mjs snapshot"
+  },
+  "02.04-R05": {
+    "state": "通过",
+    "result": "内置 Mobile r1→r2 审阅取消第二项，下载首项更新、第二项保留旧说明。延迟外部库读取后切稿，新稿无迟到库。",
+    "proof": "scripts/check-follow-files.mjs upgrade"
+  },
+  "02.05-R04": {
+    "state": "通过",
+    "result": "本机拦截 GET/PUT 实测首次仅一次写入，再发同稿提示相同快照，异库、同号异稿、更高版本、旧版无 ETag 全部阻止后续 PUT。",
+    "proof": "scripts/check-follow-files.mjs publish"
+  },
+  "02.05-R05": {
+    "state": "通过",
+    "result": "非本机明文地址带测试凭证时界面拒绝，本机模拟成功发布后截取剪贴板写入值与订阅地址一致。",
+    "proof": "scripts/check-follow-files.mjs publish"
+  },
+  "02.06-R03": {
+    "state": "通过",
+    "result": "管理中心空地址禁用，订阅在资源面板可见。移除后检查并重装 r3，查看 r4 审阅、取消订阅，资源入口同步移除。",
+    "proof": "scripts/check-follow-files.mjs online"
+  },
+  "02.06-R04": {
+    "state": "通过",
+    "result": "以本机拦截响应模拟异库、旧版 r2、同号异名，分别显示错库、远端较早、快照不同，下载保持原名与 r3。",
+    "proof": "scripts/check-follow-files.mjs online"
+  },
+  "02.07-R04": {
+    "state": "通过",
+    "result": "新增 In、更新 Demo、移除 Out 均在审阅中，切换 Demo 的两种变体预览，点受影响实例从第二页回到第一页并选中原实例。",
+    "proof": "scripts/check-follow-files.mjs review"
+  },
+  "02.07-R05": {
+    "state": "通过",
+    "result": "变量、共享样式同时冲突时按钮禁用。取消、全保留、全采用、导入副本四次对比定义值和原实例连接，副本独立且旧实例仍连 demo。",
+    "proof": "scripts/check-follow-files.mjs conflicts"
+  },
+  "02.07-R06": {
+    "state": "未满足",
+    "result": "现有组件不变、只修订共享变量与样式时可审阅、采用并撤销，变量 22→18→22。传入 components 为空的同库修订时界面报 Too small，无法进入审阅。",
+    "proof": "scripts/check-follow-files.mjs zero",
+    "issue": "纯变量样式库被组件数下限拦截",
+    "image": "02.07-R06.png"
+  },
+  "02.08-R02": {
+    "state": "通过",
+    "result": "拖至第 12%、88%、50% 分别前插、后插、嵌套，再拖回根层位于 C 前，x 仍为 0，一步撤销恢复完整嵌套节点。",
+    "proof": "scripts/check-follow-files.mjs drag"
+  },
+  "02.08-R03": {
+    "state": "未满足",
+    "result": "拖至自身、子层时结构不变。拖到受保护实例行正中时，未嵌套但发生同级层序移动。",
+    "proof": "scripts/check-follow-files.mjs protect",
+    "issue": "实例中部拒绝嵌套却改写同级层序",
+    "image": "02.08-R03.png"
+  },
+  "02.08-R04": {
+    "state": "通过",
+    "result": "三个同级画板均含标题，选择匹配后仅两块矩形入选，排除同名文本。",
+    "proof": "scripts/check-follow-files.mjs matching"
+  },
+  "02.08-R05": {
+    "state": "通过",
+    "result": "双击改名 Esc 取消、Enter 提交，隐藏、显示、再隐藏与画布同步，刷新后仍隐藏。",
+    "proof": "scripts/check-follow-files.mjs rename"
+  },
+  "02.08-R06": {
+    "state": "通过",
+    "result": "图层树存在主件、实例、受保护子层与两种 DEV 标识。添加画板后选中新增 frame，下载核对原实例和子层深比较无变化。",
+    "proof": "scripts/check-follow-files.mjs badges"
+  },
+  "02.09-R06": {
+    "state": "通过",
+    "result": "空选复制返回 #F3F5F9，拒绝剪贴板写入提示失败。全锁定色卡禁用，混选仅未锁定层变色。",
+    "proof": "scripts/check-follow-files.mjs colors"
+  },
+  "02.09-R07": {
+    "state": "通过",
+    "result": "已有同键颜色未覆盖，写入 19 个缺失色后按钮禁用，自建色单列，浅深语义色逐条与定义相同，均有圆角和间距。",
+    "proof": "scripts/check-follow-files.mjs tokens"
+  },
+  "02.09-R08": {
+    "state": "通过",
+    "result": "已有文本应用首项后字号、行高、字重为 34/41/700，取消选区点第二项插入同名示例文字。",
+    "proof": "scripts/check-follow-files.mjs type"
+  },
+  "02.10-R04": {
+    "state": "通过",
+    "result": "四卡查看规范均进入对应体系，逐库核对可浏览组件、定义变体、页面数（顺序同前）Forma Mobile/44/290/4，Material Design 3/18/136/2，Ant Design 5/20/156/2，shadcn/ui/16/104/2。",
+    "proof": "scripts/check-follow-files.mjs official",
+    "meta": [
+      [
+        "Forma Mobile",
+        44,
+        290,
+        4
+      ],
+      [
+        "Material Design 3",
+        18,
+        136,
+        2
+      ],
+      [
+        "Ant Design 5",
+        20,
+        156,
+        2
+      ],
+      [
+        "shadcn/ui",
+        16,
+        104,
+        2
+      ]
+    ]
+  },
+  "02.10-R05": {
+    "state": "通过",
+    "result": "四体系十套样板深浅各插入一次，20 次逐项核对根尺寸、选中目标、未锁子层与撤销，A 启用 Material 后 B 仍关闭。",
+    "proof": "scripts/check-follow-files.mjs templates",
+    "meta": [
+      [
+        "平板 · 声场音乐工作台",
+        "Light",
+        1440,
+        1024,
+        14
+      ],
+      [
+        "手机 · 设置",
+        "Light",
+        390,
+        844,
+        12
+      ],
+      [
+        "手机 · 内容发现",
+        "Light",
+        390,
+        844,
+        8
+      ],
+      [
+        "平板 · 工作空间",
+        "Light",
+        1194,
+        834,
+        10
+      ],
+      [
+        "平板 · 声场音乐工作台",
+        "Dark",
+        1440,
+        1024,
+        14
+      ],
+      [
+        "手机 · 设置",
+        "Dark",
+        390,
+        844,
+        12
+      ],
+      [
+        "手机 · 内容发现",
+        "Dark",
+        390,
+        844,
+        8
+      ],
+      [
+        "平板 · 工作空间",
+        "Dark",
+        1194,
+        834,
+        10
+      ],
+      [
+        "Android 应用首页",
+        "Light",
+        390,
+        844,
+        15
+      ],
+      [
+        "Android 系统设置",
+        "Light",
+        390,
+        844,
+        25
+      ],
+      [
+        "Android 应用首页",
+        "Dark",
+        390,
+        844,
+        15
+      ],
+      [
+        "Android 系统设置",
+        "Dark",
+        390,
+        844,
+        25
+      ],
+      [
+        "AntD 中后台工作台",
+        "Light",
+        1440,
+        900,
+        34
+      ],
+      [
+        "AntD 筛选列表与表单弹窗",
+        "Light",
+        1440,
+        900,
+        37
+      ],
+      [
+        "AntD 中后台工作台",
+        "Dark",
+        1440,
+        900,
+        34
+      ],
+      [
+        "AntD 筛选列表与表单弹窗",
+        "Dark",
+        1440,
+        900,
+        37
+      ],
+      [
+        "shadcn SaaS 设置页",
+        "Light",
+        1440,
+        900,
+        24
+      ],
+      [
+        "shadcn 定价与工作区",
+        "Light",
+        1440,
+        900,
+        17
+      ],
+      [
+        "shadcn SaaS 设置页",
+        "Dark",
+        1440,
+        900,
+        24
+      ],
+      [
+        "shadcn 定价与工作区",
+        "Dark",
+        1440,
+        900,
+        17
+      ]
+    ]
+  },
+  "02.10-R06": {
+    "state": "通过",
+    "result": "界面点击供 Agent 使用后下载仅含 Forma Mobile。将同稿交给真实 FormaToolExecutor，离线 search_components 命中按钮，拒绝失效 ID 后合法提案插入实例，未引入未启用库。未调用模型。",
+    "proof": "scripts/check-follow-files.mjs agentTool"
+  },
+  "02.11-R05": {
+    "state": "通过",
+    "result": "输入 15,000,001 字节、截断 JSON 与空对象，超限明确提示拆分，后两者均拦截，目录、稿内都未安装。",
+    "proof": "scripts/check-follow-files.mjs invalid"
+  },
+  "02.11-R06": {
+    "state": "通过",
+    "result": "不勾选仅本地主件，勾选后增加两外部组件。两包组件、变体、变量、媒体依次为 [[1,1,0,0],[3,5,1,1]]，导出组件均无跨稿主件指向。",
+    "proof": "scripts/check-follow-files.mjs package"
+  },
+  "02.11-R07": {
+    "state": "通过",
+    "result": "原稿导入刷新目录，接收稿启用，导出 JSON 核对 ID，删除工作区记录后仍可从该稿插入 demo 实例。",
+    "proof": "scripts/check-follow-files.mjs workspace"
+  },
+  "02.12-R02": {
+    "state": "未满足",
+    "result": "Figma SDS 导出核实 2,332 组件、2,720 变体、0 字体、118 提示，原稿仍在。Apple Sketch 在当前稿安装 1,919 组件，但序列化 292,308,954 B 超过 133,169,152 B，目录为零，未能跨稿复用。",
+    "proof": "scripts/check-follow-files.mjs extract",
+    "image": "02.12-R02.png",
+    "issue": "大型原稿组件库超出工作区单条存储上限",
+    "meta": [
+      "  - alert: 无法持久化组件库到本机工作区：The serialized keys and/or value are too large (size=292308954 bytes, max=133169152 bytes).",
+      "    - text: 外部导入 r1 · 1919 组件 · 画布已用 0 实例",
+      "    - heading \"工作区已保存组件库（跨文件复用） 0\" [level=3]"
+    ]
+  },
+  "02.12-R03": {
+    "state": "通过",
+    "result": "两次选择 SDS，在读取时分别取消、关闭管理器，目录保持空。重复选择 shared-paint.fig，均显示不包含可提取的组件或符号定义。",
+    "proof": "scripts/check-follow-files.mjs cancelExtract"
+  },
+  "02.13-R06": {
+    "state": "通过",
+    "result": "同一资产编辑成页面、业务、原子三种层级均显示已标注，A 下载保留 AI 提示，另一份稿同库默认自动推断。三种层级均核对文案、图像、替换槽位。",
+    "proof": "scripts/check-follow-files.mjs annotations"
+  },
+  "02.14-R04": {
+    "state": "通过",
+    "result": "新建衍生库、写入已有库均成功。填写名称、业务模块、分类、提示、标签，四种官方库不在选项内，17 个标签与单个 41 字分别触发拦截。",
+    "proof": "scripts/check-follow-files.mjs promote"
+  },
+  "02.14-R05": {
+    "state": "未满足",
+    "result": "未勾选替换及设为默认，原节点与默认库保持。另一窗口删除项目后旧弹窗提交未提示重试，直接保存至新自定义库，写入目标已变化。",
+    "proof": "scripts/check-follow-files.mjs promote",
+    "issue": "项目归属变化后沉淀静默改写目标库",
+    "image": "02.14-R05.png"
+  },
+  "02.15-R04": {
+    "state": "通过",
+    "result": "原位载入四页样例，撤销后原层返回。延迟第二次读取并新增画板，界面提示文件已变化、请重新打开样例，下载保留两层。",
+    "proof": "scripts/check-follow-files.mjs sample"
+  },
+  "08.10-R04": {
+    "state": "未满足",
+    "result": "两个库 ID 为 demo、two，名称相同。回到自动匹配，目标库列表两项标签完全相同，无法判定来源。未据此推断真实模型降级结果。",
+    "proof": "scripts/check-follow-files.mjs duplicate",
+    "issue": "自动匹配同名库缺少来源区分",
+    "image": "08.10-R04.png",
+    "meta": [
+      [
+        "",
+        "自动匹配"
+      ],
+      [
+        "demo",
+        "系列测试"
+      ],
+      [
+        "two",
+        "系列测试"
+      ]
+    ]
+  },
+  "08.15-R04": {
+    "state": "通过",
+    "result": "单选位图右键重构，预载 src 与稿内原图逐字节相同。关闭再从顶栏进入图片数为零，多选及开发模式右键均无该项。",
+    "proof": "scripts/check-follow-files.mjs reconstruct"
+  }
+}

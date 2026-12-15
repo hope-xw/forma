@@ -215,3 +215,67 @@
     opacity: 1;
   }
 }
+
+@layer panels {
+  .workspace-shell .leave-draft-backdrop {
+    position: fixed;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    background: #0006;
+    z-index: 10000;
+  }
+  .leave-draft {
+    width: min(420px, 94vw);
+    max-height: 92dvh;
+    overflow: auto;
+    padding: 22px;
+    background: var(--bg-panel);
+    color: var(--text-primary);
+    border: 1px solid var(--border-subtle);
+    border-radius: 14px;
+    box-shadow: var(--shadow-modal);
+    font-size: 13px;
+  }
+  .leave-draft h2 {
+    margin: 0;
+    font-size: 16px;
+    overflow-wrap: anywhere;
+  }
+  .leave-draft p {
+    line-height: 1.65;
+    color: var(--text-secondary);
+  }
+  .leave-actions {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-top: 18px;
+  }
+  .leave-draft button {
+    background: var(--bg-panel-alt);
+    color: inherit;
+    padding: 8px 12px;
+    height: auto;
+    border: 1px solid var(--border-strong);
+    border-radius: 7px;
+    cursor: pointer;
+  }
+  .leave-draft .leave-copy {
+    background: var(--figma-blue);
+    color: white;
+  }
+  .leave-draft .leave-discard {
+    background: transparent;
+    border: 0;
+    color: var(--text-secondary);
+  }
+  .leave-draft > .leave-discard {
+    margin-top: 12px;
+    padding-left: 0;
+  }
+  .leave-draft button:hover {
+    filter: brightness(1.12);
+    text-decoration: underline;
+  }
+}

@@ -995,6 +995,54 @@ for (const stop of ["aborted", "idle_timeout"] as const) {
     },
   );
 }
+for (const persistent of [false, true]) {
+  test(
+    "macOS CLI shutdown " +
+      (persistent ? "propagates repeated EPERM" : "rechecks a transient EPERM"),
+    { skip: process.platform !== "darwin" },
+    async (t) => {
+      const dir = await temp(t);
+      const { registry, base } = await http(t);
+      const controller = new AbortController();
+      const kill = process.kill;
+      const denied = Object.assign(new Error("group probe"), { code: "EPERM" });
+      let group: number | undefined;
+      let probes = 0;
+      t.mock.method(
+        process,
+        "kill",
+        (pid: number, signal?: NodeJS.Signals | number) => {
+          if (pid < 0 && signal === "SIGTERM") group = pid;
+          if (pid === group && signal === 0 && (++probes === 1 || persistent))
+            throw denied;
+          return kill(pid, signal);
+        },
+      );
+      const run = launchedRun({
+        cliId: "codex",
+        executablePath: await script(dir, "codex", "setTimeout(()=>{},12000)"),
+        mcpBaseUrl: base,
+        registry,
+        executor: mockExecutor(),
+        runId: "shutdown",
+        prompt: "synthetic",
+        systemPrompt: "",
+        signal: controller.signal,
+        onEvent() {},
+      });
+      await t.waitFor(() => assert.ok(run.token));
+      controller.abort();
+      if (persistent) {
+        await assert.rejects(run.promise, (error) => error === denied);
+        assert.equal(probes, 2);
+      } else {
+        assert.equal((await run.promise).stoppedReason, "aborted");
+        assert.ok(probes >= 2);
+      }
+      await t.waitFor(() => run.assertClean());
+    },
+  );
+}
 test("managed CLI reports external tool events, propagates a nonzero exit, redacts credentials and cleans up", async (t) => {
   const dir = await temp(t);
   const { registry, base } = await http(t);

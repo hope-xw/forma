@@ -1,0 +1,166 @@
+{
+  "browser": "158.0.8127.108",
+  "viewport": {
+    "width": 1460,
+    "height": 960
+  },
+  "entry": "http://127.0.0.1:5202/?editor=1",
+  "ids": "04.18-R07",
+  "notes": [
+    {
+      "label": "替换实例组件",
+      "value": {
+        "n": 40,
+        "tag": "SELECT"
+      }
+    },
+    {
+      "label": "choices",
+      "value": [
+        "Fixture / owner",
+        "Fixture / Icon-1",
+        "Fixture / Icon-2",
+        "Fixture / Icon-3",
+        "Fixture / Icon-4",
+        "Fixture / Icon-5",
+        "Fixture / Icon-6",
+        "Fixture / Icon-7",
+        "Fixture / Icon-8",
+        "Fixture / Icon-9",
+        "Fixture / Icon-10",
+        "Fixture / Icon-11",
+        "Fixture / Icon-12",
+        "Fixture / Icon-13",
+        "Fixture / Icon-14",
+        "Fixture / Icon-15",
+        "Fixture / Icon-16",
+        "Fixture / Icon-17",
+        "Fixture / Icon-18",
+        "Fixture / Icon-19",
+        "Fixture / Icon-20",
+        "Fixture / Icon-21",
+        "Fixture / Icon-22",
+        "Fixture / Icon-23",
+        "Fixture / Icon-24",
+        "Fixture / Icon-25",
+        "Fixture / Icon-26",
+        "Fixture / Icon-27",
+        "Fixture / Icon-28",
+        "Fixture / Icon-29",
+        "Fixture / Icon-30",
+        "Fixture / Icon-31",
+        "Fixture / Icon-32",
+        "Fixture / Icon-33",
+        "Fixture / Icon-34",
+        "Fixture / Icon-35",
+        "Fixture / Icon-36",
+        "Fixture / Icon-37",
+        "Fixture / Icon-38",
+        "Fixture / Icon-39"
+      ]
+    },
+    {
+      "label": "实例属性 图标",
+      "value": {
+        "n": 40,
+        "tag": "SELECT"
+      }
+    },
+    {
+      "label": "choices",
+      "value": [
+        "主组件默认",
+        "Icon-1 · one",
+        "Icon-1 · two",
+        "Icon-2 · Icon-2-base",
+        "Icon-3 · Icon-3-base",
+        "Icon-4 · Icon-4-base",
+        "Icon-5 · Icon-5-base",
+        "Icon-6 · Icon-6-base",
+        "Icon-7 · Icon-7-base",
+        "Icon-8 · Icon-8-base",
+        "Icon-9 · Icon-9-base",
+        "Icon-10 · Icon-10-base",
+        "Icon-11 · Icon-11-base",
+        "Icon-12 · Icon-12-base",
+        "Icon-13 · Icon-13-base",
+        "Icon-14 · Icon-14-base",
+        "Icon-15 · Icon-15-base",
+        "Icon-16 · Icon-16-base",
+        "Icon-17 · Icon-17-base",
+        "Icon-18 · Icon-18-base",
+        "Icon-19 · Icon-19-base",
+        "Icon-20 · Icon-20-base",
+        "Icon-21 · Icon-21-base",
+        "Icon-22 · Icon-22-base",
+        "Icon-23 · Icon-23-base",
+        "Icon-24 · Icon-24-base",
+        "Icon-25 · Icon-25-base",
+        "Icon-26 · Icon-26-base",
+        "Icon-27 · Icon-27-base",
+        "Icon-28 · Icon-28-base",
+        "Icon-29 · Icon-29-base",
+        "Icon-30 · Icon-30-base",
+        "Icon-31 · Icon-31-base",
+        "Icon-32 · Icon-32-base",
+        "Icon-33 · Icon-33-base",
+        "Icon-34 · Icon-34-base",
+        "Icon-35 · Icon-35-base",
+        "Icon-36 · Icon-36-base",
+        "Icon-37 · Icon-37-base",
+        "Icon-38 · Icon-38-base",
+        "Icon-39 · Icon-39-base"
+      ]
+    },
+    {
+      "label": "替换实例组件",
+      "value": {
+        "n": 41,
+        "tag": "BUTTON"
+      }
+    },
+    {
+      "label": "visible",
+      "value": 41
+    },
+    {
+      "label": "实例属性 图标",
+      "value": {
+        "n": 41,
+        "tag": "BUTTON"
+      }
+    },
+    {
+      "label": "visible",
+      "value": 41
+    },
+    {
+      "label": "替换实例组件",
+      "value": {
+        "n": 65,
+        "tag": "BUTTON"
+      }
+    },
+    {
+      "label": "visible",
+      "value": 60
+    },
+    {
+      "label": "实例属性 图标",
+      "value": {
+        "n": 65,
+        "tag": "BUTTON"
+      }
+    },
+    {
+      "label": "visible",
+      "value": 60
+    }
+  ],
+  "errors": [],
+  "check": {
+    "state": "通过",
+    "result": "40 项整实例与公开插槽均为下拉，41 项均转为搜索。65 项仅展示前 60，Internal 源稿辅助组件两入口均过滤。",
+    "proof": "scripts/check-follow-canvas.mjs 04.18-R07，04.18-R07.json"
+  }
+}

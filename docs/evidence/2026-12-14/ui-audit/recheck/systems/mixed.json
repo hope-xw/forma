@@ -1,0 +1,34 @@
+{
+  "name": "mixed",
+  "browser": "158.0.8127.108",
+  "steps": {
+    "before": [
+      "Mixed",
+      [
+        "rgb(34, 85, 170)",
+        "rgb(187, 102, 68)",
+        [
+          "Ink",
+          "Brand"
+        ]
+      ]
+    ],
+    "after": [
+      "rgb(34, 85, 170)",
+      "rgb(187, 102, 68)",
+      [
+        null,
+        null
+      ]
+    ],
+    "undo": [
+      "rgb(34, 85, 170)",
+      "rgb(187, 102, 68)",
+      [
+        "Ink",
+        "Brand"
+      ]
+    ]
+  },
+  "completed": true
+}

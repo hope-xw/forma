@@ -1,0 +1,33 @@
+{
+  "browser": "158.0.8127.108",
+  "viewport": {
+    "width": 1460,
+    "height": 960
+  },
+  "entry": "http://127.0.0.1:5202/?editor=1",
+  "ids": "03.01-R05",
+  "notes": [
+    {
+      "label": "widths",
+      "value": {
+        "min": 256,
+        "changed": 304,
+        "a": [
+          304,
+          312,
+          344,
+          336,
+          304,
+          400,
+          256
+        ]
+      }
+    }
+  ],
+  "errors": [],
+  "check": {
+    "state": "通过",
+    "result": "属性栏拖宽 48 后刷新保留，← 和 ⇧← 分别加 8、32，反向还原。Home / End 达 256 / 400 px。",
+    "proof": "scripts/check-follow-canvas.mjs 03.01-R05，03.01-R05.json"
+  }
+}

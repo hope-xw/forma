@@ -1,0 +1,160 @@
+{
+  "browser": "158.0.8127.108",
+  "viewport": {
+    "width": 1460,
+    "height": 960
+  },
+  "entry": "http://127.0.0.1:5202/?editor=1",
+  "ids": "04.13-R06",
+  "notes": [
+    {
+      "label": "otf",
+      "value": {
+        "name": "font-ff2b319a64ee453e46aca8ba02c3be63c27749c7875871fe7b412d79e8c8dec5",
+        "fonts": [
+          {
+            "familyName": "STIXGeneral",
+            "postScriptName": "STIXGeneral-Regular",
+            "isCustomFont": true,
+            "glyphCount": 5
+          }
+        ]
+      }
+    },
+    {
+      "label": "ttc options",
+      "value": [
+        "选择字面…",
+        "Arial · 400 · #1",
+        "Arial · 700 · #2",
+        "取消导入"
+      ]
+    },
+    {
+      "label": "ttc",
+      "value": {
+        "name": "font-c4b58260b36d32911aeee50e594132a1c7ac64ba1b735c09a68230a636506380",
+        "fonts": [
+          {
+            "familyName": "Arial",
+            "postScriptName": "Arial-BoldMT",
+            "isCustomFont": true,
+            "glyphCount": 5
+          }
+        ]
+      }
+    },
+    {
+      "label": "otc options",
+      "value": [
+        "选择字面…",
+        "STIXGeneral · 400 斜体 · #1",
+        "STIXGeneral · 700 斜体 · #2",
+        "取消导入"
+      ]
+    },
+    {
+      "label": "otc",
+      "value": {
+        "name": "font-086e5359eb6a47845b121ce53eadc81de91505c861403cb17b7df7126142fceb",
+        "fonts": [
+          {
+            "familyName": "STIXGeneral",
+            "postScriptName": "STIXGeneral-BoldItalic",
+            "isCustomFont": true,
+            "glyphCount": 5
+          }
+        ]
+      }
+    },
+    {
+      "label": "woff",
+      "value": {
+        "name": "font-d8d5b162d935c543f1ba2fdc4a4cf89f5bd2a847d24824580e46ccd9211d7942",
+        "fonts": [
+          {
+            "familyName": "Arial",
+            "postScriptName": "Arial-ItalicMT",
+            "isCustomFont": true,
+            "glyphCount": 5
+          }
+        ]
+      }
+    },
+    {
+      "label": "woff2",
+      "value": {
+        "name": "font-bdf03ba9afe8f23d4737414426b156fa31d7cd68e5b1fdd0bafebb5113842055",
+        "fonts": [
+          {
+            "familyName": "Arial",
+            "postScriptName": "Arial-BoldItalicMT",
+            "isCustomFont": true,
+            "glyphCount": 5
+          }
+        ]
+      }
+    },
+    {
+      "label": "reopen otf",
+      "value": [
+        {
+          "familyName": "STIXGeneral",
+          "postScriptName": "STIXGeneral-Regular",
+          "isCustomFont": true,
+          "glyphCount": 5
+        }
+      ]
+    },
+    {
+      "label": "reopen ttc",
+      "value": [
+        {
+          "familyName": "Arial",
+          "postScriptName": "Arial-BoldMT",
+          "isCustomFont": true,
+          "glyphCount": 5
+        }
+      ]
+    },
+    {
+      "label": "reopen otc",
+      "value": [
+        {
+          "familyName": "STIXGeneral",
+          "postScriptName": "STIXGeneral-BoldItalic",
+          "isCustomFont": true,
+          "glyphCount": 5
+        }
+      ]
+    },
+    {
+      "label": "reopen woff",
+      "value": [
+        {
+          "familyName": "Arial",
+          "postScriptName": "Arial-ItalicMT",
+          "isCustomFont": true,
+          "glyphCount": 5
+        }
+      ]
+    },
+    {
+      "label": "reopen woff2",
+      "value": [
+        {
+          "familyName": "Arial",
+          "postScriptName": "Arial-BoldItalicMT",
+          "isCustomFont": true,
+          "glyphCount": 5
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "check": {
+    "state": "通过",
+    "result": "五种格式导入，TTC、OTC 均选第二个字面。重开后每层的字体 ID 和 Chrome 报告的实际嵌入字体及字形数量逐项一致。",
+    "proof": "scripts/check-follow-canvas.mjs 04.13-R06，04.13-R06.json"
+  }
+}

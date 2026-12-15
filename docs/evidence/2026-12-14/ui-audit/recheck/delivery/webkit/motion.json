@@ -1,0 +1,1421 @@
+{
+  "sha256": "baf0a1b1154a8e4ad98b2143482fddbcbeee13415f7fd672af71d973a67e1c2b",
+  "engine": "webkit",
+  "browser": "27.2",
+  "scope": "11 source layers in isolated renderer, pointer activation and keyboard interruption",
+  "samples": [
+    {
+      "id": "fig-48-19987",
+      "to": "fig-9762-1535",
+      "first": {
+        "state": "fig-9762-1455",
+        "fill": "rgb(44, 44, 44)"
+      },
+      "frames": [
+        {
+          "fill": "rgb(60, 60, 60)",
+          "state": "fig-9762-1535",
+          "active": 2,
+          "duration": 124.043
+        },
+        {
+          "fill": "rgb(182, 182, 182)",
+          "state": "fig-9762-1535",
+          "active": 2,
+          "duration": 124.043
+        },
+        {
+          "fill": "rgb(255, 255, 255)",
+          "state": "fig-9762-1535",
+          "active": 2,
+          "duration": 124.043
+        },
+        {
+          "fill": "rgb(255, 255, 255)",
+          "state": "fig-9762-1535",
+          "active": 2,
+          "duration": 124.043
+        },
+        {
+          "fill": "rgb(254, 254, 254)",
+          "state": "fig-9762-1535",
+          "active": 2,
+          "duration": 124.043
+        },
+        {
+          "fill": "rgb(253, 253, 253)",
+          "state": "fig-9762-1535",
+          "active": 2,
+          "duration": 124.043
+        },
+        {
+          "fill": "rgb(255, 255, 255)",
+          "state": "fig-9762-1535",
+          "active": 2,
+          "duration": 124.043
+        },
+        {
+          "fill": "rgb(255, 255, 255)",
+          "state": "fig-9762-1535",
+          "active": 2,
+          "duration": 124.043
+        },
+        {
+          "fill": "rgb(255, 255, 255)",
+          "state": "fig-9762-1535",
+          "active": 0
+        }
+      ],
+      "reverseState": "fig-9762-1535",
+      "back": [
+        {
+          "state": "fig-9762-1455",
+          "fill": "rgb(255, 255, 255)",
+          "active": 2,
+          "duration": 124.043
+        },
+        {
+          "state": "fig-9762-1455",
+          "fill": "rgb(255, 255, 255)",
+          "active": 2,
+          "duration": 124.043
+        },
+        {
+          "state": "fig-9762-1455",
+          "fill": "rgb(117, 117, 117)",
+          "active": 2,
+          "duration": 124.043
+        },
+        {
+          "state": "fig-9762-1455",
+          "fill": "rgb(23, 23, 23)",
+          "active": 2,
+          "duration": 124.043
+        },
+        {
+          "state": "fig-9762-1455",
+          "fill": "rgb(33, 33, 33)",
+          "active": 2,
+          "duration": 124.043
+        },
+        {
+          "state": "fig-9762-1455",
+          "fill": "rgb(45, 45, 45)",
+          "active": 2,
+          "duration": 124.043
+        },
+        {
+          "state": "fig-9762-1455",
+          "fill": "rgb(46, 46, 46)",
+          "active": 2,
+          "duration": 124.043
+        },
+        {
+          "state": "fig-9762-1455",
+          "fill": "rgb(44, 44, 44)",
+          "active": 2,
+          "duration": 124.043
+        },
+        {
+          "state": "fig-9762-1455",
+          "fill": "rgb(44, 44, 44)",
+          "active": 2,
+          "duration": 124.043
+        },
+        {
+          "state": "fig-9762-1455",
+          "fill": "rgb(44, 44, 44)",
+          "active": 0
+        }
+      ]
+    },
+    {
+      "id": "fig-48-20093",
+      "to": "fig-9762-1243",
+      "first": {
+        "state": "fig-9762-1205",
+        "fill": "rgb(44, 44, 44)"
+      },
+      "frames": [
+        {
+          "fill": "rgb(44, 44, 44)",
+          "state": "fig-9762-1243",
+          "active": 2,
+          "duration": 124.043
+        },
+        {
+          "fill": "rgb(44, 44, 44)",
+          "state": "fig-9762-1243",
+          "active": 2,
+          "duration": 124.043
+        },
+        {
+          "fill": "rgb(182, 182, 182)",
+          "state": "fig-9762-1243",
+          "active": 2,
+          "duration": 124.043
+        },
+        {
+          "fill": "rgb(255, 255, 255)",
+          "state": "fig-9762-1243",
+          "active": 2,
+          "duration": 124.043
+        },
+        {
+          "fill": "rgb(255, 255, 255)",
+          "state": "fig-9762-1243",
+          "active": 2,
+          "duration": 124.043
+        },
+        {
+          "fill": "rgb(253, 253, 253)",
+          "state": "fig-9762-1243",
+          "active": 2,
+          "duration": 124.043
+        },
+        {
+          "fill": "rgb(253, 253, 253)",
+          "state": "fig-9762-1243",
+          "active": 2,
+          "duration": 124.043
+        },
+        {
+          "fill": "rgb(255, 255, 255)",
+          "state": "fig-9762-1243",
+          "active": 2,
+          "duration": 124.043
+        },
+        {
+          "fill": "rgb(255, 255, 255)",
+          "state": "fig-9762-1243",
+          "active": 2,
+          "duration": 124.043
+        },
+        {
+          "fill": "rgb(255, 255, 255)",
+          "state": "fig-9762-1243",
+          "active": 0
+        }
+      ],
+      "reverseState": "fig-9762-1243",
+      "back": [
+        {
+          "state": "fig-9762-1205",
+          "fill": "rgb(255, 255, 255)",
+          "active": 2,
+          "duration": 124.043
+        },
+        {
+          "state": "fig-9762-1205",
+          "fill": "rgb(255, 255, 255)",
+          "active": 2,
+          "duration": 124.043
+        },
+        {
+          "state": "fig-9762-1205",
+          "fill": "rgb(117, 117, 117)",
+          "active": 2,
+          "duration": 124.043
+        },
+        {
+          "state": "fig-9762-1205",
+          "fill": "rgb(23, 23, 23)",
+          "active": 2,
+          "duration": 124.043
+        },
+        {
+          "state": "fig-9762-1205",
+          "fill": "rgb(31, 31, 31)",
+          "active": 2,
+          "duration": 124.043
+        },
+        {
+          "state": "fig-9762-1205",
+          "fill": "rgb(45, 45, 45)",
+          "active": 2,
+          "duration": 124.043
+        },
+        {
+          "state": "fig-9762-1205",
+          "fill": "rgb(46, 46, 46)",
+          "active": 2,
+          "duration": 124.043
+        },
+        {
+          "state": "fig-9762-1205",
+          "fill": "rgb(44, 44, 44)",
+          "active": 2,
+          "duration": 124.043
+        },
+        {
+          "state": "fig-9762-1205",
+          "fill": "rgb(44, 44, 44)",
+          "active": 2,
+          "duration": 124.043
+        },
+        {
+          "state": "fig-9762-1205",
+          "fill": "rgb(44, 44, 44)",
+          "active": 0
+        }
+      ]
+    },
+    {
+      "id": "fig-48-20244",
+      "to": "fig-9762-1742",
+      "first": {
+        "state": "fig-9762-1702",
+        "fill": "rgb(44, 44, 44)"
+      },
+      "frames": [
+        {
+          "fill": "rgb(44, 44, 44)",
+          "state": "fig-9762-1742",
+          "active": 2,
+          "duration": 124.043
+        },
+        {
+          "fill": "rgb(44, 44, 44)",
+          "state": "fig-9762-1742",
+          "active": 2,
+          "duration": 124.043
+        },
+        {
+          "fill": "rgb(175, 175, 175)",
+          "state": "fig-9762-1742",
+          "active": 2,
+          "duration": 124.043
+        },
+        {
+          "fill": "rgb(255, 255, 255)",
+          "state": "fig-9762-1742",
+          "active": 2,
+          "duration": 124.043
+        },
+        {
+          "fill": "rgb(255, 255, 255)",
+          "state": "fig-9762-1742",
+          "active": 2,
+          "duration": 124.043
+        },
+        {
+          "fill": "rgb(244, 244, 244)",
+          "state": "fig-9762-1742",
+          "active": 2,
+          "duration": 124.043
+        },
+        {
+          "fill": "rgb(243, 243, 243)",
+          "state": "fig-9762-1742",
+          "active": 2,
+          "duration": 124.043
+        },
+        {
+          "fill": "rgb(245, 245, 245)",
+          "state": "fig-9762-1742",
+          "active": 2,
+          "duration": 124.043
+        },
+        {
+          "fill": "rgb(245, 245, 245)",
+          "state": "fig-9762-1742",
+          "active": 2,
+          "duration": 124.043
+        },
+        {
+          "fill": "rgb(245, 245, 245)",
+          "state": "fig-9762-1742",
+          "active": 0
+        }
+      ],
+      "reverseState": "fig-9762-1742",
+      "back": [
+        {
+          "state": "fig-9762-1702",
+          "fill": "rgb(245, 245, 245)",
+          "active": 2,
+          "duration": 124.043
+        },
+        {
+          "state": "fig-9762-1702",
+          "fill": "rgb(245, 245, 245)",
+          "active": 2,
+          "duration": 124.043
+        },
+        {
+          "state": "fig-9762-1702",
+          "fill": "rgb(105, 105, 105)",
+          "active": 2,
+          "duration": 124.043
+        },
+        {
+          "state": "fig-9762-1702",
+          "fill": "rgb(25, 25, 25)",
+          "active": 2,
+          "duration": 124.043
+        },
+        {
+          "state": "fig-9762-1702",
+          "fill": "rgb(34, 34, 34)",
+          "active": 2,
+          "duration": 124.043
+        },
+        {
+          "state": "fig-9762-1702",
+          "fill": "rgb(45, 45, 45)",
+          "active": 2,
+          "duration": 124.043
+        },
+        {
+          "state": "fig-9762-1702",
+          "fill": "rgb(46, 46, 46)",
+          "active": 2,
+          "duration": 124.043
+        },
+        {
+          "state": "fig-9762-1702",
+          "fill": "rgb(44, 44, 44)",
+          "active": 2,
+          "duration": 124.043
+        },
+        {
+          "state": "fig-9762-1702",
+          "fill": "rgb(44, 44, 44)",
+          "active": 2,
+          "duration": 124.043
+        },
+        {
+          "state": "fig-9762-1702",
+          "fill": "rgb(44, 44, 44)",
+          "active": 0
+        }
+      ]
+    },
+    {
+      "id": "fig-48-20249",
+      "to": "fig-9762-1742",
+      "first": {
+        "state": "fig-9762-1702",
+        "fill": "rgb(44, 44, 44)"
+      },
+      "frames": [
+        {
+          "fill": "rgb(44, 44, 44)",
+          "state": "fig-9762-1742",
+          "active": 2,
+          "duration": 124.043
+        },
+        {
+          "fill": "rgb(44, 44, 44)",
+          "state": "fig-9762-1742",
+          "active": 2,
+          "duration": 124.043
+        },
+        {
+          "fill": "rgb(184, 184, 184)",
+          "state": "fig-9762-1742",
+          "active": 2,
+          "duration": 124.043
+        },
+        {
+          "fill": "rgb(255, 255, 255)",
+          "state": "fig-9762-1742",
+          "active": 2,
+          "duration": 124.043
+        },
+        {
+          "fill": "rgb(255, 255, 255)",
+          "state": "fig-9762-1742",
+          "active": 2,
+          "duration": 124.043
+        },
+        {
+          "fill": "rgb(244, 244, 244)",
+          "state": "fig-9762-1742",
+          "active": 2,
+          "duration": 124.043
+        },
+        {
+          "fill": "rgb(243, 243, 243)",
+          "state": "fig-9762-1742",
+          "active": 2,
+          "duration": 124.043
+        },
+        {
+          "fill": "rgb(245, 245, 245)",
+          "state": "fig-9762-1742",
+          "active": 2,
+          "duration": 124.043
+        },
+        {
+          "fill": "rgb(245, 245, 245)",
+          "state": "fig-9762-1742",
+          "active": 2,
+          "duration": 124.043
+        },
+        {
+          "fill": "rgb(245, 245, 245)",
+          "state": "fig-9762-1742",
+          "active": 0
+        }
+      ],
+      "reverseState": "fig-9762-1742",
+      "back": [
+        {
+          "state": "fig-9762-1702",
+          "fill": "rgb(245, 245, 245)",
+          "active": 2,
+          "duration": 124.043
+        },
+        {
+          "state": "fig-9762-1702",
+          "fill": "rgb(245, 245, 245)",
+          "active": 2,
+          "duration": 124.043
+        },
+        {
+          "state": "fig-9762-1702",
+          "fill": "rgb(114, 114, 114)",
+          "active": 2,
+          "duration": 124.043
+        },
+        {
+          "state": "fig-9762-1702",
+          "fill": "rgb(25, 25, 25)",
+          "active": 2,
+          "duration": 124.043
+        },
+        {
+          "state": "fig-9762-1702",
+          "fill": "rgb(32, 32, 32)",
+          "active": 2,
+          "duration": 124.043
+        },
+        {
+          "state": "fig-9762-1702",
+          "fill": "rgb(45, 45, 45)",
+          "active": 2,
+          "duration": 124.043
+        },
+        {
+          "state": "fig-9762-1702",
+          "fill": "rgb(46, 46, 46)",
+          "active": 2,
+          "duration": 124.043
+        },
+        {
+          "state": "fig-9762-1702",
+          "fill": "rgb(44, 44, 44)",
+          "active": 2,
+          "duration": 124.043
+        },
+        {
+          "state": "fig-9762-1702",
+          "fill": "rgb(44, 44, 44)",
+          "active": 2,
+          "duration": 124.043
+        },
+        {
+          "state": "fig-9762-1702",
+          "fill": "rgb(44, 44, 44)",
+          "active": 0
+        }
+      ]
+    },
+    {
+      "id": "fig-9762-1205",
+      "to": "fig-9762-1243",
+      "first": {
+        "state": "fig-9762-1205",
+        "fill": "rgb(44, 44, 44)"
+      },
+      "frames": [
+        {
+          "fill": "rgb(44, 44, 44)",
+          "state": "fig-9762-1243",
+          "active": 2,
+          "duration": 124.043
+        },
+        {
+          "fill": "rgb(44, 44, 44)",
+          "state": "fig-9762-1243",
+          "active": 2,
+          "duration": 124.043
+        },
+        {
+          "fill": "rgb(182, 182, 182)",
+          "state": "fig-9762-1243",
+          "active": 2,
+          "duration": 124.043
+        },
+        {
+          "fill": "rgb(255, 255, 255)",
+          "state": "fig-9762-1243",
+          "active": 2,
+          "duration": 124.043
+        },
+        {
+          "fill": "rgb(255, 255, 255)",
+          "state": "fig-9762-1243",
+          "active": 2,
+          "duration": 124.043
+        },
+        {
+          "fill": "rgb(253, 253, 253)",
+          "state": "fig-9762-1243",
+          "active": 2,
+          "duration": 124.043
+        },
+        {
+          "fill": "rgb(253, 253, 253)",
+          "state": "fig-9762-1243",
+          "active": 2,
+          "duration": 124.043
+        },
+        {
+          "fill": "rgb(255, 255, 255)",
+          "state": "fig-9762-1243",
+          "active": 2,
+          "duration": 124.043
+        },
+        {
+          "fill": "rgb(255, 255, 255)",
+          "state": "fig-9762-1243",
+          "active": 2,
+          "duration": 124.043
+        },
+        {
+          "fill": "rgb(255, 255, 255)",
+          "state": "fig-9762-1243",
+          "active": 0
+        }
+      ],
+      "reverseState": "fig-9762-1243",
+      "back": [
+        {
+          "state": "fig-9762-1205",
+          "fill": "rgb(255, 255, 255)",
+          "active": 2,
+          "duration": 124.043
+        },
+        {
+          "state": "fig-9762-1205",
+          "fill": "rgb(108, 108, 108)",
+          "active": 2,
+          "duration": 124.043
+        },
+        {
+          "state": "fig-9762-1205",
+          "fill": "rgb(24, 24, 24)",
+          "active": 2,
+          "duration": 124.043
+        },
+        {
+          "state": "fig-9762-1205",
+          "fill": "rgb(33, 33, 33)",
+          "active": 2,
+          "duration": 124.043
+        },
+        {
+          "state": "fig-9762-1205",
+          "fill": "rgb(46, 46, 46)",
+          "active": 2,
+          "duration": 124.043
+        },
+        {
+          "state": "fig-9762-1205",
+          "fill": "rgb(46, 46, 46)",
+          "active": 2,
+          "duration": 124.043
+        },
+        {
+          "state": "fig-9762-1205",
+          "fill": "rgb(44, 44, 44)",
+          "active": 2,
+          "duration": 124.043
+        },
+        {
+          "state": "fig-9762-1205",
+          "fill": "rgb(44, 44, 44)",
+          "active": 2,
+          "duration": 124.043
+        },
+        {
+          "state": "fig-9762-1205",
+          "fill": "rgb(44, 44, 44)",
+          "active": 0
+        }
+      ]
+    },
+    {
+      "id": "fig-9762-1245",
+      "to": "fig-9762-1205",
+      "first": {
+        "state": "fig-9762-1245",
+        "fill": "rgb(255, 255, 255)"
+      },
+      "frames": [
+        {
+          "fill": "rgb(255, 255, 255)",
+          "state": "fig-9762-1205",
+          "active": 1,
+          "duration": 124.043
+        },
+        {
+          "fill": "rgb(255, 255, 255)",
+          "state": "fig-9762-1205",
+          "active": 1,
+          "duration": 124.043
+        },
+        {
+          "fill": "rgb(117, 117, 117)",
+          "state": "fig-9762-1205",
+          "active": 1,
+          "duration": 124.043
+        },
+        {
+          "fill": "rgb(23, 23, 23)",
+          "state": "fig-9762-1205",
+          "active": 1,
+          "duration": 124.043
+        },
+        {
+          "fill": "rgb(31, 31, 31)",
+          "state": "fig-9762-1205",
+          "active": 1,
+          "duration": 124.043
+        },
+        {
+          "fill": "rgb(46, 46, 46)",
+          "state": "fig-9762-1205",
+          "active": 1,
+          "duration": 124.043
+        },
+        {
+          "fill": "rgb(46, 46, 46)",
+          "state": "fig-9762-1205",
+          "active": 1,
+          "duration": 124.043
+        },
+        {
+          "fill": "rgb(44, 44, 44)",
+          "state": "fig-9762-1205",
+          "active": 1,
+          "duration": 124.043
+        },
+        {
+          "fill": "rgb(44, 44, 44)",
+          "state": "fig-9762-1205",
+          "active": 1,
+          "duration": 124.043
+        },
+        {
+          "fill": "rgb(44, 44, 44)",
+          "state": "fig-9762-1205",
+          "active": 0
+        }
+      ],
+      "reverseState": "fig-9762-1205",
+      "back": [
+        {
+          "state": "fig-9762-1243",
+          "fill": "rgb(44, 44, 44)",
+          "active": 2,
+          "duration": 124.043
+        },
+        {
+          "state": "fig-9762-1243",
+          "fill": "rgb(44, 44, 44)",
+          "active": 2,
+          "duration": 124.043
+        },
+        {
+          "state": "fig-9762-1243",
+          "fill": "rgb(182, 182, 182)",
+          "active": 2,
+          "duration": 124.043
+        },
+        {
+          "state": "fig-9762-1243",
+          "fill": "rgb(255, 255, 255)",
+          "active": 2,
+          "duration": 124.043
+        },
+        {
+          "state": "fig-9762-1243",
+          "fill": "rgb(255, 255, 255)",
+          "active": 2,
+          "duration": 124.043
+        },
+        {
+          "state": "fig-9762-1243",
+          "fill": "rgb(254, 254, 254)",
+          "active": 2,
+          "duration": 124.043
+        },
+        {
+          "state": "fig-9762-1243",
+          "fill": "rgb(253, 253, 253)",
+          "active": 2,
+          "duration": 124.043
+        },
+        {
+          "state": "fig-9762-1243",
+          "fill": "rgb(255, 255, 255)",
+          "active": 2,
+          "duration": 124.043
+        },
+        {
+          "state": "fig-9762-1243",
+          "fill": "rgb(255, 255, 255)",
+          "active": 2,
+          "duration": 124.043
+        },
+        {
+          "state": "fig-9762-1243",
+          "fill": "rgb(255, 255, 255)",
+          "active": 0
+        }
+      ]
+    },
+    {
+      "id": "fig-9762-1455",
+      "to": "fig-9762-1535",
+      "first": {
+        "state": "fig-9762-1455",
+        "fill": "rgb(44, 44, 44)"
+      },
+      "frames": [
+        {
+          "fill": "rgb(44, 44, 44)",
+          "state": "fig-9762-1535",
+          "active": 2,
+          "duration": 124.043
+        },
+        {
+          "fill": "rgb(44, 44, 44)",
+          "state": "fig-9762-1535",
+          "active": 2,
+          "duration": 124.043
+        },
+        {
+          "fill": "rgb(200, 200, 200)",
+          "state": "fig-9762-1535",
+          "active": 2,
+          "duration": 124.043
+        },
+        {
+          "fill": "rgb(255, 255, 255)",
+          "state": "fig-9762-1535",
+          "active": 2,
+          "duration": 124.043
+        },
+        {
+          "fill": "rgb(255, 255, 255)",
+          "state": "fig-9762-1535",
+          "active": 2,
+          "duration": 124.043
+        },
+        {
+          "fill": "rgb(253, 253, 253)",
+          "state": "fig-9762-1535",
+          "active": 2,
+          "duration": 124.043
+        },
+        {
+          "fill": "rgb(253, 253, 253)",
+          "state": "fig-9762-1535",
+          "active": 2,
+          "duration": 124.043
+        },
+        {
+          "fill": "rgb(255, 255, 255)",
+          "state": "fig-9762-1535",
+          "active": 2,
+          "duration": 124.043
+        },
+        {
+          "fill": "rgb(255, 255, 255)",
+          "state": "fig-9762-1535",
+          "active": 2,
+          "duration": 124.043
+        },
+        {
+          "fill": "rgb(255, 255, 255)",
+          "state": "fig-9762-1535",
+          "active": 0
+        }
+      ],
+      "reverseState": "fig-9762-1535",
+      "back": [
+        {
+          "state": "fig-9762-1455",
+          "fill": "rgb(255, 255, 255)",
+          "active": 2,
+          "duration": 124.043
+        },
+        {
+          "state": "fig-9762-1455",
+          "fill": "rgb(255, 255, 255)",
+          "active": 2,
+          "duration": 124.043
+        },
+        {
+          "state": "fig-9762-1455",
+          "fill": "rgb(108, 108, 108)",
+          "active": 2,
+          "duration": 124.043
+        },
+        {
+          "state": "fig-9762-1455",
+          "fill": "rgb(23, 23, 23)",
+          "active": 2,
+          "duration": 124.043
+        },
+        {
+          "state": "fig-9762-1455",
+          "fill": "rgb(33, 33, 33)",
+          "active": 2,
+          "duration": 124.043
+        },
+        {
+          "state": "fig-9762-1455",
+          "fill": "rgb(46, 46, 46)",
+          "active": 2,
+          "duration": 124.043
+        },
+        {
+          "state": "fig-9762-1455",
+          "fill": "rgb(46, 46, 46)",
+          "active": 2,
+          "duration": 124.043
+        },
+        {
+          "state": "fig-9762-1455",
+          "fill": "rgb(44, 44, 44)",
+          "active": 2,
+          "duration": 124.043
+        },
+        {
+          "state": "fig-9762-1455",
+          "fill": "rgb(44, 44, 44)",
+          "active": 2,
+          "duration": 124.043
+        },
+        {
+          "state": "fig-9762-1455",
+          "fill": "rgb(44, 44, 44)",
+          "active": 0
+        }
+      ]
+    },
+    {
+      "id": "fig-9762-1459",
+      "to": "fig-9762-1535",
+      "first": {
+        "state": "fig-9762-1459",
+        "fill": "rgb(44, 44, 44)"
+      },
+      "frames": [
+        {
+          "fill": "rgb(44, 44, 44)",
+          "state": "fig-9762-1535",
+          "active": 2,
+          "duration": 124.043
+        },
+        {
+          "fill": "rgb(44, 44, 44)",
+          "state": "fig-9762-1535",
+          "active": 2,
+          "duration": 124.043
+        },
+        {
+          "fill": "rgb(182, 182, 182)",
+          "state": "fig-9762-1535",
+          "active": 2,
+          "duration": 124.043
+        },
+        {
+          "fill": "rgb(255, 255, 255)",
+          "state": "fig-9762-1535",
+          "active": 2,
+          "duration": 124.043
+        },
+        {
+          "fill": "rgb(255, 255, 255)",
+          "state": "fig-9762-1535",
+          "active": 2,
+          "duration": 124.043
+        },
+        {
+          "fill": "rgb(254, 254, 254)",
+          "state": "fig-9762-1535",
+          "active": 2,
+          "duration": 124.043
+        },
+        {
+          "fill": "rgb(253, 253, 253)",
+          "state": "fig-9762-1535",
+          "active": 2,
+          "duration": 124.043
+        },
+        {
+          "fill": "rgb(255, 255, 255)",
+          "state": "fig-9762-1535",
+          "active": 2,
+          "duration": 124.043
+        },
+        {
+          "fill": "rgb(255, 255, 255)",
+          "state": "fig-9762-1535",
+          "active": 2,
+          "duration": 124.043
+        },
+        {
+          "fill": "rgb(255, 255, 255)",
+          "state": "fig-9762-1535",
+          "active": 0
+        }
+      ],
+      "reverseState": "fig-9762-1535",
+      "back": [
+        {
+          "state": "fig-9762-1455",
+          "fill": "rgb(255, 255, 255)",
+          "active": 2,
+          "duration": 124.043
+        },
+        {
+          "state": "fig-9762-1455",
+          "fill": "rgb(99, 99, 99)",
+          "active": 2,
+          "duration": 124.043
+        },
+        {
+          "state": "fig-9762-1455",
+          "fill": "rgb(22, 22, 22)",
+          "active": 2,
+          "duration": 124.043
+        },
+        {
+          "state": "fig-9762-1455",
+          "fill": "rgb(34, 34, 34)",
+          "active": 2,
+          "duration": 124.043
+        },
+        {
+          "state": "fig-9762-1455",
+          "fill": "rgb(46, 46, 46)",
+          "active": 2,
+          "duration": 124.043
+        },
+        {
+          "state": "fig-9762-1455",
+          "fill": "rgb(46, 46, 46)",
+          "active": 2,
+          "duration": 124.043
+        },
+        {
+          "state": "fig-9762-1455",
+          "fill": "rgb(44, 44, 44)",
+          "active": 2,
+          "duration": 124.043
+        },
+        {
+          "state": "fig-9762-1455",
+          "fill": "rgb(44, 44, 44)",
+          "active": 2,
+          "duration": 124.043
+        },
+        {
+          "state": "fig-9762-1455",
+          "fill": "rgb(44, 44, 44)",
+          "active": 0
+        }
+      ]
+    },
+    {
+      "id": "fig-9762-1547",
+      "to": "fig-9762-1455",
+      "first": {
+        "state": "fig-9762-1547",
+        "fill": "rgb(255, 255, 255)"
+      },
+      "frames": [
+        {
+          "fill": "rgb(255, 255, 255)",
+          "state": "fig-9762-1455",
+          "active": 2,
+          "duration": 124.043
+        },
+        {
+          "fill": "rgb(108, 108, 108)",
+          "state": "fig-9762-1455",
+          "active": 2,
+          "duration": 124.043
+        },
+        {
+          "fill": "rgb(25, 25, 25)",
+          "state": "fig-9762-1455",
+          "active": 2,
+          "duration": 124.043
+        },
+        {
+          "fill": "rgb(31, 31, 31)",
+          "state": "fig-9762-1455",
+          "active": 2,
+          "duration": 124.043
+        },
+        {
+          "fill": "rgb(46, 46, 46)",
+          "state": "fig-9762-1455",
+          "active": 2,
+          "duration": 124.043
+        },
+        {
+          "fill": "rgb(46, 46, 46)",
+          "state": "fig-9762-1455",
+          "active": 2,
+          "duration": 124.043
+        },
+        {
+          "fill": "rgb(44, 44, 44)",
+          "state": "fig-9762-1455",
+          "active": 2,
+          "duration": 124.043
+        },
+        {
+          "fill": "rgb(44, 44, 44)",
+          "state": "fig-9762-1455",
+          "active": 2,
+          "duration": 124.043
+        },
+        {
+          "fill": "rgb(44, 44, 44)",
+          "state": "fig-9762-1455",
+          "active": 0
+        }
+      ],
+      "reverseState": "fig-9762-1455",
+      "back": [
+        {
+          "state": "fig-9762-1535",
+          "fill": "rgb(44, 44, 44)",
+          "active": 2,
+          "duration": 124.043
+        },
+        {
+          "state": "fig-9762-1535",
+          "fill": "rgb(44, 44, 44)",
+          "active": 2,
+          "duration": 124.043
+        },
+        {
+          "state": "fig-9762-1535",
+          "fill": "rgb(191, 191, 191)",
+          "active": 2,
+          "duration": 124.043
+        },
+        {
+          "state": "fig-9762-1535",
+          "fill": "rgb(255, 255, 255)",
+          "active": 2,
+          "duration": 124.043
+        },
+        {
+          "state": "fig-9762-1535",
+          "fill": "rgb(255, 255, 255)",
+          "active": 2,
+          "duration": 124.043
+        },
+        {
+          "state": "fig-9762-1535",
+          "fill": "rgb(254, 254, 254)",
+          "active": 2,
+          "duration": 124.043
+        },
+        {
+          "state": "fig-9762-1535",
+          "fill": "rgb(253, 253, 253)",
+          "active": 2,
+          "duration": 124.043
+        },
+        {
+          "state": "fig-9762-1535",
+          "fill": "rgb(255, 255, 255)",
+          "active": 2,
+          "duration": 124.043
+        },
+        {
+          "state": "fig-9762-1535",
+          "fill": "rgb(255, 255, 255)",
+          "active": 2,
+          "duration": 124.043
+        },
+        {
+          "state": "fig-9762-1535",
+          "fill": "rgb(255, 255, 255)",
+          "active": 0
+        }
+      ]
+    },
+    {
+      "id": "fig-9762-1702",
+      "to": "fig-9762-1742",
+      "first": {
+        "state": "fig-9762-1702",
+        "fill": "rgb(44, 44, 44)"
+      },
+      "frames": [
+        {
+          "fill": "rgb(44, 44, 44)",
+          "state": "fig-9762-1742",
+          "active": 2,
+          "duration": 124.043
+        },
+        {
+          "fill": "rgb(44, 44, 44)",
+          "state": "fig-9762-1742",
+          "active": 2,
+          "duration": 124.043
+        },
+        {
+          "fill": "rgb(184, 184, 184)",
+          "state": "fig-9762-1742",
+          "active": 2,
+          "duration": 124.043
+        },
+        {
+          "fill": "rgb(255, 255, 255)",
+          "state": "fig-9762-1742",
+          "active": 2,
+          "duration": 124.043
+        },
+        {
+          "fill": "rgb(255, 255, 255)",
+          "state": "fig-9762-1742",
+          "active": 2,
+          "duration": 124.043
+        },
+        {
+          "fill": "rgb(244, 244, 244)",
+          "state": "fig-9762-1742",
+          "active": 2,
+          "duration": 124.043
+        },
+        {
+          "fill": "rgb(243, 243, 243)",
+          "state": "fig-9762-1742",
+          "active": 2,
+          "duration": 124.043
+        },
+        {
+          "fill": "rgb(245, 245, 245)",
+          "state": "fig-9762-1742",
+          "active": 2,
+          "duration": 124.043
+        },
+        {
+          "fill": "rgb(245, 245, 245)",
+          "state": "fig-9762-1742",
+          "active": 2,
+          "duration": 124.043
+        },
+        {
+          "fill": "rgb(245, 245, 245)",
+          "state": "fig-9762-1742",
+          "active": 0
+        }
+      ],
+      "reverseState": "fig-9762-1742",
+      "back": [
+        {
+          "state": "fig-9762-1702",
+          "fill": "rgb(245, 245, 245)",
+          "active": 2,
+          "duration": 124.043
+        },
+        {
+          "state": "fig-9762-1702",
+          "fill": "rgb(245, 245, 245)",
+          "active": 2,
+          "duration": 124.043
+        },
+        {
+          "state": "fig-9762-1702",
+          "fill": "rgb(114, 114, 114)",
+          "active": 2,
+          "duration": 124.043
+        },
+        {
+          "state": "fig-9762-1702",
+          "fill": "rgb(25, 25, 25)",
+          "active": 2,
+          "duration": 124.043
+        },
+        {
+          "state": "fig-9762-1702",
+          "fill": "rgb(33, 33, 33)",
+          "active": 2,
+          "duration": 124.043
+        },
+        {
+          "state": "fig-9762-1702",
+          "fill": "rgb(45, 45, 45)",
+          "active": 2,
+          "duration": 124.043
+        },
+        {
+          "state": "fig-9762-1702",
+          "fill": "rgb(46, 46, 46)",
+          "active": 2,
+          "duration": 124.043
+        },
+        {
+          "state": "fig-9762-1702",
+          "fill": "rgb(44, 44, 44)",
+          "active": 2,
+          "duration": 124.043
+        },
+        {
+          "state": "fig-9762-1702",
+          "fill": "rgb(44, 44, 44)",
+          "active": 2,
+          "duration": 124.043
+        },
+        {
+          "state": "fig-9762-1702",
+          "fill": "rgb(44, 44, 44)",
+          "active": 0
+        }
+      ]
+    },
+    {
+      "id": "fig-9762-1746",
+      "to": "fig-9762-1702",
+      "first": {
+        "state": "fig-9762-1746",
+        "fill": "rgb(228, 228, 231)"
+      },
+      "frames": [
+        {
+          "fill": "rgb(228, 228, 231)",
+          "state": "fig-9762-1702",
+          "active": 2,
+          "duration": 124.043
+        },
+        {
+          "fill": "rgb(228, 228, 231)",
+          "state": "fig-9762-1702",
+          "active": 2,
+          "duration": 124.043
+        },
+        {
+          "fill": "rgb(108, 108, 109)",
+          "state": "fig-9762-1702",
+          "active": 2,
+          "duration": 124.043
+        },
+        {
+          "fill": "rgb(27, 27, 26)",
+          "state": "fig-9762-1702",
+          "active": 2,
+          "duration": 124.043
+        },
+        {
+          "fill": "rgb(34, 34, 34)",
+          "state": "fig-9762-1702",
+          "active": 2,
+          "duration": 124.043
+        },
+        {
+          "fill": "rgb(46, 46, 46)",
+          "state": "fig-9762-1702",
+          "active": 2,
+          "duration": 124.043
+        },
+        {
+          "fill": "rgb(46, 46, 46)",
+          "state": "fig-9762-1702",
+          "active": 2,
+          "duration": 124.043
+        },
+        {
+          "fill": "rgb(44, 44, 44)",
+          "state": "fig-9762-1702",
+          "active": 2,
+          "duration": 124.043
+        },
+        {
+          "fill": "rgb(44, 44, 44)",
+          "state": "fig-9762-1702",
+          "active": 2,
+          "duration": 124.043
+        },
+        {
+          "fill": "rgb(44, 44, 44)",
+          "state": "fig-9762-1702",
+          "active": 0
+        }
+      ],
+      "reverseState": "fig-9762-1702",
+      "back": [
+        {
+          "state": "fig-9762-1742",
+          "fill": "rgb(44, 44, 44)",
+          "active": 2,
+          "duration": 124.043
+        },
+        {
+          "state": "fig-9762-1742",
+          "fill": "rgb(193, 193, 193)",
+          "active": 2,
+          "duration": 124.043
+        },
+        {
+          "state": "fig-9762-1742",
+          "fill": "rgb(255, 255, 255)",
+          "active": 2,
+          "duration": 124.043
+        },
+        {
+          "state": "fig-9762-1742",
+          "fill": "rgb(255, 255, 255)",
+          "active": 2,
+          "duration": 124.043
+        },
+        {
+          "state": "fig-9762-1742",
+          "fill": "rgb(244, 244, 244)",
+          "active": 2,
+          "duration": 124.043
+        },
+        {
+          "state": "fig-9762-1742",
+          "fill": "rgb(244, 244, 244)",
+          "active": 2,
+          "duration": 124.043
+        },
+        {
+          "state": "fig-9762-1742",
+          "fill": "rgb(245, 245, 245)",
+          "active": 2,
+          "duration": 124.043
+        },
+        {
+          "state": "fig-9762-1742",
+          "fill": "rgb(245, 245, 245)",
+          "active": 2,
+          "duration": 124.043
+        },
+        {
+          "state": "fig-9762-1742",
+          "fill": "rgb(245, 245, 245)",
+          "active": 0
+        }
+      ]
+    }
+  ],
+  "keyboardInterruption": true,
+  "errors": []
+}

@@ -1,0 +1,53 @@
+{
+  "browser": "158.0.8127.108",
+  "viewport": {
+    "width": 1460,
+    "height": 960
+  },
+  "entry": "http://127.0.0.1:5202/?editor=1",
+  "ids": "04.03-R06",
+  "notes": [
+    {
+      "label": "preview",
+      "value": {
+        "w": 375,
+        "actual": 375
+      }
+    },
+    {
+      "label": "preview",
+      "value": {
+        "w": 768,
+        "actual": 768
+      }
+    },
+    {
+      "label": "React bundle",
+      "value": {
+        "id": "fluid",
+        "errors": [],
+        "codeSha256": "8d525c8c8532145ad18057fd7e642a9aad2df9110f02e54b852e90c2a7fef19b"
+      }
+    },
+    {
+      "label": "React",
+      "value": {
+        "w": 375,
+        "actual": 375
+      }
+    },
+    {
+      "label": "React",
+      "value": {
+        "w": 768,
+        "actual": 768
+      }
+    }
+  ],
+  "errors": [],
+  "check": {
+    "state": "通过",
+    "result": "嵌套画板没有跟随视口开关，根级可开启，锁定后禁用。预览及运行的 React 按 375、768 像素视口同步变宽。",
+    "proof": "scripts/check-follow-canvas.mjs 04.03-R06，04.03-R06.json"
+  }
+}

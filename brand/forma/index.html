@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="zh-CN">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Forma · 识别设计</title>
+  <link rel="icon" href="web/favicon.svg" />
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      background: #ebe8e2;
+      color: #1b1918;
+      margin: 0;
+      font:
+        15px/1.6 -apple-system,
+        BlinkMacSystemFont,
+        Arial,
+        sans-serif;
+    }
+    main,
+    footer {
+      max-width: 1200px;
+      margin: auto;
+    }
+    main {
+      display: grid;
+      grid-template-columns: 56% 44%;
+      background: #fffcf6;
+    }
+    section {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .word {
+      height: 390px;
+      grid-column: 1/-1;
+    }
+    .word img {
+      width: min(55%, 590px);
+    }
+    .small {
+      position: absolute;
+      font:
+        500 12px/1.4 ui-monospace,
+        monospace;
+      letter-spacing: 1.6px;
+      top: 30px;
+      left: 34px;
+    }
+    .right {
+      left: auto;
+      right: 34px;
+    }
+    .dark {
+      height: 300px;
+      flex-direction: column;
+      gap: 38px;
+      background: #1b1918;
+      color: #eee;
+    }
+    .dark > a {
+      width: min(62%, 335px);
+    }
+    .dark img {
+      display: block;
+      width: 100%;
+    }
+    .samples {
+      display: flex;
+      gap: 22px;
+      align-items: center;
+    }
+    .samples img {
+      width: auto;
+    }
+    .icon {
+      background: #e7e2d9;
+    }
+    .icon img {
+      width: 245px;
+      display: block;
+    }
+    .swatches {
+      display: flex;
+      position: absolute;
+      bottom: 32px;
+      right: 34px;
+      gap: 6px;
+    }
+    i {
+      width: 22px;
+      height: 22px;
+      border-radius: 100%;
+    }
+    footer {
+      padding: 26px 34px;
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+    a {
+      color: inherit;
+      text-underline-offset: 4px;
+    }
+    a:hover {
+      color: #ad2100;
+    }
+    @media (max-width: 650px) {
+      main {
+        display: block;
+      }
+      .word {
+        height: 250px;
+      }
+      .word img {
+        width: 78%;
+      }
+      .dark,
+      .icon {
+        height: 240px;
+      }
+      .icon img {
+        width: 175px;
+      }
+      .small {
+        font-size: 10px;
+        top: 18px;
+        left: 16px;
+      }
+      .right {
+        left: auto;
+        right: 16px;
+      }
+      .swatches {
+        bottom: 15px;
+        right: 16px;
+      }
+      i {
+        width: 14px;
+        height: 14px;
+      }
+      footer {
+        padding: 20px;
+      }
+    }
+  </style>
+  <main>
+    <section class="word">
+      <span class="small">FORMA &nbsp;/&nbsp; VISUAL IDENTITY</span
+      ><span class="small right">01 &nbsp; — &nbsp; FOLD</span>
+      <img src="logo.svg" alt="Forma 三段折面标识及字标" />
+      <div class="swatches" aria-label="品牌色">
+        <i style="background: #990523"></i><i style="background: #ff360e"></i
+        ><i style="background: #ff7814"></i><i style="background: #1b1918"></i>
+      </div>
+    </section>
+    <section class="dark">
+      <span class="small">02 &nbsp; / &nbsp; ON DARK</span
+      ><a href="logo-dark.svg"
+        ><img src="logo-dark.svg" alt="深色背景组合"
+      /></a>
+      <div class="samples">
+        <img src="mark-white.svg" height="32" alt="白标" /><img
+          src="mark-dark.svg"
+          height="32"
+          alt="32"
+        /><img src="mark-dark.svg" height="24" alt="24" /><img
+          src="mark-dark.svg"
+          height="16"
+          alt="16"
+        />
+      </div>
+    </section>
+    <section class="icon">
+      <span class="small">03 &nbsp; / &nbsp; APP ICON</span
+      ><a href="app/icon.png"><img src="app/icon.png" alt="桌面应用图标" /></a>
+    </section>
+  </main>
+  <footer>
+    <a href="logo.svg">横排标识 SVG</a><a href="mark.svg">独立图形 SVG</a
+    ><a href="app/icon.icns">macOS ICNS</a><a href="app/icon.png">1024 PNG</a
+    ><a href="web/favicon.ico">网站图标</a><a href="web/share.png">分享封面</a
+    ><a href="README.md">使用说明</a>
+  </footer>
+</html>

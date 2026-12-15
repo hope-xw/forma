@@ -8,7 +8,7 @@ import { createHash } from "node:crypto";
 import { deflateSync } from "node:zlib";
 import { z } from "zod";
 import { imageId, imageSchema, type ImageAsset } from "../domain/images";
-import { inspectImageBytes } from "../infrastructure/design-import/image";
+import { inspectImageBytes } from "../domain/image-bytes";
 
 export const MIN_STOCK_RELEVANCE = 0.45;
 const BYTE_LIMIT = 1_572_864;

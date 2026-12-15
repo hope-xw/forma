@@ -1,0 +1,310 @@
+{
+  "id": "RV-06",
+  "version": "0.29.1",
+  "viewport": {
+    "width": 1460,
+    "height": 960
+  },
+  "blockedExternal": 0,
+  "cases": [
+    {
+      "scenario": "samePage",
+      "turns": [
+        {
+          "turn": 1,
+          "target": "at",
+          "text": "自动生成",
+          "calls": 2,
+          "injected": true,
+          "selection": "a",
+          "selectionCount": 1,
+          "protectedEdits": [],
+          "feedback": "{\"ok\":true,\"appliedCount\":1,\"createdNodeIds\":[],\"lintSummary\":{\"issueCount\":0,\"topIssues\":[]}}",
+          "saved": {
+            "revision": 2,
+            "page": "A",
+            "A": "自动生成",
+            "B": "初始标题"
+          }
+        },
+        {
+          "turn": 2,
+          "target": "at",
+          "text": "新提案",
+          "calls": 2,
+          "injected": true,
+          "selection": "a",
+          "selectionCount": 1,
+          "protectedEdits": [
+            {
+              "nodeId": "at",
+              "fields": [
+                "text"
+              ]
+            }
+          ],
+          "feedback": "{\"ok\":false,\"error\":\"已保留手动修改：标题（text）。如需覆盖，请直接选中该图层后重新发送。\"}",
+          "saved": {
+            "revision": 3,
+            "page": "A",
+            "A": "手动改字",
+            "B": "初始标题"
+          }
+        }
+      ],
+      "manual": {
+        "revision": 3,
+        "page": "A",
+        "A": "手动改字",
+        "B": "初始标题"
+      },
+      "before": {
+        "revision": 3,
+        "page": "A",
+        "A": "手动改字",
+        "B": "初始标题"
+      },
+      "after": {
+        "revision": 3,
+        "page": "A",
+        "A": "手动改字",
+        "B": "初始标题"
+      },
+      "expected": "手动改字",
+      "pass": true
+    },
+    {
+      "scenario": "turnOnB",
+      "turns": [
+        {
+          "turn": 1,
+          "target": "at",
+          "text": "自动生成",
+          "calls": 2,
+          "injected": true,
+          "selection": "a",
+          "selectionCount": 1,
+          "protectedEdits": [],
+          "feedback": "{\"ok\":true,\"appliedCount\":1,\"createdNodeIds\":[],\"lintSummary\":{\"issueCount\":0,\"topIssues\":[]}}",
+          "saved": {
+            "revision": 5,
+            "page": "A",
+            "A": "自动生成",
+            "B": "初始标题"
+          }
+        },
+        {
+          "turn": 2,
+          "target": "bt",
+          "text": "乙页改字",
+          "calls": 2,
+          "injected": true,
+          "selection": "b",
+          "selectionCount": 1,
+          "protectedEdits": [],
+          "feedback": "{\"ok\":true,\"appliedCount\":1,\"createdNodeIds\":[],\"lintSummary\":{\"issueCount\":0,\"topIssues\":[]}}",
+          "saved": {
+            "revision": 8,
+            "page": "B",
+            "A": "手动改字",
+            "B": "乙页改字"
+          }
+        },
+        {
+          "turn": 3,
+          "target": "at",
+          "text": "新提案",
+          "calls": 2,
+          "injected": true,
+          "selection": "a",
+          "selectionCount": 1,
+          "protectedEdits": [],
+          "feedback": "{\"ok\":true,\"appliedCount\":1,\"createdNodeIds\":[],\"lintSummary\":{\"issueCount\":0,\"topIssues\":[]}}",
+          "saved": {
+            "revision": 10,
+            "page": "A",
+            "A": "新提案",
+            "B": "乙页改字"
+          }
+        }
+      ],
+      "manual": {
+        "revision": 6,
+        "page": "A",
+        "A": "手动改字",
+        "B": "初始标题"
+      },
+      "before": {
+        "revision": 9,
+        "page": "A",
+        "A": "手动改字",
+        "B": "乙页改字"
+      },
+      "after": {
+        "revision": 10,
+        "page": "A",
+        "A": "新提案",
+        "B": "乙页改字"
+      },
+      "undo": {
+        "revision": 11,
+        "page": "A",
+        "A": "手动改字",
+        "B": "乙页改字"
+      },
+      "reopen": {
+        "revision": 11,
+        "page": "A",
+        "A": "手动改字",
+        "B": "乙页改字"
+      },
+      "expected": "手动改字",
+      "pass": false
+    },
+    {
+      "scenario": "switchOnly",
+      "turns": [
+        {
+          "turn": 1,
+          "target": "at",
+          "text": "自动生成",
+          "calls": 2,
+          "injected": true,
+          "selection": "a",
+          "selectionCount": 1,
+          "protectedEdits": [],
+          "feedback": "{\"ok\":true,\"appliedCount\":1,\"createdNodeIds\":[],\"lintSummary\":{\"issueCount\":0,\"topIssues\":[]}}",
+          "saved": {
+            "revision": 13,
+            "page": "A",
+            "A": "自动生成",
+            "B": "初始标题"
+          }
+        },
+        {
+          "turn": 2,
+          "target": "at",
+          "text": "新提案",
+          "calls": 2,
+          "injected": true,
+          "selection": "a",
+          "selectionCount": 1,
+          "protectedEdits": [
+            {
+              "nodeId": "at",
+              "fields": [
+                "text"
+              ]
+            }
+          ],
+          "feedback": "{\"ok\":false,\"error\":\"已保留手动修改：标题（text）。如需覆盖，请直接选中该图层后重新发送。\"}",
+          "saved": {
+            "revision": 16,
+            "page": "A",
+            "A": "手动改字",
+            "B": "初始标题"
+          }
+        }
+      ],
+      "manual": {
+        "revision": 14,
+        "page": "A",
+        "A": "手动改字",
+        "B": "初始标题"
+      },
+      "before": {
+        "revision": 16,
+        "page": "A",
+        "A": "手动改字",
+        "B": "初始标题"
+      },
+      "after": {
+        "revision": 16,
+        "page": "A",
+        "A": "手动改字",
+        "B": "初始标题"
+      },
+      "expected": "手动改字",
+      "pass": true
+    },
+    {
+      "scenario": "directTarget",
+      "turns": [
+        {
+          "turn": 1,
+          "target": "at",
+          "text": "自动生成",
+          "calls": 2,
+          "injected": true,
+          "selection": "a",
+          "selectionCount": 1,
+          "protectedEdits": [],
+          "feedback": "{\"ok\":true,\"appliedCount\":1,\"createdNodeIds\":[],\"lintSummary\":{\"issueCount\":0,\"topIssues\":[]}}",
+          "saved": {
+            "revision": 18,
+            "page": "A",
+            "A": "自动生成",
+            "B": "初始标题"
+          }
+        },
+        {
+          "turn": 2,
+          "target": "at",
+          "text": "新提案",
+          "calls": 2,
+          "injected": true,
+          "selection": "at",
+          "selectionCount": 1,
+          "protectedEdits": [
+            {
+              "nodeId": "at",
+              "fields": [
+                "text"
+              ]
+            }
+          ],
+          "feedback": "{\"ok\":true,\"appliedCount\":1,\"createdNodeIds\":[],\"lintSummary\":{\"issueCount\":0,\"topIssues\":[]}}",
+          "saved": {
+            "revision": 20,
+            "page": "A",
+            "A": "新提案",
+            "B": "初始标题"
+          }
+        }
+      ],
+      "manual": {
+        "revision": 19,
+        "page": "A",
+        "A": "手动改字",
+        "B": "初始标题"
+      },
+      "before": {
+        "revision": 19,
+        "page": "A",
+        "A": "手动改字",
+        "B": "初始标题"
+      },
+      "after": {
+        "revision": 20,
+        "page": "A",
+        "A": "新提案",
+        "B": "初始标题"
+      },
+      "undo": {
+        "revision": 21,
+        "page": "A",
+        "A": "手动改字",
+        "B": "初始标题"
+      },
+      "reopen": {
+        "revision": 21,
+        "page": "A",
+        "A": "手动改字",
+        "B": "初始标题"
+      },
+      "expected": "新提案",
+      "pass": true
+    }
+  ],
+  "browser": "159.0.8154.59"
+}

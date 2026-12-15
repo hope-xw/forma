@@ -1,0 +1,55 @@
+{
+  "browser": "158.0.8127.108",
+  "viewport": {
+    "width": 1460,
+    "height": 960
+  },
+  "entry": "http://127.0.0.1:5202/?editor=1",
+  "ids": "08.02-R06",
+  "notes": [
+    {
+      "label": "connected",
+      "value": {
+        "rev": 1
+      }
+    },
+    {
+      "label": "send",
+      "value": {
+        "name": "stale",
+        "state": "input-required"
+      }
+    },
+    {
+      "label": "tabs",
+      "value": {
+        "before": 1,
+        "here": true,
+        "after": 1
+      }
+    },
+    {
+      "label": "manual revision",
+      "value": 2
+    },
+    {
+      "label": "outdated",
+      "value": {
+        "error": "文件已变化，请重新读取后提交，避免覆盖人工修改"
+      }
+    },
+    {
+      "label": "old client",
+      "value": {
+        "read": 401,
+        "write": 401
+      }
+    }
+  ],
+  "errors": [],
+  "check": {
+    "state": "通过",
+    "result": "审阅切到另一稿后返回，修订仍为 1。手改为 r2 后旧提案被拒，下载保留 Manual；关闭会话后旧客户端读写分别返回 401/401。",
+    "proof": "scripts/check-follow-canvas.mjs 08.02-R06，08.02-R06.json"
+  }
+}

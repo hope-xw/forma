@@ -1,0 +1,30 @@
+{
+  "browser": "158.0.8127.108",
+  "viewport": {
+    "width": 1460,
+    "height": 960
+  },
+  "entry": "http://127.0.0.1:5202/?editor=1",
+  "ids": "04.19-R03",
+  "notes": [
+    {
+      "label": "parents",
+      "value": {
+        "values": [
+          "__mixed__",
+          "",
+          "A",
+          "F"
+        ],
+        "id": "8f768206-3c8c-4aa0-8cb5-ce73c96abaf5",
+        "child": "c1661a03-6024-4942-9754-d41a471eb51f"
+      }
+    }
+  ],
+  "errors": [],
+  "check": {
+    "state": "通过",
+    "result": "嵌套画板 Inner 从 A 移到页面根，再移至 F。候选不含自身、Kid、锁定 L、实例根及实例内部。",
+    "proof": "scripts/check-follow-canvas.mjs 04.19-R03，04.19-R03.json"
+  }
+}

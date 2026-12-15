@@ -1,0 +1,17 @@
+{
+  "name": "routes",
+  "browser": "158.0.8127.108",
+  "steps": {
+    "active": 1,
+    "empty": true,
+    "quick": "生成 H5 登录页",
+    "route": [
+      "fast",
+      "flagship",
+      "auto",
+      ""
+    ],
+    "stopped": true
+  },
+  "completed": true
+}

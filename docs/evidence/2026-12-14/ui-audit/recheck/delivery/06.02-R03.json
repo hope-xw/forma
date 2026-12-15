@@ -1,0 +1,44 @@
+{
+  "browser": "158.0.8127.108",
+  "log": [
+    [
+      [
+        "set",
+        "navigate"
+      ]
+    ],
+    [
+      [
+        "navigate",
+        "set"
+      ]
+    ],
+    [
+      [
+        "set",
+        "navigate"
+      ]
+    ],
+    [
+      [
+        "set"
+      ]
+    ],
+    [
+      "disabled",
+      64
+    ],
+    [
+      {
+        "state": "通过",
+        "proof": "scripts/check-follow-delivery.mjs 06.02-R03",
+        "result": "设置变量与跳转两动作可上移、下移、删除，首项上移和尾项下移禁用。另从 63 增到 64 条后添加按钮禁用。"
+      }
+    ]
+  ],
+  "result": {
+    "state": "通过",
+    "proof": "scripts/check-follow-delivery.mjs 06.02-R03",
+    "result": "设置变量与跳转两动作可上移、下移、删除，首项上移和尾项下移禁用。另从 63 增到 64 条后添加按钮禁用。"
+  }
+}

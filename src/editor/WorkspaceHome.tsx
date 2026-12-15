@@ -66,6 +66,7 @@ import {
   type OpenFileTab,
 } from "./FileBrowser";
 import { TooltipHost } from "./TooltipHost";
+import { FileTrash } from "./FileTrash";
 import {
   isDesktopRuntime,
   storageUnavailableCopy,
@@ -220,6 +221,7 @@ function useCatalog() {
   );
   const [error, setError] = useState("");
   const [opens, setOpens] = useState(recentOpens);
+  const refreshCatalog = useRef<() => Promise<void>>(undefined);
   useEffect(() => {
     let generation = 0;
     const previous = returningFromEditor();
@@ -262,11 +264,13 @@ function useCatalog() {
       );
     }
     const unsubscribe = subscribeProjectMemory(refresh);
+    refreshCatalog.current = refresh;
     void refresh();
     window.addEventListener("focus", refresh);
     window.addEventListener("pageshow", refresh);
     return () => {
       generation++;
+      refreshCatalog.current = undefined;
       unsubscribe();
       window.removeEventListener("focus", refresh);
       window.removeEventListener("pageshow", refresh);
@@ -287,6 +291,7 @@ function useCatalog() {
     opens,
     error,
     updateProject,
+    refresh: () => void refreshCatalog.current?.(),
   };
 }
 
@@ -424,6 +429,7 @@ export function WorkspaceHome({
   agentConnectedLabel,
 }: WorkspaceHomeProps) {
   const catalog = useCatalog();
+  const [trash, setTrash] = useState(false);
   const [theme, setTheme] = useState<Theme>(() => initialTheme ?? savedTheme());
   const [view, setView] = useState("recent");
   const [query, setQuery] = useState("");
@@ -653,6 +659,10 @@ export function WorkspaceHome({
                   )}
                 </button>
               ))}
+              <button type="button" onClick={() => setTrash(true)}>
+                <Trash2 size={17} />
+                <span>最近删除</span>
+              </button>
             </nav>
             <nav className="wh-projects" aria-label="项目空间">
               <div className="wh-project-heading">
@@ -1006,6 +1016,9 @@ export function WorkspaceHome({
         )}
         <TooltipHost />
       </div>
+      {trash && (
+        <FileTrash close={() => setTrash(false)} refresh={catalog.refresh} />
+      )}
       {externalImport && (
         <WorkspaceImportDialog
           file={externalImport.file}

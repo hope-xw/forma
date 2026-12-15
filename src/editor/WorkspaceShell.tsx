@@ -1,3 +1,5 @@
+import { useTabGuard, type DraftSession } from "./useTabGuard";
+import { LeaveDraftDialog } from "./LeaveDraftDialog";
 import { ToastHost, type ShellNotice } from "./ToastHost";
 import {
   lazy,
@@ -199,6 +201,7 @@ function EditorTabPane({
   snapshot,
   onSnapshot,
   onMetaChange,
+  registerDraft,
   onPresetConsumed,
   onOpenHome,
   onOpenFileTab,
@@ -215,6 +218,7 @@ function EditorTabPane({
   onActiveAppChange(tabId: string | null): void;
   snapshot?: TabSnapshot;
   onSnapshot(snapshot: TabSnapshot): void;
+  registerDraft(session: DraftSession): () => void;
   onMetaChange(meta: {
     title: string;
     dirty: boolean;
@@ -332,6 +336,7 @@ function EditorTabPane({
             activeWorkspaceTabId={activeWorkspaceTabId}
             initialPreset={tab.preset}
             initialViews={initialSnapshotRef.current?.views}
+            registerDraft={registerDraft}
             onTabMetaChange={onMetaChange}
             onTabViewSnapshot={onSnapshot}
             onTabPresetConsumed={onPresetConsumed}
@@ -371,6 +376,11 @@ export function WorkspaceShell() {
         : [...current.slice(-3), notice],
     );
   }, []);
+  const { navigate, register, dialog } = useTabGuard(
+    stateRef,
+    setState,
+    addShellError,
+  );
   const dismissShellNotice = useCallback((id: string) => {
     setShellNotices((current) => current.filter((item) => item.id !== id));
   }, []);
@@ -381,6 +391,11 @@ export function WorkspaceShell() {
   const [pendingExternalImport, setPendingExternalImport] =
     useState<File | null>(null);
   const snapshotsRef = useRef(new Map<string, TabSnapshot>());
+  useEffect(() => {
+    for (const id of snapshotsRef.current.keys())
+      if (!state.tabs.some((tab) => tab.id === id))
+        snapshotsRef.current.delete(id);
+  }, [state.tabs]);
   const desktopQueueRef = useRef<Promise<void>>(Promise.resolve());
   const skipNextHistoryPushRef = useRef(true);
   const isMacDesktop = window.formaDesktop?.platform === "darwin";
@@ -451,15 +466,19 @@ export function WorkspaceShell() {
 
   useEffect(() => {
     const onPopState = () => {
-      skipNextHistoryPushRef.current = true;
       const parsed = parseLocationToTab(location.search);
-      setState((prev) =>
+      const current = stateRef.current;
+      const active = current.tabs.find((t) => t.id === current.activeTabId);
+      if (active?.dirty) {
+        history.replaceState({ tabId: active.id }, "", tabToUrl(active));
+      } else skipNextHistoryPushRef.current = true;
+      navigate((prev) =>
         parsed ? openTab(prev, parsed) : activateTab(prev, HOME_TAB_ID),
       );
     };
     window.addEventListener("popstate", onPopState);
     return () => window.removeEventListener("popstate", onPopState);
-  }, []);
+  }, [navigate]);
 
   const openFileInTab = useCallback(
     (target: {
@@ -468,7 +487,7 @@ export function WorkspaceShell() {
       preset?: QuickStartPreset;
       nativePath?: string | null;
     }) => {
-      setState((prev) =>
+      navigate((prev) =>
         openTab(
           prev,
           makeFileTab({
@@ -480,7 +499,7 @@ export function WorkspaceShell() {
         ),
       );
     },
-    [],
+    [navigate],
   );
 
   const openExampleInTab = useCallback(
@@ -491,12 +510,12 @@ export function WorkspaceShell() {
       node?: string;
       title?: string;
     }) => {
-      setState((prev) => openTab(prev, makeExampleTab(target)));
+      navigate((prev) => openTab(prev, makeExampleTab(target)));
     },
-    [],
+    [navigate],
   );
 
-  const createNewDesignTab = useCallback(
+  const createFile = useCallback(
     async (options?: {
       projectId?: string | null;
       preset?: QuickStartPreset;
@@ -528,6 +547,21 @@ export function WorkspaceShell() {
     [openFileInTab],
   );
 
+  const createNewDesignTab = useCallback(
+    async (options?: Parameters<typeof createFile>[0]) => {
+      navigate(
+        (prev) => activateTab(prev, HOME_TAB_ID),
+        () => {
+          void createFile(options).catch((error) =>
+            addShellError(
+              error instanceof Error ? error.message : String(error),
+            ),
+          );
+        },
+      );
+    },
+    [navigate, createFile, addShellError],
+  );
   const openDroppedOrSelectedFiles = useCallback(
     async (files: FileList | File[]) => {
       const list = Array.from(files);
@@ -573,7 +607,7 @@ export function WorkspaceShell() {
             (t) => t.nativePath === nativePath,
           );
           if (existing) {
-            setState((prev) => activateTab(prev, existing.id));
+            navigate((prev) => activateTab(prev, existing.id));
             return;
           }
         }
@@ -607,14 +641,14 @@ export function WorkspaceShell() {
             addShellError(err instanceof Error ? err.message : String(err)),
           );
         } else if (fileAction === "reopenTab") {
-          setState((prev) => reopenClosedTab(prev));
+          navigate((prev) => reopenClosedTab(prev));
         } else if (fileAction === "closeTab") {
           if (stateRef.current.activeTabId === HOME_TAB_ID) {
             void bridge.closeCurrentWindow?.();
           } else {
             const closing = stateRef.current.activeTabId;
-            snapshotsRef.current.delete(closing);
-            setState((prev) => closeTab(prev, closing));
+
+            navigate((prev) => closeTab(prev, closing));
           }
         }
       },
@@ -623,7 +657,7 @@ export function WorkspaceShell() {
       offOpen?.();
       offMenu?.();
     };
-  }, [createNewDesignTab, drainDesktopPendingFile, addShellError]);
+  }, [createNewDesignTab, drainDesktopPendingFile, addShellError, navigate]);
 
   // Global tab switching shortcuts
   useEffect(() => {
@@ -643,7 +677,7 @@ export function WorkspaceShell() {
         return;
       event.preventDefault();
       event.stopPropagation();
-      setState((prev) => switchAdjacentTab(prev, event.shiftKey ? -1 : 1));
+      navigate((prev) => switchAdjacentTab(prev, event.shiftKey ? -1 : 1));
     };
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.isComposing || event.defaultPrevented) return;
@@ -664,14 +698,14 @@ export function WorkspaceShell() {
       ) {
         const index = Number(event.code.slice(5));
         event.preventDefault();
-        setState((prev) => switchTabByIndex(prev, index));
+        navigate((prev) => switchTabByIndex(prev, index));
         return;
       }
       // Cmd/Ctrl+Shift+T reopens last closed tab
       if (mod && event.shiftKey && !event.altKey && event.code === "KeyT") {
         if (stateRef.current.closedStack.length > 0) {
           event.preventDefault();
-          setState((prev) => reopenClosedTab(prev));
+          navigate((prev) => reopenClosedTab(prev));
         }
         return;
       }
@@ -686,8 +720,8 @@ export function WorkspaceShell() {
       ) {
         event.preventDefault();
         const closing = stateRef.current.activeTabId;
-        snapshotsRef.current.delete(closing);
-        setState((prev) => closeTab(prev, closing));
+
+        navigate((prev) => closeTab(prev, closing));
       }
     };
     window.addEventListener("keydown", switchTab, true);
@@ -696,7 +730,7 @@ export function WorkspaceShell() {
       window.removeEventListener("keydown", switchTab, true);
       window.removeEventListener("keydown", onKeyDown);
     };
-  }, []);
+  }, [navigate]);
 
   const openFileKeys = useMemo(
     () =>
@@ -721,21 +755,25 @@ export function WorkspaceShell() {
     [state.tabs, state.activeTabId],
   );
 
-  // Active editor tab + any busy (AI streaming / MCP paired) background tab stay mounted
+  // Keep background drafts alive until their pending writes and generation finish.
   const mountedEditorTabs = useMemo(
     () =>
       state.tabs.filter(
         (t) =>
           t.kind !== "home" &&
-          (t.id === state.activeTabId || Boolean(t.busyReason)),
+          (t.id === state.activeTabId ||
+            Boolean(t.busyReason) ||
+            Boolean(t.dirty)),
       ),
     [state.tabs, state.activeTabId],
   );
 
-  const handleCloseTab = useCallback((tabId: string) => {
-    snapshotsRef.current.delete(tabId);
-    setState((prev) => closeTab(prev, tabId));
-  }, []);
+  const handleCloseTab = useCallback(
+    (tabId: string) => {
+      navigate((prev) => closeTab(prev, tabId));
+    },
+    [navigate],
+  );
 
   const handleOpenInNewWindow = useCallback((tab: WorkspaceTab) => {
     const query = tabToUrl(tab);
@@ -753,19 +791,19 @@ export function WorkspaceShell() {
         activeTabId={state.activeTabId}
         canReopenClosed={state.closedStack.length > 0}
         isMacDesktop={isMacDesktop}
-        onSelectTab={(tabId) => setState((prev) => activateTab(prev, tabId))}
+        onSelectTab={(tabId) => navigate((prev) => activateTab(prev, tabId))}
         onCloseTab={handleCloseTab}
         onNewTab={(preset) => {
           void createNewDesignTab({ preset: preset ?? "blank" }).catch((err) =>
             addShellError(err instanceof Error ? err.message : String(err)),
           );
         }}
-        onReopenClosed={() => setState((prev) => reopenClosedTab(prev))}
+        onReopenClosed={() => navigate((prev) => reopenClosedTab(prev))}
         onCloseOthers={(tabId) =>
-          setState((prev) => closeOtherTabs(prev, tabId))
+          navigate((prev) => closeOtherTabs(prev, tabId))
         }
         onCloseToRight={(tabId) =>
-          setState((prev) => closeTabsToRight(prev, tabId))
+          navigate((prev) => closeTabsToRight(prev, tabId))
         }
         onReorderTab={(fromId, toId) =>
           setState((prev) => reorderTab(prev, fromId, toId))
@@ -820,6 +858,7 @@ export function WorkspaceShell() {
             activeWorkspaceTabId={state.activeTabId}
             snapshot={snapshotsRef.current.get(tab.id)}
             onSnapshot={(snap) => snapshotsRef.current.set(tab.id, snap)}
+            registerDraft={(session) => register(tab.id, session)}
             onMetaChange={(meta) =>
               setState((prev) => updateTabMeta(prev, tab.id, meta))
             }
@@ -829,7 +868,7 @@ export function WorkspaceShell() {
               )
             }
             onOpenHome={() =>
-              setState((prev) => activateTab(prev, HOME_TAB_ID))
+              navigate((prev) => activateTab(prev, HOME_TAB_ID))
             }
             onOpenFileTab={openFileInTab}
             onOpenExampleTab={openExampleInTab}
@@ -875,6 +914,7 @@ export function WorkspaceShell() {
         />
       )}
 
+      {dialog && <LeaveDraftDialog {...dialog} />}
       <TooltipHost />
     </div>
   );

@@ -1,0 +1,49 @@
+{
+  "name": "strokeicon",
+  "browser": "158.0.8127.108",
+  "steps": {
+    "source": [
+      "fig-565-15434",
+      "Icon/Default/Tertiary",
+      "Gray/400",
+      "Value",
+      "#b3b3b3"
+    ],
+    "before": [
+      "rgb(179, 179, 179)",
+      [
+        "rgb(179, 179, 179)",
+        "none"
+      ]
+    ],
+    "changed": [
+      "rgb(35, 164, 119)",
+      [
+        "rgb(35, 164, 119)",
+        "none"
+      ]
+    ],
+    "reopened": [
+      "rgb(35, 164, 119)",
+      [
+        "rgb(35, 164, 119)",
+        "none"
+      ]
+    ],
+    "preview": [
+      "rgb(35, 164, 119)",
+      [
+        "rgb(35, 164, 119)",
+        "none"
+      ]
+    ],
+    "project": [
+      "color(srgb 0.137255 0.643137 0.466667)",
+      [
+        "color(srgb 0.137255 0.643137 0.466667)",
+        "none"
+      ]
+    ]
+  },
+  "completed": true
+}

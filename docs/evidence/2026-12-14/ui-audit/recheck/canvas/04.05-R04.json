@@ -1,0 +1,71 @@
+{
+  "browser": "158.0.8127.108",
+  "viewport": {
+    "width": 1460,
+    "height": 960
+  },
+  "entry": "http://127.0.0.1:5202/?editor=1",
+  "ids": "04.05-R04",
+  "notes": [
+    {
+      "label": "第 3 列px",
+      "value": [
+        "143.5px 143.5px 73px"
+      ]
+    },
+    {
+      "label": "第 3 列fr",
+      "value": [
+        "90px 90px 180px"
+      ]
+    },
+    {
+      "label": "第 3 列auto",
+      "value": [
+        "180px 180px 0px"
+      ]
+    },
+    {
+      "label": "第 2 行px",
+      "value": [
+        "64px 73px"
+      ]
+    },
+    {
+      "label": "第 2 行fr",
+      "value": [
+        "64px 176px"
+      ]
+    },
+    {
+      "label": "第 2 行auto",
+      "value": [
+        "64px 0px"
+      ]
+    },
+    {
+      "label": "跨列数",
+      "value": [
+        1,
+        64,
+        64,
+        1
+      ]
+    },
+    {
+      "label": "跨行数",
+      "value": [
+        1,
+        64,
+        64,
+        1
+      ]
+    }
+  ],
+  "errors": [],
+  "check": {
+    "state": "通过",
+    "result": "行列均新增并逐项改 73px、2fr、auto，删除恢复初始数量。行列跨度 1/64 可录入，65/0 未越界。",
+    "proof": "scripts/check-follow-canvas.mjs 04.05-R04，04.05-R04.json"
+  }
+}

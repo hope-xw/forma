@@ -1,0 +1,99 @@
+{
+  "browser": "158.0.8127.108",
+  "viewport": {
+    "width": 1460,
+    "height": 960
+  },
+  "entry": "http://127.0.0.1:5202/?editor=1",
+  "ids": "04.16-R04",
+  "captures": [
+    "04.16-R04-text.png",
+    "04.16-R04.png"
+  ],
+  "notes": [
+    {
+      "label": "text",
+      "value": {
+        "count": 0
+      }
+    },
+    {
+      "label": "gradient",
+      "value": {
+        "count": 1
+      }
+    },
+    {
+      "label": "mask",
+      "value": "S1"
+    },
+    {
+      "label": "alpha",
+      "value": {
+        "count": 1
+      }
+    },
+    {
+      "label": "mask",
+      "value": "S2"
+    },
+    {
+      "label": "after release",
+      "value": [
+        [
+          "A",
+          null,
+          null
+        ],
+        [
+          "S0",
+          "A",
+          null
+        ],
+        [
+          "P0",
+          "A",
+          null
+        ],
+        [
+          "b2e3f46a-2efb-413b-8908-d9051d45887e",
+          "A",
+          null
+        ],
+        [
+          "S1",
+          "b2e3f46a-2efb-413b-8908-d9051d45887e",
+          null
+        ],
+        [
+          "P1",
+          "b2e3f46a-2efb-413b-8908-d9051d45887e",
+          null
+        ],
+        [
+          "0eb35711-673e-4d0f-be49-f3b29f820a28",
+          "A",
+          null
+        ],
+        [
+          "S2",
+          "0eb35711-673e-4d0f-be49-f3b29f820a28",
+          null
+        ],
+        [
+          "P2",
+          "0eb35711-673e-4d0f-be49-f3b29f820a28",
+          null
+        ]
+      ]
+    }
+  ],
+  "errors": [],
+  "check": {
+    "state": "未满足",
+    "result": "依次选择文字、渐变色矩形和半透明矩形为蒙版源，同一操作下未能启用的类型为 文字。渐变和半透明释放后重开保留外层组，顺序、可选性正常，蒙版关联已清除。",
+    "proof": "scripts/check-follow-canvas.mjs 04.16-R04，04.16-R04.json",
+    "issue": "文字蒙版源缺少操作入口",
+    "image": "04.16-R04-text.png"
+  }
+}
