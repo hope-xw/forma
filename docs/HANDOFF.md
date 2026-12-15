@@ -1,6 +1,6 @@
 # Forma 设计工具交接文档
 
-**0.30.0 · 2026-12-15**　[改版对照与保稿实测](evidence/2026-12-15/flow/README.md) · [复验样例包](evidence/2026-12-15/flow/teahouse-demo.zip) · [73 个浏览器场景和 42 份工程](evidence/2026-12-15/flow/regression.json) · [macOS arm64 桌面验收](evidence/2026-12-15/desktop-0.30.0.json)。发布检查 1,962 通过、2 跳过。桌面为临时签名，未公证。
+**0.30.0 · 2026-12-15**　[正式发布](https://github.com/hope-xw/forma/releases/tag/v0.30.0) · [四个附件的公开下载核验](evidence/2026-12-15/flow/publication.json) · [改版对照与保稿实测](evidence/2026-12-15/flow/README.md) · [复验样例包](evidence/2026-12-15/flow/teahouse-demo.zip) · [73 个浏览器场景和 42 份工程](evidence/2026-12-15/flow/regression.json) · [macOS arm64 桌面验收](evidence/2026-12-15/desktop-0.30.0.json)。发布检查 1,962 通过、2 跳过。桌面为临时签名，未公证。
 
 ## 2026-12-15 · 文件、授权与改版对照
 

@@ -1,0 +1,68 @@
+{
+  "verifiedAt": "2026-12-15T02:41:43.686095+00:00",
+  "publishedAt": "2026-12-15T02:41:01Z",
+  "tag": "v0.30.0",
+  "tagCommit": "a59faf6be5a293670234565fb3c76e46667106be",
+  "release": "https://github.com/hope-xw/forma/releases/tag/v0.30.0",
+  "publicDownload": "All four assets downloaded anonymously in byte ranges and checked against the desktop receipt.",
+  "files": [
+    {
+      "name": "Forma-0.30.0-arm64.dmg",
+      "bytes": 126703314,
+      "sha256": "1c11d515bd6ad55823b511feff789501551c0c7627890fc51df95ed26a7d1c92"
+    },
+    {
+      "name": "Forma-0.30.0-arm64.zip",
+      "bytes": 122198307,
+      "sha256": "854472d338d2c0f5759314392d51ef5f1e2affcddb4e49cae11961f9063ec194"
+    },
+    {
+      "name": "Forma-0.30.0-arm64.dmg.blockmap",
+      "bytes": 134886,
+      "sha256": "6f1f12d98525dda8b6587554eb51dab80577782f08e352c4a67265235f048754"
+    },
+    {
+      "name": "Forma-0.30.0-arm64.zip.blockmap",
+      "bytes": 129488,
+      "sha256": "3bb7733e6ae85493d9c47dd6dfaaac82ee741dd2a5fa7727adfd170101e4daac"
+    }
+  ],
+  "localRetention": {
+    "latest": "v0.30.0",
+    "versions": [
+      "0.29.0",
+      "0.30.0"
+    ],
+    "verifiedAssets": 8,
+    "removed": [
+      "Forma-0.29.0-arm64.dmg",
+      "Forma-0.29.0-arm64.dmg.blockmap",
+      "Forma-0.29.0-arm64.zip",
+      "Forma-0.29.0-arm64.zip.blockmap"
+    ],
+    "removedBytes": 249079854,
+    "retained": [
+      "Forma-0.30.0-arm64.dmg",
+      "Forma-0.30.0-arm64.dmg.blockmap",
+      "Forma-0.30.0-arm64.zip",
+      "Forma-0.30.0-arm64.zip.blockmap"
+    ]
+  },
+  "independentSourceBuild": {
+    "ref": "a59faf6be5a293670234565fb3c76e46667106be",
+    "source": "git archive v0.30.0",
+    "checks": [
+      "check-ui-inventory.py",
+      "check-forma-review-index.py",
+      "check-forma-current.py",
+      "check-forma-product.py",
+      "npm ci --ignore-scripts --no-audit --no-fund --offline",
+      "npm run build"
+    ]
+  },
+  "transfer": {
+    "run": "https://github.com/hope-xw/forma/actions/runs/49448643551",
+    "partsVerified": 75,
+    "temporaryDraftAndBranchRemoved": true
+  }
+}

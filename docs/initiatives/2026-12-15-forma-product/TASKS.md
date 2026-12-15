@@ -65,3 +65,4 @@
 [工程闭环证据](../../evidence/2026-12-15/flow/README.md) · [06.07 四条规格](../../specs/FLOW-COMPARISON.md)。S0 完成后进入 S1、S2。FD-05 未执行，不把内部点击用例计入用户试用。未实施范围包括多流程、独立可选检查点、历史像素保存和助手未采纳提案的步骤预审。性能对照与实体设备证据单列。
 
 - [x] 0.30.0 本地门禁和只读 DMG 验收。[回归与采样](../../evidence/2026-12-15/flow/README.md#集成回归) · [桌面记录](../../evidence/2026-12-15/desktop-0.30.0.json)。未补齐外部试用或公证。
+- [x] [GitHub 0.30.0](https://github.com/hope-xw/forma/releases/tag/v0.30.0) 已发布为 Latest。[全量匿名下载哈希、标签源码重建与保留结果](../../evidence/2026-12-15/flow/publication.json)。
