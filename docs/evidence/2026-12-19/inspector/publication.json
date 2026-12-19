@@ -1,0 +1,75 @@
+{
+  "verifiedAt": "2026-12-19T03:04:41.194758+00:00",
+  "publishedAt": "2026-12-19T03:03:19Z",
+  "tag": "v0.31.0",
+  "tagCommit": "4d50ad7badcd3838e0d41fefc3035cb8d41aa2c2",
+  "release": "https://github.com/hope-xw/forma/releases/tag/v0.31.0",
+  "publicDownload": "Each byte of the four assets was downloaded anonymously via HTTPS ranges and checked against the desktop SHA-256 receipts.",
+  "files": [
+    {
+      "name": "Forma-0.31.0-arm64.dmg",
+      "bytes": 126697289,
+      "sha256": "bac4d0ad19ff05dbf42449ea64f0c159b35ea62ed47581dcfe06f4c0cfa71eec"
+    },
+    {
+      "name": "Forma-0.31.0-arm64.zip",
+      "bytes": 122201286,
+      "sha256": "326e2b0929c74dfda9e8ca3b6aa992748709af23415d8b2a753c0ef8317e2832"
+    },
+    {
+      "name": "Forma-0.31.0-arm64.dmg.blockmap",
+      "bytes": 134074,
+      "sha256": "1d23112275e5a9ba37a7389b0b39b65a5a30c50515c462ece527d79533c20d53"
+    },
+    {
+      "name": "Forma-0.31.0-arm64.zip.blockmap",
+      "bytes": 129164,
+      "sha256": "924ca724c470b9f4d580981f4ecb4b02e501834b43db2ad9336753f50ae438a2"
+    }
+  ],
+  "localRetention": {
+    "latest": "v0.31.0",
+    "versions": [
+      "0.30.0",
+      "0.31.0"
+    ],
+    "verifiedAssets": 8,
+    "removed": [
+      "Forma-0.30.0-arm64.dmg",
+      "Forma-0.30.0-arm64.dmg.blockmap",
+      "Forma-0.30.0-arm64.zip",
+      "Forma-0.30.0-arm64.zip.blockmap"
+    ],
+    "removedBytes": 249165995,
+    "retained": [
+      "Forma-0.31.0-arm64.dmg",
+      "Forma-0.31.0-arm64.dmg.blockmap",
+      "Forma-0.31.0-arm64.zip",
+      "Forma-0.31.0-arm64.zip.blockmap"
+    ]
+  },
+  "independentSourceBuild": {
+    "ref": "4d50ad7badcd3838e0d41fefc3035cb8d41aa2c2",
+    "source": "git archive v0.31.0",
+    "checks": [
+      "check-ui-inventory.py",
+      "check-forma-review-index.py",
+      "check-forma-current.py",
+      "check-forma-product.py",
+      "npm ci --ignore-scripts --no-audit --no-fund --offline",
+      "npm run build",
+      "npm run desktop:service",
+      "npm run desktop:agent",
+      "npm run test:browser -- layer-tree complex"
+    ],
+    "rebuiltWebAssets": 67,
+    "packagedManifestVerified": true,
+    "rebuiltServices": 2,
+    "archiveMatchesDesktopReceipt": true
+  },
+  "transfer": {
+    "run": "https://github.com/hope-xw/forma/actions/runs/50435148574",
+    "partsVerified": 75,
+    "temporaryDraftAndBranchRemoved": true
+  }
+}

@@ -321,5 +321,109 @@
       "fixture": "wrap",
       "archiveSHA256": "74af9bd38fc06d725fd9a4954a6f1f7535864cb4227e0a209c58cc18059bb376"
     }
-  ]
+  ],
+  "additionalChecks": {
+    "source": "git archive v0.31.0, npm ci --offline, production preview",
+    "browser": "Chrome 159.0.8154.110",
+    "viewport": [
+      1460,
+      960
+    ],
+    "runs": [
+      {
+        "check": "layer-tree",
+        "result": [
+          {
+            "count": 100,
+            "importMs": 82,
+            "selectMs": 107,
+            "mountedRows": 100,
+            "treeScroll": 1890,
+            "zoomMs": 66,
+            "dragMs": 142,
+            "nativeDownloadMs": 68,
+            "reactDownloadMs": 73,
+            "heapMiB": 20
+          },
+          {
+            "count": 1000,
+            "importMs": 84,
+            "selectMs": 58,
+            "mountedRows": 38,
+            "treeScroll": 25290,
+            "zoomMs": 69,
+            "dragMs": 143,
+            "nativeDownloadMs": 48,
+            "reactDownloadMs": 74,
+            "heapMiB": 32
+          },
+          {
+            "count": 10000,
+            "importMs": 507,
+            "selectMs": 86,
+            "mountedRows": 38,
+            "treeScroll": 259290,
+            "zoomMs": 69,
+            "dragMs": 240,
+            "nativeDownloadMs": 92,
+            "reactDownloadMs": 226,
+            "heapMiB": 63
+          }
+        ]
+      },
+      {
+        "check": "complex",
+        "result": [
+          {
+            "layers": 259,
+            "boards": 4,
+            "vectors": 130,
+            "instances": 6,
+            "importMs": 210,
+            "initialDomNodes": 259,
+            "dragSamplesMs": [
+              261,
+              241,
+              246,
+              246,
+              247,
+              245
+            ],
+            "dragP50": 246,
+            "dragP95": 261,
+            "rafSamples": 85,
+            "rafMax": 17,
+            "rafOver25ms": 0,
+            "rafP50": 17,
+            "rafP95": 17,
+            "heapMiB": 58
+          },
+          {
+            "layers": 8288,
+            "boards": 128,
+            "vectors": 4160,
+            "instances": 192,
+            "importMs": 1069,
+            "initialDomNodes": 128,
+            "dragSamplesMs": [
+              257,
+              241,
+              242,
+              238,
+              241,
+              241
+            ],
+            "dragP50": 241,
+            "dragP95": 257,
+            "rafSamples": 85,
+            "rafMax": 17,
+            "rafOver25ms": 0,
+            "rafP50": 17,
+            "rafP95": 17,
+            "heapMiB": 169
+          }
+        ]
+      }
+    ]
+  }
 }
