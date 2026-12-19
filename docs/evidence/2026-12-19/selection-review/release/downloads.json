@@ -1,0 +1,29 @@
+{
+  "publishedAt": "2026-12-19T11:36:49Z",
+  "release": "https://github.com/hope-xw/forma/releases/tag/v0.33.0",
+  "tag": "v0.33.0",
+  "tagCommit": "9c18db6ccd733da042f5db0cef4b5fd8c3fb7ca0",
+  "rangeCount": 122,
+  "files": [
+    {
+      "name": "Forma-0.33.0-arm64.dmg",
+      "bytes": 126343521,
+      "sha256": "c5f954c742b0aab04fe2f692e2f78a238e8d21d0829a65242cb5428e5bf741a8"
+    },
+    {
+      "name": "Forma-0.33.0-arm64.zip",
+      "bytes": 122041284,
+      "sha256": "0170264aab8362d8b1b33b9607a69020cebabb7f7915ca0d5834aae8377a7470"
+    },
+    {
+      "name": "Forma-0.33.0-arm64.dmg.blockmap",
+      "bytes": 133980,
+      "sha256": "9d9c7b6e7b222def57c5c32e7d16234f9bf45a0a8ad57999e7822cda208fd6e4"
+    },
+    {
+      "name": "Forma-0.33.0-arm64.zip.blockmap",
+      "bytes": 129282,
+      "sha256": "3daddddcc3ab92f3efd815ea389f9332c25eda82cf0f708346fa7555f300185a"
+    }
+  ]
+}

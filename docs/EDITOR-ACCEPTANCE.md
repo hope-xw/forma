@@ -1,5 +1,7 @@
 # Forma 手动设计与交付验收
 
+**0.33.0 已发布**　[GitHub Release](https://github.com/hope-xw/forma/releases/tag/v0.33.0) · [只读安装包验收](evidence/2026-12-19/desktop-0.33.0.json) · [源码重建和公开下载](evidence/2026-12-19/selection-review/release/README.md) · [长图及逐位置操作](evidence/2026-12-19/selection-review/index.html)
+
 **2026-12-19 · 选区操作与品牌配色**　[可离线查看的前后长图与逐项结果](evidence/2026-12-19/selection-review/index.html) · [复验记录和边界](evidence/2026-12-19/selection-review/README.md) · [回归清单](evidence/2026-12-19/selection-review/release/regression.json)
 
 0.32.0 到 0.33.0 的施工版本，macOS 27.3 arm64、Chrome 159。52 种选区原始 104 张设计长图逐张复看。明暗两套窗口分别切到设计与原型，10,114 个控件位置保留重复项，14,312 条启用项操作。5,944 个按钮及折叠项各按退格和删除，核对选区和读数。修复原型误删、取消拖动后写入、组合缩放、变量与色标、实例交互、参考网格及导出尺寸。新版配色保留画布内容与定稿标识。期间完成 74 条浏览器流程和 42 个下载工程安装、构建与回放。按改动复跑 38 条不同流程，包含返回画布编辑共享节点的回归。专项与总表有重叠，原生系统取色和真实模型未纳入。

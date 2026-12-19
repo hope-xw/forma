@@ -2,7 +2,7 @@
 
 2026-12-19 · 从 0.32.0 到 0.33.0 的工作区构建 · macOS 27.3 arm64 · Chrome 159.0.8154.110 无头模式 · Playwright · Node 25.8.0
 
-[本机打开长图对照及记录](index.html) · [逐选区笔记](visual.json) · [原始文件](../inspector/inspector.forma.json) · [总数](totals.json) · [项目回归](release/regression.json)
+[0.33.0 发行复验](release/README.md) · [本机打开长图对照及记录](index.html) · [逐选区笔记](visual.json) · [原始文件](../inspector/inspector.forma.json) · [总数](totals.json) · [项目回归](release/regression.json)
 
 ## 怎么看
 

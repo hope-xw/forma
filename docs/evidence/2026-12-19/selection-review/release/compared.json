@@ -1,0 +1,537 @@
+[
+  {
+    "file": "dark-boolean.png",
+    "exact": true
+  },
+  {
+    "file": "dark-bound.png",
+    "exact": true
+  },
+  {
+    "file": "dark-button.png",
+    "exact": true
+  },
+  {
+    "file": "dark-child.png",
+    "exact": true
+  },
+  {
+    "file": "dark-column.png",
+    "exact": true
+  },
+  {
+    "file": "dark-component-set.png",
+    "exact": true
+  },
+  {
+    "file": "dark-control-button.png",
+    "exact": true
+  },
+  {
+    "file": "dark-control-checkbox.png",
+    "exact": true
+  },
+  {
+    "file": "dark-control-progress.png",
+    "exact": true
+  },
+  {
+    "file": "dark-control-segmented.png",
+    "exact": true
+  },
+  {
+    "file": "dark-control-slider.png",
+    "exact": true
+  },
+  {
+    "file": "dark-control-stepper.png",
+    "exact": true
+  },
+  {
+    "file": "dark-control-switch.png",
+    "exact": true
+  },
+  {
+    "file": "dark-control-textfield.png",
+    "exact": true
+  },
+  {
+    "file": "dark-cut.png",
+    "exact": true
+  },
+  {
+    "file": "dark-effects.png",
+    "n": 1,
+    "delta": 1,
+    "area": [
+      37,
+      354,
+      37,
+      354
+    ]
+  },
+  {
+    "file": "dark-ellipse.png",
+    "exact": true
+  },
+  {
+    "file": "dark-empty.png",
+    "exact": true
+  },
+  {
+    "file": "dark-frame.png",
+    "exact": true
+  },
+  {
+    "file": "dark-grid-cell.png",
+    "exact": true
+  },
+  {
+    "file": "dark-grid.png",
+    "exact": true
+  },
+  {
+    "file": "dark-group.png",
+    "exact": true
+  },
+  {
+    "file": "dark-guides.png",
+    "n": 14,
+    "delta": 11,
+    "area": [
+      13,
+      809,
+      234,
+      1123
+    ]
+  },
+  {
+    "file": "dark-hidden.png",
+    "exact": true
+  },
+  {
+    "file": "dark-image.png",
+    "n": 1,
+    "delta": 2,
+    "area": [
+      95,
+      1152,
+      95,
+      1152
+    ]
+  },
+  {
+    "file": "dark-instance-hover.png",
+    "exact": true
+  },
+  {
+    "file": "dark-instance-normal.png",
+    "exact": true
+  },
+  {
+    "file": "dark-line.png",
+    "exact": true
+  },
+  {
+    "file": "dark-locked.png",
+    "exact": true
+  },
+  {
+    "file": "dark-mask-source.png",
+    "exact": true
+  },
+  {
+    "file": "dark-mask.png",
+    "exact": true
+  },
+  {
+    "file": "dark-masked.png",
+    "exact": true
+  },
+  {
+    "file": "dark-master-hover.png",
+    "exact": true
+  },
+  {
+    "file": "dark-master-normal.png",
+    "exact": true
+  },
+  {
+    "file": "dark-mixed.png",
+    "exact": true
+  },
+  {
+    "file": "dark-multi-instance.png",
+    "exact": true
+  },
+  {
+    "file": "dark-multi-master.png",
+    "exact": true
+  },
+  {
+    "file": "dark-multi-shape.png",
+    "exact": true
+  },
+  {
+    "file": "dark-nested-hover.png",
+    "exact": true
+  },
+  {
+    "file": "dark-nested-normal.png",
+    "n": 23,
+    "delta": 4,
+    "area": [
+      13,
+      508,
+      240,
+      873
+    ]
+  },
+  {
+    "file": "dark-operand.png",
+    "exact": true
+  },
+  {
+    "file": "dark-polygon.png",
+    "exact": true
+  },
+  {
+    "file": "dark-rectangle.png",
+    "exact": true
+  },
+  {
+    "file": "dark-rich-text.png",
+    "exact": true
+  },
+  {
+    "file": "dark-row.png",
+    "exact": true
+  },
+  {
+    "file": "dark-section.png",
+    "exact": true
+  },
+  {
+    "file": "dark-slice.png",
+    "exact": true
+  },
+  {
+    "file": "dark-star.png",
+    "exact": true
+  },
+  {
+    "file": "dark-text.png",
+    "exact": true
+  },
+  {
+    "file": "dark-title-hover.png",
+    "exact": true
+  },
+  {
+    "file": "dark-title-normal.png",
+    "exact": true
+  },
+  {
+    "file": "dark-vector.png",
+    "exact": true
+  },
+  {
+    "file": "light-boolean.png",
+    "exact": true
+  },
+  {
+    "file": "light-bound.png",
+    "n": 1,
+    "delta": 1,
+    "area": [
+      16,
+      353,
+      16,
+      353
+    ]
+  },
+  {
+    "file": "light-button.png",
+    "exact": true
+  },
+  {
+    "file": "light-child.png",
+    "exact": true
+  },
+  {
+    "file": "light-column.png",
+    "exact": true
+  },
+  {
+    "file": "light-component-set.png",
+    "exact": true
+  },
+  {
+    "file": "light-control-button.png",
+    "exact": true
+  },
+  {
+    "file": "light-control-checkbox.png",
+    "exact": true
+  },
+  {
+    "file": "light-control-progress.png",
+    "exact": true
+  },
+  {
+    "file": "light-control-segmented.png",
+    "n": 10,
+    "delta": 6,
+    "area": [
+      13,
+      714,
+      278,
+      982
+    ]
+  },
+  {
+    "file": "light-control-slider.png",
+    "n": 4,
+    "delta": 4,
+    "area": [
+      128,
+      643,
+      156,
+      875
+    ]
+  },
+  {
+    "file": "light-control-stepper.png",
+    "n": 4,
+    "delta": 4,
+    "area": [
+      128,
+      643,
+      156,
+      875
+    ]
+  },
+  {
+    "file": "light-control-switch.png",
+    "exact": true
+  },
+  {
+    "file": "light-control-textfield.png",
+    "exact": true
+  },
+  {
+    "file": "light-cut.png",
+    "exact": true
+  },
+  {
+    "file": "light-effects.png",
+    "n": 29,
+    "delta": 6,
+    "area": [
+      13,
+      557,
+      279,
+      1395
+    ]
+  },
+  {
+    "file": "light-ellipse.png",
+    "exact": true
+  },
+  {
+    "file": "light-empty.png",
+    "exact": true
+  },
+  {
+    "file": "light-frame.png",
+    "exact": true
+  },
+  {
+    "file": "light-grid-cell.png",
+    "exact": true
+  },
+  {
+    "file": "light-grid.png",
+    "exact": true
+  },
+  {
+    "file": "light-group.png",
+    "exact": true
+  },
+  {
+    "file": "light-guides.png",
+    "exact": true
+  },
+  {
+    "file": "light-hidden.png",
+    "exact": true
+  },
+  {
+    "file": "light-image.png",
+    "exact": true
+  },
+  {
+    "file": "light-instance-hover.png",
+    "exact": true
+  },
+  {
+    "file": "light-instance-normal.png",
+    "n": 8,
+    "delta": 4,
+    "area": [
+      130,
+      779,
+      279,
+      1090
+    ]
+  },
+  {
+    "file": "light-line.png",
+    "exact": true
+  },
+  {
+    "file": "light-locked.png",
+    "exact": true
+  },
+  {
+    "file": "light-mask-source.png",
+    "exact": true
+  },
+  {
+    "file": "light-mask.png",
+    "exact": true
+  },
+  {
+    "file": "light-masked.png",
+    "exact": true
+  },
+  {
+    "file": "light-master-hover.png",
+    "exact": true
+  },
+  {
+    "file": "light-master-normal.png",
+    "n": 31,
+    "delta": 9,
+    "area": [
+      13,
+      493,
+      278,
+      1338
+    ]
+  },
+  {
+    "file": "light-mixed.png",
+    "exact": true
+  },
+  {
+    "file": "light-multi-instance.png",
+    "exact": true
+  },
+  {
+    "file": "light-multi-master.png",
+    "n": 6,
+    "delta": 2,
+    "area": [
+      96,
+      167,
+      198,
+      257
+    ]
+  },
+  {
+    "file": "light-multi-shape.png",
+    "exact": true
+  },
+  {
+    "file": "light-nested-hover.png",
+    "n": 11,
+    "delta": 2,
+    "area": [
+      13,
+      508,
+      276,
+      844
+    ]
+  },
+  {
+    "file": "light-nested-normal.png",
+    "exact": true
+  },
+  {
+    "file": "light-operand.png",
+    "exact": true
+  },
+  {
+    "file": "light-polygon.png",
+    "n": 2,
+    "delta": 1,
+    "area": [
+      276,
+      266,
+      278,
+      268
+    ]
+  },
+  {
+    "file": "light-rectangle.png",
+    "exact": true
+  },
+  {
+    "file": "light-rich-text.png",
+    "exact": true
+  },
+  {
+    "file": "light-row.png",
+    "exact": true
+  },
+  {
+    "file": "light-section.png",
+    "exact": true
+  },
+  {
+    "file": "light-slice.png",
+    "exact": true
+  },
+  {
+    "file": "light-star.png",
+    "exact": true
+  },
+  {
+    "file": "light-text.png",
+    "exact": true
+  },
+  {
+    "file": "light-title-hover.png",
+    "n": 15,
+    "delta": 4,
+    "area": [
+      13,
+      92,
+      278,
+      293
+    ]
+  },
+  {
+    "file": "light-title-normal.png",
+    "n": 17,
+    "delta": 4,
+    "area": [
+      13,
+      92,
+      278,
+      827
+    ]
+  },
+  {
+    "file": "light-vector.png",
+    "n": 17,
+    "delta": 9,
+    "area": [
+      13,
+      92,
+      278,
+      291
+    ]
+  }
+]

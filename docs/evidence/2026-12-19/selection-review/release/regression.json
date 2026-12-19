@@ -173,5 +173,55 @@
   "rerunsDistinct": 38,
   "foundAndFixed": "5360 vector-network could not move a shared point after returning from inspector. Focus updated and regression extended in 5361.",
   "architecture": "0 violations",
-  "viewer": "159.0.8154.110 208 15462 all loaded"
+  "viewer": "159.0.8154.110 208 15462 all loaded",
+  "mountedCanvas": 29,
+  "rerun5362": [
+    "panel-data-safety",
+    "vector-network",
+    "vector",
+    "keyboard-authoring",
+    "canvas-pro-feel",
+    "dev-readonly"
+  ],
+  "keys5362": {
+    "scenarios": 208,
+    "controls": 5944,
+    "retriedAfterTimeout": [
+      "light-component-set-design"
+    ],
+    "samePositions": true
+  },
+  "tag": "9c18db6ccd733da042f5db0cef4b5fd8c3fb7ca0",
+  "rebuiltTag5363": [
+    "workspace-home",
+    "editor-panels",
+    "panel-data-safety",
+    "panel-gestures",
+    "vector-network",
+    "prototype",
+    "prototype-input",
+    "image-paint",
+    "inspector-layout",
+    "inspector-controls",
+    "figma-new-panels"
+  ],
+  "surfaces5363": 34,
+  "longImages5363": 104,
+  "npmTest": {
+    "passed": 1995,
+    "skipped": [
+      "live Codex",
+      "IndexedDB under Node"
+    ],
+    "failed": 0
+  },
+  "releaseGates": [
+    "format:check",
+    "test",
+    "build",
+    "desktop:service",
+    "desktop:agent",
+    "electron-builder",
+    "verify-dmg"
+  ]
 }

@@ -598,7 +598,12 @@
     let mode = theme;
     function preview() {
       $("switch").textContent = mode === "dark" ? "切换浅色" : "切换深色";
-      $("product").src = "states/" + mode + "-" + $("page").value + ".png";
+      $("product").src =
+        ($("page").value === "home" ? "release/" : "states/") +
+        mode +
+        "-" +
+        $("page").value +
+        ".png";
       $("contrast").replaceChildren();
       for (const r of palette.filter((r) => r.theme === mode)) {
         const el = document.createElement("span");

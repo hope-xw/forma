@@ -1,0 +1,21 @@
+{
+  "latest": "v0.33.0",
+  "versions": [
+    "0.32.0",
+    "0.33.0"
+  ],
+  "verifiedAssets": 8,
+  "removed": [
+    "Forma-0.32.0-arm64.dmg",
+    "Forma-0.32.0-arm64.dmg.blockmap",
+    "Forma-0.32.0-arm64.zip",
+    "Forma-0.32.0-arm64.zip.blockmap"
+  ],
+  "removedBytes": 248619766,
+  "retained": [
+    "Forma-0.33.0-arm64.dmg",
+    "Forma-0.33.0-arm64.dmg.blockmap",
+    "Forma-0.33.0-arm64.zip",
+    "Forma-0.33.0-arm64.zip.blockmap"
+  ]
+}

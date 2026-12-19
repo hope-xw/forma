@@ -1,0 +1,16 @@
+{
+  "source": "git archive v0.33.0",
+  "install": "npm ci --offline --ignore-scripts --no-audit --no-fund",
+  "verified": {
+    "dist": 63,
+    "electron": 4,
+    "out-electron": 2,
+    "package.json": 1
+  },
+  "iconSources": [
+    "build/icon.svg",
+    "build/icon.icns",
+    "build/icon.png",
+    "public/favicon.svg"
+  ]
+}
