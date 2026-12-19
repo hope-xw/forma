@@ -10,9 +10,9 @@ import {
   Crop,
   ImagePlus,
   RotateCcw,
-  RotateCw,
+  TurnClockwise,
   Trash2,
-} from "lucide-react";
+} from "./icons";
 import type { EditorController } from "./useEditor";
 import type { DesignNode } from "../domain/document";
 import { instanceAncestor, isLocked } from "../domain/tree";
@@ -410,7 +410,7 @@ export function ImageInspector({
               disabled={disabled}
               aria-label="在画布裁切"
               data-tip="在画布裁切"
-              data-tip-desc="拖动图像调整焦点，拖右下角改变倍率，Enter 完成"
+              data-tip-desc="拖动图像调整焦点，拖手柄缩放，按住 ⌥ 从中心缩放，Enter 完成"
               aria-pressed={e.cropping === node.id}
               onClick={() => {
                 if (disabled || e.previewRef?.current) return;
@@ -492,7 +492,7 @@ export function ImageInspector({
                 });
               }}
             >
-              <RotateCw size={12} />
+              <TurnClockwise size={12} />
               {((Math.round(fill.rotation ?? 0) % 360) + 360) % 360}°
             </button>
           </div>
@@ -582,7 +582,7 @@ export function ImageInspector({
                 title="重置图像调色"
                 aria-label="重置图像调色"
                 data-tip="重置图像调色"
-                data-tip-desc="恢复默认亮度、对比度、饱和度、高级调色与旋转角度"
+                data-tip-desc="恢复默认亮度、对比度、饱和度、高级调色，保留图像方向与不透明度"
                 disabled={
                   disabled ||
                   ([fill.brightness, fill.contrast, fill.saturation].every(
@@ -594,7 +594,6 @@ export function ImageInspector({
                       fill.tint,
                       fill.highlights,
                       fill.shadows,
-                      fill.rotation,
                     ].every((v) => !v))
                 }
                 onClick={() =>
@@ -609,7 +608,6 @@ export function ImageInspector({
                       tint: undefined,
                       highlights: undefined,
                       shadows: undefined,
-                      rotation: undefined,
                     },
                   })
                 }
@@ -699,6 +697,7 @@ export function ImageInspector({
       )}
       {showStudio && (
         <ImageStudioSection
+          key={node.id}
           hasImage={hasImage}
           disabled={disabled}
           configured={configured}

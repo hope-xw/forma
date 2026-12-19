@@ -1,4 +1,4 @@
-import { Check, Layers, X } from "lucide-react";
+import { Check, Layers, X } from "./icons";
 import "./agent-wave-a.css";
 
 export interface ExplorationDirectionItem {

@@ -34,6 +34,8 @@ import { getWorkspaceLibraryRecord } from "../infrastructure/library-catalog-sto
 import { parseLibrary } from "../domain/library-schema";
 import { ModeSelectors } from "./TokenBinding";
 import {
+  ArrowUpRight,
+  Plus,
   GitCompareArrows,
   Variable,
   Cable,
@@ -46,7 +48,7 @@ import {
   FileCode2,
   FolderSync,
   History,
-  Home,
+  House,
   HardDriveDownload,
   Inbox,
   MessageSquare,
@@ -59,8 +61,9 @@ import {
   Sun,
   Moon,
   LayoutGrid,
+  EffectStyle,
   Type as TypeIcon,
-  ArrowUpRight,
+  ExportProject,
   Code2,
   Download,
   FilePlus2,
@@ -75,7 +78,7 @@ import {
   Sparkles,
   Upload,
   X,
-} from "lucide-react";
+} from "./icons";
 import { PagesPanel } from "./PagesPanel";
 import { resolveVariable } from "../domain/design-system";
 import { indexPublishedScene } from "../domain/scene-index";
@@ -2464,7 +2467,7 @@ export function App(options: AppProps) {
                   else location.assign(homeUrl());
                 }}
               >
-                <Home size={13} />
+                <House size={13} />
                 <span>返回工作台首页</span>
               </button>
               <button
@@ -2635,7 +2638,7 @@ export function App(options: AppProps) {
                   }
                 }}
               >
-                打开移动设计研究室 ↗
+                打开移动设计研究室 <ArrowUpRight size={14} />
               </a>
               <a
                 href="?example=aura-showcase"
@@ -2658,7 +2661,7 @@ export function App(options: AppProps) {
                   }
                 }}
               >
-                打开 SaaS 产品与营销样例 ↗
+                打开 SaaS 产品与营销样例 <ArrowUpRight size={14} />
               </a>
               <hr />
               <button
@@ -2699,7 +2702,7 @@ export function App(options: AppProps) {
               data-tip-desc="管理项目空间、最近文件或新建设计"
               data-tip-side="bottom"
             >
-              <Home size={14} />
+              <House size={14} />
               <span>工作台</span>
             </a>
           )}
@@ -3024,7 +3027,7 @@ export function App(options: AppProps) {
                   .catch((error) => editor.setError(String(error)))
               }
             >
-              导出 React 项目 <ArrowUpRight size={15} />
+              导出 React 项目 <ExportProject size={15} />
             </button>
           </div>
         </header>
@@ -3573,12 +3576,15 @@ export function App(options: AppProps) {
                       aria-label="用 AI 对话生成新画板"
                       data-tip="AI 对话生成"
                       data-tip-kbd="⌘↵"
-                      data-tip-desc="打开画布 Agent 对话框，直接通过对话生成新的页面或组件"
+                      data-tip-desc={
+                        agentStatus?.configured && agentStatus.activeProfile
+                          ? "生成新的页面或组件"
+                          : "打开对话并配置模型"
+                      }
                       data-tip-side="left"
                       onClick={openInlineAgent}
                     >
-                      <Sparkles size={12} />
-                      <span>AI</span>
+                      <Sparkles size={16} />
                     </button>
                   ) : null}
                 </div>
@@ -3761,7 +3767,7 @@ export function App(options: AppProps) {
                           data-tip-side="left"
                           onClick={() => openDesignSystem("styles")}
                         >
-                          +
+                          <Plus size={14} />
                         </button>
                       </div>
                       {(() => {
@@ -3820,7 +3826,7 @@ export function App(options: AppProps) {
                               ) : style.kind === "grid" ? (
                                 <LayoutGrid size={12} />
                               ) : (
-                                <Sparkles size={12} />
+                                <EffectStyle size={12} />
                               )}
                               <span className="truncate">{style.name}</span>
                             </button>

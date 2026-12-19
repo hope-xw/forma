@@ -1,0 +1,1520 @@
+[
+  {
+    "name": "AlertCircle",
+    "zh": "异常提示",
+    "source": "Lucide",
+    "to": "AlertCircle"
+  },
+  {
+    "name": "AlertTriangle",
+    "zh": "警告",
+    "source": "Lucide",
+    "to": "AlertTriangle"
+  },
+  {
+    "name": "AlignCenter",
+    "zh": "文本水平居中",
+    "source": "Lucide",
+    "to": "AlignCenter"
+  },
+  {
+    "name": "AlignCenterHorizontal",
+    "zh": "垂直居中",
+    "source": "Lucide",
+    "to": "AlignCenterHorizontal"
+  },
+  {
+    "name": "AlignCenterVertical",
+    "zh": "水平居中",
+    "source": "Lucide",
+    "to": "AlignCenterVertical"
+  },
+  {
+    "name": "AlignEndHorizontal",
+    "zh": "对齐底边",
+    "source": "Lucide",
+    "to": "AlignEndHorizontal"
+  },
+  {
+    "name": "AlignEndVertical",
+    "zh": "对齐右边",
+    "source": "Lucide",
+    "to": "AlignEndVertical"
+  },
+  {
+    "name": "AlignHorizontalSpaceAround",
+    "zh": "水平分布或自动间距",
+    "source": "Lucide",
+    "to": "AlignHorizontalSpaceAround SpaceX"
+  },
+  {
+    "name": "AlignJustify",
+    "zh": "文本两端对齐",
+    "source": "Lucide",
+    "to": "AlignJustify"
+  },
+  {
+    "name": "AlignLeft",
+    "zh": "文本左对齐",
+    "source": "Lucide",
+    "to": "AlignLeft"
+  },
+  {
+    "name": "AlignRight",
+    "zh": "文本右对齐",
+    "source": "Lucide",
+    "to": "AlignRight"
+  },
+  {
+    "name": "AlignStartHorizontal",
+    "zh": "对齐顶边",
+    "source": "Lucide",
+    "to": "AlignStartHorizontal"
+  },
+  {
+    "name": "AlignStartVertical",
+    "zh": "对齐左边",
+    "source": "Lucide",
+    "to": "AlignStartVertical"
+  },
+  {
+    "name": "AlignVerticalJustifyCenter",
+    "zh": "文本垂直居中",
+    "source": "Lucide",
+    "to": "AlignVerticalJustifyCenter"
+  },
+  {
+    "name": "AlignVerticalJustifyEnd",
+    "zh": "文本靠下",
+    "source": "Lucide",
+    "to": "AlignVerticalJustifyEnd"
+  },
+  {
+    "name": "AlignVerticalJustifyStart",
+    "zh": "文本靠上",
+    "source": "Lucide",
+    "to": "AlignVerticalJustifyStart"
+  },
+  {
+    "name": "AlignVerticalSpaceAround",
+    "zh": "垂直分布或自动间距",
+    "source": "Lucide",
+    "to": "AlignVerticalSpaceAround SpaceY"
+  },
+  {
+    "name": "AppWindow",
+    "zh": "设计文件",
+    "source": "Lucide",
+    "to": "AppWindow"
+  },
+  {
+    "name": "Archive",
+    "zh": "打包主组件",
+    "source": "Lucide",
+    "to": "Archive"
+  },
+  {
+    "name": "ArrowDown",
+    "zh": "垂直布局或下移",
+    "source": "Lucide",
+    "to": "ColumnLayout MoveDown"
+  },
+  {
+    "name": "ArrowLeft",
+    "zh": "返回",
+    "source": "Lucide",
+    "to": "ArrowLeft"
+  },
+  {
+    "name": "ArrowRight",
+    "zh": "水平布局或下一步",
+    "source": "Lucide",
+    "to": "ArrowRight RowLayout"
+  },
+  {
+    "name": "ArrowUp",
+    "zh": "发送或上移",
+    "source": "Lucide",
+    "to": "ArrowUp MoveUp"
+  },
+  {
+    "name": "ArrowUpRight",
+    "zh": "导出、创建或定位主组件",
+    "source": "Lucide",
+    "to": "ArrowUpRight MainComponent ExportProject"
+  },
+  {
+    "name": "AtSign",
+    "zh": "引用设计资源",
+    "source": "Lucide",
+    "to": "AtSign"
+  },
+  {
+    "name": "Baseline",
+    "zh": "字体前缀（仅登记）",
+    "source": "Lucide",
+    "to": "字段保留「字体」文字"
+  },
+  {
+    "name": "BetweenHorizontalStart",
+    "zh": "内边距前缀（仅登记）",
+    "source": "Lucide",
+    "to": "保留「内边距」文字与 PaddingSides 操作"
+  },
+  {
+    "name": "Blend",
+    "zh": "蒙版或透明度",
+    "source": "Lucide",
+    "to": "Mask ReleaseMask Opacity"
+  },
+  {
+    "name": "Bold",
+    "zh": "粗体或字重",
+    "source": "Lucide",
+    "to": "Bold"
+  },
+  {
+    "name": "BookOpen",
+    "zh": "设计技能",
+    "source": "Lucide",
+    "to": "BookOpen"
+  },
+  {
+    "name": "Bot",
+    "zh": "智能助手",
+    "source": "Lucide",
+    "to": "Bot"
+  },
+  {
+    "name": "Box",
+    "zh": "引用图层",
+    "source": "Lucide",
+    "to": "Box"
+  },
+  {
+    "name": "Cable",
+    "zh": "连接外部助手",
+    "source": "Lucide",
+    "to": "Cable"
+  },
+  {
+    "name": "CaseSensitive",
+    "zh": "字号或字体设置",
+    "source": "Lucide",
+    "to": "CaseSensitive"
+  },
+  {
+    "name": "Check",
+    "zh": "确认",
+    "source": "Lucide",
+    "to": "Check"
+  },
+  {
+    "name": "CheckCircle2",
+    "zh": "已完成",
+    "source": "Lucide",
+    "to": "CheckCircle2"
+  },
+  {
+    "name": "ChevronDown",
+    "zh": "展开",
+    "source": "Lucide",
+    "to": "ChevronDown"
+  },
+  {
+    "name": "ChevronLeft",
+    "zh": "上一画面",
+    "source": "Lucide",
+    "to": "ChevronLeft"
+  },
+  {
+    "name": "ChevronRight",
+    "zh": "展开或进入下一级",
+    "source": "Lucide",
+    "to": "ChevronRight"
+  },
+  {
+    "name": "ChevronUp",
+    "zh": "收起",
+    "source": "Lucide",
+    "to": "ChevronUp"
+  },
+  {
+    "name": "ChevronsDownUp",
+    "zh": "折叠图层",
+    "source": "Lucide",
+    "to": "ChevronsDownUp"
+  },
+  {
+    "name": "Circle",
+    "zh": "椭圆或记录步骤",
+    "source": "Lucide",
+    "to": "Circle"
+  },
+  {
+    "name": "Clock3",
+    "zh": "最近",
+    "source": "Lucide",
+    "to": "Clock3"
+  },
+  {
+    "name": "Code2",
+    "zh": "代码、开发模式或待开发",
+    "source": "Lucide",
+    "to": "Code2 DevReady"
+  },
+  {
+    "name": "Columns3",
+    "zh": "分列、列轨道或方案对照",
+    "source": "Lucide",
+    "to": "Columns3 RowLayout"
+  },
+  {
+    "name": "Combine",
+    "zh": "布尔组",
+    "source": "Lucide",
+    "to": "Combine"
+  },
+  {
+    "name": "Compass",
+    "zh": "非文件标签页",
+    "source": "Lucide",
+    "to": "Compass"
+  },
+  {
+    "name": "Component",
+    "zh": "主组件",
+    "source": "Lucide",
+    "to": "Component SelectionSet Diamond"
+  },
+  {
+    "name": "Copy",
+    "zh": "复制",
+    "source": "Lucide",
+    "to": "Copy"
+  },
+  {
+    "name": "CopyCheck",
+    "zh": "匹配图层",
+    "source": "Lucide",
+    "to": "CopyCheck"
+  },
+  {
+    "name": "CornerUpLeft",
+    "zh": "路径闭合或断开",
+    "source": "Lucide",
+    "to": "LinkEndpoints"
+  },
+  {
+    "name": "Cpu",
+    "zh": "模型引擎",
+    "source": "Lucide",
+    "to": "Cpu"
+  },
+  {
+    "name": "Crop",
+    "zh": "裁切",
+    "source": "Lucide",
+    "to": "Crop"
+  },
+  {
+    "name": "Crosshair",
+    "zh": "绝对定位或选取同色",
+    "source": "Lucide",
+    "to": "AbsolutePosition MatchColor"
+  },
+  {
+    "name": "Diamond",
+    "zh": "组件实例",
+    "source": "Lucide",
+    "to": "Diamond"
+  },
+  {
+    "name": "Download",
+    "zh": "下载",
+    "source": "Lucide",
+    "to": "Download"
+  },
+  {
+    "name": "Droplets",
+    "zh": "图层模糊",
+    "source": "Lucide",
+    "to": "LayerBlur"
+  },
+  {
+    "name": "Ellipsis",
+    "zh": "请求停止中",
+    "source": "Lucide",
+    "to": "Ellipsis"
+  },
+  {
+    "name": "Eraser",
+    "zh": "去背抠图",
+    "source": "Lucide",
+    "to": "Eraser"
+  },
+  {
+    "name": "ExternalLink",
+    "zh": "外部链接",
+    "source": "Lucide",
+    "to": "ExternalLink"
+  },
+  {
+    "name": "Eye",
+    "zh": "可见或显示内容",
+    "source": "Lucide",
+    "to": "Eye"
+  },
+  {
+    "name": "EyeOff",
+    "zh": "隐藏状态或隐藏内容",
+    "source": "Lucide",
+    "to": "EyeOff"
+  },
+  {
+    "name": "File",
+    "zh": "文件",
+    "source": "Lucide",
+    "to": "File"
+  },
+  {
+    "name": "FileCode2",
+    "zh": "代码文件",
+    "source": "Lucide",
+    "to": "FileCode2"
+  },
+  {
+    "name": "FileDiff",
+    "zh": "文件差异",
+    "source": "Lucide",
+    "to": "FileDiff"
+  },
+  {
+    "name": "FileInput",
+    "zh": "导入 JSON 组件库",
+    "source": "Lucide",
+    "to": "FileInput"
+  },
+  {
+    "name": "FilePlus2",
+    "zh": "新建文件",
+    "source": "Lucide",
+    "to": "FilePlus2"
+  },
+  {
+    "name": "FileText",
+    "zh": "文件标签或打印纸张",
+    "source": "Lucide",
+    "to": "FileText"
+  },
+  {
+    "name": "Files",
+    "zh": "所有文件",
+    "source": "Lucide",
+    "to": "Files"
+  },
+  {
+    "name": "FlaskConical",
+    "zh": "连接测试",
+    "source": "Lucide",
+    "to": "FlaskConical"
+  },
+  {
+    "name": "FlipHorizontal2",
+    "zh": "水平翻转",
+    "source": "Lucide",
+    "to": "FlipHorizontal2"
+  },
+  {
+    "name": "FlipVertical2",
+    "zh": "垂直翻转",
+    "source": "Lucide",
+    "to": "FlipVertical2"
+  },
+  {
+    "name": "Folder",
+    "zh": "项目文件夹",
+    "source": "Lucide",
+    "to": "Folder"
+  },
+  {
+    "name": "FolderArchive",
+    "zh": "批量导出",
+    "source": "Lucide",
+    "to": "FolderArchive"
+  },
+  {
+    "name": "FolderOpen",
+    "zh": "打开文件、目录或未归类草稿",
+    "source": "Lucide",
+    "to": "FolderOpen"
+  },
+  {
+    "name": "FolderPlus",
+    "zh": "新建项目",
+    "source": "Lucide",
+    "to": "FolderPlus"
+  },
+  {
+    "name": "FolderSearch",
+    "zh": "扫描目录",
+    "source": "Lucide",
+    "to": "FolderSearch"
+  },
+  {
+    "name": "FolderSync",
+    "zh": "替换设计或更新工程",
+    "source": "Lucide",
+    "to": "FolderSync"
+  },
+  {
+    "name": "Frame",
+    "zh": "画板",
+    "source": "Lucide",
+    "to": "Frame"
+  },
+  {
+    "name": "GitBranch",
+    "zh": "分支连接",
+    "source": "Lucide",
+    "to": "BranchPath"
+  },
+  {
+    "name": "GitCommitHorizontal",
+    "zh": "平滑与尖角",
+    "source": "Lucide",
+    "to": "SmoothAnchor"
+  },
+  {
+    "name": "GitCompareArrows",
+    "zh": "改版对照",
+    "source": "Lucide",
+    "to": "GitCompareArrows"
+  },
+  {
+    "name": "Globe",
+    "zh": "联网",
+    "source": "Lucide",
+    "to": "Globe"
+  },
+  {
+    "name": "Grid2X2",
+    "zh": "网格、拼合或整理",
+    "source": "Lucide",
+    "to": "Grid2X2 Tidy Flatten"
+  },
+  {
+    "name": "Grid3X3",
+    "zh": "方形参考网格",
+    "source": "Lucide",
+    "to": "Grid3X3"
+  },
+  {
+    "name": "Group",
+    "zh": "编组",
+    "source": "Lucide",
+    "to": "Group"
+  },
+  {
+    "name": "Hand",
+    "zh": "抓手",
+    "source": "Lucide",
+    "to": "Hand"
+  },
+  {
+    "name": "HardDriveDownload",
+    "zh": "下载存储备份",
+    "source": "Lucide",
+    "to": "HardDriveDownload"
+  },
+  {
+    "name": "HelpCircle",
+    "zh": "帮助",
+    "source": "Lucide",
+    "to": "HelpCircle"
+  },
+  {
+    "name": "History",
+    "zh": "历史",
+    "source": "Lucide",
+    "to": "History"
+  },
+  {
+    "name": "Home",
+    "zh": "返回工作台",
+    "source": "Lucide",
+    "to": "House"
+  },
+  {
+    "name": "House",
+    "zh": "工作台标签",
+    "source": "Lucide",
+    "to": "House"
+  },
+  {
+    "name": "Image",
+    "zh": "图片图层或导出预览",
+    "source": "Lucide",
+    "to": "Image PreviewImage"
+  },
+  {
+    "name": "ImagePlus",
+    "zh": "置入图像",
+    "source": "Lucide",
+    "to": "ImagePlus"
+  },
+  {
+    "name": "Inbox",
+    "zh": "收件箱",
+    "source": "Lucide",
+    "to": "Inbox"
+  },
+  {
+    "name": "Info",
+    "zh": "信息",
+    "source": "Lucide",
+    "to": "Info"
+  },
+  {
+    "name": "Italic",
+    "zh": "斜体",
+    "source": "Lucide",
+    "to": "Italic"
+  },
+  {
+    "name": "Layers",
+    "zh": "图层、样式或背景模糊",
+    "source": "Lucide",
+    "to": "Layers BackdropBlur EffectStyle"
+  },
+  {
+    "name": "Layers2",
+    "zh": "外部工具集成",
+    "source": "Lucide",
+    "to": "Layers2"
+  },
+  {
+    "name": "LayoutGrid",
+    "zh": "样式、变体集或网格视图",
+    "source": "Lucide",
+    "to": "LayoutGrid StyleSwatch SelectionSet"
+  },
+  {
+    "name": "LayoutPanelTop",
+    "zh": "分区",
+    "source": "Lucide",
+    "to": "LayoutPanelTop"
+  },
+  {
+    "name": "Library",
+    "zh": "资源库",
+    "source": "Lucide",
+    "to": "Library"
+  },
+  {
+    "name": "Link2",
+    "zh": "已锁定宽高比",
+    "source": "Lucide",
+    "to": "Link2"
+  },
+  {
+    "name": "List",
+    "zh": "列表",
+    "source": "Lucide",
+    "to": "List"
+  },
+  {
+    "name": "ListFilter",
+    "zh": "操作菜单或图层筛选",
+    "source": "Lucide",
+    "to": "ListFilter"
+  },
+  {
+    "name": "Loader2",
+    "zh": "加载",
+    "source": "Lucide",
+    "to": "LoaderCircle"
+  },
+  {
+    "name": "LoaderCircle",
+    "zh": "处理中",
+    "source": "Lucide",
+    "to": "LoaderCircle"
+  },
+  {
+    "name": "LocateFixed",
+    "zh": "定位画板",
+    "source": "Lucide",
+    "to": "LocateFixed"
+  },
+  {
+    "name": "Lock",
+    "zh": "锁定或凭据保护",
+    "source": "Lucide",
+    "to": "Lock"
+  },
+  {
+    "name": "Magnet",
+    "zh": "吸附",
+    "source": "Lucide",
+    "to": "Magnet"
+  },
+  {
+    "name": "Map",
+    "zh": "小地图",
+    "source": "Lucide",
+    "to": "Map"
+  },
+  {
+    "name": "MapPin",
+    "zh": "图钉",
+    "source": "Lucide",
+    "to": "MapPin"
+  },
+  {
+    "name": "Maximize",
+    "zh": "适应全部内容",
+    "source": "Lucide",
+    "to": "Maximize"
+  },
+  {
+    "name": "Maximize2",
+    "zh": "比例缩放",
+    "source": "Lucide",
+    "to": "Maximize2"
+  },
+  {
+    "name": "Menu",
+    "zh": "菜单",
+    "source": "Lucide",
+    "to": "Menu"
+  },
+  {
+    "name": "MessageSquare",
+    "zh": "评论或评审",
+    "source": "Lucide",
+    "to": "MessageSquare"
+  },
+  {
+    "name": "MessageSquarePlus",
+    "zh": "保存开发标注",
+    "source": "Lucide",
+    "to": "MessageSquarePlus"
+  },
+  {
+    "name": "MessagesSquare",
+    "zh": "切换会话",
+    "source": "Lucide",
+    "to": "MessagesSquare"
+  },
+  {
+    "name": "Minimize2",
+    "zh": "压缩对话上下文",
+    "source": "Lucide",
+    "to": "Minimize2"
+  },
+  {
+    "name": "Minus",
+    "zh": "移除或缩小",
+    "source": "Lucide",
+    "to": "Minus"
+  },
+  {
+    "name": "Monitor",
+    "zh": "桌面",
+    "source": "Lucide",
+    "to": "Monitor"
+  },
+  {
+    "name": "Moon",
+    "zh": "切换至深色",
+    "source": "Lucide",
+    "to": "Moon"
+  },
+  {
+    "name": "MoreHorizontal",
+    "zh": "更多文字样式",
+    "source": "Lucide",
+    "to": "Ellipsis"
+  },
+  {
+    "name": "MousePointer2",
+    "zh": "选择",
+    "source": "Lucide",
+    "to": "MousePointer2"
+  },
+  {
+    "name": "MousePointerClick",
+    "zh": "按钮",
+    "source": "Lucide",
+    "to": "MousePointerClick"
+  },
+  {
+    "name": "Move",
+    "zh": "自由定位",
+    "source": "Lucide",
+    "to": "FreeLayout"
+  },
+  {
+    "name": "MoveHorizontal",
+    "zh": "字间距",
+    "source": "Lucide",
+    "to": "TextSpacing"
+  },
+  {
+    "name": "MoveVertical",
+    "zh": "行高",
+    "source": "Lucide",
+    "to": "TextLeading"
+  },
+  {
+    "name": "Network",
+    "zh": "多助手并行绘制",
+    "source": "Lucide",
+    "to": "Network"
+  },
+  {
+    "name": "Package",
+    "zh": "组件库或批量导出",
+    "source": "Lucide",
+    "to": "Package"
+  },
+  {
+    "name": "PackageCheck",
+    "zh": "安装组件库",
+    "source": "Lucide",
+    "to": "PackageCheck"
+  },
+  {
+    "name": "PackagePlus",
+    "zh": "添加到组件库",
+    "source": "Lucide",
+    "to": "PackagePlus"
+  },
+  {
+    "name": "Paintbrush",
+    "zh": "颜色样式",
+    "source": "Lucide",
+    "to": "Paintbrush"
+  },
+  {
+    "name": "Palette",
+    "zh": "调色板",
+    "source": "Lucide",
+    "to": "Palette"
+  },
+  {
+    "name": "PanelLeft",
+    "zh": "左侧栏",
+    "source": "Lucide",
+    "to": "PanelLeft"
+  },
+  {
+    "name": "PanelRight",
+    "zh": "右侧栏",
+    "source": "Lucide",
+    "to": "PanelRight"
+  },
+  {
+    "name": "PanelsTopLeft",
+    "zh": "移动设计样例",
+    "source": "Lucide",
+    "to": "PanelsTopLeft"
+  },
+  {
+    "name": "PenTool",
+    "zh": "钢笔",
+    "source": "Lucide",
+    "to": "PenTool"
+  },
+  {
+    "name": "Pencil",
+    "zh": "铅笔或编辑",
+    "source": "Lucide",
+    "to": "Pencil"
+  },
+  {
+    "name": "Pentagon",
+    "zh": "多边形",
+    "source": "Lucide",
+    "to": "Pentagon"
+  },
+  {
+    "name": "Pin",
+    "zh": "置顶",
+    "source": "Lucide",
+    "to": "Pin"
+  },
+  {
+    "name": "PinOff",
+    "zh": "取消置顶",
+    "source": "Lucide",
+    "to": "PinOff"
+  },
+  {
+    "name": "Pipette",
+    "zh": "吸管",
+    "source": "Lucide",
+    "to": "Pipette"
+  },
+  {
+    "name": "Play",
+    "zh": "预览、复跑或定位流程",
+    "source": "Lucide",
+    "to": "Play"
+  },
+  {
+    "name": "Plus",
+    "zh": "新增",
+    "source": "Lucide",
+    "to": "Plus"
+  },
+  {
+    "name": "Presentation",
+    "zh": "演示文稿预设",
+    "source": "Lucide",
+    "to": "Presentation"
+  },
+  {
+    "name": "Radius",
+    "zh": "圆角",
+    "source": "Lucide",
+    "to": "Radius"
+  },
+  {
+    "name": "Redo2",
+    "zh": "重做",
+    "source": "Lucide",
+    "to": "Redo2"
+  },
+  {
+    "name": "RefreshCw",
+    "zh": "刷新",
+    "source": "Lucide",
+    "to": "RefreshCw"
+  },
+  {
+    "name": "RemoveFormatting",
+    "zh": "清除格式",
+    "source": "Lucide",
+    "to": "RemoveFormatting"
+  },
+  {
+    "name": "Replace",
+    "zh": "换背景",
+    "source": "Lucide",
+    "to": "Replace"
+  },
+  {
+    "name": "RotateCcw",
+    "zh": "重置、重新打开或重试",
+    "source": "Lucide",
+    "to": "RotateCcw"
+  },
+  {
+    "name": "RotateCw",
+    "zh": "旋转角度或顺时针旋转",
+    "source": "Lucide",
+    "to": "Angle TurnClockwise"
+  },
+  {
+    "name": "Rows3",
+    "zh": "垂直布局或行参考网格",
+    "source": "Lucide",
+    "to": "Rows3 ColumnLayout"
+  },
+  {
+    "name": "Rss",
+    "zh": "订阅组件库",
+    "source": "Lucide",
+    "to": "Rss"
+  },
+  {
+    "name": "Ruler",
+    "zh": "标尺与辅助线",
+    "source": "Lucide",
+    "to": "Ruler"
+  },
+  {
+    "name": "Save",
+    "zh": "保存",
+    "source": "Lucide",
+    "to": "Save"
+  },
+  {
+    "name": "Scaling",
+    "zh": "比例缩放工具",
+    "source": "Lucide",
+    "to": "Scaling"
+  },
+  {
+    "name": "Scan",
+    "zh": "独立圆角、内边距或描边",
+    "source": "Lucide",
+    "to": "Corners PaddingSides StrokeSides"
+  },
+  {
+    "name": "ScanLine",
+    "zh": "描边宽度或扫描",
+    "source": "Lucide",
+    "to": "ScanLine StrokeWidth"
+  },
+  {
+    "name": "Scissors",
+    "zh": "切片",
+    "source": "Lucide",
+    "to": "Scissors"
+  },
+  {
+    "name": "Search",
+    "zh": "搜索",
+    "source": "Lucide",
+    "to": "Search"
+  },
+  {
+    "name": "Send",
+    "zh": "发送",
+    "source": "Lucide",
+    "to": "Send"
+  },
+  {
+    "name": "Settings2",
+    "zh": "设置",
+    "source": "Lucide",
+    "to": "Settings2"
+  },
+  {
+    "name": "Shapes",
+    "zh": "形状或转轮廓",
+    "source": "Lucide",
+    "to": "Shapes OutlinePath"
+  },
+  {
+    "name": "Share2",
+    "zh": "社交媒体预设",
+    "source": "Lucide",
+    "to": "Share2"
+  },
+  {
+    "name": "ShieldCheck",
+    "zh": "设计规范检查",
+    "source": "Lucide",
+    "to": "ShieldCheck"
+  },
+  {
+    "name": "Slash",
+    "zh": "直线",
+    "source": "Lucide",
+    "to": "Slash"
+  },
+  {
+    "name": "SlidersHorizontal",
+    "zh": "视觉风格调节",
+    "source": "Lucide",
+    "to": "SlidersHorizontal"
+  },
+  {
+    "name": "Smartphone",
+    "zh": "手机",
+    "source": "Lucide",
+    "to": "Smartphone"
+  },
+  {
+    "name": "Space",
+    "zh": "图层间距",
+    "source": "Lucide",
+    "to": "Space"
+  },
+  {
+    "name": "Sparkles",
+    "zh": "智能辅助",
+    "source": "Lucide",
+    "to": "Sparkles EffectStyle DevReady"
+  },
+  {
+    "name": "Spline",
+    "zh": "弯曲",
+    "source": "Lucide",
+    "to": "Spline"
+  },
+  {
+    "name": "Square",
+    "zh": "矩形、按钮图层或停止",
+    "source": "Lucide",
+    "to": "Square Stop ControlButton"
+  },
+  {
+    "name": "SquareDashed",
+    "zh": "空白画布",
+    "source": "Lucide",
+    "to": "SquareDashed"
+  },
+  {
+    "name": "Star",
+    "zh": "星形",
+    "source": "Lucide",
+    "to": "Star"
+  },
+  {
+    "name": "Strikethrough",
+    "zh": "删除线",
+    "source": "Lucide",
+    "to": "Strikethrough"
+  },
+  {
+    "name": "Sun",
+    "zh": "切换至浅色",
+    "source": "Lucide",
+    "to": "Sun"
+  },
+  {
+    "name": "Tablet",
+    "zh": "平板预设",
+    "source": "Lucide",
+    "to": "Tablet"
+  },
+  {
+    "name": "Trash2",
+    "zh": "删除",
+    "source": "Lucide",
+    "to": "Trash2"
+  },
+  {
+    "name": "Type",
+    "zh": "文字",
+    "source": "Lucide",
+    "to": "Type"
+  },
+  {
+    "name": "Underline",
+    "zh": "下划线",
+    "source": "Lucide",
+    "to": "Underline"
+  },
+  {
+    "name": "Undo2",
+    "zh": "撤销",
+    "source": "Lucide",
+    "to": "Undo2"
+  },
+  {
+    "name": "Unlink",
+    "zh": "分离实例、移出变体或解绑",
+    "source": "Lucide",
+    "to": "Unlink RemoveVariant DetachInstance"
+  },
+  {
+    "name": "Unlink2",
+    "zh": "未锁定宽高比",
+    "source": "Lucide",
+    "to": "Unlink2"
+  },
+  {
+    "name": "Unlock",
+    "zh": "解锁",
+    "source": "Lucide",
+    "to": "Unlock"
+  },
+  {
+    "name": "Unplug",
+    "zh": "断开会话",
+    "source": "Lucide",
+    "to": "Unplug"
+  },
+  {
+    "name": "Upload",
+    "zh": "上传",
+    "source": "Lucide",
+    "to": "Upload"
+  },
+  {
+    "name": "Variable",
+    "zh": "变量",
+    "source": "Lucide",
+    "to": "Variable"
+  },
+  {
+    "name": "Wand2",
+    "zh": "自动修复",
+    "source": "Lucide",
+    "to": "Wand2"
+  },
+  {
+    "name": "Watch",
+    "zh": "手表预设",
+    "source": "Lucide",
+    "to": "Watch"
+  },
+  {
+    "name": "WrapText",
+    "zh": "自动换行",
+    "source": "Lucide",
+    "to": "WrapText"
+  },
+  {
+    "name": "Wrench",
+    "zh": "工具调用",
+    "source": "Lucide",
+    "to": "Wrench"
+  },
+  {
+    "name": "X",
+    "zh": "关闭、取消或移除",
+    "source": "Lucide",
+    "to": "X"
+  },
+  {
+    "name": "Zap",
+    "zh": "模型路由",
+    "source": "Lucide",
+    "to": "Zap"
+  },
+  {
+    "name": "Boolean/union",
+    "zh": "联集",
+    "source": "内联 SVG",
+    "to": "Union"
+  },
+  {
+    "name": "Boolean/subtract",
+    "zh": "减去顶层",
+    "source": "内联 SVG",
+    "to": "Subtract"
+  },
+  {
+    "name": "Boolean/intersect",
+    "zh": "交集",
+    "source": "内联 SVG",
+    "to": "Intersect"
+  },
+  {
+    "name": "Boolean/exclude",
+    "zh": "排除重叠",
+    "source": "内联 SVG",
+    "to": "Exclude"
+  },
+  {
+    "name": "Stroke/inside",
+    "zh": "内描边",
+    "source": "内联 SVG",
+    "to": "strokeAlign-inside"
+  },
+  {
+    "name": "Stroke/center",
+    "zh": "居中描边",
+    "source": "内联 SVG",
+    "to": "strokeAlign-center"
+  },
+  {
+    "name": "Stroke/outside",
+    "zh": "外描边",
+    "source": "内联 SVG",
+    "to": "strokeAlign-outside"
+  },
+  {
+    "name": "Cap/butt",
+    "zh": "平端",
+    "source": "内联 SVG",
+    "to": "lineCap-butt"
+  },
+  {
+    "name": "Cap/round",
+    "zh": "圆端",
+    "source": "内联 SVG",
+    "to": "lineCap-round"
+  },
+  {
+    "name": "Cap/square",
+    "zh": "方端",
+    "source": "内联 SVG",
+    "to": "lineCap-square"
+  },
+  {
+    "name": "Join/miter",
+    "zh": "尖角连接",
+    "source": "内联 SVG",
+    "to": "lineJoin-miter"
+  },
+  {
+    "name": "Join/round",
+    "zh": "圆角连接",
+    "source": "内联 SVG",
+    "to": "lineJoin-round"
+  },
+  {
+    "name": "Join/bevel",
+    "zh": "斜角连接",
+    "source": "内联 SVG",
+    "to": "lineJoin-bevel"
+  },
+  {
+    "name": "Chevron/light",
+    "zh": "浅色下拉与折叠",
+    "source": "CSS SVG",
+    "to": "12 px 独立箭头路径"
+  },
+  {
+    "name": "Chevron/dark",
+    "zh": "深色下拉与折叠",
+    "source": "CSS SVG",
+    "to": "12 px 独立箭头路径"
+  },
+  {
+    "name": "Brand/home-light",
+    "zh": "工作台浅色",
+    "source": "品牌",
+    "to": "品牌母版原样保留"
+  },
+  {
+    "name": "Brand/home-dark",
+    "zh": "工作台深色",
+    "source": "品牌",
+    "to": "品牌母版原样保留"
+  },
+  {
+    "name": "Brand/editor-light",
+    "zh": "文件菜单浅色",
+    "source": "品牌",
+    "to": "品牌母版原样保留"
+  },
+  {
+    "name": "Brand/editor-dark",
+    "zh": "文件菜单深色",
+    "source": "品牌",
+    "to": "品牌母版原样保留"
+  },
+  {
+    "name": "Brand/light-20",
+    "zh": "小尺寸浅色",
+    "source": "品牌",
+    "to": "品牌母版原样保留"
+  },
+  {
+    "name": "Brand/dark-20",
+    "zh": "小尺寸深色",
+    "source": "品牌",
+    "to": "品牌母版原样保留"
+  },
+  {
+    "name": "Brand/favicon",
+    "zh": "浏览器站标",
+    "source": "品牌",
+    "to": "品牌母版原样保留"
+  },
+  {
+    "name": "Text/×",
+    "zh": "关闭、移除或倍率",
+    "source": "字符",
+    "to": "关闭用 X，倍率保留 ×"
+  },
+  {
+    "name": "Text/+",
+    "zh": "新增",
+    "source": "字符",
+    "to": "Plus"
+  },
+  {
+    "name": "Text/−",
+    "zh": "删除色标",
+    "source": "字符",
+    "to": "Minus"
+  },
+  {
+    "name": "Text/◇",
+    "zh": "默认模式",
+    "source": "字符",
+    "to": "Diamond"
+  },
+  {
+    "name": "Text/◉",
+    "zh": "颜色变量",
+    "source": "字符",
+    "to": "Palette"
+  },
+  {
+    "name": "Text/◑",
+    "zh": "布尔变量",
+    "source": "字符",
+    "to": "ToggleLeft"
+  },
+  {
+    "name": "Text/#",
+    "zh": "数字变量",
+    "source": "字符",
+    "to": "保留有含义的文字前缀或大小写"
+  },
+  {
+    "name": "Text/T",
+    "zh": "文本变量",
+    "source": "字符",
+    "to": "保留有含义的文字前缀或大小写"
+  },
+  {
+    "name": "Text/↗",
+    "zh": "别名或跳转",
+    "source": "字符",
+    "to": "ArrowUpRight"
+  },
+  {
+    "name": "Text/○",
+    "zh": "待开始",
+    "source": "字符",
+    "to": "Circle"
+  },
+  {
+    "name": "Text/●",
+    "zh": "绘制中",
+    "source": "字符",
+    "to": "ProgressDot"
+  },
+  {
+    "name": "Text/!",
+    "zh": "返工或复核",
+    "source": "字符",
+    "to": "AlertCircle"
+  },
+  {
+    "name": "Text/✓",
+    "zh": "达标或完成",
+    "source": "字符",
+    "to": "Check"
+  },
+  {
+    "name": "Text/✕",
+    "zh": "未达标",
+    "source": "字符",
+    "to": "X"
+  },
+  {
+    "name": "Text/★",
+    "zh": "推荐",
+    "source": "字符",
+    "to": "原生下拉框用「推荐」文字"
+  },
+  {
+    "name": "Text/›",
+    "zh": "展开",
+    "source": "字符",
+    "to": "主题折叠箭头"
+  },
+  {
+    "name": "Text/A",
+    "zh": "原始大小写",
+    "source": "字符",
+    "to": "保留有含义的文字前缀或大小写"
+  },
+  {
+    "name": "Text/AA",
+    "zh": "全大写",
+    "source": "字符",
+    "to": "保留有含义的文字前缀或大小写"
+  },
+  {
+    "name": "Text/aa",
+    "zh": "全小写",
+    "source": "字符",
+    "to": "保留有含义的文字前缀或大小写"
+  },
+  {
+    "name": "Text/Aa",
+    "zh": "首字母大写",
+    "source": "字符",
+    "to": "保留有含义的文字前缀或大小写"
+  },
+  {
+    "name": "Text/X",
+    "zh": "横坐标、水平焦点或阴影偏移",
+    "source": "字符",
+    "to": "保留有含义的文字前缀或大小写"
+  },
+  {
+    "name": "Text/Y",
+    "zh": "纵坐标、垂直焦点或阴影偏移",
+    "source": "字符",
+    "to": "保留有含义的文字前缀或大小写"
+  },
+  {
+    "name": "Text/W",
+    "zh": "宽度",
+    "source": "字符",
+    "to": "保留有含义的文字前缀或大小写"
+  },
+  {
+    "name": "Text/H",
+    "zh": "高度",
+    "source": "字符",
+    "to": "保留有含义的文字前缀或大小写"
+  },
+  {
+    "name": "Text/@",
+    "zh": "引用前缀",
+    "source": "字符",
+    "to": "保留有含义的文字前缀或大小写"
+  },
+  {
+    "name": "Diagram/constraints",
+    "zh": "水平与垂直约束",
+    "source": "交互 SVG 示意",
+    "to": "六个独立响应区，共用键盘和提示规则"
+  },
+  {
+    "name": "Diagram/wireArrow",
+    "zh": "原型连线方向",
+    "source": "交互 SVG 示意",
+    "to": "保留连线方向和弱化态"
+  },
+  {
+    "name": "CSS/flow",
+    "zh": "容器内对齐",
+    "source": "CSS 示意",
+    "to": "保留随状态变化的示意"
+  },
+  {
+    "name": "CSS/scale",
+    "zh": "缩放基准点",
+    "source": "CSS 示意",
+    "to": "保留随状态变化的示意"
+  },
+  {
+    "name": "CSS/checked",
+    "zh": "复选已选",
+    "source": "CSS 示意",
+    "to": "保留随状态变化的示意"
+  },
+  {
+    "name": "CSS/mixed",
+    "zh": "复选混合",
+    "source": "CSS 示意",
+    "to": "保留随状态变化的示意"
+  },
+  {
+    "name": "CSS/configured",
+    "zh": "AI 已配置",
+    "source": "CSS 示意",
+    "to": "状态在模型入口与提示说明，标题区去除绿点"
+  },
+  {
+    "name": "CSS/connection",
+    "zh": "助手及外部连接状态",
+    "source": "CSS 示意",
+    "to": "保留随状态变化的示意"
+  },
+  {
+    "name": "CSS/tabState",
+    "zh": "文件未保存与忙碌",
+    "source": "CSS 示意",
+    "to": "保留随状态变化的示意"
+  },
+  {
+    "name": "CSS/working",
+    "zh": "画布绘制中",
+    "source": "CSS 示意",
+    "to": "保留随状态变化的示意"
+  },
+  {
+    "name": "CSS/import",
+    "zh": "打开与导入中",
+    "source": "CSS 示意",
+    "to": "保留随状态变化的示意"
+  }
+]

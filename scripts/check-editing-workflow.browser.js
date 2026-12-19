@@ -80,7 +80,7 @@ async (page) => {
   await right.click();
   const hex = page.getByLabel("填充 HEX", { exact: true });
   check(
-    (await hex.getAttribute("placeholder")) === "Mixed" &&
+    (await hex.getAttribute("placeholder")) === "多值" &&
       (await hex.inputValue()) === "",
     "mixed color not indicated",
   );

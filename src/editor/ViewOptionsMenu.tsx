@@ -1,7 +1,7 @@
 import { MIN_ZOOM, MAX_ZOOM } from "../domain/geometry";
 import { clampZoom } from "../application/canvas-camera";
 import { useEffect, useRef, useState, type KeyboardEvent } from "react";
-import { Check, ChevronDown, Eye, EyeOff } from "lucide-react";
+import { Check, ChevronDown, Eye, EyeOff } from "./icons";
 import "./figma-panels.css";
 
 export interface CanvasViewOptions {

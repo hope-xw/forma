@@ -1,0 +1,189 @@
+{
+  "engine": "firefox",
+  "results": [
+    {
+      "key": "drag",
+      "narrow": false,
+      "frames": [
+        "drag-blur.png"
+      ],
+      "pass": true,
+      "measurements": {
+        "preview": [
+          "35",
+          "30",
+          "35px",
+          "30px"
+        ],
+        "release": [
+          "35",
+          "30",
+          "35px",
+          "30px"
+        ],
+        "blur": [
+          "35",
+          "30",
+          "35px",
+          "30px"
+        ],
+        "first": [
+          "20",
+          "30",
+          "20px",
+          "30px"
+        ],
+        "second": [
+          "20",
+          "20",
+          "20px",
+          "20px"
+        ],
+        "cancelled": [
+          "20",
+          "20",
+          "20px",
+          "20px"
+        ]
+      }
+    },
+    {
+      "key": "sides",
+      "narrow": true,
+      "frames": [
+        "sides-圆角.png",
+        "sides-粗细.png",
+        "sides-内边距.png"
+      ],
+      "pass": true,
+      "measurements": {
+        "圆角": [
+          "1",
+          "2",
+          "3",
+          "4"
+        ],
+        "粗细": [
+          "3",
+          "4",
+          "5",
+          "6"
+        ],
+        "内边距": [
+          "10",
+          "14",
+          "18",
+          "22"
+        ]
+      }
+    },
+    {
+      "key": "flow",
+      "narrow": true,
+      "frames": [
+        "flow-wrap.png",
+        "flow-space.png"
+      ],
+      "pass": true,
+      "measurements": {
+        "wrap": 0,
+        "restored": -8,
+        "minimum": "24",
+        "actual": 312
+      }
+    },
+    {
+      "key": "limits",
+      "narrow": false,
+      "frames": [
+        "limits-duplicate.png"
+      ],
+      "pass": true,
+      "measurements": {
+        "hint": "设定 200 px，最大 140 px",
+        "repeated": "已存在 768 px 断点"
+      }
+    },
+    {
+      "key": "grid",
+      "narrow": true,
+      "frames": [
+        "grid-span.png",
+        "grid-auto.png"
+      ],
+      "pass": true,
+      "measurements": {
+        "summary": "当前 2 列，从第 1 列起跨 2 列",
+        "adopted": [
+          1,
+          2
+        ],
+        "undo": [
+          10,
+          20
+        ]
+      }
+    },
+    {
+      "key": "fonts",
+      "narrow": false,
+      "frames": [
+        "fonts-warning.png"
+      ],
+      "pass": true,
+      "measurements": {
+        "bad": "rejected",
+        "example": "discarded",
+        "valid": "undo"
+      }
+    },
+    {
+      "key": "styles",
+      "narrow": false,
+      "frames": [
+        "styles-created.png"
+      ],
+      "pass": true,
+      "measurements": {
+        "style": "网格样式 1",
+        "maskDisabled": true
+      }
+    },
+    {
+      "key": "export",
+      "narrow": false,
+      "frames": [
+        "export-preview.png",
+        "export-partial.png"
+      ],
+      "pass": true,
+      "measurements": {
+        "direct": [
+          [
+            "a@2x.png",
+            160,
+            80
+          ],
+          [
+            "a@2x-2.png",
+            160,
+            80
+          ]
+        ],
+        "batch": [
+          [
+            "a@2x.png",
+            160,
+            80
+          ],
+          [
+            "a@2x-2.png",
+            160,
+            80
+          ]
+        ],
+        "partial": true
+      }
+    }
+  ]
+}

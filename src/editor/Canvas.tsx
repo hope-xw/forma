@@ -77,7 +77,7 @@ import {
   MapPin,
   Code2,
   Magnet,
-} from "lucide-react";
+} from "./icons";
 import { localMasters } from "../domain/component-masters";
 import { instantiateComponent } from "../domain/library";
 import { OFFICIAL_BUILTIN_LIBRARY_IDS } from "../domain/library-schema";
@@ -989,8 +989,9 @@ export function Canvas({
       }
       if (
         event.code === "Space" &&
+        !event.defaultPrevented &&
         !(event.target as HTMLElement).closest(
-          'input,textarea,select,button,[contenteditable="true"],[role="dialog"],[role="menu"]',
+          'input,textarea,select,button,summary,[role="button"],[role="slider"],[role="tab"],[contenteditable="true"],[role="dialog"],[role="menu"]',
         )
       ) {
         event.preventDefault();
@@ -2013,11 +2014,20 @@ export function Canvas({
   }
   const cropNode =
     !prototypeMode &&
+    !devMode &&
     e.cropping &&
     e.selection.length === 1 &&
     e.selection[0] === e.cropping
       ? findLayer(e.committed, e.cropping)
       : undefined;
+  // Pointer users resume manipulating the image after a history step.
+  // Keyboard activation keeps the native toolbar focus order.
+  function restoreCropFocus(clicks: number) {
+    if (cropNode && clicks > 0)
+      surface.current
+        ?.querySelector<HTMLElement>(".image-crop-overlay")
+        ?.focus({ preventScroll: true });
+  }
   const drawing =
     gesture.current?.kind === "draw" ? gesture.current.preview : undefined;
   const scaled = (rect: Rect): CSSProperties => ({
@@ -2324,7 +2334,10 @@ export function Canvas({
             data-tip-desc="撤销上一步文档修改并恢复选区"
             data-tip-side="bottom"
             disabled={!e.canUndo}
-            onClick={e.undo}
+            onClick={(event) => {
+              e.undo();
+              restoreCropFocus(event.detail);
+            }}
           >
             <Undo2 size={15} />
           </button>
@@ -2337,7 +2350,10 @@ export function Canvas({
             data-tip-desc="重做已撤销的操作"
             data-tip-side="bottom"
             disabled={!e.canRedo}
-            onClick={e.redo}
+            onClick={(event) => {
+              e.redo();
+              restoreCropFocus(event.detail);
+            }}
           >
             <Redo2 size={15} />
           </button>

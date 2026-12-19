@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { Circle, Play, ShieldCheck } from "lucide-react";
+import { Circle, Play, ShieldCheck } from "./icons";
 import type { DesignDocument } from "../domain/document";
 import {
   createProtectedFlow,

@@ -4,12 +4,14 @@ import { instanceOwner, isLocked } from "../domain/tree";
 import { localMasters } from "../domain/component-masters";
 import {
   Component,
+  Diamond,
+  SelectionSet,
   ShieldCheck,
-  Unlink,
+  DetachInstance,
   RotateCcw,
-  ArrowUpRight,
+  MainComponent,
   LayoutGrid,
-} from "lucide-react";
+} from "./icons";
 import {
   instanceSource,
   switchInstance,
@@ -56,7 +58,7 @@ export function InstanceInspector({ editor: e }: { editor: EditorController }) {
     return (
       <section className="instance-inspector">
         <div className="section-title">
-          <Component size={14} />
+          <Diamond size={14} />
           组件实例<span>{selection.length} 个实例</span>
         </div>
         <InstanceProperties editor={e} selection={selection} />
@@ -77,7 +79,7 @@ export function InstanceInspector({ editor: e }: { editor: EditorController }) {
       return (
         <section className="instance-inspector">
           <div className="section-title">
-            <Component size={14} />
+            <SelectionSet size={14} />
             组件集<span>{comp.variants.length} 个变体</span>
           </div>
           <div className="instance-title-row">
@@ -167,7 +169,7 @@ export function InstanceInspector({ editor: e }: { editor: EditorController }) {
   return (
     <section className="instance-inspector">
       <div className="section-title">
-        <Component size={14} />
+        <Diamond size={14} />
         组件实例
         <span
           className="protection-status"
@@ -189,7 +191,7 @@ export function InstanceInspector({ editor: e }: { editor: EditorController }) {
             data-tip="跳转到此组件的主组件"
             onClick={goToMaster}
           >
-            <ArrowUpRight size={13} />
+            <MainComponent size={13} />
             主组件
           </button>
         )}
@@ -226,7 +228,7 @@ export function InstanceInspector({ editor: e }: { editor: EditorController }) {
             e.attempt(() => e.apply(detachInstance(e.committed, node.id)))
           }
         >
-          <Unlink size={13} />
+          <DetachInstance size={13} />
           分离组件
         </button>
       </div>

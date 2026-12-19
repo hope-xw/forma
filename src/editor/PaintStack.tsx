@@ -1,7 +1,8 @@
 import type { ReactNode } from "react";
-import { ArrowUp, ArrowDown, Eye, EyeOff, Minus, Plus } from "lucide-react";
+import { MoveUp, MoveDown, Eye, EyeOff, Minus, Plus } from "./icons";
 import type { DesignSystem } from "../domain/design-system-schema";
 import type { NodeStyle } from "../domain/document";
+import { BLEND_MODE_LABELS } from "./blend-modes";
 import { blendModes } from "../domain/node";
 import { ColorField } from "./ColorField";
 import { GradientControls } from "./GradientEditor";
@@ -122,7 +123,7 @@ export function PaintStack({
               disabled={disabled || !index}
               onClick={() => move(index, -1)}
             >
-              <ArrowUp size={13} />
+              <MoveUp size={13} />
             </button>
             <button
               className="icon-btn icon-btn-sm"
@@ -132,7 +133,7 @@ export function PaintStack({
               disabled={disabled || index === layers.length - 1}
               onClick={() => move(index, 1)}
             >
-              <ArrowDown size={13} />
+              <MoveDown size={13} />
             </button>
             <button
               className="icon-btn icon-btn-sm"
@@ -184,7 +185,7 @@ export function PaintStack({
                 .filter((m) => m !== "pass-through")
                 .map((m) => (
                   <option key={m} value={m}>
-                    {m}
+                    {BLEND_MODE_LABELS[m]}
                   </option>
                 ))}
             </select>

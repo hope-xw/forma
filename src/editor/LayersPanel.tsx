@@ -1,3 +1,4 @@
+import { layerIcon } from "./layer-icon";
 import { SourceName } from "./SourceName";
 import {
   memo,
@@ -8,39 +9,21 @@ import {
   useState,
 } from "react";
 import {
-  Diamond,
   Plus,
   ChevronsDownUp,
-  Component,
-  Blend,
-  PenTool,
-  Pentagon,
-  Star,
-  Combine,
   ChevronDown,
   ChevronRight,
-  Circle,
   Eye,
   EyeOff,
-  Frame,
-  Group,
   Lock,
   Search,
-  Square,
-  Type,
   Unlock,
-  Rows3,
-  Columns3,
-  Grid2X2,
-  WrapText,
-  LayoutGrid,
-  LayoutPanelTop,
-  Scissors,
   CopyCheck,
-  Image as ImageIcon,
+  DevReady,
+  CheckCircle2,
   ListFilter,
   X,
-} from "lucide-react";
+} from "./icons";
 import type { DesignNode } from "../domain/document";
 import { findMatchingLayers } from "../domain/section";
 import {
@@ -184,45 +167,7 @@ export const LayersPanel = memo(
       const protectedChild = instanceAncestor(e.committed, node.id);
       const isMaster = masters.has(node.id);
       const isSet = !!node.componentSet;
-      const hasImageFill = !!node.image;
-      const frameIcon =
-        node.style.layout === "grid"
-          ? Grid2X2
-          : node.style.layout === "row"
-            ? node.style.wrap
-              ? WrapText
-              : Columns3
-            : node.style.layout === "column"
-              ? Rows3
-              : Frame;
-      const Icon = isSet
-        ? LayoutGrid
-        : isMaster
-          ? Component
-          : node.instance
-            ? Diamond
-            : node.maskSourceId
-              ? Blend
-              : node.booleanOperation
-                ? Combine
-                : node.type === "rectangle" && hasImageFill
-                  ? ImageIcon
-                  : {
-                      frame: frameIcon,
-                      group: Group,
-                      section: LayoutPanelTop,
-                      slice: Scissors,
-                      text: Type,
-                      ellipse: Circle,
-                      rectangle: Square,
-                      button: Square,
-                      vector:
-                        node.vector?.radial?.kind === "star"
-                          ? Star
-                          : node.vector?.radial
-                            ? Pentagon
-                            : PenTool,
-                    }[node.type];
+      const Icon = layerIcon(node, isMaster);
       const stateTooltip = isSet
         ? "组件变体集"
         : isMaster
@@ -442,15 +387,11 @@ export const LayersPanel = memo(
                   border: "1px solid rgba(20, 174, 92, 0.3)",
                 }}
               >
-                <span
-                  aria-hidden="true"
-                  style={{
-                    width: 5,
-                    height: 5,
-                    borderRadius: "50%",
-                    background: "var(--figma-green, #14ae5c)",
-                  }}
-                />
+                {node.devStatus === "completed" ? (
+                  <CheckCircle2 size={12} />
+                ) : (
+                  <DevReady size={12} />
+                )}
                 DEV
               </span>
             )}

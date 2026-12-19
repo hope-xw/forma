@@ -1,7 +1,13 @@
+import { BLEND_MODE_LABELS } from "./blend-modes";
+import { ZodError } from "zod";
 import { editableRules, saveRules } from "../domain/layout-breakpoints";
 import { LayoutBreakpoints } from "./LayoutBreakpoints";
 import { useMemo, useRef, useState } from "react";
 import {
+  Diamond,
+  ArrowUpRight,
+  Palette,
+  ToggleLeft,
   X,
   Plus,
   Search,
@@ -13,9 +19,9 @@ import {
   Redo2,
   Paintbrush,
   Type,
-  Layers,
+  EffectStyle,
   LayoutGrid,
-} from "lucide-react";
+} from "./icons";
 import type { EditorController } from "./useEditor";
 import { useModalDialog } from "./useModalDialog";
 import {
@@ -25,6 +31,7 @@ import {
   type VariableValue,
 } from "../domain/design-system-schema";
 import {
+  bindingValueSchema,
   resolveVariable,
   parseDesignSystem,
   mergeDesignSystem,
@@ -52,6 +59,8 @@ const colorAlpha = {
   color: "colorOpacity",
 } as const;
 const styleOptions: Record<string, Record<string, string>> = {
+  fillBlendMode: BLEND_MODE_LABELS,
+  strokeBlendMode: BLEND_MODE_LABELS,
   strokeAlign: { inside: "内侧", center: "居中", outside: "外侧" },
   strokeStyle: {
     solid: "实线",
@@ -84,11 +93,13 @@ function CommitInput({
   label,
   commit,
   type = "text",
+  allowClear = false,
 }: {
   value: string | number;
   label: string;
   commit(value: string): void;
   type?: string;
+  allowClear?: boolean;
 }) {
   return (
     <input
@@ -97,9 +108,26 @@ function CommitInput({
       type={type}
       defaultValue={value}
       onBlur={(e) => {
-        if (e.target.value !== String(value)) commit(e.target.value);
+        const input = e.currentTarget;
+        if (input.value === String(value)) return;
+        const draft = input.value;
+        const badInput = input.validity.badInput;
+        // Keep the last valid value visible if a transaction is rejected.
+        input.value = String(value);
+        if (
+          type === "number" &&
+          (badInput ||
+            (!allowClear && !draft.trim()) ||
+            !Number.isFinite(Number(draft)))
+        )
+          return;
+        commit(draft);
       }}
       onKeyDown={(e) => {
+        if (e.nativeEvent.isComposing || !["Enter", "Escape"].includes(e.key))
+          return;
+        e.preventDefault();
+        e.stopPropagation();
         if (e.key === "Enter") e.currentTarget.blur();
         if (e.key === "Escape") {
           e.currentTarget.value = String(value);
@@ -146,7 +174,16 @@ export function DesignSystemDialog({
       work();
       setError("");
     } catch (err) {
-      setError(err instanceof Error ? err.message : "操作失败");
+      if (err instanceof ZodError) {
+        const issue = err.issues[0];
+        const detail =
+          issue?.code === "too_big"
+            ? "不能超过 " + issue.maximum
+            : issue?.code === "too_small"
+              ? "不能小于 " + issue.minimum
+              : "请检查格式和作用域";
+        setError("输入与属性要求不符，" + detail + "。未保存此次修改。");
+      } else setError(err instanceof Error ? err.message : "操作失败");
     }
   };
   const mutate = (work: (system: DesignSystem) => void) =>
@@ -248,7 +285,7 @@ export function DesignSystemDialog({
               },
             ],
           },
-          grid: { layout: "grid" as const, columns: 4, gap: 16, rowGap: 16 },
+          grid: { columns: 4, gap: 16, rowGap: 16 },
         }[newStyleKind];
         s.styles[id] = {
           id,
@@ -537,7 +574,7 @@ export function DesignSystemDialog({
                   ) : s.kind === "grid" ? (
                     <LayoutGrid size={14} />
                   ) : (
-                    <Layers size={14} />
+                    <EffectStyle size={14} />
                   )}
                   <span>
                     {s.name}
@@ -658,7 +695,7 @@ export function DesignSystemDialog({
                   data-tip="清除设计系统错误"
                   onClick={() => setError("")}
                 >
-                  ×
+                  <X size={14} />
                 </button>
               </div>
             )}
@@ -754,7 +791,7 @@ export function DesignSystemDialog({
                                   })
                                 }
                               >
-                                ◇
+                                <Diamond size={14} />
                               </button>
                               <button
                                 title="删除模式"
@@ -775,7 +812,7 @@ export function DesignSystemDialog({
                                   })
                                 }
                               >
-                                ×
+                                <X size={14} />
                               </button>
                             </div>
                           </th>
@@ -795,13 +832,15 @@ export function DesignSystemDialog({
                               className="variable-type"
                               title={names[v.type]}
                             >
-                              {v.type === "color"
-                                ? "◉"
-                                : v.type === "number"
-                                  ? "#"
-                                  : v.type === "boolean"
-                                    ? "◑"
-                                    : "T"}
+                              {v.type === "color" ? (
+                                <Palette size={14} />
+                              ) : v.type === "number" ? (
+                                "#"
+                              ) : v.type === "boolean" ? (
+                                <ToggleLeft size={14} />
+                              ) : (
+                                "T"
+                              )}
                             </span>
                             <CommitInput
                               label={`变量名称 ${v.name}`}
@@ -829,7 +868,8 @@ export function DesignSystemDialog({
                                         }),
                                       )}
                                     >
-                                      ↗ {system.variables[value.alias]?.name}
+                                      <ArrowUpRight size={14} />{" "}
+                                      {system.variables[value.alias]?.name}
                                     </span>
                                   ) : v.type === "color" ? (
                                     <ColorField
@@ -852,8 +892,8 @@ export function DesignSystemDialog({
                                         )
                                       }
                                     >
-                                      <option value="true">True</option>
-                                      <option value="false">False</option>
+                                      <option value="true">真</option>
+                                      <option value="false">假</option>
                                     </select>
                                   ) : (
                                     <CommitInput
@@ -917,7 +957,7 @@ export function DesignSystemDialog({
                                       className="alias-select-glyph"
                                       aria-hidden="true"
                                     >
-                                      ↗
+                                      <ArrowUpRight size={14} />
                                     </span>
                                   </span>
                                 </div>
@@ -926,9 +966,10 @@ export function DesignSystemDialog({
                           })}
                           <td>
                             <button
-                              title="删除变量"
+                              title="删除变量（引用存在时阻止删除）"
                               aria-label={`删除变量 ${v.name}`}
                               data-tip="删除变量"
+                              data-tip-desc="仍被图层、交互或其他变量引用时无法删除"
                               onClick={() =>
                                 mutate((s) => {
                                   delete s.variables[v.id];
@@ -1029,6 +1070,7 @@ export function DesignSystemDialog({
                                     {label}
                                     <CommitInput
                                       label={label}
+                                      allowClear
                                       type="number"
                                       value={
                                         style.properties.strokeSides?.[side] ??
@@ -1144,6 +1186,7 @@ export function DesignSystemDialog({
                           ) : (
                             <CommitInput
                               label={`样式属性 ${key}`}
+                              allowClear
                               value={
                                 typeof value === "string" ||
                                 typeof value === "number"
@@ -1465,8 +1508,9 @@ export function DesignSystemDialog({
                   </label>
                 ))}
               </div>
-              <div className="section-title" title="未选择时允许所有同类型属性">
+              <div className="section-title" title="未限制时允许所有同类型属性">
                 作用域
+                {!variable.scopes.length && <small>不限用途</small>}
                 {variable.scopes.length > 0 && (
                   <button
                     type="button"
@@ -1485,7 +1529,7 @@ export function DesignSystemDialog({
                       })
                     }
                   >
-                    全部
+                    取消限制
                   </button>
                 )}
               </div>
@@ -1499,6 +1543,29 @@ export function DesignSystemDialog({
                         checked={variable.scopes.includes(scope)}
                         onChange={(ev) =>
                           mutate((s) => {
+                            if (
+                              ev.target.checked &&
+                              variable.type === "number"
+                            ) {
+                              const field = bindingValueSchema(scope);
+                              const bad = Object.values(variable.values).find(
+                                (value) =>
+                                  typeof value === "number" &&
+                                  field &&
+                                  !field.safeParse(value).success,
+                              );
+                              if (bad !== undefined) {
+                                const range =
+                                  scope === "fontWeight"
+                                    ? "100 到 900 的整数"
+                                    : scope.toLowerCase().endsWith("opacity")
+                                      ? "0 到 1 之间的数值"
+                                      : "符合属性范围的数值";
+                                throw new Error(
+                                  `「${variable.name}」含有值 ${bad}，${propertyLabels[scope]}需要 ${range}。`,
+                                );
+                              }
+                            }
                             s.variables[variable.id].scopes = ev.target.checked
                               ? [...variable.scopes, scope]
                               : variable.scopes.filter((x) => x !== scope);

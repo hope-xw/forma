@@ -15,7 +15,7 @@ import {
   Check,
   RemoveFormatting,
   CaseSensitive,
-} from "lucide-react";
+} from "./icons";
 import { createPortal } from "react-dom";
 import type { DesignNode } from "../domain/document";
 import {

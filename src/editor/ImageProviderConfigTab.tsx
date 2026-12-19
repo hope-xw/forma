@@ -7,7 +7,7 @@ import {
   Lock,
   RefreshCw,
   Trash2,
-} from "lucide-react";
+} from "./icons";
 import "./agent-wave-a.css";
 
 import {

@@ -254,4 +254,124 @@
     outline: 2px solid var(--figma-blue);
     outline-offset: 1px;
   }
+
+  .right-panel .font-axis span {
+    width: 50px;
+    flex: none;
+    white-space: nowrap;
+    font-family: inherit;
+  }
+  .right-panel .advanced-properties > .property-field:has(textarea) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    height: auto;
+    padding: 6px 8px;
+    gap: 4px;
+  }
+  .right-panel .property-field:has(textarea) > .field-prefix {
+    justify-self: start;
+    width: auto;
+  }
+  .right-panel .property-field textarea {
+    grid-column: 1/-1;
+    grid-row: 2;
+    color: var(--text-primary);
+    border: 0;
+    padding: 0;
+    width: 100%;
+    background: none;
+    box-shadow: none;
+    font:
+      11px/16px ui-monospace,
+      monospace;
+    overflow-wrap: anywhere;
+    min-height: 16px;
+    max-height: 112px;
+    field-sizing: content;
+    resize: none;
+  }
+  .right-panel .property-field .font-example {
+    grid-row: 1;
+    grid-column: 2;
+    color: var(--figma-blue);
+    padding: 0;
+    font-size: 11px;
+  }
+  .right-panel .property-field .component-field-error,
+  .right-panel .exposed-fields .component-field-error,
+  .slot-swap-popover .binding-option > .component-field-error {
+    grid-column: 1/-1;
+    color: var(--figma-danger);
+    white-space: normal;
+    font-size: 11px;
+    line-height: 16px;
+    text-align: left;
+    overflow-wrap: anywhere;
+    max-width: 100%;
+  }
+  .slot-swap-popover .binding-option[aria-disabled="true"] {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    cursor: not-allowed;
+    gap: 4px;
+    height: auto;
+  }
+  .right-panel .exposed-fields input[aria-invalid="true"] {
+    box-shadow: inset 0 0 0 1px var(--figma-danger);
+  }
+  .instance-inspector .instance-title-row:has(> .instance-library) {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 3px;
+  }
+  .instance-inspector .instance-title-row:has(> .instance-library) > strong,
+  .instance-inspector .instance-title-row > .instance-library {
+    max-width: 100%;
+    margin-left: 0;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    line-height: 16px;
+  }
+  .right-panel .fp-guides-list .fp-guide-row {
+    gap: 3px;
+  }
+  .right-panel .fp-guides-list .fp-guide-kind-select {
+    min-width: 56px;
+    padding-inline: 6px 18px;
+    background-position: right 3px center;
+  }
+  .right-panel .fp-guides-list .fp-guide-meta {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .right-panel .fp-guides-list .is-expanded .fp-guide-meta {
+    display: none;
+  }
+
+  .type-details-popover .property-field > small {
+    white-space: nowrap;
+    flex: none;
+  }
+  .type-details-popover .property-field > input {
+    min-width: 0;
+    flex: 1;
+  }
+  .right-panel .property-field:has(textarea[aria-invalid="true"]) {
+    border-color: var(--figma-danger);
+  }
+  .right-panel .vector-properties > label > small[role="alert"] {
+    grid-column: 1 / -1;
+    line-height: 14px;
+    margin-top: -4px;
+    font-size: 11px;
+  }
+  .right-panel .vector-properties .vector-visibility-note {
+    color: var(--text-secondary);
+    font-size: 11px;
+    line-height: 16px;
+  }
 }

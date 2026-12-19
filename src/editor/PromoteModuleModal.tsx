@@ -5,7 +5,7 @@ import {
   useState,
   type FormEvent,
 } from "react";
-import { X } from "lucide-react";
+import { X } from "./icons";
 import type { ProjectSpace } from "../agent/project-memory";
 import { BUILTIN_LIBRARY_IDS } from "../design-system/catalog";
 import {

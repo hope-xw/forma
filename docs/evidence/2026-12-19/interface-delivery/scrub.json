@@ -1,0 +1,94 @@
+[
+  {
+    "name": "Angle",
+    "id": "rectangle",
+    "label": "旋转角度",
+    "before": "0",
+    "after": "4",
+    "undo": "0",
+    "mode": "横拖与撤销"
+  },
+  {
+    "name": "Radius",
+    "id": "rectangle",
+    "label": "圆角",
+    "before": "8",
+    "after": "12",
+    "undo": "8",
+    "mode": "横拖与撤销"
+  },
+  {
+    "name": "Opacity",
+    "id": "rectangle",
+    "label": "不透明度",
+    "before": "100",
+    "after": "96",
+    "undo": "100",
+    "mode": "横拖与撤销"
+  },
+  {
+    "name": "TextLeading",
+    "id": "text",
+    "label": "行高",
+    "before": "22.4",
+    "after": "26.4",
+    "undo": "22.4",
+    "mode": "横拖与撤销"
+  },
+  {
+    "name": "TextSpacing",
+    "id": "text",
+    "label": "字距",
+    "before": "0",
+    "after": "4",
+    "undo": "0",
+    "mode": "横拖与撤销"
+  },
+  {
+    "name": "StrokeWidth",
+    "id": "effects",
+    "label": "粗细",
+    "before": "3",
+    "precondition": "初始四边不同，前缀不可拖。输入统一值 3 后再拖动。",
+    "after": "7",
+    "undo": "3",
+    "mode": "横拖与撤销",
+    "restoredMixed": true
+  },
+  {
+    "name": "LayerBlur",
+    "id": "effects",
+    "label": "图层模糊",
+    "before": "2",
+    "after": "6",
+    "undo": "2",
+    "mode": "横拖与撤销"
+  },
+  {
+    "name": "BackdropBlur",
+    "id": "effects",
+    "label": "背景模糊",
+    "before": "0",
+    "after": "4",
+    "undo": "0",
+    "mode": "横拖与撤销"
+  },
+  {
+    "name": "Space",
+    "id": "row",
+    "label": "间距",
+    "before": "12",
+    "after": "16",
+    "undo": "12",
+    "mode": "横拖与撤销"
+  },
+  {
+    "name": "Rows3",
+    "id": "multi-shape",
+    "label": "选区垂直间距",
+    "before": "77.5",
+    "after": "81.5",
+    "undo": "77.5",
+    "mode": "横拖与撤销"
+  }
+]

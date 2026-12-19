@@ -6,7 +6,7 @@ import {
   useRef,
   useState,
 } from "react";
-import { Cable, Copy, Unplug } from "lucide-react";
+import { Cable, Copy, Unplug } from "./icons";
 import { z } from "zod";
 import { validateProposal, type Transaction } from "../agent/provider";
 import {

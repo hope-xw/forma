@@ -1,5 +1,5 @@
 import { Fragment, useEffect, useRef, useState } from "react";
-import { Search, X } from "lucide-react";
+import { Search, X } from "./icons";
 import { editActions, isEditActionEnabled, type ActionId } from "./actions";
 import type { EditorController } from "./useEditor";
 import { useModalDialog } from "./useModalDialog";

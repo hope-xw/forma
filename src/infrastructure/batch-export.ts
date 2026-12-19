@@ -44,6 +44,35 @@ function sanitizeSuffix(suffix: string): string {
   return suffix.replace(/[<>:"/\\|?*\u0000-\u001f]/g, "_").trim();
 }
 
+/** A blank suffix follows scale. Keep the existing 1x asset name without a suffix. */
+export function nodeExportTargets(
+  node: DesignNode,
+  settings: NonNullable<DesignNode["exportSettings"]>,
+  usedPaths = new Set<string>(),
+): ExportTarget[] {
+  const baseName = sanitizePathSegments(node.name);
+  return settings.map(({ format, scale, suffix }) => {
+    const manual = sanitizeSuffix(suffix ?? "");
+    const automatic = scale === 1 ? "" : `@${scale}x`;
+    const stem = baseName + (manual || automatic);
+    let path = `${stem}.${format}`;
+    // Preserve the legacy fallback for duplicate unsuffixed 1x assets.
+    if (usedPaths.has(path) && !manual && scale === 1)
+      path = `${stem}@1x.${format}`;
+    for (let i = 2; usedPaths.has(path); i++) path = `${stem}-${i}.${format}`;
+    usedPaths.add(path);
+    return {
+      nodeId: node.id,
+      nodeName: node.name,
+      nodeType: node.type,
+      format,
+      scale,
+      suffix: manual,
+      path,
+    };
+  });
+}
+
 /**
  * Collect all batch export targets for a document (or optional node subset):
  * includes every node with `exportSettings` and every `slice` node, preserving
@@ -77,35 +106,7 @@ export function collectExportTargets(
       ? node.exportSettings
       : [{ id: "default", format: "svg" as const, scale: 1, suffix: "" }];
 
-    const baseName = sanitizePathSegments(node.name);
-    for (const setting of settings) {
-      const cleanSuffix = sanitizeSuffix(setting.suffix ?? "");
-      const ext = setting.format;
-      let candidatePath = `${baseName}${cleanSuffix}.${ext}`;
-      if (usedPaths.has(candidatePath)) {
-        const scaleTag = `@${setting.scale}x`;
-        const withScale = `${baseName}${cleanSuffix}${scaleTag}.${ext}`;
-        if (!usedPaths.has(withScale)) {
-          candidatePath = withScale;
-        } else {
-          let counter = 2;
-          while (usedPaths.has(`${baseName}${cleanSuffix}-${counter}.${ext}`)) {
-            counter++;
-          }
-          candidatePath = `${baseName}${cleanSuffix}-${counter}.${ext}`;
-        }
-      }
-      usedPaths.add(candidatePath);
-      targets.push({
-        nodeId: node.id,
-        nodeName: node.name,
-        nodeType: node.type,
-        format: setting.format,
-        scale: setting.scale,
-        suffix: cleanSuffix,
-        path: candidatePath,
-      });
-    }
+    targets.push(...nodeExportTargets(node, settings, usedPaths));
   }
 
   return targets;

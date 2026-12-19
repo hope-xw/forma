@@ -427,13 +427,27 @@ export function removeNetworkAnchors(
   return true;
 }
 
+// A one-sided cubic writes the missing handle at the endpoint. On reload
+// that zero-length control must remain a corner, not a draggable handle.
+export function hasHandle(
+  anchor: Anchor,
+  control: Point | undefined,
+): control is Point {
+  return !!control && (anchor.x !== control.x || anchor.y !== control.y);
+}
+function hasHandles(anchor: Anchor) {
+  return (
+    hasHandle(anchor, anchor.incoming) || hasHandle(anchor, anchor.outgoing)
+  );
+}
+
 export function toggleAnchorsSmooth(
   paths: EditablePath[],
   selected: readonly AnchorIndex[],
 ): void {
   const sharp = selected.every((index) => {
     const a = anchorAt(paths, index);
-    return !a || a.incoming || a.outgoing;
+    return !a || hasHandles(a);
   });
   for (const { p, c, a } of selected) {
     const contour = paths[p]?.contours[c],
@@ -442,11 +456,7 @@ export function toggleAnchorsSmooth(
     if (sharp) {
       delete anchor.incoming;
       delete anchor.outgoing;
-    } else if (
-      !anchor.incoming &&
-      !anchor.outgoing &&
-      contour.anchors.length > 1
-    ) {
+    } else if (!hasHandles(anchor) && contour.anchors.length > 1) {
       const points = contour.anchors,
         n = points.length;
       const prev = a > 0 || contour.closed ? points[(a + n - 1) % n] : anchor;

@@ -9,7 +9,7 @@ import {
   useRef,
   useCallback,
 } from "react";
-import { X, RotateCcw, ChevronLeft, ChevronRight } from "lucide-react";
+import { X, RotateCcw, ChevronLeft, ChevronRight } from "./icons";
 import {
   runtimeNodes,
   documentRuntimeStyle,

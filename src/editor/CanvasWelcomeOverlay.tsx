@@ -1,4 +1,11 @@
-import { Monitor, Smartphone, Sparkles, Upload } from "lucide-react";
+import {
+  ArrowUpRight,
+  X,
+  Monitor,
+  Smartphone,
+  Sparkles,
+  Upload,
+} from "./icons";
 import { WELCOME_FRAME_PRESETS } from "./ux-copy";
 
 export interface CanvasWelcomeOverlayProps {
@@ -68,7 +75,7 @@ export function CanvasWelcomeOverlay({
             data-tip-side="bottom"
             onClick={onDismiss}
           >
-            ×
+            <X size={14} />
           </button>
         </header>
         <div className="canvas-welcome-grid">
@@ -90,14 +97,14 @@ export function CanvasWelcomeOverlay({
         <footer className="canvas-welcome-samples">
           <span>探索内置示例：</span>
           <a href="?example=aura-showcase" target="_blank" rel="noreferrer">
-            SaaS 工作台样例 ↗
+            SaaS 工作台样例 <ArrowUpRight size={14} />
           </a>
           <a
             href="?example=mobile-studio&edition=atlas&page=atlas&node=atlas-tablet-root"
             target="_blank"
             rel="noreferrer"
           >
-            移动设计研究室 ↗
+            移动设计研究室 <ArrowUpRight size={14} />
           </a>
         </footer>
       </div>

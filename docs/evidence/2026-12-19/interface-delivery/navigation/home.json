@@ -1,0 +1,26 @@
+{
+  "name": "home",
+  "browser": "159.0.8154.110",
+  "observations": [
+    {
+      "key": "Files",
+      "kind": "按钮",
+      "action": "打开全部文件",
+      "observed": "仅隔离工作台，显示空文件列表"
+    },
+    {
+      "key": "AppWindow",
+      "kind": "展示",
+      "action": "检查全部文件空状态",
+      "observed": "图示旁为无已保存文件提示"
+    },
+    {
+      "key": "Folder",
+      "kind": "按钮",
+      "action": "点击新建项目后切回全部文件，再点击项目",
+      "observed": "当前项目为临时导航"
+    }
+  ],
+  "blocked": 0,
+  "errors": []
+}

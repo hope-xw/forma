@@ -1,4 +1,4 @@
-import { X } from "lucide-react";
+import { X } from "./icons";
 import { releaseNotes } from "./release-notes";
 import { useModalDialog } from "./useModalDialog";
 

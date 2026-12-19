@@ -1,0 +1,2501 @@
+[
+  {
+    "group": "控件 · button",
+    "control": "专有字段",
+    "action": "单选，检查图层控件属性",
+    "observed": "面板字段 可访问名称、禁用控件",
+    "status": "通过"
+  },
+  {
+    "group": "控件 · button",
+    "control": "可访问名称",
+    "action": "输入 新名称 button，按 Enter",
+    "observed": "检查 button → 新名称 button",
+    "status": "通过"
+  },
+  {
+    "group": "控件 · button",
+    "control": "可访问名称",
+    "action": "输入 草稿，按 Escape",
+    "observed": "新名称 button → 新名称 button",
+    "status": "通过"
+  },
+  {
+    "group": "控件 · button",
+    "control": "可访问名称",
+    "action": "撤销上次改名",
+    "observed": "检查 button",
+    "status": "通过"
+  },
+  {
+    "group": "控件 · switch",
+    "control": "专有字段",
+    "action": "单选，检查图层控件属性",
+    "observed": "面板字段 初始开启、可访问名称、禁用控件",
+    "status": "通过"
+  },
+  {
+    "group": "控件 · switch",
+    "control": "可访问名称",
+    "action": "输入 新名称 switch，按 Enter",
+    "observed": "检查 switch → 新名称 switch",
+    "status": "通过"
+  },
+  {
+    "group": "控件 · switch",
+    "control": "可访问名称",
+    "action": "输入 草稿，按 Escape",
+    "observed": "新名称 switch → 新名称 switch",
+    "status": "通过"
+  },
+  {
+    "group": "控件 · switch",
+    "control": "可访问名称",
+    "action": "撤销上次改名",
+    "observed": "检查 switch",
+    "status": "通过"
+  },
+  {
+    "group": "控件 · checkbox",
+    "control": "专有字段",
+    "action": "单选，检查图层控件属性",
+    "observed": "面板字段 初始选中、可访问名称、禁用控件",
+    "status": "通过"
+  },
+  {
+    "group": "控件 · checkbox",
+    "control": "可访问名称",
+    "action": "输入 新名称 checkbox，按 Enter",
+    "observed": "检查 checkbox → 新名称 checkbox",
+    "status": "通过"
+  },
+  {
+    "group": "控件 · checkbox",
+    "control": "可访问名称",
+    "action": "输入 草稿，按 Escape",
+    "observed": "新名称 checkbox → 新名称 checkbox",
+    "status": "通过"
+  },
+  {
+    "group": "控件 · checkbox",
+    "control": "可访问名称",
+    "action": "撤销上次改名",
+    "observed": "检查 checkbox",
+    "status": "通过"
+  },
+  {
+    "group": "控件 · textfield",
+    "control": "专有字段",
+    "action": "单选，检查图层控件属性",
+    "observed": "面板字段 初始文本、可访问名称、禁用控件",
+    "status": "通过"
+  },
+  {
+    "group": "控件 · textfield",
+    "control": "可访问名称",
+    "action": "输入 新名称 textfield，按 Enter",
+    "observed": "检查 textfield → 新名称 textfield",
+    "status": "通过"
+  },
+  {
+    "group": "控件 · textfield",
+    "control": "可访问名称",
+    "action": "输入 草稿，按 Escape",
+    "observed": "新名称 textfield → 新名称 textfield",
+    "status": "通过"
+  },
+  {
+    "group": "控件 · textfield",
+    "control": "可访问名称",
+    "action": "撤销上次改名",
+    "observed": "检查 textfield",
+    "status": "通过"
+  },
+  {
+    "group": "控件 · slider",
+    "control": "专有字段",
+    "action": "单选，检查图层控件属性",
+    "observed": "面板字段 初始值、可访问名称、最大值、最小值、步长、禁用控件",
+    "status": "通过"
+  },
+  {
+    "group": "控件 · slider",
+    "control": "可访问名称",
+    "action": "输入 新名称 slider，按 Enter",
+    "observed": "检查 slider → 新名称 slider",
+    "status": "通过"
+  },
+  {
+    "group": "控件 · slider",
+    "control": "可访问名称",
+    "action": "输入 草稿，按 Escape",
+    "observed": "新名称 slider → 新名称 slider",
+    "status": "通过"
+  },
+  {
+    "group": "控件 · slider",
+    "control": "可访问名称",
+    "action": "撤销上次改名",
+    "observed": "检查 slider",
+    "status": "通过"
+  },
+  {
+    "group": "控件 · stepper",
+    "control": "专有字段",
+    "action": "单选，检查图层控件属性",
+    "observed": "面板字段 初始值、可访问名称、最大值、最小值、步长、禁用控件",
+    "status": "通过"
+  },
+  {
+    "group": "控件 · stepper",
+    "control": "可访问名称",
+    "action": "输入 新名称 stepper，按 Enter",
+    "observed": "检查 stepper → 新名称 stepper",
+    "status": "通过"
+  },
+  {
+    "group": "控件 · stepper",
+    "control": "可访问名称",
+    "action": "输入 草稿，按 Escape",
+    "observed": "新名称 stepper → 新名称 stepper",
+    "status": "通过"
+  },
+  {
+    "group": "控件 · stepper",
+    "control": "可访问名称",
+    "action": "撤销上次改名",
+    "observed": "检查 stepper",
+    "status": "通过"
+  },
+  {
+    "group": "控件 · segmented",
+    "control": "专有字段",
+    "action": "单选，检查图层控件属性",
+    "observed": "面板字段 可访问名称、禁用控件、选项 1、选项 2、默认选项",
+    "status": "通过",
+    "shot": "controls.png"
+  },
+  {
+    "group": "控件 · segmented",
+    "control": "可访问名称",
+    "action": "输入 新名称 segmented，按 Enter",
+    "observed": "检查 segmented → 新名称 segmented",
+    "status": "通过"
+  },
+  {
+    "group": "控件 · segmented",
+    "control": "可访问名称",
+    "action": "输入 草稿，按 Escape",
+    "observed": "新名称 segmented → 新名称 segmented",
+    "status": "通过"
+  },
+  {
+    "group": "控件 · segmented",
+    "control": "可访问名称",
+    "action": "撤销上次改名",
+    "observed": "检查 segmented",
+    "status": "通过"
+  },
+  {
+    "group": "控件 · progress",
+    "control": "专有字段",
+    "action": "单选，检查图层控件属性",
+    "observed": "面板字段 可访问名称、当前值、最大值、最小值",
+    "status": "通过"
+  },
+  {
+    "group": "控件 · progress",
+    "control": "可访问名称",
+    "action": "输入 新名称 progress，按 Enter",
+    "observed": "检查 progress → 新名称 progress",
+    "status": "通过"
+  },
+  {
+    "group": "控件 · progress",
+    "control": "可访问名称",
+    "action": "输入 草稿，按 Escape",
+    "observed": "新名称 progress → 新名称 progress",
+    "status": "通过"
+  },
+  {
+    "group": "控件 · progress",
+    "control": "可访问名称",
+    "action": "撤销上次改名",
+    "observed": "检查 progress",
+    "status": "通过"
+  },
+  {
+    "group": "控件",
+    "control": "可访问名称",
+    "action": "输入 批量控件，按 Enter",
+    "observed": " → 批量控件",
+    "status": "通过"
+  },
+  {
+    "group": "控件",
+    "control": "混选",
+    "action": "开关与复选框批量改名后撤销",
+    "observed": "占位符 多值",
+    "status": "通过"
+  },
+  {
+    "group": "控件",
+    "control": "名称长度",
+    "action": "输入 201 个字符并按 Enter",
+    "observed": "字段长度 201，原值 检查 textfield，提示 最多 200 个字符，已超出 1 个",
+    "status": "通过",
+    "shot": "control-limit.png"
+  },
+  {
+    "group": "文字",
+    "control": "字体",
+    "action": "输入 Georgia, serif，按 Enter",
+    "observed": "system-ui, sans-serif → Georgia, serif",
+    "status": "通过"
+  },
+  {
+    "group": "文字",
+    "control": "文件字体",
+    "action": "手输 Georgia, serif 后检查下拉框",
+    "observed": "字体 Georgia, serif，文件字体来源 自定义字体",
+    "status": "通过",
+    "shot": "font-family.png"
+  },
+  {
+    "group": "文字",
+    "control": "字重",
+    "action": "输入 600，按 Enter",
+    "observed": "400 → 600",
+    "status": "通过"
+  },
+  {
+    "group": "文字",
+    "control": "字号",
+    "action": "输入 12+6，按 Enter",
+    "observed": "16 → 18",
+    "status": "通过"
+  },
+  {
+    "group": "文字",
+    "control": "行高",
+    "action": "输入 32，按 Enter",
+    "observed": "25.2 → 32",
+    "status": "通过"
+  },
+  {
+    "group": "文字",
+    "control": "字距",
+    "action": "输入 -1.2，按 Enter",
+    "observed": "0 → -1.2",
+    "status": "通过"
+  },
+  {
+    "group": "文字",
+    "control": "字距",
+    "action": "输入 25，按 Escape",
+    "observed": "-1.2 → -1.2",
+    "status": "通过"
+  },
+  {
+    "group": "文字",
+    "control": "字号",
+    "action": "超界输入 501 并按 Enter",
+    "observed": "18 → 500；aria-invalid=null",
+    "status": "通过"
+  },
+  {
+    "group": "文字",
+    "control": "字距",
+    "action": "超界输入 -51 并按 Enter",
+    "observed": "-1.2 → -50；aria-invalid=null",
+    "status": "通过"
+  },
+  {
+    "group": "文字",
+    "control": "字重",
+    "action": "超界输入 901 并按 Enter",
+    "observed": "600 → 900；aria-invalid=null",
+    "status": "通过"
+  },
+  {
+    "group": "文字",
+    "control": "行高",
+    "action": "超界输入 0 并按 Enter",
+    "observed": "32 → 1；aria-invalid=null",
+    "status": "通过"
+  },
+  {
+    "group": "文字",
+    "control": "文字居中",
+    "action": "点击按钮",
+    "observed": "按下状态 false → true",
+    "status": "通过"
+  },
+  {
+    "group": "文字",
+    "control": "文字右对齐",
+    "action": "点击按钮",
+    "observed": "按下状态 false → true",
+    "status": "通过"
+  },
+  {
+    "group": "文字",
+    "control": "文字两端对齐",
+    "action": "点击按钮",
+    "observed": "按下状态 false → true",
+    "status": "通过"
+  },
+  {
+    "group": "文字",
+    "control": "文字左对齐",
+    "action": "点击按钮",
+    "observed": "按下状态 false → true",
+    "status": "通过"
+  },
+  {
+    "group": "文字",
+    "control": "斜体",
+    "action": "点击按钮",
+    "observed": "按下状态 false → true",
+    "status": "通过"
+  },
+  {
+    "group": "文字",
+    "control": "下划线",
+    "action": "点击按钮",
+    "observed": "按下状态 false → true",
+    "status": "通过"
+  },
+  {
+    "group": "文字",
+    "control": "删除线",
+    "action": "点击按钮",
+    "observed": "按下状态 false → true",
+    "status": "通过"
+  },
+  {
+    "group": "文字",
+    "control": "切换大小写",
+    "action": "第 1 次点击",
+    "observed": "按钮 AA",
+    "status": "通过"
+  },
+  {
+    "group": "文字",
+    "control": "切换大小写",
+    "action": "第 2 次点击",
+    "observed": "按钮 aa",
+    "status": "通过"
+  },
+  {
+    "group": "文字",
+    "control": "切换大小写",
+    "action": "第 3 次点击",
+    "observed": "按钮 Aa",
+    "status": "通过"
+  },
+  {
+    "group": "文字",
+    "control": "切换大小写",
+    "action": "第 4 次点击",
+    "observed": "按钮 A",
+    "status": "通过"
+  },
+  {
+    "group": "文字",
+    "control": "可变字体轴",
+    "action": "输入 \"wght\" 650，按 Enter",
+    "observed": " → \"wght\" 650",
+    "status": "通过"
+  },
+  {
+    "group": "文字",
+    "control": "OpenType 特性",
+    "action": "输入 \"liga\" 1，按 Enter",
+    "observed": " → \"liga\" 1",
+    "status": "通过"
+  },
+  {
+    "group": "文字",
+    "control": "文本内容",
+    "action": "输入 Forma\n说明，按 ControlOrMeta+Enter",
+    "observed": "Forma Alpha beta → Forma\n说明",
+    "status": "通过"
+  },
+  {
+    "group": "文字",
+    "control": "文本内容",
+    "action": "输入 未保存，按 Escape",
+    "observed": "Forma\n说明 → Forma\n说明",
+    "status": "通过"
+  },
+  {
+    "group": "文字",
+    "control": "文本内容",
+    "action": "撤销多行输入",
+    "observed": "Forma Alpha beta",
+    "status": "通过"
+  },
+  {
+    "group": "文字",
+    "control": "字号",
+    "action": "输入 22，按 Enter",
+    "observed": "16 → 22",
+    "status": "通过"
+  },
+  {
+    "group": "文字",
+    "control": "按钮文字",
+    "action": "切到按钮",
+    "observed": "可编辑字号；转轮廓入口数量 0",
+    "status": "通过"
+  },
+  {
+    "group": "文字",
+    "control": "文本内容",
+    "action": "输入 套餐 ¥199，按 ControlOrMeta+Enter",
+    "observed": "套餐 ¥99 → 套餐 ¥199",
+    "status": "通过"
+  },
+  {
+    "group": "文字",
+    "control": "局部富文本",
+    "action": "右栏插入 1 后比对画布分段",
+    "observed": "[\"套餐 \",\"¥99\"] → [\"套餐 \",\"¥199\"]",
+    "status": "通过",
+    "shot": "rich-text.png"
+  },
+  {
+    "group": "文字",
+    "control": "局部富文本",
+    "action": "撤销，检查分段",
+    "observed": "[\"套餐 \",\"¥99\"]",
+    "status": "通过"
+  },
+  {
+    "group": "文字详情",
+    "control": "浮层边界",
+    "action": "480px 短窗打开",
+    "observed": "{\"x\":648,\"y\":205,\"width\":268,\"height\":263}，输入 1 至 100 行，0 表示不限",
+    "status": "通过",
+    "shot": "type-details.png"
+  },
+  {
+    "group": "文字详情",
+    "control": "AA",
+    "action": "点击按钮",
+    "observed": "按下状态 false → true",
+    "status": "通过"
+  },
+  {
+    "group": "文字详情",
+    "control": "aa",
+    "action": "点击按钮",
+    "observed": "按下状态 false → true",
+    "status": "通过"
+  },
+  {
+    "group": "文字详情",
+    "control": "Aa",
+    "action": "点击按钮",
+    "observed": "按下状态 false → true",
+    "status": "通过"
+  },
+  {
+    "group": "文字详情",
+    "control": "原样",
+    "action": "点击按钮",
+    "observed": "按下状态 false → true",
+    "status": "通过"
+  },
+  {
+    "group": "文字详情",
+    "control": "垂直居中",
+    "action": "点击按钮",
+    "observed": "按下状态 false → true",
+    "status": "通过"
+  },
+  {
+    "group": "文字详情",
+    "control": "底部对齐",
+    "action": "点击按钮",
+    "observed": "按下状态 false → true",
+    "status": "通过"
+  },
+  {
+    "group": "文字详情",
+    "control": "顶部对齐",
+    "action": "点击按钮",
+    "observed": "按下状态 false → true",
+    "status": "通过"
+  },
+  {
+    "group": "文字详情",
+    "control": "自动宽度",
+    "action": "点击按钮",
+    "observed": "按下状态 false → true",
+    "status": "通过"
+  },
+  {
+    "group": "文字详情",
+    "control": "自动高度",
+    "action": "点击按钮",
+    "observed": "按下状态 false → true",
+    "status": "通过"
+  },
+  {
+    "group": "文字详情",
+    "control": "固定尺寸",
+    "action": "点击按钮",
+    "observed": "按下状态 false → true",
+    "status": "通过"
+  },
+  {
+    "group": "文字详情",
+    "control": "最大行数截断",
+    "action": "输入 3，按 Enter",
+    "observed": "0 → 3",
+    "status": "通过"
+  },
+  {
+    "group": "文字详情",
+    "control": "最大行数截断",
+    "action": "输入 101，按 Enter",
+    "observed": "3 → 100",
+    "status": "通过"
+  },
+  {
+    "group": "文字详情",
+    "control": "最大行数截断",
+    "action": "输入 -1，按 Enter",
+    "observed": "100 → 0",
+    "status": "通过"
+  },
+  {
+    "group": "文字详情",
+    "control": "焦点",
+    "action": "按 Esc 关闭",
+    "observed": "弹层可见 false，焦点返回 true",
+    "status": "通过"
+  },
+  {
+    "group": "文字详情",
+    "control": "关闭按钮",
+    "action": "点击 ×",
+    "observed": "弹层可见 false",
+    "status": "通过"
+  },
+  {
+    "group": "文字详情",
+    "control": "内部图层",
+    "action": "选择受保护文字再打开详情",
+    "observed": "自动宽度禁用 true",
+    "status": "禁用"
+  },
+  {
+    "group": "文字样式",
+    "control": "样式列表",
+    "action": "点四格图标",
+    "observed": "文字样式\n暂无文字样式，点击右上角 + 创建",
+    "status": "通过"
+  },
+  {
+    "group": "文字样式",
+    "control": "创建样式",
+    "action": "打开新增表单，输入名称",
+    "observed": "图标辅助名称与「文字样式」标题一致",
+    "status": "通过",
+    "shot": "style-dialog.png"
+  },
+  {
+    "group": "文字样式",
+    "control": "绑定",
+    "action": "Enter 创建",
+    "observed": "品牌 / 标题",
+    "status": "通过"
+  },
+  {
+    "group": "文字样式",
+    "control": "重新应用",
+    "action": "从列表点选",
+    "observed": "品牌 / 标题",
+    "status": "通过"
+  },
+  {
+    "group": "文字变量",
+    "control": "fontFamily",
+    "action": "搜索 zzzz 后清除",
+    "observed": "无匹配变量；清除后候选 1",
+    "status": "通过"
+  },
+  {
+    "group": "文字变量",
+    "control": "fontWeight",
+    "action": "搜索 zzzz 后清除",
+    "observed": "无匹配变量；清除后候选 1",
+    "status": "通过"
+  },
+  {
+    "group": "文字变量",
+    "control": "fontSize",
+    "action": "搜索 zzzz 后清除",
+    "observed": "无匹配变量；清除后候选 1",
+    "status": "通过",
+    "shot": "font-token.png"
+  },
+  {
+    "group": "文字变量",
+    "control": "fontSize",
+    "action": "绑定标题字号后解除",
+    "observed": "28 → 28",
+    "status": "通过"
+  },
+  {
+    "group": "文字变量",
+    "control": "lineHeight",
+    "action": "搜索 zzzz 后清除",
+    "observed": "无匹配变量；清除后候选 1",
+    "status": "通过"
+  },
+  {
+    "group": "文字变量",
+    "control": "letterSpacing",
+    "action": "搜索 zzzz 后清除",
+    "observed": "无匹配变量；清除后候选 1",
+    "status": "通过"
+  },
+  {
+    "group": "文字变量",
+    "control": "text",
+    "action": "搜索 zzzz 后清除",
+    "observed": "无匹配变量；清除后候选 1",
+    "status": "通过"
+  },
+  {
+    "group": "文件字体",
+    "control": "导入字体",
+    "action": "从文件选择器导入仓库 RobotoFlex.ttf",
+    "observed": "RobotoFlex",
+    "status": "通过"
+  },
+  {
+    "group": "文件字体",
+    "control": "opsz 滑块",
+    "action": "按方向右键",
+    "observed": "14 → 15.36",
+    "status": "通过"
+  },
+  {
+    "group": "文件字体",
+    "control": "wght 滑块",
+    "action": "按方向右键",
+    "observed": "400 → 409",
+    "status": "通过"
+  },
+  {
+    "group": "文件字体",
+    "control": "GRAD 滑块",
+    "action": "按方向右键",
+    "observed": "0 → 3.5",
+    "status": "通过"
+  },
+  {
+    "group": "文件字体",
+    "control": "wdth 滑块",
+    "action": "按方向右键",
+    "observed": "100 → 101.26",
+    "status": "通过"
+  },
+  {
+    "group": "文件字体",
+    "control": "slnt 滑块",
+    "action": "按方向右键",
+    "observed": "0 → 0",
+    "status": "通过"
+  },
+  {
+    "group": "文件字体",
+    "control": "XOPQ 滑块",
+    "action": "按方向右键",
+    "observed": "96 → 97.48",
+    "status": "通过"
+  },
+  {
+    "group": "文件字体",
+    "control": "YOPQ 滑块",
+    "action": "按方向右键",
+    "observed": "79 → 80.1",
+    "status": "通过"
+  },
+  {
+    "group": "文件字体",
+    "control": "XTRA 滑块",
+    "action": "按方向右键",
+    "observed": "468 → 470.8",
+    "status": "通过"
+  },
+  {
+    "group": "文件字体",
+    "control": "YTUC 滑块",
+    "action": "按方向右键",
+    "observed": "712 → 714.32",
+    "status": "通过"
+  },
+  {
+    "group": "文件字体",
+    "control": "YTLC 滑块",
+    "action": "按方向右键",
+    "observed": "514 → 515.54",
+    "status": "通过"
+  },
+  {
+    "group": "文件字体",
+    "control": "YTAS 滑块",
+    "action": "按方向右键",
+    "observed": "750 → 752.05",
+    "status": "通过"
+  },
+  {
+    "group": "文件字体",
+    "control": "YTDE 滑块",
+    "action": "按方向右键",
+    "observed": "-203 → -200.93",
+    "status": "通过"
+  },
+  {
+    "group": "文件字体",
+    "control": "YTFI 滑块",
+    "action": "按方向右键",
+    "observed": "738 → 740.28",
+    "status": "通过"
+  },
+  {
+    "group": "文件字体",
+    "control": "变量轴数值",
+    "action": "检查滑块双向显示",
+    "observed": "共 13 条轴，换行标签数 0",
+    "status": "通过",
+    "shot": "axes.png"
+  },
+  {
+    "group": "文件字体",
+    "control": "slnt 滑块",
+    "action": "在上界 0 改按左键",
+    "observed": "当前 -0.1",
+    "status": "通过"
+  },
+  {
+    "group": "文件字体",
+    "control": "wght 轴值",
+    "action": "输入 650，按 Enter",
+    "observed": "409 → 650",
+    "status": "通过"
+  },
+  {
+    "group": "文件字体",
+    "control": "wght 轴值",
+    "action": "输入 900，按 Escape",
+    "observed": "650 → 650",
+    "status": "通过"
+  },
+  {
+    "group": "文件字体",
+    "control": "wght 轴值",
+    "action": "输入 1001，按 Enter",
+    "observed": "650 → 650",
+    "status": "通过"
+  },
+  {
+    "group": "文件字体",
+    "control": "wght 轴值",
+    "action": "撤销设置为 650",
+    "observed": "409",
+    "status": "通过"
+  },
+  {
+    "group": "文件字体",
+    "control": "字体特性 kern",
+    "action": "选择 1",
+    "observed": "启用（1）",
+    "status": "通过"
+  },
+  {
+    "group": "文件字体",
+    "control": "字体特性 liga",
+    "action": "选择 1",
+    "observed": "启用（1）",
+    "status": "通过"
+  },
+  {
+    "group": "文件字体",
+    "control": "字体特性 locl",
+    "action": "选择 1",
+    "observed": "启用（1）",
+    "status": "通过"
+  },
+  {
+    "group": "文件字体",
+    "control": "字体特性 pnum",
+    "action": "选择 1",
+    "observed": "启用（1）",
+    "status": "通过"
+  },
+  {
+    "group": "文件字体",
+    "control": "OpenType 字形",
+    "action": "展开、启用可见特性",
+    "observed": "按文件声明逐项切换",
+    "status": "通过",
+    "shot": "features.png"
+  },
+  {
+    "group": "文件字体",
+    "control": "字体特性 liga",
+    "action": "选择 0",
+    "observed": "关闭（0）",
+    "status": "通过"
+  },
+  {
+    "group": "文件字体",
+    "control": "字体特性 liga",
+    "action": "选择 default",
+    "observed": "字体默认（default）",
+    "status": "通过"
+  },
+  {
+    "group": "文件字体",
+    "control": "原始特性",
+    "action": "检查编辑结果",
+    "observed": "实际值 \"kern\" 1, \"locl\" 1, \"pnum\" 1",
+    "status": "通过",
+    "shot": "font-raw.png"
+  },
+  {
+    "group": "文件字体",
+    "control": "文字转轮廓",
+    "action": "选用嵌入字体的英文文字转矢量",
+    "observed": "选区出现矢量，路径数 1",
+    "status": "通过"
+  },
+  {
+    "group": "文件字体",
+    "control": "文字转轮廓",
+    "action": "撤销",
+    "observed": "文字字体 RobotoFlex",
+    "status": "通过"
+  },
+  {
+    "group": "参考网格",
+    "control": "参考网格 1 色值",
+    "action": "输入 abc，按 Enter",
+    "observed": "#F24822 → #AABBCC",
+    "status": "通过"
+  },
+  {
+    "group": "参考网格",
+    "control": "参考网格 1 色值",
+    "action": "输入 xX99，按 Enter",
+    "observed": "#AABBCC → #AABBCC",
+    "status": "通过"
+  },
+  {
+    "group": "参考网格",
+    "control": "参考网格 1 色值",
+    "action": "输入 000，按 Escape",
+    "observed": "#AABBCC → #AABBCC",
+    "status": "通过"
+  },
+  {
+    "group": "参考网格",
+    "control": "色块",
+    "action": "用浏览器原生颜色输入写入 #587bed，未操作系统拾色窗",
+    "observed": "同步色值 #587BED",
+    "status": "通过"
+  },
+  {
+    "group": "参考网格",
+    "control": "参考网格 1 不透明度",
+    "action": "输入 125，按 Enter",
+    "observed": "12 → 100",
+    "status": "通过"
+  },
+  {
+    "group": "参考网格",
+    "control": "参考网格 1 不透明度",
+    "action": "输入 0，按 Enter",
+    "observed": "100 → 0",
+    "status": "通过"
+  },
+  {
+    "group": "参考网格",
+    "control": "列数",
+    "action": "输入 67，按 Enter",
+    "observed": "12 → 64",
+    "status": "通过"
+  },
+  {
+    "group": "参考网格",
+    "control": "列数",
+    "action": "输入 4，按 Enter",
+    "observed": "64 → 4",
+    "status": "通过"
+  },
+  {
+    "group": "参考网格",
+    "control": "槽宽",
+    "action": "输入 10，按 Enter",
+    "observed": "16 → 10",
+    "status": "通过"
+  },
+  {
+    "group": "参考网格",
+    "control": "网格边距",
+    "action": "输入 12，按 Enter",
+    "observed": "16 → 12",
+    "status": "通过"
+  },
+  {
+    "group": "参考网格",
+    "control": "参考网格对齐方式",
+    "action": "选择 min",
+    "observed": "左对齐（min）",
+    "status": "通过"
+  },
+  {
+    "group": "参考网格",
+    "control": "参考网格对齐方式",
+    "action": "选择 center",
+    "observed": "居中（center）",
+    "status": "通过"
+  },
+  {
+    "group": "参考网格",
+    "control": "参考网格对齐方式",
+    "action": "选择 max",
+    "observed": "右对齐（max）",
+    "status": "通过"
+  },
+  {
+    "group": "参考网格",
+    "control": "参考网格对齐方式",
+    "action": "选择 stretch",
+    "observed": "拉伸（stretch）",
+    "status": "通过"
+  },
+  {
+    "group": "参考网格",
+    "control": "参考网格 1 类型",
+    "action": "选择 rows",
+    "observed": "行（rows）",
+    "status": "通过"
+  },
+  {
+    "group": "参考网格",
+    "control": "行数",
+    "action": "输入 6，按 Enter",
+    "observed": "4 → 6",
+    "status": "通过"
+  },
+  {
+    "group": "参考网格",
+    "control": "参考网格对齐方式",
+    "action": "选择 center",
+    "observed": "居中（center）",
+    "status": "通过"
+  },
+  {
+    "group": "参考网格",
+    "control": "参考网格对齐方式",
+    "action": "选择 min",
+    "observed": "顶对齐（min）",
+    "status": "通过"
+  },
+  {
+    "group": "参考网格",
+    "control": "参考网格对齐方式",
+    "action": "选择 max",
+    "observed": "底对齐（max）",
+    "status": "通过"
+  },
+  {
+    "group": "参考网格",
+    "control": "行高",
+    "action": "输入 1999.99，按 Enter",
+    "observed": "8 → 1999.99",
+    "status": "通过"
+  },
+  {
+    "group": "参考网格",
+    "control": "网格偏移",
+    "action": "输入 -1，按 Enter",
+    "observed": "12 → 0",
+    "status": "通过"
+  },
+  {
+    "group": "参考网格",
+    "control": "行高",
+    "action": "输入 100，按 Enter",
+    "observed": "1999.99 → 100",
+    "status": "通过"
+  },
+  {
+    "group": "参考网格",
+    "control": "隐藏后编辑",
+    "action": "点眼睛后改行高",
+    "observed": "网格保持隐藏，参数仍可编辑，隐藏按钮状态 true",
+    "status": "通过",
+    "shot": "rows.png"
+  },
+  {
+    "group": "参考网格",
+    "control": "参考网格 1 类型",
+    "action": "选择 grid",
+    "observed": "网格（grid）",
+    "status": "通过"
+  },
+  {
+    "group": "参考网格",
+    "control": "网格大小",
+    "action": "输入 1999.99，按 Enter",
+    "observed": "100 → 1999.99",
+    "status": "通过"
+  },
+  {
+    "group": "参考网格",
+    "control": "网格单位",
+    "action": "输入 1999.99 px",
+    "observed": "选择框宽度 113",
+    "status": "通过",
+    "shot": "grid.png"
+  },
+  {
+    "group": "参考网格",
+    "control": "参考网格 1 类型",
+    "action": "选择 columns",
+    "observed": "列（columns）",
+    "status": "通过"
+  },
+  {
+    "group": "参考网格",
+    "control": "参考网格对齐方式",
+    "action": "选择 center",
+    "observed": "居中（center）",
+    "status": "通过"
+  },
+  {
+    "group": "参考网格",
+    "control": "列宽",
+    "action": "输入 7，按 Enter",
+    "observed": "1999.99 → 7",
+    "status": "通过"
+  },
+  {
+    "group": "参考网格",
+    "control": "参考网格 1 类型",
+    "action": "选择 rows",
+    "observed": "行（rows）",
+    "status": "通过"
+  },
+  {
+    "group": "参考网格",
+    "control": "行列切换",
+    "action": "设列宽 7 后换成行",
+    "observed": "行高 7，此前行高 100、列宽 7",
+    "status": "通过",
+    "shot": "grid-switch.png"
+  },
+  {
+    "group": "参考网格",
+    "control": "撤销类型",
+    "action": "撤销一次",
+    "observed": "列宽 7",
+    "status": "通过"
+  },
+  {
+    "group": "参考网格",
+    "control": "收起",
+    "action": "收起参数后数展开按钮",
+    "observed": "展开按钮 3",
+    "status": "通过"
+  },
+  {
+    "group": "参考网格",
+    "control": "新增",
+    "action": "添加第 4 组",
+    "observed": "新组自动展开，列数 12",
+    "status": "通过"
+  },
+  {
+    "group": "参考网格",
+    "control": "移除",
+    "action": "移除第 4 组后撤销",
+    "observed": "列表数 4",
+    "status": "通过"
+  },
+  {
+    "group": "参考网格",
+    "control": "上限",
+    "action": "填至 16 组",
+    "observed": "添加按钮 disabled=true",
+    "status": "禁用"
+  },
+  {
+    "group": "参考网格",
+    "control": "新增后的视线",
+    "action": "在第 16 组新增后不主动滚动",
+    "observed": "列数字段纵坐标 594，视口 670px",
+    "status": "通过",
+    "shot": "guide-many.png"
+  },
+  {
+    "group": "矢量路径",
+    "control": "路径填充 HEX",
+    "action": "输入 FB8024，按 Enter",
+    "observed": "1E293B → FB8024",
+    "status": "通过"
+  },
+  {
+    "group": "矢量路径",
+    "control": "路径填充不透明度",
+    "action": "输入 63，按 Enter",
+    "observed": "100 → 63",
+    "status": "通过"
+  },
+  {
+    "group": "矢量路径",
+    "control": "路径描边宽度",
+    "action": "输入 5，按 Enter",
+    "observed": "2 → 5",
+    "status": "通过"
+  },
+  {
+    "group": "矢量路径",
+    "control": "路径描边 HEX",
+    "action": "输入 314ECB，按 Enter",
+    "observed": "1E293B → 314ECB",
+    "status": "通过"
+  },
+  {
+    "group": "矢量路径",
+    "control": "路径描边不透明度",
+    "action": "输入 82，按 Enter",
+    "observed": "100 → 82",
+    "status": "通过"
+  },
+  {
+    "group": "矢量路径",
+    "control": "填充规则",
+    "action": "选择 evenodd",
+    "observed": "奇偶（evenodd）",
+    "status": "通过"
+  },
+  {
+    "group": "矢量路径",
+    "control": "填充规则",
+    "action": "选择 nonzero",
+    "observed": "非零（nonzero）",
+    "status": "通过"
+  },
+  {
+    "group": "矢量路径",
+    "control": "平端",
+    "action": "点击按钮",
+    "observed": "按下状态 false → true",
+    "status": "通过"
+  },
+  {
+    "group": "矢量路径",
+    "control": "方端",
+    "action": "点击按钮",
+    "observed": "按下状态 false → true",
+    "status": "通过"
+  },
+  {
+    "group": "矢量路径",
+    "control": "圆端",
+    "action": "点击按钮",
+    "observed": "按下状态 false → true",
+    "status": "通过"
+  },
+  {
+    "group": "矢量路径",
+    "control": "尖角连接",
+    "action": "点击按钮",
+    "observed": "按下状态 false → true",
+    "status": "通过"
+  },
+  {
+    "group": "矢量路径",
+    "control": "斜角连接",
+    "action": "点击按钮",
+    "observed": "按下状态 false → true",
+    "status": "通过"
+  },
+  {
+    "group": "矢量路径",
+    "control": "圆角连接",
+    "action": "点击按钮",
+    "observed": "按下状态 false → true",
+    "status": "通过"
+  },
+  {
+    "group": "矢量路径",
+    "control": "路径填充弹层",
+    "action": "点色块后 Esc",
+    "observed": "弹层顶边 210、底边 658，关闭 true",
+    "status": "通过"
+  },
+  {
+    "group": "矢量路径",
+    "control": "路径描边弹层",
+    "action": "点色块后 Esc",
+    "observed": "弹层顶边 210、底边 658，关闭 true",
+    "status": "通过"
+  },
+  {
+    "group": "矢量路径",
+    "control": "路径",
+    "action": "选择 1",
+    "observed": "路径 2（1）",
+    "status": "通过"
+  },
+  {
+    "group": "矢量路径",
+    "control": "第二路径",
+    "action": "选中路径 2",
+    "observed": "描边宽度 1，填充 false",
+    "status": "通过"
+  },
+  {
+    "group": "矢量路径",
+    "control": "路径描边宽度",
+    "action": "输入 101，按 Enter",
+    "observed": "1 → 1",
+    "status": "通过"
+  },
+  {
+    "group": "矢量路径",
+    "control": "路径描边宽度",
+    "action": "输入 0，按 Enter",
+    "observed": "1 → 0",
+    "status": "通过"
+  },
+  {
+    "group": "矢量路径",
+    "control": "宽度为零",
+    "action": "检查描边和连接组",
+    "observed": "端点按钮数 0",
+    "status": "通过"
+  },
+  {
+    "group": "矢量路径",
+    "control": "路径",
+    "action": "选择 0",
+    "observed": "路径 1（0）",
+    "status": "通过"
+  },
+  {
+    "group": "矢量路径",
+    "control": "切回路径",
+    "action": "检查路径 1 颜色和宽度",
+    "observed": "填充 FB8024，宽度 5",
+    "status": "通过",
+    "shot": "vector.png"
+  },
+  {
+    "group": "矢量路径",
+    "control": "编辑锚点",
+    "action": "点击按钮",
+    "observed": "按下状态 false → true",
+    "status": "通过"
+  },
+  {
+    "group": "矢量路径",
+    "control": "编辑锚点",
+    "action": "点击按钮",
+    "observed": "按下状态 true → false",
+    "status": "通过"
+  },
+  {
+    "group": "矢量路径",
+    "control": "轮廓化描边",
+    "action": "单击，查看选区",
+    "observed": "选中类型 vector，路径数 3",
+    "status": "通过"
+  },
+  {
+    "group": "矢量路径",
+    "control": "撤销",
+    "action": "撤销轮廓化描边",
+    "observed": "宽度 5",
+    "status": "通过"
+  },
+  {
+    "group": "星形",
+    "control": "尖角数",
+    "action": "输入 7，按 Enter",
+    "observed": "5 → 7",
+    "status": "通过"
+  },
+  {
+    "group": "星形",
+    "control": "尖角数",
+    "action": "输入 2，按 Enter，Esc",
+    "observed": "请输入 3–64 的整数，恢复为 7",
+    "status": "通过"
+  },
+  {
+    "group": "星形",
+    "control": "尖角数",
+    "action": "输入 64，按 Enter",
+    "observed": "7 → 64",
+    "status": "通过"
+  },
+  {
+    "group": "星形",
+    "control": "尖角数",
+    "action": "输入 65，按 Enter，Esc",
+    "observed": "请输入 3–64 的整数，恢复为 64",
+    "status": "通过",
+    "shot": "star.png"
+  },
+  {
+    "group": "星形",
+    "control": "撤销",
+    "action": "撤销一次",
+    "observed": "点数 7",
+    "status": "通过"
+  },
+  {
+    "group": "星形",
+    "control": "内半径 %",
+    "action": "输入 1，按 Enter",
+    "observed": "45 → 1",
+    "status": "通过"
+  },
+  {
+    "group": "星形",
+    "control": "内半径 %",
+    "action": "输入 99，按 Enter",
+    "observed": "1 → 99",
+    "status": "通过"
+  },
+  {
+    "group": "星形",
+    "control": "内半径 %",
+    "action": "输入 100，按 Enter，Esc",
+    "observed": "请输入 1–99 的整数，恢复为 99",
+    "status": "通过"
+  },
+  {
+    "group": "星形",
+    "control": "边界输入",
+    "action": "输入超限值后检查",
+    "observed": "恢复点数 7，当前错误数 0",
+    "status": "通过"
+  },
+  {
+    "group": "多边形",
+    "control": "边数",
+    "action": "输入 7，按 Enter",
+    "observed": "3 → 7",
+    "status": "通过"
+  },
+  {
+    "group": "多边形",
+    "control": "边数",
+    "action": "输入 2，按 Enter，Esc",
+    "observed": "请输入 3–64 的整数，恢复为 7",
+    "status": "通过"
+  },
+  {
+    "group": "多边形",
+    "control": "边数",
+    "action": "输入 64，按 Enter",
+    "observed": "7 → 64",
+    "status": "通过"
+  },
+  {
+    "group": "多边形",
+    "control": "边数",
+    "action": "输入 65，按 Enter，Esc",
+    "observed": "请输入 3–64 的整数，恢复为 64",
+    "status": "通过",
+    "shot": "polygon.png"
+  },
+  {
+    "group": "多边形",
+    "control": "撤销",
+    "action": "撤销一次",
+    "observed": "点数 7",
+    "status": "通过"
+  },
+  {
+    "group": "多边形",
+    "control": "边界输入",
+    "action": "输入超限值后检查",
+    "observed": "恢复点数 7，当前错误数 0",
+    "status": "通过"
+  },
+  {
+    "group": "直线",
+    "control": "路径描边宽度",
+    "action": "输入 0，按 Enter",
+    "observed": "2 → 0",
+    "status": "通过"
+  },
+  {
+    "group": "直线",
+    "control": "无描边",
+    "action": "未填充时设宽度为 0",
+    "observed": "画布 path [fill,stroke,width] [[\"none\",\"none\",\"0\"]]，端点按钮数 0",
+    "status": "通过",
+    "shot": "line-zero.png"
+  },
+  {
+    "group": "直线",
+    "control": "开放路径填充",
+    "action": "直线勾选填充",
+    "observed": "面板状态 true，路径数 1，提示 直线没有填充面积，请增大描边宽度。",
+    "status": "通过"
+  },
+  {
+    "group": "直线",
+    "control": "撤销",
+    "action": "两次撤销",
+    "observed": "描边宽度 2",
+    "status": "通过"
+  },
+  {
+    "group": "图像填充",
+    "control": "图像适配",
+    "action": "选择 contain",
+    "observed": "适应（contain）",
+    "status": "通过"
+  },
+  {
+    "group": "图像填充",
+    "control": "图像适配",
+    "action": "选择 fill",
+    "observed": "拉伸（fill）",
+    "status": "通过"
+  },
+  {
+    "group": "图像填充",
+    "control": "图像适配",
+    "action": "选择 tile",
+    "observed": "平铺（tile）",
+    "status": "通过"
+  },
+  {
+    "group": "图像填充",
+    "control": "平铺",
+    "action": "选择平铺后检查裁切按钮",
+    "observed": "画布裁切按钮数量 0",
+    "status": "禁用"
+  },
+  {
+    "group": "图像填充",
+    "control": "图块倍率",
+    "action": "输入 0.1，按 Enter",
+    "observed": "1 → 0.1",
+    "status": "通过"
+  },
+  {
+    "group": "图像填充",
+    "control": "图块倍率",
+    "action": "输入 8，按 Enter",
+    "observed": "0.1 → 8",
+    "status": "通过"
+  },
+  {
+    "group": "图像填充",
+    "control": "图块倍率",
+    "action": "输入 0.5，按 Enter",
+    "observed": "8 → 0.5",
+    "status": "通过"
+  },
+  {
+    "group": "图像填充",
+    "control": "图像适配",
+    "action": "选择 cover",
+    "observed": "填充（cover）",
+    "status": "通过"
+  },
+  {
+    "group": "图像填充",
+    "control": "水平焦点",
+    "action": "输入 75，按 Enter",
+    "observed": "50 → 75",
+    "status": "通过"
+  },
+  {
+    "group": "图像填充",
+    "control": "垂直焦点",
+    "action": "输入 0，按 Enter",
+    "observed": "50 → 0",
+    "status": "通过"
+  },
+  {
+    "group": "图像填充",
+    "control": "裁切倍率",
+    "action": "输入 2.2，按 Enter",
+    "observed": "1 → 2.2",
+    "status": "通过"
+  },
+  {
+    "group": "图像填充",
+    "control": "裁切倍率",
+    "action": "输入 8.1，按 Enter",
+    "observed": "2.2 → 2.2",
+    "status": "通过"
+  },
+  {
+    "group": "图像填充",
+    "control": "图像适配",
+    "action": "选择 tile",
+    "observed": "平铺（tile）",
+    "status": "通过"
+  },
+  {
+    "group": "图像填充",
+    "control": "平铺倍率",
+    "action": "切换回平铺",
+    "observed": "图块倍率 0.5",
+    "status": "通过"
+  },
+  {
+    "group": "图像填充",
+    "control": "图像适配",
+    "action": "选择 cover",
+    "observed": "填充（cover）",
+    "status": "通过"
+  },
+  {
+    "group": "图像填充",
+    "control": "画布裁切",
+    "action": "切换回填充，进入裁切",
+    "observed": "倍率 2.2，手柄 8",
+    "status": "通过"
+  },
+  {
+    "group": "图像填充",
+    "control": "画布裁切",
+    "action": "ArrowRight",
+    "observed": "水平焦点 75 → 76",
+    "status": "通过"
+  },
+  {
+    "group": "图像填充",
+    "control": "画布裁切",
+    "action": "Shift+ArrowDown",
+    "observed": "垂直焦点 0 → 10",
+    "status": "通过"
+  },
+  {
+    "group": "图像填充",
+    "control": "画布裁切",
+    "action": "=",
+    "observed": "裁切倍率 2.2 → 2.3",
+    "status": "通过"
+  },
+  {
+    "group": "图像填充",
+    "control": "画布裁切",
+    "action": "-",
+    "observed": "裁切倍率 2.3 → 2.2",
+    "status": "通过"
+  },
+  {
+    "group": "图像填充",
+    "control": "画布裁切",
+    "action": "Enter 完成",
+    "observed": "画布裁切是否可见 false",
+    "status": "通过"
+  },
+  {
+    "group": "图像填充",
+    "control": "图像旋转",
+    "action": "连续第 1 次旋转",
+    "observed": "按钮 90°",
+    "status": "通过"
+  },
+  {
+    "group": "图像填充",
+    "control": "图像旋转",
+    "action": "连续第 2 次旋转",
+    "observed": "按钮 180°",
+    "status": "通过"
+  },
+  {
+    "group": "图像填充",
+    "control": "图像旋转",
+    "action": "连续第 3 次旋转",
+    "observed": "按钮 270°",
+    "status": "通过"
+  },
+  {
+    "group": "图像填充",
+    "control": "图像旋转",
+    "action": "连续第 4 次旋转",
+    "observed": "按钮 0°",
+    "status": "通过"
+  },
+  {
+    "group": "图像填充",
+    "control": "图像旋转",
+    "action": "连续第 5 次旋转",
+    "observed": "按钮 90°",
+    "status": "通过"
+  },
+  {
+    "group": "图像调色",
+    "control": "图像不透明度",
+    "action": "输入 64，按 Enter",
+    "observed": "100 → 64",
+    "status": "通过"
+  },
+  {
+    "group": "图像调色",
+    "control": "亮度",
+    "action": "输入 150，按 Enter",
+    "observed": "100 → 150",
+    "status": "通过"
+  },
+  {
+    "group": "图像调色",
+    "control": "对比度",
+    "action": "输入 200，按 Enter",
+    "observed": "100 → 200",
+    "status": "通过"
+  },
+  {
+    "group": "图像调色",
+    "control": "饱和度",
+    "action": "输入 60，按 Enter",
+    "observed": "100 → 60",
+    "status": "通过"
+  },
+  {
+    "group": "图像调色",
+    "control": "亮度",
+    "action": "输入 75，按 Escape",
+    "observed": "150 → 150",
+    "status": "通过"
+  },
+  {
+    "group": "图像调色",
+    "control": "曝光",
+    "action": "End、Home、右键、撤销",
+    "observed": "100 → -100 → -99 → -100",
+    "status": "通过"
+  },
+  {
+    "group": "图像调色",
+    "control": "色温",
+    "action": "End、Home、右键、撤销",
+    "observed": "100 → -100 → -99 → -100",
+    "status": "通过"
+  },
+  {
+    "group": "图像调色",
+    "control": "色调",
+    "action": "End、Home、右键、撤销",
+    "observed": "100 → -100 → -99 → -100",
+    "status": "通过"
+  },
+  {
+    "group": "图像调色",
+    "control": "高光",
+    "action": "End、Home、右键、撤销",
+    "observed": "100 → -100 → -99 → -100",
+    "status": "通过"
+  },
+  {
+    "group": "图像调色",
+    "control": "阴影",
+    "action": "End、Home、右键、撤销",
+    "observed": "100 → -100 → -99 → -100",
+    "status": "通过"
+  },
+  {
+    "group": "图像调色",
+    "control": "旋转和不透明度",
+    "action": "检查重置前的角度、透明度、亮度、曝光",
+    "observed": "90° / 64 / 150 / -100",
+    "status": "通过",
+    "shot": "image-before.png"
+  },
+  {
+    "group": "图像调色",
+    "control": "调色重置",
+    "action": "点重置，复查角度、透明度、亮度、曝光",
+    "observed": "90° / 64 / 150 / -100 → 90° / 64 / 100 / 0",
+    "status": "通过",
+    "shot": "image-reset.png"
+  },
+  {
+    "group": "图像调色",
+    "control": "重置撤销",
+    "action": "撤销一次",
+    "observed": "90° / 64 / 150 / -100",
+    "status": "通过"
+  },
+  {
+    "group": "图像填充",
+    "control": "移除",
+    "action": "点垃圾桶",
+    "observed": "图像适配可见 false",
+    "status": "通过"
+  },
+  {
+    "group": "图像填充",
+    "control": "移除撤销",
+    "action": "撤销一次",
+    "observed": "cover",
+    "status": "通过"
+  },
+  {
+    "group": "图像填充",
+    "control": "换图",
+    "action": "通过图片选择器重选 p3-red.png",
+    "observed": "倍率 1，焦点 50，旋转 0°",
+    "status": "通过"
+  },
+  {
+    "group": "图像工作台",
+    "control": "AI 生图",
+    "action": "无图像且未接云端，检查禁用状态",
+    "observed": "disabled=true",
+    "status": "禁用"
+  },
+  {
+    "group": "图像工作台",
+    "control": "换背景",
+    "action": "无图像且未接云端，检查禁用状态",
+    "observed": "disabled=true",
+    "status": "禁用"
+  },
+  {
+    "group": "图像工作台",
+    "control": "去背抠图",
+    "action": "无图像且未接云端，检查禁用状态",
+    "observed": "disabled=true",
+    "status": "禁用"
+  },
+  {
+    "group": "图像工作台",
+    "control": "生图纵横比",
+    "action": "选择 16:9",
+    "observed": "16:9（16:9）",
+    "status": "通过"
+  },
+  {
+    "group": "图像工作台",
+    "control": "生图纵横比",
+    "action": "选择 9:16",
+    "observed": "9:16（9:16）",
+    "status": "通过"
+  },
+  {
+    "group": "图像工作台",
+    "control": "生图纵横比",
+    "action": "选择 4:3",
+    "observed": "4:3（4:3）",
+    "status": "通过"
+  },
+  {
+    "group": "图像工作台",
+    "control": "生图纵横比",
+    "action": "选择 1:1",
+    "observed": "1:1（1:1）",
+    "status": "通过"
+  },
+  {
+    "group": "图像工作台",
+    "control": "输入",
+    "action": "离线输入描述后按 Enter",
+    "observed": "AI 图像工作台\n配置生图服务\n去背可离线使用，生图和换背景需先配置。\n1:1\n16:9\n9:16\n4:3\nAI 生图\n换背景\n去背抠图",
+    "status": "通过",
+    "shot": "studio-empty.png"
+  },
+  {
+    "group": "图像工作台",
+    "control": "AI 生图",
+    "action": "切到带图层，未配生图服务",
+    "observed": "disabled=true",
+    "status": "禁用"
+  },
+  {
+    "group": "图像工作台",
+    "control": "换背景",
+    "action": "切到带图层，未配生图服务",
+    "observed": "disabled=true",
+    "status": "禁用"
+  },
+  {
+    "group": "图像工作台",
+    "control": "去背抠图",
+    "action": "切到带图层，未配生图服务",
+    "observed": "disabled=false",
+    "status": "通过"
+  },
+  {
+    "group": "图像工作台",
+    "control": "提示词切层",
+    "action": "从空矩形切到有图像的矩形",
+    "observed": "提示词 已清空",
+    "status": "通过",
+    "shot": "studio-image.png"
+  },
+  {
+    "group": "图像工作台",
+    "control": "真实模型",
+    "action": "未调用云端生图、换背景、网络抠图服务或设置面板",
+    "observed": "仅核对本地 UI 和禁用状态",
+    "status": "未测"
+  },
+  {
+    "group": "组件实例",
+    "control": "组件替换",
+    "action": "打开短列表，检查已选与供选项",
+    "observed": "候选 1，当前 PrimaryButtonWithVeryLongUnbrokenName",
+    "status": "禁用",
+    "shot": "instance.png"
+  },
+  {
+    "group": "组件实例",
+    "control": "实例属性 文案",
+    "action": "输入 用户文案，按 Enter",
+    "observed": "输入你的文字 → 用户文案",
+    "status": "通过"
+  },
+  {
+    "group": "组件实例",
+    "control": "实例属性 文案",
+    "action": "输入 临时，按 Escape",
+    "observed": "用户文案 → 用户文案",
+    "status": "通过"
+  },
+  {
+    "group": "组件实例",
+    "control": "布尔属性",
+    "action": "取消显示标题",
+    "observed": "画布文本层数量 0",
+    "status": "通过"
+  },
+  {
+    "group": "组件实例",
+    "control": "实例 状态",
+    "action": "选择 hover",
+    "observed": "hover（hover）",
+    "status": "通过"
+  },
+  {
+    "group": "组件实例",
+    "control": "变体覆盖",
+    "action": "切到 hover 后回读",
+    "observed": "文案 用户文案，可见 false",
+    "status": "通过"
+  },
+  {
+    "group": "组件实例",
+    "control": "重置覆盖",
+    "action": "恢复变体默认",
+    "observed": "文案 输入你的文字，可见 true",
+    "status": "通过"
+  },
+  {
+    "group": "组件实例",
+    "control": "撤销重置",
+    "action": "撤销一次",
+    "observed": "用户文案",
+    "status": "通过"
+  },
+  {
+    "group": "组件实例",
+    "control": "分离",
+    "action": "点击分离",
+    "observed": "组件属性面板可见 false",
+    "status": "通过"
+  },
+  {
+    "group": "组件实例",
+    "control": "撤销分离",
+    "action": "撤销一次",
+    "observed": "恢复文案 用户文案",
+    "status": "通过"
+  },
+  {
+    "group": "组件实例",
+    "control": "实例 状态",
+    "action": "选择 normal",
+    "observed": "normal（normal）",
+    "status": "通过"
+  },
+  {
+    "group": "组件实例",
+    "control": "混合态",
+    "action": "混选两个不同变体，比较三类值",
+    "observed": "文案 多值，布尔半选 true，变体 多值",
+    "status": "通过",
+    "shot": "mixed.png"
+  },
+  {
+    "group": "组件实例",
+    "control": "实例属性 文案",
+    "action": "输入 临时，按 Escape",
+    "observed": " → ",
+    "status": "通过"
+  },
+  {
+    "group": "组件实例",
+    "control": "实例属性 文案",
+    "action": "输入 批量，按 Enter",
+    "observed": " → 批量",
+    "status": "通过"
+  },
+  {
+    "group": "组件实例",
+    "control": "混合撤销",
+    "action": "撤销批改",
+    "observed": "文案占位 多值",
+    "status": "通过"
+  },
+  {
+    "group": "组件实例",
+    "control": "定位主组件",
+    "action": "点主组件",
+    "observed": "当前选中 master-hover",
+    "status": "通过"
+  },
+  {
+    "group": "组件实例",
+    "control": "内部图层",
+    "action": "选中子标题，检查限制",
+    "observed": "X 禁用 true，字号禁用 false",
+    "status": "禁用",
+    "shot": "protected.png"
+  },
+  {
+    "group": "组件实例",
+    "control": "回到实例",
+    "action": "点击选择所属组件",
+    "observed": "选区 instance-hover",
+    "status": "通过"
+  },
+  {
+    "group": "组件集",
+    "control": "名称和来源",
+    "action": "选择 2 变体组件集",
+    "observed": "PrimaryButtonWithVeryLongUnbrokenName\n移动端基础组件库",
+    "status": "通过",
+    "shot": "component-set.png"
+  },
+  {
+    "group": "组件集",
+    "control": "自动排列",
+    "action": "点击重新排列",
+    "observed": "第二项 X=324px",
+    "status": "通过"
+  },
+  {
+    "group": "组件集",
+    "control": "定位成员",
+    "action": "点击第二个变体",
+    "observed": "当前图层 master-hover",
+    "status": "通过"
+  },
+  {
+    "group": "主组件",
+    "control": "改名草稿",
+    "action": "输入轴名、当前值，未点应用",
+    "observed": "添加变体 disabled=true",
+    "status": "禁用",
+    "shot": "variant-edit.png"
+  },
+  {
+    "group": "主组件",
+    "control": "草稿取消",
+    "action": "变体当前值按 Esc",
+    "observed": "当前字段 hover，应用按钮可见 false",
+    "status": "通过"
+  },
+  {
+    "group": "主组件",
+    "control": "变体属性",
+    "action": "点击应用后检查",
+    "observed": "轴 交互态 当前值 悬停",
+    "status": "通过"
+  },
+  {
+    "group": "主组件",
+    "control": "变体属性撤销",
+    "action": "检查旧轴和值",
+    "observed": "轴 状态 当前值 hover",
+    "status": "通过",
+    "shot": "variant-undo.png"
+  },
+  {
+    "group": "主组件",
+    "control": "撤销后重新选择",
+    "action": "移开选区又选回 master-hover",
+    "observed": "轴 状态 当前值 hover",
+    "status": "通过",
+    "shot": "variant-reselected.png"
+  },
+  {
+    "group": "主组件",
+    "control": "重命名属性 文案",
+    "action": "输入 取消，按 Escape",
+    "observed": "文案 → 文案",
+    "status": "通过"
+  },
+  {
+    "group": "主组件",
+    "control": "属性改名",
+    "action": "Enter 改为标签",
+    "observed": "新值 标签",
+    "status": "通过"
+  },
+  {
+    "group": "主组件",
+    "control": "属性改名撤销",
+    "action": "撤销检查原名",
+    "observed": "文案",
+    "status": "通过"
+  },
+  {
+    "group": "主组件",
+    "control": "组件属性类型",
+    "action": "选择 text",
+    "observed": "文本（text）",
+    "status": "通过"
+  },
+  {
+    "group": "主组件",
+    "control": "组件属性类型",
+    "action": "选择 visible",
+    "observed": "显示 / 隐藏（visible）",
+    "status": "通过"
+  },
+  {
+    "group": "主组件",
+    "control": "重名保护",
+    "action": "输入已存在属性名",
+    "observed": "公开属性 disabled=true",
+    "status": "禁用",
+    "shot": "duplicate.png"
+  },
+  {
+    "group": "主组件",
+    "control": "公开属性",
+    "action": "同一图层已公开显示标题，再尝试同目标同类新增",
+    "observed": "新行可见 true ",
+    "status": "通过"
+  },
+  {
+    "group": "主组件",
+    "control": "移除属性",
+    "action": "点击减号",
+    "observed": "对应输入可见 false",
+    "status": "通过"
+  },
+  {
+    "group": "主组件",
+    "control": "移除撤销",
+    "action": "撤销一次",
+    "observed": "显示标题",
+    "status": "通过"
+  },
+  {
+    "group": "主组件",
+    "control": "新增变体",
+    "action": "新增按下后检查选区",
+    "observed": "新图层 PrimaryButtonWithVeryLongUnbrokenName · 按下",
+    "status": "通过"
+  },
+  {
+    "group": "主组件",
+    "control": "新增变体撤销",
+    "action": "查看成员数",
+    "observed": "成员数 2",
+    "status": "通过"
+  },
+  {
+    "group": "组件选择器",
+    "control": "长列表",
+    "action": "展开 46 个候选组件",
+    "observed": "条目 46，弹窗 {\"x\":646,\"y\":12,\"width\":270,\"height\":456}",
+    "status": "通过",
+    "shot": "swap.png"
+  },
+  {
+    "group": "组件选择器",
+    "control": "过滤",
+    "action": "输入无匹配关键字",
+    "observed": "无匹配组件",
+    "status": "通过"
+  },
+  {
+    "group": "组件选择器",
+    "control": "焦点",
+    "action": "Esc 关闭",
+    "observed": "焦点返回 true",
+    "status": "通过"
+  },
+  {
+    "group": "组件选择器",
+    "control": "不可兼容项",
+    "action": "搜索无文案子层的 Icon-44，悬停",
+    "observed": "仍选中 PrimaryButtonWithVeryLongUnbrokenName，提示 目标变体没有已编辑的图层“nested-normal”，请先分离或重置，避免丢失修改",
+    "status": "通过",
+    "shot": "swap-protected.png"
+  },
+  {
+    "group": "组件选择器",
+    "control": "更换实例",
+    "action": "搜索保留文案层的 Icon-45，点击匹配项",
+    "observed": "当前选择 Icon-45",
+    "status": "通过",
+    "shot": "swap-after.png"
+  },
+  {
+    "group": "组件选择器",
+    "control": "替换撤销",
+    "action": "撤销后检查",
+    "observed": "当前选择 PrimaryButtonWithVeryLongUnbrokenName",
+    "status": "通过"
+  },
+  {
+    "group": "组合变体",
+    "control": "空名称",
+    "action": "多选两个矩形，展开",
+    "observed": "按钮 disabled=true",
+    "status": "禁用"
+  },
+  {
+    "group": "组合变体",
+    "control": "重复值",
+    "action": "填写两个重复值",
+    "observed": "创建 disabled=true，提示 变体值重复，请为每个变体设置不同的值。",
+    "status": "通过",
+    "shot": "combine-conflict.png"
+  },
+  {
+    "group": "组合变体",
+    "control": "组合",
+    "action": "改成两个不同值再创建",
+    "observed": "画布组件集数 2",
+    "status": "通过"
+  },
+  {
+    "group": "组合变体",
+    "control": "撤销",
+    "action": "撤销一次",
+    "observed": "画布组件集数 1",
+    "status": "通过"
+  },
+  {
+    "group": "实例插槽",
+    "control": "替换弹窗",
+    "action": "展开嵌套实例替换",
+    "observed": "候选含默认 46 个，顶部 y=12",
+    "status": "通过"
+  },
+  {
+    "group": "实例插槽",
+    "control": "过滤",
+    "action": "搜索 Icon-44",
+    "observed": "主组件默认\nIcon-44 · 普通\n移动端基础组件库 / Icon-44",
+    "status": "通过",
+    "shot": "slot-dialog.png"
+  },
+  {
+    "group": "实例插槽",
+    "control": "替换插槽",
+    "action": "选择 Icon-44",
+    "observed": "当前 Icon-44 · 普通",
+    "status": "通过",
+    "shot": "slot-selected.png"
+  },
+  {
+    "group": "实例插槽",
+    "control": "恢复默认",
+    "action": "点主组件默认",
+    "observed": "当前 主组件默认",
+    "status": "通过"
+  },
+  {
+    "group": "实例插槽",
+    "control": "撤销",
+    "action": "撤销恢复默认",
+    "observed": "当前 Icon-44 · 普通",
+    "status": "通过"
+  },
+  {
+    "group": "布尔运算",
+    "control": "子路径运算",
+    "action": "选择 union",
+    "observed": "联集（union）",
+    "status": "通过"
+  },
+  {
+    "group": "布尔运算",
+    "control": "子路径运算",
+    "action": "选择 subtract",
+    "observed": "减去顶层（subtract）",
+    "status": "通过"
+  },
+  {
+    "group": "布尔运算",
+    "control": "子路径运算",
+    "action": "选择 intersect",
+    "observed": "交集（intersect）",
+    "status": "通过"
+  },
+  {
+    "group": "布尔运算",
+    "control": "子路径运算",
+    "action": "选择 exclude",
+    "observed": "排除重叠（exclude）",
+    "status": "通过"
+  },
+  {
+    "group": "布尔运算",
+    "control": "子路径运算",
+    "action": "选择 compound",
+    "observed": "保留轮廓（compound）",
+    "status": "通过"
+  },
+  {
+    "group": "布尔运算",
+    "control": "子路径",
+    "action": "在复合路径内选中子图层",
+    "observed": "当前 保留轮廓",
+    "status": "通过",
+    "shot": "operand.png"
+  },
+  {
+    "group": "布尔运算",
+    "control": "布尔运算类型",
+    "action": "选择 subtract",
+    "observed": "减去顶层（subtract）",
+    "status": "通过"
+  },
+  {
+    "group": "布尔运算",
+    "control": "复合路径",
+    "action": "改成减去顶层，检查复合路径选项",
+    "observed": "选项 复合路径,联集,减去顶层,交集,排除重叠",
+    "status": "通过",
+    "shot": "compound.png"
+  },
+  {
+    "group": "布尔运算",
+    "control": "复合路径",
+    "action": "撤销切换",
+    "observed": "类型 compound",
+    "status": "通过"
+  },
+  {
+    "group": "布尔运算",
+    "control": "组合操作",
+    "action": "交集",
+    "observed": "类型 intersect",
+    "status": "通过"
+  },
+  {
+    "group": "布尔运算",
+    "control": "组合操作",
+    "action": "减去顶层",
+    "observed": "类型 subtract",
+    "status": "通过"
+  },
+  {
+    "group": "布尔运算",
+    "control": "组合操作",
+    "action": "排除重叠",
+    "observed": "类型 exclude",
+    "status": "通过"
+  },
+  {
+    "group": "布尔运算",
+    "control": "组合操作",
+    "action": "联集",
+    "observed": "类型 union",
+    "status": "通过"
+  },
+  {
+    "group": "布尔运算",
+    "control": "布尔运算类型",
+    "action": "选择 intersect",
+    "observed": "交集（intersect）",
+    "status": "通过"
+  },
+  {
+    "group": "布尔运算",
+    "control": "布尔运算类型",
+    "action": "选择 subtract",
+    "observed": "减去顶层（subtract）",
+    "status": "通过"
+  },
+  {
+    "group": "布尔运算",
+    "control": "布尔运算类型",
+    "action": "选择 exclude",
+    "observed": "排除重叠（exclude）",
+    "status": "通过"
+  },
+  {
+    "group": "布尔运算",
+    "control": "布尔运算类型",
+    "action": "选择 union",
+    "observed": "联集（union）",
+    "status": "通过"
+  },
+  {
+    "group": "布尔运算",
+    "control": "拼合",
+    "action": "点击拼合为矢量",
+    "observed": "选中 vector",
+    "status": "通过"
+  },
+  {
+    "group": "布尔运算",
+    "control": "拼合撤销",
+    "action": "撤销一次",
+    "observed": "操作 union",
+    "status": "通过"
+  },
+  {
+    "group": "蒙版",
+    "control": "矢量蒙版",
+    "action": "多选形状设为蒙版",
+    "observed": "出现解除蒙版 true",
+    "status": "通过"
+  },
+  {
+    "group": "蒙版",
+    "control": "矢量蒙版",
+    "action": "解除",
+    "observed": "解除按钮还显示 false",
+    "status": "通过"
+  },
+  {
+    "group": "蒙版",
+    "control": "位图蒙版",
+    "action": "选中有图像的底层和矩形",
+    "observed": "默认 alpha",
+    "status": "通过",
+    "shot": "mask.png"
+  },
+  {
+    "group": "蒙版",
+    "control": "蒙版类型",
+    "action": "选择 luminance",
+    "observed": "亮度（luminance）",
+    "status": "通过"
+  },
+  {
+    "group": "蒙版",
+    "control": "蒙版类型",
+    "action": "选择 vector",
+    "observed": "矢量轮廓（vector）",
+    "status": "通过"
+  },
+  {
+    "group": "蒙版",
+    "control": "蒙版类型",
+    "action": "选择 alpha",
+    "observed": "Alpha · 透明度（alpha）",
+    "status": "通过"
+  },
+  {
+    "group": "蒙版",
+    "control": "位图蒙版",
+    "action": "解除后撤销",
+    "observed": "类型 alpha",
+    "status": "通过"
+  },
+  {
+    "group": "文字输入",
+    "control": "非法算式",
+    "action": "输入 12/0 后 Enter",
+    "observed": "aria-invalid=true，焦点 true",
+    "status": "通过",
+    "shot": "invalid.png"
+  },
+  {
+    "group": "文字输入",
+    "control": "非法算式取消",
+    "action": "Esc",
+    "observed": "回到 16",
+    "status": "通过"
+  },
+  {
+    "group": "文字输入",
+    "control": "快捷步进",
+    "action": "Shift+↑ 后 Esc",
+    "observed": "显示 26，Esc 后 26",
+    "status": "通过"
+  },
+  {
+    "group": "文字输入",
+    "control": "快捷步进撤销",
+    "action": "点击撤销",
+    "observed": "字号 16",
+    "status": "通过"
+  },
+  {
+    "group": "文字输入",
+    "control": "OpenType",
+    "action": "输入 liga=1",
+    "observed": "字段「liga=1」；提示 请输入不重复的四位标签和数值，例如 \"liga\" 1, \"tnum\" 1",
+    "status": "通过",
+    "shot": "invalid-feature.png"
+  },
+  {
+    "group": "文字输入",
+    "control": "混选",
+    "action": "选中普通、局部富文本",
+    "observed": "占位 多值",
+    "status": "通过",
+    "shot": "mixed-text.png"
+  },
+  {
+    "group": "文字输入",
+    "control": "混合文本",
+    "action": "输入后 Esc",
+    "observed": "占位 多值",
+    "status": "通过"
+  },
+  {
+    "group": "文字输入",
+    "control": "文字转轮廓",
+    "action": "锁定文字图层后查看按钮",
+    "observed": "disabled=true",
+    "status": "禁用"
+  },
+  {
+    "group": "文字输入",
+    "control": "导入字体",
+    "action": "锁定文字图层后查看按钮",
+    "observed": "disabled=true",
+    "status": "禁用"
+  },
+  {
+    "group": "文字输入",
+    "control": "更多文字样式设置",
+    "action": "锁定文字图层后查看按钮",
+    "observed": "disabled=true",
+    "status": "禁用"
+  },
+  {
+    "group": "文字输入",
+    "control": "斜体",
+    "action": "锁定文字图层后查看按钮",
+    "observed": "disabled=true",
+    "status": "禁用"
+  }
+]

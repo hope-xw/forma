@@ -14,10 +14,10 @@ import {
 } from "./FormaRuntime";
 import {
   act,
-  actionsFor,
+  delayDeadlines,
   rulesFor,
   startFlow,
-  trigger,
+  runTrigger,
   type Program,
   type Session,
   type Transition,
@@ -473,12 +473,23 @@ export function PrototypePlayer({
     if (onAction && onAction.length < 2)
       (onAction as (summary: string) => void)("close · " + top);
   };
-  function dispatch(id: string, value: Value, event: Trigger) {
+  function dispatch(
+    id: string,
+    value: Value,
+    event: Trigger,
+    deadline?: number,
+  ) {
     const before = live.current;
-    const matching = rulesFor(program, id).filter(
-      (rule) => (rule.trigger ?? "click") === event,
+    const result = runTrigger(
+      program,
+      before,
+      id,
+      value,
+      event,
+      navigator.onLine !== false,
+      deadline,
     );
-    if (!matching.length) {
+    if (!result) {
       // An input still edits its own value when its prototype rule uses another trigger.
       if (event === "click") {
         commit({
@@ -492,18 +503,7 @@ export function PrototypePlayer({
       }
       return;
     }
-    const actions: ReturnType<typeof actionsFor> = [];
-    let previewSession =
-      event === "click"
-        ? { ...before, controls: { ...before.controls, [id]: value } }
-        : before;
-    const online = navigator.onLine !== false;
-    for (const rule of matching) {
-      const ruleActions = actionsFor(rule, previewSession, online);
-      actions.push(...ruleActions);
-      previewSession = act(program, previewSession, ruleActions, value);
-    }
-    const next = trigger(program, before, id, value, event, online);
+    const { actions, session: next } = result;
     const from = before.overlays.at(-1)?.target ?? before.screen;
     const to = next.overlays.at(-1)?.target ?? next.screen;
     if (from !== to || before.resetCount !== next.resetCount) {
@@ -589,11 +589,9 @@ export function PrototypePlayer({
       scope?.querySelectorAll<HTMLElement>("[data-design-id]") ?? [],
     )) {
       const id = el.dataset.designId!;
-      const delayRules = rulesFor(program, id).filter(
-        (rule) => rule.trigger === "delay",
-      );
-      if (!delayRules.length || !el.getClientRects().length) continue;
-      for (const rule of delayRules) {
+      const deadlines = delayDeadlines(program, id);
+      if (!deadlines.size || !el.getClientRects().length) continue;
+      for (const deadline of deadlines) {
         timers.push(
           setTimeout(() => {
             const current = live.current;
@@ -602,8 +600,8 @@ export function PrototypePlayer({
               current.resetCount === session.resetCount &&
               el.getClientRects().length
             )
-              latest.current(id, true, "delay");
-          }, rule.delayMs ?? 1000),
+              latest.current(id, true, "delay", deadline);
+          }, deadline),
         );
       }
     }

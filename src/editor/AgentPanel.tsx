@@ -19,12 +19,12 @@ import {
   ScanLine,
   Settings2,
   Sparkles,
-  Square,
+  Stop,
   Trash2,
   Undo2,
   X,
   Zap,
-} from "lucide-react";
+} from "./icons";
 
 import { AgentMentionPopover, MentionKindIcon } from "./CanvasAgentBar";
 import { CodexSourcePicker } from "./CodexSourcePicker";
@@ -1103,7 +1103,7 @@ function Composer(view: AgentSession["composer"]) {
                     {view.activeModels.map((m) => (
                       <option key={m.id} value={m.id}>
                         {compactModelLabel(m.id, m.label)}
-                        {m.recommended ? " ★" : ""}
+                        {m.recommended ? "（推荐）" : ""}
                       </option>
                     ))}
                   </select>
@@ -1119,7 +1119,7 @@ function Composer(view: AgentSession["composer"]) {
                 data-tip-side="top"
                 onClick={() => view.cancelChat(true)}
               >
-                <Square size={10} fill="currentColor" />
+                <Stop size={10} fill="currentColor" />
               </button>
             ) : (
               <button

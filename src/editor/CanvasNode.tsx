@@ -15,7 +15,7 @@ import { displayNode } from "../domain/color-profile";
 import { resolveNode } from "../domain/design-system";
 import { childrenOf, unchangedBranch } from "../domain/scene-index";
 import { memo, type CSSProperties } from "react";
-import { Scissors } from "lucide-react";
+import { Scissors } from "./icons";
 import { nodeCss } from "../compiler/react";
 import { rgba } from "../compiler/paints";
 import { gridBreakpoint } from "../domain/sizing";

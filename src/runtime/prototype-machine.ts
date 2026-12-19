@@ -198,6 +198,44 @@ export function actionsFor(
       : rule?.otherwise) ?? []
   );
 }
+// Timers fire once per distinct delay on a layer. Rules with the same
+// deadline keep document order and observe earlier writes at that deadline.
+export function delayDeadlines(program: Program, id: string) {
+  return new Set(
+    rulesFor(program, id).flatMap((rule) =>
+      rule.trigger === "delay" ? [rule.delayMs ?? 1000] : [],
+    ),
+  );
+}
+export function runTrigger(
+  program: Program,
+  session: Session,
+  id: string,
+  input: Value,
+  event: Trigger,
+  online: boolean,
+  deadline?: number,
+): { session: Session; actions: Action[] } | undefined {
+  const matching = rulesFor(program, id).filter(
+    (rule) =>
+      (rule.trigger ?? "click") === event &&
+      (event !== "delay" ||
+        deadline === undefined ||
+        (rule.delayMs ?? 1000) === deadline),
+  );
+  if (!matching.length) return;
+  let next =
+    event === "click"
+      ? { ...session, controls: { ...session.controls, [id]: input } }
+      : session;
+  const actions: Action[] = [];
+  for (const rule of matching) {
+    const branch = actionsFor(rule, next, online);
+    actions.push(...branch);
+    next = act(program, next, branch, input);
+  }
+  return { session: next, actions };
+}
 export function trigger(
   program: Program,
   session: Session,
@@ -205,17 +243,10 @@ export function trigger(
   input: Value,
   event: Trigger = "click",
   online = true,
-) {
-  const matching = rulesFor(program, id).filter(
-    (rule) => (rule.trigger ?? "click") === event,
+  deadline?: number,
+): Session {
+  return (
+    runTrigger(program, session, id, input, event, online, deadline)?.session ??
+    session
   );
-  if (!matching.length) return session;
-  let next =
-    event === "click"
-      ? { ...session, controls: { ...session.controls, [id]: input } }
-      : session;
-  for (const rule of matching) {
-    next = act(program, next, actionsFor(rule, next, online), input);
-  }
-  return next;
 }

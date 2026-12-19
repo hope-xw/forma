@@ -31,8 +31,8 @@ async (page) => {
   const flips = await panel
     .getByRole("group", { name: "旋转与翻转" })
     .boundingBox();
-  assert.deepEqual([rotation.y, rotation.height], [flips.y, 26]);
-  assert.equal(flips.height, 26);
+  assert.deepEqual([rotation.y, rotation.height], [flips.y, 28]);
+  assert.equal(flips.height, 28);
   const token = button("绑定变量 width");
   await text("宽度").focus();
   await page.keyboard.press("Tab");
@@ -78,7 +78,8 @@ async (page) => {
   assert.deepEqual([box.width, box.height], [14, 14]);
   const offline = panel.getByRole("group", { name: "离线时", exact: true });
   await offline.getByRole("button", { name: "添加否则动作" }).click();
-  await offline.getByLabel("动作类型").selectOption("back");
+  await offline.getByLabel("新动作类型").selectOption("back");
+  await button("确认添加").click();
   await online.click();
   await button("取消").click();
   assert.ok(await online.isChecked());

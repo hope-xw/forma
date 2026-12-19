@@ -216,12 +216,17 @@
     gap: 6px;
   }
   .advanced-properties > summary:before {
-    content: "›";
+    content: "";
     display: inline-block;
+    flex: none;
+    width: 12px;
+    height: 12px;
+    background: var(--select-chevron) center/contain no-repeat;
+    transform: rotate(-90deg);
     transition: transform 0.12s ease;
   }
   .advanced-properties[open] > summary:before {
-    transform: rotate(90deg);
+    transform: none;
   }
   .advanced-properties > summary > .token-binding {
     margin-left: auto;

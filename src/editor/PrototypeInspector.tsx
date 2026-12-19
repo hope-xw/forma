@@ -2,14 +2,14 @@ import { useState, useRef } from "react";
 import "./prototype-inspector.css";
 import {
   LocateFixed,
-  ArrowUp,
-  ArrowDown,
+  MoveUp,
+  MoveDown,
   Minus,
   Plus,
-  Play,
+  ChevronRight,
   Trash2,
   Variable,
-} from "lucide-react";
+} from "./icons";
 import type { EditorController } from "./useEditor";
 import type { Interaction, PrototypeAction } from "../domain/prototype";
 import {
@@ -17,26 +17,21 @@ import {
   isSceneFrame,
   prototypeIssues,
 } from "../domain/prototype";
-import { resolveVariable } from "../domain/design-system";
+
 import { variantFor } from "../domain/component-slots";
 import { isLocked } from "../domain/tree";
 import type { DesignNode } from "../domain/document";
 import { DraftNumberInput } from "./GridTracks";
-import { ColorField } from "./ColorField";
+import {
+  labels,
+  ValueField,
+  PrototypeComposer,
+  actionCatalog,
+  TargetOptions,
+  type Catalog,
+  triggerName,
+} from "./PrototypeComposer";
 
-const labels: Record<PrototypeAction["kind"], string> = {
-  navigate: "跳转至画板",
-  overlay: "打开浮层",
-  openLink: "打开外部链接",
-  close: "关闭浮层",
-  back: "返回",
-  reset: "重新开始",
-  scrollTo: "滚动到图层",
-  control: "设置控件状态",
-  set: "设置变量",
-  toggle: "切换布尔变量",
-  input: "写入触发值",
-};
 // Focus stays inside the edited branch, even when its last action is removed.
 function focusAfterEdit(container: Element | null, selector: string) {
   if (!container) return;
@@ -51,69 +46,6 @@ function focusAfterEdit(container: Element | null, selector: string) {
   });
 }
 
-type Value = string | number | boolean;
-function ValueField({
-  value,
-  colorLabel,
-  disabled = false,
-  onChange,
-}: {
-  value: Value;
-  colorLabel?: string;
-  disabled?: boolean;
-  onChange: (v: Value) => void;
-}) {
-  if (
-    colorLabel &&
-    typeof value === "string" &&
-    /^#[0-9a-f]{6}$/i.test(value)
-  ) {
-    return (
-      <ColorField
-        disabled={disabled}
-        label={colorLabel}
-        color={value}
-        allowAlpha={false}
-        onChange={(hex) => onChange(hex)}
-      />
-    );
-  }
-  return typeof value === "boolean" ? (
-    <select
-      disabled={disabled}
-      aria-label="值"
-      value={String(value)}
-      onChange={(e) => onChange(e.target.value === "true")}
-    >
-      <option value="true">真</option>
-      <option value="false">假</option>
-    </select>
-  ) : (
-    <input
-      disabled={disabled}
-      aria-label="值"
-      key={String(value)}
-      type={typeof value === "number" ? "number" : "text"}
-      defaultValue={value}
-      maxLength={typeof value === "string" ? 10000 : undefined}
-      onBlur={(e) => {
-        const v =
-          typeof value === "number" ? e.target.valueAsNumber : e.target.value;
-        if (typeof v === "number" && !Number.isFinite(v))
-          e.currentTarget.value = String(value);
-        else if (v !== value) onChange(v);
-      }}
-      onKeyDown={(e) => {
-        if (e.nativeEvent.isComposing || !["Enter", "Escape"].includes(e.key))
-          return;
-        e.preventDefault();
-        e.stopPropagation();
-        if (e.key === "Escape") e.currentTarget.value = String(value);
-        e.currentTarget.blur();
-      }}
-    />
-  );
-}
 export function PrototypeInspector({
   editor: e,
   openVariables,
@@ -179,7 +111,7 @@ export function PrototypeInspector({
       .filter((b) => b.interaction?.flow)
       .map((b) => ({ group, board: b })),
   );
-  const targetBoards = boardGroups.flatMap((p) => p.nodes);
+  const catalog = node ? actionCatalog(e.doc, node, boardGroups) : undefined;
   const rule = node?.interaction ?? {};
   const change = rule.variantChange;
   const component =
@@ -227,23 +159,14 @@ export function PrototypeInspector({
         idx === ruleIndex ? { ...item, ...p } : item,
       ),
     );
-  const addExtraInteraction = () => {
-    const primaryTrigger = rule.trigger ?? "click";
-    const nextTrigger: NonNullable<Interaction["trigger"]> =
-      primaryTrigger === "hover" ? "click" : "hover";
-    const board =
-      targetBoards.find((b) => b.id !== node?.id) ?? targetBoards[0];
-    const defaultAction: PrototypeAction = board
-      ? { kind: "navigate", target: board.id }
-      : { kind: "back" };
-    updateExtraRules([
-      ...extraRules,
-      {
-        trigger: nextTrigger,
-        actions: [defaultAction],
-      },
-    ]);
-  };
+  const [draft, setDraft] = useState<{ node: DesignNode; slot: string } | null>(
+    null,
+  );
+  const drafting = draft?.node === node ? draft?.slot : null;
+  const openDraft = (slot: string | null) =>
+    setDraft(node && slot ? { node, slot } : null);
+  const [flowsOpen, setFlowsOpen] = useState<boolean | null>(null);
+  const selectedIssues = node ? prototypeIssues(e.doc, node.id) : [];
   return (
     <div className="page-inspector prototype-panel">
       {origin?.file === e.doc.id && (
@@ -259,20 +182,23 @@ export function PrototypeInspector({
       )}
       {flows.length > 0 && (
         <section className="prototype-flows">
-          <details className="advanced-properties" open={!node}>
+          <details
+            className="advanced-properties"
+            open={flowsOpen ?? !node}
+            onToggle={(ev) => setFlowsOpen(ev.currentTarget.open)}
+          >
             <summary>全部流程起点 · {flows.length}</summary>
             {flows.map(({ group, board }) => (
               <button
                 key={group.id + ":" + board.id}
                 disabled={previewBlocked && group.id !== activePage}
                 className="local-style-row"
-                onClick={(ev) => {
-                  const details = ev.currentTarget.closest("details");
-                  if (details) details.open = false;
-                  reveal(group.id, board.id);
-                }}
+                aria-current={board.id === node?.id ? "location" : undefined}
+                data-tip="定位流程起点"
+                data-tip-desc={group.name + " / " + board.name}
+                onClick={() => reveal(group.id, board.id)}
               >
-                <Play size={12} />
+                <LocateFixed size={14} />
                 <span className="truncate">{board.interaction!.flow}</span>
                 {group.id !== activePage && (
                   <small className="truncate">{group.name}</small>
@@ -282,13 +208,14 @@ export function PrototypeInspector({
           </details>
         </section>
       )}
-      {node ? (
+      {node && catalog ? (
         <fieldset aria-label={node.name + "的原型设置"} key={node.id}>
           <section className="prototype-settings">
             <div className="section-title">
               <span className="truncate" title={node.name}>
                 {node.name}
               </span>
+              {node.hidden && <small>已隐藏</small>}
               {disabled && (
                 <small>{previewBlocked ? "预览中" : "已锁定"}</small>
               )}
@@ -394,103 +321,105 @@ export function PrototypeInspector({
               </label>
             </section>
           )}
-          <section className="prototype-rule">
-            <div className="section-title">
-              {extraRules.length ? "交互 1" : "交互"}
-              <button
-                className="icon-btn icon-btn-sm"
-                aria-label="管理原型变量"
-                disabled={disabled}
-                data-tip="管理原型变量"
-                data-tip-desc="创建变量，用于条件判断或赋值"
-                onClick={() => {
-                  if (!e.previewRef?.current) openVariables();
-                }}
-              >
-                <Variable size={14} />
-              </button>
-            </div>
+          {[rule, ...extraRules].map((item, index) => (
             <RuleEditor
-              key={node.id}
+              key={node.id + ":" + index}
               editor={e}
               node={node}
-              rule={rule}
-              patch={patch}
+              rule={item}
+              number={index ? index + 1 : undefined}
+              patch={index ? (p) => patchExtra(index - 1, p) : patch}
               disabled={disabled}
-              boardGroups={boardGroups}
+              catalog={catalog}
+              creating={
+                drafting === index + "/actions"
+                  ? "actions"
+                  : drafting === index + "/otherwise"
+                    ? "otherwise"
+                    : null
+              }
+              setCreating={(key) => openDraft(key ? index + "/" + key : null)}
               locate={locate}
+              openVariables={openVariables}
+              remove={() =>
+                updateExtraRules(extraRules.filter((_, j) => j !== index - 1))
+              }
             />
-          </section>
-          {extraRules.map((extra, rIdx) => {
-            return (
-              <section
-                key={node.id + ":extra:" + rIdx}
-                data-extra-rule={rIdx}
-                className="prototype-rule"
-              >
-                <div className="section-title">
-                  交互 {rIdx + 2}
-                  <button
-                    type="button"
-                    className="icon-btn icon-btn-sm"
-                    disabled={disabled}
-                    aria-label={`删除交互 ${rIdx + 2}`}
-                    data-tip="删除此交互"
-                    onClick={(ev) => {
-                      const fieldset = ev.currentTarget.closest("fieldset");
-                      updateExtraRules(extraRules.filter((_, j) => j !== rIdx));
-                      focusAfterEdit(
-                        fieldset,
-                        rIdx < extraRules.length - 1
-                          ? `[data-extra-rule="${rIdx}"] .prototype-trigger`
-                          : ".prototype-add",
-                      );
-                    }}
-                  >
-                    <Trash2 size={13} />
-                  </button>
-                </div>
-                <RuleEditor
-                  editor={e}
-                  node={node}
-                  rule={extra}
-                  number={rIdx + 2}
-                  patch={(p) => patchExtra(rIdx, p)}
-                  disabled={disabled}
-                  boardGroups={boardGroups}
-                  locate={locate}
-                />
-              </section>
-            );
-          })}
-          <section>
-            <button
-              type="button"
-              className="prototype-add"
-              aria-label="添加交互"
-              disabled={disabled || extraRules.length >= 16}
-              onClick={(ev) => {
-                addExtraInteraction();
-                focusAfterEdit(
-                  ev.currentTarget.closest("fieldset"),
-                  `[data-extra-rule="${extraRules.length}"] .prototype-trigger`,
-                );
-              }}
-            >
-              <Plus size={14} />
-              添加交互
-            </button>
-          </section>
+          ))}
+          <AddInteraction
+            catalog={catalog}
+            creating={drafting === "extra"}
+            setCreating={(flag) => openDraft(flag ? "extra" : null)}
+            disabled={disabled || extraRules.length >= 16}
+            add={(interaction) =>
+              updateExtraRules([...extraRules, interaction])
+            }
+          />
         </fieldset>
       ) : (
-        <section className="prototype-empty">选择单个图层以编辑交互</section>
+        <section className="prototype-empty">
+          {e.selected.length > 1
+            ? "一次只能编辑一个图层"
+            : "选择图层以设置交互"}
+        </section>
       )}
-      {prototypeIssues(e.doc).map((issue, i) => (
+      {[...new Set(selectedIssues)].map((issue, i) => (
         <p key={i} role="status">
-          {issue}
+          {issue.replace(/缺少变量 .+$/, "变量已删除，请重新选择变量")}
         </p>
       ))}
     </div>
+  );
+}
+
+function AddInteraction({
+  catalog,
+  disabled,
+  add,
+  creating,
+  setCreating,
+}: {
+  catalog: Catalog;
+  disabled: boolean;
+  add(rule: Interaction): void;
+  creating: boolean;
+  setCreating(flag: boolean): void;
+}) {
+  const section = useRef<HTMLElement>(null);
+  const count = catalog.node.interactions?.length ?? 0;
+  return (
+    <section ref={section}>
+      {creating && !disabled ? (
+        <PrototypeComposer
+          catalog={catalog}
+          createRule
+          cancel={() => {
+            setCreating(false);
+            focusAfterEdit(section.current, ".prototype-add");
+          }}
+          submit={(action, trigger, delayMs) => {
+            setCreating(false);
+            add({ trigger, delayMs, actions: [action] });
+            focusAfterEdit(
+              section.current?.closest("fieldset") ?? null,
+              `[data-extra-rule="${count}"] .prototype-trigger`,
+            );
+          }}
+        />
+      ) : (
+        <button
+          type="button"
+          className="prototype-add"
+          aria-label="添加交互"
+          disabled={disabled}
+          onClick={() => setCreating(true)}
+        >
+          <Plus size={14} />
+          添加交互
+        </button>
+      )}
+      {count >= 16 && <small>最多添加 16 条附加交互</small>}
+    </section>
   );
 }
 
@@ -500,15 +429,23 @@ function RuleEditor({
   patch,
   node,
   number,
-  boardGroups,
+  catalog,
+  creating,
+  setCreating,
   locate,
+  openVariables,
+  remove,
   disabled,
 }: {
   editor: EditorController;
   rule: Interaction;
   node: DesignNode;
   number?: number;
-  boardGroups: { id: string; name: string; nodes: DesignNode[] }[];
+  catalog: Catalog;
+  creating: "actions" | "otherwise" | null;
+  setCreating(key: "actions" | "otherwise" | null): void;
+  openVariables(): void;
+  remove(): void;
   locate(target: string): void;
   patch(change: Partial<Interaction>): void;
   disabled: boolean;
@@ -535,10 +472,67 @@ function RuleEditor({
     setPendingRemoval(null);
   }
   const label = (name: string) => (number ? `交互 ${number} ${name}` : name);
-  const targetBoards = boardGroups.flatMap((p) => p.nodes);
-  const controls = e.doc.nodes.filter((n) => n.control);
-  const system = e.doc.designSystem;
-  const vars = Object.values(system?.variables ?? {});
+  const {
+    boardGroups,
+    targets: targetBoards,
+    controls,
+    system,
+    vars,
+    initial,
+    make,
+  } = catalog;
+  const [collapsed, setCollapsed] = useState(false);
+  const [folded, setFolded] = useState({ actions: false, otherwise: false });
+  const [deleting, setDeleting] = useState<Interaction | null>(null);
+  const section = useRef<HTMLElement>(null);
+  const remember = useRef<
+    Record<
+      "actions" | "otherwise",
+      { resetScroll?: boolean; position?: "center" | "bottom" }[]
+    >
+  >({ actions: [], otherwise: [] });
+  const length = (rule.actions?.length ?? 0) + (rule.otherwise?.length ?? 0);
+  const heading = number
+    ? "交互 " + number
+    : node.interactions?.length
+      ? "交互 1"
+      : "交互";
+  const first = rule.actions?.[0] ?? rule.otherwise?.[0];
+  const destination =
+    first &&
+    ("target" in first
+      ? (catalog.byId.get(first.target)?.name ??
+        catalog.targets.find((n) => n.id === first.target)?.name)
+      : "variable" in first
+        ? system?.variables[first.variable]?.name
+        : undefined);
+  const trigger = rule.trigger ?? "click";
+  const when =
+    trigger === "delay"
+      ? "延迟 " + (rule.delayMs ?? 1000) + " ms"
+      : triggerName(node, trigger);
+  const summary = [
+    when,
+    first ? labels[first.kind] : "未设置动作",
+    destination,
+    length > 1 ? "+" + (length - 1) : "",
+  ]
+    .filter(Boolean)
+    .join(" · ");
+  const progress = node.control?.kind === "progress";
+  const invalidTrigger = progress && trigger === "click";
+  const deleteRule = () => {
+    setDeleting(null);
+    setCreating(null);
+    setPendingRemoval(null);
+    remove();
+    focusAfterEdit(
+      section.current?.closest("fieldset") ?? null,
+      number && number <= (node.interactions?.length ?? 0)
+        ? `[data-extra-rule="${number - 2}"] .prototype-disclosure`
+        : ".prototype-add",
+    );
+  };
   const setType = (a: Extract<PrototypeAction, { kind: "set" }>) =>
     system?.variables[a.variable]?.type ?? typeof a.value;
   const variableType = (a: Extract<PrototypeAction, { variable: string }>) =>
@@ -549,58 +543,10 @@ function RuleEditor({
           ? typeof node.control.value
           : "boolean"
         : setType(a);
-  const initial = (id: string) =>
-    resolveVariable(system!, id, system!.activeModes);
-  function make(kind: PrototypeAction["kind"]): PrototypeAction | undefined {
-    const board =
-      targetBoards.find((b) => b.id !== node?.id) ?? targetBoards[0];
-    switch (kind) {
-      case "navigate":
-      case "overlay":
-        return (
-          board &&
-          (kind === "navigate"
-            ? { kind, target: board.id }
-            : { kind, target: board.id, position: "center" })
-        );
-      case "scrollTo":
-        return node && { kind, target: node.id };
-      case "control":
-        return (
-          controls[0] && {
-            kind,
-            target: controls[0].id,
-            value: controls[0].control!.value,
-          }
-        );
-      case "input":
-      case "toggle":
-      case "set": {
-        const v = vars.find((v) =>
-          kind === "toggle"
-            ? v.type === "boolean"
-            : kind === "input"
-              ? v.type ===
-                (node?.control ? typeof node.control.value : "boolean")
-              : true,
-        );
-        return (
-          v &&
-          (kind === "set"
-            ? { kind, variable: v.id, value: initial(v.id) }
-            : { kind, variable: v.id })
-        );
-      }
-      case "openLink":
-        return { kind, url: "https://example.com" };
-      case "back":
-      case "close":
-      case "reset":
-        return { kind };
-    }
-  }
   function sequence(key: "actions" | "otherwise") {
     const list = rule[key] ?? [];
+    const memory = remember.current[key];
+    const hidden = folded[key] && list.length > 1;
     const replace = (i: number, a: PrototypeAction) =>
       patch({ [key]: list.map((old, j) => (j === i ? a : old)) });
     const onlineOnly = rule.requiresOnline && !rule.condition;
@@ -628,6 +574,7 @@ function RuleEditor({
     const reorder = (button: HTMLElement, i: number, j: number) => {
       const next = list.slice();
       [next[i], next[j]] = [next[j], next[i]];
+      [memory[i], memory[j]] = [memory[j], memory[i]];
       patch({ [key]: next });
       focusAction(button, j);
     };
@@ -636,593 +583,761 @@ function RuleEditor({
         role="group"
         aria-label={label(branch)}
         className="prototype-sequence"
+        data-branch={key}
       >
         <div className="section-title">
-          {branch}
+          {list.length > 1 ? (
+            <button
+              type="button"
+              className="prototype-disclosure"
+              aria-expanded={!hidden}
+              onClick={() => setFolded({ ...folded, [key]: !hidden })}
+            >
+              <ChevronRight size={14} />
+              {branch} · {list.length}
+            </button>
+          ) : (
+            branch
+          )}
           <button
             type="button"
             className="prototype-add-action icon-btn icon-btn-sm"
             aria-label={addLabel}
             data-tip={branch === "动作" ? "添加动作" : `${branch} · 添加动作`}
-            disabled={disabled || list.length >= 64}
+            disabled={disabled || list.length >= 64 || invalidTrigger}
+            aria-expanded={creating === key}
             onClick={(ev) => {
-              patch({ [key]: [...list, make("navigate") ?? { kind: "back" }] });
-              focusAction(ev.currentTarget, list.length);
+              setCreating(creating === key ? null : key);
+              setFolded({ ...folded, [key]: false });
+              if (creating !== key)
+                focusAfterEdit(
+                  ev.currentTarget.closest(".prototype-sequence"),
+                  ".prototype-composer select",
+                );
             }}
           >
             <Plus size={14} />
           </button>
         </div>
-        {list.map((a, i) => (
-          <div
-            key={i}
-            role="group"
-            aria-label={`${branch} ${i + 1}`}
-            className="prototype-action"
-            data-action-index={i}
-          >
-            <div className="prototype-row prototype-action-type">
-              <select
-                disabled={disabled}
-                aria-label={label("动作类型")}
-                value={a.kind}
-                onChange={(ev) => {
-                  const next = make(ev.target.value as PrototypeAction["kind"]);
-                  if (!next) return;
-                  if (
-                    (a.kind === "navigate" || a.kind === "overlay") &&
-                    (next.kind === "navigate" || next.kind === "overlay") &&
-                    targetBoards.some((n) => n.id === a.target)
-                  )
-                    next.target = a.target;
-                  replace(i, next);
-                }}
-              >
-                {Object.entries(labels).map(([k, name]) => (
-                  <option
-                    key={k}
-                    value={k}
-                    disabled={!make(k as PrototypeAction["kind"])}
-                  >
-                    {name}
-                  </option>
-                ))}
-              </select>
-              <button
-                aria-label={label("上移动作")}
-                className="icon-btn icon-btn-sm"
-                data-tip="上移动作"
-                disabled={disabled || i === 0}
-                onClick={(ev) => reorder(ev.currentTarget, i, i - 1)}
-              >
-                <ArrowUp size={13} />
-              </button>
-              <button
-                aria-label={label("下移动作")}
-                className="icon-btn icon-btn-sm"
-                data-tip="下移动作"
-                disabled={disabled || i === list.length - 1}
-                onClick={(ev) => reorder(ev.currentTarget, i, i + 1)}
-              >
-                <ArrowDown size={13} />
-              </button>
-              <button
-                disabled={disabled}
-                aria-label={number ? `删除交互 ${number} 动作` : "删除动作"}
-                className="icon-btn icon-btn-sm"
-                data-tip="删除动作"
-                onClick={(ev) => {
-                  patch({ [key]: list.filter((_, j) => j !== i) });
-                  focusAction(ev.currentTarget, Math.min(i, list.length - 2));
-                }}
-              >
-                <Minus size={13} />
-              </button>
-            </div>
-            {a.kind === "openLink" && (
-              <label className="prototype-field">
-                链接
-                <input
-                  disabled={disabled}
-                  aria-label={label("链接地址")}
-                  type="url"
-                  placeholder="https://example.com"
-                  key={node.id + ":" + a.url}
-                  defaultValue={a.url}
-                  onBlur={(ev) => {
-                    const input = ev.currentTarget;
-                    if (escapedLink.current === input) {
-                      escapedLink.current = null;
-                      return;
-                    }
-                    const url = input.value.trim();
-                    const candidate = { ...a, url };
-                    if (!actionSchema.safeParse(candidate).success) {
-                      input.value = a.url;
-                      e.setError("请输入有效的 http:// 或 https:// 链接");
-                      return;
-                    }
-                    input.value = url;
-                    if (url !== a.url) replace(i, candidate);
-                  }}
-                  onKeyDown={(ev) => {
-                    if (
-                      ev.nativeEvent.isComposing ||
-                      (ev.key !== "Enter" && ev.key !== "Escape")
-                    )
-                      return;
-                    ev.preventDefault();
-                    ev.stopPropagation();
-                    if (ev.key === "Escape") {
-                      escapedLink.current = ev.currentTarget;
-                      ev.currentTarget.value = a.url;
-                    }
-                    ev.currentTarget.blur();
-                  }}
-                />
-              </label>
-            )}
-            {"target" in a && (
-              <div className="prototype-row prototype-field">
-                目标
+        {list.length >= 64 && <small>每个分支最多设置 64 个动作</small>}
+        {creating === key && !disabled && !hidden && !invalidTrigger && (
+          <PrototypeComposer
+            key={key}
+            catalog={catalog}
+            cancel={() => {
+              setCreating(null);
+              focusAfterEdit(
+                section.current,
+                `[data-branch="${key}"] .prototype-add-action`,
+              );
+            }}
+            submit={(action) => {
+              setCreating(null);
+              patch({ [key]: [...list, action] });
+              focusAfterEdit(
+                section.current,
+                `[data-branch="${key}"] [data-action-index="${list.length}"] select`,
+              );
+            }}
+          />
+        )}
+        {!hidden &&
+          list.map((a, i) => (
+            <div
+              key={i}
+              role="group"
+              aria-label={`${branch} ${i + 1}`}
+              className="prototype-action"
+              data-action-index={i}
+            >
+              <div className="prototype-row prototype-action-type">
+                {list.length > 1 && (
+                  <small className="prototype-index">{i + 1}</small>
+                )}
                 <select
                   disabled={disabled}
-                  aria-label={label("动作目标")}
-                  value={a.target}
+                  aria-label={label("动作类型")}
+                  value={a.kind}
                   onChange={(ev) => {
-                    const target = ev.target.value;
-                    replace(
-                      i,
-                      a.kind === "control"
-                        ? {
-                            ...a,
-                            target,
-                            value: controls.find((n) => n.id === target)!
-                              .control!.value,
-                          }
-                        : { ...a, target },
+                    const next = make(
+                      ev.target.value as PrototypeAction["kind"],
                     );
+                    if (!next) return;
+                    if (
+                      (a.kind === "navigate" || a.kind === "overlay") &&
+                      (next.kind === "navigate" || next.kind === "overlay") &&
+                      targetBoards.some((n) => n.id === a.target)
+                    ) {
+                      next.target = a.target;
+                      if (a.transition) next.transition = a.transition;
+                      const previous = memory[i] ?? {};
+                      if (a.kind === "navigate")
+                        previous.resetScroll = a.resetScroll;
+                      else previous.position = a.position;
+                      if (next.kind === "navigate") {
+                        if (previous.resetScroll !== undefined)
+                          next.resetScroll = previous.resetScroll;
+                      } else next.position = previous.position ?? "center";
+                      memory[i] = previous;
+                    } else memory[i] = {};
+                    replace(i, next);
                   }}
                 >
-                  {!(
-                    a.kind === "overlay" || a.kind === "navigate"
-                      ? targetBoards
-                      : a.kind === "control"
-                        ? controls
-                        : e.doc.nodes
-                  ).some((n) => n.id === a.target) && (
-                    <option value={a.target} disabled>
-                      目标已删除
+                  {Object.entries(labels).map(([k, name]) => (
+                    <option
+                      key={k}
+                      value={k}
+                      disabled={
+                        !catalog.available.includes(
+                          k as PrototypeAction["kind"],
+                        )
+                      }
+                    >
+                      {name}
                     </option>
-                  )}
-                  {a.kind === "navigate" || a.kind === "overlay"
-                    ? boardGroups
-                        .filter((p) => p.nodes.length)
-                        .map((p, idx) => (
-                          <optgroup key={idx} label={p.name}>
-                            {p.nodes.map((n) => (
-                              <option key={n.id} value={n.id}>
-                                {n.name}
-                              </option>
-                            ))}
-                          </optgroup>
-                        ))
-                    : (a.kind === "control" ? controls : e.doc.nodes).map(
-                        (n) => (
-                          <option key={n.id} value={n.id}>
-                            {n.name}
-                          </option>
-                        ),
-                      )}
+                  ))}
                 </select>
-                {(a.kind === "navigate" || a.kind === "overlay") && node && (
-                  <button
-                    className="icon-btn icon-btn-sm"
-                    aria-label={label("定位目标画板")}
-                    data-tip="定位目标画板"
-                    data-tip-desc="在设计画布中查看连线目标"
-                    disabled={
-                      !targetBoards.some((b) => b.id === a.target) ||
-                      (Boolean(
-                        e.previewRef?.current && e.doc !== e.committed,
-                      ) &&
-                        !boardGroups[0].nodes.some((b) => b.id === a.target))
-                    }
-                    onClick={() => locate(a.target)}
-                  >
-                    <LocateFixed size={13} />
-                  </button>
-                )}
+                <button
+                  aria-label={label("上移动作")}
+                  className="icon-btn icon-btn-sm"
+                  data-tip="上移动作"
+                  disabled={disabled || i === 0}
+                  onClick={(ev) => reorder(ev.currentTarget, i, i - 1)}
+                >
+                  <MoveUp size={13} />
+                </button>
+                <button
+                  aria-label={label("下移动作")}
+                  className="icon-btn icon-btn-sm"
+                  data-tip="下移动作"
+                  disabled={disabled || i === list.length - 1}
+                  onClick={(ev) => reorder(ev.currentTarget, i, i + 1)}
+                >
+                  <MoveDown size={13} />
+                </button>
+                <button
+                  disabled={disabled}
+                  aria-label={number ? `删除交互 ${number} 动作` : "删除动作"}
+                  className="icon-btn icon-btn-sm"
+                  data-tip="删除动作"
+                  onClick={(ev) => {
+                    memory.splice(i, 1);
+                    patch({ [key]: list.filter((_, j) => j !== i) });
+                    focusAction(ev.currentTarget, Math.min(i, list.length - 2));
+                  }}
+                >
+                  <Minus size={13} />
+                </button>
               </div>
-            )}
-            {(a.kind === "navigate" || a.kind === "overlay") && (
-              <>
+              {a.kind === "openLink" && (
+                <label className="prototype-field">
+                  链接
+                  <input
+                    disabled={disabled}
+                    aria-label={label("链接地址")}
+                    type="url"
+                    placeholder="https://example.com"
+                    key={node.id + ":" + a.url}
+                    defaultValue={a.url}
+                    onBlur={(ev) => {
+                      const input = ev.currentTarget;
+                      if (escapedLink.current === input) {
+                        escapedLink.current = null;
+                        return;
+                      }
+                      const url = input.value.trim();
+                      const candidate = { ...a, url };
+                      if (!actionSchema.safeParse(candidate).success) {
+                        input.value = a.url;
+                        e.setError("请输入有效的 http:// 或 https:// 链接");
+                        return;
+                      }
+                      input.value = url;
+                      if (url !== a.url) replace(i, candidate);
+                    }}
+                    onKeyDown={(ev) => {
+                      if (
+                        ev.nativeEvent.isComposing ||
+                        (ev.key !== "Enter" && ev.key !== "Escape")
+                      )
+                        return;
+                      ev.preventDefault();
+                      ev.stopPropagation();
+                      if (ev.key === "Escape") {
+                        escapedLink.current = ev.currentTarget;
+                        ev.currentTarget.value = a.url;
+                      }
+                      ev.currentTarget.blur();
+                    }}
+                  />
+                </label>
+              )}
+              {"target" in a && (
                 <div className="prototype-row prototype-field">
-                  转场
+                  目标
                   <select
                     disabled={disabled}
-                    aria-label={label("转场动画")}
-                    value={a.transition?.type ?? "instant"}
+                    aria-label={label("动作目标")}
+                    value={a.target}
                     onChange={(ev) => {
-                      const type = ev.target.value as NonNullable<
-                        typeof a.transition
-                      >["type"];
-                      replace(i, {
-                        ...a,
-                        transition:
-                          type === "instant"
-                            ? undefined
-                            : {
-                                type,
-                                direction:
-                                  a.transition?.direction ??
-                                  (a.kind === "overlay" ? "top" : "left"),
-                                duration: a.transition?.duration ?? 300,
-                                easing: a.transition?.easing ?? "ease-out",
-                              },
-                      });
+                      const target = ev.target.value;
+                      replace(
+                        i,
+                        a.kind === "control"
+                          ? {
+                              ...a,
+                              target,
+                              value: controls.find((n) => n.id === target)!
+                                .control!.value,
+                            }
+                          : { ...a, target },
+                      );
                     }}
                   >
-                    <option value="instant">瞬间切换</option>
-                    <option value="dissolve">溶解淡入</option>
-                    <option value="smart-animate">智能动画</option>
-                    <option value="move-in">移入</option>
-                    <option value="push">推入</option>
-                    <option value="slide-in">滑入</option>
+                    {!(
+                      a.kind === "overlay" || a.kind === "navigate"
+                        ? targetBoards
+                        : a.kind === "control"
+                          ? controls
+                          : e.doc.nodes
+                    ).some((n) => n.id === a.target) && (
+                      <option value={a.target} disabled>
+                        目标已删除
+                      </option>
+                    )}
+                    <TargetOptions catalog={catalog} kind={a.kind} />
                   </select>
-                  {a.transition && a.transition.type !== "instant" && (
-                    <label className="prototype-duration property-field">
-                      <DraftNumberInput
-                        disabled={disabled}
-                        aria-label={label("转场时长毫秒")}
-                        min={0}
-                        max={5000}
-                        value={a.transition.duration ?? 300}
-                        onCommit={(duration) =>
-                          replace(i, {
-                            ...a,
-                            transition: { ...a.transition!, duration },
-                          })
-                        }
-                      />
-                      <small aria-hidden="true">ms</small>
-                    </label>
+                  {(a.kind === "navigate" || a.kind === "overlay") && node && (
+                    <button
+                      className="icon-btn icon-btn-sm"
+                      aria-label={label("定位目标画板")}
+                      data-tip="定位目标画板"
+                      data-tip-desc="在设计画布中查看连线目标"
+                      disabled={
+                        !targetBoards.some((b) => b.id === a.target) ||
+                        (Boolean(
+                          e.previewRef?.current && e.doc !== e.committed,
+                        ) &&
+                          !boardGroups[0].nodes.some((b) => b.id === a.target))
+                      }
+                      onClick={() => locate(a.target)}
+                    >
+                      <LocateFixed size={13} />
+                    </button>
                   )}
                 </div>
-                {a.transition && a.transition.type !== "instant" && (
-                  <div className="prototype-row prototype-field prototype-motion">
-                    动效
-                    {!["smart-animate", "dissolve"].includes(
-                      a.transition.type,
-                    ) && (
+              )}
+              {(a.kind === "navigate" || a.kind === "overlay") && (
+                <>
+                  <div className="prototype-row prototype-field">
+                    转场
+                    <select
+                      disabled={disabled}
+                      aria-label={label("转场动画")}
+                      value={a.transition?.type ?? "instant"}
+                      onChange={(ev) => {
+                        const type = ev.target.value as NonNullable<
+                          typeof a.transition
+                        >["type"];
+                        replace(i, {
+                          ...a,
+                          transition:
+                            type === "instant"
+                              ? { ...a.transition, type }
+                              : {
+                                  type,
+                                  direction:
+                                    a.transition?.direction ??
+                                    (a.kind === "overlay" ? "top" : "left"),
+                                  duration: a.transition?.duration ?? 300,
+                                  easing: a.transition?.easing ?? "ease-out",
+                                },
+                        });
+                      }}
+                    >
+                      <option value="instant">瞬间切换</option>
+                      <option value="dissolve">溶解淡入</option>
+                      <option value="smart-animate">智能动画</option>
+                      <option value="move-in">移入</option>
+                      <option value="push">推入</option>
+                      <option value="slide-in">滑入</option>
+                    </select>
+                    {a.transition && a.transition.type !== "instant" && (
+                      <label className="prototype-duration property-field">
+                        <DraftNumberInput
+                          feedback="inline"
+                          disabled={disabled}
+                          aria-label={label("转场时长毫秒")}
+                          min={0}
+                          max={5000}
+                          value={a.transition.duration ?? 300}
+                          onCommit={(duration) =>
+                            replace(i, {
+                              ...a,
+                              transition: { ...a.transition!, duration },
+                            })
+                          }
+                        />
+                        <small aria-hidden="true">ms</small>
+                      </label>
+                    )}
+                  </div>
+                  {a.transition && a.transition.type !== "instant" && (
+                    <div className="prototype-row prototype-field prototype-motion">
+                      动效
+                      {!["smart-animate", "dissolve"].includes(
+                        a.transition.type,
+                      ) && (
+                        <select
+                          disabled={disabled}
+                          aria-label={label("转场方向")}
+                          value={a.transition.direction ?? "left"}
+                          onChange={(ev) =>
+                            replace(i, {
+                              ...a,
+                              transition: {
+                                ...a.transition!,
+                                direction: ev.target.value as
+                                  "left" | "right" | "top" | "bottom",
+                              },
+                            })
+                          }
+                        >
+                          <option value="left">向左</option>
+                          <option value="right">向右</option>
+                          <option value="top">向上</option>
+                          <option value="bottom">向下</option>
+                        </select>
+                      )}
                       <select
                         disabled={disabled}
-                        aria-label={label("转场方向")}
-                        value={a.transition.direction ?? "left"}
+                        aria-label={label("缓动曲线")}
+                        value={a.transition.easing ?? "ease-out"}
                         onChange={(ev) =>
                           replace(i, {
                             ...a,
                             transition: {
                               ...a.transition!,
-                              direction: ev.target.value as
-                                "left" | "right" | "top" | "bottom",
+                              easing: ev.target.value as
+                                "linear" | "ease-out" | "ease-in-out",
                             },
                           })
                         }
                       >
-                        <option value="left">向左</option>
-                        <option value="right">向右</option>
-                        <option value="top">向上</option>
-                        <option value="bottom">向下</option>
+                        <option value="ease-out">缓出</option>
+                        <option value="ease-in-out">缓入缓出</option>
+                        <option value="linear">线性</option>
                       </select>
-                    )}
-                    <select
-                      disabled={disabled}
-                      aria-label={label("缓动曲线")}
-                      value={a.transition.easing ?? "ease-out"}
-                      onChange={(ev) =>
-                        replace(i, {
-                          ...a,
-                          transition: {
-                            ...a.transition!,
-                            easing: ev.target.value as
-                              "linear" | "ease-out" | "ease-in-out",
-                          },
-                        })
-                      }
-                    >
-                      <option value="ease-out">缓出</option>
-                      <option value="ease-in-out">缓入缓出</option>
-                      <option value="linear">线性</option>
-                    </select>
-                  </div>
-                )}
-              </>
-            )}
-            {a.kind === "navigate" && (
-              <label className="prototype-check">
-                <input
-                  aria-label={label("重置目标滚动位置")}
-                  disabled={disabled}
-                  type="checkbox"
-                  checked={!!a.resetScroll}
-                  onChange={(ev) =>
-                    replace(i, { ...a, resetScroll: ev.target.checked })
-                  }
-                />
-                重置目标滚动位置
-              </label>
-            )}
-            {a.kind === "overlay" && (
-              <label className="prototype-field">
-                浮层位置
-                <select
-                  disabled={disabled}
-                  aria-label={label("浮层位置")}
-                  value={a.position}
-                  onChange={(ev) =>
-                    replace(i, {
-                      ...a,
-                      position: ev.target.value as typeof a.position,
-                    })
-                  }
-                >
-                  <option value="center">居中</option>
-                  <option value="bottom">底部</option>
-                </select>
-              </label>
-            )}
-            {a.kind === "set" && (
-              <label className="prototype-field">
-                赋值类型
-                <select
-                  disabled={disabled}
-                  aria-label={label("赋值类型")}
-                  value={setType(a)}
-                  onChange={(ev) => {
-                    const first = vars.find((v) => v.type === ev.target.value);
-                    if (first)
+                    </div>
+                  )}
+                </>
+              )}
+              {a.kind === "navigate" && (
+                <label className="prototype-check">
+                  <input
+                    aria-label={label("重置目标滚动位置")}
+                    disabled={disabled}
+                    type="checkbox"
+                    checked={!!a.resetScroll}
+                    onChange={(ev) =>
+                      replace(i, { ...a, resetScroll: ev.target.checked })
+                    }
+                  />
+                  重置目标滚动位置
+                </label>
+              )}
+              {a.kind === "overlay" && (
+                <label className="prototype-field">
+                  浮层位置
+                  <select
+                    disabled={disabled}
+                    aria-label={label("浮层位置")}
+                    value={a.position}
+                    onChange={(ev) =>
                       replace(i, {
                         ...a,
-                        variable: first.id,
-                        value: initial(first.id),
-                      });
-                  }}
-                >
-                  {[...new Set(vars.map((v) => v.type))].map((type) => (
-                    <option key={type} value={type}>
-                      {
+                        position: ev.target.value as typeof a.position,
+                      })
+                    }
+                  >
+                    <option value="center">居中</option>
+                    <option value="bottom">底部</option>
+                  </select>
+                </label>
+              )}
+              {a.kind === "set" && (
+                <label className="prototype-field">
+                  赋值类型
+                  <select
+                    disabled={disabled}
+                    aria-label={label("赋值类型")}
+                    value={setType(a)}
+                    onChange={(ev) => {
+                      const first = vars.find(
+                        (v) => v.type === ev.target.value,
+                      );
+                      if (first)
+                        replace(i, {
+                          ...a,
+                          variable: first.id,
+                          value: initial(first.id),
+                        });
+                    }}
+                  >
+                    {[...new Set(vars.map((v) => v.type))].map((type) => (
+                      <option key={type} value={type}>
                         {
-                          color: "颜色",
-                          string: "文本",
-                          number: "数值",
-                          boolean: "布尔",
-                        }[type]
-                      }
-                    </option>
-                  ))}
-                </select>
-              </label>
-            )}
-            {"variable" in a && (
-              <label className="prototype-field">
-                目标变量
-                <select
-                  disabled={disabled}
-                  aria-label={label("目标变量")}
-                  value={a.variable}
-                  onChange={(ev) => {
-                    const variable = ev.target.value;
-                    replace(
-                      i,
-                      a.kind === "set"
-                        ? { ...a, variable, value: initial(variable) }
-                        : { ...a, variable },
-                    );
-                  }}
-                >
-                  {system?.variables[a.variable]?.type !== variableType(a) && (
-                    <option value={a.variable} disabled>
-                      变量不可用
-                    </option>
-                  )}
-                  {vars
-                    .filter((v) => v.type === variableType(a))
-                    .map((v) => (
-                      <option key={v.id} value={v.id}>
-                        {v.name}
+                          {
+                            color: "颜色",
+                            string: "文本",
+                            number: "数值",
+                            boolean: "布尔",
+                          }[type]
+                        }
                       </option>
                     ))}
-                </select>
-              </label>
-            )}
-            {"value" in a && (
-              <div className="prototype-field">
-                值
-                <ValueField
-                  disabled={disabled}
-                  value={a.value}
-                  colorLabel={
-                    "variable" in a &&
-                    system?.variables[a.variable]?.type === "color"
-                      ? label("赋值")
-                      : undefined
-                  }
-                  onChange={(value) => replace(i, { ...a, value })}
-                />
-              </div>
-            )}
-          </div>
-        ))}
+                  </select>
+                </label>
+              )}
+              {"variable" in a && (
+                <label className="prototype-field">
+                  目标变量
+                  <select
+                    disabled={disabled}
+                    aria-label={label("目标变量")}
+                    value={a.variable}
+                    onChange={(ev) => {
+                      const variable = ev.target.value;
+                      replace(
+                        i,
+                        a.kind === "set"
+                          ? { ...a, variable, value: initial(variable) }
+                          : { ...a, variable },
+                      );
+                    }}
+                  >
+                    {system?.variables[a.variable]?.type !==
+                      variableType(a) && (
+                      <option value={a.variable} disabled>
+                        变量不可用
+                      </option>
+                    )}
+                    {vars
+                      .filter((v) => v.type === variableType(a))
+                      .map((v) => (
+                        <option key={v.id} value={v.id}>
+                          {catalog.variableName(v)}
+                        </option>
+                      ))}
+                  </select>
+                </label>
+              )}
+              {"value" in a && (
+                <div className="prototype-field">
+                  值
+                  <ValueField
+                    disabled={disabled}
+                    value={a.value}
+                    colorLabel={
+                      "variable" in a &&
+                      system?.variables[a.variable]?.type === "color"
+                        ? label("赋值")
+                        : undefined
+                    }
+                    onChange={(value) => replace(i, { ...a, value })}
+                  />
+                </div>
+              )}
+            </div>
+          ))}
       </div>
     );
   }
   return (
-    <>
-      <div className="prototype-settings">
-        <div className="prototype-row prototype-field">
-          触发方式
-          {number || !node.control || node.control.kind === "button" ? (
-            <>
-              <select
-                aria-label={label("触发方式")}
-                disabled={disabled}
-                className="prototype-trigger"
-                value={rule.trigger ?? "click"}
-                onChange={(ev) => {
-                  const trigger = ev.target.value as NonNullable<
-                    Interaction["trigger"]
-                  >;
-                  patch({
-                    trigger: trigger === "click" ? undefined : trigger,
-                    ...(trigger === "delay"
-                      ? { delayMs: rule.delayMs ?? 1000 }
-                      : { delayMs: undefined }),
-                  });
-                }}
-              >
-                <option value="click">点击时</option>
-                <option value="hover">悬停时</option>
-                <option value="delay">延迟后</option>
-              </select>
-              {rule.trigger === "delay" && (
-                <label className="prototype-duration property-field">
-                  <DraftNumberInput
-                    aria-label={label("延迟毫秒")}
-                    disabled={disabled}
-                    min={0}
-                    max={60000}
-                    step={1}
-                    value={rule.delayMs ?? 1000}
-                    onCommit={(delayMs) => patch({ delayMs })}
-                  />
-                  <small aria-hidden="true">ms</small>
-                </label>
-              )}
-            </>
-          ) : (
-            <span>值变化时</span>
-          )}
-        </div>
-        <label className="prototype-field">
-          变量条件
-          <select
-            disabled={disabled || (!vars.length && !rule.condition)}
-            aria-label={label("条件变量")}
-            value={rule.condition?.variable ?? ""}
-            onChange={(ev) => {
-              const id = ev.target.value;
-              if (!id && !rule.requiresOnline) clearCondition(ev.currentTarget);
-              else
-                patch({
-                  condition: id
-                    ? { variable: id, operator: "equals", value: initial(id) }
-                    : undefined,
-                });
-            }}
-          >
-            <option value="">
-              {!vars.length && !rule.condition ? "暂无变量" : "无"}
-            </option>
-            {rule.condition &&
-              !vars.some((v) => v.id === rule.condition?.variable) && (
-                <option value={rule.condition.variable} disabled>
-                  变量已删除
-                </option>
-              )}
-            {vars.map((v) => (
-              <option key={v.id} value={v.id}>
-                {v.name}
-              </option>
-            ))}
-          </select>
-        </label>
-        {rule.condition && (
-          <div className="prototype-row prototype-test">
-            <select
-              disabled={disabled}
-              aria-label={label("比较方式")}
-              value={rule.condition.operator}
-              onChange={(ev) =>
-                patch({
-                  condition: {
-                    ...rule.condition!,
-                    operator: ev.target.value as NonNullable<
-                      Interaction["condition"]
-                    >["operator"],
-                  },
-                })
-              }
-            >
-              <option value="equals">等于</option>
-              <option value="different">不等于</option>
-              {typeof rule.condition.value === "number" && (
-                <>
-                  <option value="greater">大于</option>
-                  <option value="less">小于</option>
-                </>
-              )}
-            </select>
-            <ValueField
-              disabled={disabled}
-              value={rule.condition.value}
-              colorLabel={
-                system?.variables[rule.condition.variable]?.type === "color"
-                  ? label("条件")
-                  : undefined
-              }
-              onChange={(value) =>
-                patch({ condition: { ...rule.condition!, value } })
-              }
-            />
-          </div>
-        )}
-        <label className="prototype-check">
-          <input
-            aria-label={label("需要联网")}
-            type="checkbox"
+    <section
+      ref={section}
+      data-extra-rule={number ? number - 2 : undefined}
+      className="prototype-rule"
+    >
+      <div className="section-title">
+        <button
+          type="button"
+          className="prototype-disclosure"
+          aria-expanded={!collapsed}
+          aria-label={heading}
+          title={collapsed ? summary : undefined}
+          onClick={() => {
+            setCollapsed(!collapsed);
+            setPendingRemoval(null);
+            setCreating(null);
+            setDeleting(null);
+          }}
+        >
+          <ChevronRight size={14} />
+          {heading}
+        </button>
+        {number ? (
+          <button
+            type="button"
+            className="icon-btn icon-btn-sm"
             disabled={disabled}
-            checked={!!rule.requiresOnline}
-            onChange={(ev) => {
-              if (!ev.target.checked && !rule.condition)
-                clearCondition(ev.currentTarget);
-              else
-                patch({ requiresOnline: ev.target.checked ? true : undefined });
-            }}
-          />
-          需要联网
-        </label>
-        {pendingRemoval?.rule === rule && !disabled && (
-          <div
-            className="prototype-confirm"
-            onKeyDown={(ev) => {
-              if (ev.key !== "Escape") return;
-              ev.preventDefault();
-              ev.stopPropagation();
-              closeConfirmation();
+            aria-label={"删除交互 " + number}
+            data-tip="删除此交互"
+            onClick={() => {
+              if (length > 1 || rule.otherwise?.length) setDeleting(rule);
+              else deleteRule();
             }}
           >
-            <span role="status">
-              取消条件将一并删除 {rule.otherwise?.length} 个备用动作。
-            </span>
-            <button type="button" autoFocus onClick={closeConfirmation}>
-              取消
-            </button>
-            <button
-              type="button"
-              className="danger"
-              onClick={() => {
-                closeConfirmation();
-                removeCondition();
-              }}
-            >
-              确认删除
-            </button>
-          </div>
+            <Trash2 size={14} />
+          </button>
+        ) : (
+          <button
+            type="button"
+            className="icon-btn icon-btn-sm"
+            disabled={disabled}
+            aria-label="管理原型变量"
+            data-tip="管理原型变量"
+            data-tip-desc="创建变量，用于条件判断或赋值"
+            onClick={() => {
+              if (!e.previewRef?.current) openVariables();
+            }}
+          >
+            <Variable size={14} />
+          </button>
         )}
       </div>
-      {sequence("actions")}
-      {(rule.condition || rule.requiresOnline) && sequence("otherwise")}
-    </>
+      {deleting === rule && !disabled && (
+        <div
+          className="prototype-confirm"
+          onKeyDown={(ev) => {
+            if (ev.key === "Escape") {
+              ev.preventDefault();
+              ev.stopPropagation();
+              setDeleting(null);
+              focusAfterEdit(section.current, ".section-title .icon-btn");
+            }
+          }}
+        >
+          <span role="status">
+            将删除「{heading}」中的 {length} 个动作，确认继续？
+          </span>
+          <button
+            type="button"
+            autoFocus
+            onClick={() => {
+              setDeleting(null);
+              focusAfterEdit(section.current, ".section-title .icon-btn");
+            }}
+          >
+            取消
+          </button>
+          <button type="button" className="danger" onClick={deleteRule}>
+            确认删除
+          </button>
+        </div>
+      )}
+      {collapsed ? (
+        <button
+          type="button"
+          className="prototype-summary"
+          title={summary}
+          onClick={() => setCollapsed(false)}
+        >
+          {summary}
+        </button>
+      ) : (
+        <>
+          <div className="prototype-settings">
+            <div className="prototype-row prototype-field">
+              触发方式
+              {number ||
+              !node.control ||
+              progress ||
+              node.control.kind === "button" ? (
+                <>
+                  <select
+                    aria-label={label("触发方式")}
+                    disabled={disabled}
+                    className="prototype-trigger"
+                    value={rule.trigger ?? "click"}
+                    onChange={(ev) => {
+                      const trigger = ev.target.value as NonNullable<
+                        Interaction["trigger"]
+                      >;
+                      patch({
+                        trigger: trigger === "click" ? undefined : trigger,
+                        delayMs:
+                          trigger === "delay"
+                            ? (rule.delayMs ?? 1000)
+                            : rule.delayMs,
+                      });
+                    }}
+                  >
+                    <option value="click" disabled={progress}>
+                      {invalidTrigger
+                        ? "选择触发方式"
+                        : triggerName(node, "click")}
+                    </option>
+                    <option value="hover">悬停时</option>
+                    <option value="delay">延迟后</option>
+                  </select>
+                  {rule.trigger === "delay" && (
+                    <label className="prototype-duration property-field">
+                      <DraftNumberInput
+                        feedback="inline"
+                        aria-label={label("延迟毫秒")}
+                        disabled={disabled}
+                        min={0}
+                        max={60000}
+                        step={1}
+                        value={rule.delayMs ?? 1000}
+                        onCommit={(delayMs) => patch({ delayMs })}
+                      />
+                      <small aria-hidden="true">ms</small>
+                    </label>
+                  )}
+                </>
+              ) : (
+                <span>值变化时</span>
+              )}
+            </div>
+            {invalidTrigger && (
+              <small>进度条为只读控件，可使用悬停或延迟触发。</small>
+            )}
+            <label className="prototype-field">
+              变量条件
+              <select
+                disabled={disabled || (!vars.length && !rule.condition)}
+                aria-label={label("条件变量")}
+                value={rule.condition?.variable ?? ""}
+                onChange={(ev) => {
+                  const id = ev.target.value;
+                  if (!id && !rule.requiresOnline)
+                    clearCondition(ev.currentTarget);
+                  else
+                    patch({
+                      condition: id
+                        ? {
+                            variable: id,
+                            operator: "equals",
+                            value: initial(id),
+                          }
+                        : undefined,
+                    });
+                }}
+              >
+                <option value="">
+                  {!vars.length && !rule.condition ? "暂无变量" : "无"}
+                </option>
+                {rule.condition &&
+                  !vars.some((v) => v.id === rule.condition?.variable) && (
+                    <option value={rule.condition.variable} disabled>
+                      变量已删除
+                    </option>
+                  )}
+                {vars.map((v) => (
+                  <option key={v.id} value={v.id}>
+                    {catalog.variableName(v)}
+                  </option>
+                ))}
+              </select>
+            </label>
+            {rule.condition && (
+              <div className="prototype-row prototype-test">
+                <select
+                  disabled={disabled}
+                  aria-label={label("比较方式")}
+                  value={rule.condition.operator}
+                  onChange={(ev) =>
+                    patch({
+                      condition: {
+                        ...rule.condition!,
+                        operator: ev.target.value as NonNullable<
+                          Interaction["condition"]
+                        >["operator"],
+                      },
+                    })
+                  }
+                >
+                  <option value="equals">等于</option>
+                  <option value="different">不等于</option>
+                  {typeof rule.condition.value === "number" && (
+                    <>
+                      <option value="greater">大于</option>
+                      <option value="less">小于</option>
+                    </>
+                  )}
+                </select>
+                <ValueField
+                  disabled={disabled}
+                  value={rule.condition.value}
+                  colorLabel={
+                    system?.variables[rule.condition.variable]?.type === "color"
+                      ? label("条件")
+                      : undefined
+                  }
+                  onChange={(value) =>
+                    patch({ condition: { ...rule.condition!, value } })
+                  }
+                />
+              </div>
+            )}
+            <label className="prototype-check">
+              <input
+                aria-label={label("需要联网")}
+                type="checkbox"
+                disabled={disabled}
+                checked={!!rule.requiresOnline}
+                onChange={(ev) => {
+                  if (!ev.target.checked && !rule.condition)
+                    clearCondition(ev.currentTarget);
+                  else
+                    patch({
+                      requiresOnline: ev.target.checked ? true : undefined,
+                    });
+                }}
+              />
+              需要联网
+            </label>
+            {rule.condition && rule.requiresOnline && (
+              <small>需联网且满足变量条件，否则执行备用动作。</small>
+            )}
+            {pendingRemoval?.rule === rule && !disabled && (
+              <div
+                className="prototype-confirm"
+                onKeyDown={(ev) => {
+                  if (ev.key !== "Escape") return;
+                  ev.preventDefault();
+                  ev.stopPropagation();
+                  closeConfirmation();
+                }}
+              >
+                <span role="status">
+                  取消条件将一并删除 {rule.otherwise?.length} 个备用动作。
+                </span>
+                <button type="button" autoFocus onClick={closeConfirmation}>
+                  取消
+                </button>
+                <button
+                  type="button"
+                  className="danger"
+                  onClick={() => {
+                    closeConfirmation();
+                    removeCondition();
+                  }}
+                >
+                  确认删除
+                </button>
+              </div>
+            )}
+          </div>
+          {sequence("actions")}
+          {(rule.condition ||
+            rule.requiresOnline ||
+            !!rule.otherwise?.length) &&
+            sequence("otherwise")}
+        </>
+      )}
+    </section>
   );
 }

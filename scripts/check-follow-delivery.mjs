@@ -131,6 +131,12 @@ const proto = async (doc, target = "Next") => {
   await pick(target);
   await b("原型").click();
 };
+const composeAction = async (kind, target) => {
+  await f("新动作类型").selectOption(kind);
+  if (kind === "openLink") await f("新动作链接").fill(target);
+  else if (target !== undefined) await f("新动作目标").selectOption(target);
+  await b("确认添加").click();
+};
 const menu = () => f("文件菜单").last().click();
 const download = async (l) => {
   let [d] = await Promise.all([p.waitForEvent("download"), l.click()]);
@@ -178,18 +184,28 @@ tests["06.02-R02"] = async () => {
     await fill("延迟毫秒", String(x));
     const v = await f("延迟毫秒").inputValue();
     note(x, v);
-    assert.equal(+v, x < 0 || x > 60000 ? 1000 : x);
+    assert.equal(+v, x);
+    if (x < 0 || x > 60000) {
+      assert.equal(await f("延迟毫秒").getAttribute("aria-invalid"), "true");
+      await f("延迟毫秒").press("Escape");
+      assert.equal(await f("延迟毫秒").inputValue(), "1000");
+    }
   }
-  for (let i = 0; i < 16; i++) await b("添加交互").click();
+  const newRule = async () => {
+    await b("添加交互").click();
+    await f("新交互触发方式").selectOption("hover");
+    await composeAction("navigate", "Detail");
+  };
+  for (let i = 0; i < 16; i++) await newRule();
   const count = () => p.getByRole("button", { name: /^删除交互 \d+$/ }).count();
   note(await count());
   assert.equal(await count(), 16);
   assert.ok(await b("添加交互").isDisabled());
   await b("删除交互 2").click();
   assert.equal(await count(), 15);
-  await b("添加交互").click();
+  await newRule();
   assert.equal(await count(), 16);
-  return "悬停、点击、延迟可切换。默认 1000 ms，−1 与 60001 均回退 1000，两个端点均接受。16 条附加交互后禁加，删第 2 条可再加。";
+  return "悬停、点击、延迟可切换。默认 1000 ms，−1 与 60001 均提示错误，Esc 回退 1000，两个端点均接受。16 条附加交互后禁加，删第 2 条可再加。";
 };
 tests["06.02-R03"] = async () => {
   const doc = fixture(
@@ -212,10 +228,10 @@ tests["06.02-R03"] = async () => {
       assert.deepEqual(v, seq);
     };
   await add.click();
-  await k.selectOption("set");
+  await composeAction("set", "ready");
   await f("值").selectOption("true");
   await add.click();
-  await f("动作目标").selectOption("Detail");
+  await composeAction("navigate", "Detail");
   await check("set", "navigate");
   assert.ok(await up.first().isDisabled());
   assert.ok(await down.last().isDisabled());
@@ -228,6 +244,7 @@ tests["06.02-R03"] = async () => {
   await pick("Limit");
   assert.equal(await k.count(), 63);
   await add.click();
+  await composeAction("navigate", "Detail");
   assert.equal(await k.count(), 64);
   assert.ok(await add.isDisabled());
   note("disabled", await k.count());
@@ -243,7 +260,7 @@ tests["06.02-R04"] = async () => {
   await b("关闭变量与样式").click();
   await pick("Flip");
   await b("添加动作").click();
-  await f("动作类型").selectOption("toggle");
+  await composeAction("toggle", { index: 1 });
   await pick("Next");
   const values = await f("条件变量")
     .locator("option")
@@ -252,7 +269,7 @@ tests["06.02-R04"] = async () => {
   const [, bool, num] = values;
   await f("条件变量").selectOption(bool[1]);
   await b("添加否则动作").click();
-  await f("动作目标").last().selectOption("Sheet");
+  await composeAction("navigate", "Sheet");
   for (const [v, op, val, flip, want] of [
     [bool, "equals", true, false, "Detail"],
     [bool, "equals", true, true, "Sheet"],
@@ -316,10 +333,10 @@ tests["06.02-R06"] = async () => {
   await proto(fixture(btn("Next", 20, [go("Detail")]), btn("Link", 80)));
   await f("需要联网").check();
   await b("添加否则动作").click();
-  await f("动作目标").last().selectOption("Sheet");
+  await composeAction("navigate", "Sheet");
   await pick("Link");
   await b("添加动作").click();
-  await f("动作类型").selectOption("openLink");
+  await composeAction("openLink", url.origin + "/qa-link");
   const target = url.origin + "/qa-link";
   for (const v of [
     "https://example.org/",

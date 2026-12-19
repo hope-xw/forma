@@ -1,5 +1,5 @@
 import { useEffect, useId, useRef, useState } from "react";
-import { MessagesSquare, Minimize2, Plus, Trash2 } from "lucide-react";
+import { MessagesSquare, Minimize2, Plus, Trash2 } from "../icons";
 import type { PersistedAgentSession } from "../../agent/harness/types";
 
 export interface SessionSwitcherProps {

@@ -1,5 +1,7 @@
 # 设计平台架构与实现约定
 
+**2026-12-19 · 编辑器与导出控件**　编辑器图标由 [icons.tsx](../src/editor/icons.tsx) 统一绘制，独立于画布素材。文档保留原值与稳定 ID。[runtimeControl](../src/compiler/runtime.ts) 比对控件与源变体，只给运行时数据添加 `initialOverride` 和 `optionsOverride`，由 [FormaRuntime](../src/runtime/FormaRuntime.tsx) 还原初始状态。原型计时器按时长合并，[prototype-machine](../src/runtime/prototype-machine.ts) 限定到期规则，预览和 React 工程共用。[验收](evidence/2026-12-19/interface-delivery/README.md)
+
 **2026-12-15 · 依赖检查与会话隔离。** `npm run lint:arch` 检查源码分层，`node scripts/report-dependencies.mjs` 输出直接依赖与静态循环。应用会话只读取[历史记录标识](../src/agent/episode-identity.ts)，会话存储使用[独立 IndexedDB 操作](../src/infrastructure/indexed-db.ts)。服务与浏览器共用[图片头检查](../src/domain/image-bytes.ts)。服务端 HTML 清洗接收当前调用的模板，保留浏览器入口。[依赖契约与复跑](initiatives/2026-12-15-code-health/ENGINEERING.md) · [已知互引与后续](initiatives/2026-12-15-code-health/TASKS.md)
 
 **2026-12-12 · 0.29.0 同时起稿与视觉复核**　[页面调度器](../src/agent/harness/parallel-pages.ts)允许空白稿的 2 至 4 页在建立计划后各自请求模型。超出上限仍由已完成的实际画板提供参考。分支仅生成隔离草稿，分派、收稿、文档版本校验和原型连接共用主任务执行器。[本机结构化增量](../server/structured-codex.ts)只向上层交付隔离会话的文本快照与用量。画布的临时层及视角跟随不修改设计文档。[具体协议](AGENT-PROTOCOL.md)

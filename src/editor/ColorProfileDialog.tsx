@@ -1,5 +1,5 @@
 import { createContext, useState } from "react";
-import { X } from "lucide-react";
+import { X } from "./icons";
 import {
   changeProfile,
   profileLabel,

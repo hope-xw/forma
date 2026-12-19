@@ -35,6 +35,7 @@ docs/initiatives/<YYYY-MM-DD>-<slug>/
 
 | 课题目录 | 状态 | 启动日期 | 核心目标 | 关联长期规格 |
 | --- | --- | --- | --- | --- |
+| [2026-12-19-interface-review](2026-12-19-interface-review/PRD.md) | 已实施并验收 | 2026-12-19 | 防误改、原型与控件编辑、全局线面图标 | [进度](2026-12-19-interface-review/TASKS.md) |
 | [2026-12-19-inspector](2026-12-19-inspector/PRD.md) | 已实施并验收（v0.31.0） | 2026-12-19 | 设计与原型属性栏逐类检查、窄栏和键盘编辑 | [控件规范](../specs/INSPECTOR-CONTROLS.md) |
 | [2026-12-15-forma-product](2026-12-15-forma-product/PRD.md) | P0、改版对照首版已验，独立试用待补 | 2026-12-15 | [改版对照](2026-12-15-forma-product/index.html) · [124 模块与 609 条](../evidence/2026-12-15/product-review/ledger/index.html) · [品牌](../../brand/forma/index.html) | [排期与验收](2026-12-15-forma-product/TASKS.md) · [技术边界](2026-12-15-forma-product/ENGINEERING.md) |
 | [2026-12-15-code-health](2026-12-15-code-health/PRD.md) | 首轮清理已复验，随 0.30.0 集成 | 2026-12-15 | [依赖、基础接口与工程检查](../evidence/2026-12-15/code-health/REPORT.md) | [架构](../ARCHITECTURE.md) · [任务与结果](2026-12-15-code-health/TASKS.md) |

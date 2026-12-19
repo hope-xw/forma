@@ -1,8 +1,9 @@
 import { DraftNumberInput } from "./GridTracks";
 import { isEditActionEnabled } from "./actions";
 import { radialVector } from "../domain/shape-tools";
-import { useState } from "react";
-import { PenTool, Shapes } from "lucide-react";
+import { useMemo, useState } from "react";
+import { readContours } from "../domain/vector-path";
+import { PenTool, Shapes } from "./icons";
 import { ColorField } from "./ColorField";
 import type { DesignNode } from "../domain/document";
 import type { EditorController } from "./useEditor";
@@ -18,6 +19,15 @@ export function VectorInspector({
     vector = node.vector!;
   const i = Math.min(index, vector.paths.length - 1),
     path = vector.paths[i];
+  const straightLine = useMemo(() => {
+    if (path.d.length > 128) return false;
+    const contours = readContours(path.d);
+    return (
+      contours.length === 1 &&
+      contours[0].anchors.length === 2 &&
+      contours[0].anchors.every((a) => !a.incoming && !a.outgoing)
+    );
+  }, [path.d]);
   const previewBlocked = Boolean(
     e.previewRef?.current && e.doc !== e.committed,
   );
@@ -102,6 +112,7 @@ export function VectorInspector({
                 {label}
                 <DraftNumberInput
                   aria-label={label}
+                  feedback="inline"
                   key={node.id + ":" + key + ":" + value}
                   disabled={disabled}
                   min={isRatio ? 1 : 3}
@@ -140,7 +151,15 @@ export function VectorInspector({
             ))}
           </select>
         )}
-        <label className="vector-fill-toggle">
+        <label
+          className="vector-fill-toggle"
+          data-tip={straightLine ? "填充路径" : undefined}
+          data-tip-desc={
+            straightLine
+              ? "直线没有填充面积，弯曲路径或增加锚点后可见"
+              : undefined
+          }
+        >
           <input
             type="checkbox"
             checked={path.fill}
@@ -186,6 +205,13 @@ export function VectorInspector({
             onCommit={(strokeWidth) => change({ strokeWidth })}
           />
         </label>
+        {!path.strokeWidth && (!path.fill || straightLine) && (
+          <small className="vector-visibility-note" role="status">
+            {straightLine
+              ? "直线没有填充面积，请增大描边宽度。"
+              : "路径暂不可见，请添加填充或描边。"}
+          </small>
+        )}
         {!!path.strokeWidth && (
           <ColorField
             disabled={disabled}
@@ -224,8 +250,9 @@ export function VectorInspector({
                       onClick={() => change({ [key]: value })}
                     >
                       <svg
-                        width="18"
-                        height="18"
+                        data-ui-icon={`${key}-${value}`}
+                        width="16"
+                        height="16"
                         viewBox="0 0 18 18"
                         aria-hidden="true"
                       >
@@ -235,7 +262,7 @@ export function VectorInspector({
                               d="M3 9H12"
                               fill="none"
                               stroke="currentColor"
-                              strokeWidth="5"
+                              strokeWidth="3.6"
                               strokeLinecap={
                                 value as "butt" | "round" | "square"
                               }
@@ -243,7 +270,7 @@ export function VectorInspector({
                             <path
                               d="M12 2v14"
                               stroke="currentColor"
-                              strokeWidth=".7"
+                              strokeWidth="1"
                               opacity=".45"
                             />
                           </>
@@ -252,7 +279,7 @@ export function VectorInspector({
                             d="M3 14l6-10 6 10"
                             fill="none"
                             stroke="currentColor"
-                            strokeWidth="3"
+                            strokeWidth="3.6"
                             strokeLinejoin={
                               value as "bevel" | "round" | "miter"
                             }

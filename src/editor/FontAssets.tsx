@@ -9,7 +9,7 @@ import {
   PopoverDocumentSessionContext,
   PopoverSurfaceContext,
 } from "./useAnchoredPopover";
-import { Upload } from "lucide-react";
+import { Upload } from "./icons";
 import type { EditorController } from "./useEditor";
 import {
   readFont,
@@ -51,7 +51,7 @@ function Axis({
         max={axis.max}
         step="any"
         value={val}
-        aria-valuetext={draft === null && mixed ? "Mixed" : String(val)}
+        aria-valuetext={draft === null && mixed ? "多值" : String(val)}
         onChange={(ev) => setDraft(ev.currentTarget.valueAsNumber)}
         onPointerUp={(ev) => finish(ev.currentTarget.valueAsNumber)}
         onKeyUp={(ev) => {
@@ -69,7 +69,7 @@ function Axis({
         min={axis.min}
         max={axis.max}
         step="any"
-        placeholder={mixed ? "Mixed" : undefined}
+        placeholder={mixed ? "多值" : undefined}
         defaultValue={mixed ? "" : value}
         onBlur={(ev) => {
           const field = ev.currentTarget;
@@ -168,10 +168,14 @@ export function FontAssets({
           }
         >
           <option value="mixed" hidden>
-            Mixed
+            多值
           </option>
           <option value="">系统字体</option>
-          {family && !asset && <option value={family}>{family}</option>}
+          {family && !asset && (
+            <option value={family} title={family}>
+              自定义字体
+            </option>
+          )}
           {Object.entries(e.doc.fonts ?? {}).map(([id, f]) => (
             <option key={id} value={id}>
               {f.name}
@@ -402,7 +406,7 @@ export function FontAssets({
                   }}
                 >
                   <option value="mixed" hidden>
-                    Mixed
+                    多值
                   </option>
                   <option value="default">字体默认</option>
                   <option value="1">启用</option>

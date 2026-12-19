@@ -26,7 +26,7 @@ import {
   ChevronRight,
   Library,
   PackagePlus,
-} from "lucide-react";
+} from "./icons";
 import {
   BUILTIN_LIBRARIES,
   BUILTIN_LIBRARY_IDS,

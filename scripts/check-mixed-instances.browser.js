@@ -16,8 +16,8 @@ async (page) => {
   await axis("Appearance").selectOption("Dark");
   await rows.first().click({ modifiers: ["Meta"] });
   if (
-    (await axis("Value").locator("option:checked").innerText()) !== "Mixed" ||
-    (await axis("Appearance").locator("option:checked").innerText()) !== "Mixed"
+    (await axis("Value").locator("option:checked").innerText()) !== "多值" ||
+    (await axis("Appearance").locator("option:checked").innerText()) !== "多值"
   )
     throw Error("Different component axes were collapsed");
   await axis("State").selectOption("Disabled");

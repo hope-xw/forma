@@ -491,6 +491,18 @@ export const releaseUpdates: ReleaseUpdate[] = [
       "工作台、编辑器、浏览器标签页和 Mac 应用图标统一使用新的蓝色几何标志。",
     highlights: ["标志会随深浅色界面切换，窗口变窄时会自动缩成小图标。"],
   },
+  {
+    version: "0.32.0",
+    date: "2026-12-19",
+    title: "更稳的属性编辑与更清晰的图标",
+    summary:
+      "收起四边保留各自数值，拖动后一次撤销。编辑器统一图标，八类控件可以直接设置初始状态。",
+    highlights: [
+      "切换图层会退出旧路径编辑，重置调色保留角度。删除前检查跨页变量引用。",
+      "原型动作确认后才写入，多个延迟按各自的时间执行。",
+      "区分旋转读数与操作、组件与实例、变量与样式。补齐明暗主题和窄栏下的反馈。",
+    ],
+  },
 ];
 
 export function publishedReleaseNotes(updates: readonly ReleaseUpdate[]) {

@@ -88,12 +88,15 @@ async (page) => {
     await page.getByLabel("条件变量").selectOption("ready");
     await page.getByLabel("值", { exact: true }).selectOption("true");
     await page.getByRole("button", { name: "添加动作", exact: true }).click();
-    await page.getByLabel("动作目标").selectOption("Detail");
+    await page.getByLabel("新动作类型").selectOption("navigate");
+    await page.getByLabel("新动作目标").selectOption("Detail");
+    await page.getByRole("button", { name: "确认添加" }).click();
     await page
       .getByRole("button", { name: "添加否则动作", exact: true })
       .click();
-    await page.getByLabel("动作类型").nth(1).selectOption("overlay");
-    await page.getByLabel("动作目标").nth(1).selectOption("Sheet");
+    await page.getByLabel("新动作类型").selectOption("overlay");
+    await page.getByLabel("新动作目标").selectOption("Sheet");
+    await page.getByRole("button", { name: "确认添加" }).click();
     await page.getByRole("button", { name: "预览", exact: true }).click();
   }
   await action("Continue").focus();

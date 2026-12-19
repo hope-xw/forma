@@ -140,6 +140,20 @@ export const styleGroups = {
 export type StyleKind = keyof typeof styleGroups;
 
 export const propertyLabels: Record<string, string> = {
+  "insets.top": "上内边距",
+  "insets.right": "右内边距",
+  "insets.bottom": "下内边距",
+  "insets.left": "左内边距",
+  "corners.tl": "左上圆角",
+  "corners.tr": "右上圆角",
+  "corners.br": "右下圆角",
+  "corners.bl": "左下圆角",
+  "strokeSides.top": "上描边宽度",
+  "strokeSides.right": "右描边宽度",
+  "strokeSides.bottom": "下描边宽度",
+  "strokeSides.left": "左描边宽度",
+  fillBlendMode: "填充混合模式",
+  strokeBlendMode: "描边混合模式",
   layoutBreakpoints: "容器断点",
   gridRowTracks: "逐行高度",
   gridTracks: "自定义列宽",

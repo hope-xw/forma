@@ -24,7 +24,7 @@ import {
   Trash2,
   Upload,
   X,
-} from "lucide-react";
+} from "./icons";
 import { projectScopeId, type ProjectSpace } from "../agent/project-memory";
 import { BUILTIN_LIBRARIES } from "../design-system/catalog";
 import {
@@ -743,7 +743,7 @@ export function WorkspaceHome({
                       }
                     }}
                   >
-                    {title} <span>↗</span>
+                    {title} <ArrowUpRight size={14} />
                   </a>
                 ))}
               </div>
@@ -780,7 +780,8 @@ export function WorkspaceHome({
                   disabled={busy}
                   onClick={() => start("blank")}
                 >
-                  + 新建设计
+                  <Plus size={16} />
+                  新建设计
                 </button>
                 <button
                   className="wh-secondary"

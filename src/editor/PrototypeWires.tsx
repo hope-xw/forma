@@ -1,5 +1,5 @@
 import { useState, useRef, useEffect, useId, type PointerEvent } from "react";
-import { Play, Plus } from "lucide-react";
+import { Play, Plus } from "./icons";
 import type { EditorController } from "./useEditor";
 import type { Point, Rect, Viewport } from "../domain/geometry";
 import { screenToWorld, contains } from "../domain/geometry";

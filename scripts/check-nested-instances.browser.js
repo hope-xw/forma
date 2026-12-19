@@ -120,7 +120,7 @@ async (page) => {
     .getByRole("button", { name: "选择图层 AlternateMark", exact: true })
     .click();
   await page.getByText("文本内容", { exact: true }).click();
-  const input = page.locator(".advanced-properties textarea");
+  const input = page.getByLabel("文本内容", { exact: true });
   await input.fill("新版标识");
   await input.blur();
   await assert("新版标识");

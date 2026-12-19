@@ -1,5 +1,5 @@
 import { lazy, Suspense, useEffect, useState } from "react";
-import { Cable, Plus, X } from "lucide-react";
+import { Cable, Plus, X } from "./icons";
 import { loadFonts } from "../infrastructure/font-import";
 import { readNativeDocument } from "../infrastructure/native-document";
 import {

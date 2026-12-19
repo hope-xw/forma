@@ -1,0 +1,67 @@
+{
+  "group": "assets",
+  "cases": [
+    {
+      "action": "资源 / 分类、外观与搜索",
+      "observed": "输入与操作，深色，按钮 2 条",
+      "status": "通过"
+    },
+    {
+      "action": "资源 / 列表与网格两种视图",
+      "observed": "列表 → 网格",
+      "status": "通过"
+    },
+    {
+      "action": "资源 / 预览参数后插入组件",
+      "observed": {
+        "changes": [
+          [
+            "预览 Appearance",
+            "Dark"
+          ],
+          [
+            "预览 Style",
+            "Secondary"
+          ],
+          [
+            "预览 Size",
+            "Small"
+          ],
+          [
+            "预览 State",
+            "Pressed"
+          ]
+        ],
+        "before": 5,
+        "after": 6
+      },
+      "status": "通过"
+    },
+    {
+      "action": "资源 / 页面与规范",
+      "observed": [
+        "全部体系",
+        "iOS · Mobile",
+        "Android · M3",
+        "AntD 5 · 中后台",
+        "shadcn · 现代 Web",
+        "iOS · Mobile",
+        "Android · M3",
+        "AntD 5 · 中后台",
+        "shadcn · 现代 Web"
+      ],
+      "status": "通过"
+    },
+    {
+      "action": "资源 / 导入组件库",
+      "observed": "已唤起文件选择，未导入",
+      "status": "通过"
+    },
+    {
+      "action": "资源 / 组件库管理",
+      "observed": "本地说明书、三页签及 Forma-Mobile.forma-library.json · 1980430 B",
+      "status": "通过"
+    }
+  ],
+  "errors": []
+}

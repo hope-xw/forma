@@ -1,0 +1,23 @@
+{
+  "name": "desktop",
+  "browser": "159.0.8154.110",
+  "observations": [
+    {
+      "key": "Monitor",
+      "kind": "按钮",
+      "action": "新建桌面端设计",
+      "observed": [
+        "1440",
+        "900"
+      ]
+    },
+    {
+      "key": "ChevronLeft",
+      "kind": "按钮",
+      "action": "两画板预览回到上一画面",
+      "observed": "1 / 2"
+    }
+  ],
+  "blocked": 0,
+  "errors": []
+}

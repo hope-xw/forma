@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import {
   ChevronDown,
   ChevronRight,
@@ -9,7 +9,7 @@ import {
   Minus,
   Plus,
   Rows3,
-} from "lucide-react";
+} from "./icons";
 import type { DesignNode, LayoutGuide } from "../domain/node";
 import "./figma-panels.css";
 import "./inspector-details.css";
@@ -213,6 +213,18 @@ export function LayoutGuidesInspector({
   const guides = node.style.layoutGuides ?? [];
   const [expandedId, setExpandedId] = useState<string | null>(null);
 
+  const newGuideId = useRef<string | null>(null);
+  const expandedCard = useRef<HTMLDivElement>(null);
+  useLayoutEffect(() => {
+    if (!expandedId || newGuideId.current !== expandedId) return;
+    newGuideId.current = null;
+    const card = expandedCard.current;
+    const count = card?.querySelector<HTMLInputElement>(".fp-guide-grid input");
+    count?.focus({ preventScroll: true });
+    count?.select();
+    card?.scrollIntoView?.({ block: "nearest" });
+  }, [expandedId]);
+
   const canAdd = !locked && guides.length < MAX_GUIDES;
 
   const updateGuide = (id: string, patch: Partial<LayoutGuide>) => {
@@ -224,6 +236,7 @@ export function LayoutGuidesInspector({
     if (!canAdd) return;
     const next = createDefaultGuide();
     onChange([...guides, next]);
+    newGuideId.current = next.id;
     setExpandedId(next.id);
   };
 
@@ -279,6 +292,7 @@ export function LayoutGuidesInspector({
             return (
               <div
                 key={guide.id}
+                ref={expanded ? expandedCard : undefined}
                 className={`fp-guide-card ${!guide.visible ? "is-hidden" : ""} ${expanded ? "is-expanded" : ""}`}
               >
                 <div className="fp-guide-row">
@@ -318,19 +332,8 @@ export function LayoutGuidesInspector({
                     value={guide.kind}
                     onChange={(ev) => {
                       const nextKind = ev.target.value as LayoutGuide["kind"];
-                      updateGuide(guide.id, {
-                        kind: nextKind,
-                        size:
-                          nextKind === "grid"
-                            ? Math.max(1, Math.min(2000, guide.size || 8))
-                            : Math.max(
-                                1,
-                                Math.min(
-                                  2000,
-                                  guide.size < 12 ? 48 : guide.size,
-                                ),
-                              ),
-                      });
+                      // A 1–11 px cell remains valid on either axis.
+                      updateGuide(guide.id, { kind: nextKind });
                     }}
                   >
                     <option value="columns">{KIND_LABELS.columns}</option>

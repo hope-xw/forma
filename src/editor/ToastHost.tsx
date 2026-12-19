@@ -6,13 +6,7 @@ import {
   type RefObject,
 } from "react";
 import { createPortal } from "react-dom";
-import {
-  AlertCircle,
-  AlertTriangle,
-  CheckCircle2,
-  Info,
-  X,
-} from "lucide-react";
+import { AlertCircle, AlertTriangle, CheckCircle2, Info, X } from "./icons";
 
 export type StatusSeverity = "info" | "success" | "warning";
 type ToastSeverity = "error" | StatusSeverity;

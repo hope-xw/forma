@@ -1,0 +1,22 @@
+import type { blendModes } from "../domain/node";
+export const BLEND_MODE_LABELS: Record<(typeof blendModes)[number], string> = {
+  "pass-through": "穿透",
+  normal: "正常",
+  multiply: "正片叠底",
+  screen: "滤色",
+  overlay: "叠加",
+  darken: "变暗",
+  lighten: "变亮",
+  "color-dodge": "颜色减淡",
+  "color-burn": "颜色加深",
+  "hard-light": "强光",
+  "soft-light": "柔光",
+  difference: "差值",
+  exclusion: "排除",
+  hue: "色相",
+  saturation: "饱和度",
+  color: "颜色",
+  luminosity: "明度",
+  "plus-darker": "加深叠加",
+  "plus-lighter": "加亮叠加",
+};

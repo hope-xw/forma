@@ -1,0 +1,226 @@
+{
+  "Archive": {
+    "click": [],
+    "visible": [
+      [
+        "library",
+        "dialog"
+      ]
+    ]
+  },
+  "ChevronLeft": {
+    "click": [
+      [
+        "desktop",
+        "dialog"
+      ]
+    ],
+    "visible": [
+      [
+        "desktop",
+        "dialog"
+      ]
+    ]
+  },
+  "FileInput": {
+    "click": [],
+    "visible": [
+      [
+        "library",
+        "dialog"
+      ]
+    ]
+  },
+  "Files": {
+    "click": [
+      [
+        "home",
+        "home"
+      ]
+    ],
+    "visible": [
+      [
+        "blank",
+        "home"
+      ],
+      [
+        "desktop",
+        "home"
+      ],
+      [
+        "home",
+        "home"
+      ]
+    ]
+  },
+  "Folder": {
+    "click": [
+      [
+        "home",
+        "home"
+      ]
+    ],
+    "visible": [
+      [
+        "home",
+        "home"
+      ]
+    ]
+  },
+  "Maximize2": {
+    "click": [],
+    "visible": [
+      [
+        "scale",
+        "inspector"
+      ]
+    ]
+  },
+  "Minimize2": {
+    "click": [
+      [
+        "session",
+        "workspace"
+      ]
+    ],
+    "visible": [
+      [
+        "session",
+        "workspace"
+      ]
+    ]
+  },
+  "Monitor": {
+    "click": [
+      [
+        "blank",
+        "workspace"
+      ],
+      [
+        "desktop",
+        "home"
+      ],
+      [
+        "presets",
+        "inspector"
+      ]
+    ],
+    "visible": [
+      [
+        "blank",
+        "home"
+      ],
+      [
+        "blank",
+        "workspace"
+      ],
+      [
+        "desktop",
+        "home"
+      ],
+      [
+        "home",
+        "home"
+      ],
+      [
+        "presets",
+        "inspector"
+      ]
+    ]
+  },
+  "Presentation": {
+    "click": [
+      [
+        "presets",
+        "inspector"
+      ]
+    ],
+    "visible": [
+      [
+        "presets",
+        "inspector"
+      ]
+    ]
+  },
+  "SquareDashed": {
+    "click": [
+      [
+        "blank",
+        "home"
+      ]
+    ],
+    "visible": [
+      [
+        "blank",
+        "home"
+      ],
+      [
+        "desktop",
+        "home"
+      ],
+      [
+        "home",
+        "home"
+      ]
+    ]
+  },
+  "Tablet": {
+    "click": [
+      [
+        "presets",
+        "inspector"
+      ]
+    ],
+    "visible": [
+      [
+        "presets",
+        "inspector"
+      ]
+    ]
+  },
+  "Watch": {
+    "click": [
+      [
+        "presets",
+        "inspector"
+      ]
+    ],
+    "visible": [
+      [
+        "presets",
+        "inspector"
+      ]
+    ]
+  },
+  "Share2": {
+    "click": [
+      [
+        "presets",
+        "inspector"
+      ]
+    ],
+    "visible": [
+      [
+        "presets",
+        "inspector"
+      ]
+    ]
+  },
+  "AppWindow": {
+    "click": [],
+    "visible": [
+      [
+        "blank",
+        "home"
+      ],
+      [
+        "desktop",
+        "home"
+      ],
+      [
+        "home",
+        "home"
+      ]
+    ]
+  }
+}

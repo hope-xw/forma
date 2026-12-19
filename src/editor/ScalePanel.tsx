@@ -1,5 +1,5 @@
 import { type KeyboardEvent, useEffect, useMemo, useState } from "react";
-import { Maximize2, X } from "lucide-react";
+import { Maximize2, X } from "./icons";
 import type { DesignDocument } from "../domain/document";
 import type { Operation } from "../domain/commands";
 import { layoutBounds, union } from "../domain/geometry";
@@ -111,9 +111,11 @@ export function ScalePanel({
         parsed === Number(dimension(base, factor))));
   const draftError =
     draft.error ??
-    (!validDrafts && draft.field !== "factor"
-      ? `目标${draft.field === "width" ? "宽度" : "高度"}须在 ${minDimension(base)}–${maxDimension(base)} px 范围内，最多两位小数`
-      : undefined);
+    (validDrafts
+      ? undefined
+      : draft.field === "factor"
+        ? `倍率须在 ${MIN_FACTOR}–${MAX_FACTOR} 倍之间`
+        : `目标${draft.field === "width" ? "宽度" : "高度"}须在 ${minDimension(base)}–${maxDimension(base)} px 范围内，最多两位小数`);
   const factorDraft =
     draft.field === "factor"
       ? draft.raw
@@ -230,6 +232,7 @@ export function ScalePanel({
                   min={MIN_FACTOR}
                   max={MAX_FACTOR}
                   aria-label="缩放倍率"
+                  aria-invalid={draft.field === "factor" && !validDrafts}
                   disabled={lockedOnly || previewBlocked}
                   value={factorDraft}
                   onChange={(ev) =>

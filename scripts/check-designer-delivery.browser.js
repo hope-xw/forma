@@ -116,12 +116,12 @@ async (
       await rule.fill(String(value));
       await rule.press("Enter");
     }
-    await button("创建grid样式").click();
+    await button("创建网格样式").click();
     await page.getByLabel("新样式名称").fill("Layout/Feedback");
     await button("创建").click();
     assert(
       (await page
-        .getByLabel("grid样式", { exact: true })
+        .getByLabel("网格样式", { exact: true })
         .locator("option:checked")
         .innerText()) === "Layout/Feedback",
       "grid style not applied",

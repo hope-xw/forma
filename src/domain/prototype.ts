@@ -189,7 +189,10 @@ export function linkedPrototypeScene(doc: DesignDocument): DesignDocument {
 }
 
 /** Keep incomplete links editable and surface them before preview or handoff. */
-export function prototypeIssues(doc: DesignDocument): string[] {
+export function prototypeIssues(
+  doc: DesignDocument,
+  selectedId?: string,
+): string[] {
   const nodes = new Map(doc.nodes.map((n) => [n.id, n]));
   const foreignBoards = new Map<
     string,
@@ -205,6 +208,7 @@ export function prototypeIssues(doc: DesignDocument): string[] {
   }
   const issues: string[] = [];
   for (const n of doc.nodes) {
+    if (selectedId && n.id !== selectedId) continue;
     const rules = nodeInteractions(n);
     if (!rules.length) continue;
     const issue = (message: string) => issues.push(n.name + " · " + message);

@@ -93,7 +93,9 @@ async (page) => {
     await button("选择图层 Go").click();
     await button("原型").click();
     await button("添加动作").click();
-    await page.getByLabel("动作目标").selectOption("Detail");
+    await page.getByLabel("新动作类型").selectOption("navigate");
+    await page.getByLabel("新动作目标").selectOption("Detail");
+    await button("确认添加").click();
     await button("定位目标画板").click();
     await page
       .locator(".editor-canvas [data-node-id=Detail].selected")

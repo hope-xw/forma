@@ -5,14 +5,13 @@ import {
   type KeyboardEvent as ReactKeyboardEvent,
 } from "react";
 import {
-  Check,
   Code2,
   FolderOpen,
   FolderSearch,
   PackageCheck,
   Upload,
   X,
-} from "lucide-react";
+} from "./icons";
 import type { ComponentLibrary } from "../domain/library-schema";
 import { useModalDialog } from "./useModalDialog";
 import "./agent-wave-b.css";
@@ -643,7 +642,6 @@ function CodeConnectModalInner({
                 onClick={() => onInstallLibrary(result.library)}
               >
                 <PackageCheck size={13} aria-hidden="true" />
-                <Check size={12} aria-hidden="true" />
                 一键安装 / 同步到当前文件组件库
               </button>
             )}

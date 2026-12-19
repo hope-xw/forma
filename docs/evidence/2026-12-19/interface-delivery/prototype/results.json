@@ -1,0 +1,183 @@
+{
+  "engine": "159.0.8154.110",
+  "observations": [
+    {
+      "group": "references",
+      "action": "删除变量 状态/已登录",
+      "observed": "仍有 2 处引用，请先替换或解除关联。「状态/已登录」用于页面一 / iPhone 16 / 交互 1 的条件。「状态/已登录」用于第二页 / 完成页 / 交互 2 的条件。",
+      "shot": "01-protected.png"
+    },
+    {
+      "group": "references",
+      "action": "删除变量 文案/标题",
+      "observed": "仍有 1 处引用，请先替换或解除关联。「文案/标题」用于第二页 / 完成页 / 交互 2 / 动作 1。"
+    },
+    {
+      "group": "references",
+      "action": "删除变量 状态/有货",
+      "observed": "仍有 1 处引用，请先替换或解除关联。「状态/有货」用于第二页 / 完成页 / 交互 2 / 备用动作 1。"
+    },
+    {
+      "group": "references",
+      "action": "删除集合",
+      "observed": "仍有 4 处引用，请先替换或解除关联。「状态/已登录」用于页面一 / iPhone 16 / 交互 1 的条件。「状态/已登录」用于第二页 / 完成页 / 交互 2 的条件。「文案/标题」用于第二页 / 完成页 / 交互 2 / 动作 1…"
+    },
+    {
+      "group": "references",
+      "action": "不透明度作用域",
+      "observed": "「数量/库存」含有值 3，不透明度需要 0 到 1 之间的数值。",
+      "shot": "02-scope.png"
+    },
+    {
+      "group": "references",
+      "action": "清空库存",
+      "observed": "保留原值 3"
+    },
+    {
+      "group": "references",
+      "action": "删除闲置变量、撤销、保存后重开并跳到第二页",
+      "observed": "恢复原值。两页条件、第二页动作与备用动作完整",
+      "shot": "03-reopened.png"
+    },
+    {
+      "group": "draft",
+      "action": "空格展开、定位画板",
+      "observed": "保留列表并标出当前起点",
+      "shot": "04-flow.png"
+    },
+    {
+      "group": "draft",
+      "action": "新动作尚无目标",
+      "observed": "确认按钮禁用，未写入动作",
+      "shot": "05-draft.png"
+    },
+    {
+      "group": "draft",
+      "action": "Esc 放弃、单步撤销重做、切换跳转与浮层",
+      "observed": "保留原目标、310 ms、向右、线性和各自设置",
+      "shot": "06-motion.png"
+    },
+    {
+      "group": "draft",
+      "action": "排序、折叠动作与整条交互",
+      "observed": "展开顺序与收起摘要一致",
+      "shot": "07-summary.png"
+    },
+    {
+      "group": "draft",
+      "action": "起草第二条交互",
+      "observed": "可见触发、延迟、动作和目标",
+      "shot": "08-rule-draft.png"
+    },
+    {
+      "group": "draft",
+      "action": "输入 60001 ms",
+      "observed": "保留超限草稿并展示有效范围",
+      "shot": "13-invalid-delay.png"
+    },
+    {
+      "group": "draft",
+      "action": "多动作交互删除保护",
+      "observed": "Esc 取消保留两个分支，确认前提示数量",
+      "shot": "09-confirm.png"
+    },
+    {
+      "group": "draft",
+      "action": "撤销删除并刷新重开",
+      "observed": "两个分支、延迟和转场仍完整",
+      "shot": "10-reopen.png"
+    },
+    {
+      "group": "draft",
+      "action": "进度条改为悬停触发",
+      "observed": "未选触发方式前不允许新增动作",
+      "shot": "11-progress.png"
+    },
+    {
+      "group": "draft",
+      "action": "隐藏图层",
+      "observed": "原型顶部显示已隐藏",
+      "shot": "12-hidden.png"
+    },
+    {
+      "group": "timers",
+      "action": "同层延迟 250 与 1600 ms",
+      "observed": "第一步 → 第二步",
+      "shot": "14-before-second.png"
+    },
+    {
+      "group": "timers",
+      "action": "从编辑器导出 React ZIP，在独立空白页加载编译产物",
+      "observed": "第一步 → 第二步",
+      "shot": "15-react.png"
+    },
+    {
+      "group": "actions",
+      "action": "确认新增 navigate",
+      "observed": "Receipt"
+    },
+    {
+      "group": "actions",
+      "action": "确认新增 overlay",
+      "observed": "Sheet"
+    },
+    {
+      "group": "actions",
+      "action": "确认新增 scrollTo",
+      "observed": "Input",
+      "shot": "16-scroll.png"
+    },
+    {
+      "group": "actions",
+      "action": "确认新增 control",
+      "observed": "Quantity"
+    },
+    {
+      "group": "actions",
+      "action": "确认新增 openLink",
+      "observed": "https://example.invalid/local"
+    },
+    {
+      "group": "actions",
+      "action": "确认新增 toggle",
+      "observed": "stock"
+    },
+    {
+      "group": "actions",
+      "action": "确认新增 input",
+      "observed": "ready"
+    },
+    {
+      "group": "actions",
+      "action": "确认新增 set",
+      "observed": "blue"
+    },
+    {
+      "group": "actions",
+      "action": "确认新增 close",
+      "observed": "无目标参数"
+    },
+    {
+      "group": "actions",
+      "action": "确认新增 back",
+      "observed": "无目标参数"
+    },
+    {
+      "group": "actions",
+      "action": "确认新增 reset",
+      "observed": "无目标参数"
+    },
+    {
+      "group": "actions",
+      "action": "切换草稿与重复触发",
+      "observed": "同一时刻仅一个草稿，重复触发时显示提醒",
+      "shot": "17-duplicate.png"
+    },
+    {
+      "group": "actions",
+      "action": "备用动作误删保护",
+      "observed": "确认后可单步撤销"
+    }
+  ],
+  "errors": []
+}

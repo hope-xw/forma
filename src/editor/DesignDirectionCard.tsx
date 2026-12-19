@@ -4,10 +4,10 @@ import {
   Check,
   ChevronRight,
   Download,
-  Loader2,
+  LoaderCircle,
   Sparkles,
   Upload,
-} from "lucide-react";
+} from "./icons";
 import "./agent-wave-a.css";
 
 export interface DesignDirectionDraft {
@@ -311,7 +311,7 @@ export function DesignDirectionCard({
               onClick={handleExtract}
             >
               {extracting ? (
-                <Loader2 size={11} className="agent-spin" />
+                <LoaderCircle size={11} className="agent-spin" />
               ) : (
                 <Sparkles size={11} />
               )}

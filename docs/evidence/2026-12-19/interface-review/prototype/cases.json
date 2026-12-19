@@ -1,0 +1,1828 @@
+[
+  {
+    "group": "原型与流程",
+    "control": "原型页签",
+    "action": "选择 iPhone 16 后点原型",
+    "observed": "页签按下 true，标题 iPhone 16",
+    "status": "通过",
+    "shot": "01-frame.png"
+  },
+  {
+    "group": "原型与流程",
+    "control": "全部流程起点",
+    "action": "点折叠箭头展开",
+    "observed": "商品详情、确认浮层、完成订单\n第二页，箭头变化。行图标是播放三角形",
+    "status": "通过",
+    "shot": "02-flows.png"
+  },
+  {
+    "group": "原型与流程",
+    "control": "流程折叠 · Space",
+    "action": "列表展开时聚焦摘要并按 Space",
+    "observed": "剩余可见起点 3，焦点 SUMMARY",
+    "status": "问题"
+  },
+  {
+    "group": "原型与流程",
+    "control": "流程折叠 · Enter",
+    "action": "列表展开时聚焦摘要并按 Enter",
+    "observed": "剩余可见起点 0，焦点 SUMMARY",
+    "status": "通过"
+  },
+  {
+    "group": "原型与流程",
+    "control": "流程折叠 · mouse",
+    "action": "列表展开时聚焦摘要并鼠标点击",
+    "observed": "剩余可见起点 0，焦点 SUMMARY",
+    "status": "通过"
+  },
+  {
+    "group": "原型与流程",
+    "control": "起点行的播放图标",
+    "action": "点商品详情行，观察选择、弹层和画布",
+    "observed": "选中 Detail，列表收起。预览窗口数 0。图标暗示播放，实际定位图层",
+    "status": "问题",
+    "shot": "03-flow-result.png"
+  },
+  {
+    "group": "原型与流程",
+    "control": "流程名称",
+    "action": "含空格名称回车、改名 Esc、粘贴 110 字、清空、Tab 失焦",
+    "observed": "依次得到 结算、结算、长度 100、空白、收银台，起点总数 全部流程起点 · 4",
+    "status": "通过"
+  },
+  {
+    "group": "原型与流程",
+    "control": "溢出滚动",
+    "action": "逐次选三个方向再关闭",
+    "observed": "当前项依次变为 垂直 → 水平 → 双向 → 无。",
+    "status": "通过"
+  },
+  {
+    "group": "原型与流程",
+    "control": "组件状态触发方式",
+    "action": "点击、停用、再悬停",
+    "observed": "各状态与目标禁用值 [[\"点击时\",false],[\"停用\",true],[\"悬停时，移出恢复\",false]]",
+    "status": "通过"
+  },
+  {
+    "group": "原型与流程",
+    "control": "目标组件状态",
+    "action": "轮换另两个变体",
+    "observed": "当前状态 Green → Blue → Green",
+    "status": "通过",
+    "shot": "04-variant.png"
+  },
+  {
+    "group": "原型与流程",
+    "control": "隐藏图层的交互入口",
+    "action": "在图层列表点 Hidden，再点添加动作",
+    "observed": "标题仅显示 Hidden，仍可配置跳转，目标 Home。没有提示该层已隐藏",
+    "status": "问题",
+    "shot": "05-hidden.png"
+  },
+  {
+    "group": "原型与流程",
+    "control": "已锁定 · 管理原型变量",
+    "action": "选锁定图层，读取控件禁用态",
+    "observed": "原生 disabled 为 true，未强制绕过",
+    "status": "禁用",
+    "shot": "06-locked.png"
+  },
+  {
+    "group": "原型与流程",
+    "control": "已锁定 · 触发方式",
+    "action": "选锁定图层，读取控件禁用态",
+    "observed": "原生 disabled 为 true，未强制绕过",
+    "status": "禁用",
+    "shot": "06-locked.png"
+  },
+  {
+    "group": "原型与流程",
+    "control": "已锁定 · 条件变量",
+    "action": "选锁定图层，读取控件禁用态",
+    "observed": "原生 disabled 为 true，未强制绕过",
+    "status": "禁用",
+    "shot": "06-locked.png"
+  },
+  {
+    "group": "原型与流程",
+    "control": "已锁定 · 需要联网",
+    "action": "选锁定图层，读取控件禁用态",
+    "observed": "原生 disabled 为 true，未强制绕过",
+    "status": "禁用",
+    "shot": "06-locked.png"
+  },
+  {
+    "group": "原型与流程",
+    "control": "已锁定 · 添加动作",
+    "action": "选锁定图层，读取控件禁用态",
+    "observed": "原生 disabled 为 true，未强制绕过",
+    "status": "禁用",
+    "shot": "06-locked.png"
+  },
+  {
+    "group": "原型与流程",
+    "control": "已锁定 · 动作类型",
+    "action": "选锁定图层，读取控件禁用态",
+    "observed": "原生 disabled 为 true，未强制绕过",
+    "status": "禁用",
+    "shot": "06-locked.png"
+  },
+  {
+    "group": "原型与流程",
+    "control": "已锁定 · 上移动作",
+    "action": "选锁定图层，读取控件禁用态",
+    "observed": "原生 disabled 为 true，未强制绕过",
+    "status": "禁用",
+    "shot": "06-locked.png"
+  },
+  {
+    "group": "原型与流程",
+    "control": "已锁定 · 下移动作",
+    "action": "选锁定图层，读取控件禁用态",
+    "observed": "原生 disabled 为 true，未强制绕过",
+    "status": "禁用",
+    "shot": "06-locked.png"
+  },
+  {
+    "group": "原型与流程",
+    "control": "已锁定 · 删除动作",
+    "action": "选锁定图层，读取控件禁用态",
+    "observed": "原生 disabled 为 true，未强制绕过",
+    "status": "禁用",
+    "shot": "06-locked.png"
+  },
+  {
+    "group": "原型与流程",
+    "control": "已锁定 · 动作目标",
+    "action": "选锁定图层，读取控件禁用态",
+    "observed": "原生 disabled 为 true，未强制绕过",
+    "status": "禁用",
+    "shot": "06-locked.png"
+  },
+  {
+    "group": "原型与流程",
+    "control": "已锁定 · 转场动画",
+    "action": "选锁定图层，读取控件禁用态",
+    "observed": "原生 disabled 为 true，未强制绕过",
+    "status": "禁用",
+    "shot": "06-locked.png"
+  },
+  {
+    "group": "原型与流程",
+    "control": "已锁定 · 重置目标滚动位置",
+    "action": "选锁定图层，读取控件禁用态",
+    "observed": "原生 disabled 为 true，未强制绕过",
+    "status": "禁用",
+    "shot": "06-locked.png"
+  },
+  {
+    "group": "原型与流程",
+    "control": "已锁定 · 添加否则动作",
+    "action": "选锁定图层，读取控件禁用态",
+    "observed": "原生 disabled 为 true，未强制绕过",
+    "status": "禁用",
+    "shot": "06-locked.png"
+  },
+  {
+    "group": "原型与流程",
+    "control": "已锁定 · 添加交互",
+    "action": "选锁定图层，读取控件禁用态",
+    "observed": "原生 disabled 为 true，未强制绕过",
+    "status": "禁用",
+    "shot": "06-locked.png"
+  },
+  {
+    "group": "原型与流程",
+    "control": "多选状态",
+    "action": "从锁定层追加选择 Next",
+    "observed": "正文 选择单个图层以编辑交互；可展开已有流程",
+    "status": "通过",
+    "shot": "07-multiple.png"
+  },
+  {
+    "group": "原型与流程",
+    "control": "输入控件固定触发",
+    "action": "在图层列表单选 Input",
+    "observed": "主规则触发方式是 触发方式\n值变化时，无下拉框",
+    "status": "通过"
+  },
+  {
+    "group": "原型与流程",
+    "control": "写入触发值 · 文本输入",
+    "action": "在 Input 里将动作改为写入触发值",
+    "observed": "目标仅列出 文案/标题、文案/邮箱",
+    "status": "通过"
+  },
+  {
+    "group": "原型与流程",
+    "control": "进度控件的触发方式",
+    "action": "选择进度控件并添加动作",
+    "observed": "主规则显示 触发方式\n值变化时。已建立动作，未证实播放时存在值变化事件",
+    "status": "部分",
+    "shot": "08-progress.png"
+  },
+  {
+    "group": "原型与流程",
+    "control": "返回设计页签",
+    "action": "从进度控件点设计",
+    "observed": "设计页签按下 true，原型面板剩余 0 个。",
+    "status": "通过"
+  },
+  {
+    "group": "动作与转场",
+    "control": "添加动作",
+    "action": "选非画板子层 Actions，点「动作」右侧加号",
+    "observed": "直接写入 navigate，目标 Home 是所在画板。焦点 动作类型。未先询问动作或目标",
+    "status": "问题",
+    "shot": "10-default.png"
+  },
+  {
+    "group": "动作与转场",
+    "control": "跳转目标",
+    "action": "选择同页、跨页画板",
+    "observed": "读回 Sheet → Detail → Receipt。选择框闭合后只见名称，页面只在展开选项时分组显示",
+    "status": "通过"
+  },
+  {
+    "group": "动作与转场",
+    "control": "定位目标画板",
+    "action": "选 Receipt，点定位图标",
+    "observed": "切换到第二页，Receipt 选中，右栏出现返回入口",
+    "status": "通过",
+    "shot": "11-locate.png"
+  },
+  {
+    "group": "动作与转场",
+    "control": "返回连线来源",
+    "action": "点击原型栏顶部文字按钮",
+    "observed": "原页 Actions 被选中，目标仍是 Receipt",
+    "status": "通过"
+  },
+  {
+    "group": "动作与转场",
+    "control": "重置目标滚动位置",
+    "action": "点复选框",
+    "observed": "读回 checked=true，本项只核对配置",
+    "status": "通过"
+  },
+  {
+    "group": "动作与转场",
+    "control": "转场动画",
+    "action": "切换六种转场，回到推入",
+    "observed": "括号内为时长、方向、缓动控件数 溶解淡入(1/0/1)、智能动画(1/0/1)、移入(1/1/1)、推入(1/1/1)、滑入(1/1/1)、瞬间切换(0/0/0)、推入(1/1/1)",
+    "status": "通过"
+  },
+  {
+    "group": "动作与转场",
+    "control": "转场时长",
+    "action": "依次输入 0、-1、5000、5001、310，回车",
+    "observed": "分别读回 0、0、5000、5000、310。超限时回退，没有范围或原因提示",
+    "status": "问题"
+  },
+  {
+    "group": "动作与转场",
+    "control": "转场方向",
+    "action": "选四个方向",
+    "observed": "实际选中 向上 → 向左 → 向下 → 向右",
+    "status": "通过"
+  },
+  {
+    "group": "动作与转场",
+    "control": "缓动曲线",
+    "action": "依次选择三种缓动",
+    "observed": "读回 线性 → 缓出 → 缓入缓出",
+    "status": "通过",
+    "shot": "12-motion.png"
+  },
+  {
+    "group": "动作与转场",
+    "control": "动作类型 · 打开浮层",
+    "action": "已设置推入、向右、310 ms，改为打开浮层",
+    "observed": "选中 打开浮层，目标 Detail，转场变为 instant，时长控件数 0。共享转场配置被重置",
+    "status": "问题",
+    "shot": "13-overlay.png"
+  },
+  {
+    "group": "动作与转场",
+    "control": "浮层位置",
+    "action": "组合选择底部、居中，再回底部",
+    "observed": "底部 → 居中 → 底部",
+    "status": "通过"
+  },
+  {
+    "group": "动作与转场",
+    "control": "动作类型 · 跳转至画板",
+    "action": "浮层改回跳转",
+    "observed": "画板目标 Detail，滚动重置勾选 false，前一设置丢失",
+    "status": "问题"
+  },
+  {
+    "group": "动作与转场",
+    "control": "动作类型 · 关闭浮层",
+    "action": "把动作类型改为关闭浮层",
+    "observed": "选中 关闭浮层，动作组字段数 1（含类型选择器）",
+    "status": "通过"
+  },
+  {
+    "group": "动作与转场",
+    "control": "动作类型 · 返回",
+    "action": "把动作类型改为返回",
+    "observed": "选中 返回，动作组字段数 1（含类型选择器）",
+    "status": "通过"
+  },
+  {
+    "group": "动作与转场",
+    "control": "动作类型 · 重新开始",
+    "action": "把动作类型改为重新开始",
+    "observed": "选中 重新开始，动作组字段数 1（含类型选择器）",
+    "status": "通过"
+  },
+  {
+    "group": "动作与转场",
+    "control": "动作类型 · 滚动到图层",
+    "action": "把动作类型切到滚动到图层",
+    "observed": "默认目标 Actions 是触发层自身。目标列表包含 iPhone 16、ChipInstance、Card、Next、Detail、Card、New、Input、Switch、Progress、Quantity、Hidden、Locked、Guard、Variables、Actions、Sheet",
+    "status": "问题"
+  },
+  {
+    "group": "动作与转场",
+    "control": "滚动目标",
+    "action": "选择另一画板的子层 Destination",
+    "observed": "当前目标 Card。同页其他画板也可选，未出现范围说明",
+    "status": "部分",
+    "shot": "14-scroll.png"
+  },
+  {
+    "group": "动作与转场",
+    "control": "动作类型 · 设置控件状态",
+    "action": "改为设置控件状态",
+    "observed": "仅出现控件候选 Input、Switch、Progress、Quantity",
+    "status": "通过"
+  },
+  {
+    "group": "动作与转场",
+    "control": "目标控件",
+    "action": "依次选择开关、计步器、输入框",
+    "observed": "值控件依次为 [[\"Switch\",\"select-one\"],[\"Quantity\",\"number\"],[\"Input\",\"text\"]]",
+    "status": "通过"
+  },
+  {
+    "group": "动作与转场",
+    "control": "控件状态 · 字符串",
+    "action": "填入「收货」并回车",
+    "observed": "读回 收货",
+    "status": "通过"
+  },
+  {
+    "group": "动作与转场",
+    "control": "控件状态 · 布尔",
+    "action": "选择真",
+    "observed": "读回 真",
+    "status": "通过"
+  },
+  {
+    "group": "动作与转场",
+    "control": "控件状态 · 数值",
+    "action": "输入 11 后回车",
+    "observed": "读回 11",
+    "status": "通过"
+  },
+  {
+    "group": "动作与转场",
+    "control": "动作类型 · 打开外部链接",
+    "action": "改为外部链接",
+    "observed": "默认出现地址 https://example.com。未访问该外部地址",
+    "status": "通过"
+  },
+  {
+    "group": "动作与转场",
+    "control": "链接地址",
+    "action": "输入有效 HTTPS，Esc 放弃另一个值，再输入缺主机的链接及 FTP",
+    "observed": "四次结果 https://example.invalid/review、https://example.invalid/review、https://example.invalid/review、https://example.invalid/review，无效值恢复原地址",
+    "status": "通过",
+    "shot": "15-url.png"
+  },
+  {
+    "group": "动作与转场",
+    "control": "动作类型 · 切换布尔变量",
+    "action": "改为切换布尔变量",
+    "observed": "目标候选 状态/已登录、状态/有货",
+    "status": "通过"
+  },
+  {
+    "group": "动作与转场",
+    "control": "切换布尔变量 · 目标",
+    "action": "选有货",
+    "observed": "读回 状态/有货",
+    "status": "通过"
+  },
+  {
+    "group": "动作与转场",
+    "control": "动作类型 · 写入触发值",
+    "action": "在普通矩形选写入触发值",
+    "observed": "可选 状态/已登录、状态/有货。普通图层写入值的来源没有可见说明",
+    "status": "问题",
+    "shot": "16-input.png"
+  },
+  {
+    "group": "动作与转场",
+    "control": "写入触发值 · 目标",
+    "action": "改为状态/有货",
+    "observed": "选中 状态/有货",
+    "status": "通过"
+  },
+  {
+    "group": "动作与转场",
+    "control": "动作类型 · 设置变量",
+    "action": "选择设置变量",
+    "observed": "可选赋值类型 布尔、数值、文本、颜色",
+    "status": "通过"
+  },
+  {
+    "group": "动作与转场",
+    "control": "目标变量 · 数值",
+    "action": "切至数值并选第二个变量",
+    "observed": "选中 数量/单价，候选 数量/库存、数量/单价",
+    "status": "通过"
+  },
+  {
+    "group": "动作与转场",
+    "control": "赋值 · 数值",
+    "action": "填入或选择 42.5",
+    "observed": "读回 42.5",
+    "status": "通过"
+  },
+  {
+    "group": "动作与转场",
+    "control": "目标变量 · 文本",
+    "action": "切至文本并选第二个变量",
+    "observed": "选中 文案/邮箱，候选 文案/标题、文案/邮箱",
+    "status": "通过"
+  },
+  {
+    "group": "动作与转场",
+    "control": "赋值 · 文本",
+    "action": "填入或选择 收货",
+    "observed": "读回 收货",
+    "status": "通过"
+  },
+  {
+    "group": "动作与转场",
+    "control": "目标变量 · 布尔",
+    "action": "切至布尔并选第二个变量",
+    "observed": "选中 状态/有货，候选 状态/已登录、状态/有货",
+    "status": "通过"
+  },
+  {
+    "group": "动作与转场",
+    "control": "赋值 · 布尔",
+    "action": "填入或选择 true",
+    "observed": "读回 真",
+    "status": "通过"
+  },
+  {
+    "group": "动作与转场",
+    "control": "目标变量 · 颜色",
+    "action": "切至颜色并选第二个变量",
+    "observed": "选中 颜色/警示色，候选 颜色/品牌色、颜色/警示色",
+    "status": "通过"
+  },
+  {
+    "group": "动作与转场",
+    "control": "赋值 · 颜色",
+    "action": "填入或选择 AAbbcc",
+    "observed": "读回 AABBCC",
+    "status": "通过"
+  },
+  {
+    "group": "动作与转场",
+    "control": "赋值类型",
+    "action": "轮换全部四类",
+    "observed": "依次出现 数值 → 文本 → 布尔 → 颜色 对应的变量候选",
+    "status": "通过"
+  },
+  {
+    "group": "动作与转场",
+    "control": "赋值色块",
+    "action": "点击赋值色块",
+    "observed": "打开 颜色 · 赋值",
+    "status": "通过",
+    "shot": "17-set-color.png"
+  },
+  {
+    "group": "动作与转场",
+    "control": "动作顺序边界",
+    "action": "新建第二动作，检查首行上移和末行下移",
+    "observed": "首行上移禁用 true，最后一行下移禁用 true",
+    "status": "禁用"
+  },
+  {
+    "group": "动作与转场",
+    "control": "上移动作",
+    "action": "点第二行上移",
+    "observed": "执行顺序 跳转至画板 → 设置变量，焦点 动作类型",
+    "status": "通过"
+  },
+  {
+    "group": "动作与转场",
+    "control": "下移动作",
+    "action": "点第一行下移",
+    "observed": "执行顺序 设置变量 → 跳转至画板，焦点 动作类型",
+    "status": "通过",
+    "shot": "18-reorder.png"
+  },
+  {
+    "group": "动作与转场",
+    "control": "删除动作",
+    "action": "删除末行",
+    "observed": "剩余 设置变量，焦点 动作类型",
+    "status": "通过"
+  },
+  {
+    "group": "动作与转场",
+    "control": "撤销动作删除",
+    "action": "点工具栏撤销",
+    "observed": "恢复 设置变量 → 跳转至画板",
+    "status": "通过"
+  },
+  {
+    "group": "触发和分支",
+    "control": "触发方式",
+    "action": "切至悬停、点击、延迟",
+    "observed": "依次回显 悬停时 → 点击时 → 延迟后；延迟初值 1000 ms",
+    "status": "通过"
+  },
+  {
+    "group": "触发和分支",
+    "control": "延迟毫秒",
+    "action": "输入 −1、1.5、60001、0、60000",
+    "observed": "读回 1000、1000、1000、0、60000。非法值没有原因提示，输入框未提示整数及范围",
+    "status": "问题",
+    "shot": "20-delay.png"
+  },
+  {
+    "group": "触发和分支",
+    "control": "延迟参数记忆",
+    "action": "设为 60000，切点击再切延迟",
+    "observed": "恢复 1000 ms，先前设置丢失",
+    "status": "问题"
+  },
+  {
+    "group": "触发和分支",
+    "control": "需要联网",
+    "action": "有离线动作时取消勾选",
+    "observed": "勾选状态 true，内联提示 取消条件将一并删除 1 个备用动作。，焦点 取消",
+    "status": "通过",
+    "shot": "21-confirm.png"
+  },
+  {
+    "group": "触发和分支",
+    "control": "取消",
+    "action": "点内联取消",
+    "observed": "保留 2 个动作，焦点 需要联网",
+    "status": "通过"
+  },
+  {
+    "group": "触发和分支",
+    "control": "Esc 取消",
+    "action": "按空格取消勾选，在确认区按 Esc",
+    "observed": "保留 2 个动作，焦点 需要联网",
+    "status": "通过"
+  },
+  {
+    "group": "触发和分支",
+    "control": "确认删除",
+    "action": "确认移除最后一个条件",
+    "observed": "联网勾选 false，剩 1 个动作，焦点 需要联网",
+    "status": "通过"
+  },
+  {
+    "group": "触发和分支",
+    "control": "撤销条件删除",
+    "action": "单次撤销",
+    "observed": "联网恢复 true，动作数 2，备用目标 Sheet",
+    "status": "通过"
+  },
+  {
+    "group": "触发和分支",
+    "control": "变量条件",
+    "action": "选已登录",
+    "observed": "显示 等于、不等于，分支 条件成立时 / 否则",
+    "status": "通过"
+  },
+  {
+    "group": "触发和分支",
+    "control": "条件值 · 布尔",
+    "action": "改为假",
+    "observed": "读回 假",
+    "status": "通过"
+  },
+  {
+    "group": "触发和分支",
+    "control": "比较方式",
+    "action": "选择库存后，切换四种数值比较",
+    "observed": "依次回显 大于 → 小于 → 不等于 → 等于",
+    "status": "通过"
+  },
+  {
+    "group": "触发和分支",
+    "control": "条件值 · 数值",
+    "action": "输入负小数、Esc 放弃、清空、填 17",
+    "observed": "分别读回 -3.25、-3.25、-3.25、17",
+    "status": "通过"
+  },
+  {
+    "group": "触发和分支",
+    "control": "条件值 · 文本",
+    "action": "输入「华东」并回车",
+    "observed": "读回 华东",
+    "status": "通过"
+  },
+  {
+    "group": "触发和分支",
+    "control": "添加否则动作",
+    "action": "同时设置变量与联网时，单击否则加号",
+    "observed": "分支共 2 个动作，焦点 动作类型，未直示离线与变量不匹配是否共用备用动作",
+    "status": "部分",
+    "shot": "22-else.png"
+  },
+  {
+    "group": "触发和分支",
+    "control": "两分支的同名控件",
+    "action": "分别检查两个动作行的目标、类型与删除按钮可访问名称",
+    "observed": "动作类型 2 个、动作目标 2 个、删除动作 2 个，需依靠分支上下文判断",
+    "status": "部分"
+  },
+  {
+    "group": "触发和分支",
+    "control": "添加交互",
+    "action": "主规则为点击时，再加一条交互",
+    "observed": "直接选中 hover，写入 navigate，目标 Home。未等用户选择即生成另一条真实导航",
+    "status": "问题",
+    "shot": "23-extra.png"
+  },
+  {
+    "group": "触发和分支",
+    "control": "交互 2 触发方式",
+    "action": "改为延迟",
+    "observed": "回显 延迟后",
+    "status": "通过"
+  },
+  {
+    "group": "触发和分支",
+    "control": "交互 2 延迟",
+    "action": "输入 650 回车",
+    "observed": "读回 650",
+    "status": "通过"
+  },
+  {
+    "group": "触发和分支",
+    "control": "交互 2 条件变量",
+    "action": "选择库存",
+    "observed": "读回 数量/库存",
+    "status": "通过"
+  },
+  {
+    "group": "触发和分支",
+    "control": "交互 2 比较方式",
+    "action": "改为大于",
+    "observed": "读回 大于",
+    "status": "通过"
+  },
+  {
+    "group": "触发和分支",
+    "control": "交互 2 条件值",
+    "action": "输入 18 并提交",
+    "observed": "读回 18",
+    "status": "通过"
+  },
+  {
+    "group": "触发和分支",
+    "control": "交互 2 需要联网",
+    "action": "点击勾选",
+    "observed": "第二条 true，第一条 false",
+    "status": "通过"
+  },
+  {
+    "group": "触发和分支",
+    "control": "交互 2 重置目标滚动位置",
+    "action": "点复选框",
+    "observed": "读回 checked=true",
+    "status": "通过"
+  },
+  {
+    "group": "触发和分支",
+    "control": "交互 2 定位目标画板",
+    "action": "点 Detail 右侧定位",
+    "observed": "确认 Detail 被选中，返回连线来源入口可见 true",
+    "status": "通过"
+  },
+  {
+    "group": "触发和分支",
+    "control": "交互 2 动作类型",
+    "action": "将默认跳转换为打开浮层",
+    "observed": "读回 打开浮层",
+    "status": "通过"
+  },
+  {
+    "group": "触发和分支",
+    "control": "交互 2 动作目标",
+    "action": "选确认画板",
+    "observed": "读回 Sheet",
+    "status": "通过"
+  },
+  {
+    "group": "触发和分支",
+    "control": "交互 2 浮层位置",
+    "action": "改到底部",
+    "observed": "读回 底部",
+    "status": "通过"
+  },
+  {
+    "group": "触发和分支",
+    "control": "交互 2 转场",
+    "action": "选择移入",
+    "observed": "读回 移入",
+    "status": "通过"
+  },
+  {
+    "group": "触发和分支",
+    "control": "交互 2 方向",
+    "action": "改为向下",
+    "observed": "读回 向下",
+    "status": "通过"
+  },
+  {
+    "group": "触发和分支",
+    "control": "交互 2 时长",
+    "action": "改为 400 ms",
+    "observed": "读回 400",
+    "status": "通过"
+  },
+  {
+    "group": "触发和分支",
+    "control": "交互 2 缓动",
+    "action": "切换线性",
+    "observed": "读回 线性",
+    "status": "通过"
+  },
+  {
+    "group": "触发和分支",
+    "control": "交互 2 添加动作",
+    "action": "点条件成立的加号",
+    "observed": "附加规则动作数 2",
+    "status": "通过"
+  },
+  {
+    "group": "触发和分支",
+    "control": "交互 2 上移",
+    "action": "点第二行动作上移",
+    "observed": "首行变为 navigate",
+    "status": "通过"
+  },
+  {
+    "group": "触发和分支",
+    "control": "交互 2 下移",
+    "action": "点第一行下移",
+    "observed": "首行变为 overlay",
+    "status": "通过"
+  },
+  {
+    "group": "触发和分支",
+    "control": "交互 2 删除动作",
+    "action": "点第二行减号",
+    "observed": "附加规则动作数 1",
+    "status": "通过"
+  },
+  {
+    "group": "触发和分支",
+    "control": "交互 2 添加否则动作",
+    "action": "点否则加号",
+    "observed": "附加规则动作数 2。面板总高度 1002 px，当前规则没有折叠入口",
+    "status": "问题",
+    "shot": "24-deep.png"
+  },
+  {
+    "group": "触发和分支",
+    "control": "保存后重开",
+    "action": "等待本地保存，刷新并重选 Guard",
+    "observed": "附加规则 650 ms，位置 bottom，时长 400 ms",
+    "status": "通过"
+  },
+  {
+    "group": "触发和分支",
+    "control": "删除交互",
+    "action": "删除含两个分支的附加交互",
+    "observed": "无需确认直接移除，剩 1 条，焦点 添加交互。与仅移除备用动作时的确认要求不同",
+    "status": "问题"
+  },
+  {
+    "group": "触发和分支",
+    "control": "撤销删除交互",
+    "action": "单次撤销",
+    "observed": "恢复附加动作数 2",
+    "status": "通过"
+  },
+  {
+    "group": "原型色值",
+    "control": "条件内联 HEX",
+    "action": "输入 3344ff、无效 XYZ、短写 abc",
+    "observed": "读回 3344FF → 3344FF → AABBCC，无效项恢复旧值",
+    "status": "通过"
+  },
+  {
+    "group": "原型色值",
+    "control": "条件色块",
+    "action": "短窗点色块",
+    "observed": "弹出 颜色 · 条件，范围 1062 / 170 / 264 / 438 px，焦点 关闭颜色选择器",
+    "status": "通过",
+    "shot": "30-color.png"
+  },
+  {
+    "group": "原型色值",
+    "control": "颜色面板标题栏",
+    "action": "抓住标题拖到窗口顶部",
+    "observed": "左上角从 1062,170 到 509,12 px，标题仍可见",
+    "status": "通过"
+  },
+  {
+    "group": "原型色值",
+    "control": "饱和度与亮度",
+    "action": "点击色板，再按右箭头",
+    "observed": "HEX 7391AE → 7190AE，当前 35%, 68%",
+    "status": "通过"
+  },
+  {
+    "group": "原型色值",
+    "control": "色相",
+    "action": "按 End、Home，再点滑轨",
+    "observed": "滑轨值 359 → 0 → 112，条件 HEX 79AE71",
+    "status": "通过"
+  },
+  {
+    "group": "原型色值",
+    "control": "颜色模型",
+    "action": "轮换所有五种模型",
+    "observed": "回显 RGB 121, 174, 113 / HSL 112, 27, 56 / HSB 112, 35%, 68% / CSS rgb(121, 174, 113) / HEX 79AE71",
+    "status": "通过"
+  },
+  {
+    "group": "原型色值",
+    "control": "颜色值",
+    "action": "先输 ZZZ，再输 123456 回车",
+    "observed": "无效标记 true，修正后内联值 123456",
+    "status": "通过"
+  },
+  {
+    "group": "原型色值",
+    "control": "对比度参照背景",
+    "action": "点击 Aa 背景",
+    "observed": "对比度读数由 Aa 1.31:1 AA ✕ AAA ✕ 变为 Aa 12.72:1 AA ✓ AAA ✓",
+    "status": "通过"
+  },
+  {
+    "group": "原型色值",
+    "control": "文件颜色",
+    "action": "检查文件有品牌色和警示色，点黑色色样",
+    "observed": "候选 #123456、#ffffff、#000000，黑色色样写回 000000。未列出已定义的警示色",
+    "status": "问题",
+    "shot": "31-palette.png"
+  },
+  {
+    "group": "原型色值",
+    "control": "吸管",
+    "action": "核对浏览器能力，未采集屏幕像素",
+    "observed": "按钮 disabled=false，未启动系统级取色",
+    "status": "未测"
+  },
+  {
+    "group": "原型色值",
+    "control": "颜色透明度",
+    "action": "检查纯色变量是否可编辑透明度",
+    "observed": "可见 false，纯色变量没有透明通道入口",
+    "status": "禁用"
+  },
+  {
+    "group": "原型色值",
+    "control": "颜色不透明度百分比",
+    "action": "检查纯色变量是否可编辑透明度",
+    "observed": "可见 false，纯色变量没有透明通道入口",
+    "status": "禁用"
+  },
+  {
+    "group": "原型色值",
+    "control": "Esc 关闭颜色弹层",
+    "action": "改色后按 Esc",
+    "observed": "弹层余 0 个，焦点 编辑条件颜色，条件仍为 000000。Esc 只关闭弹层",
+    "status": "通过"
+  },
+  {
+    "group": "原型色值",
+    "control": "关闭颜色选择器",
+    "action": "重开后点右上角关闭按钮",
+    "observed": "弹层余 0 个，焦点 编辑条件颜色",
+    "status": "通过"
+  },
+  {
+    "group": "原型色值",
+    "control": "短窗弹层遮挡",
+    "action": "点色块重开，核对左侧标签是否可见",
+    "observed": "标题起点 x=1197，弹层右缘 x=1326，交互标题、触发方式等行的左侧被遮住",
+    "status": "问题",
+    "shot": "32-cover.png"
+  },
+  {
+    "group": "原型色值",
+    "control": "颜色弹层外点击",
+    "action": "再次打开后点图层名",
+    "observed": "弹层余 0 个",
+    "status": "通过"
+  },
+  {
+    "group": "原型色值",
+    "control": "撤销取色",
+    "action": "关闭取色器后点撤销",
+    "observed": "条件色值恢复为 123456",
+    "status": "通过"
+  },
+  {
+    "group": "变量与样式",
+    "control": "管理原型变量",
+    "action": "从原型标题右侧图标打开",
+    "observed": "弹层 变量与样式，页脚 8 个变量 · 0 个样式\n本地文件。变量类型、布尔值和别名选择器无下拉标记，布尔显示 True / False，与原型的真 / 假不同",
+    "status": "问题",
+    "shot": "50-variables.png"
+  },
+  {
+    "group": "变量与样式",
+    "control": "搜索变量或样式",
+    "action": "键入库存",
+    "observed": "剩余 1 行",
+    "status": "通过"
+  },
+  {
+    "group": "变量与样式",
+    "control": "分组 · 状态",
+    "action": "点击左侧分组",
+    "observed": "显示 2 行",
+    "status": "通过"
+  },
+  {
+    "group": "变量与样式",
+    "control": "分组 · 数量",
+    "action": "点击左侧分组",
+    "observed": "显示 2 行",
+    "status": "通过"
+  },
+  {
+    "group": "变量与样式",
+    "control": "分组 · 文案",
+    "action": "点击左侧分组",
+    "observed": "显示 2 行",
+    "status": "通过"
+  },
+  {
+    "group": "变量与样式",
+    "control": "分组 · 颜色",
+    "action": "点击左侧分组",
+    "observed": "显示 2 行",
+    "status": "通过"
+  },
+  {
+    "group": "变量与样式",
+    "control": "分组 · 全部变量",
+    "action": "点击左侧分组",
+    "observed": "显示 8 行",
+    "status": "通过"
+  },
+  {
+    "group": "变量与样式",
+    "control": "添加模式",
+    "action": "点加号",
+    "observed": "列名 Mode 2，库存复制为 3",
+    "status": "通过"
+  },
+  {
+    "group": "变量与样式",
+    "control": "模式名称",
+    "action": "Mode 2 改名深色",
+    "observed": "表头读回 深色",
+    "status": "通过"
+  },
+  {
+    "group": "变量与样式",
+    "control": "设为默认",
+    "action": "点击深色模式菱形按钮",
+    "observed": "深色列删除禁用 true，原默认列禁用 false",
+    "status": "通过",
+    "shot": "51-modes.png"
+  },
+  {
+    "group": "变量与样式",
+    "control": "删除模式",
+    "action": "切回原默认后删除新增列",
+    "observed": "剩余列数 1",
+    "status": "通过"
+  },
+  {
+    "group": "变量与样式",
+    "control": "变量行",
+    "action": "点击变量名称",
+    "observed": "右侧详情可见 true",
+    "status": "通过",
+    "shot": "52-detail.png"
+  },
+  {
+    "group": "变量与样式",
+    "control": "变量描述",
+    "action": "填入 剩余商品数量 后回车",
+    "observed": "读回 剩余商品数量",
+    "status": "通过"
+  },
+  {
+    "group": "变量与样式",
+    "control": "变量代码名称",
+    "action": "填入 stockCount 后回车",
+    "observed": "读回 stockCount",
+    "status": "通过"
+  },
+  {
+    "group": "变量与样式",
+    "control": "Web (CSS) 代码语法",
+    "action": "填入 --stock 后回车",
+    "observed": "读回 --stock",
+    "status": "通过"
+  },
+  {
+    "group": "变量与样式",
+    "control": "React 代码语法",
+    "action": "填入 tokens.stock 后回车",
+    "observed": "读回 tokens.stock",
+    "status": "通过"
+  },
+  {
+    "group": "变量与样式",
+    "control": "iOS 代码语法",
+    "action": "填入 Store.stock 后回车",
+    "observed": "读回 Store.stock",
+    "status": "通过"
+  },
+  {
+    "group": "变量与样式",
+    "control": "Android 代码语法",
+    "action": "填入 R.integer.stock 后回车",
+    "observed": "读回 R.integer.stock",
+    "status": "通过"
+  },
+  {
+    "group": "变量与样式",
+    "control": "作用域 · insets.top",
+    "action": "尝试勾选该属性",
+    "observed": "勾选 true。",
+    "status": "通过"
+  },
+  {
+    "group": "变量与样式",
+    "control": "作用域 · insets.right",
+    "action": "尝试勾选该属性",
+    "observed": "勾选 true。",
+    "status": "通过"
+  },
+  {
+    "group": "变量与样式",
+    "control": "作用域 · insets.bottom",
+    "action": "尝试勾选该属性",
+    "observed": "勾选 true。",
+    "status": "通过"
+  },
+  {
+    "group": "变量与样式",
+    "control": "作用域 · insets.left",
+    "action": "尝试勾选该属性",
+    "observed": "勾选 true。",
+    "status": "通过"
+  },
+  {
+    "group": "变量与样式",
+    "control": "作用域 · corners.tl",
+    "action": "尝试勾选该属性",
+    "observed": "勾选 true。",
+    "status": "通过"
+  },
+  {
+    "group": "变量与样式",
+    "control": "作用域 · corners.tr",
+    "action": "尝试勾选该属性",
+    "observed": "勾选 true。",
+    "status": "通过"
+  },
+  {
+    "group": "变量与样式",
+    "control": "作用域 · corners.br",
+    "action": "尝试勾选该属性",
+    "observed": "勾选 true。",
+    "status": "通过"
+  },
+  {
+    "group": "变量与样式",
+    "control": "作用域 · corners.bl",
+    "action": "尝试勾选该属性",
+    "observed": "勾选 true。",
+    "status": "通过"
+  },
+  {
+    "group": "变量与样式",
+    "control": "作用域 · strokeSides.top",
+    "action": "尝试勾选该属性",
+    "observed": "勾选 true。",
+    "status": "通过"
+  },
+  {
+    "group": "变量与样式",
+    "control": "作用域 · strokeSides.right",
+    "action": "尝试勾选该属性",
+    "observed": "勾选 true。",
+    "status": "通过"
+  },
+  {
+    "group": "变量与样式",
+    "control": "作用域 · strokeSides.bottom",
+    "action": "尝试勾选该属性",
+    "observed": "勾选 true。",
+    "status": "通过"
+  },
+  {
+    "group": "变量与样式",
+    "control": "作用域 · strokeSides.left",
+    "action": "尝试勾选该属性",
+    "observed": "勾选 true。",
+    "status": "通过"
+  },
+  {
+    "group": "变量与样式",
+    "control": "作用域 · 宽度",
+    "action": "尝试勾选该属性",
+    "observed": "勾选 true。",
+    "status": "通过"
+  },
+  {
+    "group": "变量与样式",
+    "control": "作用域 · 高度",
+    "action": "尝试勾选该属性",
+    "observed": "勾选 true。",
+    "status": "通过"
+  },
+  {
+    "group": "变量与样式",
+    "control": "作用域 · 最小宽度",
+    "action": "尝试勾选该属性",
+    "observed": "勾选 true。",
+    "status": "通过"
+  },
+  {
+    "group": "变量与样式",
+    "control": "作用域 · 最大宽度",
+    "action": "尝试勾选该属性",
+    "observed": "勾选 true。",
+    "status": "通过"
+  },
+  {
+    "group": "变量与样式",
+    "control": "作用域 · 最小高度",
+    "action": "尝试勾选该属性",
+    "observed": "勾选 true。",
+    "status": "通过"
+  },
+  {
+    "group": "变量与样式",
+    "control": "作用域 · 最大高度",
+    "action": "尝试勾选该属性",
+    "observed": "勾选 true。",
+    "status": "通过"
+  },
+  {
+    "group": "变量与样式",
+    "control": "作用域 · 圆角",
+    "action": "尝试勾选该属性",
+    "observed": "勾选 true。",
+    "status": "通过"
+  },
+  {
+    "group": "变量与样式",
+    "control": "作用域 · 内边距",
+    "action": "尝试勾选该属性",
+    "observed": "勾选 true。",
+    "status": "通过"
+  },
+  {
+    "group": "变量与样式",
+    "control": "作用域 · 间距",
+    "action": "尝试勾选该属性",
+    "observed": "勾选 true。",
+    "status": "通过"
+  },
+  {
+    "group": "变量与样式",
+    "control": "作用域 · 行间距",
+    "action": "尝试勾选该属性",
+    "observed": "勾选 true。",
+    "status": "通过"
+  },
+  {
+    "group": "变量与样式",
+    "control": "作用域 · 不透明度",
+    "action": "尝试勾选该属性",
+    "observed": "勾选 false。错误提示 [ { \"origin\": \"number\", \"code\": \"too_big\", \"maximum\": 1, \"inclusive\": true, \"path\": [], \"message\": \"Too big: expected number to be <=1\" } ]\n×",
+    "status": "问题",
+    "shot": "56-invalid-scope.png"
+  },
+  {
+    "group": "变量与样式",
+    "control": "作用域 · 填充透明度",
+    "action": "尝试勾选该属性",
+    "observed": "勾选 false。错误提示 [ { \"origin\": \"number\", \"code\": \"too_big\", \"maximum\": 1, \"inclusive\": true, \"path\": [], \"message\": \"Too big: expected number to be <=1\" } ]\n×",
+    "status": "问题"
+  },
+  {
+    "group": "变量与样式",
+    "control": "作用域 · 文字透明度",
+    "action": "尝试勾选该属性",
+    "observed": "勾选 false。错误提示 [ { \"origin\": \"number\", \"code\": \"too_big\", \"maximum\": 1, \"inclusive\": true, \"path\": [], \"message\": \"Too big: expected number to be <=1\" } ]\n×",
+    "status": "问题"
+  },
+  {
+    "group": "变量与样式",
+    "control": "作用域 · 描边透明度",
+    "action": "尝试勾选该属性",
+    "observed": "勾选 false。错误提示 [ { \"origin\": \"number\", \"code\": \"too_big\", \"maximum\": 1, \"inclusive\": true, \"path\": [], \"message\": \"Too big: expected number to be <=1\" } ]\n×",
+    "status": "问题"
+  },
+  {
+    "group": "变量与样式",
+    "control": "作用域 · 描边宽度",
+    "action": "尝试勾选该属性",
+    "observed": "勾选 true。",
+    "status": "通过"
+  },
+  {
+    "group": "变量与样式",
+    "control": "作用域 · 字号",
+    "action": "尝试勾选该属性",
+    "observed": "勾选 true。",
+    "status": "通过"
+  },
+  {
+    "group": "变量与样式",
+    "control": "作用域 · 字重",
+    "action": "尝试勾选该属性",
+    "observed": "勾选 false。错误提示 [ { \"origin\": \"number\", \"code\": \"too_small\", \"minimum\": 100, \"inclusive\": true, \"path\": [], \"message\": \"Too small: expected number to be >=100\" } ]\n×",
+    "status": "问题"
+  },
+  {
+    "group": "变量与样式",
+    "control": "作用域 · 行高",
+    "action": "尝试勾选该属性",
+    "observed": "勾选 true。",
+    "status": "通过"
+  },
+  {
+    "group": "变量与样式",
+    "control": "作用域 · 字距",
+    "action": "尝试勾选该属性",
+    "observed": "勾选 true。",
+    "status": "通过"
+  },
+  {
+    "group": "变量与样式",
+    "control": "作用域 · 图层模糊",
+    "action": "尝试勾选该属性",
+    "observed": "勾选 true。",
+    "status": "通过"
+  },
+  {
+    "group": "变量与样式",
+    "control": "作用域 · 背景模糊",
+    "action": "尝试勾选该属性",
+    "observed": "勾选 true。",
+    "status": "通过"
+  },
+  {
+    "group": "变量与样式",
+    "control": "重置变量作用域",
+    "action": "点全部",
+    "observed": "勾选项数 0，全部以零勾选表示，与用户直觉冲突",
+    "status": "问题",
+    "shot": "53-scope.png"
+  },
+  {
+    "group": "变量与样式",
+    "control": "关闭变量详情",
+    "action": "点详情关闭",
+    "observed": "右侧详情剩 0 个",
+    "status": "通过"
+  },
+  {
+    "group": "变量与样式",
+    "control": "数值变量输入",
+    "action": "清空非零库存并按 Enter",
+    "observed": "原 3 变成 0，清空直接写零，原型条件数值清空则恢复旧值",
+    "status": "问题"
+  },
+  {
+    "group": "变量与样式",
+    "control": "撤销设计系统修改",
+    "action": "撤销清空",
+    "observed": "库存恢复为 3",
+    "status": "通过"
+  },
+  {
+    "group": "变量与样式",
+    "control": "重做设计系统修改",
+    "action": "恢复清空",
+    "observed": "库存为 0",
+    "status": "通过"
+  },
+  {
+    "group": "变量与样式",
+    "control": "布尔变量输入",
+    "action": "状态/已登录改为假",
+    "observed": "选择器为 False",
+    "status": "通过"
+  },
+  {
+    "group": "变量与样式",
+    "control": "文本变量输入",
+    "action": "将默认标题改为省市",
+    "observed": "读回 省市",
+    "status": "通过"
+  },
+  {
+    "group": "变量与样式",
+    "control": "颜色变量 HEX",
+    "action": "填入 abc123",
+    "observed": "读回 ABC123",
+    "status": "通过"
+  },
+  {
+    "group": "变量与样式",
+    "control": "颜色变量色块",
+    "action": "点颜色/品牌色的色块",
+    "observed": "在变量对话框上出现 颜色 · 颜色/品牌色 默认",
+    "status": "通过",
+    "shot": "54-color-on-modal.png"
+  },
+  {
+    "group": "变量与样式",
+    "control": "颜色弹窗 Esc",
+    "action": "在变量对话框上层按 Esc",
+    "observed": "颜色弹层剩 0、变量对话框剩 1",
+    "status": "通过"
+  },
+  {
+    "group": "变量与样式",
+    "control": "引用变量",
+    "action": "将库存引用到单价",
+    "observed": "显示标签 ↗ 数量/单价",
+    "status": "通过",
+    "shot": "55-alias.png"
+  },
+  {
+    "group": "变量与样式",
+    "control": "解除引用",
+    "action": "选择解除引用",
+    "observed": "库存写入 10.5",
+    "status": "通过"
+  },
+  {
+    "group": "变量与样式",
+    "control": "新变量类型",
+    "action": "切换四种类型",
+    "observed": "当前项依次为 布尔、字符串、数值、颜色",
+    "status": "通过"
+  },
+  {
+    "group": "变量与样式",
+    "control": "创建变量",
+    "action": "以颜色类型新建变量",
+    "observed": "名称 颜色/New 1，页脚 9 个变量 · 0 个样式\n本地文件",
+    "status": "通过"
+  },
+  {
+    "group": "变量与样式",
+    "control": "变量名称",
+    "action": "改为颜色/品牌辅色",
+    "observed": "读回 颜色/品牌辅色",
+    "status": "通过"
+  },
+  {
+    "group": "变量与样式",
+    "control": "删除变量",
+    "action": "删除临时未引用变量",
+    "observed": "表格剩 8 行",
+    "status": "通过"
+  },
+  {
+    "group": "变量与样式",
+    "control": "新建集合",
+    "action": "点集合标题右侧加号",
+    "observed": "新集合 Collection 2",
+    "status": "通过"
+  },
+  {
+    "group": "变量与样式",
+    "control": "集合名称",
+    "action": "改名为临时集合",
+    "observed": "读回 临时集合",
+    "status": "通过"
+  },
+  {
+    "group": "变量与样式",
+    "control": "删除集合",
+    "action": "删除临时空集合",
+    "observed": "回到 结算",
+    "status": "通过"
+  },
+  {
+    "group": "变量与样式",
+    "control": "集合行",
+    "action": "点结算",
+    "observed": "当前集合 结算",
+    "status": "通过"
+  },
+  {
+    "group": "变量与样式",
+    "control": "样式页签",
+    "action": "从变量切换为样式",
+    "observed": "类型控件可见 true",
+    "status": "通过"
+  },
+  {
+    "group": "变量与样式",
+    "control": "新建样式 · 颜色样式",
+    "action": "选择 颜色样式 后新建",
+    "observed": "选中 颜色样式 1",
+    "status": "通过"
+  },
+  {
+    "group": "变量与样式",
+    "control": "新建样式 · 描边样式",
+    "action": "选择 描边样式 后新建",
+    "observed": "选中 描边样式 1",
+    "status": "通过"
+  },
+  {
+    "group": "变量与样式",
+    "control": "新建样式 · 文字样式",
+    "action": "选择 文字样式 后新建",
+    "observed": "选中 文字样式 1",
+    "status": "通过"
+  },
+  {
+    "group": "变量与样式",
+    "control": "新建样式 · 效果样式",
+    "action": "选择 效果样式 后新建",
+    "observed": "选中 效果样式 1",
+    "status": "通过"
+  },
+  {
+    "group": "变量与样式",
+    "control": "新建样式 · 网格样式",
+    "action": "选择 网格样式 后新建",
+    "observed": "选中 网格样式 1",
+    "status": "通过"
+  },
+  {
+    "group": "变量与样式",
+    "control": "新建样式类型",
+    "action": "选择全部五个类型",
+    "observed": "类型依次为 颜色样式、描边样式、文字样式、效果样式、网格样式",
+    "status": "通过"
+  },
+  {
+    "group": "变量与样式",
+    "control": "样式行",
+    "action": "选择第一项颜色样式",
+    "observed": "选中 颜色样式 1",
+    "status": "通过",
+    "shot": "57-styles.png"
+  },
+  {
+    "group": "变量与样式",
+    "control": "样式名称",
+    "action": "改为临时填充",
+    "observed": "写入 临时填充",
+    "status": "通过"
+  },
+  {
+    "group": "变量与样式",
+    "control": "样式描述",
+    "action": "输入临时描述",
+    "observed": "写入 临时描述",
+    "status": "通过"
+  },
+  {
+    "group": "变量与样式",
+    "control": "样式填充 HEX",
+    "action": "将样式颜色改为 #354657",
+    "observed": "读回 354657",
+    "status": "通过"
+  },
+  {
+    "group": "变量与样式",
+    "control": "应用样式",
+    "action": "将当前颜色样式应用给选中画板",
+    "observed": "错误提示 []，对话框可见 true。未核对导出结果",
+    "status": "部分"
+  },
+  {
+    "group": "变量与样式",
+    "control": "从选区更新样式",
+    "action": "用当前画板刷新样式",
+    "observed": "色值 354657",
+    "status": "通过"
+  },
+  {
+    "group": "变量与样式",
+    "control": "删除样式",
+    "action": "删除已应用的临时颜色样式",
+    "observed": "页脚 8 个变量 · 5 个样式\n本地文件，提示 [\"样式引用类型不匹配\\n×\"]。已有引用时错误未指出引用位置",
+    "status": "问题",
+    "shot": "59-style-error.png"
+  },
+  {
+    "group": "变量与样式",
+    "control": "变量页签",
+    "action": "从样式切回变量",
+    "observed": "表格行数 8",
+    "status": "通过"
+  },
+  {
+    "group": "变量与样式",
+    "control": "导出设计系统",
+    "action": "导出本次合成变量为 JSON",
+    "observed": "文件 forma-design-system.json，变量数 8",
+    "status": "通过"
+  },
+  {
+    "group": "变量与样式",
+    "control": "导入设计系统 · 无效文件",
+    "action": "选择空对象 JSON",
+    "observed": "提示 设计系统文件格式不支持\n×",
+    "status": "通过"
+  },
+  {
+    "group": "变量与样式",
+    "control": "清除设计系统错误",
+    "action": "点错误旁的关闭",
+    "observed": "余 0 项",
+    "status": "通过"
+  },
+  {
+    "group": "变量与样式",
+    "control": "导入设计系统",
+    "action": "重选刚导出的合成 JSON",
+    "observed": "页脚 8 个变量 · 5 个样式\n本地文件，错误 []",
+    "status": "通过"
+  },
+  {
+    "group": "变量与样式",
+    "control": "添加 Forma 基础体系",
+    "action": "点击左侧添加",
+    "observed": "页脚 48 个变量 · 13 个样式\n本地文件，当前集合 结算",
+    "status": "通过"
+  },
+  {
+    "group": "变量与样式",
+    "control": "变量弹层拖动",
+    "action": "拖动标题至窗口最右下角",
+    "observed": "右侧、底部留白分别为 6、6 px",
+    "status": "通过",
+    "shot": "58-drag.png"
+  },
+  {
+    "group": "变量与样式",
+    "control": "变量弹层 Esc",
+    "action": "拖动后按 Esc",
+    "observed": "弹层个数 0，焦点 管理原型变量",
+    "status": "通过"
+  },
+  {
+    "group": "变量与样式",
+    "control": "关闭变量与样式",
+    "action": "点弹层右上角关闭",
+    "observed": "弹层个数 0，焦点 管理原型变量",
+    "status": "通过"
+  },
+  {
+    "group": "边界与预览",
+    "control": "其他图层报错",
+    "action": "选普通按钮 Next 并翻到末尾",
+    "observed": "底部出现别层的错误「Dangling · 目标图层已删除」，没有点击定位入口，易与当前层混淆",
+    "status": "问题",
+    "shot": "40-unrelated.png"
+  },
+  {
+    "group": "边界与预览",
+    "control": "目标失效",
+    "action": "选包含悬空目标的 Dangling",
+    "observed": "目标框 目标已删除，定位按钮禁用 true",
+    "status": "通过",
+    "shot": "41-missing.png"
+  },
+  {
+    "group": "边界与预览",
+    "control": "修复目标",
+    "action": "改选详情页",
+    "observed": "当前错误数 0",
+    "status": "通过"
+  },
+  {
+    "group": "边界与预览",
+    "control": "单分支动作上限",
+    "action": "63 个动作时再添加一次",
+    "observed": "现有 64 个，添加按钮禁用 true，滚动高度 3176 px。无序号与收起入口",
+    "status": "问题",
+    "shot": "42-64-actions.png"
+  },
+  {
+    "group": "边界与预览",
+    "control": "从上限恢复",
+    "action": "删除末行",
+    "observed": "动作数 63，加号重新启用 true",
+    "status": "通过"
+  },
+  {
+    "group": "边界与预览",
+    "control": "附加交互上限",
+    "action": "空按钮连续点 16 次添加交互",
+    "observed": "触发器 17 个，其中 16 个悬停，添加禁用 true，滚动高度 5173 px。没有重复提示",
+    "status": "问题",
+    "shot": "43-17-rules.png"
+  },
+  {
+    "group": "边界与预览",
+    "control": "触发器上限后删除",
+    "action": "删除第一条附加交互",
+    "observed": "新增恢复 true，焦点 交互 2 触发方式",
+    "status": "通过"
+  },
+  {
+    "group": "边界与预览",
+    "control": "联网分支预览",
+    "action": "选 Guard，打开预览并点击该控件",
+    "observed": "详情画板 Detail 可见 true",
+    "status": "通过",
+    "shot": "44-online.png"
+  },
+  {
+    "group": "边界与预览",
+    "control": "离线分支预览",
+    "action": "浏览器网络模拟离线，重新预览并点同一控件",
+    "observed": "浮层 Sheet 可见 true",
+    "status": "通过",
+    "shot": "45-offline.png"
+  },
+  {
+    "group": "边界与预览",
+    "control": "Esc 关闭浮层",
+    "action": "播放中按 Esc",
+    "observed": "浮层数 0，预览关闭入口数 1",
+    "status": "通过"
+  },
+  {
+    "group": "边界与预览",
+    "control": "进度控件点击预览",
+    "action": "添加值变化时跳转到 Detail，预览中点进度条",
+    "observed": "控件外层角色、Tab 顺序、进度值为 [null,-1,\"0.5\"]，Detail 出现 false。仅核对点击结果，不外推自动变化",
+    "status": "部分",
+    "shot": "46-progress.png"
+  },
+  {
+    "group": "边界与预览",
+    "control": "进度值变化联动",
+    "action": "保持进度条「值变化时 → 详情」规则。让另一控件将进度从 0.5 改为 0.75，预览并点击该控件",
+    "observed": "进度条 aria-valuenow 从 0.5 到 0.75，进入详情 false。面板未说明哪些更新能触发值变化",
+    "status": "问题",
+    "shot": "47-progress-change.png"
+  },
+  {
+    "group": "空文件与新增",
+    "control": "无流程起点",
+    "action": "打开只有一个画板且没设流程起点的文档",
+    "observed": "流程列表数 0，名称框占位符 输入流程名称",
+    "status": "通过",
+    "shot": "60-empty.png"
+  },
+  {
+    "group": "空文件与新增",
+    "control": "创建第一条流程",
+    "action": "填入首个流程",
+    "observed": "出现 全部流程起点 · 1，起点行可见 false",
+    "status": "通过"
+  },
+  {
+    "group": "空文件与新增",
+    "control": "清空最后一条流程",
+    "action": "名称清空并回车，再按 Tab",
+    "observed": "列表数 0，回车后焦点 BODY，Tab 后焦点 流程名称",
+    "status": "问题"
+  },
+  {
+    "group": "空文件与新增",
+    "control": "空文件条件",
+    "action": "无变量时检查条件框",
+    "observed": "选项 暂无变量，禁用 true",
+    "status": "禁用"
+  },
+  {
+    "group": "空文件与新增",
+    "control": "唯一画板新增动作",
+    "action": "画板选中时添加首个动作",
+    "observed": "直接生成 navigate，目标 Home，与当前画板相同",
+    "status": "问题",
+    "shot": "61-self.png"
+  },
+  {
+    "group": "空文件与新增",
+    "control": "空文件 · 设置控件状态",
+    "action": "检查无变量、无控件时的动作菜单",
+    "observed": "该选项 disabled 为 true，未强制选择",
+    "status": "禁用"
+  },
+  {
+    "group": "空文件与新增",
+    "control": "空文件 · 设置变量",
+    "action": "检查无变量、无控件时的动作菜单",
+    "observed": "该选项 disabled 为 true，未强制选择",
+    "status": "禁用"
+  },
+  {
+    "group": "空文件与新增",
+    "control": "空文件 · 切换布尔变量",
+    "action": "检查无变量、无控件时的动作菜单",
+    "observed": "该选项 disabled 为 true，未强制选择",
+    "status": "禁用"
+  },
+  {
+    "group": "空文件与新增",
+    "control": "空文件 · 写入触发值",
+    "action": "检查无变量、无控件时的动作菜单",
+    "observed": "该选项 disabled 为 true，未强制选择",
+    "status": "禁用"
+  },
+  {
+    "group": "空文件与新增",
+    "control": "空变量对话框",
+    "action": "点管理原型变量",
+    "observed": "页脚 0 个变量 · 0 个样式\n本地文件，新建变量禁用 true",
+    "status": "通过",
+    "shot": "62-empty-dialog.png"
+  },
+  {
+    "group": "空文件与新增",
+    "control": "新变量写回",
+    "action": "从原型入口创建布尔变量并关闭弹窗",
+    "observed": "条件框禁用 false，候选 无、布尔/New 1，动作菜单禁用项 设置控件状态",
+    "status": "通过"
+  },
+  {
+    "group": "空文件与新增",
+    "control": "删除原型条件引用的变量",
+    "action": "先用新变量设条件，再打开变量面板尝试删除，无二次确认",
+    "observed": "页脚 0 个变量 · 0 个样式\n本地文件，错误 []",
+    "status": "问题",
+    "shot": "63-delete-condition.png"
+  },
+  {
+    "group": "空文件与新增",
+    "control": "删除条件变量后返回原型",
+    "action": "关闭变量面板，检查条件与报错",
+    "observed": "选中项 变量已删除，错误 [\"iPhone 16 · 缺少变量 6d1ccd0b-c098-4d0b-a382-dea78ae428c4\"]",
+    "status": "问题",
+    "shot": "64-after-delete.png"
+  },
+  {
+    "group": "空文件与新增",
+    "control": "条件报错定位",
+    "action": "滚至面板末端",
+    "observed": "错误为纯文本，定位按钮数 0",
+    "status": "问题",
+    "shot": "65-dangling-id.png"
+  },
+  {
+    "group": "空文件与新增",
+    "control": "恢复条件变量",
+    "action": "关闭面板并撤销删除",
+    "observed": "选中项 布尔/New 1，错误数 0",
+    "status": "通过"
+  },
+  {
+    "group": "空文件与新增",
+    "control": "空选区",
+    "action": "撤销后按 Esc",
+    "observed": "空选提示 选择单个图层以编辑交互，原型选中 true",
+    "status": "通过"
+  }
+]

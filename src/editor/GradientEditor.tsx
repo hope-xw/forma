@@ -1,3 +1,4 @@
+import { Minus, Plus } from "./icons";
 import { maxGradientStops } from "../domain/document-limits";
 import { previewGeometry } from "../application/geometry-preview";
 import { useContext, useRef, useLayoutEffect } from "react";
@@ -166,7 +167,7 @@ export function GradientControls({
       }
     >
       <option value="" hidden>
-        Mixed
+        多值
       </option>
       <option value="solid">纯色</option>
       <option value="linear">线性渐变</option>
@@ -214,7 +215,7 @@ export function GradientControls({
                 min={0}
                 max={360}
                 disabled={disabled}
-                placeholder="Mixed"
+                placeholder="多值"
                 value={common((g) => g?.angle)}
                 onCommit={(angle) =>
                   edit(
@@ -278,7 +279,7 @@ export function GradientControls({
                   }}
                 >
                   <option value="mixed" hidden>
-                    Mixed
+                    多值
                   </option>
                   <option value="">直接颜色</option>
                   {Object.values(system.variables)
@@ -300,7 +301,7 @@ export function GradientControls({
                 min={0}
                 max={100}
                 disabled={disabled}
-                placeholder="Mixed"
+                placeholder="多值"
                 value={common((g) => Math.round(g!.stops[index].offset * 100))}
                 onCommit={(value) => editStop(index, { offset: value / 100 })}
               />
@@ -319,7 +320,7 @@ export function GradientControls({
                   )
                 }
               >
-                −
+                <Minus size={14} />
               </button>
             </div>
           ))}
@@ -339,7 +340,8 @@ export function GradientControls({
               )
             }
           >
-            + 色标
+            <Plus size={14} />
+            添加色标
           </button>
         </>
       )}

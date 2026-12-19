@@ -6,7 +6,7 @@ import {
   Smartphone,
   Tablet,
   Watch,
-} from "lucide-react";
+} from "./icons";
 
 export function isDesktopRuntime(): boolean {
   return (

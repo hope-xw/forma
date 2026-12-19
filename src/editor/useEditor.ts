@@ -117,9 +117,28 @@ export function useEditor(options?: import("./useDocument").EditorFileOptions) {
     [committed, selection],
   );
   const [tool, setTool] = useState<Tool>("select");
-  const [editing, setEditing] = useState<string | null>(null);
+  const [editTarget, setEditing] = useState<string | null>(null);
+  // Drop the vector overlay and its global key handlers in the same render
+  // that changes the selection. Inline text commits through its own blur path.
+  const target = editTarget ? findLayer(committed, editTarget) : undefined;
+  const editing =
+    !target ||
+    (target.type === "vector" &&
+      (selection.length !== 1 ||
+        selection[0] !== target.id ||
+        tool !== "select" ||
+        devMode ||
+        !target.vector ||
+        isLocked(committed, target.id) ||
+        !isVisible(committed, target.id) ||
+        instanceOwner(committed, target.id)))
+      ? null
+      : target.id;
+  useLayoutEffect(() => {
+    if (editTarget && !editing) setEditing(null);
+  }, [editTarget, editing]);
   const [cropping, setCropping] = useState<string | null>(null);
-  useEffect(() => {
+  useLayoutEffect(() => {
     if (!cropping) return;
     const node = findLayer(committed, cropping);
     if (
@@ -129,10 +148,12 @@ export function useEditor(options?: import("./useDocument").EditorFileOptions) {
       node.image.fit === "tile" ||
       editing ||
       tool !== "select" ||
-      isLocked(committed, cropping)
+      devMode ||
+      isLocked(committed, cropping) ||
+      !isVisible(committed, cropping)
     )
       setCropping(null);
-  }, [cropping, committed, selection, editing, tool]);
+  }, [cropping, committed, selection, editing, tool, devMode]);
   const [renaming, setRenaming] = useState<string | null>(null);
   const [palette, setPalette] = useState(false);
   const [rulers, setRulers] = useState(false);
@@ -146,8 +167,7 @@ export function useEditor(options?: import("./useDocument").EditorFileOptions) {
       const next = previous.filter((id) => !!findLayer(committed, id));
       return next.length === previous.length ? previous : next;
     });
-    if (editing && !findLayer(committed, editing)) setEditing(null);
-  }, [committed, editing]);
+  }, [committed]);
   const selections = useRef(new WeakMap<typeof committed, string[]>());
   // A drag-copy preview can select IDs that do not exist in the undo snapshot.
   if (doc === committed || selection.every((id) => findLayer(committed, id)))
@@ -705,7 +725,13 @@ export function useEditor(options?: import("./useDocument").EditorFileOptions) {
         node.type === "button" ||
         (node.type === "vector" && !instanceOwner(committed, node.id))
       ) {
-        if (!isLocked(committed, node.id)) setEditing(node.id);
+        if (!isLocked(committed, node.id)) {
+          if (node.type === "vector") {
+            setTool("select");
+            if (selection.length > 1) setSelection([node.id]);
+          }
+          setEditing(node.id);
+        }
       } else {
         const child = committed.nodes.find(
           (n) =>
@@ -770,6 +796,7 @@ export function useEditor(options?: import("./useDocument").EditorFileOptions) {
     add,
     tool,
     editing,
+    cropping,
     importAssets,
     remove,
     navigate,
@@ -785,6 +812,7 @@ export function useEditor(options?: import("./useDocument").EditorFileOptions) {
     add,
     tool,
     editing,
+    cropping,
     importAssets,
     remove,
     navigate,
@@ -807,6 +835,17 @@ export function useEditor(options?: import("./useDocument").EditorFileOptions) {
         return;
       const mod = e.metaKey || e.ctrlKey,
         k = e.key.toLowerCase();
+      // The crop surface handles these keys itself. If focus has moved to
+      // a toolbar, do not turn the same keys into a layer or camera edit.
+      if (current.current.cropping && !mod) {
+        if (e.key === "Escape") {
+          e.preventDefault();
+          setCropping(null);
+          return;
+        }
+        if (e.key.startsWith("Arrow") || ["+", "=", "-"].includes(e.key))
+          return;
+      }
       let action: ActionId | undefined;
       if (current.current.actionEligibility.devMode) {
         if (mod && (k === "b" || (k === "e" && !e.shiftKey))) return;

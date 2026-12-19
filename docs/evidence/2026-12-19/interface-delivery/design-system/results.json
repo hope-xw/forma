@@ -1,0 +1,160 @@
+{
+  "engine": "159.0.8154.110",
+  "observations": [
+    {
+      "group": "design-system",
+      "action": "分组 · 状态",
+      "observed": "2 行"
+    },
+    {
+      "group": "design-system",
+      "action": "分组 · 数量",
+      "observed": "2 行"
+    },
+    {
+      "group": "design-system",
+      "action": "分组 · 文案",
+      "observed": "2 行"
+    },
+    {
+      "group": "design-system",
+      "action": "分组 · 颜色",
+      "observed": "2 行"
+    },
+    {
+      "group": "design-system",
+      "action": "分组 · 全部变量",
+      "observed": "8 行"
+    },
+    {
+      "group": "design-system",
+      "action": "搜索、新建模式、切换默认",
+      "observed": "库存复制为 3，夜间成为默认后不可删除",
+      "shot": "01-modes.png"
+    },
+    {
+      "group": "design-system",
+      "action": "变量描述",
+      "observed": "已写入 当前库存"
+    },
+    {
+      "group": "design-system",
+      "action": "变量代码名称",
+      "observed": "已写入 inventory"
+    },
+    {
+      "group": "design-system",
+      "action": "Web (CSS) 代码语法",
+      "observed": "已写入 --inventory"
+    },
+    {
+      "group": "design-system",
+      "action": "React 代码语法",
+      "observed": "已写入 shop.inventory"
+    },
+    {
+      "group": "design-system",
+      "action": "iOS 代码语法",
+      "observed": "已写入 Shop.inventory"
+    },
+    {
+      "group": "design-system",
+      "action": "Android 代码语法",
+      "observed": "已写入 R.integer.inventory"
+    },
+    {
+      "group": "design-system",
+      "action": "逐一点击数值变量的 33 个作用域",
+      "observed": "库存为 3 时拒绝 不透明度、填充透明度、文字透明度、描边透明度、字重，只展示中文约束",
+      "shot": "02-weight.png"
+    },
+    {
+      "group": "design-system",
+      "action": "取消作用域限制",
+      "observed": "显示不限用途",
+      "shot": "03-scope.png"
+    },
+    {
+      "group": "design-system",
+      "action": "数值、布尔、文字、颜色",
+      "observed": "可清空回退、撤销重做，布尔项为假，色块上层切至 HSL",
+      "shot": "04-color.png"
+    },
+    {
+      "group": "design-system",
+      "action": "别名所用变量删除保护",
+      "observed": "仍有 1 处引用，请先替换或解除关联。「数量/单价」用于变量「数量/库存」的引用。",
+      "shot": "05-alias.png"
+    },
+    {
+      "group": "design-system",
+      "action": "新建、改名、删除集合和变量",
+      "observed": "无引用的临时内容可删除，返回结算"
+    },
+    {
+      "group": "design-system",
+      "action": "渐变叠加、应用并尝试删除被引用样式",
+      "observed": "仍有 1 处引用，请先替换或解除关联。「颜色样式 1」用于页面一 / iPhone 16 的样式。",
+      "shot": "06-protected-paint.png"
+    },
+    {
+      "group": "design-system",
+      "action": "新建并修改 颜色样式 1",
+      "observed": "未见校验错误",
+      "shot": "07-paint.png"
+    },
+    {
+      "group": "design-system",
+      "action": "新建并修改 描边样式 1",
+      "observed": "未见校验错误",
+      "shot": "07-stroke.png"
+    },
+    {
+      "group": "design-system",
+      "action": "新建并修改 文字样式 1",
+      "observed": "未见校验错误",
+      "shot": "07-text.png"
+    },
+    {
+      "group": "design-system",
+      "action": "新建并修改 效果样式 1",
+      "observed": "未见校验错误",
+      "shot": "07-effect.png"
+    },
+    {
+      "group": "design-system",
+      "action": "断点展开、添加、填写",
+      "observed": "断点宽度 720，2 列",
+      "shot": "07-breakpoint.png"
+    },
+    {
+      "group": "design-system",
+      "action": "新建并修改 网格样式 1",
+      "observed": "未见校验错误",
+      "shot": "07-grid.png"
+    },
+    {
+      "group": "design-system",
+      "action": "无效导入",
+      "observed": "设计系统文件格式不支持"
+    },
+    {
+      "group": "design-system",
+      "action": "导出重导和基础体系",
+      "observed": "48 个变量 · 13 个样式\n本地文件",
+      "shot": "08-imported.png"
+    },
+    {
+      "group": "design-system",
+      "action": "短窗拖到右下角",
+      "observed": "窗口没有越界",
+      "shot": "09-clamp.png"
+    },
+    {
+      "group": "design-system",
+      "action": "Esc 关闭与重新打开",
+      "observed": "原型入口和主工具栏入口均可用"
+    }
+  ],
+  "errors": []
+}

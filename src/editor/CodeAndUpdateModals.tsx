@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react";
-import { Check, Copy, Download, FileDiff, X } from "lucide-react";
+import { Check, Copy, Download, FileDiff, X } from "./icons";
 import type { DesignDocument } from "../domain/document";
 import { exportInteractiveReact, pageForExport } from "../compiler/runtime";
 import { exportTokenFiles } from "../compiler/design-tokens";

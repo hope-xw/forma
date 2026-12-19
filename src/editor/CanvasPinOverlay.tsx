@@ -5,7 +5,7 @@ import {
   type KeyboardEvent as ReactKeyboardEvent,
   type PointerEvent as ReactPointerEvent,
 } from "react";
-import { AlertTriangle, MapPin, Send, Sparkles, Trash2, X } from "lucide-react";
+import { AlertTriangle, MapPin, Send, Sparkles, Trash2, X } from "./icons";
 import {
   MAX_PINS_PER_BATCH,
   MAX_PIN_PROMPT_CHARS,

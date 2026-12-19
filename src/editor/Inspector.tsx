@@ -1,14 +1,21 @@
+import { layerIcon } from "./layer-icon";
+import { localMasters } from "../domain/component-masters";
+import { ControlInspector } from "./ControlInspector";
 import {
   getAlignEligibility,
   isEditActionEnabled,
   type ActionId,
 } from "./actions";
 import { maxLayerDimension } from "../domain/document-limits";
-import { editableRules, saveRules } from "../domain/layout-breakpoints";
+import {
+  editableRules,
+  layoutRuleAt,
+  saveRules,
+} from "../domain/layout-breakpoints";
 import { LayoutBreakpoints } from "./LayoutBreakpoints";
 import { FontAssets } from "./FontAssets";
 import { GridTracks } from "./GridTracks";
-import { typeSettings } from "../domain/font-settings";
+import { typeSettings, validFontSettings } from "../domain/font-settings";
 import {
   useCallback,
   useContext,
@@ -21,6 +28,9 @@ import { createPortal } from "react-dom";
 import { findLayer, childrenOf } from "../domain/scene-index";
 import {
   flow,
+  flowGap,
+  gridSettings,
+  supportsOverlap,
   sizingMode,
   modeKey,
   type Axis,
@@ -45,17 +55,24 @@ import {
   AlignVerticalJustifyStart,
   AlignVerticalJustifyCenter,
   AlignVerticalJustifyEnd,
-  Move,
-  ArrowRight as RowFlow,
-  ArrowDown as ColumnFlow,
-  Scan,
-  Blend,
+  FreeLayout,
+  RowLayout as RowFlow,
+  ColumnLayout as ColumnFlow,
+  Corners,
+  PaddingSides,
+  StrokeSides,
+  Mask,
+  ReleaseMask,
   WrapText,
   Grid2X2,
+  Tidy,
+  Flatten,
+  SpaceX,
+  SpaceY,
   FlipHorizontal2,
   FlipVertical2,
-  RotateCw,
-  Crosshair,
+  TurnClockwise,
+  AbsolutePosition,
   Eye,
   EyeOff,
   Link2,
@@ -69,34 +86,17 @@ import {
   Italic,
   Underline,
   Strikethrough,
-  MoreHorizontal,
-  Code2,
+  Layers as MultipleLayers,
+  Ellipsis,
+  DevReady,
   LayoutPanelTop,
   Scissors,
-  Shapes,
+  OutlinePath,
   Sparkles,
   X,
-} from "lucide-react";
+} from "./icons";
 
-const BLEND_MODE_LABELS: Record<string, string> = {
-  "pass-through": "穿透",
-  normal: "正常",
-  multiply: "正片叠底",
-  screen: "滤色",
-  overlay: "叠加",
-  darken: "变暗",
-  lighten: "变亮",
-  "color-dodge": "颜色减淡",
-  "color-burn": "颜色加深",
-  "hard-light": "强光",
-  "soft-light": "柔光",
-  difference: "差值",
-  exclusion: "排除",
-  hue: "色相",
-  saturation: "饱和度",
-  color: "颜色",
-  luminosity: "明度",
-};
+import { BLEND_MODE_LABELS } from "./blend-modes";
 import type { DesignDocument, DesignNode, NodeStyle } from "../domain/document";
 import {
   ancestors,
@@ -206,11 +206,15 @@ function Field({
   value,
   onCommit,
   onPreview,
+  validate,
   disabled = false,
   percent = false,
   numeric: isNumeric = false,
   disabledHint,
+  hint,
+  constrained,
   list,
+  multilineExample,
   children,
 }: {
   property?: keyof NodeStyle;
@@ -220,13 +224,18 @@ function Field({
   value: string | number | undefined;
   onCommit(value: string): void;
   onPreview?(value: string): void;
+  validate?(value: string): string | undefined;
   disabled?: boolean;
   percent?: boolean;
   numeric?: boolean;
   disabledHint?: string;
+  hint?: string;
+  constrained?: boolean;
   list?: string;
+  multilineExample?: string;
   children?: React.ReactNode;
 }) {
+  const Entry = multilineExample ? "textarea" : "input";
   const displayValue =
     value === undefined
       ? ""
@@ -237,12 +246,15 @@ function Field({
               ? Math.round(value * 100) / 100
               : value,
         );
-  const [draft, setDraft] = useState(displayValue);
+  // A released preview can have the same value as the committed document.
+  // Drop the local override instead of restoring the pointerdown snapshot.
+  const [override, setDraft] = useState<string | null>(null);
+  const draft = override ?? displayValue;
   const cancelledRef = useRef(false);
-  const [invalid, setInvalid] = useState(false);
+  const [invalid, setInvalid] = useState<string>();
   useLayoutEffect(() => {
-    setDraft(displayValue);
-    setInvalid(false);
+    setDraft(null);
+    setInvalid(undefined);
   }, [displayValue, disabled]);
   const parseDraft = (raw: string) => {
     const unit = percent ? "%" : suffix;
@@ -252,7 +264,12 @@ function Field({
     );
   };
   const canScrub = isNumeric && !disabled && typeof value === "number";
+  const validationMessage = (raw: string) =>
+    isNumeric && raw.trim() && parseDraft(raw) === null
+      ? "请输入数字或四则运算，按 Esc 恢复"
+      : validate?.(raw);
   const stopScrub = useRef<(() => void) | null>(null);
+  const dragged = useRef(false);
   useLayoutEffect(() => () => stopScrub.current?.(), [disabled]);
   const scrub = (ev: React.PointerEvent) => {
     if (
@@ -264,6 +281,7 @@ function Field({
     )
       return;
     ev.preventDefault();
+    dragged.current = false;
     const startX = ev.clientX;
     const base = percent ? Math.round(value * 10000) / 100 : value;
     const target = ev.currentTarget as HTMLElement;
@@ -277,6 +295,7 @@ function Field({
         Math.round((base + Math.round(dx / 2) * step) * 100) / 100;
       const next = percent ? Math.max(0, Math.min(100, rawNext)) : rawNext;
       if (next !== last) {
+        dragged.current = true;
         last = next;
         setDraft(String(next));
         onPreview?.(percent ? String(next / 100) : String(next));
@@ -288,15 +307,28 @@ function Field({
       target.removeEventListener("pointerup", onUp);
       target.removeEventListener("pointercancel", onUp);
       target.removeEventListener("lostpointercapture", onUp);
+      window.removeEventListener("keydown", cancelOnEscape, true);
+      window.removeEventListener("blur", cancel);
     };
-    stopScrub.current = () => {
+    const cancel = () => {
       detach();
+      setDraft(null);
       onPreview?.("");
+      if (target.hasPointerCapture?.(ev.pointerId))
+        target.releasePointerCapture(ev.pointerId);
     };
+    const cancelOnEscape = (event: KeyboardEvent) => {
+      if (event.key !== "Escape" || event.isComposing) return;
+      event.preventDefault();
+      event.stopPropagation();
+      dragged.current = true;
+      cancel();
+    };
+    stopScrub.current = cancel;
     const onUp = (event: PointerEvent) => {
       if (event.pointerId !== ev.pointerId) return;
       detach();
-      setDraft(displayValue);
+      setDraft(null);
       if (event.type === "pointerup" && last !== base)
         onCommit(
           percent
@@ -309,30 +341,41 @@ function Field({
     target.addEventListener("pointerup", onUp);
     target.addEventListener("pointercancel", onUp);
     target.addEventListener("lostpointercapture", onUp);
+    window.addEventListener("keydown", cancelOnEscape, true);
+    window.addEventListener("blur", cancel);
   };
   return (
     <label
       className="property-field"
       title={label}
       data-tip={label}
+      style={
+        constrained && !invalid && !disabled
+          ? { borderColor: "var(--figma-blue)" }
+          : undefined
+      }
       data-tip-desc={
         invalid
-          ? "请输入数字或四则运算，按 Esc 恢复"
+          ? invalid
           : disabled
             ? disabledHint
-            : isNumeric
-              ? (value === undefined
-                  ? "所选图层的值不同，输入后统一修改。"
-                  : canScrub
-                    ? "左右拖动图标，"
-                    : "") + "↑↓ 调整，Shift ×10，⌥ ×0.1，支持四则运算"
-              : undefined
+            : (hint ??
+              (isNumeric
+                ? (value === undefined
+                    ? "所选图层的值不同，输入后统一修改。"
+                    : canScrub
+                      ? "左右拖动图标，"
+                      : "") + "↑↓ 调整，Shift ×10，⌥ ×0.1，支持四则运算"
+                : undefined))
       }
       data-tip-side="top"
     >
       <span
         className={`field-prefix ${canScrub ? "scrubbable" : ""}`}
         onPointerDown={scrub}
+        onClick={(event) => {
+          if (dragged.current) event.preventDefault();
+        }}
       >
         {prefixText ? (
           <span aria-hidden>{prefixText}</span>
@@ -340,34 +383,38 @@ function Field({
           <PropertyGlyph property={property} label={label} />
         )}
       </span>
-      <input
+      <Entry
         aria-label={label}
         disabled={disabled}
+        rows={multilineExample ? 2 : undefined}
         list={list}
-        aria-invalid={invalid || undefined}
-        aria-description={
-          invalid
-            ? "请输入数字或四则运算，按 Esc 恢复"
-            : disabled
-              ? disabledHint
-              : undefined
-        }
+        aria-invalid={invalid ? true : undefined}
+        aria-description={invalid ? invalid : disabled ? disabledHint : hint}
         value={draft}
-        placeholder={value === undefined ? "Mixed" : ""}
+        placeholder={value === undefined ? "多值" : (multilineExample ?? "")}
         onFocus={(e) => {
           cancelledRef.current = false;
           e.currentTarget.select();
         }}
         onChange={(e) => {
-          setInvalid(false);
+          setInvalid(undefined);
           setDraft(e.target.value);
         }}
         onBlur={(event) => {
-          setInvalid(false);
           const input = event.currentTarget.value;
-          setDraft(displayValue);
+          const error =
+            !cancelledRef.current && !disabled && validationMessage(input);
+          if (error) {
+            setInvalid(error);
+            return;
+          }
+          setInvalid(undefined);
+          setDraft(null);
           if (disabled || cancelledRef.current) return;
-          if ((input !== "" || !isNumeric) && input !== displayValue) {
+          if (
+            (input !== "" || !isNumeric) &&
+            (input !== displayValue || (constrained && override !== null))
+          ) {
             if (isNumeric) {
               const computed = parseDraft(input);
               if (computed === null) return;
@@ -393,26 +440,51 @@ function Field({
               (e.shiftKey ? 10 : e.altKey ? 0.1 : 1);
             const next = Math.round((cur + delta) * 100) / 100;
             const clamped = percent ? Math.max(0, Math.min(100, next)) : next;
-            setDraft(String(clamped));
+            setDraft(null);
             onCommit(percent ? String(clamped / 100) : String(clamped));
             return;
           }
           if (e.key === "Enter") {
             e.preventDefault();
-            if (isNumeric && draft.trim() && parseDraft(draft) === null) {
-              setInvalid(true);
+            const error = validationMessage(draft);
+            if (error) {
+              setInvalid(error);
               e.currentTarget.select();
               return;
             }
             e.currentTarget.blur();
           }
           if (e.key === "Escape") {
-            setDraft(displayValue);
+            e.preventDefault();
+            e.stopPropagation();
+            setDraft(null);
+            setInvalid(undefined);
             cancelledRef.current = true;
             e.currentTarget.blur();
           }
         }}
       />
+      {multilineExample && !disabled && !draft && (
+        <button
+          type="button"
+          className="font-example"
+          aria-label={`填入${label}示例`}
+          onClick={(event) => {
+            const area =
+              event.currentTarget.parentElement?.querySelector("textarea");
+            setDraft(multilineExample);
+            setInvalid(undefined);
+            area?.focus();
+          }}
+        >
+          填入示例
+        </button>
+      )}
+      {multilineExample && invalid && (
+        <small className="component-field-error" role="alert">
+          {invalid}
+        </small>
+      )}
       {percent && <small>%</small>}
       {!percent && suffix && <small>{suffix}</small>}
       {children}
@@ -452,6 +524,28 @@ const paddingEdges = [
 function paddingSides(style: NodeStyle) {
   const p = style.padding;
   return style.insets ?? { top: p, right: p, bottom: p, left: p };
+}
+function radiusCorners(style: NodeStyle) {
+  const r = style.radius;
+  return style.corners ?? { tl: r, tr: r, br: r, bl: r };
+}
+function strokeWidths(style: NodeStyle) {
+  const w = style.strokeWidth ?? 0;
+  return (["top", "right", "bottom", "left"] as const).map(
+    (edge) => style.strokeSides?.[edge] ?? w,
+  );
+}
+function uniformValue(
+  style: NodeStyle,
+  group: "insets" | "corners" | "strokeSides",
+) {
+  const values =
+    group === "insets"
+      ? Object.values(paddingSides(style))
+      : group === "corners"
+        ? Object.values(radiusCorners(style))
+        : strokeWidths(style);
+  return values.every((v) => v === values[0]) ? values[0] : undefined;
 }
 
 const alignHints = {
@@ -598,6 +692,10 @@ function InspectorPanel({
     smoothingPending.current = null;
   }, [scope, previewBlocked]);
   const [ratio, setRatio] = useState(false);
+  // Expansion is local UI state. Only an explicit value edit changes the document.
+  const [insetsOpen, setInsetsOpen] = useState<boolean>();
+  const [cornersOpen, setCornersOpen] = useState<boolean>();
+  const [strokesOpen, setStrokesOpen] = useState<boolean>();
   const [moreOpen, setMoreOpen] = useState(false);
   const [blurOpen, setBlurOpen] = useState(false);
   const [typeDetailsOpen, setTypeDetailsOpen] = useState(false);
@@ -633,6 +731,9 @@ function InspectorPanel({
     ) : null;
   useLayoutEffect(() => {
     setRatio(false);
+    setInsetsOpen(undefined);
+    setCornersOpen(undefined);
+    setStrokesOpen(undefined);
     setTypeDetailsOpen(false);
   }, [scope]);
   const typeOpen = typeDetailsOpen && tabActive && !anyLocked;
@@ -736,7 +837,7 @@ function InspectorPanel({
         }
       >
         <option value="" hidden>
-          Mixed
+          多值
         </option>
         <option value="fixed">固定</option>
         <option value="hug" disabled={!canHug}>
@@ -752,7 +853,7 @@ function InspectorPanel({
     nodes.every((n) => get(n) === get(node)) ? get(node) : undefined;
   const smoothing = common((n) => n.style.cornerSmoothing ?? 0);
   const smoothingText =
-    smoothing === undefined ? "Mixed" : Math.round(smoothing * 100) + "%";
+    smoothing === undefined ? "多值" : Math.round(smoothing * 100) + "%";
   function finishSmoothing() {
     const ops = smoothingPending.current;
     smoothingPending.current = null;
@@ -763,6 +864,11 @@ function InspectorPanel({
     anyLocked || nodes.some((n) => !!instanceOwner(e.doc, n.id));
   const hasInsets = nodes.some((n) => !!n.style.insets);
   const allInsets = nodes.every((n) => !!n.style.insets);
+  const showInsets = insetsOpen ?? hasInsets;
+  const showCorners =
+    nodes.length === 1 && (cornersOpen ?? !!node.style.corners);
+  const showStrokes =
+    nodes.length === 1 && (strokesOpen ?? !!node.style.strokeSides);
   const hasRowGap = nodes.every(
     (n) =>
       n.style.layout === "grid" || (n.style.layout === "row" && n.style.wrap),
@@ -771,6 +877,34 @@ function InspectorPanel({
   const inGrid = gridParents.every((p) => p?.style.layout === "grid");
   const fixedGrid =
     inGrid && gridParents.every((p) => !p?.style.minColumnWidth);
+  const gridParent =
+    fixedGrid && nodes.length === 1 ? gridParents[0] : undefined;
+  const gridCount = gridParent
+    ? gridSettings(gridParent, bounds.get(gridParent.id)?.width).count
+    : 0;
+  const actualSpan = gridCount
+    ? Math.min(gridCount, node.style.columnSpan ?? 1)
+    : 0;
+  const actualColumn =
+    gridCount && node.style.gridCell
+      ? Math.min(node.style.gridCell.column, gridCount - actualSpan + 1)
+      : undefined;
+  const limitedGrid =
+    !!gridCount &&
+    (actualSpan !== (node.style.columnSpan ?? 1) ||
+      actualColumn !== node.style.gridCell?.column);
+  const gridSummary = limitedGrid
+    ? `当前 ${gridCount} 列，${actualColumn ? `从第 ${actualColumn} 列起` : ""}跨 ${actualSpan} 列`
+    : undefined;
+  const distributed = nodes.every(
+    (n) =>
+      n.style.justifyContent === "space-between" &&
+      ["row", "column"].includes(n.style.layout),
+  );
+  const maskInBooleanGroup =
+    nodes.length > 1 &&
+    !!gridParents[0]?.booleanOperation &&
+    nodes.every((n) => n.parentId === gridParents[0]?.id);
   const hasAutoLayoutParent = nodes.every((n) => {
     const p = parentOf(n);
     return (
@@ -799,6 +933,13 @@ function InspectorPanel({
     e.doc.nodes.find((n) => e.selection.includes(n.id))?.image;
   const allowed = (id: ActionId) =>
     isEditActionEnabled(id, e.actionEligibility);
+  const SelectionIcon =
+    nodes.length === 1
+      ? layerIcon(
+          node,
+          localMasters(e.committed).some((m) => m.nodeId === node.id),
+        )
+      : MultipleLayers;
   const { canAlign, canDistribute, reason } = getAlignEligibility(
     e.doc,
     e.selection,
@@ -829,20 +970,72 @@ function InspectorPanel({
         "minColumnWidth",
         "padding",
       ].includes(key));
+  const geometryHint = (key: keyof NodeStyle) => {
+    if (key === "columnSpan") return gridSummary;
+    if (key === "gap" || key === "rowGap") {
+      if (
+        nodes.some(
+          (n) =>
+            (key === "gap" || n.style.rowGap === undefined) &&
+            flowGap(n.style) !== n.style.gap,
+        )
+      )
+        return "换行或网格布局的最小间距为 0。恢复单行排列后保留原负间距。";
+      if (key === "gap" && distributed) {
+        const hint = "两端对齐时设置最小间距";
+        if (nodes.length !== 1 || node.style.wrap) return hint;
+        const [a, b] = childrenOf(e.doc, node.id)
+          .filter(
+            (n) => !n.style.absolutePosition && !resolveNode(e.doc, n).hidden,
+          )
+          .slice(0, 2)
+          .map((n) => bounds.get(n.id));
+        if (!a || !b) return hint;
+        const horizontal = node.style.layout === "row";
+        const left = node.style.layoutReverse ? b : a;
+        const right = node.style.layoutReverse ? a : b;
+        const gap = horizontal
+          ? right.x - left.x - left.width
+          : right.y - left.y - left.height;
+        return `${hint}，当前 ${Math.round(gap * 100) / 100} px`;
+      }
+    }
+    if (
+      nodes.length === 1 &&
+      (key === "width" || key === "height") &&
+      sizingMode(node, parentOf(node), key) === "fixed"
+    ) {
+      const s = node.style,
+        raw = s[key],
+        result = bounds.get(node.id)?.[key];
+      const min = key === "width" ? s.minWidth : s.minHeight;
+      const max = key === "width" ? s.maxWidth : s.maxHeight;
+      if (min !== undefined && raw < min && result === min)
+        return `设定 ${raw} px，最小 ${min} px`;
+      if (max !== undefined && raw > max && result === max)
+        return `设定 ${raw} px，最大 ${max} px`;
+    }
+    return undefined;
+  };
   const numeric = (
     key: keyof NodeStyle,
     label: string,
     binding = true,
     prefixText?: string,
   ) => {
+    const group =
+      key === "padding"
+        ? "insets"
+        : key === "radius"
+          ? "corners"
+          : key === "strokeWidth"
+            ? "strokeSides"
+            : undefined;
+    const overrides =
+      group && nodes.some((n) => n.style[group]) ? group : undefined;
     const buildOps = (value: number) => {
       const allowNegativeGap =
-        key === "gap" &&
-        nodes.every(
-          (n) =>
-            (n.style.layout === "row" || n.style.layout === "column") &&
-            !n.style.wrap,
-        );
+        key === "gap" && nodes.every((n) => supportsOverlap(n.style));
       const range = numericRanges[key];
       const min = allowNegativeGap ? -1000 : (range?.[0] ?? -Infinity);
       const max = range?.[1] ?? Infinity;
@@ -882,6 +1075,9 @@ function InspectorPanel({
         patch: {},
         style: {
           [key]: clamped,
+          ...(overrides && n.style[overrides]
+            ? { [overrides]: undefined }
+            : {}),
           ...(key === "width" || key === "height"
             ? sizingMode(n, parentOf(n), key) !== "fixed"
               ? fixedModePatch
@@ -890,41 +1086,49 @@ function InspectorPanel({
         },
       }));
     };
+    const hint = geometryHint(key);
     return (
       <Field
         key={scope + key}
         property={key}
         prefixText={prefixText}
         label={label}
+        hint={hint}
+        constrained={!!hint && (key === "width" || key === "height")}
         suffix={key === "rotation" ? "°" : undefined}
         numeric
         value={common((n) =>
-          key === "width" || key === "height"
-            ? Math.round(bounds.get(n.id)![key] * 100) / 100
-            : key === "opacity"
-              ? (n.style.opacity ?? 1)
-              : typeof n.style[key] === "number"
-                ? Math.round((n.style[key] as number) * 100) / 100
-                : (
-                    {
-                      fillOpacity: 1,
-                      strokeWidth: 0,
-                      blur: 0,
-                      backdropBlur: 0,
-                      fontWeight: 400,
-                      lineHeight:
-                        Math.round(n.style.fontSize * 1.4 * 100) / 100,
-                      rowGap: n.style.gap,
-                      columns: 2,
-                      columnSpan: 1,
-                      rowSpan: 1,
-                      narrowColumns: 1,
-                      narrowGap: n.style.gap,
-                      rotation: 0,
-                      minColumnWidth: 0,
-                      letterSpacing: 0,
-                    } as Partial<Record<keyof NodeStyle, number>>
-                  )[key],
+          overrides
+            ? uniformValue(n.style, overrides)
+            : key === "gap"
+              ? flowGap(n.style)
+              : key === "rowGap"
+                ? (n.style.rowGap ?? flowGap(n.style))
+                : key === "width" || key === "height"
+                  ? Math.round(bounds.get(n.id)![key] * 100) / 100
+                  : key === "opacity"
+                    ? (n.style.opacity ?? 1)
+                    : typeof n.style[key] === "number"
+                      ? Math.round((n.style[key] as number) * 100) / 100
+                      : (
+                          {
+                            fillOpacity: 1,
+                            strokeWidth: 0,
+                            blur: 0,
+                            backdropBlur: 0,
+                            fontWeight: 400,
+                            lineHeight:
+                              Math.round(n.style.fontSize * 1.4 * 100) / 100,
+                            columns: 2,
+                            columnSpan: 1,
+                            rowSpan: 1,
+                            narrowColumns: 1,
+                            narrowGap: n.style.gap,
+                            rotation: 0,
+                            minColumnWidth: 0,
+                            letterSpacing: 0,
+                          } as Partial<Record<keyof NodeStyle, number>>
+                        )[key],
         )}
         disabled={protectedGeometry(key)}
         disabledHint={
@@ -947,12 +1151,37 @@ function InspectorPanel({
             e.attempt(() => gesture.change(key, buildOps(Number(v))));
         }}
       >
-        {binding && (
-          <TokenBinding
-            editor={e}
-            property={key as VariableProperty}
+        {overrides ? (
+          <button
+            type="button"
+            className="restore-sides"
+            style={{
+              flexShrink: 0,
+              height: 22,
+              padding: "0 3px",
+              fontSize: 11,
+            }}
+            aria-label={`恢复统一${label}`}
+            data-tip={`恢复统一${label}`}
+            data-tip-desc="清除独立设置，恢复原统一值或绑定变量"
+            data-tip-side="left"
             disabled={protectedGeometry(key)}
-          />
+            onClick={() =>
+              updateEachStyle((n) =>
+                n.style[overrides] ? { [overrides]: undefined } : undefined,
+              )
+            }
+          >
+            恢复
+          </button>
+        ) : (
+          binding && (
+            <TokenBinding
+              editor={e}
+              property={key as VariableProperty}
+              disabled={protectedGeometry(key)}
+            />
+          )
         )}
       </Field>
     );
@@ -1083,6 +1312,7 @@ function InspectorPanel({
     );
   };
   const hasObjectActions =
+    maskInBooleanGroup ||
     allowed("mask") ||
     (nodes.length === 1 && !!node.maskSourceId) ||
     allowed("union") ||
@@ -1123,6 +1353,7 @@ function InspectorPanel({
         />
       )}
       <div className="object-heading">
+        <SelectionIcon className="inspector-layer-kind" size={16} />
         <Field
           label="名称"
           disabled={nodes.length !== 1 || anyLocked}
@@ -1135,17 +1366,20 @@ function InspectorPanel({
         {onOpenInlineAgent && (
           <button
             type="button"
-            className={`inspector-ai-btn ${agentConfigured ? "is-ready" : ""}`}
+            className={`icon-btn icon-btn-sm inspector-ai-btn ${agentConfigured ? "is-ready" : ""}`}
             title="用 AI 生成或编辑选中图层"
             aria-label="用 AI 生成或编辑选中图层"
             data-tip="AI 对话生成 / 编辑"
             data-tip-kbd="⌘↵"
-            data-tip-desc="唤起 Agent 对话框，直接通过对话对当前选中图层生成或修改设计"
+            data-tip-desc={
+              agentConfigured
+                ? "为选中图层生成或修改设计"
+                : "打开对话并配置模型"
+            }
             data-tip-side="left"
             onClick={onOpenInlineAgent}
           >
-            <Sparkles size={12} />
-            <span>AI</span>
+            <Sparkles size={16} />
           </button>
         )}
         {supportsDevStatus && (
@@ -1175,13 +1409,21 @@ function InspectorPanel({
               e.update({ devStatus: allDevReady ? "none" : "ready" })
             }
           >
-            <Code2 size={14} />
+            <DevReady size={14} />
           </button>
         )}
         <button
           className="icon-btn icon-btn-sm"
           title="显示 / 隐藏"
           aria-label="切换图层可见性"
+          data-layer-visibility
+          aria-pressed={
+            nodes.every((n) => !n.hidden)
+              ? true
+              : nodes.every((n) => n.hidden)
+                ? false
+                : "mixed"
+          }
           data-tip={nodes.every((n) => n.hidden) ? "显示图层" : "隐藏图层"}
           data-tip-kbd="⇧⌘H"
           data-tip-side="top"
@@ -1198,6 +1440,13 @@ function InspectorPanel({
           className="icon-btn icon-btn-sm"
           title="锁定 / 解锁"
           aria-label="切换图层锁定"
+          aria-pressed={
+            nodes.every((n) => n.locked)
+              ? true
+              : nodes.every((n) => !n.locked)
+                ? false
+                : "mixed"
+          }
           data-tip={nodes.every((n) => n.locked) ? "解锁图层" : "锁定图层"}
           data-tip-kbd="⇧⌘L"
           data-tip-side="top"
@@ -1303,18 +1552,26 @@ function InspectorPanel({
         <>
           {hasObjectActions && (
             <div className="object-actions-bar" aria-label="对象布尔与蒙版操作">
-              {allowed("mask") && (
+              {(allowed("mask") || maskInBooleanGroup) && (
                 <button
                   className="mask-action"
                   aria-label={maskImageSource ? "用作位图蒙版" : "用作矢量蒙版"}
                   title="用底层图层作蒙版"
                   data-tip={maskImageSource ? "用作位图蒙版" : "用作矢量蒙版"}
                   data-tip-kbd="⌃⌘M"
-                  data-tip-desc="以最底层图层轮廓裁剪其上方的所选图层"
+                  disabled={maskInBooleanGroup}
+                  aria-description={
+                    maskInBooleanGroup ? "请先选中整个布尔组" : undefined
+                  }
+                  data-tip-desc={
+                    maskInBooleanGroup
+                      ? "请先选中整个布尔组"
+                      : "以最底层图层轮廓裁剪其上方的所选图层"
+                  }
                   data-tip-side="top"
                   onClick={() => e.perform("mask")}
                 >
-                  <Blend size={14} />
+                  <Mask size={14} />
                   {maskImageSource ? "用作位图蒙版" : "用作矢量蒙版"}
                 </button>
               )}
@@ -1351,7 +1608,7 @@ function InspectorPanel({
                   disabled={!allowed("releaseMask")}
                   onClick={() => e.perform("releaseMask")}
                 >
-                  <Blend size={14} />
+                  <ReleaseMask size={14} />
                   解除蒙版
                 </button>
               )}
@@ -1415,13 +1672,12 @@ function InspectorPanel({
                   }
                   onChange={(ev) =>
                     e.update({
-                      booleanOperation: ev.target.value as BooleanOperation,
+                      booleanOperation: ev.target.value as
+                        BooleanOperation | "compound",
                     })
                   }
                 >
-                  {node.booleanOperation === "compound" && (
-                    <option value="compound">复合路径</option>
-                  )}
+                  <option value="compound">复合路径</option>
                   {Object.entries(booleanNames).map(([id, name]) => (
                     <option key={id} value={id}>
                       {name}
@@ -1447,16 +1703,27 @@ function InspectorPanel({
                     )
                   }
                 >
-                  <Grid2X2 size={14} />
+                  <Flatten size={14} />
                 </button>
               )}
             </div>
           )}
           <fieldset disabled={previewBlocked} style={{ display: "contents" }}>
             <InstanceInspector editor={e} />
+            {nodes.length > 0 && nodes.every((n) => n.control) && (
+              <ControlInspector
+                key={JSON.stringify(e.selection)}
+                editor={e}
+                nodes={nodes}
+                disabled={anyLocked || previewBlocked}
+              />
+            )}
           </fieldset>
           <section>
-            <div className="alignment-toolbar">
+            <div
+              className="alignment-toolbar"
+              hidden={nodes.length === 1 && !canAlign && !canDistribute}
+            >
               {(
                 [
                   { id: "left", name: "左对齐", icon: AlignLeftIcon },
@@ -1529,7 +1796,7 @@ function InspectorPanel({
                   disabled={!allowed("tidy")}
                   onClick={() => e.perform("tidy")}
                 >
-                  <Grid2X2 size={15} />
+                  <Tidy size={15} />
                 </button>
                 {(["gapX", "gapY"] as const).map((axis) => (
                   <Field
@@ -1582,7 +1849,7 @@ function InspectorPanel({
                     )
                   }
                 >
-                  <Crosshair size={13} />
+                  <AbsolutePosition size={13} />
                 </button>
               )}
             </div>
@@ -1610,7 +1877,7 @@ function InspectorPanel({
                     }))
                   }
                 >
-                  <RotateCw size={13} />
+                  <TurnClockwise size={13} />
                 </button>
                 {(["flipX", "flipY"] as const).map((key, i) => (
                   <button
@@ -1701,7 +1968,7 @@ function InspectorPanel({
                     >
                       {
                         [
-                          <Move size={15} />,
+                          <FreeLayout size={15} />,
                           <RowFlow size={15} />,
                           <ColumnFlow size={15} />,
                           <Grid2X2 size={15} />,
@@ -1709,23 +1976,6 @@ function InspectorPanel({
                       }
                     </button>
                   ),
-                )}
-                {nodes.every((n) => n.style.layout === "row") && (
-                  <button
-                    title="自动换行"
-                    aria-label="自动换行"
-                    data-tip="自动换行"
-                    data-tip-desc="水平排列超出容器宽度时自动折行显示"
-                    data-tip-side="top"
-                    aria-pressed={nodes.every((n) => n.style.wrap)}
-                    className={nodes.every((n) => n.style.wrap) ? "active" : ""}
-                    disabled={layoutDisabled}
-                    onClick={() =>
-                      e.update({}, { wrap: !nodes.every((n) => n.style.wrap) })
-                    }
-                  >
-                    <WrapText size={15} />
-                  </button>
                 )}
               </div>
             )}
@@ -1761,7 +2011,7 @@ function InspectorPanel({
                       }
                     >
                       <option value="" hidden>
-                        Mixed
+                        多值
                       </option>
                       <option value="auto">自动排列</option>
                       <option value="explicit">指定行列</option>
@@ -1770,8 +2020,20 @@ function InspectorPanel({
                   {nodes.every((n) => n.style.gridCell) &&
                     (["row", "column"] as const).map((key) => (
                       <Field
-                        key={key}
+                        key={scope + key}
                         label={key === "row" ? "起始行" : "起始列"}
+                        hint={key === "column" ? gridSummary : undefined}
+                        validate={(raw) => {
+                          if (!raw.trim()) return;
+                          const value = evalMath(raw);
+                          const max = key === "row" ? 1024 : 64;
+                          return value !== null &&
+                            Number.isInteger(value) &&
+                            value >= 1 &&
+                            value <= max
+                            ? undefined
+                            : `请输入 1–${max} 的整数`;
+                        }}
                         numeric
                         disabled={protectedGeometry("gridCell")}
                         value={common((n) => n.style.gridCell![key])}
@@ -1785,7 +2047,10 @@ function InspectorPanel({
                                 style: {
                                   gridCell: {
                                     ...n.style.gridCell!,
-                                    [key]: Number(v),
+                                    [key]: Math.min(
+                                      key === "row" ? 1024 : 64,
+                                      Math.max(1, Math.round(Number(v))),
+                                    ),
                                   },
                                 },
                               })),
@@ -1794,6 +2059,44 @@ function InspectorPanel({
                         }
                       />
                     ))}
+                  {gridSummary && (
+                    <div
+                      role="status"
+                      className="flow-caption"
+                      style={{ gridColumn: "1 / -1" }}
+                    >
+                      {gridSummary}{" "}
+                      <button
+                        type="button"
+                        disabled={
+                          protectedGeometry("gridCell") ||
+                          protectedGeometry("columnSpan")
+                        }
+                        data-tip="采用当前值"
+                        data-tip-desc="以当前网格的有效位置和跨列数替换原设置"
+                        onClick={() =>
+                          e.update(
+                            {},
+                            {
+                              ...(node.style.columnSpan !== undefined
+                                ? { columnSpan: actualSpan }
+                                : {}),
+                              ...(actualColumn && node.style.gridCell
+                                ? {
+                                    gridCell: {
+                                      ...node.style.gridCell,
+                                      column: actualColumn,
+                                    },
+                                  }
+                                : {}),
+                            },
+                          )
+                        }
+                      >
+                        采用当前值
+                      </button>
+                    </div>
+                  )}
                 </>
               )}
               {inGrid && !fixedGrid && numeric("rowSpan", "跨行数", false)}
@@ -1864,7 +2167,7 @@ function InspectorPanel({
                           isLocked(e.doc, n.id) ||
                           instanceAncestor(e.doc, n.id),
                       );
-                    const on = "var(--figma-blue)",
+                    const on = "var(--inspector-action)",
                       off = "var(--border-strong)";
                     const clickPin = (
                       axis: "constraintX" | "constraintY",
@@ -1901,21 +2204,65 @@ function InspectorPanel({
                       axis: "constraintX" | "constraintY",
                       target: "start" | "end" | "center",
                       label: string,
-                    ) => ({
-                      role: "button",
-                      tabIndex: locked ? -1 : 0,
-                      "aria-label": label,
-                      "aria-disabled": locked,
-                      onClick: (ev: React.MouseEvent) =>
-                        clickPin(axis, target, ev.shiftKey),
-                      onKeyDown: (ev: React.KeyboardEvent) => {
-                        if (ev.key === "Enter" || ev.key === " ") {
-                          ev.preventDefault();
-                          ev.stopPropagation();
-                          clickPin(axis, target, ev.shiftKey);
-                        }
-                      },
-                    });
+                      x: number,
+                      y: number,
+                      width: number,
+                      height: number,
+                    ) => {
+                      const value = axis === "constraintX" ? cx : cy;
+                      const active =
+                        value === target ||
+                        (target === "center"
+                          ? value === "scale"
+                          : value === "stretch");
+                      const horizontal = axis === "constraintX";
+                      const half = target === "center" ? 3.5 : 5;
+                      return (
+                        <g
+                          className="pin-hit"
+                          data-tip={label}
+                          data-tip-desc={
+                            target === "center"
+                              ? undefined
+                              : "按住 Shift 再选对边可设为拉伸"
+                          }
+                          aria-pressed={value === undefined ? "mixed" : active}
+                          {...{
+                            role: "button",
+                            tabIndex: locked ? -1 : 0,
+                            "aria-label": label,
+                            "aria-disabled": locked,
+                            onClick: (ev: React.MouseEvent) =>
+                              clickPin(axis, target, ev.shiftKey),
+                            onKeyDown: (ev: React.KeyboardEvent) => {
+                              if (ev.key === "Enter" || ev.key === " ") {
+                                ev.preventDefault();
+                                ev.stopPropagation();
+                                clickPin(axis, target, ev.shiftKey);
+                              }
+                            },
+                          }}
+                        >
+                          <rect
+                            fill="transparent"
+                            x={x - width / 2}
+                            y={y - height / 2}
+                            width={width}
+                            height={height}
+                          />
+                          <line
+                            pointerEvents="none"
+                            x1={horizontal ? x - half : x}
+                            y1={horizontal ? y : y - half}
+                            x2={horizontal ? x + half : x}
+                            y2={horizontal ? y : y + half}
+                            stroke={active ? on : off}
+                            strokeLinecap="round"
+                            strokeWidth={active ? 2.5 : 1.5}
+                          />
+                        </g>
+                      );
+                    };
                     return (
                       <svg
                         className="constraint-diagram constraints-diagram"
@@ -1943,78 +2290,28 @@ function InspectorPanel({
                           fill="var(--bg-panel)"
                           stroke="var(--border-strong)"
                         />
-                        <line
-                          className="pin-hit"
-                          x1="4"
-                          y1="24"
-                          x2="14"
-                          y2="24"
-                          stroke={cx === "start" || cx === "stretch" ? on : off}
-                          strokeWidth={
-                            cx === "start" || cx === "stretch" ? 2.5 : 1.5
-                          }
-                          {...pin("constraintX", "start", "左侧约束")}
-                        />
-                        <line
-                          className="pin-hit"
-                          x1="34"
-                          y1="24"
-                          x2="44"
-                          y2="24"
-                          stroke={cx === "end" || cx === "stretch" ? on : off}
-                          strokeWidth={
-                            cx === "end" || cx === "stretch" ? 2.5 : 1.5
-                          }
-                          {...pin("constraintX", "end", "右侧约束")}
-                        />
-                        <line
-                          className="pin-hit"
-                          x1="20"
-                          y1="24"
-                          x2="28"
-                          y2="24"
-                          stroke={cx === "center" || cx === "scale" ? on : off}
-                          strokeWidth={
-                            cx === "center" || cx === "scale" ? 2.5 : 1.5
-                          }
-                          {...pin("constraintX", "center", "水平居中约束")}
-                        />
-                        <line
-                          className="pin-hit"
-                          x1="24"
-                          y1="4"
-                          x2="24"
-                          y2="14"
-                          stroke={cy === "start" || cy === "stretch" ? on : off}
-                          strokeWidth={
-                            cy === "start" || cy === "stretch" ? 2.5 : 1.5
-                          }
-                          {...pin("constraintY", "start", "顶部约束")}
-                        />
-                        <line
-                          className="pin-hit"
-                          x1="24"
-                          y1="34"
-                          x2="24"
-                          y2="44"
-                          stroke={cy === "end" || cy === "stretch" ? on : off}
-                          strokeWidth={
-                            cy === "end" || cy === "stretch" ? 2.5 : 1.5
-                          }
-                          {...pin("constraintY", "end", "底部约束")}
-                        />
-                        <line
-                          className="pin-hit"
-                          x1="24"
-                          y1="20"
-                          x2="24"
-                          y2="28"
-                          stroke={cy === "center" || cy === "scale" ? on : off}
-                          strokeWidth={
-                            cy === "center" || cy === "scale" ? 2.5 : 1.5
-                          }
-                          {...pin("constraintY", "center", "垂直居中约束")}
-                        />
+                        {pin("constraintX", "start", "左侧约束", 8, 24, 16, 20)}
+                        {pin("constraintX", "end", "右侧约束", 40, 24, 16, 20)}
+                        {pin(
+                          "constraintX",
+                          "center",
+                          "水平居中约束",
+                          24,
+                          20,
+                          16,
+                          8,
+                        )}
+                        {pin("constraintY", "start", "顶部约束", 24, 8, 16, 16)}
+                        {pin("constraintY", "end", "底部约束", 24, 40, 16, 16)}
+                        {pin(
+                          "constraintY",
+                          "center",
+                          "垂直居中约束",
+                          24,
+                          28,
+                          16,
+                          8,
+                        )}
                       </svg>
                     );
                   })()}
@@ -2046,7 +2343,7 @@ function InspectorPanel({
                         }
                       >
                         <option hidden value="">
-                          Mixed
+                          多值
                         </option>
                         {(
                           [
@@ -2127,14 +2424,20 @@ function InspectorPanel({
                       </div>
                       <div className="flow-spacing">
                         {!hasRowGap && (
-                          <span className="flow-caption">图层间距</span>
+                          <span className="flow-caption">
+                            {distributed ? "最小间距" : "图层间距"}
+                          </span>
                         )}
                         <div className="flow-control-row">
                           {numeric(
                             "gap",
                             "间距",
                             true,
-                            hasRowGap ? "列距" : undefined,
+                            hasRowGap
+                              ? distributed
+                                ? "最小"
+                                : "列距"
+                              : undefined,
                           )}
                           {nodes.every(
                             (n) =>
@@ -2171,10 +2474,31 @@ function InspectorPanel({
                               {nodes.every(
                                 (n) => n.style.layout === "column",
                               ) ? (
-                                <AlignVerticalSpaceAround size={14} />
+                                <SpaceY size={14} />
                               ) : (
-                                <AlignHorizontalSpaceAround size={14} />
+                                <SpaceX size={14} />
                               )}
+                            </button>
+                          )}
+                          {nodes.every((n) => n.style.layout === "row") && (
+                            <button
+                              type="button"
+                              title="自动换行"
+                              aria-label="自动换行"
+                              data-tip="自动换行"
+                              data-tip-desc="水平排列超出容器宽度时自动折行显示"
+                              data-tip-side="top"
+                              aria-pressed={nodes.every((n) => n.style.wrap)}
+                              className={`icon-btn icon-btn-sm ${nodes.every((n) => n.style.wrap) ? "active" : ""}`}
+                              disabled={layoutDisabled}
+                              onClick={() =>
+                                e.update(
+                                  {},
+                                  { wrap: !nodes.every((n) => n.style.wrap) },
+                                )
+                              }
+                            >
+                              <WrapText size={15} />
                             </button>
                           )}
                         </div>
@@ -2186,11 +2510,11 @@ function InspectorPanel({
                       role="group"
                       aria-label="容器内边距"
                     >
-                      {hasInsets ? (
+                      {showInsets ? (
                         <div className="flow-insets">
                           {paddingEdges.map(([edge, label]) => (
                             <Field
-                              key={edge}
+                              key={scope + edge}
                               numeric
                               label={label}
                               value={common((n) => paddingSides(n.style)[edge])}
@@ -2201,7 +2525,7 @@ function InspectorPanel({
                                 updateEachStyle((n) => ({
                                   insets: {
                                     ...paddingSides(n.style),
-                                    [edge]: next,
+                                    [edge]: Math.min(1000, next),
                                   },
                                 }));
                               }}
@@ -2216,40 +2540,24 @@ function InspectorPanel({
                         className="icon-btn icon-btn-sm"
                         aria-label="独立内边距"
                         data-tip={
-                          allInsets ? "恢复统一内边距" : "分别设置四边内边距"
+                          showInsets ? "收起四边内边距" : "分别设置四边内边距"
                         }
                         data-tip-desc={
-                          allInsets
-                            ? "恢复已绑定变量；未绑定时，四边相等沿用当前值，否则恢复原统一值"
+                          showInsets
+                            ? "收起后保留四边数值，输入统一值时才覆盖"
                             : "分别调整左、上、右、下内边距"
                         }
                         data-tip-side="left"
                         aria-pressed={
-                          allInsets ? true : hasInsets ? "mixed" : false
+                          showInsets && hasInsets && !allInsets
+                            ? "mixed"
+                            : showInsets
                         }
                         disabled={layoutDisabled}
-                        onClick={() =>
-                          updateEachStyle((n) => {
-                            if (!allInsets)
-                              return n.style.insets
-                                ? undefined
-                                : { insets: paddingSides(n.style) };
-                            const sides = n.style.insets!;
-                            const equal = paddingEdges.every(
-                              ([edge]) => sides[edge] === sides.top,
-                            );
-                            return {
-                              insets: undefined,
-                              ...(equal &&
-                              !n.variableBindings?.padding &&
-                              sides.top !== n.style.padding
-                                ? { padding: sides.top }
-                                : {}),
-                            };
-                          })
-                        }
+                        aria-expanded={showInsets}
+                        onClick={() => setInsetsOpen(!showInsets)}
                       >
-                        <Scan size={14} />
+                        <PaddingSides size={14} />
                       </button>
                     </div>
                     {nodes.every((n) => n.style.layout === "grid") && (
@@ -2262,6 +2570,7 @@ function InspectorPanel({
                         ) && numeric("columns", "列数", false, "列数")}
                         {nodes.length === 1 && !node.style.minColumnWidth && (
                           <GridTracks
+                            key={scope}
                             previewBlocked={previewBlocked}
                             style={node.style}
                             disabled={protectedGeometry("gridTracks")}
@@ -2291,7 +2600,7 @@ function InspectorPanel({
                             }
                           >
                             <option value="" disabled>
-                              Mixed
+                              多值
                             </option>
                             <option value="auto">适应内容</option>
                             <option value="fixed">固定</option>
@@ -2331,6 +2640,15 @@ function InspectorPanel({
                     JSON.stringify(editableRules(node.style)),
                 ) && (
                   <LayoutBreakpoints
+                    key={scope}
+                    activeMaxWidth={
+                      nodes.length === 1
+                        ? layoutRuleAt(
+                            node.style,
+                            bounds.get(node.id)?.width ?? node.style.width,
+                          )?.maxWidth
+                        : undefined
+                    }
                     previewBlocked={previewBlocked}
                     grid={
                       node.style.layout === "grid" && !node.style.minColumnWidth
@@ -2368,11 +2686,11 @@ function InspectorPanel({
                   }
                 >
                   <option value="" hidden>
-                    Mixed
+                    多值
                   </option>
                   {blendModes.map((mode) => (
                     <option key={mode} value={mode}>
-                      {BLEND_MODE_LABELS[mode] ?? mode}
+                      {BLEND_MODE_LABELS[mode]}
                     </option>
                   ))}
                 </select>
@@ -2385,56 +2703,49 @@ function InspectorPanel({
                       title="独立圆角"
                       aria-label="独立圆角"
                       data-tip={
-                        node.style.corners ? "恢复统一圆角" : "分别设置四角圆角"
+                        showCorners ? "收起独立圆角" : "分别设置四角圆角"
                       }
-                      data-tip-desc="切换左上、右上、右下、左下独立圆角控制"
+                      data-tip-desc="收起后保留四角数值，输入统一值时才覆盖"
                       data-tip-side="left"
-                      aria-pressed={!!node.style.corners}
-                      onClick={() => {
-                        const r = node.style.radius;
-                        e.update(
-                          {},
-                          {
-                            corners: node.style.corners
-                              ? undefined
-                              : { tl: r, tr: r, br: r, bl: r },
-                          },
-                        );
-                      }}
+                      aria-pressed={showCorners}
+                      aria-expanded={showCorners}
+                      onClick={() => setCornersOpen(!showCorners)}
                     >
-                      <Scan size={14} />
+                      <Corners size={14} />
                     </button>
                   )}
               </div>
             </div>
             <div className="property-grid">
               {numeric("opacity", "不透明度")}
-              {nodes.every(
-                (n) =>
-                  n.type !== "ellipse" && n.type !== "text" && !n.style.corners,
-              ) && numeric("radius", "圆角")}
+              {!showCorners &&
+                nodes.every((n) => n.type !== "ellipse" && n.type !== "text") &&
+                numeric("radius", "圆角")}
             </div>
             {nodes.length === 1 &&
               node.type !== "ellipse" &&
               node.type !== "text" &&
-              node.style.corners && (
+              showCorners && (
                 <div className="property-grid">
                   {(["tl", "tr", "bl", "br"] as const).map((key, index) => (
                     <Field
-                      key={key}
+                      key={scope + key}
                       numeric
                       disabled={anyLocked}
                       label={
                         ["左上圆角", "右上圆角", "左下圆角", "右下圆角"][index]
                       }
-                      value={node.style.corners![key]}
+                      value={radiusCorners(node.style)[key]}
                       onCommit={(v) => {
                         const n = Number(v);
                         if (!Number.isFinite(n) || n < 0) return;
                         e.update(
                           {},
                           {
-                            corners: { ...node.style.corners!, [key]: n },
+                            corners: {
+                              ...radiusCorners(node.style),
+                              [key]: Math.min(10000, n),
+                            },
                           },
                         );
                       }}
@@ -2524,7 +2835,7 @@ function InspectorPanel({
                       disabled={!allowed("outlineText")}
                       onClick={() => e.perform("outlineText")}
                     >
-                      <Shapes size={14} />
+                      <OutlinePath size={14} />
                     </button>
                   )}
                   <button
@@ -2539,7 +2850,7 @@ function InspectorPanel({
                     disabled={!tabActive || anyLocked}
                     onClick={() => setTypeDetailsOpen((v) => !v)}
                   >
-                    <MoreHorizontal size={14} />
+                    <Ellipsis size={14} />
                   </button>
                 </div>
               </div>
@@ -2882,7 +3193,13 @@ function InspectorPanel({
                     </div>
                     <Field
                       label="最大行数截断"
-                      prefixText="行"
+                      prefixText="最大行数"
+                      hint="输入 1 至 100 行，0 表示不限"
+                      suffix={
+                        nodes.every((n) => !n.style.maxLines)
+                          ? "不限"
+                          : undefined
+                      }
                       numeric
                       disabled={anyLocked}
                       value={common((n) => n.style.maxLines ?? 0)}
@@ -2907,19 +3224,27 @@ function InspectorPanel({
                 <summary>高级字体设置</summary>
                 {typeSettings.map(({ key, label, example }) => (
                   <Field
-                    key={key}
+                    key={scope + key}
                     label={label}
                     disabled={anyLocked}
-                    list={"forma-" + key}
+                    validate={(raw) => {
+                      const value = raw.trim();
+                      if (value.length > 512) return "最多输入 512 个字符";
+                      if (
+                        value &&
+                        !validFontSettings(
+                          value,
+                          key === "fontVariationSettings",
+                        )
+                      )
+                        return `请输入不重复的四位标签和数值，例如 ${example}`;
+                    }}
+                    multilineExample={example}
                     value={common((n) => n.style[key] ?? "")}
                     onCommit={(v) =>
                       e.update({}, { [key]: v.trim() || undefined })
                     }
-                  >
-                    <datalist id={"forma-" + key}>
-                      <option value={example} />
-                    </datalist>
-                  </Field>
+                  />
                 ))}
               </details>
               <details className="advanced-properties">
@@ -3055,7 +3380,7 @@ function InspectorPanel({
               disabled={previewBlocked || e.hasPreview}
               style={{ display: "contents" }}
             >
-              <VectorInspector node={node} editor={e} />
+              <VectorInspector key={node.id} node={node} editor={e} />
             </fieldset>
           )}
           {text && colorProperty === "fill" && (
@@ -3090,7 +3415,7 @@ function InspectorPanel({
                         data-tip-side="left"
                         onClick={() => e.perform("outlineStroke")}
                       >
-                        <Shapes size={14} />
+                        <OutlinePath size={14} />
                       </button>
                     )}
                   {nodes.some((n) => n.style.strokeWidth) && (
@@ -3128,29 +3453,21 @@ function InspectorPanel({
                       </button>
                       {nodes.length === 1 && (
                         <button
-                          className={`icon-btn icon-btn-sm ${node.style.strokeSides ? "active" : ""}`}
+                          className={`icon-btn icon-btn-sm ${showStrokes ? "active" : ""}`}
                           disabled={anyLocked}
                           aria-label="独立边描边"
-                          aria-pressed={!!node.style.strokeSides}
+                          aria-pressed={showStrokes}
+                          aria-expanded={showStrokes}
                           data-tip={
-                            node.style.strokeSides
-                              ? "恢复四边统一描边"
+                            showStrokes
+                              ? "收起独立描边"
                               : "分别设置上右下左描边宽度"
                           }
                           data-tip-side="left"
-                          onClick={() => {
-                            const w = node.style.strokeWidth ?? 1;
-                            e.update(
-                              {},
-                              {
-                                strokeSides: node.style.strokeSides
-                                  ? undefined
-                                  : { top: w, right: w, bottom: w, left: w },
-                              },
-                            );
-                          }}
+                          data-tip-desc="收起后保留四边数值，输入统一值时才覆盖"
+                          onClick={() => setStrokesOpen(!showStrokes)}
                         >
-                          <Scan size={12} />
+                          <StrokeSides size={12} />
                         </button>
                       )}
                       <button
@@ -3290,7 +3607,7 @@ function InspectorPanel({
                       }
                     >
                       <option value="" hidden>
-                        Mixed
+                        多值
                       </option>
                       <option value="solid">实线</option>
                       <option value="dashed">虚线</option>
@@ -3298,19 +3615,23 @@ function InspectorPanel({
                       <option value="double">双线</option>
                     </select>
                   </div>
-                  {nodes.length === 1 && node.style.strokeSides && (
+                  {showStrokes && (
                     <div className="property-grid" style={{ marginTop: 6 }}>
                       {(["top", "right", "bottom", "left"] as const).map(
                         (edge, idx) => (
                           <Field
-                            key={edge}
+                            key={scope + edge}
                             numeric
                             disabled={anyLocked}
                             prefixText={["上", "右", "下", "左"][idx]}
                             label={
                               ["上描边", "右描边", "下描边", "左描边"][idx]
                             }
-                            value={node.style.strokeSides![edge] ?? 0}
+                            value={
+                              node.style.strokeSides?.[edge] ??
+                              node.style.strokeWidth ??
+                              0
+                            }
                             onCommit={(v) => {
                               const n = Number(v);
                               if (!Number.isFinite(n) || n < 0) return;
@@ -3318,7 +3639,7 @@ function InspectorPanel({
                                 {},
                                 {
                                   strokeSides: {
-                                    ...node.style.strokeSides!,
+                                    ...node.style.strokeSides,
                                     [edge]: Math.min(100, n),
                                   },
                                 },
@@ -3365,8 +3686,9 @@ function InspectorPanel({
                             onClick={() => e.update({}, { strokeAlign: place })}
                           >
                             <svg
-                              width="17"
-                              height="17"
+                              data-ui-icon={`strokeAlign-${place}`}
+                              width="16"
+                              height="16"
                               viewBox="0 0 18 18"
                               aria-hidden="true"
                             >
@@ -3377,7 +3699,8 @@ function InspectorPanel({
                                 height="9"
                                 fill="none"
                                 stroke="currentColor"
-                                strokeDasharray="1 1"
+                                opacity="0.5"
+                                strokeWidth="1"
                               />
                               <rect
                                 x={6 - i * 1.5}
@@ -3465,7 +3788,7 @@ function InspectorPanel({
                           n.style.shadows![index].y,
                           n.style.shadows![index].blur,
                         ].join(", "),
-                      ) ?? "Mixed"}
+                      ) ?? "多值"}
                     </small>
                     <button
                       className="icon-btn icon-btn-sm"
@@ -3546,7 +3869,7 @@ function InspectorPanel({
                       <Field
                         key={key}
                         prefixText={short}
-                        label={`阴影 ${index + 1} ${key}`}
+                        label={`阴影 ${index + 1} ${short}`}
                         numeric
                         disabled={anyLocked}
                         value={common((n) => n.style.shadows![index][key])}
@@ -3741,7 +4064,7 @@ function InspectorPanel({
                       }
                     >
                       <option value="__mixed__" hidden>
-                        Mixed
+                        多值
                       </option>
                       <option value="">页面根层</option>
                       {e.doc.nodes
@@ -3767,24 +4090,6 @@ function InspectorPanel({
                       disabled={anyLocked}
                     />
                   </div>
-                  {nodes.every((n) => Boolean(n.control)) && (
-                    <Field
-                      label="可访问名称"
-                      disabled={anyLocked}
-                      value={common((n) => n.control?.label ?? "")}
-                      onCommit={(label) =>
-                        e.attempt(() =>
-                          e.apply(
-                            nodes.map((n) => ({
-                              type: "update",
-                              id: n.id,
-                              patch: { control: { ...n.control!, label } },
-                            })),
-                          ),
-                        )
-                      }
-                    />
-                  )}
                   <button
                     className="danger wide"
                     disabled={!allowed("delete")}
@@ -3826,7 +4131,7 @@ function TextContent({
       disabled={disabled}
       aria-label="文本内容"
       value={draft}
-      placeholder={value === undefined ? "Mixed" : ""}
+      placeholder={value === undefined ? "多值" : ""}
       onKeyDown={(event) => {
         if (event.nativeEvent.isComposing || event.nativeEvent.keyCode === 229)
           return;

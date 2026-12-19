@@ -14,9 +14,9 @@ import {
   MessageSquarePlus,
   Package,
   Plus,
-  Sparkles,
+  DevReady,
   Trash2,
-} from "lucide-react";
+} from "./icons";
 import type {
   Annotation,
   DesignDocument,
@@ -447,7 +447,7 @@ export function DevModePanel({
                       }
                     >
                       {opt.value === "ready" && (
-                        <Sparkles size={11} aria-hidden="true" />
+                        <DevReady size={11} aria-hidden="true" />
                       )}
                       {opt.value === "completed" && (
                         <CheckCircle2 size={11} aria-hidden="true" />

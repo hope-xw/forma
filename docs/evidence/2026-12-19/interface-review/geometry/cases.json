@@ -1,0 +1,3164 @@
+[
+  {
+    "group": "对象页头",
+    "control": "名称",
+    "action": "输入 设计规范 / 画板，按 Enter",
+    "observed": "提交后字段为 设计规范 / 画板",
+    "status": "通过"
+  },
+  {
+    "group": "对象页头",
+    "control": "名称",
+    "action": "输入后 Esc",
+    "observed": "显示 设计规范 / 画板",
+    "status": "通过"
+  },
+  {
+    "group": "对象页头",
+    "control": "名称",
+    "action": "以空格替换名称并回车",
+    "observed": "恢复为 设计规范 / 画板，没有解释为何未采用",
+    "status": "部分"
+  },
+  {
+    "group": "对象页头",
+    "control": "待开发",
+    "action": "点击代码图标",
+    "observed": "按下状态 true，代码图标转为绿色",
+    "status": "通过",
+    "shot": "name-ready.png"
+  },
+  {
+    "group": "对象页头",
+    "control": "待开发",
+    "action": "撤销",
+    "observed": "按下状态 false",
+    "status": "通过"
+  },
+  {
+    "group": "对象页头",
+    "control": "切换图层可见性",
+    "action": "点击隐藏图层",
+    "observed": "下次操作提示为「显示图层」，宽度框可编辑",
+    "status": "通过",
+    "shot": "name-hidden.png"
+  },
+  {
+    "group": "对象页头",
+    "control": "切换图层可见性",
+    "action": "再次点击",
+    "observed": "恢复「隐藏图层」",
+    "status": "通过"
+  },
+  {
+    "group": "对象页头",
+    "control": "切换图层锁定",
+    "action": "点击锁定图层",
+    "observed": "下次操作提示为「解锁图层」，宽度框不可编辑",
+    "status": "通过",
+    "shot": "name-locked.png"
+  },
+  {
+    "group": "对象页头",
+    "control": "锁定后 · 名称",
+    "action": "检查禁用状态",
+    "observed": "禁用",
+    "status": "禁用"
+  },
+  {
+    "group": "对象页头",
+    "control": "锁定后 · X",
+    "action": "检查禁用状态",
+    "observed": "禁用",
+    "status": "禁用"
+  },
+  {
+    "group": "对象页头",
+    "control": "锁定后 · Y",
+    "action": "检查禁用状态",
+    "observed": "禁用",
+    "status": "禁用"
+  },
+  {
+    "group": "对象页头",
+    "control": "锁定后 · 宽度",
+    "action": "检查禁用状态",
+    "observed": "禁用",
+    "status": "禁用"
+  },
+  {
+    "group": "对象页头",
+    "control": "锁定后 · 高度",
+    "action": "检查禁用状态",
+    "observed": "禁用",
+    "status": "禁用"
+  },
+  {
+    "group": "对象页头",
+    "control": "锁定后 · 裁剪内容",
+    "action": "检查禁用状态",
+    "observed": "禁用",
+    "status": "禁用"
+  },
+  {
+    "group": "对象页头",
+    "control": "锁定后 · 导出格式",
+    "action": "检查禁用状态",
+    "observed": "禁用",
+    "status": "禁用"
+  },
+  {
+    "group": "对象页头",
+    "control": "切换图层锁定",
+    "action": "再次点击",
+    "observed": "恢复「锁定图层」",
+    "status": "通过"
+  },
+  {
+    "group": "对象页头",
+    "control": "多选名称",
+    "action": "在图层树多选矩形和椭圆",
+    "observed": "2 个图层，名称框禁用",
+    "status": "禁用"
+  },
+  {
+    "group": "对象页头",
+    "control": "属性栏分隔线",
+    "action": "Home",
+    "observed": "属性栏宽度 256 px",
+    "status": "通过"
+  },
+  {
+    "group": "对象页头",
+    "control": "属性栏分隔线",
+    "action": "ArrowLeft",
+    "observed": "属性栏宽度 264 px",
+    "status": "通过"
+  },
+  {
+    "group": "对象页头",
+    "control": "属性栏分隔线",
+    "action": "Shift+ArrowLeft",
+    "observed": "属性栏宽度 296 px",
+    "status": "通过"
+  },
+  {
+    "group": "对象页头",
+    "control": "属性栏分隔线",
+    "action": "ArrowRight",
+    "observed": "属性栏宽度 288 px",
+    "status": "通过"
+  },
+  {
+    "group": "对象页头",
+    "control": "属性栏分隔线",
+    "action": "End",
+    "observed": "属性栏宽度 400 px",
+    "status": "通过"
+  },
+  {
+    "group": "对象页头",
+    "control": "AI",
+    "action": "点击选中图层的 AI 按钮，未输入或发送内容",
+    "observed": "焦点进入 画布 AI 指令",
+    "status": "部分",
+    "shot": "name-ai.png"
+  },
+  {
+    "group": "位置与尺寸",
+    "control": "X",
+    "action": "输入 -16 回车",
+    "observed": "变为 -16",
+    "status": "通过"
+  },
+  {
+    "group": "位置与尺寸",
+    "control": "Y",
+    "action": "输入 (100 - 4) / 2 回车",
+    "observed": "变为 48",
+    "status": "通过"
+  },
+  {
+    "group": "位置与尺寸",
+    "control": "旋转角度",
+    "action": "输入 45° 回车",
+    "observed": "变为 45",
+    "status": "通过"
+  },
+  {
+    "group": "位置与尺寸",
+    "control": "旋转角度",
+    "action": "输入 500 回车",
+    "observed": "变为 360",
+    "status": "通过"
+  },
+  {
+    "group": "位置与尺寸",
+    "control": "X",
+    "action": "按 ArrowUp",
+    "observed": "-16 → -15",
+    "status": "通过"
+  },
+  {
+    "group": "位置与尺寸",
+    "control": "X",
+    "action": "按 ArrowDown",
+    "observed": "-15 → -16",
+    "status": "通过"
+  },
+  {
+    "group": "位置与尺寸",
+    "control": "X",
+    "action": "按 Alt+ArrowUp",
+    "observed": "-16 → -15.9",
+    "status": "通过"
+  },
+  {
+    "group": "位置与尺寸",
+    "control": "X",
+    "action": "按 Shift+ArrowUp",
+    "observed": "-15.9 → -5.9",
+    "status": "通过"
+  },
+  {
+    "group": "位置与尺寸",
+    "control": "宽度",
+    "action": "输入 5/0 并回车",
+    "observed": "保留 5/0，aria-invalid=true，错误原因须悬停获取",
+    "status": "部分",
+    "shot": "position-invalid.png"
+  },
+  {
+    "group": "位置与尺寸",
+    "control": "宽度",
+    "action": "按 Esc 退回",
+    "observed": "恢复 393",
+    "status": "通过"
+  },
+  {
+    "group": "位置与尺寸",
+    "control": "高度",
+    "action": "输入 436 后 Tab",
+    "observed": "高度 436",
+    "status": "通过"
+  },
+  {
+    "group": "位置与尺寸",
+    "control": "撤销",
+    "action": "撤销上次高度修改",
+    "observed": "宽高 393 / 852",
+    "status": "通过"
+  },
+  {
+    "group": "位置与尺寸",
+    "control": "锁定宽高比",
+    "action": "点击链条后把宽度翻倍",
+    "observed": "宽高 786 / 1704",
+    "status": "通过"
+  },
+  {
+    "group": "位置与尺寸",
+    "control": "同比缩放撤销",
+    "action": "撤销一次",
+    "observed": "宽高 393 / 852",
+    "status": "通过"
+  },
+  {
+    "group": "位置与尺寸",
+    "control": "顺时针旋转",
+    "action": "点击一次",
+    "observed": "角度 90",
+    "status": "通过"
+  },
+  {
+    "group": "位置与尺寸",
+    "control": "水平翻转",
+    "action": "点击翻转",
+    "observed": "画板矩阵 matrix(0, -1, -1, 0, 0, 0)",
+    "status": "通过"
+  },
+  {
+    "group": "位置与尺寸",
+    "control": "垂直翻转",
+    "action": "点击翻转",
+    "observed": "画板矩阵 matrix(0, -1, 1, 0, 0, 0)",
+    "status": "通过"
+  },
+  {
+    "group": "位置与尺寸",
+    "control": "X 前缀",
+    "action": "右拖 30 px 并松手，再撤销",
+    "observed": "原值 -5.9，预览 9.1，松手 -5.9，画板 left=9.1px，撤销 9.1，撤销后画板 left=9.1px",
+    "status": "问题",
+    "shot": "position-drag.png"
+  },
+  {
+    "group": "位置与尺寸",
+    "control": "宽度下界",
+    "action": "输入 -5",
+    "observed": "回车后宽度 0，未显示合法范围",
+    "status": "部分"
+  },
+  {
+    "group": "约束",
+    "control": "右侧约束",
+    "action": "点击约束图热区",
+    "observed": "水平菜单显示右侧",
+    "status": "通过"
+  },
+  {
+    "group": "约束",
+    "control": "左侧约束",
+    "action": "点击约束图热区",
+    "observed": "水平菜单显示左侧",
+    "status": "通过"
+  },
+  {
+    "group": "约束",
+    "control": "顶部约束",
+    "action": "点击约束图热区",
+    "observed": "垂直菜单显示顶部",
+    "status": "通过"
+  },
+  {
+    "group": "约束",
+    "control": "底部约束",
+    "action": "点击约束图热区",
+    "observed": "垂直菜单显示底部",
+    "status": "通过"
+  },
+  {
+    "group": "约束",
+    "control": "水平居中约束",
+    "action": "点击约束图热区",
+    "observed": "水平菜单显示水平居中",
+    "status": "通过"
+  },
+  {
+    "group": "约束",
+    "control": "垂直居中约束",
+    "action": "点击约束图热区",
+    "observed": "垂直菜单显示垂直居中",
+    "status": "通过"
+  },
+  {
+    "group": "约束",
+    "control": "左右拉伸",
+    "action": "左侧回车，再按 Shift 点右侧",
+    "observed": "当前左右拉伸",
+    "status": "通过"
+  },
+  {
+    "group": "约束",
+    "control": "上下拉伸",
+    "action": "顶部空格，再按 Shift+Enter 触发底部",
+    "observed": "当前上下拉伸",
+    "status": "通过",
+    "shot": "pin-both.png"
+  },
+  {
+    "group": "约束",
+    "control": "父容器变化",
+    "action": "父画板宽高各增加 100",
+    "observed": "子层从 80×40 变为 180px / 140px",
+    "status": "通过"
+  },
+  {
+    "group": "约束",
+    "control": "水平约束",
+    "action": "选择「左侧」",
+    "observed": "当前显示「左侧」",
+    "status": "通过"
+  },
+  {
+    "group": "约束",
+    "control": "水平约束",
+    "action": "选择「水平居中」",
+    "observed": "当前显示「水平居中」",
+    "status": "通过"
+  },
+  {
+    "group": "约束",
+    "control": "水平约束",
+    "action": "选择「右侧」",
+    "observed": "当前显示「右侧」",
+    "status": "通过"
+  },
+  {
+    "group": "约束",
+    "control": "水平约束",
+    "action": "选择「左右拉伸」",
+    "observed": "当前显示「左右拉伸」",
+    "status": "通过"
+  },
+  {
+    "group": "约束",
+    "control": "水平约束",
+    "action": "选择「按宽度缩放」",
+    "observed": "当前显示「按宽度缩放」",
+    "status": "通过"
+  },
+  {
+    "group": "约束",
+    "control": "垂直约束",
+    "action": "选择「顶部」",
+    "observed": "当前显示「顶部」",
+    "status": "通过"
+  },
+  {
+    "group": "约束",
+    "control": "垂直约束",
+    "action": "选择「垂直居中」",
+    "observed": "当前显示「垂直居中」",
+    "status": "通过"
+  },
+  {
+    "group": "约束",
+    "control": "垂直约束",
+    "action": "选择「底部」",
+    "observed": "当前显示「底部」",
+    "status": "通过"
+  },
+  {
+    "group": "约束",
+    "control": "垂直约束",
+    "action": "选择「上下拉伸」",
+    "observed": "当前显示「上下拉伸」",
+    "status": "通过"
+  },
+  {
+    "group": "约束",
+    "control": "垂直约束",
+    "action": "选择「按高度缩放」",
+    "observed": "当前显示「按高度缩放」",
+    "status": "通过"
+  },
+  {
+    "group": "约束",
+    "control": "按宽高缩放",
+    "action": "选择两个缩放选项",
+    "observed": "对照两轴下拉与图示，中心线点亮",
+    "status": "部分",
+    "shot": "pin-scale.png"
+  },
+  {
+    "group": "空选区",
+    "control": "页面",
+    "action": "导入临时稿，不选对象",
+    "observed": "显示 页面背景 / 本地变量 / 文件模式 / 本地样式+ / 导出1",
+    "status": "通过",
+    "shot": "page-empty.png"
+  },
+  {
+    "group": "空选区",
+    "control": "页面背景可见性",
+    "action": "点击眼睛图标",
+    "observed": "下次操作变为显示页面背景",
+    "status": "通过"
+  },
+  {
+    "group": "空选区",
+    "control": "页面背景色 HEX",
+    "action": "输入 87AAFF，按 Enter",
+    "observed": "提交后字段为 87AAFF",
+    "status": "通过"
+  },
+  {
+    "group": "空选区",
+    "control": "页面背景色不透明度",
+    "action": "输入 62，按 Enter",
+    "observed": "提交后字段为 62",
+    "status": "通过"
+  },
+  {
+    "group": "空选区",
+    "control": "页面取色器",
+    "action": "点色块",
+    "observed": "弹出色板，百分比 62",
+    "status": "通过",
+    "shot": "page-color.png"
+  },
+  {
+    "group": "空选区",
+    "control": "保持隐藏",
+    "action": "隐藏中修改颜色后显示",
+    "observed": "颜色为 87AAFF",
+    "status": "通过"
+  },
+  {
+    "group": "空选区",
+    "control": "空选区入口",
+    "action": "检查空选区",
+    "observed": "可操作项 7 个",
+    "status": "通过"
+  },
+  {
+    "group": "空选区",
+    "control": "批量导出资源",
+    "action": "点击导出标题的文件夹",
+    "observed": "打开列表，含 1 项",
+    "status": "通过",
+    "shot": "page-batch.png"
+  },
+  {
+    "group": "空选区",
+    "control": "批量导出文字入口",
+    "action": "打开后点右上角关闭",
+    "observed": "关闭后返回页面属性",
+    "status": "通过"
+  },
+  {
+    "group": "空选区",
+    "control": "画板预设",
+    "action": "按 F",
+    "observed": "分类 手机 / 平板 / 桌面端 / 演示文稿 / 智能手表 / 打印纸张 / 社交媒体",
+    "status": "通过",
+    "shot": "page-preset.png"
+  },
+  {
+    "group": "空选区",
+    "control": "画板预设 · 手机",
+    "action": "点击分类标题展开",
+    "observed": "可选 5 项",
+    "status": "通过"
+  },
+  {
+    "group": "空选区",
+    "control": "画板预设 · 平板",
+    "action": "点击分类标题展开",
+    "observed": "可选 3 项",
+    "status": "通过"
+  },
+  {
+    "group": "空选区",
+    "control": "画板预设 · 桌面端",
+    "action": "点击分类标题展开",
+    "observed": "可选 4 项",
+    "status": "通过"
+  },
+  {
+    "group": "空选区",
+    "control": "画板预设 · 演示文稿",
+    "action": "点击分类标题展开",
+    "observed": "可选 2 项",
+    "status": "通过"
+  },
+  {
+    "group": "空选区",
+    "control": "画板预设 · 智能手表",
+    "action": "点击分类标题展开",
+    "observed": "可选 2 项",
+    "status": "通过"
+  },
+  {
+    "group": "空选区",
+    "control": "画板预设 · 打印纸张",
+    "action": "点击分类标题展开",
+    "observed": "可选 2 项",
+    "status": "通过"
+  },
+  {
+    "group": "空选区",
+    "control": "画板预设 · 社交媒体",
+    "action": "点击分类标题展开",
+    "observed": "可选 3 项",
+    "status": "通过"
+  },
+  {
+    "group": "空选区",
+    "control": "应用预设",
+    "action": "选择 分享卡片 OG 1200×630",
+    "observed": "生成 分享卡片 OG 1200×630",
+    "status": "通过"
+  },
+  {
+    "group": "自动布局",
+    "control": "裁剪内容",
+    "action": "点击复选框",
+    "observed": "已取消勾选",
+    "status": "通过"
+  },
+  {
+    "group": "自动布局",
+    "control": "跟随视口宽度",
+    "action": "点击复选框",
+    "observed": "已勾选",
+    "status": "通过"
+  },
+  {
+    "group": "自动布局",
+    "control": "垂直排列",
+    "action": "切换布局",
+    "observed": "画板 display / flex-direction 为 flex / column",
+    "status": "通过"
+  },
+  {
+    "group": "自动布局",
+    "control": "自由定位",
+    "action": "切换布局",
+    "observed": "画板 display / flex-direction 为 block / row",
+    "status": "通过"
+  },
+  {
+    "group": "自动布局",
+    "control": "网格布局",
+    "action": "切换布局",
+    "observed": "画板 display / flex-direction 为 grid / row",
+    "status": "通过"
+  },
+  {
+    "group": "自动布局",
+    "control": "水平排列",
+    "action": "切换布局",
+    "observed": "画板 display / flex-direction 为 flex / row",
+    "status": "通过"
+  },
+  {
+    "group": "自动布局",
+    "control": "间距",
+    "action": "输入 -8，按 Enter",
+    "observed": "提交后字段为 -8",
+    "status": "通过"
+  },
+  {
+    "group": "自动布局",
+    "control": "负间距转换行",
+    "action": "间距 -8 时打开自动换行",
+    "observed": "面板间距 -8 / -8，画板 wrap / 0px / 0px，图层实测间距 -8 → 0",
+    "status": "问题",
+    "shot": "flow-wrap.png"
+  },
+  {
+    "group": "自动布局",
+    "control": "间距",
+    "action": "输入 14，按 Enter",
+    "observed": "提交后字段为 14",
+    "status": "通过"
+  },
+  {
+    "group": "自动布局",
+    "control": "行间距",
+    "action": "输入 20，按 Enter",
+    "observed": "提交后字段为 20",
+    "status": "通过"
+  },
+  {
+    "group": "自动布局",
+    "control": "内边距",
+    "action": "输入 12，按 Enter",
+    "observed": "提交后字段为 12",
+    "status": "通过"
+  },
+  {
+    "group": "自动布局",
+    "control": "独立内边距",
+    "action": "展开",
+    "observed": "左上右下 12 / 12 / 12 / 12",
+    "status": "通过"
+  },
+  {
+    "group": "自动布局",
+    "control": "左边距",
+    "action": "输入 10，按 Enter",
+    "observed": "提交后字段为 10",
+    "status": "通过"
+  },
+  {
+    "group": "自动布局",
+    "control": "上边距",
+    "action": "输入 14，按 Enter",
+    "observed": "提交后字段为 14",
+    "status": "通过"
+  },
+  {
+    "group": "自动布局",
+    "control": "右边距",
+    "action": "输入 18，按 Enter",
+    "observed": "提交后字段为 18",
+    "status": "通过"
+  },
+  {
+    "group": "自动布局",
+    "control": "下边距",
+    "action": "输入 22，按 Enter",
+    "observed": "提交后字段为 22",
+    "status": "通过"
+  },
+  {
+    "group": "自动布局",
+    "control": "内边距映射",
+    "action": "依次调整四边",
+    "observed": "CSS 上右下左 14px 18px 22px 10px",
+    "status": "通过",
+    "shot": "flow-edges.png"
+  },
+  {
+    "group": "自动布局",
+    "control": "合并内边距",
+    "action": "四边不相等时收起",
+    "observed": "统一值恢复到 12，四边差异收起时被改写",
+    "status": "部分"
+  },
+  {
+    "group": "自动布局",
+    "control": "合并内边距撤销",
+    "action": "撤销合并",
+    "observed": "左上右下 10 / 14 / 18 / 22",
+    "status": "通过"
+  },
+  {
+    "group": "自动布局",
+    "control": "对齐矩阵 · 上左对齐",
+    "action": "点击对齐点",
+    "observed": "按下态 true，主轴 / 交叉轴 start / start",
+    "status": "通过"
+  },
+  {
+    "group": "自动布局",
+    "control": "对齐矩阵 · 上中对齐",
+    "action": "点击对齐点",
+    "observed": "按下态 true，主轴 / 交叉轴 center / start",
+    "status": "通过"
+  },
+  {
+    "group": "自动布局",
+    "control": "对齐矩阵 · 上右对齐",
+    "action": "点击对齐点",
+    "observed": "按下态 true，主轴 / 交叉轴 end / start",
+    "status": "通过"
+  },
+  {
+    "group": "自动布局",
+    "control": "对齐矩阵 · 中左对齐",
+    "action": "点击对齐点",
+    "observed": "按下态 true，主轴 / 交叉轴 start / center",
+    "status": "通过"
+  },
+  {
+    "group": "自动布局",
+    "control": "对齐矩阵 · 中中对齐",
+    "action": "点击对齐点",
+    "observed": "按下态 true，主轴 / 交叉轴 center / center",
+    "status": "通过"
+  },
+  {
+    "group": "自动布局",
+    "control": "对齐矩阵 · 中右对齐",
+    "action": "点击对齐点",
+    "observed": "按下态 true，主轴 / 交叉轴 end / center",
+    "status": "通过"
+  },
+  {
+    "group": "自动布局",
+    "control": "对齐矩阵 · 下左对齐",
+    "action": "点击对齐点",
+    "observed": "按下态 true，主轴 / 交叉轴 start / end",
+    "status": "通过"
+  },
+  {
+    "group": "自动布局",
+    "control": "对齐矩阵 · 下中对齐",
+    "action": "点击对齐点",
+    "observed": "按下态 true，主轴 / 交叉轴 center / end",
+    "status": "通过"
+  },
+  {
+    "group": "自动布局",
+    "control": "对齐矩阵 · 下右对齐",
+    "action": "点击对齐点",
+    "observed": "按下态 true，主轴 / 交叉轴 end / end",
+    "status": "通过"
+  },
+  {
+    "group": "自动布局",
+    "control": "两端对齐间距",
+    "action": "打开",
+    "observed": "主轴 space-between，间距框禁用 false",
+    "status": "通过",
+    "shot": "flow-space.png"
+  },
+  {
+    "group": "自动布局",
+    "control": "两端对齐调间距",
+    "action": "两端对齐时把间距改为 24",
+    "observed": "间距框 24，图层实际间距 312 → 312，主轴 space-between",
+    "status": "部分"
+  },
+  {
+    "group": "自动布局",
+    "control": "自动布局子项 X",
+    "action": "检查输入框",
+    "observed": "父容器自动定位，禁用=true",
+    "status": "禁用"
+  },
+  {
+    "group": "自动布局",
+    "control": "自动布局子项 Y",
+    "action": "检查输入框",
+    "observed": "父容器自动定位，禁用=true",
+    "status": "禁用"
+  },
+  {
+    "group": "自动布局",
+    "control": "宽度模式",
+    "action": "选择「填满容器」",
+    "observed": "当前显示「填满容器」",
+    "status": "通过"
+  },
+  {
+    "group": "自动布局",
+    "control": "宽度模式",
+    "action": "选择「固定」",
+    "observed": "当前显示「固定」",
+    "status": "通过"
+  },
+  {
+    "group": "自动布局",
+    "control": "宽度模式 · 适应内容",
+    "action": "矩形子项展开尺寸选项",
+    "observed": "适应内容选项禁用=true",
+    "status": "禁用"
+  },
+  {
+    "group": "自动布局",
+    "control": "高度模式",
+    "action": "选择「填满容器」",
+    "observed": "当前显示「填满容器」",
+    "status": "通过"
+  },
+  {
+    "group": "自动布局",
+    "control": "高度模式",
+    "action": "选择「固定」",
+    "observed": "当前显示「固定」",
+    "status": "通过"
+  },
+  {
+    "group": "自动布局",
+    "control": "高度模式 · 适应内容",
+    "action": "矩形子项展开尺寸选项",
+    "observed": "适应内容选项禁用=true",
+    "status": "禁用"
+  },
+  {
+    "group": "自动布局",
+    "control": "绝对定位",
+    "action": "对自动布局子项启用绝对定位",
+    "observed": "X 可修改=true",
+    "status": "通过"
+  },
+  {
+    "group": "自动布局",
+    "control": "X",
+    "action": "输入 23，按 Enter",
+    "observed": "提交后字段为 23",
+    "status": "通过"
+  },
+  {
+    "group": "自动布局",
+    "control": "回归布局流",
+    "action": "关闭绝对定位",
+    "observed": "X 禁用=true",
+    "status": "通过"
+  },
+  {
+    "group": "自动布局",
+    "control": "宽度模式",
+    "action": "选择「适应内容」",
+    "observed": "当前显示「适应内容」",
+    "status": "通过"
+  },
+  {
+    "group": "自动布局",
+    "control": "高度模式",
+    "action": "选择「适应内容」",
+    "observed": "当前显示「适应内容」",
+    "status": "通过"
+  },
+  {
+    "group": "自动布局",
+    "control": "容器适应内容",
+    "action": "宽高切换适应内容",
+    "observed": "面板宽高 460 / 240，画板 460px / 240px，两个子项实际尺寸分别 348px / 204px 和 60px / 32px",
+    "status": "部分",
+    "shot": "flow-hug.png"
+  },
+  {
+    "group": "网格与单元格",
+    "control": "列数",
+    "action": "输入 3，按 Enter",
+    "observed": "提交后字段为 3",
+    "status": "通过"
+  },
+  {
+    "group": "网格与单元格",
+    "control": "网格轨道",
+    "action": "点击展开",
+    "observed": "已显示 11 个输入、选择或按钮控件",
+    "status": "通过"
+  },
+  {
+    "group": "网格与单元格",
+    "control": "添加列轨道",
+    "action": "点击加号",
+    "observed": "3 → 4",
+    "status": "通过"
+  },
+  {
+    "group": "网格与单元格",
+    "control": "第 1 列模式",
+    "action": "选择「固定 px」",
+    "observed": "当前显示「固定 px」",
+    "status": "通过"
+  },
+  {
+    "group": "网格与单元格",
+    "control": "第 1 列尺寸",
+    "action": "输入 78，按 Enter",
+    "observed": "提交后字段为 78",
+    "status": "通过"
+  },
+  {
+    "group": "网格与单元格",
+    "control": "第 1 列模式",
+    "action": "选择「比例 fr」",
+    "observed": "当前显示「比例 fr」",
+    "status": "通过"
+  },
+  {
+    "group": "网格与单元格",
+    "control": "第 1 列尺寸",
+    "action": "输入 2，按 Enter",
+    "observed": "提交后字段为 2",
+    "status": "通过"
+  },
+  {
+    "group": "网格与单元格",
+    "control": "第 1 列模式",
+    "action": "选择「适应内容」",
+    "observed": "当前显示「适应内容」",
+    "status": "通过"
+  },
+  {
+    "group": "网格与单元格",
+    "control": "第 1 列尺寸",
+    "action": "切换到适应内容",
+    "observed": "输入框禁用 true",
+    "status": "禁用",
+    "shot": "grid-column.png"
+  },
+  {
+    "group": "网格与单元格",
+    "control": "删除列轨道",
+    "action": "删除第 2 条",
+    "observed": "剩余 3",
+    "status": "通过"
+  },
+  {
+    "group": "网格与单元格",
+    "control": "恢复列轨道",
+    "action": "点击恢复",
+    "observed": "第一个轨道模式 fr",
+    "status": "通过"
+  },
+  {
+    "group": "网格与单元格",
+    "control": "轨道方向",
+    "action": "选择「行轨道」",
+    "observed": "当前显示「行轨道」",
+    "status": "通过"
+  },
+  {
+    "group": "网格与单元格",
+    "control": "添加行轨道",
+    "action": "点击加号",
+    "observed": "1 → 2",
+    "status": "通过"
+  },
+  {
+    "group": "网格与单元格",
+    "control": "第 1 行模式",
+    "action": "选择「固定 px」",
+    "observed": "当前显示「固定 px」",
+    "status": "通过"
+  },
+  {
+    "group": "网格与单元格",
+    "control": "第 1 行尺寸",
+    "action": "输入 78，按 Enter",
+    "observed": "提交后字段为 78",
+    "status": "通过"
+  },
+  {
+    "group": "网格与单元格",
+    "control": "第 1 行模式",
+    "action": "选择「比例 fr」",
+    "observed": "当前显示「比例 fr」",
+    "status": "通过"
+  },
+  {
+    "group": "网格与单元格",
+    "control": "第 1 行尺寸",
+    "action": "输入 2，按 Enter",
+    "observed": "提交后字段为 2",
+    "status": "通过"
+  },
+  {
+    "group": "网格与单元格",
+    "control": "第 1 行模式",
+    "action": "选择「适应内容」",
+    "observed": "当前显示「适应内容」",
+    "status": "通过"
+  },
+  {
+    "group": "网格与单元格",
+    "control": "第 1 行尺寸",
+    "action": "切换到适应内容",
+    "observed": "输入框禁用 true",
+    "status": "禁用",
+    "shot": "grid-row.png"
+  },
+  {
+    "group": "网格与单元格",
+    "control": "删除行轨道",
+    "action": "删除第 2 条",
+    "observed": "剩余 1",
+    "status": "通过"
+  },
+  {
+    "group": "网格与单元格",
+    "control": "恢复行轨道",
+    "action": "点击恢复",
+    "observed": "第一个轨道模式 auto",
+    "status": "通过"
+  },
+  {
+    "group": "网格与单元格",
+    "control": "轨道方向",
+    "action": "选择「列轨道」",
+    "observed": "当前显示「列轨道」",
+    "status": "通过"
+  },
+  {
+    "group": "网格与单元格",
+    "control": "网格行高模式",
+    "action": "选择「固定」",
+    "observed": "当前显示「固定」",
+    "status": "通过"
+  },
+  {
+    "group": "网格与单元格",
+    "control": "每行高度",
+    "action": "输入 72，按 Enter",
+    "observed": "提交后字段为 72",
+    "status": "通过"
+  },
+  {
+    "group": "网格与单元格",
+    "control": "网格行高模式",
+    "action": "选择「适应内容」",
+    "observed": "当前显示「适应内容」",
+    "status": "通过"
+  },
+  {
+    "group": "网格与单元格",
+    "control": "自适应最小列宽",
+    "action": "输入 130，按 Enter",
+    "observed": "提交后字段为 130",
+    "status": "通过"
+  },
+  {
+    "group": "网格与单元格",
+    "control": "自适应列",
+    "action": "设置最小列宽 130 后查看",
+    "observed": "手工轨道入口 0 个。列宽 218px 218px 0px",
+    "status": "通过",
+    "shot": "grid-auto.png"
+  },
+  {
+    "group": "网格与单元格",
+    "control": "自适应最小列宽",
+    "action": "输入 0，按 Enter",
+    "observed": "提交后字段为 0",
+    "status": "通过"
+  },
+  {
+    "group": "网格与单元格",
+    "control": "跨列数",
+    "action": "输入 2，按 Enter",
+    "observed": "提交后字段为 2",
+    "status": "通过"
+  },
+  {
+    "group": "网格与单元格",
+    "control": "跨行数",
+    "action": "输入 2，按 Enter",
+    "observed": "提交后字段为 2",
+    "status": "通过"
+  },
+  {
+    "group": "网格与单元格",
+    "control": "单元格位置",
+    "action": "选择「指定行列」",
+    "observed": "当前显示「指定行列」",
+    "status": "通过"
+  },
+  {
+    "group": "网格与单元格",
+    "control": "起始行",
+    "action": "输入 2，按 Enter",
+    "observed": "提交后字段为 2",
+    "status": "通过"
+  },
+  {
+    "group": "网格与单元格",
+    "control": "起始列",
+    "action": "输入 2，按 Enter",
+    "observed": "提交后字段为 2",
+    "status": "通过"
+  },
+  {
+    "group": "网格与单元格",
+    "control": "手工定位",
+    "action": "检查列与行",
+    "observed": "画布 grid-column / grid-row 为 2 / span 2 / 2 / span 2",
+    "status": "通过",
+    "shot": "grid-cell.png"
+  },
+  {
+    "group": "网格与单元格",
+    "control": "单元格位置",
+    "action": "选择「自动排列」",
+    "observed": "当前显示「自动排列」",
+    "status": "通过"
+  },
+  {
+    "group": "网格与单元格",
+    "control": "取消单元格定位",
+    "action": "切回自动排列",
+    "observed": "起始列输入框隐藏",
+    "status": "通过"
+  },
+  {
+    "group": "容器断点",
+    "control": "自由布局断点",
+    "action": "点击展开",
+    "observed": "已显示 1 个输入、选择或按钮控件",
+    "status": "通过"
+  },
+  {
+    "group": "容器断点",
+    "control": "添加外观断点",
+    "action": "自由定位画板添加一条",
+    "observed": "上限 768，间距输入框 0 个",
+    "status": "通过",
+    "shot": "break-free.png"
+  },
+  {
+    "group": "容器断点",
+    "control": "网格断点",
+    "action": "点击展开",
+    "observed": "已显示 1 个输入、选择或按钮控件",
+    "status": "通过"
+  },
+  {
+    "group": "容器断点",
+    "control": "断点 1 最大宽度",
+    "action": "输入 600，按 Enter",
+    "observed": "提交后字段为 600",
+    "status": "通过"
+  },
+  {
+    "group": "容器断点",
+    "control": "断点 1 列数",
+    "action": "输入 3，按 Enter",
+    "observed": "提交后字段为 3",
+    "status": "通过"
+  },
+  {
+    "group": "容器断点",
+    "control": "断点 1 间距",
+    "action": "输入 11，按 Enter",
+    "observed": "提交后字段为 11",
+    "status": "通过"
+  },
+  {
+    "group": "容器断点",
+    "control": "断点 1 行间距",
+    "action": "输入 13，按 Enter",
+    "observed": "提交后字段为 13",
+    "status": "通过"
+  },
+  {
+    "group": "容器断点",
+    "control": "断点 1 内边距",
+    "action": "输入 16，按 Enter",
+    "observed": "提交后字段为 16",
+    "status": "通过"
+  },
+  {
+    "group": "容器断点",
+    "control": "断点 1 圆角",
+    "action": "输入 8，按 Enter",
+    "observed": "提交后字段为 8",
+    "status": "通过"
+  },
+  {
+    "group": "容器断点",
+    "control": "断点 1 不透明度",
+    "action": "输入 75，按 Enter",
+    "observed": "提交后字段为 75",
+    "status": "通过"
+  },
+  {
+    "group": "容器断点",
+    "control": "断点 1 填充 HEX",
+    "action": "输入 ADBEEF，按 Enter",
+    "observed": "提交后字段为 ADBEEF",
+    "status": "通过"
+  },
+  {
+    "group": "容器断点",
+    "control": "断点生效",
+    "action": "宽 480 的画板匹配 ≤600 断点",
+    "observed": "画布列宽 / 列距 / 行距 / 内边距 / 圆角 / 透明度 / 颜色为 142px 142px 142px / 11px / 13px / 16px / 8px / 0.75 / rgb(173, 190, 239)",
+    "status": "通过",
+    "shot": "break-active.png"
+  },
+  {
+    "group": "容器断点",
+    "control": "恢复继承填充",
+    "action": "点击回转箭头",
+    "observed": "当前 HEX FFFFFF",
+    "status": "通过"
+  },
+  {
+    "group": "容器断点",
+    "control": "断点 1 间距",
+    "action": "输入 空值，按 Enter",
+    "observed": "提交后字段为 空",
+    "status": "通过"
+  },
+  {
+    "group": "容器断点",
+    "control": "重复断点",
+    "action": "把第二条断点改为与首条相同的 600",
+    "observed": "显示 768 → 768，未出现解释",
+    "status": "问题",
+    "shot": "break-duplicate.png"
+  },
+  {
+    "group": "容器断点",
+    "control": "断点上限",
+    "action": "添加至 8 个",
+    "observed": "加号禁用=true",
+    "status": "通过",
+    "shot": "break-eight.png"
+  },
+  {
+    "group": "容器断点",
+    "control": "删除断点",
+    "action": "点击第 8 条减号",
+    "observed": "剩余 7",
+    "status": "通过"
+  },
+  {
+    "group": "容器断点",
+    "control": "撤销删除断点",
+    "action": "按撤销",
+    "observed": "恢复至 8 条",
+    "status": "通过"
+  },
+  {
+    "group": "尺寸范围",
+    "control": "尺寸范围",
+    "action": "点击展开",
+    "observed": "已显示 8 个输入、选择或按钮控件",
+    "status": "通过"
+  },
+  {
+    "group": "尺寸范围",
+    "control": "最小宽度",
+    "action": "输入 72，按 Enter",
+    "observed": "提交后字段为 72",
+    "status": "通过"
+  },
+  {
+    "group": "尺寸范围",
+    "control": "最大宽度",
+    "action": "输入 140，按 Enter",
+    "observed": "提交后字段为 140",
+    "status": "通过"
+  },
+  {
+    "group": "尺寸范围",
+    "control": "最小高度",
+    "action": "输入 32，按 Enter",
+    "observed": "提交后字段为 32",
+    "status": "通过"
+  },
+  {
+    "group": "尺寸范围",
+    "control": "最大高度",
+    "action": "输入 90，按 Enter",
+    "observed": "提交后字段为 90",
+    "status": "通过"
+  },
+  {
+    "group": "尺寸范围",
+    "control": "最大最小冲突",
+    "action": "最小宽度超过最大宽度",
+    "observed": "最小宽度回到 72，提示 最小尺寸不能超过最大尺寸",
+    "status": "部分",
+    "shot": "limits-conflict.png"
+  },
+  {
+    "group": "尺寸范围",
+    "control": "最小值越界",
+    "action": "最小高度输入 0 回车",
+    "observed": "恢复 32，不显示范围",
+    "status": "问题"
+  },
+  {
+    "group": "尺寸范围",
+    "control": "最大值越界",
+    "action": "最大高度输入 10001 回车",
+    "observed": "恢复 90，不显示范围",
+    "status": "问题"
+  },
+  {
+    "group": "尺寸范围",
+    "control": "限制生效",
+    "action": "最大宽度 140 时主宽度输入 200",
+    "observed": "面板宽度 140，画板 140px",
+    "status": "部分",
+    "shot": "limits-limit.png"
+  },
+  {
+    "group": "尺寸范围",
+    "control": "最大宽度",
+    "action": "输入 空值，按 Enter",
+    "observed": "提交后字段为 空",
+    "status": "通过"
+  },
+  {
+    "group": "尺寸范围",
+    "control": "清空限制",
+    "action": "清空最大宽度后回车",
+    "observed": "面板宽度 200，画板 200px",
+    "status": "通过"
+  },
+  {
+    "group": "尺寸范围",
+    "control": "多选尺寸范围",
+    "action": "点击展开",
+    "observed": "已显示 8 个输入、选择或按钮控件",
+    "status": "通过"
+  },
+  {
+    "group": "尺寸范围",
+    "control": "混合范围",
+    "action": "选择有下限和无下限的图层",
+    "observed": "占位符 Mixed",
+    "status": "通过"
+  },
+  {
+    "group": "尺寸范围",
+    "control": "最小宽度",
+    "action": "输入 55，按 Enter",
+    "observed": "提交后字段为 55",
+    "status": "通过"
+  },
+  {
+    "group": "拖动与历史记录",
+    "control": "X 松手",
+    "action": "矩形 Y 先改为 30，右拖 X 前缀 30px",
+    "observed": "框 20 / 30。画布 20px / 30px → 预览 框 35 / 30。画布 35px / 30px → 松手 框 20 / 30。画布 35px / 30px",
+    "status": "问题",
+    "shot": "scrub-release.png"
+  },
+  {
+    "group": "拖动与历史记录",
+    "control": "第一次撤销",
+    "action": "拖动完成后撤销一次",
+    "observed": "框 35 / 30。画布 35px / 30px",
+    "status": "问题",
+    "shot": "scrub-first.png"
+  },
+  {
+    "group": "拖动与历史记录",
+    "control": "第二次撤销",
+    "action": "继续撤销一次",
+    "observed": "框 20 / 30。画布 20px / 30px",
+    "status": "问题",
+    "shot": "scrub-second.png"
+  },
+  {
+    "group": "拖动与历史记录",
+    "control": "第三次撤销",
+    "action": "继续撤销一次",
+    "observed": "框 20 / 20。画布 20px / 20px",
+    "status": "部分"
+  },
+  {
+    "group": "对齐与分布",
+    "control": "根画板 · 左对齐",
+    "action": "选择单个根画板，查看操作条件",
+    "observed": "禁用，提示 请选中至少 2 个图层或容器内子图层",
+    "status": "禁用"
+  },
+  {
+    "group": "对齐与分布",
+    "control": "根画板 · 水平居中",
+    "action": "选择单个根画板，查看操作条件",
+    "observed": "禁用，提示 请选中至少 2 个图层或容器内子图层",
+    "status": "禁用"
+  },
+  {
+    "group": "对齐与分布",
+    "control": "根画板 · 右对齐",
+    "action": "选择单个根画板，查看操作条件",
+    "observed": "禁用，提示 请选中至少 2 个图层或容器内子图层",
+    "status": "禁用"
+  },
+  {
+    "group": "对齐与分布",
+    "control": "根画板 · 顶对齐",
+    "action": "选择单个根画板，查看操作条件",
+    "observed": "禁用，提示 请选中至少 2 个图层或容器内子图层",
+    "status": "禁用"
+  },
+  {
+    "group": "对齐与分布",
+    "control": "根画板 · 垂直居中",
+    "action": "选择单个根画板，查看操作条件",
+    "observed": "禁用，提示 请选中至少 2 个图层或容器内子图层",
+    "status": "禁用"
+  },
+  {
+    "group": "对齐与分布",
+    "control": "根画板 · 底对齐",
+    "action": "选择单个根画板，查看操作条件",
+    "observed": "禁用，提示 请选中至少 2 个图层或容器内子图层",
+    "status": "禁用"
+  },
+  {
+    "group": "对齐与分布",
+    "control": "根画板 · 水平分布",
+    "action": "选择单个根画板，查看操作条件",
+    "observed": "禁用，提示 请同时选中至少 3 个同级或独立图层",
+    "status": "禁用"
+  },
+  {
+    "group": "对齐与分布",
+    "control": "根画板 · 垂直分布",
+    "action": "选择单个根画板，查看操作条件",
+    "observed": "禁用，提示 请同时选中至少 3 个同级或独立图层",
+    "status": "禁用"
+  },
+  {
+    "group": "对齐与分布",
+    "control": "左对齐",
+    "action": "将 80×40 子层对齐 393×852 的画板",
+    "observed": "X 为 0",
+    "status": "通过"
+  },
+  {
+    "group": "对齐与分布",
+    "control": "水平居中",
+    "action": "将 80×40 子层对齐 393×852 的画板",
+    "observed": "X 为 156.5",
+    "status": "通过"
+  },
+  {
+    "group": "对齐与分布",
+    "control": "右对齐",
+    "action": "将 80×40 子层对齐 393×852 的画板",
+    "observed": "X 为 313",
+    "status": "通过"
+  },
+  {
+    "group": "对齐与分布",
+    "control": "顶对齐",
+    "action": "将 80×40 子层对齐 393×852 的画板",
+    "observed": "Y 为 0",
+    "status": "通过"
+  },
+  {
+    "group": "对齐与分布",
+    "control": "垂直居中",
+    "action": "将 80×40 子层对齐 393×852 的画板",
+    "observed": "Y 为 406",
+    "status": "通过"
+  },
+  {
+    "group": "对齐与分布",
+    "control": "底对齐",
+    "action": "将 80×40 子层对齐 393×852 的画板",
+    "observed": "Y 为 812",
+    "status": "通过"
+  },
+  {
+    "group": "对齐与分布",
+    "control": "三选 · 左对齐",
+    "action": "同尺寸图层按选区边界操作",
+    "observed": "left 坐标 20px，20px，20px",
+    "status": "通过"
+  },
+  {
+    "group": "对齐与分布",
+    "control": "三选 · 水平居中",
+    "action": "同尺寸图层按选区边界操作",
+    "observed": "left 坐标 110px，110px，110px",
+    "status": "通过"
+  },
+  {
+    "group": "对齐与分布",
+    "control": "三选 · 右对齐",
+    "action": "同尺寸图层按选区边界操作",
+    "observed": "left 坐标 200px，200px，200px",
+    "status": "通过"
+  },
+  {
+    "group": "对齐与分布",
+    "control": "三选 · 顶对齐",
+    "action": "同尺寸图层按选区边界操作",
+    "observed": "top 坐标 20px，20px，20px",
+    "status": "通过"
+  },
+  {
+    "group": "对齐与分布",
+    "control": "三选 · 垂直居中",
+    "action": "同尺寸图层按选区边界操作",
+    "observed": "top 坐标 137.5px，137.5px，137.5px",
+    "status": "通过"
+  },
+  {
+    "group": "对齐与分布",
+    "control": "三选 · 底对齐",
+    "action": "同尺寸图层按选区边界操作",
+    "observed": "top 坐标 255px，255px，255px",
+    "status": "通过"
+  },
+  {
+    "group": "对齐与分布",
+    "control": "三选 · 水平分布",
+    "action": "同尺寸图层按选区边界操作",
+    "observed": "left 坐标 20px，110px，200px",
+    "status": "通过"
+  },
+  {
+    "group": "对齐与分布",
+    "control": "三选 · 垂直分布",
+    "action": "同尺寸图层按选区边界操作",
+    "observed": "top 坐标 20px，137.5px，255px",
+    "status": "通过"
+  },
+  {
+    "group": "对齐与分布",
+    "control": "双选分布",
+    "action": "只选两项",
+    "observed": "水平分布禁用=true",
+    "status": "禁用"
+  },
+  {
+    "group": "对齐与分布",
+    "control": "智能整理",
+    "action": "选择四个图层并点整理",
+    "observed": "20px / 20px 至 140px / 120px",
+    "status": "通过",
+    "shot": "align-smart.png"
+  },
+  {
+    "group": "对齐与分布",
+    "control": "选区水平间距",
+    "action": "输入 24，按 Enter",
+    "observed": "提交后字段为 24",
+    "status": "通过"
+  },
+  {
+    "group": "对齐与分布",
+    "control": "选区垂直间距",
+    "action": "输入 18，按 Enter",
+    "observed": "提交后字段为 18",
+    "status": "通过"
+  },
+  {
+    "group": "对齐与分布",
+    "control": "智能整理后调间距",
+    "action": "选区间距改为横 24、竖 18",
+    "observed": "右下图层坐标 124px / 78px",
+    "status": "通过"
+  },
+  {
+    "group": "布尔与蒙版",
+    "control": "联集",
+    "action": "选择两个重叠矩形并组合",
+    "observed": "运算结果 union",
+    "status": "通过"
+  },
+  {
+    "group": "布尔与蒙版",
+    "control": "减去顶层",
+    "action": "选择两个重叠矩形并组合",
+    "observed": "运算结果 subtract",
+    "status": "通过"
+  },
+  {
+    "group": "布尔与蒙版",
+    "control": "交集",
+    "action": "选择两个重叠矩形并组合",
+    "observed": "运算结果 intersect",
+    "status": "通过"
+  },
+  {
+    "group": "布尔与蒙版",
+    "control": "排除重叠",
+    "action": "选择两个重叠矩形并组合",
+    "observed": "运算结果 exclude",
+    "status": "通过"
+  },
+  {
+    "group": "布尔与蒙版",
+    "control": "布尔运算类型",
+    "action": "选择「减去顶层」",
+    "observed": "当前显示「减去顶层」",
+    "status": "通过"
+  },
+  {
+    "group": "布尔与蒙版",
+    "control": "布尔运算类型",
+    "action": "选择「交集」",
+    "observed": "当前显示「交集」",
+    "status": "通过"
+  },
+  {
+    "group": "布尔与蒙版",
+    "control": "布尔运算类型",
+    "action": "选择「排除重叠」",
+    "observed": "当前显示「排除重叠」",
+    "status": "通过"
+  },
+  {
+    "group": "布尔与蒙版",
+    "control": "布尔运算类型",
+    "action": "选择「联集」",
+    "observed": "当前显示「联集」",
+    "status": "通过"
+  },
+  {
+    "group": "布尔与蒙版",
+    "control": "拼合为矢量",
+    "action": "在布尔组点拼合",
+    "observed": "矢量路径面板 1 个",
+    "status": "通过",
+    "shot": "bool-flat.png"
+  },
+  {
+    "group": "布尔与蒙版",
+    "control": "子路径运算",
+    "action": "选择「联集」",
+    "observed": "当前显示「联集」",
+    "status": "通过"
+  },
+  {
+    "group": "布尔与蒙版",
+    "control": "子路径运算",
+    "action": "选择「减去顶层」",
+    "observed": "当前显示「减去顶层」",
+    "status": "通过"
+  },
+  {
+    "group": "布尔与蒙版",
+    "control": "子路径运算",
+    "action": "选择「交集」",
+    "observed": "当前显示「交集」",
+    "status": "通过"
+  },
+  {
+    "group": "布尔与蒙版",
+    "control": "子路径运算",
+    "action": "选择「排除重叠」",
+    "observed": "当前显示「排除重叠」",
+    "status": "通过"
+  },
+  {
+    "group": "布尔与蒙版",
+    "control": "子路径运算",
+    "action": "选择「保留轮廓」",
+    "observed": "当前显示「保留轮廓」",
+    "status": "通过"
+  },
+  {
+    "group": "布尔与蒙版",
+    "control": "布尔组内部蒙版",
+    "action": "在联集内选择两个子层，再点用作矢量蒙版",
+    "observed": "允许点击，随后提示「布尔组只接受填充形状」",
+    "status": "问题",
+    "shot": "bool-inside.png"
+  },
+  {
+    "group": "布尔与蒙版",
+    "control": "矢量蒙版",
+    "action": "选择源和遮罩对象并点用作蒙版",
+    "observed": "出现解除蒙版按钮",
+    "status": "通过",
+    "shot": "bool-d.png"
+  },
+  {
+    "group": "布尔与蒙版",
+    "control": "解除矢量蒙版",
+    "action": "点击解除蒙版",
+    "observed": "关联按钮消失=true",
+    "status": "通过"
+  },
+  {
+    "group": "布尔与蒙版",
+    "control": "位图蒙版",
+    "action": "选择源和遮罩对象并点用作蒙版",
+    "observed": "出现解除蒙版按钮",
+    "status": "通过",
+    "shot": "bool-photo.png"
+  },
+  {
+    "group": "布尔与蒙版",
+    "control": "蒙版类型",
+    "action": "选择「矢量轮廓」",
+    "observed": "当前显示「矢量轮廓」",
+    "status": "通过"
+  },
+  {
+    "group": "布尔与蒙版",
+    "control": "蒙版类型",
+    "action": "选择「Alpha · 透明度」",
+    "observed": "当前显示「Alpha · 透明度」",
+    "status": "通过"
+  },
+  {
+    "group": "布尔与蒙版",
+    "control": "蒙版类型",
+    "action": "选择「亮度」",
+    "observed": "当前显示「亮度」",
+    "status": "通过"
+  },
+  {
+    "group": "布尔与蒙版",
+    "control": "解除位图蒙版",
+    "action": "点击解除蒙版",
+    "observed": "关联按钮消失=true",
+    "status": "通过"
+  },
+  {
+    "group": "比例缩放",
+    "control": "K 入口",
+    "action": "按 K",
+    "observed": "显示等比缩放工具",
+    "status": "通过"
+  },
+  {
+    "group": "比例缩放",
+    "control": "0.5×",
+    "action": "点击倍率预设",
+    "observed": "草稿宽高 40 / 20",
+    "status": "通过"
+  },
+  {
+    "group": "比例缩放",
+    "control": "0.75×",
+    "action": "点击倍率预设",
+    "observed": "草稿宽高 60 / 30",
+    "status": "通过"
+  },
+  {
+    "group": "比例缩放",
+    "control": "1.5×",
+    "action": "点击倍率预设",
+    "observed": "草稿宽高 120 / 60",
+    "status": "通过"
+  },
+  {
+    "group": "比例缩放",
+    "control": "2×",
+    "action": "点击倍率预设",
+    "observed": "草稿宽高 160 / 80",
+    "status": "通过"
+  },
+  {
+    "group": "比例缩放",
+    "control": "3×",
+    "action": "点击倍率预设",
+    "observed": "草稿宽高 240 / 120",
+    "status": "通过"
+  },
+  {
+    "group": "比例缩放",
+    "control": "左上基准点",
+    "action": "点击基准点",
+    "observed": "按下状态 true",
+    "status": "通过"
+  },
+  {
+    "group": "比例缩放",
+    "control": "上中基准点",
+    "action": "点击基准点",
+    "observed": "按下状态 true",
+    "status": "通过"
+  },
+  {
+    "group": "比例缩放",
+    "control": "右上基准点",
+    "action": "点击基准点",
+    "observed": "按下状态 true",
+    "status": "通过"
+  },
+  {
+    "group": "比例缩放",
+    "control": "左中基准点",
+    "action": "点击基准点",
+    "observed": "按下状态 true",
+    "status": "通过"
+  },
+  {
+    "group": "比例缩放",
+    "control": "中心基准点",
+    "action": "点击基准点",
+    "observed": "按下状态 true",
+    "status": "通过"
+  },
+  {
+    "group": "比例缩放",
+    "control": "右中基准点",
+    "action": "点击基准点",
+    "observed": "按下状态 true",
+    "status": "通过"
+  },
+  {
+    "group": "比例缩放",
+    "control": "左下基准点",
+    "action": "点击基准点",
+    "observed": "按下状态 true",
+    "status": "通过"
+  },
+  {
+    "group": "比例缩放",
+    "control": "下中基准点",
+    "action": "点击基准点",
+    "observed": "按下状态 true",
+    "status": "通过"
+  },
+  {
+    "group": "比例缩放",
+    "control": "右下基准点",
+    "action": "点击基准点",
+    "observed": "按下状态 true",
+    "status": "通过"
+  },
+  {
+    "group": "比例缩放",
+    "control": "应用等比缩放",
+    "action": "右下基准点应用 3 倍",
+    "observed": "宽高 240 / 120，位置 -140 / -60",
+    "status": "通过"
+  },
+  {
+    "group": "比例缩放",
+    "control": "缩放撤销",
+    "action": "点撤销",
+    "observed": "宽高 80 / 40",
+    "status": "通过"
+  },
+  {
+    "group": "比例缩放",
+    "control": "目标宽度",
+    "action": "输入 100 再按 Esc",
+    "observed": "草稿恢复 80",
+    "status": "通过"
+  },
+  {
+    "group": "比例缩放",
+    "control": "目标高度",
+    "action": "输入 50 回车",
+    "observed": "宽高 100 / 50",
+    "status": "通过"
+  },
+  {
+    "group": "比例缩放",
+    "control": "非法倍率",
+    "action": "输入 0 不失焦",
+    "observed": "应用按钮禁用=true，提示 同步缩放字号、圆角、描边、间距与阴影",
+    "status": "部分",
+    "shot": "scale-invalid.png"
+  },
+  {
+    "group": "比例缩放",
+    "control": "缩放倍率",
+    "action": "输入 1.5 回车",
+    "observed": "宽高 150 / 75",
+    "status": "通过"
+  },
+  {
+    "group": "比例缩放",
+    "control": "顶部退出",
+    "action": "点叉",
+    "observed": "缩放工具关闭",
+    "status": "通过"
+  },
+  {
+    "group": "比例缩放",
+    "control": "底部退出",
+    "action": "点击退出缩放",
+    "observed": "缩放工具关闭",
+    "status": "通过"
+  },
+  {
+    "group": "属性变量与模式",
+    "control": "模式 布局",
+    "action": "选择「紧凑」",
+    "observed": "当前显示「紧凑」",
+    "status": "通过"
+  },
+  {
+    "group": "属性变量与模式",
+    "control": "变量入口",
+    "action": "聚焦宽度，按 Tab",
+    "observed": "焦点 绑定变量 width",
+    "status": "通过"
+  },
+  {
+    "group": "属性变量与模式",
+    "control": "变量搜索空态",
+    "action": "搜索 zzzz",
+    "observed": "×\n无匹配变量",
+    "status": "通过"
+  },
+  {
+    "group": "属性变量与模式",
+    "control": "变量搜索",
+    "action": "搜索卡片",
+    "observed": "结果 × 卡片宽 96",
+    "status": "通过",
+    "shot": "token-popup.png"
+  },
+  {
+    "group": "属性变量与模式",
+    "control": "绑定宽度",
+    "action": "选择卡片宽变量",
+    "observed": "宽度 96，画布 96px",
+    "status": "通过",
+    "shot": "token-bound.png"
+  },
+  {
+    "group": "属性变量与模式",
+    "control": "模式 布局",
+    "action": "选择「桌面」",
+    "observed": "当前显示「桌面」",
+    "status": "通过"
+  },
+  {
+    "group": "属性变量与模式",
+    "control": "覆盖紧凑模式",
+    "action": "图层切桌面",
+    "observed": "宽度 132",
+    "status": "通过"
+  },
+  {
+    "group": "属性变量与模式",
+    "control": "模式 布局",
+    "action": "选择「继承」",
+    "observed": "当前显示「继承」",
+    "status": "通过"
+  },
+  {
+    "group": "属性变量与模式",
+    "control": "解除绑定",
+    "action": "从继承模式解除绑定",
+    "observed": "保留宽度 96",
+    "status": "通过"
+  },
+  {
+    "group": "属性变量与模式",
+    "control": "范围变量",
+    "action": "点击展开",
+    "observed": "已显示 8 个输入、选择或按钮控件",
+    "status": "通过"
+  },
+  {
+    "group": "属性变量与模式",
+    "control": "width 变量列表",
+    "action": "点击变量按钮",
+    "observed": "显示 2 个候选，距上边 321，距下边 118 px",
+    "status": "通过"
+  },
+  {
+    "group": "属性变量与模式",
+    "control": "height 变量列表",
+    "action": "点击变量按钮",
+    "observed": "显示 2 个候选，距上边 321，距下边 118 px",
+    "status": "通过"
+  },
+  {
+    "group": "属性变量与模式",
+    "control": "gap 变量列表",
+    "action": "点击变量按钮",
+    "observed": "显示 2 个候选，距上边 417，距下边 22 px",
+    "status": "通过"
+  },
+  {
+    "group": "属性变量与模式",
+    "control": "rowGap 变量列表",
+    "action": "点击变量按钮",
+    "observed": "显示 2 个候选，距上边 427，距下边 12 px",
+    "status": "通过"
+  },
+  {
+    "group": "属性变量与模式",
+    "control": "padding 变量列表",
+    "action": "点击变量按钮",
+    "observed": "显示 2 个候选，距上边 427，距下边 12 px",
+    "status": "通过"
+  },
+  {
+    "group": "属性变量与模式",
+    "control": "minWidth 变量列表",
+    "action": "点击变量按钮",
+    "observed": "显示 2 个候选，距上边 321，距下边 118 px",
+    "status": "通过"
+  },
+  {
+    "group": "属性变量与模式",
+    "control": "maxWidth 变量列表",
+    "action": "点击变量按钮",
+    "observed": "显示 2 个候选，距上边 321，距下边 118 px",
+    "status": "通过"
+  },
+  {
+    "group": "属性变量与模式",
+    "control": "minHeight 变量列表",
+    "action": "点击变量按钮",
+    "observed": "显示 2 个候选，距上边 353，距下边 86 px",
+    "status": "通过"
+  },
+  {
+    "group": "属性变量与模式",
+    "control": "maxHeight 变量列表",
+    "action": "点击变量按钮",
+    "observed": "显示 2 个候选，距上边 353，距下边 86 px",
+    "status": "通过"
+  },
+  {
+    "group": "属性变量与模式",
+    "control": "可见性变量",
+    "action": "打开绑定列表，当前只有数值变量",
+    "observed": "内容 ×\n无匹配变量",
+    "status": "通过",
+    "shot": "token-visible.png"
+  },
+  {
+    "group": "属性变量与模式",
+    "control": "父容器",
+    "action": "选择「iPhone 16」",
+    "observed": "当前显示「iPhone 16」",
+    "status": "通过"
+  },
+  {
+    "group": "属性变量与模式",
+    "control": "撤销层级",
+    "action": "撤销父容器修改",
+    "observed": "父容器值为 ",
+    "status": "通过"
+  },
+  {
+    "group": "拖动后失焦",
+    "control": "X 拖动后切换输入框",
+    "action": "向右拖 30 px，松手后点击 Y 框",
+    "observed": "X 框 20，画布 35px，焦点 X → X 框 20，画布 20px，焦点 Y",
+    "status": "问题",
+    "shot": "blur-y.png"
+  },
+  {
+    "group": "拖动后失焦",
+    "control": "失焦撤销",
+    "action": "在切到 Y 框后按撤销",
+    "observed": "X 框 35，画布 35px，焦点 撤销",
+    "status": "问题"
+  },
+  {
+    "group": "删除与恢复",
+    "control": "删除切片",
+    "action": "点删除切片",
+    "observed": "切片已从图层树消失=true",
+    "status": "通过"
+  },
+  {
+    "group": "删除与恢复",
+    "control": "空导出",
+    "action": "删除仅有的切片后打开批量导出",
+    "observed": "操作按钮禁用=true",
+    "status": "通过",
+    "shot": "delete-empty.png"
+  },
+  {
+    "group": "删除与恢复",
+    "control": "恢复切片",
+    "action": "按撤销",
+    "observed": "切片已恢复=true",
+    "status": "通过"
+  },
+  {
+    "group": "删除与恢复",
+    "control": "删除所选图层",
+    "action": "点更多属性下的删除",
+    "observed": "矩形已从图层树消失=true",
+    "status": "通过"
+  },
+  {
+    "group": "删除与恢复",
+    "control": "恢复矩形",
+    "action": "按撤销",
+    "observed": "矩形已恢复=true",
+    "status": "通过"
+  },
+  {
+    "group": "导出与切片",
+    "control": "默认导出行",
+    "action": "检查首条未保存配置",
+    "observed": "移除按钮禁用=true",
+    "status": "禁用"
+  },
+  {
+    "group": "导出与切片",
+    "control": "导出预览",
+    "action": "点击预览",
+    "observed": "预览 a@1x.png PNG @1x · 80×40",
+    "status": "通过",
+    "shot": "export-preview.png"
+  },
+  {
+    "group": "导出与切片",
+    "control": "导出倍率",
+    "action": "选择「0.5x」",
+    "observed": "当前显示「0.5x」",
+    "status": "通过"
+  },
+  {
+    "group": "导出与切片",
+    "control": "导出倍率",
+    "action": "选择「1x」",
+    "observed": "当前显示「1x」",
+    "status": "通过"
+  },
+  {
+    "group": "导出与切片",
+    "control": "导出倍率",
+    "action": "选择「1.5x」",
+    "observed": "当前显示「1.5x」",
+    "status": "通过"
+  },
+  {
+    "group": "导出与切片",
+    "control": "导出倍率",
+    "action": "选择「3x」",
+    "observed": "当前显示「3x」",
+    "status": "通过"
+  },
+  {
+    "group": "导出与切片",
+    "control": "导出倍率",
+    "action": "选择「4x」",
+    "observed": "当前显示「4x」",
+    "status": "通过"
+  },
+  {
+    "group": "导出与切片",
+    "control": "导出倍率",
+    "action": "选择「2x」",
+    "observed": "当前显示「2x」",
+    "status": "通过"
+  },
+  {
+    "group": "导出与切片",
+    "control": "导出后缀",
+    "action": "填入临时再按 Esc",
+    "observed": "显示「」",
+    "status": "通过"
+  },
+  {
+    "group": "导出与切片",
+    "control": "导出后缀",
+    "action": "输入 *?/:，按 Enter",
+    "observed": "提交后字段为 *?/:",
+    "status": "通过"
+  },
+  {
+    "group": "导出与切片",
+    "control": "文件名安全替换",
+    "action": "输入 *?/:",
+    "observed": "预览 a____.png PNG @2x · 160×80",
+    "status": "通过"
+  },
+  {
+    "group": "导出与切片",
+    "control": "导出后缀",
+    "action": "输入 空值，按 Enter",
+    "observed": "提交后字段为 空",
+    "status": "通过"
+  },
+  {
+    "group": "导出与切片",
+    "control": "导出格式",
+    "action": "选择「JPG」",
+    "observed": "当前显示「JPG」",
+    "status": "通过"
+  },
+  {
+    "group": "导出与切片",
+    "control": "jpeg 实际下载",
+    "action": "点击导出所选图层",
+    "observed": "预览 a@2x.jpeg JPEG @2x · 160×80，下载 a@2x.jpeg，文件头正确=true",
+    "status": "通过"
+  },
+  {
+    "group": "导出与切片",
+    "control": "导出格式",
+    "action": "选择「WebP」",
+    "observed": "当前显示「WebP」",
+    "status": "通过"
+  },
+  {
+    "group": "导出与切片",
+    "control": "webp 实际下载",
+    "action": "点击导出所选图层",
+    "observed": "预览 a@2x.webp WEBP @2x · 160×80，下载 a@2x.webp，文件头正确=true",
+    "status": "通过"
+  },
+  {
+    "group": "导出与切片",
+    "control": "导出格式",
+    "action": "选择「SVG」",
+    "observed": "当前显示「SVG」",
+    "status": "通过"
+  },
+  {
+    "group": "导出与切片",
+    "control": "svg 实际下载",
+    "action": "点击导出所选图层",
+    "observed": "预览 a@2x.svg SVG @2x · 160×80，下载 a@2x.svg，文件头正确=true",
+    "status": "通过"
+  },
+  {
+    "group": "导出与切片",
+    "control": "导出格式",
+    "action": "选择「PNG」",
+    "observed": "当前显示「PNG」",
+    "status": "通过"
+  },
+  {
+    "group": "导出与切片",
+    "control": "png 实际下载",
+    "action": "点击导出所选图层",
+    "observed": "预览 a@2x.png PNG @2x · 160×80，下载 a@2x.png，文件头正确=true，尺寸 160×80",
+    "status": "通过"
+  },
+  {
+    "group": "导出与切片",
+    "control": "多规格",
+    "action": "点击 +",
+    "observed": "新增 3x，后缀 @3x",
+    "status": "通过"
+  },
+  {
+    "group": "导出与切片",
+    "control": "导出倍率 2",
+    "action": "选择「4x」",
+    "observed": "当前显示「4x」",
+    "status": "通过"
+  },
+  {
+    "group": "导出与切片",
+    "control": "切换自动生成的倍率",
+    "action": "第二行改为 4x",
+    "observed": "后缀仍为 @3x，下方预览仍是首行 a@2x.png PNG @2x · 160×80",
+    "status": "问题",
+    "shot": "export-suffix.png"
+  },
+  {
+    "group": "导出与切片",
+    "control": "导出倍率 2",
+    "action": "选择「2x」",
+    "observed": "当前显示「2x」",
+    "status": "通过"
+  },
+  {
+    "group": "导出与切片",
+    "control": "导出后缀 2",
+    "action": "输入 空值，按 Enter",
+    "observed": "提交后字段为 空",
+    "status": "通过"
+  },
+  {
+    "group": "导出与切片",
+    "control": "重复规格",
+    "action": "两行同为 2x PNG，空后缀，点导出",
+    "observed": "压缩包内 a@2x.png，a@2x-2.png",
+    "status": "通过"
+  },
+  {
+    "group": "导出与切片",
+    "control": "移除规格",
+    "action": "点第二行减号",
+    "observed": "剩余 1 行",
+    "status": "通过"
+  },
+  {
+    "group": "导出与切片",
+    "control": "撤销移除",
+    "action": "按撤销",
+    "observed": "剩余 2 行",
+    "status": "通过"
+  },
+  {
+    "group": "导出与切片",
+    "control": "批量素材",
+    "action": "打开批量导出",
+    "observed": "文件列表 a.png，a@2x.png，图标/检查.svg，同层直接导出为 a@2x.png，a@2x-2.png",
+    "status": "问题"
+  },
+  {
+    "group": "导出与切片",
+    "control": "取消全选",
+    "action": "点全选框",
+    "observed": "下载按钮禁用=true",
+    "status": "通过"
+  },
+  {
+    "group": "导出与切片",
+    "control": "部分选择",
+    "action": "仅勾选第一项",
+    "observed": "全选勾选=false，半选=false，导出 ZIP (1 项)",
+    "status": "部分",
+    "shot": "export-partial.png"
+  },
+  {
+    "group": "导出与切片",
+    "control": "关闭重开",
+    "action": "点击取消，再次打开",
+    "observed": "全选=true",
+    "status": "通过"
+  },
+  {
+    "group": "导出与切片",
+    "control": "批量导出 ZIP",
+    "action": "全选并下载",
+    "observed": "实际文件 a.png，a@2x.png，图标/检查.svg",
+    "status": "通过"
+  },
+  {
+    "group": "导出与切片",
+    "control": "导出规格上限",
+    "action": "添加至 16 条",
+    "observed": "加号禁用=true",
+    "status": "通过",
+    "shot": "export-max.png"
+  },
+  {
+    "group": "布局参考网格",
+    "control": "添加布局参考网格",
+    "action": "点 +",
+    "observed": "自动展开 12 列",
+    "status": "通过",
+    "shot": "guides-default.png"
+  },
+  {
+    "group": "布局参考网格",
+    "control": "收起网格参数",
+    "action": "点击折叠",
+    "observed": "列数框消失=true",
+    "status": "通过"
+  },
+  {
+    "group": "布局参考网格",
+    "control": "参考网格 1 色值",
+    "action": "输入 abc",
+    "observed": "色值 #AABBCC",
+    "status": "通过"
+  },
+  {
+    "group": "布局参考网格",
+    "control": "参考网格 1 色值",
+    "action": "输入 badbad 按 Esc",
+    "observed": "色值 #AABBCC",
+    "status": "通过"
+  },
+  {
+    "group": "布局参考网格",
+    "control": "参考网格 1 色值",
+    "action": "输入 GHI",
+    "observed": "恢复 #AABBCC，未提示错误",
+    "status": "部分"
+  },
+  {
+    "group": "布局参考网格",
+    "control": "参考网格 1 不透明度",
+    "action": "输入 25，按 Enter",
+    "observed": "提交后字段为 25",
+    "status": "通过"
+  },
+  {
+    "group": "布局参考网格",
+    "control": "列数",
+    "action": "输入 6，按 Enter",
+    "observed": "提交后字段为 6",
+    "status": "通过"
+  },
+  {
+    "group": "布局参考网格",
+    "control": "网格边距",
+    "action": "输入 24，按 Enter",
+    "observed": "提交后字段为 24",
+    "status": "通过"
+  },
+  {
+    "group": "布局参考网格",
+    "control": "槽宽",
+    "action": "输入 8，按 Enter",
+    "observed": "提交后字段为 8",
+    "status": "通过"
+  },
+  {
+    "group": "布局参考网格",
+    "control": "参考网格对齐方式",
+    "action": "选择「左对齐」",
+    "observed": "当前显示「左对齐」",
+    "status": "通过"
+  },
+  {
+    "group": "布局参考网格",
+    "control": "列宽",
+    "action": "输入 40，按 Enter",
+    "observed": "提交后字段为 40",
+    "status": "通过"
+  },
+  {
+    "group": "布局参考网格",
+    "control": "网格偏移",
+    "action": "输入 20，按 Enter",
+    "observed": "提交后字段为 20",
+    "status": "通过"
+  },
+  {
+    "group": "布局参考网格",
+    "control": "参考网格对齐方式",
+    "action": "选择「右对齐」",
+    "observed": "当前显示「右对齐」",
+    "status": "通过"
+  },
+  {
+    "group": "布局参考网格",
+    "control": "参考网格对齐方式",
+    "action": "选择「居中」",
+    "observed": "当前显示「居中」",
+    "status": "通过"
+  },
+  {
+    "group": "布局参考网格",
+    "control": "居中时的偏移",
+    "action": "将列宽对应的对齐方式改成居中",
+    "observed": "偏移编辑框隐藏=true",
+    "status": "通过",
+    "shot": "guides-columns.png"
+  },
+  {
+    "group": "布局参考网格",
+    "control": "参考网格对齐方式",
+    "action": "选择「拉伸」",
+    "observed": "当前显示「拉伸」",
+    "status": "通过"
+  },
+  {
+    "group": "布局参考网格",
+    "control": "参考网格 1 类型",
+    "action": "选择「行」",
+    "observed": "当前显示「行」",
+    "status": "通过"
+  },
+  {
+    "group": "布局参考网格",
+    "control": "行数",
+    "action": "输入 4，按 Enter",
+    "observed": "提交后字段为 4",
+    "status": "通过"
+  },
+  {
+    "group": "布局参考网格",
+    "control": "参考网格对齐方式",
+    "action": "选择「顶对齐」",
+    "observed": "当前显示「顶对齐」",
+    "status": "通过"
+  },
+  {
+    "group": "布局参考网格",
+    "control": "行高",
+    "action": "输入 40，按 Enter",
+    "observed": "提交后字段为 40",
+    "status": "通过"
+  },
+  {
+    "group": "布局参考网格",
+    "control": "网格偏移",
+    "action": "输入 20，按 Enter",
+    "observed": "提交后字段为 20",
+    "status": "通过"
+  },
+  {
+    "group": "布局参考网格",
+    "control": "参考网格对齐方式",
+    "action": "选择「底对齐」",
+    "observed": "当前显示「底对齐」",
+    "status": "通过"
+  },
+  {
+    "group": "布局参考网格",
+    "control": "参考网格对齐方式",
+    "action": "选择「居中」",
+    "observed": "当前显示「居中」",
+    "status": "通过"
+  },
+  {
+    "group": "布局参考网格",
+    "control": "居中时的偏移",
+    "action": "将行高对应的对齐方式改成居中",
+    "observed": "偏移编辑框隐藏=true",
+    "status": "通过",
+    "shot": "guides-rows.png"
+  },
+  {
+    "group": "布局参考网格",
+    "control": "参考网格对齐方式",
+    "action": "选择「拉伸」",
+    "observed": "当前显示「拉伸」",
+    "status": "通过"
+  },
+  {
+    "group": "布局参考网格",
+    "control": "参考网格 1 类型",
+    "action": "选择「网格」",
+    "observed": "当前显示「网格」",
+    "status": "通过"
+  },
+  {
+    "group": "布局参考网格",
+    "control": "网格大小",
+    "action": "输入 8.25，按 Enter",
+    "observed": "提交后字段为 8.25",
+    "status": "通过"
+  },
+  {
+    "group": "布局参考网格",
+    "control": "网格大小下限",
+    "action": "输入 0",
+    "observed": "自动改至 1，未提示",
+    "status": "部分"
+  },
+  {
+    "group": "布局参考网格",
+    "control": "隐藏参考网格",
+    "action": "点击眼睛",
+    "observed": "出现显示按钮=true",
+    "status": "通过"
+  },
+  {
+    "group": "布局参考网格",
+    "control": "参考网格 1 类型",
+    "action": "选择「列」",
+    "observed": "当前显示「列」",
+    "status": "通过"
+  },
+  {
+    "group": "布局参考网格",
+    "control": "列数上限",
+    "action": "输入 65",
+    "observed": "变为 64，超过画板可容纳数量",
+    "status": "部分",
+    "shot": "guides-crowded.png"
+  },
+  {
+    "group": "布局参考网格",
+    "control": "参考网格上限",
+    "action": "添加 16 组",
+    "observed": "加号禁用=true",
+    "status": "通过"
+  },
+  {
+    "group": "布局参考网格",
+    "control": "移除参考网格",
+    "action": "移除第 16 个",
+    "observed": "剩余 15 组",
+    "status": "通过"
+  },
+  {
+    "group": "布局参考网格",
+    "control": "恢复参考网格",
+    "action": "点击撤销",
+    "observed": "剩余 16 组",
+    "status": "通过"
+  },
+  {
+    "group": "网格样式",
+    "control": "新建网格样式",
+    "action": "在网格样式右侧点击 +，键入名称",
+    "observed": "打开内嵌编辑行",
+    "status": "通过",
+    "shot": "gridstyle-name.png"
+  },
+  {
+    "group": "网格样式",
+    "control": "创建并应用",
+    "action": "点击创建",
+    "observed": "选中 卡片列表，列数输入禁用=false",
+    "status": "通过",
+    "shot": "gridstyle-saved.png"
+  },
+  {
+    "group": "网格样式",
+    "control": "解除网格样式",
+    "action": "点击解链",
+    "observed": "当前样式 ID 为空=true",
+    "status": "通过"
+  },
+  {
+    "group": "网格样式",
+    "control": "重选网格样式",
+    "action": "选择卡片列表",
+    "observed": "出现解链按钮=true",
+    "status": "通过"
+  },
+  {
+    "group": "本地变量与样式",
+    "control": "本地变量图标",
+    "action": "点击管理变量与样式",
+    "observed": "表中 2 个变量",
+    "status": "通过",
+    "shot": "system-vars.png"
+  },
+  {
+    "group": "本地变量与样式",
+    "control": "搜索变量",
+    "action": "搜卡片",
+    "observed": "表中 1 个变量",
+    "status": "通过"
+  },
+  {
+    "group": "本地变量与样式",
+    "control": "编辑变量",
+    "action": "将卡片宽桌面值改为 135",
+    "observed": "显示 135",
+    "status": "通过"
+  },
+  {
+    "group": "本地变量与样式",
+    "control": "撤销设计系统修改",
+    "action": "点撤销",
+    "observed": "卡片宽 132",
+    "status": "通过"
+  },
+  {
+    "group": "本地变量与样式",
+    "control": "重做设计系统修改",
+    "action": "点重做",
+    "observed": "卡片宽 135",
+    "status": "通过"
+  },
+  {
+    "group": "本地变量与样式",
+    "control": "引用变量",
+    "action": "把卡片宽指向小间距",
+    "observed": "引用 gap",
+    "status": "通过"
+  },
+  {
+    "group": "本地变量与样式",
+    "control": "添加模式",
+    "action": "在已有两种模式的集合添加",
+    "observed": "新模式 Mode 3",
+    "status": "通过"
+  },
+  {
+    "group": "本地变量与样式",
+    "control": "删除模式",
+    "action": "删掉第三列",
+    "observed": "第三模式已删除=true",
+    "status": "通过"
+  },
+  {
+    "group": "本地变量与样式",
+    "control": "新建集合",
+    "action": "点击新建集合",
+    "observed": "集合名称 Collection 2",
+    "status": "通过"
+  },
+  {
+    "group": "本地变量与样式",
+    "control": "新建变量 number",
+    "action": "选择类型后点击创建",
+    "observed": "表中 1 行",
+    "status": "通过"
+  },
+  {
+    "group": "本地变量与样式",
+    "control": "新建变量 color",
+    "action": "选择类型后点击创建",
+    "observed": "表中 2 行",
+    "status": "通过"
+  },
+  {
+    "group": "本地变量与样式",
+    "control": "新建变量 string",
+    "action": "选择类型后点击创建",
+    "observed": "表中 3 行",
+    "status": "通过"
+  },
+  {
+    "group": "本地变量与样式",
+    "control": "新建变量 boolean",
+    "action": "选择类型后点击创建",
+    "observed": "表中 4 行",
+    "status": "通过"
+  },
+  {
+    "group": "本地变量与样式",
+    "control": "关闭变量详情",
+    "action": "点击关闭详情",
+    "observed": "详情消失=true",
+    "status": "通过"
+  },
+  {
+    "group": "本地变量与样式",
+    "control": "导出设计系统",
+    "action": "点击下载，解析 JSON",
+    "observed": "文件名 forma-design-system.json，顶级键 format，version，system",
+    "status": "通过"
+  },
+  {
+    "group": "本地变量与样式",
+    "control": "变量与样式文字入口",
+    "action": "点变量与样式整行",
+    "observed": "重新打开管理弹窗=true",
+    "status": "通过"
+  },
+  {
+    "group": "本地变量与样式",
+    "control": "空选区新建网格样式",
+    "action": "在管理样式中选择网格样式，点击新建",
+    "observed": "未生成样式，提示 样式包含不支持的属性",
+    "status": "问题",
+    "shot": "system-gridfail.png"
+  },
+  {
+    "group": "本地变量与样式",
+    "control": "样式库",
+    "action": "创建 paint 样式，改名为页面布局",
+    "observed": "当前名称 页面布局",
+    "status": "通过",
+    "shot": "system-style.png"
+  },
+  {
+    "group": "本地变量与样式",
+    "control": "应用样式",
+    "action": "未选中对象",
+    "observed": "禁用=true",
+    "status": "禁用"
+  },
+  {
+    "group": "本地变量与样式",
+    "control": "从选区更新样式",
+    "action": "未选中对象",
+    "observed": "禁用=true",
+    "status": "禁用"
+  },
+  {
+    "group": "本地变量与样式",
+    "control": "删除样式",
+    "action": "删除未绑定的样式",
+    "observed": "样式名称输入已隐藏=true",
+    "status": "通过"
+  },
+  {
+    "group": "尺寸模式回显",
+    "control": "宽度模式",
+    "action": "选择「适应内容」",
+    "observed": "当前显示「适应内容」",
+    "status": "通过"
+  },
+  {
+    "group": "尺寸模式回显",
+    "control": "高度模式",
+    "action": "选择「适应内容」",
+    "observed": "当前显示「适应内容」",
+    "status": "通过"
+  },
+  {
+    "group": "尺寸模式回显",
+    "control": "内容适配",
+    "action": "根容器有两个 60×32 子层、间距 12、四边 16，宽高改为适应内容",
+    "observed": "面板 164 / 64，画布 164px / 64px，预期 164×64",
+    "status": "通过",
+    "shot": "hug-root.png"
+  },
+  {
+    "group": "尺寸模式回显",
+    "control": "内容适配回选",
+    "action": "切换其他图层再切回",
+    "observed": "面板 164 / 64，画布 164px / 64px，宽高模式 hug / hug",
+    "status": "通过"
+  },
+  {
+    "group": "尺寸模式回显",
+    "control": "父容器",
+    "action": "选择「iPhone 16」",
+    "observed": "当前显示「iPhone 16」",
+    "status": "通过"
+  },
+  {
+    "group": "尺寸模式回显",
+    "control": "嵌套适配",
+    "action": "把水平容器放入 iPhone 16",
+    "observed": "面板 164 / 64，画布 164px / 64px，预期 164×64",
+    "status": "通过",
+    "shot": "hug-nested.png"
+  },
+  {
+    "group": "尺寸模式回显",
+    "control": "填满限制",
+    "action": "父容器为适应内容时查看子层",
+    "observed": "填满容器禁用=true",
+    "status": "禁用"
+  },
+  {
+    "group": "尺寸模式回显",
+    "control": "宽度模式",
+    "action": "选择「固定」",
+    "observed": "当前显示「固定」",
+    "status": "通过"
+  },
+  {
+    "group": "尺寸模式回显",
+    "control": "高度模式",
+    "action": "选择「固定」",
+    "observed": "当前显示「固定」",
+    "status": "通过"
+  },
+  {
+    "group": "尺寸模式回显",
+    "control": "宽度模式",
+    "action": "选择「填满容器」",
+    "observed": "当前显示「填满容器」",
+    "status": "通过"
+  },
+  {
+    "group": "尺寸模式回显",
+    "control": "适应内容限制",
+    "action": "子层为填满时查看父容器",
+    "observed": "适应内容禁用=true",
+    "status": "禁用"
+  },
+  {
+    "group": "多选与切换对象",
+    "control": "多选",
+    "action": "选择 X 与 Y 不同的两个图层",
+    "observed": "水平与垂直显示 Mixed / Mixed",
+    "status": "部分",
+    "shot": "mixed-initial.png"
+  },
+  {
+    "group": "多选与切换对象",
+    "control": "多选改值",
+    "action": "在 X 混合框中输入 40",
+    "observed": "坐标 40px 和 40px",
+    "status": "通过"
+  },
+  {
+    "group": "多选与切换对象",
+    "control": "多选撤销",
+    "action": "撤销一次",
+    "observed": "坐标 20px 和 140px",
+    "status": "通过"
+  },
+  {
+    "group": "多选与切换对象",
+    "control": "输入后切层",
+    "action": "a 的 X 输入 50+2，直接点击 b",
+    "observed": "画布 52px 和 140px，b 的 X 140",
+    "status": "通过"
+  },
+  {
+    "group": "多选与切换对象",
+    "control": "非法输入后切层",
+    "action": "b 的 X 输入 1/0，直接点击 a",
+    "observed": "画布 52px 和 140px，a 的 X 52，错误标记 null",
+    "status": "部分"
+  },
+  {
+    "group": "多选与切换对象",
+    "control": "混合锁定",
+    "action": "选择锁定和未锁定的两个图层",
+    "observed": "X 禁用=true，解锁提示 锁定图层",
+    "status": "部分",
+    "shot": "mixed-locked.png"
+  },
+  {
+    "group": "网格边界",
+    "control": "列轨道转换",
+    "action": "点击展开",
+    "observed": "已显示 8 个输入、选择或按钮控件",
+    "status": "通过"
+  },
+  {
+    "group": "网格边界",
+    "control": "第 1 列模式",
+    "action": "选择「固定 px」",
+    "observed": "当前显示「固定 px」",
+    "status": "通过"
+  },
+  {
+    "group": "网格边界",
+    "control": "第 1 列尺寸",
+    "action": "输入 124，按 Enter",
+    "observed": "提交后字段为 124",
+    "status": "通过"
+  },
+  {
+    "group": "网格边界",
+    "control": "自适应最小列宽",
+    "action": "输入 120，按 Enter",
+    "observed": "提交后字段为 120",
+    "status": "通过"
+  },
+  {
+    "group": "网格边界",
+    "control": "自适应列与轨道",
+    "action": "有手工列时指定自适应最小列宽",
+    "observed": "列编辑器剩余 0 个，画布列宽 218px 218px 0px",
+    "status": "通过"
+  },
+  {
+    "group": "网格边界",
+    "control": "自适应最小列宽",
+    "action": "输入 0，按 Enter",
+    "observed": "提交后字段为 0",
+    "status": "通过"
+  },
+  {
+    "group": "网格边界",
+    "control": "返回手工轨道",
+    "action": "点击展开",
+    "observed": "已显示 9 个输入、选择或按钮控件",
+    "status": "通过"
+  },
+  {
+    "group": "网格边界",
+    "control": "恢复手工列",
+    "action": "清空自适应最小列宽",
+    "observed": "首列单位和数值 px / 124",
+    "status": "通过",
+    "shot": "gridbound-restore.png"
+  },
+  {
+    "group": "网格边界",
+    "control": "单元格位置",
+    "action": "选择「指定行列」",
+    "observed": "当前显示「指定行列」",
+    "status": "通过"
+  },
+  {
+    "group": "网格边界",
+    "control": "越界列位置",
+    "action": "仅有两列时输入起始列 10",
+    "observed": "面板 10，画布列定位 2 / span 1，提示 ",
+    "status": "问题",
+    "shot": "gridbound-start.png"
+  },
+  {
+    "group": "网格边界",
+    "control": "越界跨列",
+    "action": "仅有两列时输入跨列数 20",
+    "observed": "面板 20，画布列定位 1 / span 2，提示 ",
+    "status": "问题",
+    "shot": "gridbound-span.png"
+  },
+  {
+    "group": "画板预设",
+    "control": "iPhone 16",
+    "action": "在预设中选取 393×852",
+    "observed": "生成 iPhone 16，尺寸 393×852",
+    "status": "通过"
+  },
+  {
+    "group": "画板预设",
+    "control": "iPhone 16 Pro",
+    "action": "在预设中选取 402×874",
+    "observed": "生成 iPhone 16 Pro，尺寸 402×874",
+    "status": "通过"
+  },
+  {
+    "group": "画板预设",
+    "control": "iPhone 16 Pro Max",
+    "action": "在预设中选取 440×956",
+    "observed": "生成 iPhone 16 Pro Max，尺寸 440×956",
+    "status": "通过"
+  },
+  {
+    "group": "画板预设",
+    "control": "iPhone 13 / 14",
+    "action": "在预设中选取 390×844",
+    "observed": "生成 iPhone 13 / 14，尺寸 390×844",
+    "status": "通过"
+  },
+  {
+    "group": "画板预设",
+    "control": "Android 紧凑屏",
+    "action": "在预设中选取 412×917",
+    "observed": "生成 Android 紧凑屏，尺寸 412×917",
+    "status": "通过"
+  },
+  {
+    "group": "画板预设",
+    "control": "iPad Pro 11\"",
+    "action": "在预设中选取 834×1194",
+    "observed": "生成 iPad Pro 11\"，尺寸 834×1194",
+    "status": "通过"
+  },
+  {
+    "group": "画板预设",
+    "control": "iPad 横屏",
+    "action": "在预设中选取 1024×768",
+    "observed": "生成 iPad 横屏，尺寸 1024×768",
+    "status": "通过"
+  },
+  {
+    "group": "画板预设",
+    "control": "iPad Mini",
+    "action": "在预设中选取 744×1133",
+    "observed": "生成 iPad Mini，尺寸 744×1133",
+    "status": "通过"
+  },
+  {
+    "group": "画板预设",
+    "control": "Desktop 1440×1024",
+    "action": "在预设中选取 1440×1024",
+    "observed": "生成 Desktop 1440×1024，尺寸 1440×1024",
+    "status": "通过"
+  },
+  {
+    "group": "画板预设",
+    "control": "Desktop 1440×900",
+    "action": "在预设中选取 1440×900",
+    "observed": "生成 Desktop 1440×900，尺寸 1440×900",
+    "status": "通过"
+  },
+  {
+    "group": "画板预设",
+    "control": "MacBook Pro 14\"",
+    "action": "在预设中选取 1512×982",
+    "observed": "生成 MacBook Pro 14\"，尺寸 1512×982",
+    "status": "通过"
+  },
+  {
+    "group": "画板预设",
+    "control": "营销落地页",
+    "action": "在预设中选取 1440×1024",
+    "observed": "生成 营销落地页，尺寸 1440×1024",
+    "status": "通过"
+  },
+  {
+    "group": "画板预设",
+    "control": "16:9 宽屏",
+    "action": "在预设中选取 1920×1080",
+    "observed": "生成 16:9 宽屏，尺寸 1920×1080",
+    "status": "通过"
+  },
+  {
+    "group": "画板预设",
+    "control": "4:3 标准",
+    "action": "在预设中选取 1024×768",
+    "observed": "生成 4:3 标准，尺寸 1024×768",
+    "status": "通过"
+  },
+  {
+    "group": "画板预设",
+    "control": "Apple Watch 45mm",
+    "action": "在预设中选取 198×242",
+    "observed": "生成 Apple Watch 45mm，尺寸 198×242",
+    "status": "通过"
+  },
+  {
+    "group": "画板预设",
+    "control": "Apple Watch Ultra",
+    "action": "在预设中选取 205×251",
+    "observed": "生成 Apple Watch Ultra，尺寸 205×251",
+    "status": "通过"
+  },
+  {
+    "group": "画板预设",
+    "control": "A4",
+    "action": "在预设中选取 595×842",
+    "observed": "生成 A4，尺寸 595×842",
+    "status": "通过"
+  },
+  {
+    "group": "画板预设",
+    "control": "Letter",
+    "action": "在预设中选取 612×792",
+    "observed": "生成 Letter，尺寸 612×792",
+    "status": "通过"
+  },
+  {
+    "group": "画板预设",
+    "control": "方形封面",
+    "action": "在预设中选取 1080×1080",
+    "observed": "生成 方形封面，尺寸 1080×1080",
+    "status": "通过"
+  },
+  {
+    "group": "画板预设",
+    "control": "横幅头图",
+    "action": "在预设中选取 1500×500",
+    "observed": "生成 横幅头图，尺寸 1500×500",
+    "status": "通过"
+  },
+  {
+    "group": "画板预设",
+    "control": "分享卡片 OG",
+    "action": "在预设中选取 1200×630",
+    "observed": "生成 分享卡片 OG，尺寸 1200×630",
+    "status": "通过"
+  },
+  {
+    "group": "输入取消与恢复",
+    "control": "方向键编辑",
+    "action": "X 连按 5 次上键，Esc",
+    "observed": "按键后 25，画布 left=25px。Esc 后 25，画布 left=25px，逐次生效",
+    "status": "部分"
+  },
+  {
+    "group": "输入取消与恢复",
+    "control": "方向键连续调节",
+    "action": "X 从 25 连按 3 次上键，Tab",
+    "observed": "变更后 28，画布 left=28px",
+    "status": "通过"
+  },
+  {
+    "group": "输入取消与恢复",
+    "control": "方向键撤销",
+    "action": "点撤销",
+    "observed": "撤销后 27，画布 left=27px，一次只退一格",
+    "status": "部分"
+  },
+  {
+    "group": "输入取消与恢复",
+    "control": "拖动取消",
+    "action": "X 前缀拖动 30px，未松手时按 Esc",
+    "observed": "起始 a 的 X=27，松手后选中 iPhone 16，其 X=80，原图层 a 的 left=27px",
+    "status": "问题",
+    "shot": "lost-cancel.png"
+  }
+]

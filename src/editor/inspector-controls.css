@@ -1,7 +1,8 @@
 @layer panels {
   /* The tabs stay pinned while tabbing through a long property sheet. */
   .right-panel {
-    --inspector-field-height: 26px;
+    --inspector-field-height: 28px;
+    --inspector-action: var(--forma-action);
     scroll-padding-block: 44px 8px;
   }
 
@@ -41,8 +42,139 @@
     margin-bottom: 2px;
   }
 
-  .right-panel .flip-group {
+  .right-panel
+    .object-heading
+    .icon-btn[data-layer-visibility][aria-pressed="true"]:not(
+      :hover,
+      :focus-visible
+    ) {
+    background: transparent;
+    color: var(--text-secondary);
+  }
+  .right-panel .icon-btn[data-layer-visibility][aria-pressed="true"]:hover {
+    background: var(--bg-hover);
+    color: var(--text-primary);
+  }
+  .right-panel
+    .object-heading
+    .icon-btn:not([aria-pressed="true"], :hover, :focus-visible) {
+    color: var(--text-secondary);
+  }
+  .right-panel .icon-btn[data-layer-visibility][aria-pressed="false"] {
+    color: var(--inspector-action);
+  }
+  .right-panel .object-heading .property-field:has(input:disabled) {
+    background: transparent;
+  }
+  .right-panel .object-heading .property-field:has(input:disabled) input {
+    color: var(--text-secondary);
+    opacity: 1;
+  }
+  .right-panel .property-field > .field-prefix:has(svg) {
+    min-width: 16px;
+  }
+  .right-panel .alignment-toolbar[hidden] {
+    display: none;
+  }
+  .right-panel .object-heading {
+    padding-inline: 12px 8px;
+    gap: 2px;
+  }
+  .inspector-layer-kind {
+    color: var(--text-secondary);
+  }
+  .right-panel .object-heading > button {
+    width: 24px;
+    height: 24px;
+    flex: none;
+    padding: 0;
+  }
+  .right-panel .object-heading .property-field {
+    min-width: 0;
+  }
+  .right-panel .object-heading .property-field input {
+    text-overflow: ellipsis;
+  }
+  .right-panel .object-heading .property-field input:focus {
+    text-overflow: clip;
+  }
+  .right-panel
+    :is(
+      .property-field,
+      .paint-field,
+      .flip-group,
+      .layout-options,
+      .text-alignment,
+      .stroke-placement,
+      .path-ends
+    ) {
+    height: var(--inspector-field-height);
     min-height: var(--inspector-field-height);
+  }
+  .right-panel
+    select:not(
+      .header-ghost-select,
+      .section-title *,
+      .object-actions-bar *,
+      .property-field *
+    ) {
+    height: var(--inspector-field-height);
+  }
+  .right-panel
+    :is(
+      .flip-group,
+      .layout-options,
+      .text-alignment,
+      .stroke-placement,
+      .path-ends
+    )
+    > button {
+    height: calc(var(--inspector-field-height) - 4px);
+  }
+  .right-panel
+    :is(
+      .flip-group,
+      .layout-options,
+      .text-alignment,
+      .stroke-placement,
+      .path-ends
+    )
+    > button:is(.active, [aria-pressed="true"]) {
+    color: var(--inspector-action);
+  }
+  .right-panel :is(.property-field, .paint-field):focus-within {
+    border-color: var(--inspector-action);
+  }
+  .right-panel
+    :is(.property-field, .paint-field):has(input[aria-invalid="true"]) {
+    border-color: var(--figma-danger);
+  }
+  .right-panel .instance-inspector {
+    background: var(--bg-panel);
+  }
+  .right-panel .instance-inspector > .section-title {
+    color: var(--text-primary);
+  }
+  .right-panel .instance-inspector > .section-title > svg {
+    color: var(--figma-purple-soft);
+  }
+  .right-panel .section-title {
+    color: var(--text-primary);
+    font-weight: 600;
+  }
+  .right-panel
+    .section-actions
+    button:not(
+      :disabled,
+      :hover,
+      :focus-visible,
+      [aria-pressed="true"],
+      [aria-expanded="true"]
+    ) {
+    color: var(--text-secondary);
+  }
+  .right-panel .token-binding.bound {
+    background: color-mix(in srgb, var(--inspector-action) 9%, transparent);
   }
 
   .right-panel .property-field > .field-prefix,
@@ -60,7 +192,7 @@
   }
 
   .right-panel .field-prefix.scrubbable:hover {
-    color: var(--figma-blue);
+    color: var(--inspector-action);
   }
 
   .right-panel .property-field > input,
@@ -82,8 +214,9 @@
     opacity: 1;
   }
 
-  .right-panel .property-field:has(> input[aria-invalid="true"]) {
-    border-color: var(--figma-danger);
+  /* The wrapper already draws the invalid ring. Ignore the stand-alone input outline. */
+  .right-panel .property-field > input[aria-invalid="true"] {
+    --draft-error-outline: none;
   }
 
   /* Keep space for variable actions, including keyboard and touch input. */
@@ -95,7 +228,7 @@
     color: var(--text-secondary);
   }
   .right-panel .token-binding.bound > button {
-    color: var(--figma-purple-soft);
+    color: var(--inspector-action);
   }
 
   @media (hover: hover) and (pointer: fine) {
@@ -140,7 +273,7 @@
       textarea,
       input:not([type="checkbox"], [type="range"])
     ):focus-visible {
-    border-color: var(--figma-blue);
+    border-color: var(--inspector-action);
   }
 
   .right-panel
@@ -150,7 +283,7 @@
       input[type="checkbox"],
       input[type="range"]
     ):focus-visible {
-    outline: 2px solid var(--figma-blue);
+    outline: 2px solid var(--inspector-action);
     outline-offset: 1px;
   }
 

@@ -7,7 +7,7 @@ import {
   type RefObject,
 } from "react";
 import { createPortal } from "react-dom";
-import { Check, RotateCcw, SlidersHorizontal, X } from "lucide-react";
+import { Check, RotateCcw, SlidersHorizontal, X } from "./icons";
 import { useAnchoredPopover } from "./useAnchoredPopover";
 import "./agent-wave-a.css";
 

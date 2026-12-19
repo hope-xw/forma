@@ -1,6 +1,6 @@
 import { loadFonts } from "../infrastructure/font-import";
 import { useEffect, useRef, useState } from "react";
-import { Rss, X } from "lucide-react";
+import { Rss, X } from "./icons";
 import type { ComponentLibrary } from "../domain/library-schema";
 import {
   fetchLibrary,

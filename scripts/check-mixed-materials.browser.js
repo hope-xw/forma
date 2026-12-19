@@ -83,7 +83,7 @@ async (page) => {
   const hex = f("色标 1 HEX");
   if (
     (await hex.inputValue()) !== "" ||
-    (await hex.getAttribute("placeholder")) !== "Mixed"
+    (await hex.getAttribute("placeholder")) !== "多值"
   )
     throw Error("Gradient not mixed");
   await hex.fill("112233");
@@ -100,8 +100,8 @@ async (page) => {
   )
     throw Error(JSON.stringify(actual));
   await page.locator(".effect-detail summary").first().click();
-  const shadow = f("阴影 1 x");
-  if ((await shadow.getAttribute("placeholder")) !== "Mixed")
+  const shadow = f("阴影 1 X");
+  if ((await shadow.getAttribute("placeholder")) !== "多值")
     throw Error("Shadow offset not mixed");
   await shadow.fill("12");
   await shadow.press("Enter");

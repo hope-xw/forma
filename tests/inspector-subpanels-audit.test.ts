@@ -527,6 +527,36 @@ test("both prototype rules edit URLs, conditions, branch actions and full transi
   const nav = n.interactions?.[0].actions?.[1];
   assert.ok(nav?.kind === "navigate");
   assert.equal(nav.transition?.easing, "ease-in-out");
+  const actionType = () =>
+    ui
+      .all("select")
+      .filter(
+        (element) => element.getAttribute("aria-label") === "交互 2 动作类型",
+      )[1] as HTMLInputElement;
+  await ui.select(actionType(), "overlay");
+  await show();
+  const overlay =
+    f.historyRef.current.present.nodes[0].interactions?.[0].actions?.[1];
+  assert.ok(overlay?.kind === "overlay");
+  assert.equal(overlay.target, b.id);
+  assert.deepEqual(overlay.transition, nav.transition);
+  await ui.select(actionType(), "navigate");
+  await show();
+  assert.deepEqual(
+    f.historyRef.current.present.nodes[0].interactions?.[0].actions?.[1],
+    nav,
+  );
+  const beforeDraft = f.operations.length;
+  await ui.click("添加交互");
+  await ui.select(ui.named("新交互触发方式"), "hover");
+  await ui.select(ui.named("新动作类型"), "navigate");
+  assert.equal(f.operations.length, beforeDraft);
+  const confirm = () =>
+    ui.all("button").find((el) => el.textContent === "确认添加");
+  assert.ok(confirm()?.hasAttribute("disabled"));
+  await ui.select(ui.named("新动作目标"), b.id);
+  assert.ok(!confirm()?.hasAttribute("disabled"));
+  assert.equal(f.operations.length, beforeDraft);
   await ui.close();
 });
 test("flow-name composition and Escape never commit on blur; Enter commits once and a pending proposal survives a stale blur", async (t) => {
@@ -814,7 +844,8 @@ test("grid tracks reject empty and invalid sizes, cancel a valid draft and accep
   for (const raw of ["", "0", "10001"]) {
     await ui.type(el, raw);
     await ui.blur(el);
-    assert.equal(el.value, "2");
+    assert.equal(el.value, raw);
+    assert.equal(el.getAttribute("aria-invalid"), "true");
   }
   await ui.type(el, "10");
   await ui.key(el, "Escape");
@@ -845,8 +876,15 @@ test("breakpoints preserve required widths, reject duplicates and invalid ranges
   for (const raw of ["", "0", "10001", "900"]) {
     await ui.type(width, raw);
     await ui.blur(width);
-    assert.equal(width.value, "480");
+    assert.equal(width.value, raw);
+    assert.equal(width.getAttribute("aria-invalid"), "true");
   }
+  assert.match(
+    width.getAttribute("aria-description") ?? "",
+    /已存在 900 px 断点/,
+  );
+  await ui.key(width, "Escape");
+  assert.equal(width.value, "480");
   const gap = ui.named("断点 1 间距");
   await ui.type(gap, "0");
   await ui.key(gap, "Escape");
@@ -860,7 +898,7 @@ test("breakpoints preserve required widths, reject duplicates and invalid ranges
   assert.ok(width.hasAttribute("disabled"));
   await ui.close();
 });
-test("size limits commit explicit clears, roll back invalid and cancelled drafts, and block external previews", async (t) => {
+test("size limits retain invalid drafts, cancel or commit explicit clears, and block external previews", async (t) => {
   const ui = await mount(t);
   const n = createNode("rectangle");
   n.style.minWidth = 8;
@@ -872,7 +910,8 @@ test("size limits commit explicit clears, roll back invalid and cancelled drafts
   for (const raw of ["-1", "NaN", "10001"]) {
     await ui.type(el, raw);
     await ui.blur(el);
-    assert.equal(el.value, "8");
+    assert.equal(el.value, raw);
+    assert.equal(el.getAttribute("aria-invalid"), "true");
   }
   await ui.type(el, "");
   await ui.key(el, "Escape");
@@ -1032,7 +1071,7 @@ test("paint summaries identify all four gradients, reads remain available and pr
   assert.equal(writes.mock.callCount(), 0);
   await ui.show(h(PropertyGlyph, { property: "letterSpacing", label: "字距" }));
   const glyph = ui.all("svg")[0];
-  assert.match(glyph.getAttribute("class") ?? "", /move-horizontal/);
+  assert.equal(glyph.getAttribute("data-ui-icon"), "TextSpacing");
   await ui.close();
 });
 test("right divider observes and drags its active tab panel, with an explicit ref taking precedence", async (t) => {
@@ -1299,7 +1338,8 @@ test("minimum width preserves untouched Mixed, commits an explicit clear, reject
   await ui.type(el, "0");
   await ui.key(el, "Enter");
   assert.equal(update.mock.callCount(), 1);
-  assert.equal(el.value, "");
+  assert.equal(el.value, "0");
+  assert.equal(el.getAttribute("aria-invalid"), "true");
   await ui.type(el, "1");
   await ui.key(el, "Enter");
   assert.equal(update.mock.callCount(), 2);

@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Forma 0.32 · 编辑器验收</title>
+    <link rel="stylesheet" href="review.css" />
+    <script defer src="data.js"></script>
+    <script defer src="review.js"></script>
+  </head>
+  <body>
+    <header>
+      <div class="wrap top">
+        <b>Forma <span>0.32</span></b>
+        <nav aria-label="验收记录">
+          <a href="#panels">选区 <small>52</small></a
+          ><a href="#icons">图标 <small>238</small></a
+          ><a href="#actions">操作 <small>394</small></a
+          ><a href="#migration">迁移 <small>253</small></a>
+        </nav>
+        <a class="notes" href="README.md">验收说明 ↗</a>
+      </div>
+    </header>
+    <main class="wrap">
+      <section id="panels">
+        <div class="head">
+          <div>
+            <h1>属性面板</h1>
+            <p>从图层树进入选区，核对设计与原型。点击截图查看原图。</p>
+          </div>
+          <div class="switch">
+            <button data-skin="light" aria-pressed="true">浅色 · 292</button
+            ><button data-skin="dark" aria-pressed="false">深色 · 256</button>
+          </div>
+        </div>
+        <div class="grid">
+          <aside>
+            <input
+              type="search"
+              id="search"
+              placeholder="查找选区"
+              aria-label="查找选区"
+            />
+            <div id="list"></div>
+          </aside>
+          <div class="stage">
+            <div id="caption"></div>
+            <div class="compare">
+              <figure>
+                <figcaption>
+                  设计　<button id="expand" aria-pressed="true">
+                    展开长图
+                  </button>
+                </figcaption>
+                <a target="_blank"><img id="design" alt="设计面板" /></a>
+              </figure>
+              <figure>
+                <figcaption>原型</figcaption>
+                <a target="_blank"><img id="prototype" alt="原型面板" /></a>
+              </figure>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section id="icons" hidden>
+        <div class="head">
+          <div>
+            <h1>图标与用途</h1>
+            <p>按图形去重。点击图标查看原尺寸、源码位置与实操记录。</p>
+          </div>
+          <div class="switch">
+            <button data-bg="light" aria-pressed="true">浅色</button
+            ><button data-bg="dark" aria-pressed="false">深色</button>
+          </div>
+        </div>
+        <div class="bar">
+          <input
+            type="search"
+            placeholder="查找名称、用途或文件"
+            aria-label="查找图标"
+          /><select aria-label="绘制方式">
+            <option value="">全部图形</option>
+            <option>Forma</option>
+            <option>通用轮廓</option>
+            <option>线型示意</option></select
+          ><select aria-label="实操记录">
+            <option value="">全部记录</option>
+            <option>点击</option>
+            <option>拖动</option>
+            <option>展示</option></select
+          ><output></output>
+        </div>
+        <div id="tiles"></div>
+      </section>
+      <section id="actions" hidden>
+        <h1>控件实操</h1>
+        <p>
+          按页签、控件类型和可访问名称去重。筛选某个选区时列出它的可用控件。第一列标注实际操作所在的选区。
+        </p>
+        <div class="bar">
+          <input
+            type="search"
+            aria-label="查找操作"
+            placeholder="查找选区、操作或弹窗"
+          /><select id="filter" aria-label="包含该控件的选区">
+            <option value="">全部选区</option></select
+          ><select aria-label="页签">
+            <option value="">全部页签</option>
+            <option value="design">设计</option>
+            <option value="prototype">原型</option></select
+          ><select aria-label="反馈">
+            <option value="">全部反馈</option>
+            <option value="dialogs">打开弹窗</option>
+            <option value="events">文件与外部事件</option></select
+          ><output></output>
+        </div>
+        <table>
+          <thead>
+            <tr>
+              <th>实操选区</th>
+              <th>控件</th>
+              <th>操作</th>
+              <th>前后读数</th>
+              <th>弹窗或事件</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </section>
+      <section id="migration" hidden>
+        <h1>原图标去向</h1>
+        <p>
+          设计评审时逐条登记的图标、品牌标记和示意。一个旧符号可能承担多个含义，按用途分别处理。
+        </p>
+        <div class="bar">
+          <input
+            type="search"
+            aria-label="查找旧图标"
+            placeholder="查找原名、用途或新名称"
+          /><output></output>
+        </div>
+        <table>
+          <thead>
+            <tr>
+              <th>原标识</th>
+              <th>用途</th>
+              <th>来源</th>
+              <th>现在的表达</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </section>
+    </main>
+    <dialog aria-labelledby="glyph">
+      <form method="dialog"><button aria-label="关闭">关闭</button></form>
+      <div id="details"></div>
+    </dialog>
+  </body>
+</html>

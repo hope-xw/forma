@@ -4,7 +4,7 @@ import paper from "paper";
 import svgpath from "svgpath";
 import type { DesignDocument, DesignNode } from "./document";
 import { resolveNode } from "./design-system";
-import { childrenOf } from "./scene-index";
+import { childrenOf, findLayer } from "./scene-index";
 import { localTransform } from "./transforms";
 import { wrapOperations } from "./editing";
 import { instanceOwner, isLocked, selectionRoots } from "./tree";
@@ -193,6 +193,7 @@ export function canMask(doc: DesignDocument, ids: string[]) {
     bottom = nodes[0];
   return (
     nodes.length > 1 &&
+    !findLayer(doc, bottom.parentId)?.booleanOperation &&
     (bottom.type === "rectangle" ||
       bottom.type === "ellipse" ||
       !!bottom.booleanOperation ||

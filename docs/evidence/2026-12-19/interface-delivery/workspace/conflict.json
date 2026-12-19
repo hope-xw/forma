@@ -1,0 +1,11 @@
+{
+  "group": "conflict",
+  "cases": [
+    {
+      "action": "工程增量更新 / 文件冲突",
+      "observed": "临时 ZIP 中的 Page1.tsx 与修改后的设计发生冲突，关闭窗口，保留原文件",
+      "status": "通过"
+    }
+  ],
+  "errors": []
+}

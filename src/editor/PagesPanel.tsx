@@ -8,7 +8,7 @@ import {
   Copy,
   ChevronDown,
   ChevronRight,
-} from "lucide-react";
+} from "./icons";
 import { memo, useEffect, useState } from "react";
 import type { EditorController } from "./useEditor";
 import {
@@ -129,6 +129,7 @@ export const PagesPanel = memo(
             className="pages-toggle-btn"
             aria-expanded={!collapsed}
             aria-label={collapsed ? "展开页面列表" : "收起页面列表"}
+            data-tip={collapsed ? "展开页面列表" : "收起页面列表"}
             onClick={() => setCollapsed((v) => !v)}
           >
             {collapsed ? <ChevronRight size={12} /> : <ChevronDown size={12} />}

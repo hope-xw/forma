@@ -596,7 +596,7 @@ try {
       await close();
       await field("字号", 31);
       log("override", await values());
-      await click("解除text样式");
+      await click("解除文字样式");
       log("detach", await values());
       await snapshot();
     },
@@ -643,7 +643,7 @@ try {
       ]);
       await snapshot();
       await close();
-      await click("解除paint样式");
+      await click("解除颜色样式");
       await open();
       await click("样式", ds);
       await ds.getByText("Library/Accent", { exact: true }).click();
@@ -853,7 +853,7 @@ try {
       await select(ref.id);
       log(
         "original",
-        await label("text样式").locator("option:checked").innerText(),
+        await label("文字样式").locator("option:checked").innerText(),
       );
       await select("Other");
       await click("应用或新建文字样式");

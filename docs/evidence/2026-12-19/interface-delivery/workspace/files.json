@@ -1,0 +1,86 @@
+{
+  "group": "files",
+  "cases": [
+    {
+      "action": "文件菜单 / 最近打开",
+      "observed": "最近打开下拉 2 个菜单项",
+      "status": "通过"
+    },
+    {
+      "action": "文件菜单 / 打开设计文件",
+      "observed": "已唤起文件选择，未导入",
+      "status": "通过"
+    },
+    {
+      "action": "文件菜单 / 替换当前设计",
+      "observed": "已唤起文件选择，未导入",
+      "status": "通过"
+    },
+    {
+      "action": "文件菜单 / 从 React 工程回写设计稿",
+      "observed": "已唤起文件选择，未导入",
+      "status": "通过"
+    },
+    {
+      "action": "文件菜单 / 更新已有 React 工程",
+      "observed": "已唤起文件选择，未导入",
+      "status": "通过"
+    },
+    {
+      "action": "文件菜单 / 保存设计文件",
+      "observed": "入口复验.forma · 1428 B",
+      "status": "通过"
+    },
+    {
+      "action": "文件菜单 / 保存本地副本",
+      "observed": "入口复验.forma · 1428 B",
+      "status": "通过"
+    },
+    {
+      "action": "文件菜单 / 导出整个文件为 React 项目",
+      "observed": "forma-react-file.zip · 40658 B",
+      "status": "通过"
+    },
+    {
+      "action": "文件菜单 / 下载存储备份",
+      "observed": "forma-storage-backup.json · 5660 B",
+      "status": "通过"
+    },
+    {
+      "action": "文件菜单 / 浏览本机文件",
+      "observed": "出现并关闭浏览本机文件",
+      "status": "通过"
+    },
+    {
+      "action": "文件菜单 / 颜色配置",
+      "observed": "出现并关闭颜色配置",
+      "status": "通过"
+    },
+    {
+      "action": "文件菜单 / 批量导出切片与资源",
+      "observed": "出现并关闭批量导出切片与资源",
+      "status": "通过"
+    },
+    {
+      "action": "文件菜单 / 设计规范校验",
+      "observed": "出现并关闭设计规范校验",
+      "status": "通过"
+    },
+    {
+      "action": "文件菜单 / 版本日志",
+      "observed": "版本日志\n当前版本 v0.31.1\nv0.31.1\n2026-12-19\nFor",
+      "status": "通过"
+    },
+    {
+      "action": "文件菜单 / 切换界面主题",
+      "observed": "dark → light",
+      "status": "通过"
+    },
+    {
+      "action": "文件菜单 / 新建空白文件",
+      "observed": "0 个弹窗，0 个画布图层",
+      "status": "通过"
+    }
+  ],
+  "errors": []
+}

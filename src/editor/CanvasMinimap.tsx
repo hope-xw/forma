@@ -1,4 +1,4 @@
-import { Maximize, X } from "lucide-react";
+import { Maximize, X } from "./icons";
 import { useMemo, useRef, type PointerEvent } from "react";
 import {
   computeMinimapLayout,

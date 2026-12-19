@@ -1,0 +1,744 @@
+[
+  {
+    "group": "外观",
+    "control": "混合模式",
+    "action": "逐项选择 19 个值",
+    "observed": "穿透、正常、正片叠底、滤色、叠加、变暗、变亮、颜色减淡、颜色加深、强光、柔光、差值、排除、色相、饱和度、颜色、明度、plus-darker、plus-lighter",
+    "status": "通过"
+  },
+  {
+    "group": "外观",
+    "control": "不透明度",
+    "action": "输入 62.5，回车",
+    "observed": "回读 62.5",
+    "status": "通过"
+  },
+  {
+    "group": "外观",
+    "control": "左上圆角",
+    "action": "输入 9，回车",
+    "observed": "回读 9",
+    "status": "通过"
+  },
+  {
+    "group": "外观",
+    "control": "右上圆角",
+    "action": "输入 9，回车",
+    "observed": "回读 9",
+    "status": "通过"
+  },
+  {
+    "group": "外观",
+    "control": "右下圆角",
+    "action": "输入 9，回车",
+    "observed": "回读 9",
+    "status": "通过"
+  },
+  {
+    "group": "外观",
+    "control": "左下圆角",
+    "action": "输入 9，回车",
+    "observed": "回读 9",
+    "status": "通过"
+  },
+  {
+    "group": "外观",
+    "control": "圆角平滑",
+    "action": "点轨道再按右键",
+    "observed": "42 → 43",
+    "status": "通过"
+  },
+  {
+    "group": "外观",
+    "control": "圆角",
+    "action": "输入 12，回车",
+    "observed": "回读 12",
+    "status": "通过"
+  },
+  {
+    "group": "外观",
+    "control": "独立圆角",
+    "action": "合并为 12 再分开",
+    "observed": "左上角仍为 12",
+    "status": "通过"
+  },
+  {
+    "group": "颜色选择器",
+    "control": "填充 HEX",
+    "action": "输入 2277CC，回车",
+    "observed": "回读 2277CC",
+    "status": "通过"
+  },
+  {
+    "group": "颜色选择器",
+    "control": "填充不透明度",
+    "action": "输入 73，回车",
+    "observed": "回读 73",
+    "status": "通过"
+  },
+  {
+    "group": "颜色选择器",
+    "control": "无效 HEX",
+    "action": "输入 XX4，回车",
+    "observed": "2277CC。aria-invalid 为 未设",
+    "status": "问题",
+    "shot": "hex.png"
+  },
+  {
+    "group": "颜色选择器",
+    "control": "饱和度与亮度",
+    "action": "点选，方向键和 Shift 微调",
+    "observed": "7D94AC → 697D93",
+    "status": "通过"
+  },
+  {
+    "group": "颜色选择器",
+    "control": "色相",
+    "action": "点击后按右键",
+    "observed": "84 → 85",
+    "status": "通过"
+  },
+  {
+    "group": "颜色选择器",
+    "control": "颜色透明度",
+    "action": "点击后按右键",
+    "observed": "23 → 24",
+    "status": "通过"
+  },
+  {
+    "group": "颜色选择器",
+    "control": "颜色模型 RGB",
+    "action": "填写 40, 100, 200",
+    "observed": "40, 100, 200，主栏 2864C8 / 24%",
+    "status": "通过"
+  },
+  {
+    "group": "颜色选择器",
+    "control": "颜色模型 HSL",
+    "action": "填写 234, 60%, 50%",
+    "observed": "234, 60, 50，主栏 3342CC / 24%",
+    "status": "通过"
+  },
+  {
+    "group": "颜色选择器",
+    "control": "颜色模型 HSB",
+    "action": "填写 200, 45%, 80%",
+    "observed": "200, 45%, 80%，主栏 70ADCC / 24%",
+    "status": "通过"
+  },
+  {
+    "group": "颜色选择器",
+    "control": "颜色模型 CSS",
+    "action": "填写 rgba(200, 10, 11, 0.6)",
+    "observed": "rgba(200, 10, 11, 0.6)，主栏 C80A0B / 60%",
+    "status": "通过"
+  },
+  {
+    "group": "颜色选择器",
+    "control": "颜色模型 HEX",
+    "action": "填写 22334480",
+    "observed": "223344，主栏 223344 / 50%",
+    "status": "通过"
+  },
+  {
+    "group": "颜色选择器",
+    "control": "颜色不透明度百分比",
+    "action": "输入 32，回车",
+    "observed": "回读 32",
+    "status": "通过"
+  },
+  {
+    "group": "颜色选择器",
+    "control": "对比度参照背景",
+    "action": "切换背景",
+    "observed": "Aa\n1.88:1\nAA ✕\nAAA ✕",
+    "status": "通过",
+    "shot": "picker.png"
+  },
+  {
+    "group": "颜色选择器",
+    "control": "文件色板",
+    "action": "依次点选 12 个按钮",
+    "observed": "最终 000000",
+    "status": "通过"
+  },
+  {
+    "group": "颜色选择器",
+    "control": "吸管",
+    "action": "启动，按 Esc",
+    "observed": "未验证系统屏幕取色结果",
+    "status": "部分"
+  },
+  {
+    "group": "颜色选择器",
+    "control": "键盘退出",
+    "action": "Esc 退出选择器",
+    "observed": "剩余弹窗 0",
+    "status": "通过"
+  },
+  {
+    "group": "颜色选择器",
+    "control": "填充色板",
+    "action": "打开后点关闭",
+    "observed": "关闭，色值 FFFFFF",
+    "status": "通过"
+  },
+  {
+    "group": "渐变",
+    "control": "填充类型",
+    "action": "逐项选择 5 个值",
+    "observed": "纯色、线性渐变、径向渐变、角度渐变、菱形渐变",
+    "status": "通过"
+  },
+  {
+    "group": "渐变",
+    "control": "渐变角度",
+    "action": "输入 145，回车",
+    "observed": "回读 145",
+    "status": "通过"
+  },
+  {
+    "group": "渐变",
+    "control": "添加色标",
+    "action": "点击 + 色标",
+    "observed": "三枚色标，末尾位置 50",
+    "status": "通过"
+  },
+  {
+    "group": "渐变",
+    "control": "色标 2 位置",
+    "action": "输入 45，回车",
+    "observed": "回读 45",
+    "status": "通过"
+  },
+  {
+    "group": "渐变",
+    "control": "色标 2 HEX",
+    "action": "输入 448899，回车",
+    "observed": "回读 448899",
+    "status": "通过"
+  },
+  {
+    "group": "渐变",
+    "control": "色标 2不透明度",
+    "action": "输入 56，回车",
+    "observed": "回读 56",
+    "status": "通过"
+  },
+  {
+    "group": "渐变",
+    "control": "色标 2色板",
+    "action": "打开后点关闭",
+    "observed": "关闭，色值 448899",
+    "status": "通过"
+  },
+  {
+    "group": "渐变",
+    "control": "色标变量",
+    "action": "选品牌主色",
+    "observed": "回读 4455CC",
+    "status": "通过",
+    "shot": "stop.png"
+  },
+  {
+    "group": "渐变",
+    "control": "删除色标",
+    "action": "解除变量后移除中间项",
+    "observed": "剩两项时禁用删除",
+    "status": "通过"
+  },
+  {
+    "group": "描边",
+    "control": "描边 HEX",
+    "action": "输入 2859B4，回车",
+    "observed": "回读 2859B4",
+    "status": "通过"
+  },
+  {
+    "group": "描边",
+    "control": "描边不透明度",
+    "action": "输入 63，回车",
+    "observed": "回读 63",
+    "status": "通过"
+  },
+  {
+    "group": "描边",
+    "control": "描边色板",
+    "action": "打开后点关闭",
+    "observed": "关闭，色值 2859B4",
+    "status": "通过"
+  },
+  {
+    "group": "描边",
+    "control": "粗细",
+    "action": "输入 3，回车",
+    "observed": "回读 3",
+    "status": "通过"
+  },
+  {
+    "group": "描边",
+    "control": "描边线型",
+    "action": "逐项选择 4 个值",
+    "observed": "实线、虚线、点线、双线",
+    "status": "通过"
+  },
+  {
+    "group": "描边",
+    "control": "虚线样式",
+    "action": "输入 5 2，回车",
+    "observed": "回读 5 2",
+    "status": "通过"
+  },
+  {
+    "group": "描边",
+    "control": "上描边",
+    "action": "输入 4，回车",
+    "observed": "回读 4",
+    "status": "通过"
+  },
+  {
+    "group": "描边",
+    "control": "右描边",
+    "action": "输入 4，回车",
+    "observed": "回读 4",
+    "status": "通过"
+  },
+  {
+    "group": "描边",
+    "control": "下描边",
+    "action": "输入 4，回车",
+    "observed": "回读 4",
+    "status": "通过"
+  },
+  {
+    "group": "描边",
+    "control": "左描边",
+    "action": "输入 4，回车",
+    "observed": "回读 4",
+    "status": "通过"
+  },
+  {
+    "group": "描边",
+    "control": "居中描边",
+    "action": "切换位置",
+    "observed": "选中态为 true",
+    "status": "通过"
+  },
+  {
+    "group": "描边",
+    "control": "外描边",
+    "action": "切换位置",
+    "observed": "选中态为 true",
+    "status": "通过"
+  },
+  {
+    "group": "描边",
+    "control": "内描边",
+    "action": "切换位置",
+    "observed": "选中态为 true",
+    "status": "通过"
+  },
+  {
+    "group": "描边",
+    "control": "独立边描边",
+    "action": "切换",
+    "observed": "true → false",
+    "status": "通过"
+  },
+  {
+    "group": "描边",
+    "control": "描边可见性",
+    "action": "隐藏，再显示",
+    "observed": "隐藏按钮可再次使用",
+    "status": "通过"
+  },
+  {
+    "group": "描边",
+    "control": "删除与添加描边",
+    "action": "移除后添加",
+    "observed": "粗细 1",
+    "status": "通过"
+  },
+  {
+    "group": "阴影与模糊",
+    "control": "阴影 1 x",
+    "action": "输入 6，回车",
+    "observed": "回读 6",
+    "status": "通过"
+  },
+  {
+    "group": "阴影与模糊",
+    "control": "阴影 1 y",
+    "action": "输入 7，回车",
+    "observed": "回读 7",
+    "status": "通过"
+  },
+  {
+    "group": "阴影与模糊",
+    "control": "阴影 1 blur",
+    "action": "输入 8，回车",
+    "observed": "回读 8",
+    "status": "通过"
+  },
+  {
+    "group": "阴影与模糊",
+    "control": "阴影 1 spread",
+    "action": "输入 3，回车",
+    "observed": "回读 3",
+    "status": "通过"
+  },
+  {
+    "group": "阴影与模糊",
+    "control": "阴影 1 HEX",
+    "action": "输入 3254A0，回车",
+    "observed": "回读 3254A0",
+    "status": "通过"
+  },
+  {
+    "group": "阴影与模糊",
+    "control": "阴影 1不透明度",
+    "action": "输入 52，回车",
+    "observed": "回读 52",
+    "status": "通过"
+  },
+  {
+    "group": "阴影与模糊",
+    "control": "阴影 1色板",
+    "action": "打开后点关闭",
+    "observed": "关闭，色值 3254A0",
+    "status": "通过"
+  },
+  {
+    "group": "阴影与模糊",
+    "control": "内阴影",
+    "action": "取消",
+    "observed": "勾选为 false",
+    "status": "通过"
+  },
+  {
+    "group": "阴影与模糊",
+    "control": "阴影栈",
+    "action": "添加、下移、上移",
+    "observed": "第一层 X 6",
+    "status": "通过",
+    "shot": "shadow.png"
+  },
+  {
+    "group": "阴影与模糊",
+    "control": "阴影显隐与删除",
+    "action": "隐藏、显示，删除第二项",
+    "observed": "剩 1 项",
+    "status": "通过"
+  },
+  {
+    "group": "阴影与模糊",
+    "control": "图层模糊",
+    "action": "输入 10，回车",
+    "observed": "回读 10",
+    "status": "通过"
+  },
+  {
+    "group": "阴影与模糊",
+    "control": "切换图层模糊可见性",
+    "action": "连续切换两次",
+    "observed": "启用图层模糊 → 暂时隐藏图层模糊",
+    "status": "通过"
+  },
+  {
+    "group": "阴影与模糊",
+    "control": "背景模糊",
+    "action": "输入 10，回车",
+    "observed": "回读 10",
+    "status": "通过"
+  },
+  {
+    "group": "阴影与模糊",
+    "control": "切换背景模糊可见性",
+    "action": "连续切换两次",
+    "observed": "启用背景模糊 → 暂时隐藏背景模糊",
+    "status": "通过"
+  },
+  {
+    "group": "填充叠层",
+    "control": "填充叠层",
+    "action": "添加两层、下移、上移",
+    "observed": "共 2 层",
+    "status": "通过",
+    "shot": "stack-填充.png"
+  },
+  {
+    "group": "填充叠层",
+    "control": "填充层 1 混合模式",
+    "action": "逐项选择 18 个值",
+    "observed": "normal、multiply、screen、overlay、darken、lighten、color-dodge、color-burn、hard-light、soft-light、difference、exclusion、hue、saturation、color、luminosity、plus-darker、plus-lighter",
+    "status": "通过"
+  },
+  {
+    "group": "填充叠层",
+    "control": "填充多层混合选项",
+    "action": "展开查看标签",
+    "observed": "同面板上级使用中文，叠层内使用英文和连字符",
+    "status": "问题",
+    "shot": "stack-填充.png"
+  },
+  {
+    "group": "填充叠层",
+    "control": "填充层 1 HEX",
+    "action": "输入 A67279，回车",
+    "observed": "回读 A67279",
+    "status": "通过"
+  },
+  {
+    "group": "填充叠层",
+    "control": "填充层 1不透明度",
+    "action": "输入 65，回车",
+    "observed": "回读 65",
+    "status": "通过"
+  },
+  {
+    "group": "填充叠层",
+    "control": "填充层 1色板",
+    "action": "打开后点关闭",
+    "observed": "关闭，色值 A67279",
+    "status": "通过"
+  },
+  {
+    "group": "填充叠层",
+    "control": "填充叠层类型",
+    "action": "逐项选择 5 个值",
+    "observed": "纯色、线性渐变、径向渐变、角度渐变、菱形渐变",
+    "status": "通过"
+  },
+  {
+    "group": "填充叠层",
+    "control": "显隐与移除",
+    "action": "切换两次再删除",
+    "observed": "剩 1 层",
+    "status": "通过"
+  },
+  {
+    "group": "描边叠层",
+    "control": "描边叠层",
+    "action": "添加两层、下移、上移",
+    "observed": "共 3 层",
+    "status": "通过",
+    "shot": "stack-描边.png"
+  },
+  {
+    "group": "描边叠层",
+    "control": "描边层 1 混合模式",
+    "action": "逐项选择 18 个值",
+    "observed": "normal、multiply、screen、overlay、darken、lighten、color-dodge、color-burn、hard-light、soft-light、difference、exclusion、hue、saturation、color、luminosity、plus-darker、plus-lighter",
+    "status": "通过"
+  },
+  {
+    "group": "描边叠层",
+    "control": "描边多层混合选项",
+    "action": "展开查看标签",
+    "observed": "同面板上级使用中文，叠层内使用英文和连字符",
+    "status": "问题",
+    "shot": "stack-描边.png"
+  },
+  {
+    "group": "描边叠层",
+    "control": "描边层 1 HEX",
+    "action": "输入 A67279，回车",
+    "observed": "回读 A67279",
+    "status": "通过"
+  },
+  {
+    "group": "描边叠层",
+    "control": "描边层 1不透明度",
+    "action": "输入 65，回车",
+    "observed": "回读 65",
+    "status": "通过"
+  },
+  {
+    "group": "描边叠层",
+    "control": "描边层 1色板",
+    "action": "打开后点关闭",
+    "observed": "关闭，色值 A67279",
+    "status": "通过"
+  },
+  {
+    "group": "描边叠层",
+    "control": "描边层 1 颜色变量",
+    "action": "绑定，再解除",
+    "observed": "accent → 未绑定",
+    "status": "通过"
+  },
+  {
+    "group": "描边叠层",
+    "control": "描边层 1 透明度变量",
+    "action": "绑定，再解除",
+    "observed": "alpha → 未绑定",
+    "status": "通过"
+  },
+  {
+    "group": "描边叠层",
+    "control": "描边叠层类型",
+    "action": "逐项选择 5 个值",
+    "observed": "纯色、线性渐变、径向渐变、角度渐变、菱形渐变",
+    "status": "通过"
+  },
+  {
+    "group": "描边叠层",
+    "control": "显隐与移除",
+    "action": "切换两次再删除",
+    "observed": "剩 2 层",
+    "status": "通过"
+  },
+  {
+    "group": "颜色样式",
+    "control": "颜色样式创建",
+    "action": "输入名称并创建",
+    "observed": "审阅/颜色",
+    "status": "通过",
+    "shot": "new-paint.png"
+  },
+  {
+    "group": "颜色样式",
+    "control": "颜色样式复用",
+    "action": "解绑后从弹层重新选取",
+    "observed": "已重新绑定 审阅/颜色",
+    "status": "通过"
+  },
+  {
+    "group": "描边样式",
+    "control": "描边样式创建",
+    "action": "输入名称并创建",
+    "observed": "审阅/描边",
+    "status": "通过",
+    "shot": "new-stroke.png"
+  },
+  {
+    "group": "描边样式",
+    "control": "描边样式复用",
+    "action": "解绑后从弹层重新选取",
+    "observed": "已重新绑定 审阅/描边",
+    "status": "通过"
+  },
+  {
+    "group": "效果样式",
+    "control": "效果样式创建",
+    "action": "输入名称并创建",
+    "observed": "审阅/效果",
+    "status": "通过",
+    "shot": "new-effect.png"
+  },
+  {
+    "group": "效果样式",
+    "control": "效果样式复用",
+    "action": "解绑后从弹层重新选取",
+    "observed": "已重新绑定 审阅/效果",
+    "status": "通过"
+  },
+  {
+    "group": "变量",
+    "control": "绑定变量 fill",
+    "action": "键盘打开，搜索无结果，清空、绑定再解绑",
+    "observed": "绑定「品牌主色」，按钮显示名称，随后解除",
+    "status": "通过",
+    "shot": "token.png"
+  },
+  {
+    "group": "变量",
+    "control": "绑定变量 radius",
+    "action": "键盘打开，搜索无结果，清空、绑定再解绑",
+    "observed": "绑定「间距样本」，按钮仅显示图形，名称在提示属性中，随后解除",
+    "status": "通过"
+  },
+  {
+    "group": "变量",
+    "control": "绑定变量 opacity",
+    "action": "键盘打开，搜索无结果，清空、绑定再解绑",
+    "observed": "绑定「透明度样本」，按钮仅显示图形，名称在提示属性中，随后解除",
+    "status": "通过"
+  },
+  {
+    "group": "变量",
+    "control": "绑定变量 width",
+    "action": "键盘打开，搜索无结果，清空、绑定再解绑",
+    "observed": "绑定「间距样本」，按钮仅显示图形，名称在提示属性中，随后解除",
+    "status": "通过",
+    "shot": "numeric.png"
+  },
+  {
+    "group": "变量",
+    "control": "绑定变量 height",
+    "action": "键盘打开，搜索无结果，清空、绑定再解绑",
+    "observed": "绑定「间距样本」，按钮仅显示图形，名称在提示属性中，随后解除",
+    "status": "通过"
+  },
+  {
+    "group": "变量",
+    "control": "绑定变量 minWidth",
+    "action": "键盘打开，搜索无结果，清空、绑定再解绑",
+    "observed": "绑定「间距样本」，按钮仅显示图形，名称在提示属性中，随后解除",
+    "status": "通过"
+  },
+  {
+    "group": "变量",
+    "control": "绑定变量 minHeight",
+    "action": "键盘打开，搜索无结果，清空、绑定再解绑",
+    "observed": "绑定「间距样本」，按钮仅显示图形，名称在提示属性中，随后解除",
+    "status": "通过"
+  },
+  {
+    "group": "变量",
+    "control": "绑定变量 maxWidth",
+    "action": "键盘打开，搜索无结果，清空、绑定再解绑",
+    "observed": "绑定「间距样本」，按钮仅显示图形，名称在提示属性中，随后解除",
+    "status": "通过"
+  },
+  {
+    "group": "变量",
+    "control": "绑定变量 maxHeight",
+    "action": "键盘打开，搜索无结果，清空、绑定再解绑",
+    "observed": "绑定「间距样本」，按钮仅显示图形，名称在提示属性中，随后解除",
+    "status": "通过"
+  },
+  {
+    "group": "变量",
+    "control": "绑定变量 stroke",
+    "action": "键盘打开，搜索无结果，清空、绑定再解绑",
+    "observed": "绑定「品牌主色」，按钮显示名称，随后解除",
+    "status": "通过"
+  },
+  {
+    "group": "变量",
+    "control": "绑定变量 strokeWidth",
+    "action": "键盘打开，搜索无结果，清空、绑定再解绑",
+    "observed": "绑定「间距样本」，按钮仅显示图形，名称在提示属性中，随后解除",
+    "status": "通过"
+  },
+  {
+    "group": "变量",
+    "control": "绑定变量 blur",
+    "action": "键盘打开，搜索无结果，清空、绑定再解绑",
+    "observed": "绑定「间距样本」，按钮仅显示图形，名称在提示属性中，随后解除",
+    "status": "通过"
+  },
+  {
+    "group": "变量",
+    "control": "绑定变量 backdropBlur",
+    "action": "键盘打开，搜索无结果，清空、绑定再解绑",
+    "observed": "绑定「间距样本」，按钮仅显示图形，名称在提示属性中，随后解除",
+    "status": "通过"
+  },
+  {
+    "group": "选区颜色",
+    "control": "替换选区颜色",
+    "action": "展开 3 项，修改第一项",
+    "observed": "回读 F08456",
+    "status": "通过",
+    "shot": "select.png"
+  },
+  {
+    "group": "选区颜色",
+    "control": "定位颜色",
+    "action": "点击定位",
+    "observed": "选中 1 个图层",
+    "status": "通过"
+  }
+]

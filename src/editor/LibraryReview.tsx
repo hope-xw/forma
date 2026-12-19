@@ -1,7 +1,7 @@
 import { RevisionPreview, DefinitionDiff } from "./LibraryDiff";
 import { referencedComponents } from "../domain/component-slots";
 import { useMemo, useState } from "react";
-import { X } from "lucide-react";
+import { X } from "./icons";
 import type { ComponentLibrary } from "../domain/library-schema";
 import type { DesignDocument } from "../domain/document";
 import { installLibrary } from "../domain/library";

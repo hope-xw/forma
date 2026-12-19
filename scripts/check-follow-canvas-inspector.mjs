@@ -195,6 +195,8 @@ export default (test) => {
     check(before.strokeSides.top, 8);
     check(before.strokeDash, "7 3");
     await click("独立边描边");
+    check((await style()).strokeSides, before.strokeSides);
+    await input("粗细", 5);
     check((await style()).strokeSides, undefined);
     await click("撤销");
     check((await style()).strokeSides, before.strokeSides);

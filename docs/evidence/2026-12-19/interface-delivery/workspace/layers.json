@@ -1,0 +1,106 @@
+{
+  "group": "layers",
+  "cases": [
+    {
+      "action": "图层面板 / 收起再展开",
+      "observed": "隐藏、恢复",
+      "status": "通过"
+    },
+    {
+      "action": "图层面板 / 折叠与展开图层",
+      "observed": "折叠后展开并选中 A",
+      "status": "通过"
+    },
+    {
+      "action": "图层行 / 锁定图层",
+      "observed": "锁定图层 → 解锁图层",
+      "status": "通过"
+    },
+    {
+      "action": "图层行 / 隐藏图层",
+      "observed": "隐藏图层 → 显示图层",
+      "status": "通过"
+    },
+    {
+      "action": "图层面板 / 匹配图层",
+      "observed": "设计\n原型\n位置\nX\nY\n°\n布局\nW\nH\n约束\n多值\n左侧\n水平居中\n右侧\n左右拉伸\n按宽度缩放\n多值\n顶",
+      "status": "通过"
+    },
+    {
+      "action": "图层面板 / 分类筛选",
+      "observed": [
+        [
+          "画板",
+          1
+        ],
+        [
+          "文本",
+          2
+        ],
+        [
+          "矢量",
+          0
+        ],
+        [
+          "组件",
+          0
+        ],
+        [
+          "全部",
+          5
+        ]
+      ],
+      "status": "通过"
+    },
+    {
+      "action": "图层面板 / 搜索和清空",
+      "observed": "关键字 headline 匹配文本，清空后恢复",
+      "status": "通过"
+    },
+    {
+      "action": "图层面板 / 添加画板",
+      "observed": "新增画板并撤销",
+      "status": "通过"
+    },
+    {
+      "action": "页面列表 / 收起和展开",
+      "observed": "切换后恢复",
+      "status": "通过"
+    },
+    {
+      "action": "页面列表 / 新建并切回首页",
+      "observed": "1 → 2 页，切回原页",
+      "status": "通过"
+    },
+    {
+      "action": "图层面板 / 导入设计文件",
+      "observed": "已唤起文件选择，未导入",
+      "status": "通过"
+    },
+    {
+      "action": "图层面板 / 操作",
+      "observed": [
+        "搜索操作"
+      ],
+      "status": "通过"
+    },
+    {
+      "action": "图层面板 / 变量与样式",
+      "observed": [
+        "变量与样式"
+      ],
+      "status": "通过"
+    },
+    {
+      "action": "图层面板 / 打开移动设计样例",
+      "observed": [
+        "01  iPad · 工作空间",
+        "02  iPhone · 发现与设置",
+        "03  Soundspace · 音乐",
+        "04  Field Atlas · 野径图志"
+      ],
+      "status": "通过"
+    }
+  ],
+  "errors": []
+}

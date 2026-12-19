@@ -1,14 +1,13 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import { zipSync, strToU8 } from "fflate";
 import {
   Download,
   FolderArchive,
-  Image as ImageIcon,
+  PreviewImage as ImageIcon,
   Minus,
   Plus,
   Scissors,
   X,
-} from "lucide-react";
+} from "./icons";
 import type {
   DesignDocument,
   DesignNode,
@@ -22,6 +21,7 @@ import {
 } from "../infrastructure/static-export";
 import {
   collectExportTargets,
+  nodeExportTargets,
   exportTargetZip,
 } from "../infrastructure/batch-export";
 import { useModalDialog } from "./useModalDialog";
@@ -74,7 +74,7 @@ function nextPresetFor(existing: ExportSetting[]): ExportSetting {
       id: crypto.randomUUID(),
       format: "png",
       scale: 2,
-      suffix: "@2x",
+      suffix: "",
     };
   }
   if (!has3x) {
@@ -82,7 +82,7 @@ function nextPresetFor(existing: ExportSetting[]): ExportSetting {
       id: crypto.randomUUID(),
       format: "png",
       scale: 3,
-      suffix: "@3x",
+      suffix: "",
     };
   }
   if (!hasSvg) {
@@ -101,22 +101,15 @@ function nextPresetFor(existing: ExportSetting[]): ExportSetting {
   };
 }
 
-function exportFilename(nodeName: string, setting: ExportSetting): string {
-  const stem = safeFileStem(nodeName);
-  const cleanSuffix = setting.suffix
-    .replace(/[<>:"/\\|?*\u0000-\u001f]/g, "_")
-    .trim();
-  if (cleanSuffix) return `${stem}${cleanSuffix}.${setting.format}`;
-  return `${stem}@${setting.scale}x.${setting.format}`;
-}
-
 function ExportSuffix({
   label,
+  scale,
   suffix,
   disabled,
   commit,
 }: {
   label: string;
+  scale: number;
   suffix: string;
   disabled: boolean;
   commit(value: string): void;
@@ -130,9 +123,9 @@ function ExportSuffix({
     <input
       type="text"
       aria-label={label}
-      placeholder="后缀"
+      placeholder={scale === 1 ? "后缀" : `@${scale}x`}
       data-tip="文件名后缀"
-      data-tip-desc="例如 @2x。留空时按导出倍率自动补齐"
+      data-tip-desc="留空跟随倍率，1x 不加后缀。手填后保持不变"
       disabled={disabled}
       maxLength={64}
       value={draft ?? suffix}
@@ -192,7 +185,18 @@ export function ExportPanel({
     ? node.exportSettings!
     : [fallbackRow];
 
-  const primaryRow = rows[0] ?? fallbackRow;
+  const [activeRow, setActiveRow] = useState<string>();
+  const activeIndex = Math.max(
+    0,
+    rows.findIndex((row) => row.id === activeRow),
+  );
+  const primaryRow = rows[activeIndex];
+  const targets = nodeExportTargets(node, rows);
+  // A single download cannot create the folders used within a ZIP.
+  const filename =
+    rows.length === 1
+      ? targets[0].path.split("/").at(-1)!
+      : targets[activeIndex].path;
 
   // Live SVG preview (computed only when collapsible preview is open)
   const previewSvg = useMemo(() => {
@@ -228,6 +232,7 @@ export function ExportPanel({
   const updateRow = (index: number, patch: Partial<ExportSetting>) => {
     if (locked) return;
     setError("");
+    setActiveRow(rows[index].id);
     const next = rows.map((row, i) =>
       i === index ? { ...row, ...patch } : row,
     );
@@ -237,7 +242,9 @@ export function ExportPanel({
   const addRow = () => {
     if (locked || rows.length >= MAX_EXPORT_ROWS) return;
     setError("");
-    onUpdateSettings([...rows, nextPresetFor(rows)]);
+    const added = nextPresetFor(rows);
+    setActiveRow(added.id);
+    onUpdateSettings([...rows, added]);
   };
 
   const removeRow = (index: number) => {
@@ -262,34 +269,9 @@ export function ExportPanel({
                 format: setting.format,
                 scale: setting.scale,
               });
-        triggerDownload(blob, exportFilename(node.name, setting));
+        triggerDownload(blob, filename);
       } else {
-        const entries: Record<string, Uint8Array> = {};
-        const used = new Set<string>();
-        for (const setting of rows) {
-          let filename = exportFilename(node.name, setting);
-          if (used.has(filename)) {
-            const dot = filename.lastIndexOf(".");
-            const stem = dot >= 0 ? filename.slice(0, dot) : filename;
-            const ext = dot >= 0 ? filename.slice(dot) : "";
-            let n = 2;
-            while (used.has(`${stem}-${n}${ext}`)) n++;
-            filename = `${stem}-${n}${ext}`;
-          }
-          used.add(filename);
-          if (setting.format === "svg") {
-            entries[filename] = strToU8(
-              exportNodeToSvg(document, node.id, setting.scale),
-            );
-          } else {
-            const blob = await exportNodeAsRaster(document, node.id, {
-              format: setting.format,
-              scale: setting.scale,
-            });
-            entries[filename] = new Uint8Array(await blob.arrayBuffer());
-          }
-        }
-        const zipped = zipSync(entries, { level: 6 });
+        const zipped = await exportTargetZip(document, targets);
         const zipCopy = new Uint8Array(zipped.byteLength);
         zipCopy.set(zipped);
         triggerDownload(
@@ -372,7 +354,11 @@ export function ExportPanel({
         {rows.map((row, idx) => {
           const isPrimary = idx === 0;
           return (
-            <div key={row.id} className="fp-export-row">
+            <div
+              key={row.id}
+              className="fp-export-row"
+              onFocusCapture={() => setActiveRow(row.id)}
+            >
               <select
                 aria-label={isPrimary ? "导出倍率" : `导出倍率 ${idx + 1}`}
                 disabled={locked}
@@ -393,6 +379,7 @@ export function ExportPanel({
 
               <ExportSuffix
                 label={isPrimary ? "导出后缀" : `导出后缀 ${idx + 1}`}
+                scale={row.scale}
                 suffix={row.suffix}
                 disabled={locked}
                 commit={(suffix) => updateRow(idx, { suffix })}
@@ -448,8 +435,8 @@ export function ExportPanel({
             )}
           </div>
           <div className="fp-export-preview-meta">
-            <span className="truncate">
-              {exportFilename(node.name, primaryRow)}
+            <span className="truncate" data-tip={filename}>
+              {filename}
             </span>
             <span>
               {primaryRow.format.toUpperCase()} @{primaryRow.scale}x ·{" "}
@@ -469,7 +456,7 @@ export function ExportPanel({
         data-tip-desc={
           rows.length > 1
             ? `将 ${rows.length} 组导出规格打包为 ZIP 下载`
-            : `按 ${primaryRow.format.toUpperCase()} @${primaryRow.scale}x 下载当前图层`
+            : `下载 ${filename}`
         }
         data-tip-side="top"
         disabled={exporting}
@@ -604,6 +591,11 @@ export function BatchExportModal({
             <label className="compact-check" style={{ marginTop: 0 }}>
               <input
                 type="checkbox"
+                ref={(input) => {
+                  if (input)
+                    input.indeterminate =
+                      !allChecked && selectedTargets.length > 0;
+                }}
                 checked={allChecked}
                 onChange={toggleAll}
               />

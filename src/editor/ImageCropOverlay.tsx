@@ -4,17 +4,18 @@ import {
   type CSSProperties,
   type PointerEvent,
 } from "react";
-import { imageExtent, imageViewport, type ImageFill } from "../domain/images";
-import type { DesignNode } from "../domain/document";
+import { imageViewport, type ImageFill } from "../domain/images";
+import type { DesignDocument, DesignNode } from "../domain/document";
 import type { Rect } from "../domain/geometry";
 import { inverse, vector, type Matrix } from "../domain/transforms";
 import { previewGeometry } from "../application/geometry-preview";
 import type { EditorController } from "./useEditor";
 
-const limit = (value: number, min: number, max: number) =>
-  Math.max(min, Math.min(max, Math.round(value * 10) / 10));
-
-type CropHandle = "pan" | "nw" | "ne" | "sw" | "se" | "n" | "s" | "e" | "w";
+import {
+  cropLimit as limit,
+  dragImageCrop,
+  type CropHandle,
+} from "./image-crop";
 
 const HANDLE_META: {
   id: Exclude<CropHandle, "pan">;
@@ -47,9 +48,9 @@ const HANDLE_META: {
   {
     id: "se",
     label: "缩放裁切图像",
-    tip: "拖动缩放图像",
+    tip: "右下角裁切缩放",
     cursor: "nwse-resize",
-    style: {},
+    style: { right: -5, bottom: -5, width: 10, height: 10, borderRadius: 2 },
   },
   {
     id: "n",
@@ -127,7 +128,7 @@ export function ImageCropOverlay({
   const surface = useRef<HTMLDivElement>(null);
   const drag = useRef<{
     id: number;
-    revision: number;
+    base: DesignDocument;
     x: number;
     y: number;
     handle: CropHandle;
@@ -165,7 +166,7 @@ export function ImageCropOverlay({
   const change = (ev: PointerEvent<HTMLDivElement>) => {
     const g = drag.current;
     if (!g || g.id !== ev.pointerId || !asset) return;
-    if (e.historyRef.current.present.revision !== g.revision) {
+    if (e.historyRef.current.present !== g.base) {
       drag.current = null;
       setPreview(null);
       return;
@@ -174,74 +175,14 @@ export function ImageCropOverlay({
       x: (ev.clientX - g.x) / zoom,
       y: (ev.clientY - g.y) / zoom,
     });
-    const { width, height } = imageExtent(
+    const next = dragImageCrop(
       g.original,
       asset,
-      area.width,
-      area.height,
+      area,
+      g.handle,
+      delta,
+      ev.altKey,
     );
-    const shift = (start: number, dist: number, travel: number) =>
-      Math.abs(travel) < 0.01
-        ? start
-        : limit(start + (dist / travel) * 100, 0, 100);
-    let next: ImageFill;
-    if (g.handle === "pan") {
-      next = {
-        ...g.original,
-        x: shift(g.original.x, delta.x, area.width - width),
-        y: shift(g.original.y, delta.y, area.height - height),
-      };
-    } else if (g.handle === "se") {
-      next = {
-        ...g.original,
-        zoom: limit(
-          g.original.zoom *
-            (1 +
-              (delta.x * box.width + delta.y * box.height) /
-                Math.max(1, box.width ** 2 + box.height ** 2)),
-          1,
-          8,
-        ),
-      };
-    } else if (g.handle === "nw" || g.handle === "ne" || g.handle === "sw") {
-      const sx = g.handle.includes("e") ? 1 : -1;
-      const sy = g.handle.includes("s") ? 1 : -1;
-      const factor =
-        (sx * delta.x * box.width + sy * delta.y * box.height) /
-        Math.max(1, box.width ** 2 + box.height ** 2);
-      const nextZoom = limit(g.original.zoom * (1 + factor), 1, 8);
-      next = {
-        ...g.original,
-        zoom: nextZoom,
-        x: shift(g.original.x, sx < 0 ? delta.x * 0.5 : 0, area.width - width),
-        y: shift(
-          g.original.y,
-          sy < 0 ? delta.y * 0.5 : 0,
-          area.height - height,
-        ),
-      };
-    } else {
-      // Edge handles: n, s, e, w adjust crop/zoom along that edge axis and pan focal window smoothly
-      const isHorizontal = g.handle === "e" || g.handle === "w";
-      const sign = g.handle === "e" || g.handle === "s" ? 1 : -1;
-      const axisDelta = isHorizontal ? delta.x : delta.y;
-      const axisSize = Math.max(1, isHorizontal ? box.width : box.height);
-      const nextZoom = limit(
-        g.original.zoom * (1 + (sign * axisDelta) / axisSize),
-        1,
-        8,
-      );
-      next = {
-        ...g.original,
-        zoom: nextZoom,
-        x: isHorizontal
-          ? shift(g.original.x, delta.x * 0.5, area.width - width)
-          : g.original.x,
-        y: !isHorizontal
-          ? shift(g.original.y, delta.y * 0.5, area.height - height)
-          : g.original.y,
-      };
-    }
     if (next.x === g.last.x && next.y === g.last.y && next.zoom === g.last.zoom)
       return;
     g.last = next;
@@ -260,7 +201,14 @@ export function ImageCropOverlay({
       role="group"
       aria-label="画布裁切"
       onPointerDown={(ev) => {
-        if (ev.button !== 0 || !ev.isPrimary || drag.current) return;
+        if (
+          ev.button !== 0 ||
+          !ev.isPrimary ||
+          drag.current ||
+          e.previewRef.current !== null ||
+          e.historyRef.current.present !== e.committed
+        )
+          return;
         ev.stopPropagation();
         ev.preventDefault();
         ev.currentTarget.focus({ preventScroll: true });
@@ -271,7 +219,7 @@ export function ImageCropOverlay({
         const handle = (handleEl?.dataset.cropHandle as CropHandle) ?? "pan";
         drag.current = {
           id: ev.pointerId,
-          revision: e.committed.revision,
+          base: e.committed,
           x: ev.clientX,
           y: ev.clientY,
           handle,
@@ -296,7 +244,7 @@ export function ImageCropOverlay({
           e.attempt(() =>
             e.apply(
               [{ type: "update", id: node.id, patch: { image: g.last } }],
-              g.revision,
+              g.base.revision,
             ),
           );
       }}
@@ -357,39 +305,31 @@ export function ImageCropOverlay({
           e.update({ image: next });
       }}
     >
-      {HANDLE_META.map((h) =>
-        h.id === "se" ? (
-          <button
-            key={h.id}
-            type="button"
-            className="crop-scale"
-            data-crop-handle="se"
-            title={h.label}
-            aria-label={h.label}
-            data-tip={h.tip}
-            data-tip-desc="也可使用加减键调整倍率"
-          />
-        ) : (
-          <button
-            key={h.id}
-            type="button"
-            data-crop-handle={h.id}
-            title={h.label}
-            aria-label={h.label}
-            data-tip={h.tip}
-            data-tip-desc="拖动裁剪或缩放图像视口"
-            style={{
-              position: "absolute",
-              padding: 0,
-              background: "#ffffff",
-              border: "1.5px solid var(--figma-blue, #0d99ff)",
-              boxShadow: "0 1px 3px rgba(0, 0, 0, 0.28)",
-              cursor: h.cursor,
-              ...h.style,
-            }}
-          />
-        ),
-      )}
+      {HANDLE_META.map((h) => (
+        <button
+          key={h.id}
+          type="button"
+          className={h.id === "se" ? "crop-scale" : undefined}
+          data-crop-handle={h.id}
+          title={h.label}
+          aria-label={h.label}
+          data-tip={h.tip}
+          data-tip-desc={
+            h.id.length === 2
+              ? "拖动时固定对角，按住 ⌥ 从中心缩放"
+              : "拖动时固定对边中点，按住 ⌥ 从中心缩放"
+          }
+          style={{
+            position: "absolute",
+            padding: 0,
+            background: "#ffffff",
+            border: "1.5px solid var(--figma-blue, #0d99ff)",
+            boxShadow: "0 1px 3px rgba(0, 0, 0, 0.28)",
+            cursor: h.cursor,
+            ...h.style,
+          }}
+        />
+      ))}
     </div>
   );
 }

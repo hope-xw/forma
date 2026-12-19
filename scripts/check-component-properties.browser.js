@@ -131,7 +131,7 @@ async (page) => {
   const sharedTitle = f("实例属性 标题"),
     sharedIcon = f("实例属性 图标");
   if (
-    (await sharedTitle.getAttribute("placeholder")) !== "Mixed" ||
+    (await sharedTitle.getAttribute("placeholder")) !== "多值" ||
     !(await sharedIcon.evaluate((el) => el.indeterminate)) ||
     (await f("替换实例组件").inputValue()) !== "mixed"
   )

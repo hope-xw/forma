@@ -1,14 +1,14 @@
 import { useLayoutEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { MasterVariants } from "./MasterVariants";
-import { ChevronDown, Minus, Plus, Search, X } from "lucide-react";
+import { ChevronDown, Minus, Plus, Search, X } from "./icons";
 import { useAnchoredPopover } from "./useAnchoredPopover";
 import { useModalDialog } from "./useModalDialog";
 import type { EditorController } from "./useEditor";
 import { localMasters } from "../domain/component-masters";
 import { isLocked, subtreeIds } from "../domain/tree";
 import { findLayer } from "../domain/scene-index";
-import { instanceSource } from "../domain/library";
+import { instanceSource, planSwapInstance } from "../domain/library";
 import type { Operation } from "../domain/commands";
 import { resolveNode } from "../domain/design-system";
 import type { ExposedProperty } from "../domain/library-schema";
@@ -72,6 +72,11 @@ export function MasterProperties({
           }));
   const selected = available.find((n) => n.id === target) ?? available[0];
   const propertyName = name.trim() || selected?.suggested || "";
+  const duplicate =
+    !!propertyName &&
+    properties.some(
+      (p) => p.name === propertyName || p.previousNames?.includes(propertyName),
+    );
   const commit = (next: ExposedProperty[]) =>
     e.attempt(() =>
       e.apply([
@@ -176,21 +181,15 @@ export function MasterProperties({
           <div className="track-toolbar">
             <input
               aria-label="组件属性名称"
+              aria-invalid={duplicate || undefined}
+              aria-description={duplicate ? "属性名称已被使用" : undefined}
               placeholder={selected?.suggested || "属性名称"}
               value={name}
               onChange={(ev) => setName(ev.target.value)}
             />
             <button
               className="icon-btn icon-btn-sm"
-              disabled={
-                !propertyName ||
-                !selected ||
-                properties.some(
-                  (p) =>
-                    p.name === propertyName ||
-                    p.previousNames?.includes(propertyName),
-                )
-              }
+              disabled={!propertyName || !selected || duplicate}
               aria-label="公开属性"
               data-tip="公开属性"
               data-tip-desc="使设计师可以从实例根层编辑此值"
@@ -210,6 +209,11 @@ export function MasterProperties({
               <Plus size={14} />
             </button>
           </div>
+          {duplicate && (
+            <small className="component-field-error" role="alert">
+              该名称已用于当前或曾用属性，请换个名称。
+            </small>
+          )}
         </fieldset>
       </details>
     </section>
@@ -228,6 +232,7 @@ interface SlotOption {
   key: string;
   label: string;
   group: string;
+  validate?(): void;
 }
 
 function SlotSwapPicker({
@@ -248,6 +253,22 @@ function SlotSwapPicker({
   const [requestedOpen, setOpen] = useState(false);
   const open = requestedOpen && !disabled;
   const [query, setQuery] = useState("");
+  const [blocked, setBlocked] = useState<{ key: string; reason: string }>();
+  // A full plan can traverse the whole instance. Check only the hovered or
+  // focused item, then validate again before committing the replacement.
+  const check = (option: SlotOption) => {
+    try {
+      option.validate?.();
+      setBlocked(undefined);
+      return true;
+    } catch (error) {
+      setBlocked({
+        key: option.key,
+        reason: error instanceof Error ? error.message : "无法替换此实例",
+      });
+      return false;
+    }
+  };
   const trigger = useRef<HTMLButtonElement>(null);
   const popup = useModalDialog(open, () => setOpen(false));
   useAnchoredPopover({
@@ -263,7 +284,7 @@ function SlotSwapPicker({
 
   const currentLabel =
     value === undefined
-      ? "Mixed"
+      ? "多值"
       : value === ""
         ? "主组件默认"
         : (options.find((o) => o.key === value)?.label ?? "自定义插槽内容");
@@ -294,6 +315,7 @@ function SlotSwapPicker({
         data-tip={currentLabel}
         onClick={() => {
           setQuery("");
+          setBlocked(undefined);
           setOpen((v) => !v);
         }}
       >
@@ -316,7 +338,10 @@ function SlotSwapPicker({
                 aria-label={`搜索 ${ariaLabel}`}
                 placeholder={`搜索 ${options.length.toLocaleString()} 个组件变体…`}
                 value={query}
-                onChange={(ev) => setQuery(ev.target.value)}
+                onChange={(ev) => {
+                  setQuery(ev.target.value);
+                  setBlocked(undefined);
+                }}
               />
               <button
                 type="button"
@@ -347,13 +372,25 @@ function SlotSwapPicker({
                 type="button"
                 className={`binding-option ${value === opt.key ? "active" : ""}`}
                 title={`${opt.group} / ${opt.label}`}
+                aria-disabled={blocked?.key === opt.key || undefined}
+                aria-description={
+                  blocked?.key === opt.key ? blocked.reason : undefined
+                }
+                onPointerEnter={() => check(opt)}
+                onFocus={() => check(opt)}
                 onClick={() => {
+                  if (!check(opt)) return;
                   onSelect(opt.key);
                   setOpen(false);
                 }}
               >
                 <span className="truncate">{opt.label}</span>
                 <small className="truncate">{opt.group}</small>
+                {blocked?.key === opt.key && (
+                  <span role="status" className="component-field-error">
+                    {blocked.reason}
+                  </span>
+                )}
               </button>
             ))}
             {filtered.total > filtered.items.length && (
@@ -475,13 +512,35 @@ export function InstanceProperties({
                 key: componentKey(library.id, component.id),
                 label: component.name,
                 group: library.name,
+                validate: () => {
+                  for (const { root, source } of selection) {
+                    if (
+                      source.component.id === component.id &&
+                      source.library.id === library.id
+                    )
+                      continue;
+                    planSwapInstance(
+                      e.doc,
+                      root.id,
+                      library.id,
+                      component.id,
+                      component.variants[0].id,
+                    );
+                  }
+                },
               }))}
               onSelect={swapComponent}
             />
           ) : (
             <select
               aria-label="替换实例组件"
-              disabled={locked}
+              disabled={locked || choices.length === 1}
+              data-tip={selection[0].source.component.name}
+              data-tip-desc={
+                choices.length === 1
+                  ? "暂无其他相同根图层类型和模板键的组件"
+                  : undefined
+              }
               title={
                 componentValue === undefined
                   ? undefined
@@ -494,7 +553,7 @@ export function InstanceProperties({
             >
               {componentValue === undefined && (
                 <option disabled value="mixed">
-                  Mixed
+                  多值
                 </option>
               )}
               {groups.map(
@@ -623,7 +682,7 @@ export function InstanceProperties({
               >
                 {value === undefined && (
                   <option disabled value="mixed">
-                    Mixed
+                    多值
                   </option>
                 )}
                 <option value="">主组件默认</option>
@@ -676,7 +735,7 @@ export function InstanceProperties({
               disabled={disabled}
               maxLength={50000}
               defaultValue={value ?? ""}
-              placeholder={value === undefined ? "Mixed" : undefined}
+              placeholder={value === undefined ? "多值" : undefined}
               onChange={(ev) => {
                 ev.currentTarget.dataset.edited = "true";
               }}
@@ -808,7 +867,7 @@ function VariantProperties({
             >
               {value === undefined && (
                 <option disabled value={mixed}>
-                  Mixed
+                  多值
                 </option>
               )}
               {values.map((v) => (

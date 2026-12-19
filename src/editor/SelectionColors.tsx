@@ -1,5 +1,5 @@
 import { useContext, useMemo, useRef, useState } from "react";
-import { Crosshair } from "lucide-react";
+import { MatchColor } from "./icons";
 import { resolveNode } from "../domain/design-system";
 import { displayColor } from "../domain/color-profile";
 import { FileColorContext } from "./ColorProfileDialog";
@@ -365,7 +365,7 @@ export function SelectionColors({ editor }: { editor: EditorController }) {
                 data-tip-side="left"
                 onClick={() => editor.setSelection(matchingIds)}
               >
-                <Crosshair size={12} />
+                <MatchColor size={12} />
               </button>
             </div>
           );

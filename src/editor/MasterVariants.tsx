@@ -1,5 +1,5 @@
-import { useState } from "react";
-import { Plus, Check, Unlink, Pencil } from "lucide-react";
+import { useLayoutEffect, useRef, useState } from "react";
+import { Plus, Check, RemoveVariant, Pencil } from "./icons";
 import type { EditorController } from "./useEditor";
 import type {
   LibraryComponent,
@@ -24,7 +24,24 @@ export function MasterVariants({
   const [name, setName] = useState<string | null>(null);
   const [current, setCurrent] = useState<string | null>(null);
   const [next, setNext] = useState("");
-  const axis = selected !== null && axes.includes(selected) ? selected : null;
+  // Undo/redo can replace a renamed property while this editor stays mounted.
+  // null means an explicit request to add a new property, not a missing key.
+  const index = useRef(0);
+  const axis =
+    selected === null
+      ? null
+      : axes.includes(selected)
+        ? selected
+        : (axes[index.current] ?? axes[0] ?? null);
+  useLayoutEffect(() => {
+    if (axis) index.current = axes.indexOf(axis);
+    if (axis !== selected) {
+      setSelected(axis);
+      setName(null);
+      setCurrent(null);
+      setNext("");
+    }
+  }, [axis, selected, variant.properties]);
   const label = (name ?? axis ?? (axes.length ? "" : "状态")).trim();
   const currentValue = current ?? (axis ? variant.properties[axis] : "默认");
   const choose = (axis: string | null) => {
@@ -39,7 +56,21 @@ export function MasterVariants({
   return (
     <details className="advanced-properties master-variants">
       <summary>组件变体 · {component.variants.length}</summary>
-      <fieldset className="exposed-fields" disabled={isLocked(e.doc, id)}>
+      <fieldset
+        className="exposed-fields"
+        disabled={isLocked(e.doc, id)}
+        onKeyDown={(ev) => {
+          if (
+            ev.key !== "Escape" ||
+            ev.nativeEvent.isComposing ||
+            !(ev.target instanceof HTMLInputElement)
+          )
+            return;
+          ev.preventDefault();
+          ev.stopPropagation();
+          choose(axis ?? axes[0] ?? null);
+        }}
+      >
         <button
           className="wide"
           onClick={() =>
@@ -82,7 +113,7 @@ export function MasterVariants({
                   )
                 }
               >
-                <Unlink size={13} />
+                <RemoveVariant size={13} />
               </button>
             )}
           </div>
@@ -108,10 +139,19 @@ export function MasterVariants({
             onChange={(ev) => setCurrent(ev.target.value)}
           />
         </label>
+        {label && label !== axis && axes.includes(label) && (
+          <small role="alert" className="property-error">
+            已使用此属性名
+          </small>
+        )}
         {axis && changed && (
           <button
             className="wide"
-            disabled={!label || !currentValue.trim()}
+            disabled={
+              !label ||
+              !currentValue.trim() ||
+              (label !== axis && axes.includes(label))
+            }
             onClick={() =>
               e.attempt(() => {
                 e.apply([
@@ -219,11 +259,15 @@ export function CombineVariants({ editor: e }: { editor: EditorController }) {
         ? n.name.split("/").slice(1).join(" / ").trim()
         : labels.get(n.id)!;
   const copies = localMasters(e.doc).some((m) => selected.has(m.nodeId));
+  const seen = new Set<string>();
+  const duplicateValues = new Set<string>();
+  for (const node of nodes) {
+    const label = value(node).trim();
+    if (label && seen.has(label)) duplicateValues.add(label);
+    seen.add(label);
+  }
   const ready =
-    name.trim() &&
-    axis.trim() &&
-    nodes.every((n) => value(n).trim()) &&
-    new Set(nodes.map((n) => value(n).trim())).size === nodes.length;
+    name.trim() && axis.trim() && !seen.has("") && !duplicateValues.size;
   return (
     <section>
       <details className="advanced-properties">
@@ -254,6 +298,12 @@ export function CombineVariants({ editor: e }: { editor: EditorController }) {
               </span>
               <input
                 aria-label={"变体值 " + labels.get(n.id)}
+                aria-invalid={duplicateValues.has(value(n).trim()) || undefined}
+                aria-description={
+                  duplicateValues.has(value(n).trim())
+                    ? "变体值重复"
+                    : undefined
+                }
                 value={value(n)}
                 maxLength={200}
                 onChange={(ev) =>
@@ -262,6 +312,11 @@ export function CombineVariants({ editor: e }: { editor: EditorController }) {
               />
             </label>
           ))}
+          {duplicateValues.size > 0 && (
+            <small role="alert" className="component-field-error">
+              变体值重复，请为每个变体设置不同的值。
+            </small>
+          )}
           <button
             className="wide"
             disabled={!ready}

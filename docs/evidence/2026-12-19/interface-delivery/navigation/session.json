@@ -1,0 +1,14 @@
+{
+  "name": "session",
+  "browser": "159.0.8154.110",
+  "observations": [
+    {
+      "key": "Minimize2",
+      "kind": "按钮",
+      "action": "空会话禁用，加入 14 条本地合成消息后点击整理上下文",
+      "observed": "已保存摘要进度，生成过程显示已整理上下文，未接入模型"
+    }
+  ],
+  "blocked": 0,
+  "errors": []
+}

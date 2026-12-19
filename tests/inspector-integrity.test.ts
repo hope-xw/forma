@@ -380,15 +380,7 @@ test("accessible rename preserves each selected control, including after undo", 
     options: ["a", "b"],
   };
   const ui = await mount(t, [input, toggle]);
-  const details = Array.from(ui.body.getElementsByTagName("details")).find(
-    (el) => el.getElementsByTagName("summary")[0]?.textContent === "更多属性",
-  ) as HTMLDetailsElement;
-  assert.ok(details);
-  await act(() => {
-    details.open = true;
-    ui.fire("toggle", details);
-  });
-  assert.equal(ui.named("可访问名称").getAttribute("placeholder"), "Mixed");
+  assert.equal(ui.named("可访问名称").getAttribute("placeholder"), "多值");
   await act(() => ui.blur("可访问名称", "通知"));
   assert.deepEqual(
     ui.e.committed.nodes.map((n) => n.control),
@@ -458,17 +450,27 @@ test(
   },
 );
 
-test("80px uniform stroke toggles to four valid 80px sides", async (t) => {
+test("expanding and collapsing stroke sides is lossless and outside history", async (t) => {
   const n = createNode("rectangle");
   n.style.strokeWidth = 80;
   const ui = await mount(t, [n]);
   await act(() => ui.fire("click", ui.named("独立边描边")));
-  assert.deepEqual(parseDocument(ui.e.committed).nodes[0].style.strokeSides, {
-    top: 80,
-    right: 80,
-    bottom: 80,
-    left: 80,
-  });
+  for (const edge of ["上", "右", "下", "左"])
+    assert.equal(ui.named(edge + "描边").value, "80");
+  assert.equal(ui.e.historyRef.current.past.length, 0);
+  const top = ui.named("上描边");
+  top.value = "20";
+  await act(() => ui.fire("focusout", top));
+  await act(() => ui.fire("click", ui.named("独立边描边")));
+  assert.equal(ui.named("粗细").value, "");
+  assert.equal(
+    parseDocument(ui.e.committed).nodes[0].style.strokeSides?.top,
+    20,
+  );
+  assert.equal(ui.e.historyRef.current.past.length, 1);
+  await act(() => ui.fire("click", ui.named("独立边描边")));
+  assert.equal(ui.named("上描边").value, "20");
+  assert.equal(ui.named("下描边").value, "80");
   assert.equal(ui.e.error, "");
 });
 test("editing a hidden page background preserves visibility", async (t) => {
@@ -522,6 +524,9 @@ test("radius scrub previews and releases the same clamped operation, even across
   });
   assert.equal(ui.e.previewRef.current, null);
   assert.equal(ui.e.committed.nodes[0].style.radius, 0);
+  assert.equal(ui.named("圆角").value, "0");
+  await act(() => ui.fire("focusout", ui.named("圆角")));
+  assert.equal(ui.e.committed.nodes[0].style.radius, 0);
   assert.equal(ui.e.historyRef.current.past.length, 1);
   await act(() => ui.e.undo());
   assert.equal(ui.e.committed.nodes[0].style.radius, 12);
@@ -539,7 +544,7 @@ test("corner smoothing previews without history, cancels, commits once and yield
     slider.value = percent;
     ui.fire("input", slider);
   };
-  assert.equal(slider.getAttribute("aria-valuetext"), "Mixed");
+  assert.equal(slider.getAttribute("aria-valuetext"), "多值");
   await act(() => slide("30"));
   assert.equal(ui.e.doc.nodes[0].style.cornerSmoothing, 0.3);
   assert.equal(ui.e.hasExternalPreview, false);
@@ -598,6 +603,10 @@ test("minimum width rejects zero and leaves both the saved width and undo stack 
     ui.fire("input", input);
   });
   await act(() => input.blur());
+  assert.equal(input.value, "0");
+  assert.equal(input.getAttribute("aria-invalid"), "true");
+  assert.match(input.getAttribute("aria-description") ?? "", /1–10000/);
+  await act(() => ui.fire("keydown", input, { key: "Escape" }));
   assert.equal(input.value, "24");
   assert.equal(ui.e.committed.nodes[0].style.minWidth, 24);
   assert.equal(ui.e.error, "");
@@ -826,7 +835,7 @@ for (const mode of [
         "#123456",
       );
     }
-    await act(() => ui.fire("click", ui.named("编辑页面背景色颜色")));
+    await act(() => ui.fire("click", ui.named("编辑页面背景色")));
     assert.equal(
       ui.named("页面背景色 HEX").value,
       asTab ? "123456" : cancelled ? "BBBBBB" : "CCCCCC",
@@ -900,7 +909,7 @@ for (const change of ["recovery", "tab reactivation"] as const) {
         save.mock.calls.map((call) => call.arguments[0]?.name),
         change === "recovery" ? ["Restored"] : [],
       );
-      await act(() => ui.fire("click", ui.named("编辑页面背景色颜色")));
+      await act(() => ui.fire("click", ui.named("编辑页面背景色")));
       assert.equal(
         ui.named("页面背景色 HEX").value,
         change === "recovery" ? "BBBBBB" : "AAAAAA",
@@ -950,7 +959,7 @@ test("R6 recovery guard keeps imported C saved when A's pending restore finishes
   assert.equal(save.mock.callCount(), 1);
   assert.equal(save.mock.calls[0].arguments[0]?.name, "C");
   assert.equal(save.mock.calls[0].arguments[1]?.replacedDocument, true);
-  await act(() => ui.fire("click", ui.named("编辑页面背景色颜色")));
+  await act(() => ui.fire("click", ui.named("编辑页面背景色")));
   assert.equal(ui.named("页面背景色 HEX").value, "CCCCCC");
 });
 
@@ -2189,7 +2198,7 @@ for (const sameId of [false, true]) {
     Object.assign(input, { type: "file", files: [file] });
     await act(() => ui.fire("change", input));
     assert.equal(read.mock.callCount(), 1);
-    const trigger = ui.named("编辑页面背景色颜色");
+    const trigger = ui.named("编辑页面背景色");
     await act(() => ui.fire("click", trigger));
     const opacity = ui.named("颜色不透明度百分比");
     const props = Object.keys(opacity).find((key) =>
@@ -2202,13 +2211,13 @@ for (const sameId of [false, true]) {
     const focus = t.mock.method(trigger, "focus");
     await act(() => contents.resolve(JSON.stringify(docB)));
     assert.equal(
-      ui.named("编辑页面背景色颜色").getAttribute("aria-expanded"),
+      ui.named("编辑页面背景色").getAttribute("aria-expanded"),
       "false",
     );
     assert.equal(opacity.isConnected, false);
     assert.equal(focus.mock.callCount(), 0);
     // Reopen B's picker before A's events arrive so an open/closed flag alone cannot pass.
-    await act(() => ui.fire("click", ui.named("编辑页面背景色颜色")));
+    await act(() => ui.fire("click", ui.named("编辑页面背景色")));
     await act(async () => {
       sample.resolve({ sRGBHex: "#ff0000" });
       await sample.promise;

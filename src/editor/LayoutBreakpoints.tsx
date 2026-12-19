@@ -1,6 +1,6 @@
 import { DraftNumberInput } from "./GridTracks";
 import { ColorField } from "./ColorField";
-import { Plus, Minus, RotateCcw } from "lucide-react";
+import { Plus, Minus, RotateCcw } from "./icons";
 import { useState } from "react";
 import type { LayoutRule } from "../domain/layout-breakpoints";
 
@@ -16,6 +16,7 @@ const fields = [
 
 export function LayoutBreakpoints({
   rules = [],
+  activeMaxWidth,
   grid,
   appearanceOnly = false,
   baseFill = "#ffffff",
@@ -24,6 +25,7 @@ export function LayoutBreakpoints({
   commit: write,
 }: {
   rules?: LayoutRule[];
+  activeMaxWidth?: number;
   grid: boolean;
   appearanceOnly?: boolean;
   baseFill?: string;
@@ -54,11 +56,16 @@ export function LayoutBreakpoints({
       open={open}
       onToggle={(ev) => setOpen(ev.currentTarget.open)}
     >
-      <summary>容器断点{rules.length ? " · " + rules.length : ""}</summary>
+      <summary>
+        容器断点{rules.length ? " · " + rules.length : ""}
+        {activeMaxWidth !== undefined && ` · 当前 ≤ ${activeMaxWidth}`}
+      </summary>
       {rules.map((r, i) => (
         <fieldset key={i} disabled={disabled}>
           <legend>
-            <span>≤ {r.maxWidth} px</span>{" "}
+            <span>
+              {activeMaxWidth === r.maxWidth && "当前 "}≤ {r.maxWidth} px
+            </span>{" "}
             <button
               className="icon-btn icon-btn-sm"
               disabled={disabled}
@@ -86,6 +93,13 @@ export function LayoutBreakpoints({
                 {key === "opacity" ? name + " (%)" : name}
                 <DraftNumberInput
                   key={String(r[key])}
+                  feedback="inline"
+                  validate={(n) =>
+                    key === "maxWidth" &&
+                    rules.some((b, j) => j !== i && b.maxWidth === n)
+                      ? `已存在 ${n} px 断点`
+                      : undefined
+                  }
                   aria-label={"断点 " + (i + 1) + " " + name}
                   min={min}
                   max={max}
@@ -108,11 +122,6 @@ export function LayoutBreakpoints({
                           )
                   }
                   onCommit={(n) => {
-                    if (
-                      key === "maxWidth" &&
-                      rules.some((b, j) => j !== i && b.maxWidth === n)
-                    )
-                      return;
                     const value = key === "opacity" ? n / 100 : n;
                     commit(
                       rules.map((b, j) =>

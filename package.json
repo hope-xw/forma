@@ -1,6 +1,6 @@
 {
   "name": "design-platform",
-  "version": "0.31.1",
+  "version": "0.32.0",
   "description": "Forma — Web & 移动 H5 设计与 React/TypeScript 工程交付工作台",
   "author": "Forma Team",
   "license": "MIT",
@@ -11,7 +11,7 @@
     "mcp": "node --import tsx server/mcp.ts",
     "dev": "vite --host 127.0.0.1",
     "build": "tsc --noEmit && vite build",
-    "test": "tsx --test tests/*.test.ts",
+    "test": "tsx --test --test-concurrency=3 tests/*.test.ts",
     "dev:agent": "node --env-file-if-exists=.env --import tsx server/index.ts",
     "format": "prettier --write src server tests electron \"scripts/**/*.{ts,js,mjs}\" *.json *.ts",
     "format:check": "prettier --check src server tests electron \"scripts/**/*.{ts,js,mjs}\" *.json *.ts",

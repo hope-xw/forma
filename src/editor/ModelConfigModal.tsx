@@ -9,7 +9,7 @@ import {
   Lock,
   RefreshCw,
   X,
-} from "lucide-react";
+} from "./icons";
 import {
   applyCapabilityOverrides,
   inferModelCapabilities,
@@ -218,7 +218,7 @@ function ModelOptions({
       {models.map((model) => (
         <option key={model.id} value={model.id}>
           {model.label || model.id}
-          {model.recommended ? " ★" : ""}
+          {model.recommended ? "（推荐）" : ""}
         </option>
       ))}
     </>

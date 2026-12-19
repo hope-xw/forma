@@ -76,7 +76,13 @@ export function useTurnSearch(
       else setNote(missingProvider);
     } catch (err) {
       if (!controller.signal.aborted)
-        setNote(err instanceof Error ? err.message : missingProvider);
+        setNote(
+          err instanceof TypeError
+            ? "无法连接搜索服务，请检查网络或模型设置。"
+            : err instanceof Error
+              ? err.message
+              : missingProvider,
+        );
     }
   }
 

@@ -15,7 +15,7 @@ import {
   MousePointer2,
   Scaling,
   Hand,
-} from "lucide-react";
+} from "./icons";
 import type { ShapeTool } from "../domain/shape-tools";
 import type { Tool } from "./useEditor";
 

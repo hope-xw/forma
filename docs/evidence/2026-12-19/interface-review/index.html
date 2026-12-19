@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Forma · 属性栏与图标设计评审</title>
+    <link rel="stylesheet" href="review.css" />
+  </head>
+  <body>
+    <header>
+      <div class="bar">
+        <a class="brand" href="#proposal"
+          ><span id="logo"></span>Forma <i></i><span>设计评审</span></a
+        >
+        <nav aria-label="评审内容">
+          <a href="#proposal">设计方案</a><a href="#icons">图标清单</a
+          ><a href="#panels">选区复核</a><a href="#actions">操作记录</a>
+        </nav>
+        <button id="theme" class="flat"></button>
+      </div>
+    </header>
+    <main>
+      <section id="proposal">
+        <div class="hero">
+          <div class="intro">
+            <div class="overline">
+              01 &nbsp; / &nbsp; 属性栏 &nbsp; · &nbsp; 设计提案
+            </div>
+            <h1>让数值先被看见</h1>
+            <p>
+              常用动作画轮廓，布尔运算直接画出保留的部分。只给当前状态上色，让视线先落在图层和参数上。
+            </p>
+            <div id="modes" aria-label="切换图标方案"></div>
+            <div class="detail" id="opinion" aria-live="polite"></div>
+            <a class="jump" href="#studies"
+              >逐枚对比 36 个样稿 <span>↓</span></a
+            >
+          </div>
+          <div class="stage">
+            <div class="stagebar">
+              <div class="seg" id="scenes"></div>
+              <button class="flat" id="reset">还原样稿</button>
+            </div>
+            <div class="frames">
+              <div class="column old">
+                <div class="subtitle">原始界面 <span>0.31.0 实拍</span></div>
+                <div class="screen"><img id="source" alt="上轮实拍" /></div>
+              </div>
+              <div class="column">
+                <div class="subtitle">交互样稿 <span id="px"></span></div>
+                <div id="mock" class="screen"></div>
+              </div>
+            </div>
+            <div id="clue" aria-live="polite"></div>
+          </div>
+        </div>
+        <div id="studies">
+          <div class="overline">02 &nbsp; / &nbsp; 图形语言</div>
+          <div class="line">
+            <h2>相似的轮廓，分清不同操作</h2>
+            <div id="sizes" class="seg" aria-label="对比图标尺寸"></div>
+          </div>
+          <p>
+            每对图形左侧为现有图标，右侧为推荐样稿。选择任意一对，查看原来的用法与改动理由。
+          </p>
+          <div id="comps"></div>
+          <div class="line end">
+            <a href="icons/forma-studies.zip" download="forma-studies.zip"
+              >下载 36 枚独立 SVG ↓</a
+            ><a href="#icons">查看全部现用图标 →</a>
+          </div>
+        </div>
+        <div class="context">
+          <div class="overline">03 &nbsp; / &nbsp; 编辑器中的实际大小</div>
+          <div class="line">
+            <h2>回到画布看主次</h2>
+            <div class="seg" id="contextSwitch"></div>
+          </div>
+          <p>
+            内置 Aura Studio 样例，1440 ×
+            900。这里只调整图标、尺寸和智能入口的强调程度，保留原有布局。点图放大，右上角可切换明暗主题。
+          </p>
+          <button id="sceneShot" aria-label="放大编辑器对照图">
+            <img id="contextShot" alt="工作区图标对照" />
+          </button>
+        </div>
+        <div class="principles">
+          <article>
+            <h3>形状</h3>
+            16 px 网格内保留约 2 px 边距，常规线宽 1.4
+            px。圆角使用相切的四分之一圆和圆心，呼应 Forma
+            标志。基础操作沿用熟悉的轮廓。
+          </article>
+          <article>
+            <h3>状态</h3>
+            选中用底色、标记和文字一起表达。组件紫只留给组件身份，错误用文字指出字段。未配置的智能功能放回对象菜单。
+          </article>
+          <article>
+            <h3>密度</h3>
+            属性行高 28 px，分组内间距 6 px，侧边 12 px。可操作图标至少留 24 px
+            热区。窄栏先换行，再收起次要操作。
+          </article>
+        </div>
+      </section>
+      <section id="icons" hidden>
+        <div class="overline">
+          FORMA &nbsp; / &nbsp; 0.31.1 &nbsp; · &nbsp; 源码清单
+        </div>
+        <h1>现用图标与符号</h1>
+        <p id="icon-note"></p>
+        <div class="line filters">
+          <input
+            type="search"
+            id="find"
+            aria-label="搜索图标"
+            placeholder="查找名称、用途或源码路径"
+          /><select aria-label="图标来源" id="kind"></select
+          ><select aria-label="处理方式" id="policy"></select
+          ><span id="num"></span>
+        </div>
+        <div class="gallery" id="grid"></div>
+        <p class="foot">
+          <a href="icons/README.md">统计边界与方法</a>　<a
+            href="icons/catalog.json"
+            >原始清单</a
+          >　<a href="icons/LUCIDE-LICENSE.txt">Lucide 许可</a>
+        </p>
+      </section>
+      <section id="panels" hidden>
+        <div class="overline">FORMA &nbsp; / &nbsp; 52 种选区</div>
+        <h1>逐张复核</h1>
+        <p>
+          左右为 0.31.0 设计栏长图与原型栏视口实拍。下方记录来自 0.31.1
+          的独立测试稿。切换右上角主题可看另一套原图。
+        </p>
+        <div class="panelwork">
+          <aside>
+            <input
+              type="search"
+              aria-label="筛选选区"
+              id="which"
+              placeholder="搜索选区"
+            />
+            <div id="choices"></div>
+          </aside>
+          <div id="pair"></div>
+        </div>
+      </section>
+      <section id="actions" hidden>
+        <div class="overline">
+          FORMA &nbsp; / &nbsp; 0.31.1 &nbsp; · &nbsp; 浏览器实操
+        </div>
+        <h1>编辑后的结果</h1>
+        <p>
+          先看会改变文档的操作。点击下列问题可打开对应实拍，详细步骤与复验边界见各组记录。
+        </p>
+        <div id="risks"></div>
+        <div id="counts"></div>
+        <div class="line filters">
+          <div class="seg" id="tables"></div>
+          <select aria-label="操作分组" id="area"></select
+          ><select aria-label="观察结果" id="result"></select
+          ><input
+            id="query"
+            type="search"
+            aria-label="查找记录"
+            placeholder="搜索操作和结果"
+          /><span id="qty"></span>
+        </div>
+        <div class="table">
+          <table>
+            <thead></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+    <footer>
+      Forma &nbsp; · &nbsp; 2026.12.19 &nbsp; · &nbsp; 评审样稿，不写入文件<a
+        href="README.md"
+        >阅读评审记录 ↗</a
+      >
+    </footer>
+    <dialog id="zoom">
+      <div class="line">
+        <b id="caption"></b><button class="flat" id="close">关闭　Esc</button>
+      </div>
+      <div id="inside"></div>
+    </dialog>
+    <script src="data.js"></script>
+    <script src="review.js"></script>
+    <script src="mock.js"></script>
+  </body>
+</html>

@@ -5,6 +5,7 @@ import { referencedComponents } from "./component-slots";
 import { fontAsset, fontId, mergeFonts } from "./fonts";
 import { integrateLibrarySystem } from "./library-design-system";
 import { designDirectionSchema } from "./design-direction";
+import { protectDesignSystemReferences } from "./design-system-references";
 import { designSystemSchema } from "./design-system-schema";
 import { resolvedDocument, resolveNode } from "./design-system";
 import {
@@ -749,6 +750,8 @@ export function transact(
   for (const node of next.nodes)
     if (node.instance && !document.nodes.some((n) => n.id === node.id))
       validateInstanceStructure(next, node);
+  if (tx.operations.some((op) => op.type === "setDesignSystem"))
+    protectDesignSystemReferences(document.designSystem, next);
   next.revision++;
   const valid = parseDocument(next);
   let mutated = resizeAnchoredLayers(document, valid);

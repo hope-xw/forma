@@ -1,0 +1,14 @@
+{
+  "name": "scale",
+  "browser": "159.0.8154.110",
+  "observations": [
+    {
+      "key": "Maximize2",
+      "kind": "展示",
+      "action": "比例缩放标题，设置 0.5 倍后退出并撤销",
+      "observed": "标题本身不可点击，倍率可提交"
+    }
+  ],
+  "blocked": 0,
+  "errors": []
+}

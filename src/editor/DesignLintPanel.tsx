@@ -7,7 +7,7 @@ import {
   ShieldCheck,
   Wand2,
   X,
-} from "lucide-react";
+} from "./icons";
 import type { DesignDocument } from "../domain/document";
 import type { Operation } from "../domain/commands";
 import {

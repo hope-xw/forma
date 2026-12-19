@@ -1,0 +1,53 @@
+{
+  "name": "presets",
+  "browser": "159.0.8154.110",
+  "observations": [
+    {
+      "key": "Tablet",
+      "kind": "可展开标题",
+      "action": "展开画板预设并插入 iPad 横屏",
+      "observed": [
+        "1024",
+        "768"
+      ]
+    },
+    {
+      "key": "Monitor",
+      "kind": "可展开标题",
+      "action": "展开画板预设并插入 Desktop 1440×1024",
+      "observed": [
+        "1440",
+        "1024"
+      ]
+    },
+    {
+      "key": "Presentation",
+      "kind": "可展开标题",
+      "action": "展开画板预设并插入 16:9 宽屏",
+      "observed": [
+        "1920",
+        "1080"
+      ]
+    },
+    {
+      "key": "Watch",
+      "kind": "可展开标题",
+      "action": "展开画板预设并插入 Apple Watch Ultra",
+      "observed": [
+        "205",
+        "251"
+      ]
+    },
+    {
+      "key": "Share2",
+      "kind": "可展开标题",
+      "action": "展开画板预设并插入 分享卡片 OG",
+      "observed": [
+        "1200",
+        "630"
+      ]
+    }
+  ],
+  "blocked": 0,
+  "errors": []
+}

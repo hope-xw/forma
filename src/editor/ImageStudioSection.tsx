@@ -3,11 +3,11 @@ import {
   CheckCircle2,
   Eraser,
   ImagePlus,
-  Loader2,
+  LoaderCircle,
   Replace,
   Settings2,
   Sparkles,
-} from "lucide-react";
+} from "./icons";
 import "./agent-wave-a.css";
 
 export type ImageStudioAction = "generate" | "replace_bg" | "remove_bg";
@@ -190,7 +190,7 @@ export function ImageStudioSection({
           onClick={handleGenerate}
         >
           {busy && activeAction === "generate" ? (
-            <Loader2 size={11} className="agent-spin" />
+            <LoaderCircle size={11} className="agent-spin" />
           ) : (
             <ImagePlus size={11} />
           )}
@@ -221,7 +221,7 @@ export function ImageStudioSection({
           onClick={handleReplaceBg}
         >
           {busy && activeAction === "replace_bg" ? (
-            <Loader2 size={11} className="agent-spin" />
+            <LoaderCircle size={11} className="agent-spin" />
           ) : (
             <Replace size={11} />
           )}
@@ -248,7 +248,7 @@ export function ImageStudioSection({
           onClick={handleRemoveBg}
         >
           {busy && activeAction === "remove_bg" ? (
-            <Loader2 size={11} className="agent-spin" />
+            <LoaderCircle size={11} className="agent-spin" />
           ) : (
             <Eraser size={11} />
           )}

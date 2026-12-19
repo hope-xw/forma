@@ -1,4 +1,4 @@
-import { Compass, FileText, House, Plus, X } from "lucide-react";
+import { Compass, FileText, House, Plus, X } from "./icons";
 import {
   useEffect,
   useLayoutEffect,

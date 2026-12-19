@@ -102,8 +102,8 @@ async (page) => {
   await ds.focus();
   await page.keyboard.press("Escape");
   await button("切换图层锁定").click();
-  assert.ok(await page.getByLabel("paint样式", { exact: true }).isDisabled());
-  assert.ok(await button("解除paint样式").isDisabled());
+  assert.ok(await page.getByLabel("颜色样式", { exact: true }).isDisabled());
+  assert.ok(await button("解除颜色样式").isDisabled());
   assert.ok(await button("独立圆角").isDisabled());
   assert.ok(
     await page.getByLabel("跟随视口宽度", { exact: true }).isDisabled(),

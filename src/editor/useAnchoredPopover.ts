@@ -152,8 +152,21 @@ export function useAnchoredPopover({
     let dragged: Point | undefined;
     let endDrag: (() => void) | undefined;
     const position = (anchor: Anchor, size: Size) => {
+      // Keep the edited property and adjacent controls visible when there is room.
+      const panel =
+        preferredSide === "left"
+          ? trigger.closest(".right-panel")?.getBoundingClientRect()
+          : undefined;
       const layout = computeAnchoredPopoverLayout({
-        triggerRect: anchor,
+        triggerRect:
+          panel && panel.left >= size.width + gap + padding
+            ? {
+                left: panel.left,
+                right: anchor.right,
+                top: anchor.top,
+                bottom: anchor.bottom,
+              }
+            : anchor,
         popRect: size,
         viewportWidth: window.innerWidth,
         viewportHeight: window.innerHeight,

@@ -69,6 +69,20 @@
     padding: 0;
     appearance: textfield;
   }
+  .prototype-panel .prototype-field:has(.prototype-duration [role="alert"]) {
+    margin-bottom: 21px;
+  }
+  .prototype-panel .prototype-duration:has([role="alert"]) {
+    position: relative;
+  }
+  .prototype-panel .prototype-duration > small[role="alert"] {
+    position: absolute;
+    inset-inline-end: 0;
+    top: calc(100% + 3px);
+    white-space: nowrap;
+    width: max-content;
+    font-weight: 400;
+  }
   .prototype-duration input::-webkit-inner-spin-button {
     appearance: none;
   }
@@ -102,6 +116,7 @@
     border: 1px solid var(--border-strong);
   }
   .prototype-panel .prototype-confirm {
+    margin: 2px 0 8px;
     display: flex;
     flex-wrap: wrap;
     gap: 4px;
@@ -113,6 +128,114 @@
   }
   .prototype-panel .prototype-confirm .danger {
     color: var(--figma-danger);
+  }
+  .prototype-flows .local-style-row[aria-current="location"] {
+    color: var(--figma-blue);
+    background-color: var(--bg-hover);
+  }
+  .prototype-panel .section-title > button.prototype-disclosure {
+    display: flex;
+    gap: 4px;
+    align-items: center;
+    flex: 1 1 auto;
+    min-width: 0;
+    color: inherit;
+    font: inherit;
+    justify-content: flex-start;
+    padding-inline: 0;
+    margin-right: 8px;
+    height: var(--inspector-field-height);
+  }
+  .prototype-disclosure svg {
+    color: var(--text-secondary);
+    flex: none;
+  }
+  .prototype-disclosure[aria-expanded="true"] svg {
+    transform: rotate(90deg);
+  }
+  .prototype-rule:has(> .prototype-summary) > .section-title {
+    margin-bottom: 2px;
+  }
+  .prototype-panel .prototype-summary {
+    width: 100%;
+    text-align: left;
+    justify-content: flex-start;
+    min-width: 0;
+    padding: 3px 4px 3px 18px;
+    line-height: 16px;
+    height: auto;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    text-wrap: balance;
+    color: var(--text-secondary);
+  }
+  .prototype-panel .prototype-index {
+    font-variant-numeric: tabular-nums;
+    text-align: center;
+    min-width: 16px;
+  }
+  .prototype-panel .prototype-action-type {
+    min-width: 0;
+  }
+  .prototype-panel .prototype-action-type button {
+    flex: none;
+  }
+  .prototype-panel .prototype-composer {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--border-subtle);
+    scroll-margin-block: 8px;
+  }
+  .prototype-panel .prototype-composer:only-child {
+    border: 0;
+    padding: 0;
+  }
+  .prototype-composer-buttons {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 6px;
+  }
+  .prototype-panel .prototype-composer-buttons button {
+    height: var(--inspector-field-height);
+    padding: 0 10px;
+  }
+  .prototype-panel .prototype-composer-buttons .prototype-save {
+    background-color: var(--figma-blue);
+    color: white;
+    font-weight: 600;
+  }
+  .prototype-panel .prototype-composer-buttons .prototype-save:enabled:hover {
+    filter: brightness(0.92);
+  }
+  .prototype-panel :is([role="alert"], p[role="status"]) {
+    color: var(--figma-danger);
+    overflow-wrap: anywhere;
+  }
+  .prototype-panel .prototype-composer small,
+  .prototype-panel .prototype-settings > small {
+    line-height: 16px;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+  .ds-dialog select:not(.alias-select) {
+    background-image: var(--select-chevron);
+    background-repeat: no-repeat;
+    background-position: right 6px center;
+    padding-right: 22px;
+    text-overflow: ellipsis;
+  }
+  .ds-dialog .ds-error {
+    overflow-wrap: anywhere;
+    max-height: min(22dvh, 128px);
+    overflow-y: auto;
+    gap: 8px;
+    line-height: 1.5;
+  }
+  .ds-dialog .ds-error > button {
+    flex: none;
   }
   .prototype-empty,
   .prototype-panel > p {

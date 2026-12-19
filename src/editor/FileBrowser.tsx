@@ -28,6 +28,7 @@ import {
   updateProjectSpace,
 } from "../infrastructure/project-memory-store";
 import {
+  Plus,
   File,
   FilePlus2,
   FolderPlus,
@@ -40,7 +41,7 @@ import {
   Trash2,
   Upload,
   X,
-} from "lucide-react";
+} from "./icons";
 import {
   readLocalDocument,
   readLocalPreview,
@@ -1017,7 +1018,8 @@ export function FileBrowser({
                 data-tip-side="bottom"
                 onClick={() => run(() => createBlank(selectedProject?.id))}
               >
-                + 新建设计
+                <Plus size={16} />
+                新建设计
               </button>
             </div>
             {!filtered.length ? (

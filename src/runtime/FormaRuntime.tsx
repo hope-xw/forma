@@ -12,6 +12,8 @@ import {
 } from "react";
 export interface RuntimeControl {
   nativeCheckbox?: boolean;
+  initialOverride?: boolean;
+  optionsOverride?: boolean;
   kind:
     | "button"
     | "switch"
@@ -2006,7 +2008,12 @@ export function DesignNodeContent({
   const [localActivated, setActivated] = useState(false);
   const remote = session?.controls[node.id];
   const value = remote ?? localValue,
-    activated = remote !== undefined || localActivated;
+    activated = remote !== undefined || localActivated || c?.initialOverride;
+  const namedOption =
+    c?.kind === "segmented" && typeof value === "string"
+      ? (c.options?.indexOf(value) ?? -1)
+      : -1;
+  const selectedOption = namedOption >= 0 ? namedOption : Number(value);
   const wired = session?.wired.has(node.id);
   const nodeRules =
     session?.multiRules?.[node.id] ??
@@ -2090,9 +2097,56 @@ export function DesignNodeContent({
   if (activated && c?.kind === "checkbox" && !c.nativeCheckbox)
     style.border = value ? 0 : `2px solid ${c.palette?.border ?? "#a0acc0"}`;
   stabilizeRoundFill(style);
-  const showPlaceholder =
-    c?.kind === "textfield" && c.value === "" && value === "";
-  const children = node.children
+  // Clearing a filled instance must not expose its old text as a placeholder.
+  const placeholder =
+    c?.kind === "textfield" && c.value === "" && !c.initialOverride;
+  const showPlaceholder = placeholder && value === "";
+  let artwork = node.children;
+  if (c?.kind === "segmented" && c.optionsOverride && c.options?.length) {
+    // Resize the component's own label slots only. Detached/custom artwork
+    // without template slots keeps its original shapes and typography.
+    const labels = artwork.filter((child) =>
+      /^label-\d+$/.test(child.key ?? ""),
+    );
+    const options = c.options;
+    if (labels.length) {
+      const segment = (width - 8) / options.length;
+      const previous = (width - 8) / labels.length;
+      artwork = artwork.filter(
+        (child) =>
+          !/^label-\d+$/.test(child.key ?? "") &&
+          !(
+            (child.key?.startsWith("divider-") ||
+              child.key?.startsWith("separator-")) &&
+            labels.length !== options.length
+          ),
+      );
+      artwork = [
+        ...artwork,
+        ...options.map((text, i) => {
+          const source = labels[i] ?? labels[0];
+          const oldIndex = Number(source.key?.slice(6));
+          const inset = (Number(source.style.left) || 0) - oldIndex * previous;
+          const gap = previous - (Number(source.style.width) || previous);
+          return {
+            ...source,
+            text,
+            parts: undefined,
+            sourceTextLayout: undefined,
+            sourceTextShape: undefined,
+            id: labels[i]?.id ?? node.id + "-option-" + i,
+            key: "label-" + i,
+            style: {
+              ...source.style,
+              left: i * segment + inset,
+              width: Math.max(0, segment - gap),
+            },
+          };
+        }),
+      ];
+    }
+  }
+  const children = artwork
     .map((child) => {
       const next = { ...child, style: { ...child.style } };
       if (c?.kind === "switch" && child.key === "thumb" && activated)
@@ -2105,17 +2159,20 @@ export function DesignNodeContent({
             width - 28,
             Math.max(0, width * fraction - 14),
           );
-        if (child.key === "value") next.text = `${value}%`;
+        if (child.key === "value")
+          next.text = `${Number((fraction * 100).toFixed(2))}%`;
       }
       if (c?.kind === "stepper" && child.key === "value")
         next.text = String(value);
       if (c?.kind === "segmented" && activated) {
         const count = c.options?.length ?? 1,
           segment = (width - 8) / count;
-        if (child.key === "active")
-          next.style.left = 4 + Number(value) * segment;
+        if (child.key === "active") {
+          next.style.left = 4 + selectedOption * segment;
+          if (c.optionsOverride) next.style.width = segment;
+        }
         if (child.key?.startsWith("label-")) {
-          const selected = Number(child.key.slice(6)) === Number(value);
+          const selected = Number(child.key.slice(6)) === selectedOption;
           next.style.fontWeight = selected ? 600 : 400;
           next.style.color = selected ? node.style.color : undefined;
         }
@@ -2302,7 +2359,7 @@ export function DesignNodeContent({
           {...common}
           value={String(value)}
           data-design-id={showPlaceholder ? undefined : field?.id}
-          aria-placeholder={c.value === "" ? field?.text : undefined}
+          aria-placeholder={placeholder ? field?.text : undefined}
           onChange={(e) => change(e.target.value)}
           style={{
             ...field?.style,
@@ -2376,7 +2433,7 @@ export function DesignNodeContent({
             <button
               key={i}
               type="button"
-              aria-pressed={Number(value) === i}
+              aria-pressed={selectedOption === i}
               aria-label={label}
               disabled={c.disabled}
               style={{
@@ -2387,7 +2444,7 @@ export function DesignNodeContent({
                 borderRadius: 10,
                 cursor: "pointer",
               }}
-              onClick={() => change(i)}
+              onClick={() => change(typeof c.value === "string" ? label : i)}
             />
           ))}
         </div>
@@ -2396,8 +2453,8 @@ export function DesignNodeContent({
         <div
           role="progressbar"
           aria-label={c.label}
-          aria-valuemin={0}
-          aria-valuemax={100}
+          aria-valuemin={min}
+          aria-valuemax={max}
           aria-valuenow={Number(value)}
           style={{ position: "absolute", inset: 0, pointerEvents: "none" }}
         />

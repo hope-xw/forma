@@ -144,7 +144,7 @@ async (page, { newWindow = () => page.context().newPage() } = {}) => {
       path: "output/playwright/public-property-rename.png",
     });
     await page.getByText("文本内容", { exact: true }).click();
-    const text = page.locator(".advanced-properties textarea");
+    const text = page.getByLabel("文本内容", { exact: true });
     await text.fill("Updated");
     await text.blur();
     await button(page, "资源").click();

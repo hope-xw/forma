@@ -1,5 +1,5 @@
 import { useLayoutEffect, useRef, useState } from "react";
-import { ChevronRight, Layers, Check } from "lucide-react";
+import { ChevronRight, Layers, Check } from "./icons";
 import { editActions, isEditActionEnabled, type ActionId } from "./actions";
 import type { DesignNode } from "../domain/document";
 import { instanceAncestor, isLocked } from "../domain/tree";

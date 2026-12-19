@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Cable, Download, X } from "lucide-react";
+import { Cable, Download, X } from "./icons";
 import { validateProposal, type Transaction } from "../agent/provider";
 import { extractCreatedRootIds } from "../application/agent-session";
 import type { BridgeTabSummary } from "../application/external-bridge";

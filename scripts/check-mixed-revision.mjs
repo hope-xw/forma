@@ -596,7 +596,7 @@ async function run(browser, editor, work) {
   );
   await button(first, "选择图层 Title").click();
   await first.getByText("文本内容", { exact: true }).last().click();
-  const text = first.locator(".advanced-properties textarea:visible").last();
+  const text = first.getByLabel("文本内容", { exact: true });
   await text.fill("我的订单");
   await text.blur();
   const { summary, before, originalProject } = await writeBack(

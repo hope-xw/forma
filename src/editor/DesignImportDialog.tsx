@@ -8,7 +8,7 @@ import {
   LocateFixed,
   Search,
   X,
-} from "lucide-react";
+} from "./icons";
 import {
   classifyImportIssue,
   importIssueCategoryLabels,

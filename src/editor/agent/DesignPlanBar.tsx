@@ -1,14 +1,15 @@
+import { Circle, ProgressDot, AlertCircle, Check } from "../icons";
 import type { DesignTaskPlan } from "../../agent/harness/types";
 
 import { pageTaskPhase, type PageTask } from "./page-task-copy";
 import { StopDraftButton } from "./PageTaskControls";
 
 const screenIcons = {
-  pending: "○",
-  in_progress: "●",
-  qa_failed: "!",
-  done: "✓",
-  review: "!",
+  pending: Circle,
+  in_progress: ProgressDot,
+  qa_failed: AlertCircle,
+  done: Check,
+  review: AlertCircle,
 };
 const screenStates = {
   pending: "待开始",
@@ -47,6 +48,7 @@ export function DesignPlanBar({
             screen.status === "done" && screen.qaPass === false
               ? "review"
               : screen.status;
+          const StatusIcon = screenIcons[status];
           return (
             <span className="harness-plan-item" key={screen.key}>
               <button
@@ -65,7 +67,9 @@ export function DesignPlanBar({
                   if (id) onFocusNode?.(id);
                 }}
               >
-                <span aria-hidden="true">{screenIcons[status]}</span>{" "}
+                <span aria-hidden="true">
+                  <StatusIcon size={12} />
+                </span>{" "}
                 {screen.title}
                 {task && (
                   <small data-task-lane={task.lane}>

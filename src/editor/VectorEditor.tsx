@@ -9,13 +9,13 @@ import {
 } from "react";
 import {
   Check,
-  CornerUpLeft,
-  GitCommitHorizontal,
-  GitBranch,
+  LinkEndpoints,
+  SmoothAnchor,
+  BranchPath,
   Minus,
   Plus,
   Spline,
-} from "lucide-react";
+} from "./icons";
 import type { EditorController } from "./useEditor";
 import { createNode, type DesignNode } from "../domain/document";
 import { findLayer } from "../domain/scene-index";
@@ -39,6 +39,7 @@ import {
   bendSegment,
   branchVector,
   editablePaths,
+  hasHandle,
   encodeVector,
   mapContours,
   moveNetworkAnchors,
@@ -905,7 +906,7 @@ export function VectorEditor({
             primarySelected &&
             (["incoming", "outgoing"] as const).map(
               (key) =>
-                a[key] && (
+                hasHandle(a, a[key]) && (
                   <g key={key}>
                     <line
                       pointerEvents="none"
@@ -976,7 +977,7 @@ export function VectorEditor({
                 setBranching(!branching);
               }}
             >
-              <GitBranch size={14} />
+              <BranchPath size={14} />
             </button>
             <button
               className="icon-btn icon-btn-sm"
@@ -1006,7 +1007,7 @@ export function VectorEditor({
               disabled={!selected.length}
               onClick={() => changePoint("smooth")}
             >
-              <GitCommitHorizontal size={15} />
+              <SmoothAnchor size={15} />
             </button>
             <button
               className="icon-btn icon-btn-sm"
@@ -1016,7 +1017,7 @@ export function VectorEditor({
               disabled={!selected.length}
               onClick={() => changePoint("close")}
             >
-              <CornerUpLeft size={14} />
+              <LinkEndpoints size={14} />
             </button>
             {selected.length > 1 && (
               <small

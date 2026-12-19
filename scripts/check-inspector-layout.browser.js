@@ -124,7 +124,7 @@ async (page) => {
   const other = button("选择图层 Aura Analytics · 产品工作台 (1440×900)");
   await other.click({ modifiers: ["Meta"] });
   assert.equal(await toggle.getAttribute("aria-pressed"), "mixed");
-  assert.equal(await input("左边距").getAttribute("placeholder"), "Mixed");
+  assert.equal(await input("左边距").getAttribute("placeholder"), "多值");
   await set("左边距", "32");
   assert.equal(await toggle.getAttribute("aria-pressed"), "true");
   assert.equal(await input("左边距").inputValue(), "32");
@@ -153,8 +153,15 @@ async (page) => {
   assert.equal(await live("paddingBottom"), "28px");
   const reloadedInsets = await values();
   await toggle.click();
-  assert.equal(await input("内边距").inputValue(), "24");
+  assert.equal(await input("内边距").inputValue(), "");
+  assert.equal(await live("paddingBottom"), "28px");
+  await toggle.click();
+  assert.deepEqual(await values(), reloadedInsets);
+  await toggle.click();
+  await set("内边距", "16");
+  assert.equal(await live("paddingBottom"), "16px");
   await button("撤销").click();
+  await toggle.click();
   assert.deepEqual(await values(), reloadedInsets);
   // A common override can differ from the spacing variable underneath it.
   const fixture = {
@@ -218,6 +225,8 @@ async (page) => {
   });
   await button("选择图层 Bound board").click();
   await toggle.click();
+  assert.equal(await input("内边距").inputValue(), "24");
+  await button("恢复统一内边距").click();
   assert.equal(await input("内边距").inputValue(), "12");
   assert.ok(await button("解除变量 padding").isEnabled());
   assert.ok(await button("解除变量 gap").isEnabled());

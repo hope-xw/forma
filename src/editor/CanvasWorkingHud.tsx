@@ -1,7 +1,7 @@
 import { useMemo, useSyncExternalStore } from "react";
 import { SectionPreviewStore } from "./agent/section-preview-store";
 import { pageTaskPhase } from "./agent/page-task-copy";
-import { Square } from "lucide-react";
+import { Square } from "./icons";
 import type { CanvasWorkingState } from "../agent/harness/types";
 import type { DesignDocument } from "../domain/document";
 import { layoutBounds } from "../domain/geometry";

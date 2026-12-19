@@ -1,0 +1,308 @@
+[
+  {
+    "theme": "light",
+    "changes": [
+      {
+        "id": "preview",
+        "role": "预览"
+      },
+      {
+        "id": "export",
+        "role": ""
+      },
+      {
+        "id": "assist",
+        "role": "AI 设计助手"
+      },
+      {
+        "id": "variable",
+        "role": "变量与样式"
+      },
+      {
+        "id": "assist",
+        "role": "AI 画布对话"
+      },
+      {
+        "id": "assist",
+        "role": "用 AI 生成或编辑选中图层"
+      },
+      {
+        "id": "open",
+        "role": "切换图层锁定"
+      },
+      {
+        "id": "angle",
+        "role": ""
+      },
+      {
+        "id": "turn",
+        "role": "顺时针旋转 90°"
+      },
+      {
+        "id": "flipx",
+        "role": "水平翻转"
+      },
+      {
+        "id": "flipy",
+        "role": "垂直翻转"
+      },
+      {
+        "id": "free",
+        "role": "自由定位"
+      },
+      {
+        "id": "row",
+        "role": "水平排列"
+      },
+      {
+        "id": "column",
+        "role": "垂直排列"
+      },
+      {
+        "id": "grid",
+        "role": "网格布局"
+      },
+      {
+        "id": "variable",
+        "role": "绑定变量 width"
+      },
+      {
+        "id": "variable",
+        "role": "绑定变量 height"
+      },
+      {
+        "id": "gap",
+        "role": ""
+      },
+      {
+        "id": "variable",
+        "role": "绑定变量 gap"
+      },
+      {
+        "id": "padding",
+        "role": "独立内边距"
+      },
+      {
+        "id": "variable",
+        "role": "绑定变量 minWidth"
+      },
+      {
+        "id": "variable",
+        "role": "绑定变量 maxWidth"
+      },
+      {
+        "id": "variable",
+        "role": "绑定变量 minHeight"
+      },
+      {
+        "id": "variable",
+        "role": "绑定变量 maxHeight"
+      },
+      {
+        "id": "corners",
+        "role": "独立圆角"
+      },
+      {
+        "id": "opacity",
+        "role": ""
+      },
+      {
+        "id": "variable",
+        "role": "绑定变量 opacity"
+      },
+      {
+        "id": "radius",
+        "role": ""
+      },
+      {
+        "id": "variable",
+        "role": "绑定变量 radius"
+      },
+      {
+        "id": "style",
+        "role": "应用或新建颜色样式"
+      },
+      {
+        "id": "assist",
+        "role": "AI 生图到当前图层"
+      },
+      {
+        "id": "variable",
+        "role": "绑定变量 fill"
+      },
+      {
+        "id": "style",
+        "role": "应用或新建描边样式"
+      },
+      {
+        "id": "sides",
+        "role": "独立边描边"
+      },
+      {
+        "id": "variable",
+        "role": "绑定变量 stroke"
+      },
+      {
+        "id": "width",
+        "role": ""
+      },
+      {
+        "id": "variable",
+        "role": "绑定变量 strokeWidth"
+      }
+    ]
+  },
+  {
+    "theme": "dark",
+    "changes": [
+      {
+        "id": "preview",
+        "role": "预览"
+      },
+      {
+        "id": "export",
+        "role": ""
+      },
+      {
+        "id": "assist",
+        "role": "AI 设计助手"
+      },
+      {
+        "id": "variable",
+        "role": "变量与样式"
+      },
+      {
+        "id": "assist",
+        "role": "AI 画布对话"
+      },
+      {
+        "id": "assist",
+        "role": "用 AI 生成或编辑选中图层"
+      },
+      {
+        "id": "open",
+        "role": "切换图层锁定"
+      },
+      {
+        "id": "angle",
+        "role": ""
+      },
+      {
+        "id": "turn",
+        "role": "顺时针旋转 90°"
+      },
+      {
+        "id": "flipx",
+        "role": "水平翻转"
+      },
+      {
+        "id": "flipy",
+        "role": "垂直翻转"
+      },
+      {
+        "id": "free",
+        "role": "自由定位"
+      },
+      {
+        "id": "row",
+        "role": "水平排列"
+      },
+      {
+        "id": "column",
+        "role": "垂直排列"
+      },
+      {
+        "id": "grid",
+        "role": "网格布局"
+      },
+      {
+        "id": "variable",
+        "role": "绑定变量 width"
+      },
+      {
+        "id": "variable",
+        "role": "绑定变量 height"
+      },
+      {
+        "id": "gap",
+        "role": ""
+      },
+      {
+        "id": "variable",
+        "role": "绑定变量 gap"
+      },
+      {
+        "id": "padding",
+        "role": "独立内边距"
+      },
+      {
+        "id": "variable",
+        "role": "绑定变量 minWidth"
+      },
+      {
+        "id": "variable",
+        "role": "绑定变量 maxWidth"
+      },
+      {
+        "id": "variable",
+        "role": "绑定变量 minHeight"
+      },
+      {
+        "id": "variable",
+        "role": "绑定变量 maxHeight"
+      },
+      {
+        "id": "corners",
+        "role": "独立圆角"
+      },
+      {
+        "id": "opacity",
+        "role": ""
+      },
+      {
+        "id": "variable",
+        "role": "绑定变量 opacity"
+      },
+      {
+        "id": "radius",
+        "role": ""
+      },
+      {
+        "id": "variable",
+        "role": "绑定变量 radius"
+      },
+      {
+        "id": "style",
+        "role": "应用或新建颜色样式"
+      },
+      {
+        "id": "assist",
+        "role": "AI 生图到当前图层"
+      },
+      {
+        "id": "variable",
+        "role": "绑定变量 fill"
+      },
+      {
+        "id": "style",
+        "role": "应用或新建描边样式"
+      },
+      {
+        "id": "sides",
+        "role": "独立边描边"
+      },
+      {
+        "id": "variable",
+        "role": "绑定变量 stroke"
+      },
+      {
+        "id": "width",
+        "role": ""
+      },
+      {
+        "id": "variable",
+        "role": "绑定变量 strokeWidth"
+      }
+    ]
+  }
+]

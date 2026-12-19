@@ -1,0 +1,55 @@
+{
+  "engine": "159.0.8154.110",
+  "observations": [
+    {
+      "icons": [
+        "FolderSearch"
+      ],
+      "result": "临时仓库扫描出 Badge，安装前显示源码映射与统计。",
+      "shot": "01-preview.png"
+    },
+    {
+      "icons": [
+        "PackageCheck"
+      ],
+      "result": "临时徽章库出现在当前文件，副本含 Badge 的 Props 与包路径。",
+      "shot": "02-installed.png"
+    },
+    {
+      "icons": [
+        "MessageSquarePlus"
+      ],
+      "result": "保存无障碍标注后在当前画板可见。",
+      "shot": "03-note.png"
+    },
+    {
+      "icons": [
+        "Send"
+      ],
+      "result": "临时本地文档内新增一条回复，输入框清空。",
+      "shot": "04-reply.png"
+    },
+    {
+      "icons": [
+        "ExternalLink"
+      ],
+      "result": "获取密钥打开新页，浏览器已拦截外部导航。",
+      "shot": "05-docs.png"
+    },
+    {
+      "icons": [
+        "FlaskConical"
+      ],
+      "result": "拦截测试连接请求并模拟失败，界面显示错误。",
+      "shot": "06-blocked.png"
+    }
+  ],
+  "blocked": [
+    "platform.openai.com/api-keys"
+  ],
+  "testRequests": [
+    "POST /api/agent/image-providers/qa-local/test"
+  ],
+  "verifiedUndo": true,
+  "errors": []
+}

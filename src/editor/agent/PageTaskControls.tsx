@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Check, Ellipsis, RotateCcw, Square } from "lucide-react";
+import { Check, Ellipsis, RotateCcw, Square } from "../icons";
 import type { PageTask } from "./page-task-copy";
 
 export async function cancelDraftRequest(

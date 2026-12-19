@@ -1,0 +1,20 @@
+{
+  "name": "library",
+  "browser": "159.0.8154.110",
+  "observations": [
+    {
+      "key": "FileInput",
+      "kind": "展示",
+      "action": "检查导入 JSON 卡片及卡内选择按钮",
+      "observed": "图示未绑定动作，按钮唤起文件选择并取消"
+    },
+    {
+      "key": "Archive",
+      "kind": "展示",
+      "action": "检查打包卡片及卡内保存按钮",
+      "observed": "打包当前临时主组件并在隔离存储中保存"
+    }
+  ],
+  "blocked": 0,
+  "errors": []
+}

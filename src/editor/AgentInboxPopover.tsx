@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { Inbox, LoaderCircle, Settings2, X } from "lucide-react";
+import { Inbox, LoaderCircle, Settings2, X } from "./icons";
 import {
   formatSkillLabel,
   formatTaskStateLabel,

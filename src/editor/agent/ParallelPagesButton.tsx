@@ -1,4 +1,4 @@
-import { Network } from "lucide-react";
+import { Network } from "../icons";
 import type { ManagedCliId } from "../../agent/harness/types";
 
 export interface CanvasEngineOptions {

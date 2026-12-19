@@ -1,0 +1,49 @@
+[
+  {
+    "name": "home",
+    "fixture": false,
+    "opened": "外部工具集成",
+    "passed": true
+  },
+  {
+    "name": "composer",
+    "fixture": false,
+    "Network": "切换后恢复",
+    "Globe": "无法连接搜索服务，请检查网络或模型设置。 模型设置",
+    "removed": "移除引用 01 / 工作空间",
+    "passed": true
+  },
+  {
+    "name": "styles",
+    "fixture": false,
+    "Paintbrush": "颜色样式 1",
+    "EffectStyle": "效果样式 1",
+    "passed": true
+  },
+  {
+    "name": "ratio",
+    "fixture": false,
+    "ratio": "锁定后解除",
+    "passed": true
+  },
+  {
+    "name": "assets",
+    "fixture": false,
+    "shape": 1,
+    "control": "供 Agent 使用",
+    "after": "图层\n资源\n助手\n导入\n操作\n变量\n组件\n页面\n规范\n1\n全部\n输入与操作\n反馈\n系统框架\n导航\n内容\n浮层\n媒体与复杂",
+    "passed": true
+  },
+  {
+    "name": "progress",
+    "fixture": true,
+    "states": [
+      "页面 0 · 待开始",
+      "页面 1 · 绘制中",
+      "页面 2 · 返工中",
+      "页面 3 · 已完成",
+      "页面 4 · 待复核"
+    ],
+    "passed": true
+  }
+]

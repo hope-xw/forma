@@ -3,13 +3,7 @@ import { AssistantReply } from "./AssistantReply";
 import { MAX_CATCHUP_MS, RevealCursor } from "./live-text";
 import { DeliveryFilesCard } from "./DeliveryFilesCard";
 import { incompleteTurnSummary } from "./incomplete-turn";
-import {
-  AlertTriangle,
-  BookOpen,
-  Check,
-  History,
-  Sparkles,
-} from "lucide-react";
+import { AlertTriangle, BookOpen, Check, History, Sparkles } from "../icons";
 import type { DesignDocument } from "../../domain/document";
 import type { AgentChatResult, ScopeProposal } from "../agent-client";
 import { MentionKindIcon, type PendingAgentProposal } from "../CanvasAgentBar";

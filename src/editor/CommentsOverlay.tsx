@@ -8,7 +8,7 @@ import {
   Send,
   Trash2,
   X,
-} from "lucide-react";
+} from "./icons";
 import type { CommentReply, DesignComment } from "../domain/document";
 import type { Viewport } from "../domain/geometry";
 import { useModalDialog } from "./useModalDialog";

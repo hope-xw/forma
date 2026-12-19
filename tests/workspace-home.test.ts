@@ -165,7 +165,7 @@ test("the full-screen Home presents both named actions, all four starting points
     buttons.some(
       (el) =>
         el.getAttribute("class") === "primary wh-primary-cta" &&
-        el.textContent === "+ 新建设计",
+        el.textContent === "新建设计",
     ),
   );
   assert.ok(buttons.some((el) => el.textContent === "导入设计文件"));
@@ -231,7 +231,7 @@ test("the editor quick switcher keeps its file controls accessible and visibly l
   const dom = new DOMParser().parseFromString(markup, "text/html");
   const buttons = Array.from(dom.getElementsByTagName("button"));
   for (const [label, visible] of [
-    ["新建空白文件", "+ 新建设计"],
+    ["新建空白文件", "新建设计"],
     ["导入为独立文件", "导入"],
   ]) {
     assert.equal(

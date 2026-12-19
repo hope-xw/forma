@@ -31,7 +31,7 @@ export default (test) => {
       if ([0, 2].includes(i)) check(g.angle, 42 + i);
       check(await button("删除色标 1").isDisabled(), true);
     }
-    const add = button("+ 色标");
+    const add = button("添加色标");
     for (let i = 2; i < 64; i++) await add.click();
     check(await label("色标 64 位置").count(), 1);
     check(await add.isDisabled(), true);
@@ -123,7 +123,13 @@ export default (test) => {
           ratio >= 4.5 ? "AA ✓" : "AA ✕",
           ratio >= 7 ? "AAA ✓" : "AAA ✕",
         ];
-      const actual = await bar.innerText();
+      const actual = await bar.evaluate((el) => {
+        const copy = el.cloneNode(true);
+        for (const status of copy.querySelectorAll('[role="img"]'))
+          status.textContent =
+            status.getAttribute("aria-label") === "通过" ? "✓" : "✕";
+        return copy.textContent;
+      });
       note("contrast", { rgb, opacity, bg, expected, actual });
       trials.push(expected.every((text) => actual.includes(text)));
     }

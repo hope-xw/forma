@@ -104,9 +104,16 @@ export function flowInsets(node?: DesignNode) {
 export const wraps = (node?: DesignNode) =>
   node?.type === "frame" && node.style.layout === "row" && !!node.style.wrap;
 export { gridBreakpoint } from "./layout-breakpoints";
-function gridSettings(n: DesignNode) {
+/** A wrapped row and a grid cannot render the overlap of a negative CSS gap. */
+export function supportsOverlap(s: DesignNode["style"]) {
+  return (s.layout === "row" || s.layout === "column") && !s.wrap;
+}
+export function flowGap(s: DesignNode["style"]) {
+  return s.layout === "free" || supportsOverlap(s) ? s.gap : Math.max(0, s.gap);
+}
+export function gridSettings(n: DesignNode, width = n.style.width) {
   const s = n.style;
-  const rule = layoutRuleAt(s, s.width);
+  const rule = layoutRuleAt(s, width);
   const tracks =
     rule?.columns === undefined && !s.minColumnWidth && s.gridTracks
       ? parseTracks(s.gridTracks)
@@ -114,7 +121,7 @@ function gridSettings(n: DesignNode) {
   return {
     tracks,
     count: rule?.columns ?? tracks?.length ?? s.columns ?? 2,
-    gap: rule?.gap ?? s.gap,
+    gap: rule?.gap ?? flowGap(s),
   };
 }
 /** Auto-fit grids keep one item per track as the viewport changes. */
@@ -365,6 +372,7 @@ export function sizeScene(doc: DesignDocument): DesignDocument {
     !doc.nodes.some(
       (n) =>
         n.style.layoutReverse ||
+        flowGap(n.style) !== n.style.gap ||
         n.style.justifyContent === "space-between" ||
         n.style.absolutePosition ||
         n.style.layoutBreakpoints?.length ||
@@ -390,6 +398,7 @@ export function sizeScene(doc: DesignDocument): DesignDocument {
     const source = originals.get(n.id)!.style;
     if (source.layoutBreakpoints?.length)
       Object.assign(n.style, responsiveSpacing(source, n.style.width));
+    n.style.gap = flowGap(n.style);
   }
   function measure(n: DesignNode, axis: Axis, parent?: DesignNode) {
     resolveSpacing(n);

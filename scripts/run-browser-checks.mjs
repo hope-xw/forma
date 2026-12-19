@@ -1,3 +1,4 @@
+import { observeUiIcons } from "./observe-ui-icons.mjs";
 import { launchQaBrowser } from "./qa-browser.mjs";
 import { readFile, mkdir, readdir, stat, writeFile } from "node:fs/promises";
 import path from "node:path";
@@ -136,6 +137,7 @@ try {
       viewport: { width: 1460, height: 960 },
       hasTouch: name === "prototype-input",
     });
+    const saveIcons = await observeUiIcons(context, name);
     try {
       const page = await context.newPage();
       page.setDefaultTimeout(8000);
@@ -173,6 +175,7 @@ try {
       );
     } finally {
       await context.close();
+      saveIcons();
     }
   }
   if (before) {

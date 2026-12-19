@@ -17,7 +17,7 @@ import { fontFaceWeight } from "../domain/fonts";
 import { currentTextLayout, currentTextShape } from "../domain/text-shape";
 import { imagePaint } from "../domain/images";
 import { displayNode, displayColor } from "../domain/color-profile";
-import { layerComponent } from "../domain/component-slots";
+import { layerComponent, variantFor } from "../domain/component-slots";
 import {
   componentProjectFiles,
   pageComponentImports,
@@ -251,6 +251,35 @@ function hasLocalModeOverride(
   return nodeMode !== docMode;
 }
 
+// Keep the original template artwork until its interactive state is overridden.
+// These flags are runtime-only: no design layer or library asset is rewritten.
+function runtimeControl(
+  doc: DesignDocument,
+  node: DesignNode,
+): RuntimeNode["control"] {
+  const c = node.control;
+  if (!c || !node.instance) return c;
+  const source = variantFor(doc, node.instance)?.nodes.find(
+    (n) => !n.parentId,
+  )?.control;
+  if (!source || source.kind !== c.kind) return c;
+  const optionsChanged =
+    c.kind === "segmented" &&
+    JSON.stringify(c.options) !== JSON.stringify(source.options);
+  if (
+    !optionsChanged &&
+    c.value === source.value &&
+    c.min === source.min &&
+    c.max === source.max
+  )
+    return c;
+  return {
+    ...c,
+    initialOverride: true,
+    ...(optionsChanged ? { optionsOverride: true } : {}),
+  };
+}
+
 export function runtimeNodes(
   doc: DesignDocument,
   rootIds?: string[],
@@ -394,7 +423,7 @@ export function runtimeNodes(
             },
           }
         : {}),
-      control: node.control,
+      control: runtimeControl(doc, node),
       viewportRanges: node.style.viewportRanges,
       gridBreakpoint: gridBreakpoint(node),
       ...(node.variableBindings?.visible || node.variableBindings?.text

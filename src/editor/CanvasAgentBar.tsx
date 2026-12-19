@@ -9,16 +9,16 @@ import {
   Component,
   History,
   ImagePlus,
-  Loader2,
+  LoaderCircle,
   MessageSquare,
-  Palette,
+  StyleSwatch,
   Search,
   Sparkles,
-  Square,
+  Stop,
   Variable,
   X,
   Zap,
-} from "lucide-react";
+} from "./icons";
 import {
   ParallelPagesButton,
   type CanvasEngineOptions,
@@ -172,15 +172,13 @@ export function MentionKindIcon({ kind }: { kind: AgentMention["kind"] }) {
         <Component size={12} style={{ color: "var(--figma-purple-soft)" }} />
       );
     case "variable":
-      return <Variable size={12} style={{ color: "var(--figma-blue)" }} />;
+      return <Variable size={12} />;
     case "style":
-      return <Palette size={12} style={{ color: "var(--figma-green)" }} />;
+      return <StyleSwatch size={12} />;
     case "node":
-      return <Box size={12} style={{ color: "var(--text-secondary)" }} />;
+      return <Box size={12} />;
     case "episode":
-      return (
-        <History size={12} style={{ color: "var(--figma-orange, #f59e0b)" }} />
-      );
+      return <History size={12} />;
   }
 }
 
@@ -638,7 +636,11 @@ export function CanvasAgentBar({
         >
           <span className="canvas-agent-hud-summary" role="status">
             {busy ? (
-              <Loader2 size={14} className="agent-spin" aria-hidden="true" />
+              <LoaderCircle
+                size={14}
+                className="agent-spin"
+                aria-hidden="true"
+              />
             ) : (
               <Sparkles
                 size={14}
@@ -943,7 +945,7 @@ export function CanvasAgentBar({
                 data-tip-side="top"
                 onClick={onCancel}
               >
-                <Square size={10} fill="currentColor" />
+                <Stop size={10} fill="currentColor" />
                 停止
               </button>
             ) : isConfigured ? (
@@ -1037,7 +1039,7 @@ export function CanvasAgentBar({
 
           {busy && (
             <div className="canvas-agent-progress" role="status">
-              <Loader2 size={13} className="agent-spin" />
+              <LoaderCircle size={13} className="agent-spin" />
               {progressSource ? (
                 <LiveText source={progressSource} limit={80} />
               ) : (

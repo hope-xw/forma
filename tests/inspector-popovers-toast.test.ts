@@ -161,8 +161,8 @@ test("mixed style IDs and partially bound selections both expose the Mixed pill 
     const body = renderToStaticMarkup(
       h(StyleBinding, { ...props, placement: "body" }),
     );
-    assert.match(body, /selected="">Mixed</);
-    assert.match(body, /aria-label="解除paint样式"/);
+    assert.match(body, /selected="">多值</);
+    assert.match(body, /aria-label="解除颜色样式"/);
     assert.equal(
       renderToStaticMarkup(h(StyleBinding, { ...props, placement: "header" })),
       "",
@@ -768,7 +768,7 @@ test("variable and create-style pickers remeasure anchored dialogs and close whe
   dialog = m.find("aria-label", "选择颜色样式");
   const initial = dialog.style.top;
   await act(() =>
-    m.fire(m.body, "click", m.find("aria-label", "创建paint样式")),
+    m.fire(m.body, "click", m.find("aria-label", "创建颜色样式")),
   );
   assert.ok(m.find("aria-label", "新样式名称"));
   m.boxes.set(dialog, rect(0, 0, 264, 390));

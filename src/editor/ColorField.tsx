@@ -11,7 +11,7 @@ import {
   useState,
 } from "react";
 import { createPortal } from "react-dom";
-import { Pipette, X } from "lucide-react";
+import { Check, Pipette, X } from "./icons";
 import {
   hexToHsv,
   hsvToHex,
@@ -82,6 +82,10 @@ export function ColorField({
       : fallbackBg;
   const displayHex = mixedColor ? "" : color.slice(1).toUpperCase();
   const [inline, setInline] = useState(displayHex);
+  const [badHex, setBadHex] = useState(false);
+  const hexHint = allowAlpha
+    ? "输入十六进制色值，如 2277CC 或 2277CC80，按 Esc 恢复"
+    : "输入十六进制色值，如 2277CC，按 Esc 恢复";
   const [alphaDraft, setAlphaDraft] = useState(
     mixedAlpha ? "" : String(Math.round(alpha * 100)),
   );
@@ -180,6 +184,7 @@ export function ColorField({
   latest.current = { color: draft, alpha: opacity };
   useLayoutEffect(() => {
     setInline(displayHex);
+    setBadHex(false);
     setDraft(color);
     setOpacity(alpha);
     setAlphaDraft(mixedAlpha ? "" : String(Math.round(alpha * 100)));
@@ -373,6 +378,9 @@ export function ColorField({
       /* User cancelled the native picker. */
     }
   };
+  const pickerLabel = label.endsWith("色")
+    ? `编辑${label}`
+    : `编辑${label}颜色`;
   return (
     <div className="paint-field">
       <button
@@ -380,9 +388,9 @@ export function ColorField({
         aria-expanded={open}
         aria-haspopup="dialog"
         className={`paint-swatch checker ${mixedColor ? "mixed-color" : ""}`}
-        data-tip={`编辑${label}颜色`}
+        data-tip={pickerLabel}
         disabled={disabled}
-        aria-label={`编辑${label}颜色`}
+        aria-label={pickerLabel}
         title={label}
         onClick={() => {
           if (open) closePicker();
@@ -398,11 +406,18 @@ export function ColorField({
       <input
         aria-label={`${label} HEX`}
         disabled={disabled}
-        placeholder={mixedColor ? "Mixed" : undefined}
+        placeholder={mixedColor ? "多值" : undefined}
         value={inline}
-        onChange={(e) => setInline(e.target.value)}
+        aria-invalid={badHex || undefined}
+        aria-description={badHex ? hexHint : undefined}
+        data-tip={badHex ? hexHint : undefined}
+        onChange={(e) => {
+          setInline(e.target.value);
+          setBadHex(false);
+        }}
         onBlur={(e) => {
           if (!currentField()) return;
+          setBadHex(false);
           const value = e.currentTarget.value;
           if (value === displayHex || commitHexAlpha(value)) return;
           const hex = parseColorInput(value, "HEX");
@@ -412,8 +427,25 @@ export function ColorField({
           } else setInline(displayHex);
         }}
         onKeyDown={(e) => {
-          if (e.key === "Enter") e.currentTarget.blur();
+          if (e.nativeEvent.isComposing || e.nativeEvent.keyCode === 229)
+            return;
+          if (e.key === "Enter") {
+            e.preventDefault();
+            e.stopPropagation();
+            const value = e.currentTarget.value.trim();
+            if (
+              value !== displayHex &&
+              !parseColorInput(value, "HEX") &&
+              !(allowAlpha && /^#?[a-f\d]{8}$/i.test(value))
+            ) {
+              setBadHex(true);
+              return;
+            }
+            e.currentTarget.blur();
+          }
           if (e.key === "Escape") {
+            e.stopPropagation();
+            setBadHex(false);
             e.currentTarget.value = displayHex;
             setInline(displayHex);
             e.currentTarget.blur();
@@ -638,7 +670,7 @@ export function ColorField({
                   ))}
                 </select>
                 <input
-                  placeholder={mixedColor ? "Mixed" : undefined}
+                  placeholder={mixedColor ? "多值" : undefined}
                   aria-label="颜色值"
                   aria-invalid={invalid}
                   value={input}
@@ -654,7 +686,7 @@ export function ColorField({
                   aria-label="颜色不透明度百分比"
                   min="0"
                   max="100"
-                  placeholder={mixedAlpha ? "Mixed" : undefined}
+                  placeholder={mixedAlpha ? "多值" : undefined}
                   value={alphaDraft}
                   onChange={inPicker((e) =>
                     setAlphaDraft(e.currentTarget.value),
@@ -774,7 +806,10 @@ export function ColorField({
                               : "var(--figma-danger, #f24822)",
                           }}
                         >
-                          AA {aa ? "✓" : "✕"}
+                          AA{" "}
+                          <span role="img" aria-label={aa ? "通过" : "未通过"}>
+                            {aa ? <Check size={12} /> : <X size={12} />}
+                          </span>
                         </span>
                         <span
                           style={{
@@ -790,7 +825,10 @@ export function ColorField({
                               : "var(--text-muted, #888)",
                           }}
                         >
-                          AAA {aaa ? "✓" : "✕"}
+                          AAA{" "}
+                          <span role="img" aria-label={aaa ? "通过" : "未通过"}>
+                            {aaa ? <Check size={12} /> : <X size={12} />}
+                          </span>
                         </span>
                       </div>
                     </>

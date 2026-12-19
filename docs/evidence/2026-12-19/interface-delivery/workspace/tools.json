@@ -1,0 +1,101 @@
+{
+  "group": "tools",
+  "cases": [
+    {
+      "action": "移动与缩放工具 / 比例缩放",
+      "observed": "比例缩放 K，非法倍率提示 倍率须在 0.01–100 倍之间。2 倍后撤销",
+      "status": "通过"
+    },
+    {
+      "action": "移动与缩放工具 / 抓手",
+      "observed": "平移 H / 空格，画板移动 88 px",
+      "status": "通过"
+    },
+    {
+      "action": "移动与缩放工具 / 选择",
+      "observed": "选择 V",
+      "status": "通过"
+    },
+    {
+      "action": "画板与分区工具 / 画板",
+      "observed": "绘制画板 F，画布图层数 5 → 6，撤销后 5",
+      "status": "通过"
+    },
+    {
+      "action": "画板与分区工具 / 分区",
+      "observed": "绘制分区 ⇧S，画布图层数 5 → 6，撤销后 5",
+      "status": "通过"
+    },
+    {
+      "action": "画板与分区工具 / 切片",
+      "observed": "绘制切片 S，画布图层数 5 → 6，撤销后 5",
+      "status": "通过"
+    },
+    {
+      "action": "形状工具 / 矩形",
+      "observed": "绘制矩形 R，画布图层数 5 → 6，撤销后 5",
+      "status": "通过"
+    },
+    {
+      "action": "形状工具 / 椭圆",
+      "observed": "绘制椭圆 O，画布图层数 5 → 6，撤销后 5",
+      "status": "通过"
+    },
+    {
+      "action": "形状工具 / 直线",
+      "observed": "绘制直线 L，画布图层数 5 → 6，撤销后 5",
+      "status": "通过"
+    },
+    {
+      "action": "形状工具 / 多边形",
+      "observed": "绘制多边形，画布图层数 5 → 6，撤销后 5",
+      "status": "通过"
+    },
+    {
+      "action": "形状工具 / 星形",
+      "observed": "绘制星形，画布图层数 5 → 6，撤销后 5",
+      "status": "通过"
+    },
+    {
+      "action": "矢量绘图工具 / 钢笔",
+      "observed": "钢笔 P，画布图层数 5 → 6，撤销后 5",
+      "status": "通过"
+    },
+    {
+      "action": "矢量绘图工具 / 铅笔",
+      "observed": "铅笔 ⇧P，画布图层数 5 → 6，撤销后 5",
+      "status": "通过"
+    },
+    {
+      "action": "文本工具 / 文本",
+      "observed": "绘制文本 T，画布图层数 5 → 6，撤销后 5",
+      "status": "通过"
+    },
+    {
+      "action": "置入图像或 SVG",
+      "observed": "已唤起文件选择，未导入",
+      "status": "通过"
+    },
+    {
+      "action": "评论工具 C",
+      "observed": "tool-btn selected-tool true",
+      "status": "通过"
+    },
+    {
+      "action": "Touch Edit 图钉局改",
+      "observed": "tool-btn selected-tool true",
+      "status": "通过"
+    },
+    {
+      "action": "AI 画布对话",
+      "observed": "tool-btn  / 画布 AI 指令",
+      "status": "通过"
+    },
+    {
+      "action": "切换开发模式",
+      "observed": "tool-btn selected-tool true",
+      "status": "通过"
+    }
+  ],
+  "errors": []
+}

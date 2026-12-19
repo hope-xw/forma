@@ -1,0 +1,305 @@
+[
+  {
+    "name": "可访问名称 拒绝 aaaaaaaa",
+    "observed": "true"
+  },
+  {
+    "name": "保留草稿",
+    "observed": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+  },
+  {
+    "name": "可访问名称",
+    "observed": "提交变更"
+  },
+  {
+    "name": "禁用控件",
+    "observed": true
+  },
+  {
+    "name": "撤销禁用",
+    "observed": false
+  },
+  {
+    "name": "重做禁用",
+    "observed": true
+  },
+  {
+    "name": "初始开启",
+    "observed": false
+  },
+  {
+    "name": "多选混合状态",
+    "observed": true
+  },
+  {
+    "name": "多选撤销",
+    "observed": true
+  },
+  {
+    "name": "初始选中",
+    "observed": false
+  },
+  {
+    "name": "初始文本",
+    "observed": "城市漫步"
+  },
+  {
+    "name": "Esc 放弃",
+    "observed": "城市漫步"
+  },
+  {
+    "name": "步长 拒绝 0",
+    "observed": "true"
+  },
+  {
+    "name": "保留草稿",
+    "observed": "0"
+  },
+  {
+    "name": "初始值",
+    "observed": "40"
+  },
+  {
+    "name": "步长",
+    "observed": "5"
+  },
+  {
+    "name": "最大值",
+    "observed": "80"
+  },
+  {
+    "name": "初始值",
+    "observed": "3"
+  },
+  {
+    "name": "最小值",
+    "observed": "1"
+  },
+  {
+    "name": "最大值",
+    "observed": "9"
+  },
+  {
+    "name": "步长",
+    "observed": "2"
+  },
+  {
+    "name": "选项 2 拒绝 概览",
+    "observed": "true"
+  },
+  {
+    "name": "保留草稿",
+    "observed": "概览"
+  },
+  {
+    "name": "选项 2",
+    "observed": "统计"
+  },
+  {
+    "name": "选项上移跟随默认",
+    "observed": "0"
+  },
+  {
+    "name": "选项 4",
+    "observed": "收藏"
+  },
+  {
+    "name": "移除保留默认",
+    "observed": "1"
+  },
+  {
+    "name": "撤销移除",
+    "observed": "收藏"
+  },
+  {
+    "name": "当前值",
+    "observed": "45"
+  },
+  {
+    "name": "最大值",
+    "observed": "60"
+  },
+  {
+    "name": "锁定不可改",
+    "observed": [
+      true,
+      true
+    ]
+  },
+  {
+    "name": "preview 禁用按钮",
+    "observed": true
+  },
+  {
+    "name": "preview switch",
+    "observed": "false"
+  },
+  {
+    "name": "preview checkbox",
+    "observed": "false"
+  },
+  {
+    "name": "preview 初始文本",
+    "observed": "城市漫步"
+  },
+  {
+    "name": "preview 滑块",
+    "observed": [
+      "40",
+      "80",
+      "5"
+    ]
+  },
+  {
+    "name": "preview 步进初始值",
+    "observed": "3"
+  },
+  {
+    "name": "preview 选项",
+    "observed": [
+      [
+        "概览",
+        "false"
+      ],
+      [
+        "统计",
+        "true"
+      ],
+      [
+        "文件",
+        "false"
+      ],
+      [
+        "收藏",
+        "false"
+      ]
+    ]
+  },
+  {
+    "name": "preview 进度",
+    "observed": [
+      "45",
+      "60"
+    ]
+  },
+  {
+    "name": "preview 单击步进",
+    "observed": "5"
+  },
+  {
+    "name": "preview 滑块键盘步进",
+    "observed": "45"
+  },
+  {
+    "name": "preview 新增分段可点击",
+    "observed": "true"
+  },
+  {
+    "name": "重开 可访问名称",
+    "observed": "提交变更"
+  },
+  {
+    "name": "重开 初始开启",
+    "observed": false
+  },
+  {
+    "name": "重开 初始选中",
+    "observed": false
+  },
+  {
+    "name": "重开 初始文本",
+    "observed": "城市漫步"
+  },
+  {
+    "name": "重开 最大值",
+    "observed": "80"
+  },
+  {
+    "name": "重开 步长",
+    "observed": "2"
+  },
+  {
+    "name": "重开 当前值",
+    "observed": "45"
+  },
+  {
+    "name": "重开 默认选项",
+    "observed": "1"
+  },
+  {
+    "name": "重开 选项 4",
+    "observed": "收藏"
+  },
+  {
+    "name": "导出未改写图层样式及文本",
+    "observed": 26
+  },
+  {
+    "name": "export 禁用按钮",
+    "observed": true
+  },
+  {
+    "name": "export switch",
+    "observed": "false"
+  },
+  {
+    "name": "export checkbox",
+    "observed": "false"
+  },
+  {
+    "name": "export 初始文本",
+    "observed": "城市漫步"
+  },
+  {
+    "name": "export 滑块",
+    "observed": [
+      "40",
+      "80",
+      "5"
+    ]
+  },
+  {
+    "name": "export 步进初始值",
+    "observed": "3"
+  },
+  {
+    "name": "export 选项",
+    "observed": [
+      [
+        "概览",
+        "false"
+      ],
+      [
+        "统计",
+        "true"
+      ],
+      [
+        "文件",
+        "false"
+      ],
+      [
+        "收藏",
+        "false"
+      ]
+    ]
+  },
+  {
+    "name": "export 进度",
+    "observed": [
+      "45",
+      "60"
+    ]
+  },
+  {
+    "name": "export 单击步进",
+    "observed": "5"
+  },
+  {
+    "name": "export 滑块键盘步进",
+    "observed": "45"
+  },
+  {
+    "name": "export 新增分段可点击",
+    "observed": "true"
+  }
+]

@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Check, Copy } from "lucide-react";
+import { Check, Copy } from "./icons";
 import type { ComponentLibrary } from "../domain/library-schema";
 const PUBLISH_ADDR_KEY = "forma.library-publish-url";
 export function PublishLibrary({ library }: { library: ComponentLibrary }) {

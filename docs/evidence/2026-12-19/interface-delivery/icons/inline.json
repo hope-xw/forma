@@ -1,0 +1,47 @@
+{
+  "lineCap-butt": {
+    "name": "lineCap-butt",
+    "svg": "<svg data-ui-icon=\"lineCap-butt\" width=\"16\" height=\"16\" viewBox=\"0 0 18 18\" aria-hidden=\"true\"><path d=\"M3 9H12\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3.6\" stroke-linecap=\"butt\"></path><path d=\"M12 2v14\" stroke=\"currentColor\" stroke-width=\"1\" opacity=\".45\"></path></svg>",
+    "zh": "平端"
+  },
+  "lineCap-round": {
+    "name": "lineCap-round",
+    "svg": "<svg data-ui-icon=\"lineCap-round\" width=\"16\" height=\"16\" viewBox=\"0 0 18 18\" aria-hidden=\"true\"><path d=\"M3 9H12\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3.6\" stroke-linecap=\"round\"></path><path d=\"M12 2v14\" stroke=\"currentColor\" stroke-width=\"1\" opacity=\".45\"></path></svg>",
+    "zh": "圆端"
+  },
+  "lineCap-square": {
+    "name": "lineCap-square",
+    "svg": "<svg data-ui-icon=\"lineCap-square\" width=\"16\" height=\"16\" viewBox=\"0 0 18 18\" aria-hidden=\"true\"><path d=\"M3 9H12\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3.6\" stroke-linecap=\"square\"></path><path d=\"M12 2v14\" stroke=\"currentColor\" stroke-width=\"1\" opacity=\".45\"></path></svg>",
+    "zh": "方端"
+  },
+  "lineJoin-miter": {
+    "name": "lineJoin-miter",
+    "svg": "<svg data-ui-icon=\"lineJoin-miter\" width=\"16\" height=\"16\" viewBox=\"0 0 18 18\" aria-hidden=\"true\"><path d=\"M3 14l6-10 6 10\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3.6\" stroke-linejoin=\"miter\"></path></svg>",
+    "zh": "尖角连接"
+  },
+  "lineJoin-round": {
+    "name": "lineJoin-round",
+    "svg": "<svg data-ui-icon=\"lineJoin-round\" width=\"16\" height=\"16\" viewBox=\"0 0 18 18\" aria-hidden=\"true\"><path d=\"M3 14l6-10 6 10\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3.6\" stroke-linejoin=\"round\"></path></svg>",
+    "zh": "圆角连接"
+  },
+  "lineJoin-bevel": {
+    "name": "lineJoin-bevel",
+    "svg": "<svg data-ui-icon=\"lineJoin-bevel\" width=\"16\" height=\"16\" viewBox=\"0 0 18 18\" aria-hidden=\"true\"><path d=\"M3 14l6-10 6 10\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3.6\" stroke-linejoin=\"bevel\"></path></svg>",
+    "zh": "斜角连接"
+  },
+  "strokeAlign-inside": {
+    "name": "strokeAlign-inside",
+    "svg": "<svg data-ui-icon=\"strokeAlign-inside\" width=\"16\" height=\"16\" viewBox=\"0 0 18 18\" aria-hidden=\"true\"><rect x=\"4.5\" y=\"4.5\" width=\"9\" height=\"9\" fill=\"none\" stroke=\"currentColor\" opacity=\"0.5\" stroke-width=\"1\"></rect><rect x=\"6\" y=\"6\" width=\"6\" height=\"6\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"></rect></svg>",
+    "zh": "内描边"
+  },
+  "strokeAlign-center": {
+    "name": "strokeAlign-center",
+    "svg": "<svg data-ui-icon=\"strokeAlign-center\" width=\"16\" height=\"16\" viewBox=\"0 0 18 18\" aria-hidden=\"true\"><rect x=\"4.5\" y=\"4.5\" width=\"9\" height=\"9\" fill=\"none\" stroke=\"currentColor\" opacity=\"0.5\" stroke-width=\"1\"></rect><rect x=\"4.5\" y=\"4.5\" width=\"9\" height=\"9\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"></rect></svg>",
+    "zh": "居中描边"
+  },
+  "strokeAlign-outside": {
+    "name": "strokeAlign-outside",
+    "svg": "<svg data-ui-icon=\"strokeAlign-outside\" width=\"16\" height=\"16\" viewBox=\"0 0 18 18\" aria-hidden=\"true\"><rect x=\"4.5\" y=\"4.5\" width=\"9\" height=\"9\" fill=\"none\" stroke=\"currentColor\" opacity=\"0.5\" stroke-width=\"1\"></rect><rect x=\"3\" y=\"3\" width=\"12\" height=\"12\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"></rect></svg>",
+    "zh": "外描边"
+  }
+}

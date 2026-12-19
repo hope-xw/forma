@@ -8,7 +8,7 @@
 
 | 文档 | 状态 | 最近更新 | 覆盖范围 | 核心实现路径 |
 | --- | --- | --- | --- | --- |
-| [设计与原型属性栏](INSPECTOR-CONTROLS.md) | 已实施并验收 | 2026-12-19 | 层级、尺寸、数字、分支、选区切换与窄栏 | Inspector、PrototypeInspector、inspector-controls.css |
+| [设计与原型属性栏](INSPECTOR-CONTROLS.md) | 已实施并验收 | 2026-12-19 | 防误改、八类控件、原型草稿、层级与窄栏 | Inspector、PrototypeInspector、inspector-controls.css |
 | [UI 验收复审对照](../evidence/2026-12-15/product-review/ledger/index.html) | 草案（校正建议） | 2026-12-15 | 保留原 604 条的当日结论，5 项调整、新增 08.06-R04 单列。[证据](../evidence/2026-12-15/product-review/README.md) · [优化排期](../initiatives/2026-12-15-forma-product/TASKS.md) | `src/editor/`、`src/application/`、`scripts/check-forma-review-index.py` |
 | [UI 模块、需求与验收状态](ui/README.md) | 草案（逐条列示实测） | 2026-12-14 | 8 组、123 个模块、604 条需求。551 通过、43 未满足、10 待验。[第二轮 238 条](../evidence/2026-12-14/ui-audit/recheck/README.md)。[离线实拍与问题](../evidence/2026-12-14/ui-audit/index.html) | `src/editor/`、`src/runtime/`、`src/compiler/`、`electron/` |
 | [检查、局部改稿与工程交付的一致性](DELIVERY-RELIABILITY.md) | 已实施并验收（指定样本） | 2026-12-14 | 开发模式只读、选区保护、颜色绑定、回写、移动原型滚动与输入、外部 React 源码 | `src/runtime/`、`src/editor/`、`src/agent/`、`src/infrastructure/`、`server/` |
@@ -24,7 +24,7 @@
 | [组件库管理与内置多体系规范](COMPONENT-LIBRARY-MANAGEMENT.md) | 已实施并验收 | 2026-12-12 | 四大内置成熟设计体系（iOS / Material Design 3 / Ant Design 5 / shadcn/ui，共 98 组件 / 686 变体 / 10 模板）、资源面板 UI3 重构、组件库管理中心按文件启停、文档打包建库、`.fig`/`.sketch` 离线提取与安全卸载 | `src/design-system/`、`src/domain/library-packaging.ts`、`src/infrastructure/library-catalog-store.ts`、`src/editor/AssetsPanel.tsx`、`src/editor/LibraryManagerModal.tsx` |
 | [设计师操作与 Figma 能力对照](EDITOR-PARITY-PLAN.md) | 草案 | 2026-11-21 | 按选区和任务核对、近期缺口、样例与关闭条件 | `src/editor/`、`src/domain/`、`src/compiler/` |
 | [React 工程与改版更新](REACT-PROJECT-UPDATES.md) | 已实施并验收 | 2026-12-12 | 首次交付、独立组件、工程回写原稿、再次导出与冲突 | `src/compiler/`、`src/infrastructure/project-revision.ts` |
-| [编辑器功能入口、图标按钮与悬停提示规格](EDITOR-UI-CONTROLS.md) | 已实施并验收（按条目） | 2026-12-14 | 设计助手引擎与多 Agent、短窗口停止与换行间距绑定、组件状态、多页计划与质检时间线、文件菜单版本日志、位图裁切、原型触摸与键盘输入、自动布局与画布直操、Wave A/B 风格滑块 / `DESIGN.md` / 多方案探索条 / AI 图像工作室 / Touch Edit Pin / 草图重构 / Code Connect 入口台账及全局 `TooltipHost` 协议 | `src/editor/TooltipHost.tsx`、`src/editor/design-system.css`、`src/editor/agent-wave-a.css`、`src/editor/agent-wave-b.css` 及各编辑面板组件 |
+| [编辑器功能入口、图标按钮与悬停提示规格](EDITOR-UI-CONTROLS.md) | 已实施并验收（按条目） | 2026-12-19 | 线面图标、状态语义、设计助手引擎与多 Agent、短窗口停止与换行间距绑定、组件状态、多页计划与质检时间线、文件菜单版本日志、位图裁切、原型触摸与键盘输入、自动布局与画布直操、Wave A/B 风格滑块 / `DESIGN.md` / 多方案探索条 / AI 图像工作室 / Touch Edit Pin / 草图重构 / Code Connect 入口台账及全局 `TooltipHost` 协议 | `src/editor/TooltipHost.tsx`、`src/editor/design-system.css`、`src/editor/agent-wave-a.css`、`src/editor/agent-wave-b.css` 及各编辑面板组件 |
 | [产品版本号规范与 Electron 桌面客户端架构规格](VERSIONING-AND-DESKTOP.md) | 已实施并验收 | 2026-12-19 | 蓝色几何标志与桌面图标同步、逐版项目日志、重要版本的产品摘要与补丁归并、四档版本升级与同步打包判定规则、自动化发版与只读挂载 DMG 验收流水线、`package.json` 单一版本源、Electron 架构与 `forma://app/` 协议、原生菜单防冲突策略 | `package.json`、`vite.config.ts`、`electron/main.mjs`、`electron/preload.cjs`、`scripts/release/` |
 | [大型设计文件的资源、保存与恢复](LARGE-DESIGN-STORAGE.md) | 已实施并验收 | 2026-11-23 | SHA 资源、嵌入字体、流式原生文件、IndexedDB v3 分块与恢复 | `src/infrastructure/native-document.ts`、`src/infrastructure/storage*.ts` |
 

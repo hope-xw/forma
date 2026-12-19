@@ -1,4 +1,4 @@
-import { Plus, Minus, Columns3 } from "lucide-react";
+import { Plus, Minus, Columns3 } from "./icons";
 import { type CSSProperties, useEffect, useRef, useState } from "react";
 import { parseTracks } from "../domain/grid-tracks";
 import type { NodeStyle } from "../domain/node";
@@ -11,6 +11,8 @@ export function DraftNumberInput({
   step = "any",
   onCommit,
   onClear,
+  feedback,
+  validate,
   disabled,
   ...props
 }: {
@@ -20,6 +22,8 @@ export function DraftNumberInput({
   step?: number | "any";
   onCommit(value: number): void;
   onClear?(): void;
+  feedback?: "inline" | "tooltip";
+  validate?(value: number): string | undefined;
   disabled?: boolean;
   "aria-label": string;
   placeholder?: string;
@@ -27,51 +31,109 @@ export function DraftNumberInput({
   style?: CSSProperties;
 }) {
   const [draft, setDraft] = useState<string | null>(null);
+  const [error, setError] = useState<string>();
   const cancelledRef = useRef(false);
   useEffect(() => {
     setDraft(null);
+    setError(undefined);
   }, [value, disabled]);
+  function validation(input: HTMLInputElement) {
+    if (!feedback || draft === null || disabled) return;
+    const next = input.valueAsNumber;
+    if (input.validity.badInput) return "请输入数字，按 Esc 恢复";
+    if (!input.value.trim())
+      return onClear ? undefined : "不能为空，按 Esc 恢复";
+    if (
+      !Number.isFinite(next) ||
+      next < min ||
+      next > max ||
+      !input.validity.valid
+    )
+      return `请输入 ${min}–${max} 的${step === 1 ? "整数" : "数字"}`;
+    return validate?.(next);
+  }
   return (
-    <input
-      {...props}
-      type="number"
-      min={min}
-      max={max}
-      step={step}
-      disabled={disabled}
-      value={draft ?? value ?? ""}
-      onChange={(ev) => setDraft(ev.currentTarget.value)}
-      onKeyDown={(ev) => {
-        if (ev.nativeEvent.isComposing) return;
-        if (ev.key === "Escape" || ev.key === "Enter") {
-          ev.preventDefault();
-          ev.stopPropagation();
-          cancelledRef.current = ev.key === "Escape";
-          ev.currentTarget.blur();
+    <>
+      <input
+        {...props}
+        aria-invalid={error ? true : undefined}
+        aria-description={error}
+        data-tip={error ? props["aria-label"] : undefined}
+        data-tip-desc={error}
+        style={
+          error
+            ? {
+                ...props.style,
+                outline:
+                  "var(--draft-error-outline, 1px solid var(--figma-danger))",
+                outlineOffset: -1,
+              }
+            : props.style
         }
-      }}
-      onBlur={(ev) => {
-        const input = ev.currentTarget;
-        const cancelled = cancelledRef.current;
-        cancelledRef.current = false;
-        setDraft(null);
-        if (cancelled || disabled || draft === null || input.validity.badInput)
-          return;
-        if (!input.value.trim()) {
-          onClear?.();
-          return;
-        }
-        const next = input.valueAsNumber;
-        if (
-          Number.isFinite(next) &&
-          next >= min &&
-          next <= max &&
-          input.validity.valid &&
-          next !== value
-        )
-          onCommit(next);
-      }}
-    />
+        type="number"
+        min={min}
+        max={max}
+        step={step}
+        disabled={disabled}
+        value={draft ?? value ?? ""}
+        onChange={(ev) => {
+          setDraft(ev.currentTarget.value);
+          setError(undefined);
+        }}
+        onKeyDown={(ev) => {
+          if (ev.nativeEvent.isComposing) return;
+          if (ev.key === "Escape" || ev.key === "Enter") {
+            ev.preventDefault();
+            ev.stopPropagation();
+            cancelledRef.current = ev.key === "Escape";
+            const reason =
+              !cancelledRef.current && validation(ev.currentTarget);
+            if (reason) {
+              setError(reason);
+              return;
+            }
+            ev.currentTarget.blur();
+          }
+        }}
+        onBlur={(ev) => {
+          const input = ev.currentTarget;
+          const cancelled = cancelledRef.current;
+          cancelledRef.current = false;
+          const reason = !cancelled && validation(input);
+          if (reason) {
+            setError(reason);
+            return;
+          }
+          setError(undefined);
+          setDraft(null);
+          if (
+            cancelled ||
+            disabled ||
+            draft === null ||
+            input.validity.badInput
+          )
+            return;
+          if (!input.value.trim()) {
+            onClear?.();
+            return;
+          }
+          const next = input.valueAsNumber;
+          if (
+            Number.isFinite(next) &&
+            next >= min &&
+            next <= max &&
+            input.validity.valid &&
+            next !== value
+          )
+            onCommit(next);
+        }}
+      />
+      {error && feedback === "inline" && (
+        <small role="alert" style={{ color: "var(--figma-danger)" }}>
+          {error}
+        </small>
+      )}
+    </>
   );
 }
 
@@ -144,18 +206,24 @@ export function GridTracks({
             <span>
               {name} {i + 1}
             </span>
-            <DraftNumberInput
-              key={t.unit + ":" + t.value}
-              aria-label={label + "尺寸"}
-              min={0.01}
-              max={10000}
-              value={t.unit === "auto" ? undefined : t.value}
-              disabled={disabled || t.unit === "auto"}
-              onCommit={(value) =>
-                store(tracks.map((a, j) => (i === j ? { ...a, value } : a)))
-              }
-            />
+            {t.unit !== "auto" && (
+              <DraftNumberInput
+                key={t.unit + ":" + t.value}
+                feedback="tooltip"
+                aria-label={label + "尺寸"}
+                min={0.01}
+                max={10000}
+                value={t.value}
+                disabled={disabled}
+                onCommit={(value) =>
+                  store(tracks.map((a, j) => (i === j ? { ...a, value } : a)))
+                }
+              />
+            )}
             <select
+              style={
+                t.unit === "auto" ? { gridColumn: "2 / span 2" } : undefined
+              }
               aria-label={label + "模式"}
               disabled={disabled}
               value={t.unit}

@@ -4,12 +4,12 @@ import {
   CheckCircle2,
   Layers,
   LayoutGrid,
-  Loader2,
+  LoaderCircle,
   Minimize2,
   Wrench,
   ShieldCheck,
   Globe,
-} from "lucide-react";
+} from "../icons";
 import type { HarnessTimelineItem } from "../../agent/harness/types";
 
 import type { LiveTextSource } from "./live-text";
@@ -70,7 +70,7 @@ export function AgentTimeline({
       )}
       {busy && !thoughtText && !items.length && (
         <div role="status" className="harness-step">
-          <Loader2 size={13} className="agent-spin" />
+          <LoaderCircle size={13} className="agent-spin" />
           {statusText || "正在连接设计 Agent…"} <small>{elapsedSec}s</small>
         </div>
       )}
@@ -81,7 +81,7 @@ export function AgentTimeline({
             const target = item.artboardId || item.createdNodeIds?.[0];
             const StateIcon =
               item.status === "running"
-                ? Loader2
+                ? LoaderCircle
                 : item.status === "ok"
                   ? CheckCircle2
                   : AlertTriangle;

@@ -1,0 +1,38 @@
+[
+  {
+    "group": "补充入口",
+    "control": "闭合 / 断开",
+    "icon": "LinkEndpoints",
+    "action": "相同锚点保持选中，点击闭合 / 断开",
+    "observed": "首条路径末尾的闭合命令 Z 消失，再次点击恢复闭合",
+    "status": "通过",
+    "shot": "LinkEndpoints.png"
+  },
+  {
+    "group": "补充入口",
+    "control": "清除局部格式",
+    "icon": "RemoveFormatting",
+    "action": "双击画布文字，全选，点击清除局部格式并提交",
+    "observed": "价格的独立粗体与颜色移除，文字保留「套餐 ¥99」，撤销后恢复原两段、字重和颜色",
+    "status": "通过",
+    "shot": "RemoveFormatting.png"
+  },
+  {
+    "group": "补充入口",
+    "control": "换背景",
+    "icon": "Replace",
+    "action": "独立上下文仅设本地已配置提示位，选中带图片的矩形，输入空白后点击换背景",
+    "observed": "请输入期望的新背景描述，再点击「换背景」。焦点返回描述框，点击未发出服务请求",
+    "status": "通过",
+    "shot": "Replace.png"
+  },
+  {
+    "group": "补充入口",
+    "control": "平滑 / 尖角",
+    "icon": "SmoothAnchor",
+    "action": "进入矢量锚点编辑，选中首条路径的第二个尖角，点击平滑",
+    "observed": "曲线出现，方向手柄由 0 变为 2，路径仍闭合。第二次点击控制柄收回。第三次点击，两个方向手柄长度为 [15.723297379864192,15.723295888797335]，恢复平滑。撤销恢复尖角，无可拖动手柄。重做恢复曲线和两侧手柄",
+    "status": "通过",
+    "shot": "SmoothAnchor.png"
+  }
+]

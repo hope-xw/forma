@@ -1,0 +1,20 @@
+{
+  "name": "blank",
+  "browser": "159.0.8154.110",
+  "observations": [
+    {
+      "key": "SquareDashed",
+      "kind": "按钮",
+      "action": "新建空白画布",
+      "observed": "空画布，无图层"
+    },
+    {
+      "key": "Monitor",
+      "kind": "按钮",
+      "action": "空画布快速开始中选择桌面端画板",
+      "observed": "生成 Desktop 1440×900"
+    }
+  ],
+  "blocked": 0,
+  "errors": []
+}

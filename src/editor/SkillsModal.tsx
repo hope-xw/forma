@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
-import { BookOpen, ChevronRight, RefreshCw, X } from "lucide-react";
+import { BookOpen, ChevronRight, RefreshCw, X } from "./icons";
 import {
   deleteSkill,
   fetchSkillDetail,

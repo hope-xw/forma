@@ -4,7 +4,7 @@ import { useState, useRef, useLayoutEffect } from "react";
 import { createPortal } from "react-dom";
 import { useAnchoredPopover } from "./useAnchoredPopover";
 import { useModalDialog } from "./useModalDialog";
-import { Variable, Unlink, Search, LayoutGrid, Plus } from "lucide-react";
+import { X, Variable, Unlink, Search, StyleSwatch, Plus } from "./icons";
 import type { EditorController } from "./useEditor";
 import {
   propertyLabels,
@@ -90,7 +90,7 @@ export function TokenBinding({
       >
         <Variable size={13} />
         {token && <span>{token.name.split("/").at(-1)}</span>}
-        {mixedBound && <span>Mixed</span>}
+        {mixedBound && <span>多值</span>}
       </button>
       {(token || mixedBound) && (
         <button
@@ -136,7 +136,7 @@ export function TokenBinding({
                 data-tip-side="top"
                 onClick={() => setOpen(false)}
               >
-                ×
+                <X size={14} />
               </button>
             </label>
             {variables.map((v) => {
@@ -280,7 +280,7 @@ export function StyleBinding({
           data-tip-side="left"
           onClick={() => setOpen((v) => !v)}
         >
-          <LayoutGrid size={12} />
+          <StyleSwatch size={12} />
         </button>
         {open &&
           createPortal(
@@ -299,7 +299,7 @@ export function StyleBinding({
                   className="icon-btn icon-btn-sm"
                   disabled={locked}
                   title={`从当前选区创建${kindLabel}`}
-                  aria-label={`创建${kind}样式`}
+                  aria-label={`创建${kindLabel}`}
                   data-tip={`新建${kindLabel}`}
                   data-tip-side="top"
                   onClick={() => {
@@ -375,7 +375,7 @@ export function StyleBinding({
                       }}
                     />
                   ) : (
-                    <LayoutGrid size={12} />
+                    <StyleSwatch size={12} />
                   )}
                   <span>{s.name}</span>
                 </button>
@@ -400,7 +400,7 @@ export function StyleBinding({
     <div className="style-binding">
       <select
         disabled={locked}
-        aria-label={`${kind}样式`}
+        aria-label={kindLabel}
         value={id ?? ""}
         onChange={(ev) => {
           if (locked || e.previewRef?.current) return;
@@ -417,7 +417,7 @@ export function StyleBinding({
         }}
       >
         <option value="" disabled={mixedBound}>
-          {mixedBound ? "Mixed" : kindLabel}
+          {mixedBound ? "多值" : kindLabel}
         </option>
         {styles.map((s) => (
           <option value={s.id} key={s.id}>
@@ -430,7 +430,7 @@ export function StyleBinding({
         <button
           disabled={locked}
           title="解除样式"
-          aria-label={`解除${kind}样式`}
+          aria-label={`解除${kindLabel}`}
           data-tip="解除样式"
           onClick={() =>
             !e.previewRef?.current &&
@@ -450,14 +450,14 @@ export function StyleBinding({
         <button
           disabled={locked}
           title="从当前选区创建样式"
-          aria-label={`创建${kind}样式`}
+          aria-label={`创建${kindLabel}`}
           data-tip="从当前选区创建样式"
           onClick={() => {
             setName(defaultName);
             setCreating(!creating);
           }}
         >
-          +
+          <Plus size={14} />
         </button>
       )}
       {creating && (
@@ -556,7 +556,7 @@ export function ModeSelectors({
             >
               {isMixed && (
                 <option value="__mixed__" hidden>
-                  Mixed
+                  多值
                 </option>
               )}
               {!document && <option value="">继承</option>}

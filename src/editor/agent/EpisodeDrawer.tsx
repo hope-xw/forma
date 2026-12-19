@@ -6,7 +6,7 @@ import {
   useRef,
   useState,
 } from "react";
-import { FolderOpen, Pin, PinOff, Trash2, X } from "lucide-react";
+import { FolderOpen, Pin, PinOff, Trash2, X } from "../icons";
 import type { DesignDocument } from "../../domain/document";
 import {
   buildEpisodeFromAppliedProposal,

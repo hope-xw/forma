@@ -6,7 +6,7 @@ import {
   MapPin,
   RotateCcw,
   X,
-} from "lucide-react";
+} from "./icons";
 import type { DesignDocument } from "../domain/document";
 import { layoutBounds } from "../domain/geometry";
 import { runtimeNodes, documentRuntimeStyle } from "../compiler/runtime";

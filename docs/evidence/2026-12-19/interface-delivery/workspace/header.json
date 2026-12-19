@@ -1,0 +1,66 @@
+{
+  "group": "header",
+  "cases": [
+    {
+      "action": "顶栏 / 动态视觉风格",
+      "observed": "打开并关闭",
+      "status": "通过"
+    },
+    {
+      "action": "顶栏 / 截图或草图逆向重构",
+      "observed": "打开并关闭，切换 竞品截图高保真重构 / 白板/草图语义成稿",
+      "status": "通过"
+    },
+    {
+      "action": "顶栏 / 设计规范校验",
+      "observed": "打开并关闭",
+      "status": "通过"
+    },
+    {
+      "action": "顶栏 / 画布评审评论",
+      "observed": "打开并关闭，切换 未解决\n0 / 已解决\n0 / 全部\n0",
+      "status": "通过"
+    },
+    {
+      "action": "顶栏 / 快捷键 ?",
+      "observed": "打开并关闭",
+      "status": "通过"
+    },
+    {
+      "action": "顶栏 / 代码",
+      "observed": "打开并关闭，切换 DesignPage.tsx / tokens.css / StaticComponent.tsx",
+      "status": "通过"
+    },
+    {
+      "action": "顶栏 / 预览",
+      "observed": "打开并关闭",
+      "status": "通过"
+    },
+    {
+      "action": "顶栏 / 设计文件",
+      "observed": "入口复验.forma · 1428 B",
+      "status": "通过"
+    },
+    {
+      "action": "顶栏 / 导出 React 项目",
+      "observed": "forma-react-project.zip · 27188 B",
+      "status": "通过"
+    },
+    {
+      "action": "顶栏 / 切换主题",
+      "observed": "已切换到 light",
+      "status": "通过"
+    },
+    {
+      "action": "顶栏 / 本机工作空间",
+      "observed": "打开并关闭本机文件浏览器",
+      "status": "通过"
+    },
+    {
+      "action": "文件菜单 / 返回工作台首页",
+      "observed": "可见工作台",
+      "status": "通过"
+    }
+  ],
+  "errors": []
+}

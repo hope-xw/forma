@@ -1,0 +1,11 @@
+{
+  "group": "mobile",
+  "cases": [
+    {
+      "action": "窄工作台 / 工作台导航",
+      "observed": "560 × 740，可展开并收起导航",
+      "status": "通过"
+    }
+  ],
+  "errors": []
+}

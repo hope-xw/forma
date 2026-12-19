@@ -368,13 +368,14 @@ async (page) => {
   }
   await select(input.id);
   await row(toggle.id).click({ modifiers: ["Shift"] });
-  const more = panel
-    .locator("details")
-    .filter({ has: page.getByText("更多属性", { exact: true }) });
-  if (!(await more.evaluate((el) => el.open)))
-    await more.locator("summary").click();
   const name = panel.getByLabel("可访问名称", { exact: true });
-  assert.equal(await name.getAttribute("placeholder"), "Mixed");
+  assert.equal(await name.getAttribute("placeholder"), "多值");
+  await name.fill("临时名称");
+  await name.press("Escape");
+  assert.equal(await name.getAttribute("placeholder"), "多值");
+  await name.fill("失焦提交");
+  await name.press("Tab");
+  assert.equal(await name.inputValue(), "失焦提交");
   await name.fill("共享标签");
   await name.press("Enter");
   await select(board.id);
