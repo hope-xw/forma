@@ -1,0 +1,30 @@
+{
+  "publishedAt": "2026-12-19T10:20:17Z",
+  "release": "https://github.com/hope-xw/forma/releases/tag/v0.32.0",
+  "tag": "v0.32.0",
+  "tagCommit": "8a5ed045ba24b795a9f1547a672a44f3ee167924",
+  "rangeCount": 122,
+  "files": [
+    {
+      "name": "Forma-0.32.0-arm64.dmg",
+      "bytes": 126319696,
+      "sha256": "d1714731ff8640b65d8e51d17eac8a6e3d72e60e55cdfc9b806e4ea7327133be"
+    },
+    {
+      "name": "Forma-0.32.0-arm64.zip",
+      "bytes": 122036952,
+      "sha256": "7f536e61fad0875822a18cd538ce1889310e72180d2a715abd65fb8a7d64c20b"
+    },
+    {
+      "name": "Forma-0.32.0-arm64.dmg.blockmap",
+      "bytes": 134248,
+      "sha256": "aad2c371b02e7ed5b84464277325ac4a54637c0b2c17f27f83ff1e026e5d82cf"
+    },
+    {
+      "name": "Forma-0.32.0-arm64.zip.blockmap",
+      "bytes": 128870,
+      "sha256": "a6b1ade4123a47e6fea10af64f4748c26d93b334f713be1583456b95c187f547"
+    }
+  ],
+  "method": "通过 GitHub 公开链接匿名分段读取全部字节，核对 Content-Range、总字节数及完整 SHA-256"
+}

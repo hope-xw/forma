@@ -1,5 +1,7 @@
 # Forma 设计工具交接文档
 
+**0.32.0 已发布**　[GitHub Release](https://github.com/hope-xw/forma/releases/tag/v0.32.0) · [完整下载校验](evidence/2026-12-19/interface-delivery/release/downloads.json) · [回归清单](evidence/2026-12-19/interface-delivery/release/regression.json)。macOS 27.3 arm64 候选生产构建，Chrome 159 复验 394 个去重控件、74 组浏览器流程和 42 份导出工程。补拍 104 张展开长图。单元测试 1,985 通过、2 条按环境跳过，桌面 DMG 只读挂载验收通过。
+
 **2026-12-19 · 属性栏与图标工程验收**　[完成范围与复验](evidence/2026-12-19/interface-delivery/README.md) · [图标与选区实拍](evidence/2026-12-19/interface-delivery/index.html) · [0.31.1 评审基线](evidence/2026-12-19/interface-review/README.md)。设计、原型共 52 组选区、208 个视图。三种引擎复核几何与导出。八类原生控件逐一保存重开、预览并运行导出工程。网关请求采用隔离或模拟，系统取色只验证启动与取消。
 
 **0.31.1 · 2026-12-19**　[正式发布](https://github.com/hope-xw/forma/releases/tag/v0.31.1) · [公开下载核验](evidence/2026-12-19/brand/release/publication.json) · [74 项浏览器回归及 42 份工程](evidence/2026-12-19/brand/release/regression.json) · [标志实拍](evidence/2026-12-19/brand/release/product.png) · [产品入口与桌面验收](evidence/2026-12-19/brand/release/README.md) · [安装包记录](evidence/2026-12-19/desktop-0.31.1.json)。工作台、文件菜单、站标、Mac 应用和安装卷统一采用第一套蓝色几何标志。三种浏览器共检查 240 组，DMG 内应用检查 8 组。另复测了 200% 缩放下的 5 个宽度。
