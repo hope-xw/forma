@@ -50,3 +50,11 @@ npm run test:exports -- agent-canvas-chat agent-delivery
 - 0.34.0 的格式、生产构建、桌面服务和 Agent 服务通过。Node 2,004 项中 2,002 通过、0 失败，两项按环境跳过，分别是可选在线 Codex 用例和 Node 中的 IndexedDB。上文真实 Codex 浏览器样本单独运行。
 - 初版生产预览跑完全部 74 条既有 Chrome 流程，候选代码复跑 14 条，含 4 条新增。再取发行构建的前端资源跑 8 条。合并去重 78 条，分批覆盖。42 份浏览器导出工程全部独立安装、构建并回放。候选版另验画布对话、多页交付两份导出。[逐项清单](checks/regression.json)
 - [只读 DMG](../desktop-0.34.0.json) 与 ZIP 内容一致，Apple Silicon 版使用本机临时签名，未做 Apple 公证。另一次只读挂载中，以独立临时用户目录运行 `forma:` 应用，复测[两套主题的分段对话与停止](checks/desktop-stream.json)、[四次多页绘制、文件下载和撤回](checks/desktop-delivery.json)。桌面下载的 React 工程也通过安装、构建与浏览器回放。
+
+## 发布与公开下载
+
+[GitHub Release](https://github.com/hope-xw/forma/releases/tag/v0.34.0) · [标签源码](https://github.com/hope-xw/forma/commit/4e1b15d8735900aa7ebe178dfd6892af53e24f24) · [离线重建](checks/rebuild.json) · [匿名下载哈希](checks/downloads.json) · [公开发布与清理](checks/publication.json)
+
+以 `git archive v0.34.0` 导出源码，离线安装并重新构建。从 ZIP 读取 app.asar，对照 63 个前端文件、4 个 Electron 文件与 2 个后台服务。文件名、数量和内容全部一致，应用元数据为 0.34.0。
+
+源码与标签原子推送后，首次发布在查询新建草稿时遇到 EOF。复核草稿后，基于上一版公开安装包生成差分。[分段传输校验](https://github.com/hope-xw/forma/actions/runs/50501039302)核对 41 段和完整安装包，再上传到对应草稿。发布工具确认 Latest、附件大小、GitHub SHA-256 和公开下载后清理旧版。临时分支和传输草稿均已清除。从公开地址另行匿名取回四件附件的所有字节，共 122 个分段，与本机 SHA-256 一致。

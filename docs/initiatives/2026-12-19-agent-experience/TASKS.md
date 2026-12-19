@@ -13,6 +13,6 @@
 - [x] 联调并复查截图。解决面板误删、WebKit 退格导航、菜单互斥、附件来源冲突、Firefox 状态条及缩放遮挡。
 - [x] 同步[入口](../../specs/EDITOR-UI-CONTROLS.md)、[状态](../../specs/AGENT-LIVE-GENERATION.md)和[对话规格](../../specs/AGENT-PROVIDER-AND-CANVAS-CHAT.md)。
 - [x] 归档[前后对照与回归](../../evidence/2026-12-19/agent-experience/README.md)，完成[安装包验证](../../evidence/2026-12-19/desktop-0.34.0.json)。
-- [ ] 推送源码、标签，公开验证附件与旧包清理。
+- [x] 推送源码、标签，完成[匿名下载、哈希比对与旧包清理](../../evidence/2026-12-19/agent-experience/README.md#发布与公开下载)。
 
 2026-12-19 决定沿用 Forma 主题和现有图标。参考端借鉴局部选择、按需展开及可中断进展，不推断上游模型正在思考。
