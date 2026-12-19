@@ -1,6 +1,6 @@
 # 产品版本号规范与 Electron 桌面客户端架构规格
 
-- **最近更新**：2026-12-01
+- **最近更新**：2026-12-19
 - **状态**：已实施并验收
 - **核心实现**：[package.json](../../package.json)、[vite.config.ts](../../vite.config.ts)、[electron/main.mjs](../../electron/main.mjs)、[electron/preload.cjs](../../electron/preload.cjs)、[src/application/workspace-tabs.ts](../../src/application/workspace-tabs.ts)、[src/editor/WorkspaceShell.tsx](../../src/editor/WorkspaceShell.tsx)、[src/editor/WorkspaceTabBar.tsx](../../src/editor/WorkspaceTabBar.tsx)、[src/editor/RecentFilesSubmenu.tsx](../../src/editor/RecentFilesSubmenu.tsx)、[src/infrastructure/forma-package.ts](../../src/infrastructure/forma-package.ts)、[src/editor/WorkspaceHome.tsx](../../src/editor/WorkspaceHome.tsx)、[src/editor/App.tsx](../../src/editor/App.tsx)、[scripts/release/pipeline.ts](../../scripts/release/pipeline.ts)
 - **关联文档**：[架构约定](../ARCHITECTURE.md) · [规格目录](README.md) · [编辑器验收记录](../EDITOR-ACCEPTANCE.md)
@@ -127,7 +127,9 @@ Forma 采用语义化版本号 `MAJOR.MINOR.PATCH[-prerelease]`：
 | `npm run desktop:pack` | 仅打包解压缩后的 `.app` 目录（快速冒烟验证） | `release/mac-arm64/Forma.app` |
 | `npm run desktop:build` | 构建完整安装包与归档 | `release/Forma-<version>-arm64.dmg`、`release/Forma-<version>-arm64.zip` |
 
-应用图标源文件位于 [build/icon.svg](../../build/icon.svg)，衍生 1024×1024 [build/icon.png](../../build/icon.png) 与 10 档 Retina 分辨率 [build/icon.icns](../../build/icon.icns)。`electron-builder` 打包 `dist/**/*`、`electron/**/*` 和本机发布服务 `out-electron/library-service.mjs` 并排除 `node_modules/**/*`，保持 `app.asar` 精简。
+应用图标使用[蓝色几何母版](../../brand/forma/app/icon.svg)。在 macOS 执行 [`node scripts/render-forma-brand.mjs`](../../scripts/render-forma-brand.mjs) 生成[品牌包](../../brand/forma/README.md)，同步 `build/icon.svg`、1024 × 1024 [PNG](../../build/icon.png)、10 档 [ICNS](../../build/icon.icns)、`public/favicon.svg` 和 `src/editor/brand/`。安装卷、应用与文件关联均用同一 ICNS。用 `python3 scripts/check-forma-product.py` 校验文件内容，再核对只读挂载的 DMG 及解压的 ZIP 中应用的 `CFBundleIconFile`、关联图标和卷标。桌面包收录生产构建、Electron 主进程及本地服务。
+
+[FormaLogo](../../src/editor/FormaLogo.tsx) 随界面主题选择深浅色。工作台使用 92 × 30 px 横排，视口宽度大于 650 px 且不超过 900 px 时选用 60 × 20 px。包括缩放后的非整数宽度，例如 1301 px 的窗口放大到 200% 时为 650.5 CSS px，主题按钮应完整留在侧栏内。编辑器文件菜单使用 60 × 20 px 横排，宽度不超过 620 px 时改用 20 × 20 px 独立图形。切换主题、改变窗口大小后图形应更新，文件菜单的名称、点击与键盘操作保持可用。
 
 ### 5. 当前边界与后续演进
 

@@ -34,12 +34,6 @@
   .panel-tabs button:nth-last-child(2) {
     margin-left: auto;
   }
-  .brand {
-    font-size: 24px;
-  }
-  .brand span {
-    font-size: 14px;
-  }
   .header-actions {
     gap: 3px;
   }
@@ -1964,7 +1958,6 @@
     .app > header {
       gap: 3px;
     }
-    .app .brand span,
     .app .save-state {
       display: none;
     }

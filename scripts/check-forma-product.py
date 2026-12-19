@@ -71,6 +71,12 @@ with ZipFile(B.parent / "forma-assets.zip") as bundle:
         assert bundle.read(file) == (B.parent / file.replace("Forma/", "forma/", 1)).read_bytes()
     assert "Forma/app/icon.icns" in bundle.namelist()
     assert not any("initial-study" in file for file in bundle.namelist())
+for icon in ("icon.svg", "icon.png", "icon.icns"):
+    assert (ROOT / "build" / icon).read_bytes() == (B / "app" / icon).read_bytes(), icon
+assert (ROOT / "public/favicon.svg").read_bytes() == (B / "web/favicon.svg").read_bytes()
+for theme in ("light", "dark"):
+    for logo in (f"home-{theme}.svg", f"editor-{theme}.svg", f"{theme}-20.svg"):
+        assert (ROOT / "src/editor/brand" / logo).read_bytes() == (B / "ui" / logo).read_bytes(), logo
 for dest in [D, R, B]:
     for file in dest.rglob("*"):
         if file.suffix not in [".html", ".md"]:

@@ -1,8 +1,12 @@
 # 实施设计 · 把保护步骤绑定到可编辑对象
 
-最近更新日期 2026-12-15 · 状态 草案 · 关联源码 `src/domain/`、`src/application/`、`src/infrastructure/project-writeback.ts`、`src/runtime/`、`src/compiler/`
+最近更新日期 2026-12-19 · 状态 草案 · 关联源码 `src/domain/`、`src/application/`、`src/infrastructure/project-writeback.ts`、`src/runtime/`、`src/compiler/`、`scripts/render-forma-brand.mjs`、`src/editor/`
 
 [交互与试用条件](PRD.md) · [优先级](TASKS.md) · [可复跑实验](../../evidence/2026-12-15/product-review/replay/README.md)
+
+## 品牌切换
+
+在 macOS 用 `node scripts/render-forma-brand.mjs` 同步品牌包、前端矢量图、站标和桌面资源。发布快照收录 `src/`、`public/` 和 `build/`，安装包无需再访问仓库内的品牌页。分别验证生产构建与安装包的工作台、文件菜单、明暗主题和窄窗口，比较图标内容与母版，并通过原生文件关联和只读挂载验收。
 
 ## 当前实施范围
 

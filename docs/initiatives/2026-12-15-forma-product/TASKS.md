@@ -1,8 +1,26 @@
 # 执行计划 · 保稿、改稿、交付
 
-最近更新日期 2026-12-15 · 状态 草案 · 关联源码 `src/editor/`、`src/application/`、`src/runtime/`、`src/infrastructure/`、`src/compiler/`、`scripts/`
+最近更新日期 2026-12-19 · 状态 草案 · 关联源码 `brand/forma/`、`src/editor/`、`src/application/`、`src/runtime/`、`src/infrastructure/`、`src/compiler/`、`scripts/`
 
 [按优先级和编号筛选](index.html#plan) · [复审与自救](../../evidence/2026-12-15/product-review/README.md) · [交互演示](index.html#demo) · [验证标准](PRD.md) · [技术约定](ENGINEERING.md)
+
+## 12 月 19 日 · 蓝色几何标志
+
+- [x] 确认正式切换范围。编辑器与浏览器入口、桌面包资源分别接入，统一校验与发布。
+- [x] [检查产品入口和小尺寸切换](../../evidence/2026-12-19/brand/release/README.md)，核实压缩包、应用和安装卷图标。修正 200% 缩放时的非整数宽度边界。
+- [ ] 发布源码、标签、DMG、ZIP 和更新索引，核验公开下载及本地保留。
+
+- [x] 从三套选稿中确定[第一套](../../evidence/2026-12-19/brand/modules/selected.png)。沿用双蓝配色、对角排列的圆和四分之一圆、直立字标。
+- [x] 同步横排、独立图形、深浅底、工作台和编辑器小图、站标、分享图、桌面图标及离线素材包。
+- [x] [对照选稿](../../evidence/2026-12-19/brand/modules/design-qa.md)核验轮廓、字距、十字间隔，在工作台和编辑器临时预览，复查提案入口、归档和原生图标。此阶段仅作选稿预览。
+
+## 12 月 19 日 · F 形探索记录
+
+- [x] 定位折面稿左侧突然转向、中横接缝和字标 Fo 挤压。以单色对比轮廓，第一稿用向下回弯的留白表现笔锋。
+- [x] [复修第一稿](../../evidence/2026-12-19/brand/second-comparison.png)。去掉中心向右的尖角，改为浅弧，收窄下段并核对图形、字标和桌面图标。
+- [x] [重绘内部留白](../../evidence/2026-12-19/brand/comparison.png)，消除下缘的鼓包。检查整个回转段和两端接入直线的过渡，复验小尺寸与应用预览。
+- [x] 重绘图形与字标，更新[品牌页](../../../brand/forma/index.html)、深浅底、单色、站标、分享图、桌面图标及[素材包](../../../brand/forma-assets.zip)。
+- [x] [复验](../../evidence/2026-12-19/brand/README.md)曲线衔接、缩小后的留白、站标与桌面多尺寸、离线页面及工作区和编辑器临时预览。按 [PRD](PRD.md) 单独评审品牌稿，正式端切换另验。
 
 ## 交付条件与现状
 

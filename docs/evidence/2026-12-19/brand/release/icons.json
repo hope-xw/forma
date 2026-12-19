@@ -1,0 +1,30 @@
+{
+  "source": "brand/forma/app/icon.icns",
+  "sourceSha256": "4964e41a83797924042f9498421bee7186850ac80cc4b61ab6378ba0cbbc3fa3",
+  "sourceBytes": 645291,
+  "zip": {
+    "bundle": "com.forma.design",
+    "version": "0.31.1",
+    "iconFile": "icon.icns",
+    "iconSha256": "4964e41a83797924042f9498421bee7186850ac80cc4b61ab6378ba0cbbc3fa3",
+    "documentIcons": {
+      "forma": "icon.icns",
+      "forma.json": "icon.icns",
+      "sketch": "icon.icns",
+      "fig": "icon.icns"
+    }
+  },
+  "readOnlyDmg": {
+    "bundle": "com.forma.design",
+    "version": "0.31.1",
+    "iconFile": "icon.icns",
+    "iconSha256": "4964e41a83797924042f9498421bee7186850ac80cc4b61ab6378ba0cbbc3fa3",
+    "documentIcons": {
+      "forma": "icon.icns",
+      "forma.json": "icon.icns",
+      "sketch": "icon.icns",
+      "fig": "icon.icns"
+    }
+  },
+  "volumeIconSha256": "4964e41a83797924042f9498421bee7186850ac80cc4b61ab6378ba0cbbc3fa3"
+}

@@ -25,7 +25,7 @@
 | [设计师操作与 Figma 能力对照](EDITOR-PARITY-PLAN.md) | 草案 | 2026-11-21 | 按选区和任务核对、近期缺口、样例与关闭条件 | `src/editor/`、`src/domain/`、`src/compiler/` |
 | [React 工程与改版更新](REACT-PROJECT-UPDATES.md) | 已实施并验收 | 2026-12-12 | 首次交付、独立组件、工程回写原稿、再次导出与冲突 | `src/compiler/`、`src/infrastructure/project-revision.ts` |
 | [编辑器功能入口、图标按钮与悬停提示规格](EDITOR-UI-CONTROLS.md) | 已实施并验收（按条目） | 2026-12-14 | 设计助手引擎与多 Agent、短窗口停止与换行间距绑定、组件状态、多页计划与质检时间线、文件菜单版本日志、位图裁切、原型触摸与键盘输入、自动布局与画布直操、Wave A/B 风格滑块 / `DESIGN.md` / 多方案探索条 / AI 图像工作室 / Touch Edit Pin / 草图重构 / Code Connect 入口台账及全局 `TooltipHost` 协议 | `src/editor/TooltipHost.tsx`、`src/editor/design-system.css`、`src/editor/agent-wave-a.css`、`src/editor/agent-wave-b.css` 及各编辑面板组件 |
-| [产品版本号规范与 Electron 桌面客户端架构规格](VERSIONING-AND-DESKTOP.md) | 已实施并验收 | 2026-11-25 | 逐版项目日志、重要版本的产品摘要与补丁归并、四档版本升级与同步打包判定规则、自动化发版与只读挂载 DMG 验收流水线、`package.json` 单一版本源、Electron 架构与 `forma://app/` 协议、原生菜单防冲突策略 | `package.json`、`vite.config.ts`、`electron/main.mjs`、`electron/preload.cjs`、`scripts/release/` |
+| [产品版本号规范与 Electron 桌面客户端架构规格](VERSIONING-AND-DESKTOP.md) | 已实施并验收 | 2026-12-19 | 蓝色几何标志与桌面图标同步、逐版项目日志、重要版本的产品摘要与补丁归并、四档版本升级与同步打包判定规则、自动化发版与只读挂载 DMG 验收流水线、`package.json` 单一版本源、Electron 架构与 `forma://app/` 协议、原生菜单防冲突策略 | `package.json`、`vite.config.ts`、`electron/main.mjs`、`electron/preload.cjs`、`scripts/release/` |
 | [大型设计文件的资源、保存与恢复](LARGE-DESIGN-STORAGE.md) | 已实施并验收 | 2026-11-23 | SHA 资源、嵌入字体、流式原生文件、IndexedDB v3 分块与恢复 | `src/infrastructure/native-document.ts`、`src/infrastructure/storage*.ts` |
 
 ## 目录边界

@@ -1,6 +1,10 @@
 # Forma 设计工具交接文档
 
+**0.31.1 · 2026-12-19**　[标志实拍](evidence/2026-12-19/brand/release/product.png) · [产品入口与桌面验收](evidence/2026-12-19/brand/release/README.md) · [安装包记录](evidence/2026-12-19/desktop-0.31.1.json)。工作台、文件菜单、站标、Mac 应用和安装卷统一采用第一套蓝色几何标志。三种浏览器共检查 240 组，DMG 内应用检查 8 组。另复测了 200% 缩放下的 5 个宽度。
+
 **0.31.0 · 2026-12-19**　[正式发布](https://github.com/hope-xw/forma/releases/tag/v0.31.0) · [下载核验](evidence/2026-12-19/inspector/publication.json) · [右侧设计与原型栏](evidence/2026-12-19/inspector/README.md) · [52 种选区实拍](evidence/2026-12-19/inspector/index.html) · [74 项浏览器回归和 42 份工程](evidence/2026-12-19/inspector/regression.json) · [macOS arm64 桌面验收](evidence/2026-12-19/desktop-0.31.0.json)。三套浏览器引擎共检查 624 个状态。iPhone 16 的键盘输入、等比缩放、原型分支撤销及保存重开也在只读挂载的 DMG 内通过。发布检查 1,962 项单测通过，跳过 2 项。桌面包为临时签名，未公证。
+
+**2026-12-19 · Forma 蓝色几何标志。** 从三套方案中选定第一套。可直接打开[品牌页](../brand/forma/index.html)、[下载素材包](../brand/forma-assets.zip)或查看[工作台和编辑器预览](evidence/2026-12-19/brand/modules/editor.png)。[同尺寸对照与验收记录](evidence/2026-12-19/brand/modules/design-qa.md)包含专用小图、明暗版本和原生解码。选稿阶段仅预览，0.31.1 起用于正式客户端。
 
 **0.30.0 · 2026-12-15**　[正式发布](https://github.com/hope-xw/forma/releases/tag/v0.30.0) · [四个附件的公开下载核验](evidence/2026-12-15/flow/publication.json) · [改版对照与保稿实测](evidence/2026-12-15/flow/README.md) · [复验样例包](evidence/2026-12-15/flow/teahouse-demo.zip) · [73 个浏览器场景和 42 份工程](evidence/2026-12-15/flow/regression.json) · [macOS arm64 桌面验收](evidence/2026-12-15/desktop-0.30.0.json)。发布检查 1,962 通过、2 跳过。桌面为临时签名，未公证。
 

@@ -515,7 +515,7 @@ article a {
     gap: 4px;
   }
   .brand img {
-    width: 93px;
+    width: 96px;
   }
   .heading {
     margin: 20px 0 16px;
@@ -623,11 +623,11 @@ article a {
   margin: 32px 0;
   padding: clamp(30px, 5.8vw, 84px);
   border-radius: 20px;
-  background: #1e1b19;
-  color: #fffcf6;
+  background: #141936;
+  color: #f7f8fc;
 }
 .spot small {
-  color: #ff9270;
+  color: #b8ceff;
   letter-spacing: 0.16em;
 }
 .spot h1 {
@@ -636,22 +636,21 @@ article a {
   letter-spacing: -0.055em;
 }
 .spot p {
-  color: #e6ddd5;
+  color: #e3ebff;
   max-width: 33em;
   font-size: 17px;
   line-height: 1.85;
 }
 .spot img {
   width: 32%;
-  transform: rotate(-5deg);
 }
 .spot .cta {
   margin-top: 28px;
-  background: #fffcf6;
-  color: #222;
+  background: #f7f8fc;
+  color: #141936;
 }
 .spot .cta:hover {
-  background: #fcdcc9;
+  background: #b8ceff;
 }
 .brief,
 .sequence {

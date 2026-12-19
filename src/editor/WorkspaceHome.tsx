@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
+import { FormaLogo } from "./FormaLogo";
 import {
   AppWindow,
   ArrowUpRight,
@@ -593,10 +594,7 @@ export function WorkspaceHome({
       >
         <aside className="wh-sidebar" aria-label="工作台导航">
           <div className="wh-brand-row">
-            <span className="wh-mark" aria-hidden="true">
-              f
-            </span>
-            <strong>Forma</strong>
+            <FormaLogo placement="home" theme={theme} />
             <button
               className="wh-version"
               aria-label="版本日志"

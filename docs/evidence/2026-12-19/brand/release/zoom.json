@@ -1,0 +1,117 @@
+{
+  "zoomPercent": 200,
+  "before": [
+    {
+      "windowWidth": 1300,
+      "zoom": 2,
+      "width": 650,
+      "compact": false,
+      "query": false,
+      "fullUnder": true,
+      "logo": 92,
+      "versionHeight": 19,
+      "themePadding": 54
+    },
+    {
+      "windowWidth": 1301,
+      "zoom": 2,
+      "width": 650.5,
+      "compact": true,
+      "query": false,
+      "fullUnder": false,
+      "logo": 92,
+      "versionHeight": 19,
+      "themePadding": -8.375
+    },
+    {
+      "windowWidth": 1302,
+      "zoom": 2,
+      "width": 651,
+      "compact": true,
+      "query": true,
+      "fullUnder": false,
+      "logo": 60,
+      "versionHeight": 19,
+      "themePadding": 10
+    },
+    {
+      "windowWidth": 1800,
+      "zoom": 2,
+      "width": 900,
+      "compact": true,
+      "query": true,
+      "fullUnder": false,
+      "logo": 60,
+      "versionHeight": 19,
+      "themePadding": 10
+    },
+    {
+      "windowWidth": 1801,
+      "zoom": 2,
+      "width": 900.5,
+      "compact": false,
+      "query": false,
+      "fullUnder": false,
+      "logo": 92,
+      "versionHeight": 19,
+      "themePadding": 17
+    }
+  ],
+  "after": [
+    {
+      "windowWidth": 1300,
+      "zoom": 2,
+      "width": 650,
+      "compact": false,
+      "query": false,
+      "fullUnder": true,
+      "logo": 92,
+      "versionHeight": 19,
+      "themePadding": 54
+    },
+    {
+      "windowWidth": 1301,
+      "zoom": 2,
+      "width": 650.5,
+      "compact": true,
+      "query": true,
+      "fullUnder": false,
+      "logo": 60,
+      "versionHeight": 19,
+      "themePadding": 10
+    },
+    {
+      "windowWidth": 1302,
+      "zoom": 2,
+      "width": 651,
+      "compact": true,
+      "query": true,
+      "fullUnder": false,
+      "logo": 60,
+      "versionHeight": 19,
+      "themePadding": 10
+    },
+    {
+      "windowWidth": 1800,
+      "zoom": 2,
+      "width": 900,
+      "compact": true,
+      "query": true,
+      "fullUnder": false,
+      "logo": 60,
+      "versionHeight": 19,
+      "themePadding": 10
+    },
+    {
+      "windowWidth": 1801,
+      "zoom": 2,
+      "width": 900.5,
+      "compact": false,
+      "query": false,
+      "fullUnder": false,
+      "logo": 92,
+      "versionHeight": 19,
+      "themePadding": 17
+    }
+  ]
+}

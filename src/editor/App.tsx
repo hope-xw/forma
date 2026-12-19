@@ -1,4 +1,5 @@
 import "./inspector-controls.css";
+import { FormaLogo } from "./FormaLogo";
 import { useFlowComparison } from "./useFlowComparison";
 import { compareProtectedFlow } from "../domain/protected-flow";
 import type { DraftSession } from "./useTabGuard";
@@ -2449,8 +2450,7 @@ export function App(options: AppProps) {
               data-tip-desc="打开本地文件、切换界面主题、整文件导出与版本恢复"
               data-tip-side="bottom"
             >
-              <span className="brand-mark">f</span>
-              <span>Forma</span>
+              <FormaLogo placement="editor" theme={uiTheme} />
               <ChevronDown size={12} className="brand-chevron" />
             </summary>
             <div

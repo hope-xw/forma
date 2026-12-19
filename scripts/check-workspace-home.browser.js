@@ -25,6 +25,27 @@ async (page) => {
 
   // 1. Default `/` boots directly into Fullscreen Workspace Home (not untitled canvas!)
   await page.locator(".workspace-home").waitFor();
+  const homeBrand = page.locator(".wh-brand-row img.wh-mark");
+  await homeBrand.evaluate((img) => img.decode());
+  assert.equal(await homeBrand.getAttribute("alt"), "Forma");
+  assert.deepEqual(
+    await homeBrand.evaluate((img) => [img.naturalWidth, img.naturalHeight]),
+    [92, 30],
+  );
+  const originalSize = page.viewportSize();
+  for (const width of [650, 651, 900, 901]) {
+    await page.setViewportSize({ ...originalSize, width });
+    await homeBrand.evaluate(async (img) => {
+      await new Promise(requestAnimationFrame);
+      await img.decode();
+    });
+    const logo = await homeBrand.boundingBox();
+    assert.equal(logo.width, width > 650 && width <= 900 ? 60 : 92);
+    const row = await page.locator(".wh-brand-row").boundingBox();
+    const toggle = await page.locator(".wh-theme").boundingBox();
+    assert.ok(toggle.x + toggle.width <= row.x + row.width);
+  }
+  await page.setViewportSize(originalSize);
   assert.equal(await page.locator(".editor-canvas").count(), 0);
   await page.getByRole("button", { name: "新建设计", exact: true }).waitFor();
   await page

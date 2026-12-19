@@ -1,29 +1,16 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
-  <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#8370ff" />
-      <stop offset="55%" stop-color="#6b59e8" />
-      <stop offset="100%" stop-color="#4c39c8" />
-    </linearGradient>
-    <linearGradient id="rim" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.34" />
-      <stop offset="100%" stop-color="#ffffff" stop-opacity="0.04" />
-    </linearGradient>
-    <filter id="shadow" x="-15%" y="-15%" width="130%" height="135%">
-      <feDropShadow dx="0" dy="18" stdDeviation="18" flood-color="#1d124c" flood-opacity="0.26" />
-    </filter>
-  </defs>
-  <rect x="100" y="92" width="824" height="824" rx="188" fill="url(#bg)" filter="url(#shadow)" />
-  <rect x="106" y="98" width="812" height="812" rx="182" fill="none" stroke="url(#rim)" stroke-width="12" />
-  <circle cx="712" cy="300" r="156" fill="#ffffff" fill-opacity="0.08" />
-  <text
-    x="490"
-    y="715"
-    text-anchor="middle"
-    font-size="640"
-    font-family="SF Pro Display, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif"
-    font-weight="800"
-    font-style="italic"
-    fill="#ffffff"
-  >f</text>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024" role="img" aria-label="Forma"><defs>
+  <linearGradient id="blue" x1="0.25" x2="0.65" y2="1">
+    <stop stop-color="#354FFF"/><stop offset=".53" stop-color="#2A3FFA"/><stop offset="1" stop-color="#172FD9"/>
+  </linearGradient>
+  <linearGradient id="edge" x1=".10" x2=".38" y2="1">
+    <stop stop-color="#FFFFFF" stop-opacity=".64"/><stop offset=".24" stop-color="#FFFFFF" stop-opacity=".13"/>
+    <stop offset=".7" stop-color="#081BAC" stop-opacity=".1"/><stop offset="1" stop-color="#001491" stop-opacity=".46"/>
+  </linearGradient>
+  <filter id="s" x="-15%" y="-15%" width="130%" height="135%">
+    <feDropShadow dy="14" stdDeviation="14" flood-color="#071574" flood-opacity=".2"/>
+  </filter>
+</defs>
+<path fill="url(#blue)" filter="url(#s)" d="M388 100H636C736 100 788 100 840 132C862.75 146 878 161.25 892 184C924 236 924 288 924 388V636C924 736 924 788 892 840C878 862.75 862.75 878 840 892C788 924 736 924 636 924H388C288 924 236 924 184 892C161.25 878 146 862.75 132 840C100 788 100 736 100 636V388C100 288 100 236 132 184C146 161.25 161.25 146 184 132C236 100 288 100 388 100Z"/>
+<path fill="none" stroke="url(#edge)" stroke-width="9" d="M388 100H636C736 100 788 100 840 132C862.75 146 878 161.25 892 184C924 236 924 288 924 388V636C924 736 924 788 892 840C878 862.75 862.75 878 840 892C788 924 736 924 636 924H388C288 924 236 924 184 892C161.25 878 146 862.75 132 840C100 788 100 736 100 636V388C100 288 100 236 132 184C146 161.25 161.25 146 184 132C236 100 288 100 388 100Z"/><circle cx="357.5" cy="357.5" r="123.5" fill="#B8CEFF"/>
+<path fill="#FFFFFF" d="M543 481A247 247 0 0 1 790 234V481ZM481 543A247 247 0 0 1 234 790V543Z"/>
+<circle cx="666.5" cy="666.5" r="123.5" fill="#B8CEFF"/></svg>

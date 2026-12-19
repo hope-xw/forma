@@ -127,19 +127,8 @@
     gap: 16px;
   }
   .brand {
-    font-size: 27px;
-    color: #6653df;
-    font-weight: 800;
-    font-style: italic;
     display: flex;
     align-items: center;
-    gap: 10px;
-  }
-  .brand span {
-    font-size: 17px;
-    font-style: normal;
-    letter-spacing: -0.5px;
-    color: #34303f;
   }
   .breadcrumb {
     display: flex;

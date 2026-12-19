@@ -2,18 +2,18 @@
 <html lang="zh-CN">
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>Forma · 识别设计</title>
+  <title>Forma · 标志与图标</title>
   <link rel="icon" href="web/favicon.svg" />
   <style>
     * {
       box-sizing: border-box;
     }
     body {
-      background: #ebe8e2;
-      color: #1b1918;
+      background: #edf0f8;
+      color: #141936;
       margin: 0;
       font:
-        15px/1.6 -apple-system,
+        14px/1.6 -apple-system,
         BlinkMacSystemFont,
         Arial,
         sans-serif;
@@ -25,164 +25,147 @@
     }
     main {
       display: grid;
-      grid-template-columns: 56% 44%;
-      background: #fffcf6;
+      grid-template-columns: 29% 42% 29%;
+      background: #f7f8fc;
     }
     section {
       position: relative;
       display: flex;
       align-items: center;
       justify-content: center;
+      height: clamp(235px, 27vw, 324px);
     }
-    .word {
-      height: 390px;
-      grid-column: 1/-1;
-    }
-    .word img {
-      width: min(55%, 590px);
-    }
-    .small {
-      position: absolute;
-      font:
-        500 12px/1.4 ui-monospace,
-        monospace;
-      letter-spacing: 1.6px;
-      top: 30px;
-      left: 34px;
-    }
-    .right {
-      left: auto;
-      right: 34px;
-    }
-    .dark {
-      height: 300px;
-      flex-direction: column;
-      gap: 38px;
-      background: #1b1918;
-      color: #eee;
-    }
-    .dark > a {
-      width: min(62%, 335px);
-    }
-    .dark img {
+    img {
       display: block;
       width: 100%;
     }
+    .word {
+      grid-column: 1 / -1;
+      height: clamp(300px, 33vw, 396px);
+    }
+    .word a {
+      width: min(54%, 648px);
+    }
+    .symbol {
+      background: #2a3ffa;
+    }
+    .symbol a {
+      width: 59%;
+    }
+    .dark {
+      flex-direction: column;
+      gap: 36px;
+      background: #141936;
+    }
+    .dark > a {
+      width: 65%;
+    }
     .samples {
       display: flex;
-      gap: 22px;
+      gap: 20px;
       align-items: center;
     }
     .samples img {
       width: auto;
     }
     .icon {
-      background: #e7e2d9;
+      background: #e3ebff;
     }
-    .icon img {
-      width: 245px;
-      display: block;
-    }
-    .swatches {
-      display: flex;
-      position: absolute;
-      bottom: 32px;
-      right: 34px;
-      gap: 6px;
-    }
-    i {
-      width: 22px;
-      height: 22px;
-      border-radius: 100%;
+    .icon a {
+      width: 70%;
     }
     footer {
-      padding: 26px 34px;
+      padding: 28px 32px;
       display: flex;
-      gap: 20px;
+      align-items: center;
       flex-wrap: wrap;
+      gap: 12px 24px;
     }
     a {
       color: inherit;
       text-underline-offset: 4px;
     }
     a:hover {
-      color: #ad2100;
+      color: #2a3ffa;
     }
-    @media (max-width: 650px) {
+    a:focus-visible {
+      outline: 2px solid currentColor;
+      outline-offset: 5px;
+    }
+    .dark a,
+    .symbol a {
+      color: white;
+    }
+    @media (max-width: 760px) {
       main {
-        display: block;
+        grid-template-columns: repeat(2, 1fr);
+      }
+      section {
+        height: clamp(160px, 45vw, 285px);
       }
       .word {
-        height: 250px;
+        height: clamp(208px, 52vw, 320px);
       }
-      .word img {
+      .word a {
         width: 78%;
       }
-      .dark,
-      .icon {
-        height: 240px;
+      .dark {
+        grid-column: 1 / -1;
+        grid-row: 3;
+        gap: 26px;
+        height: 212px;
       }
-      .icon img {
-        width: 175px;
+      .dark > a {
+        width: min(70%, 295px);
       }
-      .small {
-        font-size: 10px;
-        top: 18px;
-        left: 16px;
-      }
-      .right {
-        left: auto;
-        right: 16px;
-      }
-      .swatches {
-        bottom: 15px;
-        right: 16px;
-      }
-      i {
-        width: 14px;
-        height: 14px;
+      .icon a {
+        width: min(75%, 248px);
       }
       footer {
-        padding: 20px;
+        padding: 22px;
+        gap: 12px 20px;
       }
     }
   </style>
-  <main>
+  <main aria-label="Forma 标志">
     <section class="word">
-      <span class="small">FORMA &nbsp;/&nbsp; VISUAL IDENTITY</span
-      ><span class="small right">01 &nbsp; — &nbsp; FOLD</span>
-      <img src="logo.svg" alt="Forma 三段折面标识及字标" />
-      <div class="swatches" aria-label="品牌色">
-        <i style="background: #990523"></i><i style="background: #ff360e"></i
-        ><i style="background: #ff7814"></i><i style="background: #1b1918"></i>
-      </div>
+      <a href="logo.svg"><img src="logo.svg" alt="Forma 横排标志" /></a>
+    </section>
+    <section class="symbol">
+      <a href="mark-dark.svg"><img src="mark-dark.svg" alt="蓝底图形" /></a>
     </section>
     <section class="dark">
-      <span class="small">02 &nbsp; / &nbsp; ON DARK</span
-      ><a href="logo-dark.svg"
-        ><img src="logo-dark.svg" alt="深色背景组合"
+      <a href="logo-dark.svg"
+        ><img src="logo-dark.svg" alt="深色背景横排标志"
       /></a>
       <div class="samples">
-        <img src="mark-white.svg" height="32" alt="白标" /><img
-          src="mark-dark.svg"
-          height="32"
-          alt="32"
-        /><img src="mark-dark.svg" height="24" alt="24" /><img
-          src="mark-dark.svg"
-          height="16"
-          alt="16"
-        />
+        <a href="ui/dark-32.svg"
+          ><img src="ui/dark-32.svg" height="32" alt="深底图形 32 像素"
+        /></a>
+        <a href="mark-dark.svg"
+          ><img src="mark-dark.svg" height="24" alt="深底图形 24 像素"
+        /></a>
+        <a href="ui/dark-20.svg"
+          ><img src="ui/dark-20.svg" height="20" alt="编辑器图形 20 像素"
+        /></a>
+        <a href="ui/dark-16.svg"
+          ><img src="ui/dark-16.svg" height="16" alt="深底图形 16 像素"
+        /></a>
       </div>
     </section>
     <section class="icon">
-      <span class="small">03 &nbsp; / &nbsp; APP ICON</span
-      ><a href="app/icon.png"><img src="app/icon.png" alt="桌面应用图标" /></a>
+      <a href="app/icon.svg"><img src="app/icon.svg" alt="桌面应用图标" /></a>
     </section>
   </main>
   <footer>
-    <a href="logo.svg">横排标识 SVG</a><a href="mark.svg">独立图形 SVG</a
-    ><a href="app/icon.icns">macOS ICNS</a><a href="app/icon.png">1024 PNG</a
-    ><a href="web/favicon.ico">网站图标</a><a href="web/share.png">分享封面</a
-    ><a href="README.md">使用说明</a>
+    <a href="mark.svg">图形 SVG</a><a href="logo.svg">横排标志</a>
+    <a href="ui/home-light.svg">工作台</a
+    ><a href="ui/editor-light.svg">编辑器</a>
+    <a href="mark-mono.svg">单色图形</a><a href="mark-white.svg">反白图形</a>
+    <a href="logo-mono.svg">单色横排</a><a href="logo-white.svg">反白横排</a>
+    <a href="wordmark.svg">字标</a><a href="app/icon.icns">macOS ICNS</a>
+    <a href="app/icon.png">1024 PNG</a><a href="web/favicon.ico">网站图标</a>
+    <a href="web/avatar.png">头像</a><a href="web/share.png">分享封面</a>
+    <a href="README.md">使用说明</a>
   </footer>
 </html>

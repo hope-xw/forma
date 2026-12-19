@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="60" height="20" viewBox="0 0 60 20" role="img" aria-label="Forma"><g transform="translate(1 4) scale(1)"><circle cx="2.5" cy="2.5" r="2.5" fill="#B8CEFF"/>
+<path fill="#FFFFFF" d="M7 5A5 5 0 0 1 12 0V5ZM5 7A5 5 0 0 1 0 12V7Z"/>
+<circle cx="9.5" cy="9.5" r="2.5" fill="#B8CEFF"/></g><g transform="translate(16 4.5) scale(0.125)"><g fill="#FFFFFF" fill-rule="evenodd"><g transform="translate(0 0) scale(1)"><path d="M0 84V4H54V18H16V38H42V52H16V84Z"/></g>
+<g transform="translate(7 0) scale(1)"><path d="M80 23C98.5 23 111 35.9 111 54.5S98.5 86 80 86 49 73.1 49 54.5 61.5 23 80 23ZM80 36.7C70.9 36.7 65 43.6 65 54.5S70.9 72.3 80 72.3 95 65.4 95 54.5 89.1 36.7 80 36.7Z"/></g>
+<g transform="translate(9 0) scale(1)"><path d="M119 84V25H134V35C138 26.4 144.6 22.5 156 23.7V39.6C141.4 37.6 135 44.2 135 57V84Z"/></g>
+<g transform="translate(12 0) scale(1)"><path d="M164 84V25H179V33C183 26.6 188.8 23 197.7 23 206.3 23 212.7 26.7 216 34 221.1 26.3 228 23 237 23 250.2 23 258 31.9 258 47V84H242V49.4C242 41.4 238.5 37.1 231.6 37.1 224.3 37.1 219 42.2 219 51.2V84H203V49.4C203 41.4 199.4 37.1 192.5 37.1 185.2 37.1 180 42.2 180 51.2V84Z"/></g>
+<g transform="translate(14 0) scale(1)"><path d="M313 25H328V84H313V76C308.7 82.6 301.6 86 293.3 86 277.6 86 266 73.2 266 54.5S277.6 23 293.3 23Q306 23 313 33ZM297.2 36.7C288.1 36.7 282 43.7 282 54.5S288.1 72.3 297.2 72.3 312.7 65.5 312.7 54.5 306.3 36.7 297.2 36.7Z"/></g></g></g></svg>

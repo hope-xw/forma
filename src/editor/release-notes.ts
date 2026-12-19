@@ -483,6 +483,14 @@ export const releaseUpdates: ReleaseUpdate[] = [
       "原型按条件显示联网和离线动作。取消条件前会提醒你哪些备用动作将被删除。",
     ],
   },
+  {
+    version: "0.31.1",
+    date: "2026-12-19",
+    title: "Forma 换上新标志",
+    summary:
+      "工作台、编辑器、浏览器标签页和 Mac 应用图标统一使用新的蓝色几何标志。",
+    highlights: ["标志会随深浅色界面切换，窗口变窄时会自动缩成小图标。"],
+  },
 ];
 
 export function publishedReleaseNotes(updates: readonly ReleaseUpdate[]) {

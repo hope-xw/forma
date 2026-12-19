@@ -1,22 +1,32 @@
-# Forma · 折面 F
+# Forma · 蓝色几何标志
 
-2026-12-15 · 设计交付件 · [预览](index.html) · [完整示意](overview.png)
+2026-12-19 · [离线预览](index.html) · [展示图](overview.png) · [独立图形](mark.svg) · [横排标志](logo.svg)
 
-把一条直带折成 F。朱红上沿从画布伸出，橙色内折返回，深红底层把两个动作连在一起。两端共享 3∶4 切角，字标的 F 也沿用这个角度。即便去掉颜色，两个横笔和弧形缺口仍可辨认。字标全部为手绘矢量路径，无字体安装要求。
+两个圆和两个四分之一圆共用一个方格。圆在左上和右下，扇形在另一个对角。四块面积相等，中央的横竖间隔等宽。图形和五个字母均可单独编辑，不依赖字体。
 
-| 用途 | 文件与用法 |
-| --- | --- |
-| 官网、导航、演示文稿 | [浅底](logo.svg) · [深底](logo-dark.svg) · [单色](logo-mono.svg) · [纯字标](wordmark.svg)。横排建议宽度 ≥96 px，四面各留图形高度的 1/4。透明 PNG 与 SVG 同名。 |
-| 窄栏与工具按钮 | [彩色](mark.svg) · [深底](mark-dark.svg) · [黑](mark-mono.svg) · [反白](mark-white.svg)。建议高 ≥16 px。复杂照片优先用纯色垫底。图文同现时图形可作装饰，单独链接需给出 Forma 可访问名称。 |
-| App | [桌面母版](app/icon.svg) · [1024 透明底 PNG](app/icon.png) · [macOS 多尺寸](app/icon.icns)。已留桌面边距，不重复加蒙版。系统负责裁切的入口使用 [1024 满版](web/avatar.png)。 |
-| 网站与宣传 | [矢量站标](web/favicon.svg) · [多尺寸 ICO](web/favicon.ico) · [1200 × 630 分享图](web/share.png)。16、24、32、48、64、128、256 px 站标分别导出。 |
+## 选用文件
 
-标准色用 sRGB，#FF360E、#FF7814、#990523，字标 #1B1918，纸白 #FFFCF6。深底改用 #FF5234、#FF7814、#D52037。品牌色只描述标识，编辑器选区、告警、正文颜色保持原有语义。保持比例，勿重排折面、加描边或挤压字距。
+| 用途 | 浅底 | 深底 |
+| --- | --- | --- |
+| 横排，建议宽度至少 96 px | [双蓝与藏青](logo.svg) | [浅蓝与白](logo-dark.svg) |
+| 独立图形 | [双蓝](mark.svg) | [浅蓝与白](mark-dark.svg) |
+| 单色印刷 | [图形](mark-mono.svg) · [横排](logo-mono.svg) | [图形](mark-white.svg) · [横排](logo-white.svg) |
+| 工作台横排，92 × 30 px | [浅底](ui/home-light.svg) | [深底](ui/home-dark.svg) |
+| 编辑器横排，60 × 20 px | [浅底](ui/editor-light.svg) | [深底](ui/editor-dark.svg) |
+| 小图形，按实际像素选择 | [16](ui/light-16.svg) · [20](ui/light-20.svg) · [30](ui/light-30.svg) · [32](ui/light-32.svg) | [16](ui/dark-16.svg) · [20](ui/dark-20.svg) · [30](ui/dark-30.svg) · [32](ui/dark-32.svg) |
 
-## 接入顺序
+需要单独排字时用[字标](wordmark.svg)。每个 SVG 均附同名 PNG。上述横排稿已包括图形与字标之间的间距。一般展示时，外围至少留出图形高度的四分之一。小尺寸稿按目标尺寸对齐像素，直接放入对应位置。
 
-1. 将 app/icon.svg、png、icns 对应到构建目录 build/，web/favicon.svg 对应 public/favicon.svg。Web 宣传页按背景引用横排，宽度不足时只用图形。
-2. 将 src/editor/App.tsx 的 brand-mark 与 WorkspaceHome.tsx 的 wh-mark 统一为同一图形，去掉旧紫底和斜体字符样式。工具栏仍由原按钮提供名称和提示。
-3. 发布前看暗色和浅色、100% 和 200% 缩放、Dock、Finder、窗口角标及浏览器多标签，与当前版相同尺寸并排比较。商标近似检索和用户辨认测试另行完成。
+## 图标和分享
 
-本次提供素材与使用规范，尚未切换正式客户端。仓库脚本 `node scripts/render-forma-brand.mjs` 生成矢量、PNG、ICO、展示板及素材包，macOS 另生成 ICNS 并反解十种规格。原始构思稿单独保存在仓库 source/，不参与渲染与分发。
+- [桌面图标](app/icon.svg) · [1024 px PNG](app/icon.png) · [macOS ICNS](app/icon.icns)。含桌面安全边距。需要小图时可直接用 [16 px](app/icon-16.png) 或 [32 px](app/icon-32.png)。
+- [满版头像](web/avatar.svg)适合由平台裁切。[分享封面](web/share.png)为 1200 × 630 px。
+- [网站图标 SVG](web/favicon.svg) · [多尺寸 ICO](web/favicon.ico)。含 16、24、32、48、64、128、256 px 七档。16 px 时中央的两行和两列完全透明。
+
+## 绘制参数
+
+母版画布为 128 × 128，四周各留 10，中间间隔 12。圆心为 (34, 34) 和 (94, 94)，半径 24。两个扇形半径 48，直角顶点为 (118, 58) 和 (10, 70)。保持方向和比例，避免描边或旋转。
+
+色彩使用 sRGB。浅底扇形用 #2A3FFA，圆用 #7E90F8，字标用 #141936。深底和应用图标用 #B8CEFF 的圆，扇形和深色背景上的字标用白色。
+
+在 Forma 仓库根目录使用 macOS 执行 `node scripts/render-forma-brand.mjs` 可重新生成整套素材，并同步工作台、编辑器、浏览器标签页和桌面打包资源。

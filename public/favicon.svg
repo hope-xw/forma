@@ -1,1 +1,3 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="8" fill="#6b59e8"/><text x="10" y="25" font-size="28" font-family="sans-serif" font-weight="bold" font-style="italic" fill="white">f</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128" role="img" aria-label="Forma"><circle cx="32" cy="32" r="24" fill="#7E90F8"/>
+<path fill="#2A3FFA" d="M72 56A48 48 0 0 1 120 8V56ZM56 72A48 48 0 0 1 8 120V72Z"/>
+<circle cx="96" cy="96" r="24" fill="#7E90F8"/></svg>
