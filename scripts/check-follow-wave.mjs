@@ -153,13 +153,14 @@ try {
           const rows = async () =>
             page.locator(".harness-session-row").allInnerTexts();
           const before = await doc(page);
+          await button("切换对话会话").click();
           const compact = button("整理并压缩当前对话上下文");
           await note("compressEnabled", await compact.isEnabled());
           if (await compact.isEnabled()) {
             await compact.click();
             await delay(550);
+            await button("切换对话会话").click();
           }
-          await button("切换对话会话").click();
           await note("before", await rows());
           await button("新建对话").click();
           await delay(200);

@@ -490,7 +490,6 @@ async (
         );
         await modal.getByRole("button", { name: "保存并启用" }).click();
         profileId = (await (await saved).json()).profile.id;
-        await page.keyboard.press("Escape");
         await modal.waitFor({ state: "hidden" });
       }
       await btn("图层").click();

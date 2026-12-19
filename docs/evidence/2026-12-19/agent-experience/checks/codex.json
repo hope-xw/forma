@@ -1,0 +1,363 @@
+{
+  "elapsedMs": 45216,
+  "model": "cli:codex",
+  "reason": "completed",
+  "textDeltas": 96,
+  "events": [
+    {
+      "ms": 5420,
+      "visibleCharacters": 1,
+      "layerCount": 1
+    },
+    {
+      "ms": 5630,
+      "visibleCharacters": 2,
+      "layerCount": 1
+    },
+    {
+      "ms": 5647,
+      "visibleCharacters": 3,
+      "layerCount": 1
+    },
+    {
+      "ms": 5664,
+      "visibleCharacters": 4,
+      "layerCount": 1
+    },
+    {
+      "ms": 5680,
+      "visibleCharacters": 5,
+      "layerCount": 1
+    },
+    {
+      "ms": 5697,
+      "visibleCharacters": 6,
+      "layerCount": 1
+    },
+    {
+      "ms": 5713,
+      "visibleCharacters": 7,
+      "layerCount": 1
+    },
+    {
+      "ms": 5730,
+      "visibleCharacters": 8,
+      "layerCount": 1
+    },
+    {
+      "ms": 5847,
+      "visibleCharacters": 9,
+      "layerCount": 1
+    },
+    {
+      "ms": 5947,
+      "visibleCharacters": 10,
+      "layerCount": 1
+    },
+    {
+      "ms": 5964,
+      "visibleCharacters": 11,
+      "layerCount": 1
+    },
+    {
+      "ms": 5980,
+      "visibleCharacters": 12,
+      "layerCount": 1
+    },
+    {
+      "ms": 5997,
+      "visibleCharacters": 13,
+      "layerCount": 1
+    },
+    {
+      "ms": 6014,
+      "visibleCharacters": 14,
+      "layerCount": 1
+    },
+    {
+      "ms": 6029,
+      "visibleCharacters": 15,
+      "layerCount": 1
+    },
+    {
+      "ms": 6047,
+      "visibleCharacters": 16,
+      "layerCount": 1
+    },
+    {
+      "ms": 6064,
+      "visibleCharacters": 18,
+      "layerCount": 1
+    },
+    {
+      "ms": 6080,
+      "visibleCharacters": 20,
+      "layerCount": 1
+    },
+    {
+      "ms": 6097,
+      "visibleCharacters": 23,
+      "layerCount": 1
+    },
+    {
+      "ms": 6113,
+      "visibleCharacters": 26,
+      "layerCount": 1
+    },
+    {
+      "ms": 6130,
+      "visibleCharacters": 29,
+      "layerCount": 1
+    },
+    {
+      "ms": 6147,
+      "visibleCharacters": 32,
+      "layerCount": 1
+    },
+    {
+      "ms": 6163,
+      "visibleCharacters": 42,
+      "layerCount": 1
+    },
+    {
+      "ms": 6180,
+      "visibleCharacters": 45,
+      "layerCount": 1
+    },
+    {
+      "ms": 27719,
+      "visibleCharacters": 45,
+      "layerCount": 8
+    },
+    {
+      "ms": 36841,
+      "visibleCharacters": 45,
+      "layerCount": 27
+    },
+    {
+      "ms": 44128,
+      "visibleCharacters": 46,
+      "layerCount": 27
+    },
+    {
+      "ms": 44145,
+      "visibleCharacters": 47,
+      "layerCount": 27
+    },
+    {
+      "ms": 44162,
+      "visibleCharacters": 48,
+      "layerCount": 27
+    },
+    {
+      "ms": 44179,
+      "visibleCharacters": 49,
+      "layerCount": 27
+    },
+    {
+      "ms": 44195,
+      "visibleCharacters": 50,
+      "layerCount": 27
+    },
+    {
+      "ms": 44412,
+      "visibleCharacters": 51,
+      "layerCount": 27
+    },
+    {
+      "ms": 44428,
+      "visibleCharacters": 52,
+      "layerCount": 27
+    },
+    {
+      "ms": 44446,
+      "visibleCharacters": 53,
+      "layerCount": 27
+    },
+    {
+      "ms": 44462,
+      "visibleCharacters": 54,
+      "layerCount": 27
+    },
+    {
+      "ms": 44478,
+      "visibleCharacters": 55,
+      "layerCount": 27
+    },
+    {
+      "ms": 44495,
+      "visibleCharacters": 56,
+      "layerCount": 27
+    },
+    {
+      "ms": 44512,
+      "visibleCharacters": 57,
+      "layerCount": 27
+    },
+    {
+      "ms": 44528,
+      "visibleCharacters": 58,
+      "layerCount": 27
+    },
+    {
+      "ms": 44545,
+      "visibleCharacters": 59,
+      "layerCount": 27
+    },
+    {
+      "ms": 44562,
+      "visibleCharacters": 60,
+      "layerCount": 27
+    },
+    {
+      "ms": 44579,
+      "visibleCharacters": 62,
+      "layerCount": 27
+    },
+    {
+      "ms": 44595,
+      "visibleCharacters": 65,
+      "layerCount": 27
+    },
+    {
+      "ms": 44612,
+      "visibleCharacters": 68,
+      "layerCount": 27
+    },
+    {
+      "ms": 44628,
+      "visibleCharacters": 72,
+      "layerCount": 27
+    },
+    {
+      "ms": 44645,
+      "visibleCharacters": 86,
+      "layerCount": 27
+    },
+    {
+      "ms": 44795,
+      "visibleCharacters": 87,
+      "layerCount": 27
+    },
+    {
+      "ms": 44812,
+      "visibleCharacters": 88,
+      "layerCount": 27
+    },
+    {
+      "ms": 44828,
+      "visibleCharacters": 89,
+      "layerCount": 27
+    },
+    {
+      "ms": 44845,
+      "visibleCharacters": 90,
+      "layerCount": 27
+    },
+    {
+      "ms": 44862,
+      "visibleCharacters": 91,
+      "layerCount": 27
+    },
+    {
+      "ms": 44878,
+      "visibleCharacters": 92,
+      "layerCount": 27
+    },
+    {
+      "ms": 44895,
+      "visibleCharacters": 93,
+      "layerCount": 27
+    },
+    {
+      "ms": 44912,
+      "visibleCharacters": 94,
+      "layerCount": 27
+    },
+    {
+      "ms": 44928,
+      "visibleCharacters": 97,
+      "layerCount": 27
+    },
+    {
+      "ms": 44945,
+      "visibleCharacters": 100,
+      "layerCount": 27
+    },
+    {
+      "ms": 44962,
+      "visibleCharacters": 103,
+      "layerCount": 27
+    },
+    {
+      "ms": 44979,
+      "visibleCharacters": 107,
+      "layerCount": 27
+    },
+    {
+      "ms": 44995,
+      "visibleCharacters": 111,
+      "layerCount": 27
+    },
+    {
+      "ms": 45012,
+      "visibleCharacters": 115,
+      "layerCount": 27
+    },
+    {
+      "ms": 45028,
+      "visibleCharacters": 116,
+      "layerCount": 27
+    }
+  ],
+  "activity": [
+    {
+      "ms": 36,
+      "phase": "waiting"
+    },
+    {
+      "ms": 5420,
+      "phase": "streaming"
+    },
+    {
+      "ms": 7060,
+      "phase": "paused"
+    },
+    {
+      "ms": 27682,
+      "phase": "working"
+    },
+    {
+      "ms": 27719,
+      "phase": "paused"
+    },
+    {
+      "ms": 29508,
+      "phase": "working"
+    },
+    {
+      "ms": 29536,
+      "phase": "paused"
+    },
+    {
+      "ms": 36809,
+      "phase": "working"
+    },
+    {
+      "ms": 36841,
+      "phase": "paused"
+    },
+    {
+      "ms": 39234,
+      "phase": "working"
+    },
+    {
+      "ms": 39253,
+      "phase": "paused"
+    },
+    {
+      "ms": 44121,
+      "phase": "streaming"
+    }
+  ]
+}

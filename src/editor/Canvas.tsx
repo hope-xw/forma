@@ -19,6 +19,7 @@ import { CanvasPinOverlay } from "./CanvasPinOverlay";
 import { CanvasSectionPreviews } from "./CanvasSectionPreviews";
 import type { SectionPreviewStore } from "./agent/section-preview-store";
 import { CanvasWorkingHud } from "./CanvasWorkingHud";
+import { selectionActionPosition } from "./agent/selection-action";
 import type { CanvasWorkingState } from "../agent/harness/types";
 import type { CanvasTouchPin } from "../application/canvas-pins";
 import {
@@ -174,6 +175,7 @@ interface Props {
   onSelectComment?(id: string | null): void;
   onUpdateComments?(comments: DesignComment[]): void;
   onOpenInlineAgent?(): void;
+  inlineAgentOpen?: boolean;
   aiPreviewNodeIds?: ReadonlySet<string>;
   sectionPreviews?: SectionPreviewStore;
   agentWorkingState?: CanvasWorkingState | null;
@@ -411,6 +413,7 @@ export function Canvas({
   onSelectComment,
   onUpdateComments,
   onOpenInlineAgent,
+  inlineAgentOpen,
   aiPreviewNodeIds,
   sectionPreviews,
   agentWorkingState,
@@ -2156,6 +2159,48 @@ export function Canvas({
     [e.doc, e.selection],
   );
   const editingId = e.editing ?? e.cropping ?? canvasRenamingId;
+  const agentAction =
+    onOpenInlineAgent &&
+    !inlineAgentOpen &&
+    !pinToolActive &&
+    !pinBusy &&
+    active &&
+    currentTool === "select" &&
+    !devMode &&
+    !prototypeMode &&
+    !editingId &&
+    !e.renaming &&
+    !e.hasPreview &&
+    !hasExternalPreview &&
+    !interacting &&
+    !box &&
+    !space &&
+    !alt &&
+    !fileDragActive &&
+    selectedWorldRect &&
+    !roots.some(
+      (n) => isLocked(e.doc, n.id) || instanceAncestor(e.doc, n.id),
+    ) &&
+    selectionActionPosition(
+      selectedWorldRect,
+      viewport,
+      surfaceSize,
+      minimapExpanded,
+      (area) =>
+        buildSpatialIndex(e.doc, bounds, matrices)
+          .queryRect(area)
+          .some(
+            ({ id, rect }) =>
+              // A containing artboard / backdrop is fine. Do not cover nearby siblings.
+              (rect.x > selectedWorldRect.x ||
+                rect.y > selectedWorldRect.y ||
+                rect.x + rect.width <
+                  selectedWorldRect.x + selectedWorldRect.width ||
+                rect.y + rect.height <
+                  selectedWorldRect.y + selectedWorldRect.height) &&
+              isVisible(e.doc, id),
+          ),
+    );
   const editingRootId = useMemo(
     () => editingId && rootIdOf(e.doc, editingId),
     [e.doc, editingId],
@@ -2979,6 +3024,39 @@ export function Canvas({
                 ))}
             </div>
           )}
+          {agentAction && (
+            <button
+              type="button"
+              className="canvas-selection-agent"
+              style={agentAction}
+              aria-label="用 AI 优化选区"
+              data-tip="用 AI 优化选区"
+              data-tip-desc="带上当前选区，描述想调整的细节"
+              data-tip-kbd="⌘↵"
+              data-tip-side="bottom"
+              onPointerDown={(event) => event.stopPropagation()}
+              onDoubleClick={(event) => event.stopPropagation()}
+              onCopy={(event) => event.stopPropagation()}
+              onCut={(event) => event.stopPropagation()}
+              onPaste={(event) => event.stopPropagation()}
+              onKeyDown={(event) => {
+                if (event.key === "F6") return;
+                event.stopPropagation();
+                if (event.key === "Backspace" || event.key === "Delete")
+                  event.preventDefault();
+                if (event.key === "Escape") {
+                  event.preventDefault();
+                  surface.current?.focus({ preventScroll: true });
+                }
+              }}
+              onClick={() => {
+                if (canStartCanvasEdit()) onOpenInlineAgent?.();
+              }}
+            >
+              <Sparkles size={14} aria-hidden="true" />
+              AI 改稿
+            </button>
+          )}
           {prototypeMode &&
             !devMode &&
             !e.editing &&
@@ -3403,6 +3481,7 @@ export function Canvas({
               type="button"
               className="tool-btn"
               aria-label="AI 画布对话"
+              aria-expanded={Boolean(inlineAgentOpen)}
               title="AI 画布对话 ⌘↵"
               data-tip="AI 画布对话"
               data-tip-kbd="⌘↵"

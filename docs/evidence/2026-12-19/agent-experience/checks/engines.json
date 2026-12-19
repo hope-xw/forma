@@ -1,0 +1,218 @@
+{
+  "chromium": {
+    "agent-workspace": {
+      "browser": "159.0.8154.110",
+      "checks": [
+        {
+          "theme": "dark",
+          "width": 1280,
+          "height": 720,
+          "scrollHeight": 449,
+          "composerHeight": 93,
+          "footerHeight": 38,
+          "overflow": 0,
+          "blocked": []
+        },
+        {
+          "theme": "light",
+          "width": 1200,
+          "height": 600,
+          "scrollHeight": 329,
+          "composerHeight": 93,
+          "footerHeight": 38,
+          "overflow": 0,
+          "blocked": []
+        },
+        {
+          "theme": "light",
+          "width": 1024,
+          "height": 480,
+          "scrollHeight": 209,
+          "composerHeight": 93,
+          "footerHeight": 38,
+          "overflow": 0,
+          "blocked": []
+        }
+      ],
+      "keyboardChecks": 36,
+      "draft": "只优化这一个按钮\n增强按钮对比度"
+    },
+    "agent-messages": {
+      "blockedLocalAttachment": true,
+      "displayedMarkup": true,
+      "copiedOriginals": 2,
+      "deniedCopy": true,
+      "accepted": true,
+      "files": 1,
+      "errors": []
+    },
+    "agent-selection": {
+      "before": false,
+      "themes": [
+        "dark",
+        "light"
+      ],
+      "draftTransfer": true,
+      "routeTransfer": true,
+      "localContextBlocked": true,
+      "conflictRetained": true,
+      "readOnly": true,
+      "keyboardAndClipboardIsolation": true,
+      "focusRestored": true,
+      "reducedMotion": true,
+      "completion": true,
+      "localReplay": [
+        "progress",
+        "text_delta",
+        "paused",
+        "text_delta",
+        "stopped"
+      ],
+      "errors": []
+    }
+  },
+  "firefox": {
+    "agent-workspace": {
+      "browser": "159.0",
+      "checks": [
+        {
+          "theme": "dark",
+          "width": 1280,
+          "height": 720,
+          "scrollHeight": 449,
+          "composerHeight": 93,
+          "footerHeight": 38,
+          "overflow": 0,
+          "blocked": []
+        },
+        {
+          "theme": "light",
+          "width": 1200,
+          "height": 600,
+          "scrollHeight": 329,
+          "composerHeight": 93,
+          "footerHeight": 38,
+          "overflow": 0,
+          "blocked": []
+        },
+        {
+          "theme": "light",
+          "width": 1024,
+          "height": 480,
+          "scrollHeight": 209,
+          "composerHeight": 93,
+          "footerHeight": 38,
+          "overflow": 0,
+          "blocked": []
+        }
+      ],
+      "keyboardChecks": 36,
+      "draft": "只优化这一个按钮\n增强按钮对比度"
+    },
+    "agent-messages": {
+      "blockedLocalAttachment": true,
+      "displayedMarkup": true,
+      "copiedOriginals": 2,
+      "deniedCopy": true,
+      "accepted": true,
+      "files": 1,
+      "errors": []
+    },
+    "agent-selection": {
+      "before": false,
+      "themes": [
+        "dark",
+        "light"
+      ],
+      "draftTransfer": true,
+      "routeTransfer": true,
+      "localContextBlocked": true,
+      "conflictRetained": true,
+      "readOnly": true,
+      "keyboardAndClipboardIsolation": true,
+      "focusRestored": true,
+      "reducedMotion": true,
+      "completion": true,
+      "localReplay": [
+        "progress",
+        "text_delta",
+        "paused",
+        "text_delta",
+        "stopped"
+      ],
+      "errors": []
+    }
+  },
+  "webkit": {
+    "agent-workspace": {
+      "browser": "27.2",
+      "checks": [
+        {
+          "theme": "dark",
+          "width": 1280,
+          "height": 720,
+          "scrollHeight": 449,
+          "composerHeight": 93,
+          "footerHeight": 38,
+          "overflow": 0,
+          "blocked": []
+        },
+        {
+          "theme": "light",
+          "width": 1200,
+          "height": 600,
+          "scrollHeight": 329,
+          "composerHeight": 93,
+          "footerHeight": 38,
+          "overflow": 0,
+          "blocked": []
+        },
+        {
+          "theme": "light",
+          "width": 1024,
+          "height": 480,
+          "scrollHeight": 209,
+          "composerHeight": 93,
+          "footerHeight": 38,
+          "overflow": 0,
+          "blocked": []
+        }
+      ],
+      "keyboardChecks": 36,
+      "draft": "只优化这一个按钮\n增强按钮对比度"
+    },
+    "agent-messages": {
+      "blockedLocalAttachment": true,
+      "displayedMarkup": true,
+      "copiedOriginals": 2,
+      "deniedCopy": true,
+      "accepted": true,
+      "files": 1,
+      "errors": []
+    },
+    "agent-selection": {
+      "before": false,
+      "themes": [
+        "dark",
+        "light"
+      ],
+      "draftTransfer": true,
+      "routeTransfer": true,
+      "localContextBlocked": true,
+      "conflictRetained": true,
+      "readOnly": true,
+      "keyboardAndClipboardIsolation": true,
+      "focusRestored": true,
+      "reducedMotion": true,
+      "completion": true,
+      "localReplay": [
+        "progress",
+        "text_delta",
+        "paused",
+        "text_delta",
+        "stopped"
+      ],
+      "errors": []
+    }
+  }
+}

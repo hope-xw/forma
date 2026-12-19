@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="zh-Hans">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Forma 0.34.0 · 从选区到交付</title>
+<style>
+*{box-sizing:border-box}body{--fg:#171b2a;--muted:#5d6478;--line:#dce0eb;--paper:#fff;--accent:#3146ed;--subtle:#f3f5fb;--focus:#e9edff;background:var(--paper);color:var(--fg);font:14px/1.6 -apple-system,BlinkMacSystemFont,"PingFang SC",system-ui,sans-serif;margin:auto;max-width:1510px;padding:0 3.2vw 32px}
+@media(prefers-color-scheme:dark){body{--fg:#edf0fa;--muted:#afb7cb;--line:#373b46;--paper:#191b21;--accent:#a3afff;--subtle:#242731;--focus:#32395a}}
+header,main,.row,footer,nav,.brand,.modes,aside button{display:flex;align-items:center}
+header{height:74px;justify-content:space-between;border-bottom:1px solid var(--line);gap:18px}
+.brand{gap:9px;font-weight:650;font-size:18px;letter-spacing:-.5px}.brand svg{width:24px;color:var(--accent)}.brand span{color:var(--muted);font-size:12px;letter-spacing:0;margin-left:4px;font-weight:500}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+nav,.modes{gap:4px}nav{gap:18px;font-size:13px}button{color:inherit;border:0;cursor:pointer;font:inherit;background:none;border-radius:8px;text-align:left}button:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:3px}button:hover{background:var(--subtle)}button[aria-pressed=true]{color:var(--accent);background:var(--focus);font-weight:600}button:disabled{opacity:.42;cursor:default}
+main{align-items:flex-start;gap:35px;margin:30px auto 24px}aside{width:177px;flex:none;display:grid;gap:4px}aside button{gap:10px;padding:9px 10px;white-space:nowrap}aside small{font:500 11px/1.4 ui-monospace,monospace;opacity:.75}aside h2{font-weight:500;font-size:11px;letter-spacing:1px;color:var(--muted);margin:16px 10px 4px}aside h2:first-child{margin-top:0}section{flex:1;min-width:0}
+.row{justify-content:space-between;gap:14px;flex-wrap:wrap}h1{font-size:clamp(22px,2.1vw,32px);line-height:1.35;margin:0;letter-spacing:-.04em}p{color:var(--muted);margin:8px 0 17px;max-width:58em}
+.modes{background:var(--subtle);padding:3px;border-radius:10px}.modes button{font-size:13px;line-height:1.7;padding:4px 12px}.modes button[aria-pressed=true]{background:var(--paper);box-shadow:0 1px 4px #121a4114;color:var(--fg)}
+.controls{display:flex;gap:8px;flex-wrap:wrap}.displays{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
+figure{margin:0;border-radius:12px;border:1px solid var(--line);overflow:hidden;background:var(--subtle);position:relative}
+figure a{display:flex;align-items:center;justify-content:center}img,video{display:block;width:100%;height:auto}img{cursor:zoom-in}figure a.slim{min-height:min(63vh,620px);padding:20px 15px}.slim img{width:auto;max-width:100%;box-shadow:0 8px 32px #11132219;border-radius:6px}
+[hidden]{display:none!important}.caption{font-size:12px;color:var(--muted);padding-top:10px}#pages{display:flex;gap:6px;align-items:center}#pages button{font-size:15px;line-height:1;padding:7px 10px;border:1px solid var(--line)}
+footer{gap:10px 24px;border-top:1px solid var(--line);padding-top:18px;flex-wrap:wrap;font-size:12px;color:var(--muted)}
+@media(max-width:980px){body{padding:0 18px 22px}main{display:block;margin-top:16px}aside{display:flex;overflow:auto;width:100%;padding-bottom:12px;margin-bottom:8px}aside button{padding:7px 11px}aside h2,aside small{display:none}header{height:62px}nav{gap:12px}.brand span{display:none}.row{gap:10px}p{font-size:13px}}
+@media(max-width:530px){nav a:nth-child(2){display:none}header{gap:8px}.brand{font-size:16px}nav{font-size:12px}.modes button{padding:4px 10px}figure{border-radius:7px}.caption{align-items:flex-start}#note{max-width:70%;text-wrap:balance}figure a.side{justify-content:flex-start;overflow:hidden}figure a.side img{width:auto;height:min(66vh,600px);max-width:none}footer{gap:8px 12px}}
+@media(min-width:981px){aside{max-height:calc(100vh - 130px);overflow-y:auto;scrollbar-width:thin}aside button{line-height:1.4;padding-block:6px}aside h2{margin-top:11px}section{position:sticky;top:16px}}
+</style>
+<header><div class="brand"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 1c0 7.5 3.5 11 11 11-7.5 0-11 3.5-11 11 0-7.5-3.5-11-11-11C8.5 12 12 8.5 12 1Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>Forma AI <span>0.34.0　/　2026.12.19</span></div><nav><a href="#movie">播放录屏</a><a href="#codex">真实生成样本</a><a href="README.md">验收记录 ↗</a></nav></header>
+<main><aside aria-label="查看场景"></aside>
+<section><div class="row"><h1 id="title" aria-live="polite"></h1><div class="controls">
+<div class="modes" id="version"><button id="before">改版前</button><button id="after">改版后</button></div>
+<div class="modes" id="theme"><button id="light">浅色</button><button id="dark">深色</button></div>
+</div></div><p id="desc"></p>
+<div class="displays"><figure><a id="file" target="_blank" rel="noopener"><img id="image" alt=""></a><video hidden controls playsinline preload="metadata" src="activity.mp4" poster="after/light-tea.png" aria-label="茶单设计的受控回放，依次显示等待、正文、思考、继续、步骤、撤回与停止"></video></figure></div>
+<div class="row caption"><span id="note"></span><div id="pages"><button id="prev" aria-label="上一项">←</button><button id="next" aria-label="下一项">→</button></div></div></section></main>
+<footer>macOS 27.3 · Apple Silicon · Chrome 159 <a href="checks/layout.json">布局读数</a><a href="checks/stream.json">三引擎分段回放</a><a href="checks/engines.json">按键与选区</a><a href="checks/codex.json">Codex 事件时间</a><a href="activity.mp4">打开 MP4</a></footer>
+<script>
+const list=[
+['selection','选中图层','选中按钮，就地开始改稿','在 Aura Studio 选中「立即免费使用」。尺寸标注旁出现「AI 改稿」。附近没有空位时，还可右击选区或按 ⌘↵。',2],
+['edit','快捷改稿','把修改范围写清楚','快捷栏带上当前图层，建议会随对象变化。点「增强按钮对比度」后可以继续编辑，确认发送才会执行。',2],
+['transferred','转到侧栏','带着草稿继续聊','在快捷栏添加引用和参考图，设为极速，再展开完整对话。原有侧栏草稿会受到保护。',0],
+['empty','开始对话','给对话多留 150 像素','在同一台机器的 1280 × 720 窗口打开空白会话。未配置模型时，可阅读区域从 299 增至 449 CSS 像素。',2],
+['tools','添加工具','把低频设置收进「+」','参考图、联网、并行、组件库和模型路由按需打开。引用、引擎与发送保留在输入区。',0],
+['local-context','切换来源','切换来源时保留附件','本机 Codex 不接收图片和引用。保留草稿和标签，可以切回模型服务，也可以逐个移除后发送。',0],
+['mention','引用设计元素','从「@」选择上下文','可以搜索组件、变量、样式、画板和历史需求。引用列表放在输入框上方，快捷键 Esc 可收起。',0],
+['engine','选择引擎','把引擎与并行设置放在一起','从输入区打开引擎列表，按本机可用情况选择。进入菜单后再检测本机 CLI。',0],
+['movie','全程录屏','从首段文字到画布改稿','约 23 秒的 Chrome 录屏，使用受控分段事件。依次展示首包、等待、思考、续写、画布更新、展开步骤、撤回与停止。',0],
+['waiting','等待首段','发出后立即显示状态','首段文字到达前，状态行显示「等待回复」，停止按钮在底部。',1],
+['paused','分段等待','回复停顿，正文留在原处','同一茶单需求，首段到达后暂停。新版在 900 毫秒没有新内容时提示「等待后续内容」。旧版截图取自首段到达后。',2,'intro'],
+['thinking','思考与续写','有思考事件才提示思考','用可控事件复现正在思考。新的正文到达后立即恢复回复，工具执行期间优先显示当前操作。',1],
+['resumed','继续回复','原文接着往下写','新的文字增量到达，恢复「正在回复」。自己在阅读前文时，点「回到最新消息」可以恢复跟随。',1],
+['steps','过程明细','需要时再看每一步','在「生成过程」中查看工具记录和进展，收起后继续阅读正文。',1],
+['finished','生成结束','完成后直接查看结果','茶单已经写入画布，可以检查图层、展开步骤或撤回本轮。',2],
+['inline-paused','画布等待','留在画布，也能看见进度','在画布快捷栏再发一次指令，停顿时显示正文摘要和等待提示，右侧可以停止。',1],
+['local-completed','完成摘要','在原地看见结论','快捷栏完成回复后显示摘要，打开侧栏可以查看完整内容。',0],
+['01-preview','审阅提案','先核对改动，再采纳','本机 Codex 提案回放。选中的按钮文字将改成「开始体验」，可以先核对再接受。',0],
+['03-accepted','采纳结果','改动留在画布上','采纳上一步的按钮改稿，检查修改后的内容与会话记录。',0],
+['unfinished','继续与撤回','从剩下的三页继续','四页春节流程在第一页后停止。1200 × 600 窗口中，可以继续未完成页面，也可以撤回本轮。',1],
+['parallel','多页进度','分别查看并行画板','四页并行起稿的受控回放。进度来自实际任务事件，单页可以独立停止。',0],
+['delivery','设计与工程','在回复里取回文件','展开生成说明，下载可编辑设计稿和 React 工程。截图为四页春节流程。',2],
+['codex','真实模型','一份实际生成的春日茶单','托管 Codex CLI 一次实测用时 45.216 秒，收到 96 个正文增量。在 7.060 秒进入等待，27.682 秒出现工具事件。这是一次合成需求样本。',0],
+['start-480','短窗口','1024 × 480 的输入区','在短窗口下检查工具、引用、来源和发送，工具行保持单行。',0]
+]
+const $=id=>document.getElementById(id),aside=document.querySelector('aside'),video=document.querySelector('video'),groups={0:'画布与对话',8:'流式反馈',17:'审阅与交付',22:'实测样本'}
+let old=false,dark=false,i=0
+for(const [n,[key,label]] of list.entries()){
+ if(groups[n]){let h=document.createElement('h2');h.textContent=groups[n];aside.append(h)}
+ let b=document.createElement('button'),s=document.createElement('small')
+ s.textContent=String(n+1).padStart(2,'0');b.append(s,label);b.onclick=()=>location.hash=key;aside.append(b)
+}
+function show(){
+ i=Math.max(0,list.findIndex(item=>item[0]===location.hash.slice(1)))
+ const [key,,title,desc,mode,past]=list[i],first=old&&mode===2,film=key==='movie',theme=dark?'dark-':'light-'
+ for(const [n,b] of [...aside.querySelectorAll('button')].entries()){b.setAttribute('aria-pressed',i===n);if(n===i&&innerWidth<=980)aside.scrollLeft=b.offsetLeft-34
+ if(n===i&&innerWidth>980){
+ const top=b.getBoundingClientRect().top-aside.getBoundingClientRect().top
+ if(top<0||top+b.offsetHeight>aside.clientHeight)aside.scrollTop+=top-60
+ }}
+ $('title').textContent=title;$('desc').textContent=desc
+ $('version').hidden=mode!==2;$('theme').hidden=!mode
+ for(const [id,v] of Object.entries({before:first,after:!first,light:!dark,dark}))$(id).setAttribute('aria-pressed',v)
+ $('file').hidden=film;video.hidden=!film
+ if(!film){
+ $('file').className=['mention','history','memory'].includes(key)?'slim':
+ ['waiting','paused','thinking','resumed','steps','finished','delivery','unfinished','start-480','tools','transferred','01-preview','03-accepted','empty'].includes(key)?'side':''
+ video.pause();$('file').href=$('image').src=(first?'before/':'after/')+(mode?theme:'')+(first&&past?past:key)+'.png';$('image').alt=title+ ' · '+(first?'改版前':'改版后')}
+ $('note').textContent=film?'受控回放 · 无声 · 可全屏查看':(first?'Forma 0.33.0':key==='codex'?'真实 Codex CLI 0.171.0 · 迭代期间实拍':'Forma 0.34.0 候选界面')+'　·　点击截图查看原图'
+}
+$('before').onclick=()=>{old=true;show()};$('after').onclick=()=>{old=false;show()};$('light').onclick=()=>{dark=false;show()};$('dark').onclick=()=>{dark=true;show()}
+const go=step=>location.hash=list[(i+step+list.length)%list.length][0]
+$('prev').onclick=()=>go(-1);$('next').onclick=()=>go(1)
+addEventListener('keydown',e=>{if(e.target===video||e.altKey||e.metaKey||e.ctrlKey)return;if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();go(e.key==='ArrowLeft'?-1:1)}})
+addEventListener('hashchange',()=>{old=false;show();if(window.scrollY>38)scrollTo(0,0)})
+show()
+</script>
+</html>

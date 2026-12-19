@@ -4,10 +4,48 @@ import {
   excerpt,
   LiveTextSource,
   MAX_CATCHUP_MS,
+  replyPhase,
+  REPLY_PAUSE_MS,
   RevealCursor,
 } from "../src/editor/agent/live-text";
 import { SectionPreviewStore } from "../src/editor/agent/section-preview-store";
 import { createStarter } from "../src/domain/seed";
+
+test("activity follows real deltas across a pause, surface switch, resumption and rewind", (t) => {
+  let now = 0;
+  t.mock.method(performance, "now", () => now);
+  const reply = new LiveTextSource();
+  const thought = new LiveTextSource();
+  const state = () => replyPhase(reply, thought);
+  assert.equal(state().phase, "waiting");
+  thought.publish("布局");
+  assert.equal(state().phase, "thinking");
+  now = REPLY_PAUSE_MS;
+  assert.equal(state().phase, "waiting");
+  reply.publish("标题");
+  assert.equal(state().phase, "streaming");
+  now += REPLY_PAUSE_MS - 1;
+  reply.publish("标题");
+  assert.deepEqual(state(), { phase: "streaming", remaining: 1 });
+  now++;
+  assert.deepEqual(state(), { phase: "paused", remaining: 0 });
+  now += 20_000;
+  assert.equal(replyPhase(reply).phase, "paused");
+  assert.equal(reply.text, "标题");
+  reply.publish("标题和正文");
+  assert.equal(state().phase, "streaming");
+  now++;
+  thought.publish("布局细节");
+  assert.equal(state().phase, "thinking");
+  now++;
+  reply.publish("标题和正文。");
+  assert.equal(state().phase, "streaming");
+  now += REPLY_PAUSE_MS;
+  reply.publish("标题", true);
+  assert.equal(state().phase, "paused");
+  reply.publish("", true);
+  assert.equal(state().phase, "waiting");
+});
 
 test("a single real delta paints the first full grapheme immediately then progresses at frame rate", () => {
   const text = "山茶🍃 👨‍👩‍👧‍👦 茶事 e\u0301 𠮷 🇨🇳 🧑🏽‍🎨";

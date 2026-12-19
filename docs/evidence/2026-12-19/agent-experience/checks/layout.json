@@ -1,0 +1,25 @@
+{
+  "browser": "Chrome 159.0.8154.110",
+  "viewport": [
+    1280,
+    720
+  ],
+  "sidebarWidth": 247,
+  "state": "空白新文件，打开助手，未配置模型，无选区。单位为 CSS px。两套主题读数一致。",
+  "before": {
+    "version": "0.33.0",
+    "scrollClientHeight": 299,
+    "scrollContentHeight": 431,
+    "composerHeight": 205,
+    "composerFooterHeight": 147,
+    "directionHeight": 70
+  },
+  "after": {
+    "version": "0.34.0 RC",
+    "scrollClientHeight": 449,
+    "scrollContentHeight": 449,
+    "composerHeight": 93,
+    "composerFooterHeight": 38,
+    "directionHeight": 33
+  }
+}

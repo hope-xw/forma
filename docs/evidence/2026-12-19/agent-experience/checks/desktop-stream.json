@@ -1,0 +1,388 @@
+{
+  "version": "0.34.0",
+  "protocol": "forma:",
+  "result": [
+    {
+      "theme": "light",
+      "viewport": {
+        "width": 1460,
+        "height": 960
+      },
+      "measurements": [
+        {
+          "phase": "intro",
+          "visibleBeforeRelease": true,
+          "observedMs": 290,
+          "frames": {
+            "firstFrameMs": 10,
+            "firstToFullMs": 249,
+            "visibleCharacters": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              16,
+              17
+            ]
+          }
+        },
+        {
+          "phase": "header",
+          "visibleBeforeRelease": true,
+          "observedMs": 77,
+          "frames": {
+            "firstFrameMs": 46,
+            "firstToFullMs": 331,
+            "opacity": [
+              0.36,
+              0.467,
+              0.565,
+              0.655,
+              0.738,
+              0.812,
+              0.877,
+              0.931,
+              0.972,
+              0.996,
+              1
+            ]
+          }
+        },
+        {
+          "phase": "tea",
+          "visibleBeforeRelease": true,
+          "observedMs": 7,
+          "frames": {
+            "firstFrameMs": 18,
+            "firstToFullMs": 166,
+            "opacity": [
+              0.36,
+              0.467,
+              0.565,
+              0.655,
+              0.738,
+              0.813,
+              0.877,
+              0.931,
+              0.971,
+              0.996,
+              1
+            ]
+          }
+        },
+        {
+          "phase": "native",
+          "visibleBeforeRelease": true,
+          "observedMs": 88,
+          "frames": {
+            "firstFrameMs": 236,
+            "firstToFullMs": 167,
+            "opacity": [
+              0.36,
+              0.467,
+              0.565,
+              0.656,
+              0.738,
+              0.812,
+              0.877,
+              0.931,
+              0.971,
+              0.996,
+              1
+            ]
+          }
+        },
+        {
+          "phase": "outro",
+          "visibleBeforeRelease": true,
+          "observedMs": 233,
+          "frames": {
+            "firstFrameMs": 143,
+            "firstToFullMs": 71,
+            "visibleCharacters": [
+              1,
+              5,
+              6,
+              7,
+              8,
+              9
+            ]
+          }
+        }
+      ],
+      "activity": {
+        "beforeText": {
+          "phase": "waiting",
+          "label": "等待回复",
+          "clipped": false,
+          "animation": "agent-activity-wave",
+          "reduced": false
+        },
+        "gap": {
+          "phase": "paused",
+          "label": "等待后续内容",
+          "clipped": false,
+          "animation": "agent-activity-wave",
+          "reduced": false
+        },
+        "thought": {
+          "phase": "thinking",
+          "label": "正在思考",
+          "clipped": false,
+          "animation": "agent-activity-wave",
+          "reduced": false
+        },
+        "resumed": {
+          "phase": "streaming",
+          "label": "正在回复",
+          "clipped": false,
+          "animation": "agent-activity-wave",
+          "reduced": false
+        },
+        "canvasGap": {
+          "phase": "paused",
+          "label": "等待后续内容",
+          "clipped": false,
+          "animation": "agent-activity-wave",
+          "reduced": false
+        },
+        "canvasThought": {
+          "phase": "thinking",
+          "label": "正在思考",
+          "clipped": false,
+          "animation": "agent-activity-wave",
+          "reduced": false
+        },
+        "canvasResume": {
+          "phase": "streaming",
+          "label": "正在回复",
+          "clipped": false,
+          "animation": "agent-activity-wave",
+          "reduced": false
+        }
+      },
+      "undoRestoredEmptyBoard": true,
+      "inlineStreamAndAbort": true,
+      "inlineFrames": {
+        "firstFrameMs": 13,
+        "firstToFullMs": 232,
+        "visibleCharacters": [
+          2,
+          3,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          17
+        ]
+      }
+    },
+    {
+      "theme": "dark",
+      "viewport": {
+        "width": 1200,
+        "height": 600
+      },
+      "measurements": [
+        {
+          "phase": "intro",
+          "visibleBeforeRelease": true,
+          "observedMs": 305,
+          "frames": {
+            "firstFrameMs": 14,
+            "firstToFullMs": 233,
+            "visibleCharacters": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              15,
+              17
+            ]
+          }
+        },
+        {
+          "phase": "header",
+          "visibleBeforeRelease": true,
+          "observedMs": 67,
+          "frames": {
+            "firstFrameMs": 38,
+            "firstToFullMs": 165,
+            "opacity": [
+              0.36,
+              0.467,
+              0.565,
+              0.655,
+              0.738,
+              0.812,
+              0.877,
+              0.931,
+              0.971,
+              0.996,
+              1
+            ]
+          }
+        },
+        {
+          "phase": "tea",
+          "visibleBeforeRelease": true,
+          "observedMs": 6,
+          "frames": {
+            "firstFrameMs": 10,
+            "firstToFullMs": 167,
+            "opacity": [
+              0.36,
+              0.467,
+              0.565,
+              0.655,
+              0.738,
+              0.812,
+              0.877,
+              0.931,
+              0.971,
+              0.996,
+              1
+            ]
+          }
+        },
+        {
+          "phase": "native",
+          "visibleBeforeRelease": true,
+          "observedMs": 94,
+          "frames": {
+            "firstFrameMs": 46,
+            "firstToFullMs": 160,
+            "opacity": [
+              0.36,
+              0.467,
+              0.565,
+              0.655,
+              0.738,
+              0.813,
+              0.877,
+              0.931,
+              0.972,
+              0.996,
+              1
+            ]
+          }
+        },
+        {
+          "phase": "outro",
+          "visibleBeforeRelease": true,
+          "observedMs": 187,
+          "frames": {
+            "firstFrameMs": 67,
+            "firstToFullMs": 133,
+            "visibleCharacters": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9
+            ]
+          }
+        }
+      ],
+      "activity": {
+        "beforeText": {
+          "phase": "waiting",
+          "label": "等待回复",
+          "clipped": false,
+          "animation": "agent-activity-wave",
+          "reduced": false
+        },
+        "gap": {
+          "phase": "paused",
+          "label": "等待后续内容",
+          "clipped": false,
+          "animation": "agent-activity-wave",
+          "reduced": false
+        },
+        "thought": {
+          "phase": "thinking",
+          "label": "正在思考",
+          "clipped": false,
+          "animation": "agent-activity-wave",
+          "reduced": false
+        },
+        "resumed": {
+          "phase": "streaming",
+          "label": "正在回复",
+          "clipped": false,
+          "animation": "agent-activity-wave",
+          "reduced": false
+        },
+        "canvasGap": {
+          "phase": "paused",
+          "label": "等待后续内容",
+          "clipped": false,
+          "animation": "agent-activity-wave",
+          "reduced": false
+        },
+        "canvasThought": {
+          "phase": "thinking",
+          "label": "正在思考",
+          "clipped": false,
+          "animation": "agent-activity-wave",
+          "reduced": false
+        },
+        "canvasResume": {
+          "phase": "streaming",
+          "label": "正在回复",
+          "clipped": false,
+          "animation": "agent-activity-wave",
+          "reduced": false
+        }
+      },
+      "undoRestoredEmptyBoard": true,
+      "inlineStreamAndAbort": true,
+      "inlineFrames": {
+        "firstFrameMs": 11,
+        "firstToFullMs": 233,
+        "visibleCharacters": [
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          17
+        ]
+      }
+    }
+  ]
+}

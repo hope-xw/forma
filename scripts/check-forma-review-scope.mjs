@@ -75,7 +75,15 @@ try {
       .getByRole("button", { name, exact: true })
       .filter({ visible: true })
       .last();
-  const toggle = btn("联网参考");
+  const tools = btn("添加内容与工具");
+  const panel = page.locator(".agent-panel-root:visible");
+  const toggle = panel.locator(
+    '.agent-tools-menu button[aria-label="联网参考"]',
+  );
+  const openTools = async () => {
+    if (!(await toggle.isVisible())) await tools.click();
+    await toggle.waitFor();
+  };
   const data = {
     browser: browser.version(),
     scope:
@@ -90,7 +98,7 @@ try {
     await page.screenshot({ path: path.join(out, name + ".png") });
   };
   const state = async (key) => {
-    await toggle.waitFor();
+    await toggle.waitFor({ state: "attached" });
     data.states.push({
       key,
       pressed: await toggle.getAttribute("aria-pressed"),
@@ -99,8 +107,8 @@ try {
   };
   const agent = async () => {
     await page.locator(".editor-canvas").first().waitFor();
-    if (!(await toggle.isVisible())) await btn("AI 设计助手").click();
-    await toggle.waitFor();
+    if (!(await tools.isVisible())) await btn("AI 设计助手").click();
+    await tools.waitFor();
   };
   const modal = page.getByRole("dialog", { name: "配置 AI 模型服务" });
   let id;
@@ -147,6 +155,7 @@ try {
     );
     assert.equal(data.legacyPreference, null);
     assert.equal(data.states.at(-1).pressed, "false");
+    await openTools();
     await toggle.click();
     await page.locator(".harness-search-note").waitFor();
     await state("无供应商");
@@ -188,10 +197,12 @@ try {
       assert.equal(data.states.at(-1).pressed, String(expected), key);
     };
     const arm = async () => {
+      await openTools();
       await toggle.click();
       await page
-        .locator('[aria-label="联网参考"][aria-pressed=true]')
-        .first()
+        .locator(
+          '.agent-panel-root:visible .agent-intent button[data-tip="关闭本轮联网参考"]',
+        )
         .waitFor();
     };
     await check("仅设置供应商");
@@ -204,7 +215,9 @@ try {
       .filter({ visible: true })
       .first();
     const send = async (key, mode, expected, text = key, routeId = "") => {
+      await openTools();
       await route.selectOption(routeId);
+      await route.press("Escape");
       await prompt.fill("只回答一个问题，茶单按钮用哪种措辞更短？" + text);
       pending = { key, mode };
       const [request] = await Promise.all([
@@ -244,7 +257,9 @@ try {
     };
     await arm();
     await check("手动开一次", true);
-    await toggle.hover();
+    await panel
+      .locator('.agent-intent button[data-tip="关闭本轮联网参考"]')
+      .hover();
     await page.waitForTimeout(680);
     await shot("02-once");
     await send("停止", "stop", true, "停止", "auto");
@@ -268,6 +283,7 @@ try {
     assert.ok(!(await allow.isChecked()));
     await page.keyboard.press("Escape");
     await check("关闭服务");
+    await openTools();
     await toggle.click();
     await page.locator(".harness-search-note").waitFor();
     await check("关闭服务后尝试开启");
@@ -293,6 +309,7 @@ try {
     await send("新文件首轮", "success", false);
     await shot("06-next-file");
     await arm();
+    await openTools();
     await toggle.click();
     await check("手动取消");
     await send("取消后下一次", "success", false);

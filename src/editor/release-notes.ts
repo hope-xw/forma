@@ -515,6 +515,18 @@ export const releaseUpdates: ReleaseUpdate[] = [
       "切换原型动作时保留各自的设置，实例能继承更多交互。明暗主题下的选区、取色器和变量列表更容易辨认。",
     ],
   },
+  {
+    version: "0.34.0",
+    date: "2026-12-19",
+    title: "选中图层，直接用 AI 改稿",
+    summary:
+      "在画布上选中图层，点「AI 改稿」就能描述要改的地方。回复停顿时，已写好的内容和当前进度都看得见。",
+    highlights: [
+      "从画布展开完整对话，草稿、引用和参考图可以一起带过去。",
+      "输入区更紧凑，点「+」添加参考图、选组件库或调整生成方式。",
+      "生成时能随时停止、回看步骤。多页任务可以继续未完成的页面，或撤回本轮。",
+    ],
+  },
 ];
 
 export function publishedReleaseNotes(updates: readonly ReleaseUpdate[]) {

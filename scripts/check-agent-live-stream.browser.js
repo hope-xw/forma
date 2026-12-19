@@ -26,6 +26,7 @@ async (page, { scenarios } = {}) => {
     role: "primary",
   };
   const intro = "先排好春茶标题，再加入茶品和价格。";
+  const continuation = "两款茶都用冷泡。";
   const outro = "茶单已经绘制完成。";
   const menu = [
     '<main style="width:393px;height:630px;background:#f8f5ec;color:#213d34;font-family:sans-serif"><header style="padding:36px 25px;background:#24483a;color:#e7e9cf;height:202px"><p style="margin:0 0 36px;font-size:12px;letter-spacing:3px">SHAN CHA · 03</p><h1 style="margin:0;font-size:36px;font-weight:500">春日茶单</h1><p style="font-size:14px">春日限定　/　山茶茶室</p></header><section style="padding:28px 24px">桂花',
@@ -42,10 +43,10 @@ async (page, { scenarios } = {}) => {
   const lastStep = baseline ? 4 : 5;
   let holds, index, board, profileId, current, closed;
   const errors = [];
-  function reset() {
+  function reset(extraPhases = []) {
     index = 0;
     holds = Object.fromEntries(
-      phases.map((name) => [
+      [...phases, ...extraPhases].map((name) => [
         name,
         { arrived: Promise.withResolvers(), next: Promise.withResolvers() },
       ]),
@@ -146,8 +147,15 @@ async (page, { scenarios } = {}) => {
         await lock.next.promise;
       };
       if (at === 0) {
+        if (holds.initial) await wait("initial");
         send({ content: intro });
         await wait("intro");
+        if (holds.thought) {
+          send({ reasoning_content: "分段测试思考事件" });
+          await wait("thought");
+          send({ content: continuation });
+          await wait("continued");
+        }
         tool("set_design_plan", {
           summary: "一页春季茶单",
           screens: [screen],
@@ -322,6 +330,43 @@ async (page, { scenarios } = {}) => {
   };
   const shot = (name) =>
     page.screenshot({ path: path.join(dir, name + ".png") });
+  // Check the rendered line, not just an offscreen status element. Pausing
+  // the provider keeps each turn open until its feedback can be inspected.
+  const activityAt = async (host, phase) => {
+    const line = host.locator(
+      phase ? `[data-agent-activity="${phase}"]` : "[data-agent-activity]",
+    );
+    await line.waitFor({ state: "visible", timeout: 3500 });
+    await line.evaluate((el) =>
+      Promise.all(
+        (el.closest(".agent-live-turn")?.getAnimations() ?? [])
+          .filter((anim) => anim.effect.getTiming().iterations !== Infinity)
+          .map((anim) => anim.finished),
+      ),
+    );
+    assert.equal(await host.locator("[data-agent-activity]").count(), 1);
+    const status = await line.evaluate((el) => {
+      const label = el.querySelector('[role="status"]');
+      const box = el.getBoundingClientRect();
+      const visible = el
+        .closest(".agent-workspace-scroll,.canvas-agent-stack")
+        .getBoundingClientRect();
+      return {
+        phase: el.dataset.agentActivity,
+        label: label?.textContent,
+        clipped:
+          box.top < Math.max(0, visible.top) - 2 ||
+          box.bottom > Math.min(innerHeight, visible.bottom) + 2,
+        animation: getComputedStyle(el.querySelector(".agent-activity-pulse i"))
+          .animationName,
+        reduced: matchMedia("(prefers-reduced-motion: reduce)").matches,
+      };
+    });
+    assert.ok(status.label);
+    assert.equal(status.clipped, false, JSON.stringify(status));
+    assert.equal(status.animation === "none", status.reduced);
+    return status;
+  };
   // No real CLI login or gateway. Exercise the UI all the way to the posted
   // payload, then deliver one text delta AND its terminal result in one write.
   const checkManagedShortcut = async () => {
@@ -597,14 +642,17 @@ async (page, { scenarios } = {}) => {
         );
         await modal.getByRole("button", { name: "保存并启用" }).click();
         profileId = (await (await saved).json()).profile.id;
-        await page.keyboard.press("Escape");
+        // Saving closes the dialog after updating the editor. Forcing Escape
+        // as soon as the network reply arrives can abort that update.
         await modal.waitFor({ state: "hidden" });
       }
       await btn("图层").click();
       await page.locator(`[data-layer-id="${id}"]:visible .layer-main`).click();
       await btn("AI 设计助手").click();
-      reset();
+      reset(baseline ? [] : ["initial", "thought", "continued"]);
       const measurements = [];
+      const activity = {};
+      const thread = page.locator(".agent-chat-thread:visible");
       const start = async () => {
         await page
           .getByRole("textbox", { name: "设计需求", exact: true })
@@ -613,6 +661,17 @@ async (page, { scenarios } = {}) => {
       };
       if (!baseline) await sampleFrames();
       await start();
+      if (!baseline) {
+        await arrived("initial");
+        activity.beforeText = await activityAt(thread);
+        assert.match(activity.beforeText.phase, /^(waiting|working)$/);
+        assert.equal(
+          await thread.locator("[data-agent-live-reply]").count(),
+          0,
+        );
+        await shot(theme + "-waiting");
+        holds.initial.next.resolve();
+      }
       for (const name of phases) {
         const startTime = await arrived(name);
         const text = name === "intro" || name === "outro";
@@ -689,6 +748,60 @@ async (page, { scenarios } = {}) => {
           frames,
         });
         await shot(theme + "-" + name);
+        if (appeared && name === "intro") {
+          activity.gap = await activityAt(thread, "paused");
+          assert.equal(activity.gap.label, "等待后续内容");
+          assert.equal((await target.innerText()).trim(), intro);
+          await shot(theme + "-paused");
+          if (entry.protocol !== "forma:") {
+            await page.emulateMedia({ reducedMotion: "reduce" });
+            activity.reduced = await activityAt(thread, "paused");
+            assert.equal(activity.reduced.reduced, true);
+            await page.emulateMedia({ reducedMotion: "no-preference" });
+          }
+          holds.intro.next.resolve();
+          await arrived("thought");
+          activity.thought = await activityAt(thread, "thinking");
+          assert.equal(activity.thought.label, "正在思考");
+          assert.doesNotMatch(await thread.innerText(), /分段测试思考事件/);
+          await shot(theme + "-thinking");
+          holds.thought.next.resolve();
+          await arrived("continued");
+          activity.resumed = await activityAt(thread, "streaming");
+          await target.filter({ hasText: intro + continuation }).waitFor();
+          await shot(theme + "-resumed");
+          holds.continued.next.resolve();
+          continue;
+        }
+        if (appeared && name === "outro") {
+          const disclosure = thread.locator(".harness-history > summary");
+          const step = thread.locator(".harness-step").first();
+          assert.ok((await thread.locator(".harness-step").count()) > 0);
+          assert.equal(await step.isVisible(), false);
+          await disclosure.click();
+          await step.waitFor();
+          await page.evaluate(
+            () =>
+              new Promise((done) =>
+                requestAnimationFrame(() => requestAnimationFrame(done)),
+              ),
+          );
+          assert.ok(
+            await disclosure.evaluate((el) => {
+              const view = el
+                .closest(".agent-workspace-scroll")
+                .getBoundingClientRect();
+              const summary = el.getBoundingClientRect();
+              return (
+                summary.top >= view.top - 1 && summary.bottom <= view.bottom + 1
+              );
+            }),
+            "the live history cannot push its own close control out of view",
+          );
+          await shot(theme + "-steps");
+          await disclosure.click();
+          await step.waitFor({ state: "hidden" });
+        }
         holds[name].next.resolve();
       }
       const undo = page
@@ -698,6 +811,7 @@ async (page, { scenarios } = {}) => {
       await committed.waitFor();
       assert.equal(await preview.count(), 0);
       assert.equal(await page.locator("[data-agent-live-reply]").count(), 0);
+      assert.equal(await page.locator("[data-agent-activity]").count(), 0);
       assert.equal(
         await page
           .locator(".agent-chat-thread:visible")
@@ -705,13 +819,16 @@ async (page, { scenarios } = {}) => {
           .count(),
         1,
       );
+      await page.waitForFunction(
+        () => !CSS.highlights?.get("forma-agent-tail")?.size,
+      );
       await shot(theme + "-finished");
       await undo.click();
       await committed.waitFor({ state: "detached" });
       assert.equal(await root.locator(".design-node").count(), 0);
       let inlineFrames;
       if (!baseline) {
-        reset();
+        reset(["thought", "continued"]);
         await sampleFrames(true);
         closed = Promise.withResolvers();
         // Drive cancellation via the second designer entry point.
@@ -724,13 +841,33 @@ async (page, { scenarios } = {}) => {
           .getByLabel("画布 AI 指令")
           .fill("设计一页春季茶单，包含茶品和价格");
         await bar.getByRole("button", { name: "发送 AI 指令" }).click();
+        await page.mouse.move(10, 8);
         await arrived("intro");
         await bar
           .locator(".canvas-agent-progress")
           .filter({ hasText: intro })
           .waitFor();
         inlineFrames = await getFrames("intro");
+        activity.canvasGap = await activityAt(bar, "paused");
+        assert.equal(activity.canvasGap.label, "等待后续内容");
+        assert.ok(
+          (await bar.locator(".canvas-agent-progress").innerText()).includes(
+            intro,
+          ),
+        );
+        await shot(theme + "-inline-paused");
         holds.intro.next.resolve();
+        await arrived("thought");
+        activity.canvasThought = await activityAt(bar, "thinking");
+        assert.doesNotMatch(await bar.innerText(), /分段测试思考事件/);
+        holds.thought.next.resolve();
+        await arrived("continued");
+        activity.canvasResume = await activityAt(bar, "streaming");
+        await bar
+          .locator(".canvas-agent-progress")
+          .filter({ hasText: intro + continuation })
+          .waitFor();
+        holds.continued.next.resolve();
         await arrived("header");
         await preview.waitFor();
         await shot(theme + "-inline");
@@ -751,6 +888,7 @@ async (page, { scenarios } = {}) => {
         releaseAll();
         assert.equal(await root.locator(".design-node").count(), 0);
         assert.equal(await page.locator("[data-agent-live-reply]").count(), 0);
+        assert.equal(await page.locator("[data-agent-activity]").count(), 0);
       }
       if (!baseline) await page.evaluate(() => window.stopFrameSamples());
       assert.deepEqual(errors, []);
@@ -758,6 +896,7 @@ async (page, { scenarios } = {}) => {
         theme,
         viewport: page.viewportSize(),
         measurements,
+        activity,
         undoRestoredEmptyBoard: true,
         inlineStreamAndAbort: baseline ? null : true,
         inlineFrames,

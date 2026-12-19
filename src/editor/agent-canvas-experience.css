@@ -1,0 +1,465 @@
+@layer panels {
+  .canvas-selection-agent {
+    position: absolute;
+    z-index: 3;
+    pointer-events: auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    padding: 0;
+    color: var(--text-primary);
+    background: var(--bg-elevated);
+    border-radius: 8px;
+    border: 0;
+    box-shadow:
+      0 0 0 1px var(--border-subtle),
+      0 2px 5px #0002;
+    cursor: pointer;
+    font-size: 11px;
+    font-weight: 550;
+    white-space: nowrap;
+  }
+
+  .canvas-selection-agent svg,
+  .canvas-agent-scope-pill svg {
+    color: var(--forma-action);
+  }
+
+  .canvas-selection-agent:is(:hover, :focus-visible) {
+    color: var(--forma-action);
+    background: color-mix(in srgb, var(--forma-action) 8%, var(--bg-elevated));
+  }
+
+  .editor-canvas.is-camera-moving .canvas-selection-agent {
+    visibility: hidden;
+  }
+
+  .app > .canvas-agent-stack {
+    grid-area: 2 / 2;
+    align-self: end;
+    justify-self: center;
+    position: relative;
+    margin-bottom: 72px;
+    width: min(544px, calc(100% - 24px));
+    min-width: 0;
+    z-index: 16;
+    pointer-events: none;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
+  }
+
+  .app > .canvas-agent-stack[data-dock="top"] {
+    align-self: start;
+    margin-block: 44px 0;
+  }
+
+  .canvas-agent-hud,
+  .canvas-agent-bar {
+    position: relative;
+    pointer-events: auto;
+    min-width: 0;
+    color: var(--text-primary);
+    background: var(--bg-elevated);
+    border-radius: 14px;
+    box-shadow: var(--shadow-popover);
+    padding: 10px 12px;
+    font-size: 12px;
+    line-height: 1.5;
+  }
+
+  .canvas-agent-bar {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    container-type: inline-size;
+  }
+
+  .canvas-agent-bar:has(textarea:focus) {
+    box-shadow:
+      var(--shadow-popover),
+      0 0 0 1px var(--forma-selection);
+  }
+
+  .canvas-agent-scope-pill,
+  .canvas-agent-bar-top,
+  .canvas-agent-top-right,
+  .canvas-agent-input-row,
+  .canvas-agent-model-chip,
+  .canvas-agent-starters,
+  .wave-canvas-bar-footer,
+  .canvas-agent-busy,
+  .canvas-agent-hud,
+  .canvas-agent-hud-actions,
+  .canvas-agent-hud-summary {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+    min-width: 0;
+  }
+
+  .canvas-agent-bar-top {
+    justify-content: space-between;
+  }
+
+  .canvas-agent-scope-pill {
+    font-weight: 550;
+  }
+
+  .canvas-agent-scope-pill span,
+  .canvas-agent-model-chip span:last-child,
+  .canvas-agent-hud-summary span {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .canvas-agent-top-right {
+    gap: 2px;
+    flex-shrink: 0;
+  }
+
+  .canvas-agent-bar .icon-btn {
+    width: 26px;
+    height: 26px;
+    color: var(--text-secondary);
+  }
+
+  .canvas-agent-bar .agent-source-picker,
+  .canvas-agent-model-chip,
+  .canvas-agent-starter-chip,
+  .canvas-agent-bar .wave-composer-pill-btn,
+  .canvas-agent-bar .wave-composer-route-pill {
+    padding: 0 7px;
+    border: 0;
+    border-radius: 6px;
+    background: transparent;
+    color: var(--text-secondary);
+    font-size: 11px;
+    font-weight: 450;
+    height: 26px;
+    cursor: pointer;
+  }
+
+  .canvas-agent-bar .agent-source-picker {
+    appearance: none;
+    background: var(--select-chevron) no-repeat right 4px center / 12px;
+    padding-right: 21px;
+    width: auto;
+    max-width: none;
+  }
+
+  .canvas-agent-model-chip {
+    flex: none;
+    max-width: 125px;
+  }
+
+  .canvas-agent-starters {
+    flex-wrap: wrap;
+    gap: 5px;
+  }
+
+  .canvas-agent-starter-chip {
+    background: var(--bg-input);
+    padding-inline: 9px;
+    min-height: 26px;
+    height: auto;
+    text-align: start;
+  }
+
+  .canvas-agent-bar
+    :is(
+      .agent-source-picker,
+      .canvas-agent-model-chip,
+      .wave-composer-pill-btn,
+      .wave-composer-route-pill
+    ):hover {
+    background-color: var(--bg-hover);
+    color: var(--text-primary);
+  }
+
+  .canvas-agent-bar .wave-composer-pill-btn.is-active,
+  .canvas-agent-starter-chip:hover {
+    background: var(--forma-tint);
+    color: var(--forma-action);
+  }
+
+  .canvas-agent-bar textarea {
+    min-height: 32px;
+    max-height: min(96px, 17dvh);
+    padding: 5px 1px;
+    border: 0;
+    margin: 0;
+    resize: none;
+    outline: none;
+    background: transparent;
+    color: var(--text-primary);
+    font-size: 13px;
+    line-height: 21px;
+  }
+
+  .canvas-agent-bar textarea::placeholder {
+    color: var(--text-muted);
+  }
+
+  .canvas-agent-input-row,
+  .wave-canvas-bar-footer {
+    gap: 2px;
+  }
+
+  .wave-canvas-bar-footer {
+    flex-wrap: wrap;
+    margin-inline: 4px;
+    border-left: 1px solid var(--border-subtle);
+    padding-inline-start: 6px;
+  }
+
+  .canvas-agent-bar .wave-composer-route-pill {
+    max-width: 132px;
+    padding-right: 3px;
+  }
+
+  .canvas-agent-bar .wave-composer-route-pill svg {
+    color: var(--text-secondary);
+  }
+
+  .canvas-agent-bar .wave-composer-route-pill select {
+    font-size: 11px;
+    width: auto;
+  }
+
+  .canvas-agent-hud button,
+  .canvas-agent-send-btn,
+  .canvas-agent-stop-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    white-space: nowrap;
+    padding: 0 10px;
+    height: 28px;
+    border: none;
+    border-radius: 7px;
+    color: var(--text-primary);
+    background: transparent;
+    font-size: 12px;
+    font-weight: 500;
+    cursor: pointer;
+    flex: none;
+  }
+
+  .canvas-agent-send-btn {
+    margin-left: auto;
+  }
+
+  .canvas-agent-send-btn:not(.is-connect) {
+    border-radius: 50%;
+    width: 30px;
+    height: 30px;
+    padding: 0;
+  }
+
+  .canvas-agent-hud button:hover:not(:disabled),
+  .canvas-agent-stop-btn {
+    background: var(--bg-input);
+  }
+
+  .canvas-agent-stop-btn:hover {
+    background: var(--figma-danger-bg);
+    color: var(--figma-danger);
+  }
+
+  .canvas-agent-hud .hud-accept,
+  .canvas-agent-send-btn {
+    background: var(--forma-primary);
+    color: white;
+  }
+
+  .canvas-agent-hud button.hud-accept:hover:not(:disabled),
+  .canvas-agent-send-btn:hover:not(:disabled) {
+    background: var(--forma-primary-hover);
+  }
+
+  .canvas-agent-stack button:disabled {
+    opacity: 0.42;
+    cursor: default;
+  }
+
+  .canvas-agent-stack :is(button, select, summary):focus-visible {
+    outline: 2px solid var(--forma-selection);
+    outline-offset: 1px;
+  }
+
+  .canvas-agent-progress {
+    min-width: 0;
+    flex: 1;
+    display: flex;
+    align-items: start;
+    flex-direction: column;
+    gap: 4px;
+    line-height: 19px;
+  }
+
+  .canvas-agent-reply {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    justify-content: space-between;
+    padding: 6px 8px;
+    border: none;
+    border-radius: 7px;
+    background: var(--bg-input);
+    text-align: left;
+    color: var(--text-primary);
+    font-size: 12px;
+    cursor: pointer;
+  }
+  .canvas-agent-reply:hover {
+    background: var(--bg-input-hover);
+  }
+  .canvas-agent-reply span:first-child {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    overflow-wrap: anywhere;
+    line-height: 18px;
+  }
+  .canvas-agent-reply span:last-child {
+    flex: none;
+    color: var(--forma-action);
+    font-size: 11px;
+  }
+
+  .canvas-agent-error,
+  .canvas-agent-hud-stale {
+    color: var(--figma-danger);
+    overflow-wrap: anywhere;
+    margin: 0;
+    max-height: 54px;
+    overflow: auto;
+  }
+
+  .canvas-agent-hud {
+    flex-wrap: wrap;
+  }
+
+  .canvas-agent-hud-actions {
+    margin-left: auto;
+    flex-wrap: wrap;
+    gap: 1px;
+  }
+
+  .canvas-agent-hud-summary {
+    flex: 1 1 116px;
+    font-weight: 500;
+  }
+
+  .codex-change-list summary {
+    cursor: pointer;
+    white-space: nowrap;
+    color: var(--text-secondary);
+  }
+
+  .codex-change-list p {
+    position: absolute;
+    bottom: calc(100% + 8px);
+    inset-inline: 0;
+    max-height: min(32dvh, 220px);
+    overflow: auto;
+    white-space: pre-line;
+    overflow-wrap: anywhere;
+    padding: 12px;
+    margin: 0;
+    background: var(--bg-elevated);
+    color: var(--text-primary);
+    border-radius: 10px;
+    box-shadow: var(--shadow-popover);
+  }
+
+  .canvas-agent-bar .agent-mention-popover {
+    max-height: min(240px, max(126px, calc(100dvh - 340px)));
+  }
+
+  .canvas-agent-stack[data-dock="top"]
+    :is(.codex-change-list p, .agent-mention-popover) {
+    bottom: auto;
+    top: calc(100% + 8px);
+  }
+
+  .canvas-agent-bar .agent-chips-row {
+    max-height: 54px;
+    overflow-y: auto;
+  }
+
+  .canvas-agent-bar .agent-mention-chip {
+    background: var(--forma-tint);
+    border: 1px solid transparent;
+  }
+
+  @container (max-width: 425px) {
+    .canvas-agent-model-chip {
+      max-width: 72px;
+    }
+    .canvas-agent-top-right {
+      gap: 0;
+    }
+    .canvas-agent-input-row {
+      flex-wrap: wrap;
+    }
+    .wave-canvas-bar-footer {
+      flex: 1 1 140px;
+    }
+    .canvas-agent-bar .wave-composer-pill-btn,
+    .canvas-agent-bar .wave-composer-route-pill {
+      padding-inline: 4px;
+      height: 22px;
+    }
+  }
+
+  @container (max-width: 320px) {
+    .canvas-agent-bar-top {
+      flex-wrap: wrap;
+    }
+    .canvas-agent-scope-pill {
+      max-width: 100%;
+    }
+    .canvas-agent-top-right {
+      margin-left: auto;
+    }
+  }
+
+  @media (max-height: 530px) {
+    .canvas-agent-bar {
+      gap: 4px;
+      padding-block: 7px;
+    }
+
+    .canvas-agent-bar textarea {
+      min-height: 28px;
+      padding-block: 3px;
+      max-height: 58px;
+    }
+
+    .canvas-agent-bar .agent-chips-row {
+      max-height: 29px;
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .canvas-selection-agent,
+    .canvas-agent-bar,
+    .canvas-agent-hud {
+      animation: agent-slide-up 140ms ease-out;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .canvas-agent-stack *,
+    .canvas-selection-agent {
+      animation: none;
+      transition: none;
+    }
+  }
+}

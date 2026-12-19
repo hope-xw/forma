@@ -7,6 +7,7 @@ import type {
   AgentMention,
   GenerationMode,
   RecalledEpisodePayload,
+  RoutingPreference,
   ScopeProposal,
 } from "../agent-client";
 
@@ -29,7 +30,7 @@ export interface ExternalChatRequest {
 export type ComposerInput = Pick<
   ExternalChatRequest,
   "prompt" | "mentions" | "attachments"
->;
+> & { routingPreference?: RoutingPreference };
 
 export interface ChatMessage extends Pick<
   AgentChatResult,
@@ -137,19 +138,57 @@ export function codexEditPrompts(
   ];
 }
 
-export const SELECTION_PROMPTS = [
+const SELECTION_PROMPTS = [
   "优化留白与视觉层次",
   "整理为自动布局",
   "切换为深色主题风格",
-  "补充交互状态与按钮",
 ];
 
-export const PAGE_PROMPTS = [
+const PAGE_PROMPTS = [
   "生成 H5 登录页",
   "生成 SaaS 数据看板",
   "设计电商商品详情卡",
-  "生成移动端个人中心",
 ];
+
+export function contextualStarters(
+  selectedNode: DesignDocument["nodes"][number] | null | undefined,
+  document: DesignDocument,
+  selectionCount: number,
+): string[] {
+  if (selectionCount > 1) {
+    return ["统一选中图层的样式", "将选中图层等距排列", "整理为自动布局"];
+  }
+  if (!selectedNode) {
+    return PAGE_PROMPTS;
+  }
+  if (selectedNode.type === "text") {
+    return [
+      "精简文案，保留原意",
+      "优化字号、行高与对比度",
+      "翻译为英文并调整排版",
+    ];
+  }
+  if (
+    selectedNode.type === "button" ||
+    /按钮|\bbutton\b/iu.test(selectedNode.name)
+  ) {
+    return ["增强按钮对比度", "精简按钮文案", "统一圆角与内边距"];
+  }
+  if (selectedNode.type === "frame" || selectedNode.type === "section") {
+    const hasChildren = document.nodes.some(
+      (n) => n.parentId === selectedNode.id,
+    );
+    if (!hasChildren) {
+      return [
+        "生成完整移动端界面",
+        "添加顶部导航与卡片列表",
+        "生成登录与注册表单",
+      ];
+    }
+    return SELECTION_PROMPTS;
+  }
+  return ["优化圆角与阴影质感", "绑定设计系统变量", "生成一组状态变体"];
+}
 
 const OPERATION_LABELS: Record<string, string> = {
   create: "新增",

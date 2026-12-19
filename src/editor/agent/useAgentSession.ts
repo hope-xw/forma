@@ -104,7 +104,6 @@ import {
   hasConfiguredAgentHint,
   formatContextWindow,
   type SkillSummary,
-  providerBadgeStyle,
   readImageFileAsAttachment,
   streamHarnessChat,
   submitHarnessBridgeResult,
@@ -125,8 +124,7 @@ import {
 import {
   codexEditPrompts,
   mentionIdentity,
-  PAGE_PROMPTS,
-  SELECTION_PROMPTS,
+  contextualStarters,
   type AppliedProposalEvent,
   type ComposerInput,
   type ComposerMention,
@@ -263,6 +261,9 @@ export interface AgentPanelProps {
       })
     | null;
   cancelToken?: number;
+  registerCanvasDraftReceiver?(
+    receive: ((draft: ComposerInput) => boolean) | null,
+  ): void;
   inlineAgentOpen?: boolean;
   onCanvasEngineChange?(options: CanvasEngineOptions): void;
   onBusyChange?(
@@ -270,6 +271,8 @@ export interface AgentPanelProps {
     progressText: string,
     error: string,
     progressSource?: LiveTextSource,
+    thoughtSource?: LiveTextSource,
+    completion?: { id: string; text: string },
   ): void;
   onUndoLastApply?(): void;
 }
@@ -381,6 +384,7 @@ export function useAgentSession({
   externalChatRequest,
   cancelToken,
   onBusyChange,
+  registerCanvasDraftReceiver,
   inlineAgentOpen = false,
   onCanvasEngineChange,
   onUndoLastApply,
@@ -901,22 +905,47 @@ export function useAgentSession({
     };
   }, []);
 
-  const latestStep = liveTimeline.at(-1);
-  const progressSource =
-    busy && inlineAgentOpen && (localCodex || latestStep?.status !== "running")
-      ? replySource
+  // Keep the visible answer mounted while a tool runs. A completed step
+  // must never be presented as the task that is currently running.
+  const progressSource = busy && inlineAgentOpen ? replySource : undefined;
+  const canvasThought = busy && inlineAgentOpen ? thoughtSource : undefined;
+  const latestProgressText = busy
+    ? liveTimeline.find((item) => item.status === "running")?.title ||
+      liveStatus
+    : "";
+  const lastMessage = messages.at(-1);
+  const completedReply =
+    !busy &&
+    !activeProposal &&
+    !error &&
+    lastMessage?.role === "assistant" &&
+    !lastMessage.discarded &&
+    !lastMessage.rolledBack
+      ? lastMessage
       : undefined;
-  const latestProgressText =
-    !busy || progressSource
-      ? ""
-      : latestStep?.title ||
-        (thoughtSource ? "正在思考…" : liveStatus || "正在连接设计 Agent…");
+  const replyId = completedReply?.id;
+  const replySummary = completedReply?.text || completedReply?.summary;
   const onBusyChangeRef = useRef(onBusyChange);
   onBusyChangeRef.current = onBusyChange;
 
   useEffect(() => {
-    onBusyChangeRef.current?.(busy, latestProgressText, error, progressSource);
-  }, [busy, latestProgressText, error, progressSource]);
+    onBusyChangeRef.current?.(
+      busy,
+      latestProgressText,
+      error,
+      progressSource,
+      canvasThought,
+      replyId && replySummary ? { id: replyId, text: replySummary } : undefined,
+    );
+  }, [
+    busy,
+    latestProgressText,
+    error,
+    progressSource,
+    canvasThought,
+    replyId,
+    replySummary,
+  ]);
 
   function markApplied(
     proposal: PendingAgentProposal,
@@ -2037,7 +2066,7 @@ export function useAgentSession({
           });
           break;
         case "harness_init":
-          setLiveStatus("正在读取设计需求…");
+          setLiveStatus("");
           bridgeToken = ev.bridgeToken;
           stopDraftRef.current = async (taskId) => {
             if (!isCurrent() || ev.runId !== bridgeRunId)
@@ -2052,6 +2081,7 @@ export function useAgentSession({
           setLastRouteInfo(ev.routeInfo);
           break;
         case "thought_delta":
+          if (ev.delta) setLiveStatus("");
           if (!thought && ev.delta) setThoughtSource(reasoning);
           thought += ev.delta;
           reasoning.publish(thought);
@@ -2063,6 +2093,7 @@ export function useAgentSession({
             replyStep = undefined;
           } else {
             if (!ev.delta) break;
+            setLiveStatus("");
             if (replyStep !== ev.step) {
               replyStepStart = replyText.length;
               if (replyText) replyText += "\n\n";
@@ -2075,6 +2106,7 @@ export function useAgentSession({
           response.publish(replyText, ev.discardStep);
           break;
         case "tool_start":
+          setLiveStatus("");
           recordStep({
             id: ev.callId,
             step: ev.step,
@@ -2086,6 +2118,7 @@ export function useAgentSession({
           });
           break;
         case "tool_result":
+          setLiveStatus("");
           recordStep({
             id: ev.callId,
             step: ev.step,
@@ -2103,7 +2136,11 @@ export function useAgentSession({
           previewTurn?.update(ev);
           break;
         case "working_state":
-          setLiveStatus(ev.state.currentLabel);
+          setLiveStatus(
+            ev.state.currentLabel.startsWith("正在")
+              ? ev.state.currentLabel
+              : "",
+          );
           setActivePageTasks(ev.state.tasks ?? []);
           onWorkingStateChange?.(ev.state);
           if (ev.state.tasks?.length) {
@@ -2298,15 +2335,9 @@ export function useAgentSession({
         result = await streamAgentChat(
           { ...context, executor: "local-codex", selectionCount: count },
           (ev) => {
-            if (isCurrent())
-              recordStep({
-                id: ev.stage,
-                step: timeline.length,
-                kind: "tool",
-                title: ev.message,
-                detail: ev.detail,
-                status: "running",
-              });
+            // Local Codex sends sequential progress notices without matching
+            // tool_result events. A new phase or reply supersedes the old one.
+            if (isCurrent()) setLiveStatus(ev.message);
           },
           controller.signal,
           undefined,
@@ -2590,7 +2621,7 @@ export function useAgentSession({
         assistantMsg.stoppedReason === "completed" &&
         !incompleteTurnSummary(assistantMsg)
       ) {
-        setStatusNote("正在打包本轮设计交付物…");
+        setLiveStatus("正在打包交付文件");
         assistantMsg.delivery = await prepareTurnDelivery({
           doc: liveDoc,
           kinds: requested,
@@ -2600,7 +2631,7 @@ export function useAgentSession({
           appVersion,
         });
         if (!isCurrent()) return;
-        setStatusNote("");
+        setLiveStatus("");
       }
       const unseen = response.unpainted(assistantMsg.text);
       if (unseen && (result.reply || replyText))
@@ -2608,7 +2639,8 @@ export function useAgentSession({
       setMessages((prev) => [...prev, assistantMsg]);
       if (
         inputReq.fromCanvas &&
-        (assistantMsg.scopeProposal || (effectiveLocalCodex && !proposal))
+        (assistantMsg.scopeProposal ||
+          (effectiveLocalCodex && !proposal && assistantMsg.mode === "clarify"))
       )
         window.dispatchEvent(new Event(canvasScopeReady));
 
@@ -2757,6 +2789,8 @@ export function useAgentSession({
     });
   }
 
+  const localContextBlocked =
+    localCodex && Boolean(attachments.length || mentions.length);
   function submitComposer(
     card = latestAssistant,
     canvasInput?: ComposerInput & {
@@ -2771,6 +2805,8 @@ export function useAgentSession({
     },
     retry = false,
   ) {
+    // A source switch must never redirect a draft to the gateway or silently drop references.
+    if (!canvasInput && !retry && localContextBlocked) return;
     let input: ComposerInput = retry
       ? { prompt: "", mentions: [], attachments: [] }
       : { prompt, mentions, attachments };
@@ -3009,11 +3045,48 @@ export function useAgentSession({
   }
 
   const supportsVision = Boolean(activeProfile?.capabilities.supportsVision);
-  const quickPrompts = localCodex
-    ? codexEditPrompts(selectedNode, selectionCount)
-    : hasSelection
-      ? SELECTION_PROMPTS
-      : PAGE_PROMPTS;
+  // A canvas draft is handed over only after the receiving editor has
+  // accepted it. Never overwrite a prompt, reference or an in-flight request.
+  useLayoutEffect(() => {
+    if (!registerCanvasDraftReceiver) return;
+    registerCanvasDraftReceiver((draft) => {
+      if (
+        busy ||
+        prompt ||
+        mentions.length ||
+        attachments.length ||
+        activeProposal ||
+        (localCodex && (draft.mentions.length || draft.attachments?.length))
+      )
+        return false;
+      setPrompt(draft.prompt);
+      setMentions(draft.mentions);
+      setAttachments(draft.attachments ?? []);
+      if (draft.routingPreference)
+        setRoutingPreference(draft.routingPreference);
+      setMentionOpen(false);
+      requestAnimationFrame(() =>
+        composerRef.current?.focus({ preventScroll: true }),
+      );
+      return true;
+    });
+    return () => registerCanvasDraftReceiver(null);
+  }, [
+    registerCanvasDraftReceiver,
+    busy,
+    localCodex,
+    prompt,
+    mentions,
+    attachments,
+    activeProposal,
+  ]);
+  const quickPrompts = useMemo(
+    () =>
+      localCodex
+        ? codexEditPrompts(selectedNode, selectionCount)
+        : contextualStarters(selectedNode, document, selectionCount),
+    [localCodex, selectedNode, document, selectionCount],
+  );
   const activeModels =
     activeProfile && activeProfile.models.length > 0
       ? activeProfile.models
@@ -3026,22 +3099,10 @@ export function useAgentSession({
             },
           ]
         : [];
-  const profileBadge = activeProfile
-    ? providerBadgeStyle(activeProfile.providerId)
-    : null;
-
   const showProjectContextStrip =
     Boolean(activeProject) ||
     activeProject === undefined ||
     Boolean(projectDefaultId && !installedDefaultId && onInstallProjectLibrary);
-
-  const scopeBadgeLabel = selectedNode
-    ? `选区 · ${selectedNode.name}`
-    : selection
-      ? "当前选区"
-      : selectionCount > 1
-        ? `已选 ${selectionCount} 层`
-        : "当前页面";
 
   const activeModelSummary =
     !localCodex && engineMode === "managed-cli"
@@ -3205,6 +3266,8 @@ export function useAgentSession({
     setAppliedRevision(null);
   }
 
+  const showApplied =
+    !busy && appliedRevision === document.revision && !activeProposal;
   function messageProps(msg: SessionMessage) {
     return {
       msg,
@@ -3216,7 +3279,11 @@ export function useAgentSession({
         document.nodes.some((n) => n.id === msg.delivery?.startId),
       onPreviewDelivery: onOpenPrototypePreview,
       isLatestAssistant: msg === latestAssistant,
-      canRollbackTurn: canRollback && msg.id === undoableTurn,
+      canRollbackTurn:
+        !showApplied &&
+        !incompleteSummary &&
+        canRollback &&
+        msg.id === undoableTurn,
       onRollbackTurn: rollbackLatest,
       onFocusNode:
         focusNode ??
@@ -3272,6 +3339,7 @@ export function useAgentSession({
       isSubmitKey &&
       prompt.trim() &&
       connection === "ready" &&
+      !localContextBlocked &&
       (!localCodex || selectionCount <= 1) &&
       !busy &&
       !lifetimeInvalid
@@ -3316,13 +3384,14 @@ export function useAgentSession({
               contextTurns(activeSession.current).length > 4,
             ),
             onSelectSession: selectSession,
-            onNewSession: startNewSession,
+            onNewSession() {
+              startNewSession();
+              composerRef.current?.focus({ preventScroll: true });
+            },
             onDeleteSession: deleteSession,
             onCompactContext: compactSession,
           },
-      selectedNode,
-      selectionCount,
-      scopeBadgeLabel,
+
       episodes,
       memoryScope,
       drawerToggleRef,
@@ -3368,6 +3437,7 @@ export function useAgentSession({
     },
     drawer: memoryDrawerOpen ? drawer : null,
     conversation: {
+      sessionId: activeSession.current?.id,
       activePageTasks: busy ? activePageTasks : [],
       async onStopPageDraft(taskId: string) {
         if (!stopDraftRef.current) throw Error("本次设计已结束");
@@ -3381,7 +3451,6 @@ export function useAgentSession({
       onResumeIncomplete: resumeRemainingScreens,
       localCodex,
       isEmptyConversation,
-      selectedNode,
       selectionCount,
       hasSelection,
       connection,
@@ -3391,22 +3460,25 @@ export function useAgentSession({
       connect,
       quickPrompts,
       choosePrompt(chip: string) {
-        setPrompt(chip);
+        setPrompt((previous) =>
+          previous.trim() ? previous.trimEnd() + "\n" + chip : chip,
+        );
         composerRef.current?.focus();
       },
       messages,
       messageProps,
       busy,
       liveTimeline,
-      liveStatus,
+      liveStatus: latestProgressText,
       thoughtSource,
       replySource,
-      get liveThoughtText() {
-        return thoughtSource?.text ?? "";
-      },
       get liveText() {
         return replySource?.text ?? "";
       },
+      get liveThoughtText() {
+        return thoughtSource?.text ?? "";
+      },
+
       elapsedSec,
       onFocusNode:
         focusNode ??
@@ -3421,8 +3493,7 @@ export function useAgentSession({
             onDiscard: handleDiscardProposal,
           }
         : null,
-      showApplied:
-        !busy && appliedRevision === document.revision && !activeProposal,
+      showApplied,
       episodeSavedNote,
       canPlayPrototype,
       onOpenPrototypePreview,
@@ -3480,6 +3551,10 @@ export function useAgentSession({
       onLocalCodexChange,
       selectionCount,
       singleSelection: !!selection && selectionCount === 1,
+      selectionLabel:
+        selectionCount > 1 ? `已选 ${selectionCount} 层` : selectedNode?.name,
+      locateSelection:
+        selection && focusNode ? () => focusNode(selection) : undefined,
       picker,
       libraries: Object.values(document.libraries ?? {}),
       selectedLibraryId,
@@ -3487,10 +3562,11 @@ export function useAgentSession({
       mentions,
       attachments,
       activeSkills,
+      localContextBlocked,
       hasContext: Boolean(
         mentions.length ||
         attachments.length ||
-        (connectedProfileId && activeSkills.length),
+        (!localCodex && connectedProfileId && activeSkills.length),
       ),
       skills: connectedProfileId ? skills : null,
       skillError,
@@ -3521,6 +3597,7 @@ export function useAgentSession({
       effectiveExplorationCount,
       setExplorationCount,
       mentionOpen,
+      setMentionOpen,
       toggleMentions() {
         setMentionOpen((v) => !v);
       },
@@ -3531,7 +3608,6 @@ export function useAgentSession({
       handleAddImages,
       activeProfile,
       activeModelSummary,
-      profileBadge,
       switchingModel,
       handleModelSwitch,
       activeModels,

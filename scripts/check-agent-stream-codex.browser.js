@@ -29,10 +29,18 @@ async (page) => {
     const start = performance.now(),
       events = [];
     window.formaLiveMetrics = events;
+    window.formaActivity = [];
     window.formaStreamStart = start;
     let prev = 0,
       prevCount = 1;
     const observer = new MutationObserver(() => {
+      const phase = document.querySelector("[data-agent-activity]")?.dataset
+        .agentActivity;
+      if (phase && window.formaActivity.at(-1)?.phase !== phase)
+        window.formaActivity.push({
+          ms: Math.round(performance.now() - start),
+          phase,
+        });
       const text =
         document.querySelector("[data-agent-live-reply] .agent-msg-text")
           ?.innerText ?? "";
@@ -76,6 +84,7 @@ async (page) => {
     reason: result?.stoppedReason,
     textDeltas: rows.filter((r) => r?.type === "text_delta").length,
     events: await page.evaluate(() => window.formaLiveMetrics),
+    activity: await page.evaluate(() => window.formaActivity),
   };
   await fs.writeFile(
     dir + "/codex.json",

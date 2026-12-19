@@ -504,6 +504,7 @@ try {
     "sketch",
     async ({ page, agent, click, b, label, log, snapshot }) => {
       await agent();
+      await click("添加内容与工具");
       log("uploadOffline", [
         await b("上传参考图").isDisabled(),
         await b("上传参考图").getAttribute("title"),
@@ -668,7 +669,9 @@ try {
     await attach.setInputFiles(["one", "two", "three"].map(picture));
     const n = () => a.locator('[aria-label^="移除参考图"]').count();
     await page.waitForTimeout(200);
+    await click("添加内容与工具");
     log("three", [await n(), await b("上传参考图").isDisabled()]);
+    await page.keyboard.press("Escape");
     await snapshot();
     for (const id of ["two", "one", "three"]) {
       await click("移除参考图 " + id + ".png");
@@ -676,11 +679,13 @@ try {
     }
     await label("切换当前模型").selectOption("local-text");
     await page.waitForTimeout(400);
+    await click("添加内容与工具");
     log("text", [
       await b("上传参考图").isDisabled(),
       await b("上传参考图").getAttribute("data-tip-desc"),
     ]);
     await snapshot("text");
+    await page.keyboard.press("Escape");
     await label("切换当前模型").selectOption("local-vision");
     await page.waitForTimeout(280);
   });
@@ -693,11 +698,13 @@ try {
       log("empty", await b("生成设计").isDisabled());
       await click("生成 H5 登录页");
       log("quick", (await field.inputValue()).slice(0, 120));
+      await click("添加内容与工具");
       const r = [];
       for (const v of ["fast", "flagship", "auto", ""]) {
         await route.selectOption(v);
         r.push(await route.inputValue());
       }
+      await page.keyboard.press("Escape");
       log("route", r);
       await field.fill("设计一个报名页");
       await click("生成设计");
@@ -992,7 +999,9 @@ try {
         await m.getByLabel("搜索供应商").inputValue(),
       ]);
       await page.keyboard.press("Escape");
-      const flag = b("联网参考");
+      const flag = page.locator(
+        '.agent-panel-root:visible .agent-tools-menu button[aria-label="联网参考"]',
+      );
       const requests = [];
       await page.route("**/api/agent/chat", async (r) => {
         const o = r.request().postDataJSON();
@@ -1003,7 +1012,10 @@ try {
         await r.abort();
       });
       for (let i = 0; i < 3; i++) {
-        if (i) await flag.click();
+        if (i) {
+          await click("添加内容与工具");
+          await flag.click();
+        }
         await page.waitForTimeout(150);
         log("switch" + i, await flag.getAttribute("aria-pressed"));
         await label("设计需求").fill(
@@ -1025,7 +1037,10 @@ try {
   );
   await run("search", async ({ page, agent, b, click, log, snapshot }) => {
     await agent();
-    const toggle = b("联网参考");
+    await click("添加内容与工具");
+    const toggle = page.locator(
+      '.agent-panel-root:visible .agent-tools-menu button[aria-label="联网参考"]',
+    );
     log("initial", [
       await toggle.isEnabled(),
       await toggle.getAttribute("aria-pressed"),

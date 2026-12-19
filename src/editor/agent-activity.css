@@ -1,0 +1,157 @@
+@layer panels {
+  .agent-activity {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+    max-width: 100%;
+    min-height: 22px;
+    color: var(--text-secondary);
+    font-size: 12px;
+    line-height: 18px;
+  }
+
+  .agent-activity [role="status"] {
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+
+  .agent-activity small {
+    font-size: 11px;
+    color: var(--text-muted);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+
+  /* The caret must not wrap onto a new line when text fills the last pixel. */
+  .agent-chat-thread [data-agent-live-reply] .agent-msg-text::after {
+    margin-inline: 2px -4px;
+  }
+  .agent-chat-thread:not(:has([data-agent-activity="streaming"]))
+    [data-agent-live-reply]
+    .agent-msg-text::after {
+    visibility: hidden;
+  }
+
+  .agent-activity-pulse {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    gap: 3px;
+    height: 12px;
+  }
+
+  .agent-activity-pulse i {
+    display: block;
+    background-color: var(--forma-action);
+    border-radius: 50%;
+    width: 4px;
+    height: 4px;
+  }
+
+  .harness-timeline {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .harness-timeline details {
+    margin: 0;
+    border-top: 0;
+    padding-top: 0;
+  }
+
+  .harness-timeline .harness-thought-drawer {
+    border: 0;
+    padding: 0;
+  }
+  .harness-timeline .harness-thought-drawer pre {
+    border-inline-start: 2px solid var(--border-subtle);
+    padding-inline-start: 8px;
+    margin-block: 4px;
+  }
+  .harness-timeline details > summary {
+    list-style: none;
+    display: flex;
+    gap: 5px;
+    width: fit-content;
+    min-height: 24px;
+    align-items: center;
+    cursor: pointer;
+    color: var(--text-secondary);
+    font-size: 12px;
+  }
+
+  .harness-timeline summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .harness-timeline summary:is(:hover, :focus-visible) {
+    color: var(--forma-action);
+  }
+  .harness-timeline details[open] > summary > svg {
+    transform: rotate(90deg);
+  }
+  .harness-history-notice {
+    color: var(--figma-danger);
+    font-size: 11px;
+  }
+  .harness-history-body {
+    max-height: min(26vh, 220px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+  .harness-history-body > .harness-thought-drawer {
+    margin-block: 6px;
+  }
+
+  .harness-timeline .harness-step {
+    align-items: start;
+    line-height: 1.5;
+    padding-block: 6px;
+    font-size: 11.5px;
+  }
+  .harness-timeline .harness-step > div {
+    min-width: 0;
+  }
+  .harness-timeline .harness-step .harness-step-status {
+    font-size: 11px;
+    max-width: 40%;
+    justify-content: flex-end;
+  }
+  .harness-timeline
+    .harness-step:is([data-status="warning"], [data-status="error"])
+    .harness-step-status {
+    color: var(--figma-danger);
+    background: var(--figma-danger-bg);
+  }
+  .harness-step .harness-step-status small {
+    font-size: inherit;
+    font-variant-numeric: tabular-nums;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .agent-activity-pulse i {
+      animation: agent-activity-wave 1.35s ease-in-out infinite;
+    }
+    .agent-activity-pulse i:nth-child(2) {
+      animation-delay: -1.18s;
+    }
+    .agent-activity-pulse i:nth-child(3) {
+      animation-delay: -1.01s;
+    }
+    .harness-timeline summary > svg {
+      transition: transform 140ms ease-out;
+    }
+    @keyframes agent-activity-wave {
+      0%,
+      58%,
+      100% {
+        opacity: 0.45;
+        transform: translateY(0);
+      }
+      29% {
+        opacity: 1;
+        transform: translateY(-2px);
+      }
+    }
+  }
+}

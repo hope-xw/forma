@@ -60,6 +60,7 @@ export interface ContextMenuProps {
   onSelectMatching?(): void;
   onToggleDevStatus?(): void;
   onPromoteModule?(): void;
+  onEditWithAgent?(): void;
   onOpenSketchReconstruct?(node?: DesignNode): void;
   onDropPinAtNode?(node: DesignNode): void;
 }
@@ -72,6 +73,7 @@ export function ContextMenu({
   onSelectMatching,
   onToggleDevStatus,
   onPromoteModule,
+  onEditWithAgent,
   onOpenSketchReconstruct,
   onDropPinAtNode,
 }: ContextMenuProps) {
@@ -356,6 +358,25 @@ export function ContextMenu({
           : (["paste", "pasteHere", "selectAll", "undo", "redo"] as const)
         ).map(command)}
         <hr />
+        {nodes.length > 0 &&
+          onEditWithAgent &&
+          !e.devMode &&
+          !e.hasPreview &&
+          !locked &&
+          !inside && (
+            <button
+              type="button"
+              role="menuitem"
+              onMouseEnter={() => setOpenGroup(null)}
+              onClick={() => {
+                close();
+                onEditWithAgent();
+              }}
+            >
+              <span>用 AI 优化选区</span>
+              <kbd>⌘↵</kbd>
+            </button>
+          )}
         {nodes.length > 0 && (
           <button
             role="menuitem"

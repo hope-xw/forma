@@ -1211,32 +1211,4 @@
     opacity: 0.44;
     cursor: not-allowed;
   }
-
-  .wave-canvas-bar-footer {
-    display: flex;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 6px;
-    padding-top: 1px;
-  }
-
-  .canvas-agent-bar .wave-composer-pill-btn {
-    height: 22px;
-    padding: 0 8px;
-    border-radius: 99px;
-    background: var(--bg-input);
-    border: 1px solid var(--border-subtle);
-    font-size: 10.5px;
-  }
-
-  .canvas-agent-bar .wave-composer-pill-btn.is-active {
-    background: var(--figma-purple-tint, rgba(151, 71, 255, 0.16));
-    border-color: var(--figma-purple);
-    color: var(--text-primary);
-  }
-
-  .canvas-agent-bar .wave-composer-route-pill {
-    height: 22px;
-    background: var(--bg-input);
-  }
 }

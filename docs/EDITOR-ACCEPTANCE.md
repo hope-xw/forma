@@ -1,5 +1,9 @@
 # Forma 手动设计与交付验收
 
+**2026-12-19 · 0.34.0 选区改稿和对话反馈**　[24 个场景与对照](evidence/2026-12-19/agent-experience/index.html) · [分段回放](evidence/2026-12-19/agent-experience/activity.mp4) · [实测与命令](evidence/2026-12-19/agent-experience/README.md) · [发行检查](evidence/2026-12-19/agent-experience/checks/regression.json) · [桌面包](evidence/2026-12-19/desktop-0.34.0.json)
+
+选中图层点「AI 改稿」，可转到侧栏继续，保留引用、图片和路由。沉默 900 ms 后保留正文并显示等待状态。macOS 27.3 arm64、Chrome 159 的 74 条既有流程和 4 条新增流程分批验完，42 个独立导出工程通过。三浏览器抽查选区、侧栏、消息和分段对话。托管 Codex CLI 真实茶单一次，其他供应商与失败情形采用受控回放。未覆盖所有在线模型和实体手机。
+
 **0.33.0 已发布**　[GitHub Release](https://github.com/hope-xw/forma/releases/tag/v0.33.0) · [只读安装包验收](evidence/2026-12-19/desktop-0.33.0.json) · [源码重建和公开下载](evidence/2026-12-19/selection-review/release/README.md) · [长图及逐位置操作](evidence/2026-12-19/selection-review/index.html)
 
 **2026-12-19 · 选区操作与品牌配色**　[可离线查看的前后长图与逐项结果](evidence/2026-12-19/selection-review/index.html) · [复验记录和边界](evidence/2026-12-19/selection-review/README.md) · [回归清单](evidence/2026-12-19/selection-review/release/regression.json)

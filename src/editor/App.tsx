@@ -152,6 +152,7 @@ import {
   type AppliedProposalEvent,
   type ExternalChatRequest,
 } from "./AgentPanel";
+import type { ComposerInput } from "./agent/agent-copy";
 import {
   CanvasAgentBar,
   type CanvasAgentBarProps,
@@ -789,6 +790,15 @@ export function App(options: AppProps) {
     fileName: string;
   } | null>(null);
   const [inlineAgentOpen, setInlineAgentOpen] = useState(false);
+  const canvasDraftReceiver = useRef<
+    ((draft: ComposerInput) => boolean) | null
+  >(null);
+  const registerCanvasDraftReceiver = useCallback(
+    (receive: typeof canvasDraftReceiver.current) => {
+      canvasDraftReceiver.current = receive;
+    },
+    [],
+  );
   const [canvasEngine, setCanvasEngine] =
     useState<CanvasAgentBarProps["engine"]>();
   const [agentStatus, setAgentStatus] = useState<AgentStatusResponse | null>(
@@ -855,6 +865,8 @@ export function App(options: AppProps) {
     busy: boolean;
     progressText: string;
     progressSource?: LiveTextSource;
+    thoughtSource?: LiveTextSource;
+    completion?: CanvasAgentBarProps["completion"];
     error: string;
   }>({
     busy: false,
@@ -896,6 +908,7 @@ export function App(options: AppProps) {
   toggleDevModeRef.current = toggleDevMode;
   const [inlineAgentFocusTick, setInlineAgentFocusTick] = useState(0);
   const openInlineAgent = () => {
+    if (compact) setCompactPanel(null);
     setInlineAgentOpen(true);
     setInlineAgentFocusTick((n) => n + 1);
   };
@@ -3188,6 +3201,7 @@ export function App(options: AppProps) {
                   onRollbackAgentTurn={editor.rollbackAgentTurn}
                   sectionPreviews={sectionPreviews}
                   inlineAgentOpen={inlineAgentOpen}
+                  registerCanvasDraftReceiver={registerCanvasDraftReceiver}
                   onCanvasEngineChange={setCanvasEngine}
                   onWorkingStateChange={setAgentWorkingState}
                   onExplorationReady={(ids) => {
@@ -3250,12 +3264,21 @@ export function App(options: AppProps) {
                   viewportCenter={editor.api.current?.center()}
                   externalChatRequest={externalChatRequest}
                   cancelToken={agentCancelToken}
-                  onBusyChange={(busy, progressText, error, progressSource) =>
+                  onBusyChange={(
+                    busy,
+                    progressText,
+                    error,
+                    progressSource,
+                    thoughtSource,
+                    completion,
+                  ) =>
                     setAgentBusyState({
                       busy,
                       progressText,
                       error,
                       progressSource,
+                      thoughtSource,
+                      completion,
                     })
                   }
                   onUndoLastApply={() => editor.undo()}
@@ -3316,7 +3339,12 @@ export function App(options: AppProps) {
             activeCommentId={activeCommentId}
             onSelectComment={setActiveCommentId}
             onUpdateComments={updateComments}
-            onOpenInlineAgent={() => setInlineAgentOpen((v) => !v)}
+            onOpenInlineAgent={
+              inlineAgentOpen
+                ? () => setInlineAgentOpen(false)
+                : openInlineAgent
+            }
+            inlineAgentOpen={inlineAgentOpen}
             pinToolActive={pinToolActive}
             onTogglePinTool={() => setPinToolActive((v) => !v)}
             pins={pins}
@@ -3441,7 +3469,17 @@ export function App(options: AppProps) {
           projectEpisodes={episodeArchive.pickerEpisodes}
           open={!devMode && inlineAgentOpen}
           focusTick={inlineAgentFocusTick}
-          onClose={() => setInlineAgentOpen(false)}
+          onClose={() => {
+            setInlineAgentOpen(false);
+            requestAnimationFrame(() => {
+              const stage = canvasStageRef.current;
+              const target =
+                stage?.querySelector<HTMLButtonElement>(
+                  ".canvas-selection-agent",
+                ) ?? stage;
+              target?.focus({ preventScroll: true });
+            });
+          }}
           document={agentDocument}
           selection={editor.selection.length === 1 ? editor.selection[0] : null}
           selectionCount={editor.selection.length}
@@ -3452,6 +3490,8 @@ export function App(options: AppProps) {
           busy={agentBusyState.busy}
           progressText={agentBusyState.progressText}
           progressSource={agentBusyState.progressSource}
+          thoughtSource={agentBusyState.thoughtSource}
+          completion={agentBusyState.completion}
           engine={canvasEngine}
           error={agentBusyState.error}
           onOpenConfig={openModelConfig}
@@ -3473,11 +3513,24 @@ export function App(options: AppProps) {
           onCancel={() => setAgentCancelToken((n) => n + 1)}
           onApplyProposal={applyPendingProposal}
           onDiscardProposal={discardPendingProposal}
+          transferDraft={(draft) =>
+            canvasDraftReceiver.current?.({
+              ...draft,
+              mentions: draft.mentions.map(capturePickerMention),
+            }) ?? false
+          }
           onOpenFullChat={() => {
             setTab("agent");
             if (compact) setCompactPanel("left");
             else setLeftOpen(true);
             setInlineAgentOpen(false);
+            requestAnimationFrame(() =>
+              leftPanelRef.current
+                ?.querySelector<HTMLElement>(
+                  '.agent-composer textarea:enabled, .agent-composer [aria-label="停止生成"]',
+                )
+                ?.focus({ preventScroll: true }),
+            );
           }}
         />
         <aside
@@ -4070,6 +4123,11 @@ export function App(options: AppProps) {
             editor={editor}
             position={menu}
             close={() => setMenu(null)}
+            onEditWithAgent={
+              !agentBusyState.busy && !pendingProposal
+                ? openInlineAgent
+                : undefined
+            }
             onWrapSection={() => editor.perform("wrapSection")}
             onSelectMatching={() => editor.perform("selectMatching")}
             onToggleDevStatus={() => editor.perform("toggleDevStatus")}

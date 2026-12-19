@@ -229,9 +229,6 @@
     position: relative;
     gap: 4px;
   }
-  .agent-panel-header:has(.harness-session-switcher) .agent-scope-badge {
-    display: none;
-  }
   .agent-panel-header:has(.harness-session-switcher) .agent-header-actions {
     gap: 1px;
   }
@@ -319,49 +316,11 @@
     min-height: min(40px, 26%);
     max-height: 60%;
   }
-  .agent-session-body > .agent-workspace-scroll {
-    flex: 1 0 min(38%, 136px);
-  }
-  .agent-compact-progress {
-    display: none;
-  }
-  @media (max-height: 760px) {
-    /* The prompt and configuration are disabled during a run. Leave the
-       active model and Stop in reach while the stream is visible. */
-    .agent-panel-root
-      .agent-composer-box:has(.agent-stop-circle)
-      > textarea:disabled,
-    .agent-panel-root
-      .agent-composer-actions:has(.agent-stop-circle)
-      > .agent-composer-tools {
-      display: none;
-    }
-    .agent-compact-progress {
-      display: inline;
-      padding-inline: 4px;
-      font-size: 11px;
-      color: var(--text-secondary);
-    }
-    .agent-session-body
-      > .wave-agent-direction-slot:has(
-        .wave-direction-toggle[aria-expanded="false"]
-      ) {
-      padding-block: 3px;
-      flex-shrink: 0;
-    }
-    .agent-session-body .wave-direction-bar {
-      padding-block: 2px;
-    }
-    .agent-session-body .wave-direction-title {
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-  }
   .agent-undo-bar.harness-incomplete-bar {
     flex: none;
     margin: 4px 10px;
     padding: 6px;
+    border-radius: 6px;
   }
   .harness-incomplete-bar .agent-undo-actions {
     gap: 4px;
@@ -371,17 +330,6 @@
     align-items: center;
     gap: 3px;
     padding-inline: 5px;
-  }
-  @media (max-height: 680px) {
-    .agent-session-body:has(+ .harness-incomplete-bar) {
-      display: block;
-      flex: 1;
-      min-height: 0;
-      overflow-y: auto;
-    }
-    .agent-session-body:has(+ .harness-incomplete-bar) .agent-workspace-scroll {
-      overflow: visible;
-    }
   }
   .harness-incomplete-bar .agent-undo-msg svg {
     color: var(--harness-amber-text);

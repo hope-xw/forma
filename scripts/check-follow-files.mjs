@@ -2802,6 +2802,7 @@ await run("agent", async () => {
   const d = await doc();
   D(Object.keys(d.libraries), [libs[0].id]);
   await click("AI 设计助手");
+  await click("添加内容与工具");
   await label("目标组件库").waitFor();
   const choices = await label("目标组件库").innerText();
   console.log(choices);
@@ -2821,6 +2822,7 @@ await run("duplicate", async () => {
     design([node("Demo")], "同名库", { libraries: { demo: l1, two: l2 } }),
   );
   await click("AI 设计助手");
+  await click("添加内容与工具");
   const field = label("目标组件库");
   await field.selectOption("demo");
   await field.selectOption("");
@@ -3203,6 +3205,7 @@ await run("agentTool", async () => {
   const d = await doc();
   D(Object.keys(d.libraries), [libs[0].id]);
   await click("AI 设计助手");
+  await click("添加内容与工具");
   await label("目标组件库").selectOption(libs[0].id);
   const ctx = {
       document: d,

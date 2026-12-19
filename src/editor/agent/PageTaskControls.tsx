@@ -36,7 +36,9 @@ export function StopDraftButton({
   const label =
     state === "failed"
       ? "停止失败，重试停止" + task.title + "的并行起稿"
-      : "停止" + task.title + "的并行起稿";
+      : { idle: "停止", pending: "正在停止", stopped: "已停止" }[state] +
+        task.title +
+        "的并行起稿";
   const Icon =
     state === "pending"
       ? Ellipsis
@@ -54,6 +56,7 @@ export function StopDraftButton({
       data-tip={label}
       data-tip-side="bottom"
       aria-busy={state === "pending"}
+      data-state={state}
       data-tip-desc="保留现有画布，由主任务补齐。其他页会继续，已发生的用量仍计入本次。"
       onClick={async () => {
         setState("pending");

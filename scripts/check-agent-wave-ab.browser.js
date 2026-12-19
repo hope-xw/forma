@@ -1101,6 +1101,7 @@ async (launcherPage) => {
     // =========================================================================
     await canvas.click({ position: { x: 20, y: 20 } }); // clear selection
     const toggle3Dir = page.getByRole("button", { name: "3方案并排探索" });
+    await button("添加内容与工具").click();
     await toggle3Dir.click();
     assert.equal(await toggle3Dir.getAttribute("aria-pressed"), "true");
     await page
@@ -1180,6 +1181,7 @@ async (launcherPage) => {
     await button("AI 设计助手").click();
 
     // Open Sketch Reconstruct Modal targeting the installed Code Connect library
+    await button("添加内容与工具").click();
     await button("截图或草图逆向重构").click();
     await sketchDialog.waitFor();
     await sketchDialog

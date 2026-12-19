@@ -186,13 +186,15 @@ async (page) => {
   // Model selector must appear automatically (NO "未连接模型"!)
   await page.getByLabel("切换当前模型", { exact: true }).waitFor();
   assert.equal(await page.getByText("未连接模型", { exact: true }).count(), 0);
-  // Bloated "创作设置" & "生成引擎模式" must be completely gone; inline library pill directly visible
+  // Bloated "创作设置" & "生成引擎模式" must be completely gone; library selection belongs in the tools menu
   assert.equal(
     await page.getByRole("button", { name: "创作设置", exact: true }).count(),
     0,
   );
   assert.equal(await page.getByLabel("生成引擎模式").count(), 0);
+  await page.getByRole("button", { name: "添加内容与工具" }).click();
   await page.getByLabel("目标组件库", { exact: true }).waitFor();
+  await page.keyboard.press("Escape");
 
   // 6. Verify dedicated MCP Integrations modal accessible from File Menu
   await page.getByLabel("文件菜单", { exact: true }).click();

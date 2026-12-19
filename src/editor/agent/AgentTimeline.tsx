@@ -2,6 +2,7 @@ import {
   AlertTriangle,
   BookOpen,
   CheckCircle2,
+  ChevronRight,
   Layers,
   LayoutGrid,
   LoaderCircle,
@@ -17,12 +18,10 @@ import { LiveText } from "./LiveText";
 
 export interface AgentTimelineProps {
   busy: boolean;
-  statusText?: string;
   thoughtText: string;
   thoughtSource?: LiveTextSource;
   items: HarnessTimelineItem[];
   compactionNote?: string;
-  elapsedSec?: number;
   onFocusNode?(nodeId: string): void;
 }
 
@@ -43,42 +42,46 @@ const statusLabels = {
   error: "失败",
 };
 
+// The final server receipt can also include the contents of the drawer.
+export function visibleSteps(
+  steps: HarnessTimelineItem[],
+  thoughtText?: string,
+) {
+  return thoughtText ? steps.filter((item) => item.kind !== "thought") : steps;
+}
+
 export function AgentTimeline({
   busy,
   thoughtText,
   thoughtSource,
-  statusText,
-  items,
+  items: steps,
   compactionNote,
-  elapsedSec = 0,
   onFocusNode,
 }: AgentTimelineProps) {
-  return (
-    <div className="harness-timeline">
+  const items = visibleSteps(steps, thoughtText);
+  if (!items.length && !thoughtText && !compactionNote) return null;
+  const content = (
+    <>
       {thoughtText && (
-        <details
-          className="harness-thought-drawer"
-          open={busy && items.length === 0}
-        >
+        <details className="harness-thought-drawer">
           <summary>
-            {busy && items.length === 0 ? "正在思考…" : "查看思考过程"}
+            <ChevronRight size={12} />
+            查看思考过程
           </summary>
           <pre>
             {thoughtSource ? <LiveText source={thoughtSource} /> : thoughtText}
           </pre>
         </details>
       )}
-      {busy && !thoughtText && !items.length && (
-        <div role="status" className="harness-step">
-          <LoaderCircle size={13} className="agent-spin" />
-          {statusText || "正在连接设计 Agent…"} <small>{elapsedSec}s</small>
-        </div>
-      )}
       {items.length > 0 && (
         <ol>
           {items.map((item) => {
             const Icon = icons[item.kind];
             const target = item.artboardId || item.createdNodeIds?.[0];
+            const prefix = item.title + " · ";
+            const detail = item.detail?.startsWith(prefix)
+              ? item.detail.slice(prefix.length)
+              : item.detail;
             const StateIcon =
               item.status === "running"
                 ? LoaderCircle
@@ -102,7 +105,7 @@ export function AgentTimeline({
                   >
                     {item.title}
                   </strong>
-                  {item.detail && <p>{item.detail}</p>}
+                  {detail && detail !== item.title && <p>{detail}</p>}
                   {target && onFocusNode && (
                     <button type="button" onClick={() => onFocusNode(target)}>
                       定位图层
@@ -129,7 +132,7 @@ export function AgentTimeline({
                         .filter(Boolean)
                         .join(" · ")
                     : statusLabels[item.status]}
-                  {item.durationMs !== undefined && (
+                  {item.durationMs !== undefined && item.durationMs > 0 && (
                     <small>
                       {item.durationMs < 1000
                         ? Math.round(item.durationMs) + "ms"
@@ -147,6 +150,27 @@ export function AgentTimeline({
           (item) =>
             item.kind === "compaction" && item.detail === compactionNote,
         ) && <p>{compactionNote}</p>}
+    </>
+  );
+  // Completed replies already own a disclosure that also contains skills
+  // and diagnostics. Only the live thread needs its own disclosure.
+  if (!busy || !items.length)
+    return <div className="harness-timeline">{content}</div>;
+  const warnings = items.filter(
+    (item) => item.status === "warning" || item.status === "error",
+  ).length;
+  return (
+    <div className="harness-timeline">
+      <details className="harness-history">
+        <summary>
+          <ChevronRight size={12} />
+          生成过程 · {items.length} 步
+          {warnings > 0 && (
+            <span className="harness-history-notice">{warnings} 条提醒</span>
+          )}
+        </summary>
+        <div className="harness-history-body">{content}</div>
+      </details>
     </div>
   );
 }

@@ -172,7 +172,6 @@ async (page) => {
       modelModal.getByRole("button", { name: "保存并启用" }).click(),
     ]);
     savedProfileId = (await createRes.json()).profile.id;
-    await page.keyboard.press("Escape");
     await modelModal.waitFor({ state: "hidden" });
     await button("图层").click();
     const search = page.getByLabel("搜索图层", { exact: true });

@@ -1,10 +1,15 @@
-// Each request owns its streams. Only the two text surfaces subscribe to deltas.
+// Each request owns its streams. Text and activity subscribe without re-rendering the editor.
 // The session always retains the complete, unpaced response for history and Stop.
 export class LiveTextSource {
   private listeners = new Set<(rewind: boolean) => void>();
   text = "";
   revealed = 0;
+  lastDeltaAt?: number;
   publish(text: string, rewind = false) {
+    // Switching from canvas to panel must not restart an old burst. Removing
+    // a failed attempt is also not evidence that the model is still writing.
+    if (rewind) this.lastDeltaAt = undefined;
+    else if (text && text !== this.text) this.lastDeltaAt = performance.now();
     this.text = text;
     if (rewind) this.revealed = text.length;
     this.listeners.forEach((listener) => listener(rewind));
@@ -21,6 +26,29 @@ export class LiveTextSource {
     this.listeners.add(listener);
     return () => this.listeners.delete(listener);
   }
+}
+
+export const REPLY_PAUSE_MS = 900;
+
+/** Only a recent, explicit reasoning event warrants the thinking label. */
+export function replyPhase(
+  source?: LiveTextSource,
+  thoughtSource?: LiveTextSource,
+  now = performance.now(),
+) {
+  const reply = source?.lastDeltaAt ?? -Infinity;
+  const thought = thoughtSource?.lastDeltaAt ?? -Infinity;
+  const remaining = Math.max(reply, thought) + REPLY_PAUSE_MS - now;
+  if (remaining > 0) {
+    return {
+      phase: thought > reply ? "thinking" : "streaming",
+      remaining,
+    } as const;
+  }
+  return {
+    phase: source?.text ? "paused" : "waiting",
+    remaining: 0,
+  } as const;
 }
 
 const grapheme = new Intl.Segmenter(undefined, { granularity: "grapheme" });

@@ -1,0 +1,367 @@
+@layer panels {
+  /* The conversation uses one column. Only the designer's request gets a bubble. */
+  .agent-panel-root .agent-msg {
+    min-width: 0;
+    gap: 6px;
+    color: var(--text-primary);
+    overflow-wrap: anywhere;
+    word-break: normal;
+    font-size: 13px;
+    line-height: 1.6;
+    border: none;
+  }
+  .agent-panel-root .agent-msg-user {
+    position: relative;
+    align-self: flex-end;
+    max-width: calc(100% - 30px);
+    padding: 8px 12px;
+    background: var(--bg-input);
+    border-radius: 14px 14px 4px 14px;
+  }
+  .agent-panel-root .agent-msg-assistant {
+    background: none;
+    padding: 0;
+  }
+  .agent-panel-root .agent-msg-head {
+    min-height: 24px;
+    justify-content: flex-start;
+    gap: 4px 8px;
+    font-size: 11px;
+    color: var(--text-secondary);
+  }
+  .agent-panel-root .agent-msg-role {
+    gap: 6px;
+    font-size: 12px;
+    color: var(--text-primary);
+  }
+  .agent-panel-root .agent-msg-role svg,
+  .agent-panel-root .proposal h3 svg {
+    color: var(--forma-action);
+  }
+  .agent-panel-root .agent-msg-text {
+    min-width: 0;
+    user-select: text;
+  }
+  .agent-panel-root .agent-msg-text code {
+    padding: 1px 4px;
+    border-radius: 4px;
+    background: var(--bg-input);
+    font-size: 0.92em;
+  }
+  .agent-request-receipt {
+    align-self: flex-end;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 11px;
+    color: var(--text-secondary);
+  }
+  .agent-request-receipt[data-requested="false"],
+  .agent-message-copy [role="status"] {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  .agent-message-copy {
+    margin-inline-start: auto;
+  }
+  .agent-msg-user .agent-message-copy {
+    position: absolute;
+    inset-inline-end: 100%;
+    top: 6px;
+    padding-inline-end: 4px;
+  }
+  .agent-message-copy[data-result="done"] button {
+    color: var(--forma-success);
+  }
+  .agent-message-copy[data-result="failed"] button {
+    color: var(--figma-danger);
+  }
+  @media (hover: hover) {
+    .agent-msg:not(:hover, :focus-within)
+      .agent-message-copy[data-result="ready"] {
+      opacity: 0;
+    }
+  }
+  .agent-msg .agent-msg-head .agent-msg-badge {
+    background: none;
+    border: 0;
+    padding: 0;
+    font-size: 11px;
+    font-weight: 500;
+  }
+  .agent-msg .agent-msg-badge:is([data-reverted], .is-discarded) {
+    color: var(--text-secondary);
+  }
+  .agent-msg .agent-msg-badge[data-incomplete] {
+    color: var(--harness-amber-text);
+  }
+  .agent-panel-root .agent-change-stats {
+    gap: 2px 10px;
+  }
+  .agent-change-stats .agent-cap-pill {
+    padding: 0;
+    font-size: 11px;
+    line-height: 1.5;
+    font-weight: 400;
+    background: transparent;
+    border: none;
+  }
+  .agent-panel-root .agent-proposal-ops,
+  .agent-msg .agent-delivery-explanation,
+  .agent-msg .agent-call-details {
+    padding-top: 0;
+    margin: 0;
+    border: none;
+    font-size: 12px;
+    color: var(--text-secondary);
+  }
+  .agent-msg .agent-call-details > small {
+    font-size: 11px;
+  }
+  .agent-msg .agent-detail-errors {
+    color: var(--figma-danger);
+  }
+  .agent-panel-root
+    :is(
+      .agent-call-details,
+      .agent-proposal-ops,
+      .agent-delivery-explanation,
+      .harness-plan
+    )
+    > summary {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    min-height: 24px;
+    font-size: 12px;
+    color: var(--text-secondary);
+    cursor: pointer;
+    list-style: none;
+    border-radius: 5px;
+  }
+  .agent-panel-root
+    :is(
+      .agent-call-details,
+      .agent-proposal-ops,
+      .agent-delivery-explanation,
+      .harness-plan
+    )
+    > summary::-webkit-details-marker {
+    display: none;
+  }
+  .agent-panel-root
+    :is(
+      .agent-call-details,
+      .agent-proposal-ops,
+      .agent-delivery-explanation,
+      .harness-plan
+    )
+    > summary:hover {
+    color: var(--text-primary);
+  }
+  .agent-panel-root details[open] > summary > [data-ui-icon="ChevronRight"] {
+    transform: rotate(90deg);
+  }
+
+  /* Keep project files, scope choices and previews distinct from prose. */
+  .agent-msg .agent-scope-card,
+  .agent-panel-root .agent-chat-thread .proposal {
+    padding: 10px;
+    gap: 8px;
+    border: 1px solid var(--border-subtle);
+    border-radius: 12px;
+    background: var(--bg-panel);
+    font-size: 12px;
+    line-height: 1.5;
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+  .agent-msg .agent-scope-library {
+    background: var(--bg-input);
+  }
+  .agent-msg .agent-scope-screens li:last-child {
+    padding-bottom: 0;
+  }
+  .agent-msg .agent-scope-screens li > div {
+    justify-content: flex-start;
+    margin-bottom: 3px;
+  }
+  .agent-msg .agent-scope-screens small {
+    margin-inline-start: auto;
+    font-size: 11px;
+  }
+  .agent-msg .agent-scope-card fieldset button {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    height: auto;
+    min-height: 28px;
+    padding: 4px 8px;
+    font-size: 12px;
+    border-radius: 8px;
+    overflow-wrap: anywhere;
+  }
+  .agent-msg .agent-scope-card button[aria-pressed="true"] {
+    background: var(--forma-tint);
+    border-color: var(--forma-selection);
+    color: var(--forma-action);
+  }
+  .agent-msg .agent-scope-card p.agent-scope-invalid,
+  .agent-file-error {
+    color: var(--figma-danger);
+  }
+  .agent-panel-root .agent-proposal-head h3 {
+    font-size: 13px;
+  }
+  .agent-panel-root .agent-proposal-summary,
+  .agent-panel-root .agent-proposal-stale {
+    font-size: 12px;
+  }
+  .agent-panel-root .agent-proposal-ops :is(.agent-op-link, .agent-op-row) {
+    min-height: 26px;
+    font-size: 12px;
+  }
+  .agent-files-heading,
+  .agent-file-error,
+  .agent-file-actions,
+  .agent-msg .agent-file-actions button {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .agent-files-heading,
+  .agent-file-actions {
+    flex-wrap: wrap;
+    justify-content: space-between;
+  }
+  .agent-msg .agent-files small {
+    font-size: 11px;
+    color: var(--text-secondary);
+    font-weight: 400;
+  }
+  .agent-msg .agent-files .agent-file-download {
+    display: grid;
+    grid-template-columns: 16px minmax(0, 1fr) 14px;
+    gap: 8px;
+    height: auto;
+    min-height: 44px;
+    align-items: center;
+    text-align: start;
+    padding: 6px 8px;
+    border-radius: 8px;
+    border: none;
+    background: var(--bg-panel-alt);
+    color: var(--text-primary);
+    font-size: 12px;
+    line-height: 1.45;
+    white-space: normal;
+  }
+  .agent-msg .agent-files .agent-file-download:hover {
+    background: var(--bg-input);
+  }
+  .agent-file-download small {
+    display: block;
+  }
+  .agent-file-download svg {
+    color: var(--forma-action);
+  }
+  .agent-msg .agent-file-actions button {
+    gap: 4px;
+    font-size: 11px;
+    padding: 3px 4px;
+    color: var(--forma-action);
+    min-height: 26px;
+  }
+
+  /* A single progress track keeps plan rows aligned, including parallel work. */
+  .agent-panel-root .harness-plan {
+    border: none;
+    margin: 0;
+    padding: 0;
+    background: none;
+  }
+  .agent-panel-root .harness-plan > div {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1px;
+    padding-top: 3px;
+  }
+  .agent-plan-track {
+    flex: 1;
+    height: 3px;
+    margin-inline: 6px;
+    background: var(--border-subtle);
+    border-radius: 3px;
+    overflow: hidden;
+  }
+  .agent-plan-track > span {
+    display: block;
+    height: 100%;
+    background: var(--forma-selection);
+    transform-origin: left;
+  }
+  .agent-panel-root .harness-plan-item button[data-status] {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    padding: 2px 4px;
+    gap: 6px;
+    border: 0;
+    border-radius: 6px;
+    background: none;
+    min-height: 26px;
+    height: auto;
+    font-size: 11.5px;
+    color: var(--text-primary);
+    text-align: start;
+  }
+  .agent-panel-root
+    .harness-plan-item
+    button[data-status]:hover:not(:disabled) {
+    background: var(--bg-hover);
+  }
+  .agent-plan-title {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    flex: 1;
+  }
+  .agent-panel-root .harness-plan button small {
+    margin: 0;
+    color: var(--text-secondary);
+    font-size: 11px;
+    font-variant-numeric: tabular-nums;
+  }
+  .agent-panel-root .harness-plan button[data-status="done"] svg {
+    color: var(--forma-success);
+  }
+  .agent-panel-root .harness-plan button[data-status="in_progress"] svg,
+  .agent-panel-root .harness-plan button small[data-task-lane] {
+    color: var(--forma-action);
+  }
+  .agent-panel-root
+    .harness-plan
+    button:is([data-status="review"], [data-status="qa_failed"])
+    small {
+    color: var(--harness-amber-text);
+  }
+  .agent-panel-root .harness-plan .agent-page-draft-stop[data-state="failed"] {
+    color: var(--figma-danger);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .agent-message-copy,
+    .agent-panel-root details > summary > [data-ui-icon="ChevronRight"] {
+      transition:
+        opacity 120ms ease,
+        transform 140ms ease;
+    }
+    .agent-plan-track > span {
+      transition: transform 240ms ease-out;
+    }
+  }
+}

@@ -1,7 +1,15 @@
-import { useEffect, useId, useMemo, useRef, useState } from "react";
+import {
+  useLayoutEffect,
+  useEffect,
+  useId,
+  useMemo,
+  useRef,
+  useState,
+} from "react";
 import {
   AlertTriangle,
   ArrowUp,
+  ArrowUpRight,
   AtSign,
   Box,
   Check,
@@ -23,6 +31,8 @@ import {
   ParallelPagesButton,
   type CanvasEngineOptions,
 } from "./agent/ParallelPagesButton";
+import { AgentActivity } from "./agent/AgentActivity";
+import { AssistantReply } from "./agent/AssistantReply";
 import { LiveText } from "./agent/LiveText";
 import type { LiveTextSource } from "./agent/live-text";
 import type { DesignDocument } from "../domain/document";
@@ -39,9 +49,15 @@ import {
   type PendingAgentProposal as ClientProposal,
   type RoutingPreference,
 } from "./agent-client";
-import { codexEditPrompts, compactModelLabel } from "./agent/agent-copy";
+import {
+  codexEditPrompts,
+  compactModelLabel,
+  contextualStarters,
+  type ComposerInput,
+} from "./agent/agent-copy";
 import "./agent-ui.css";
 import "./agent-wave-a.css";
+import "./agent-canvas-experience.css";
 
 export type PendingAgentProposal = ClientProposal & {
   scopeProjectId: string;
@@ -75,6 +91,8 @@ export interface CanvasAgentBarProps extends CodexSourceProps {
   busy: boolean;
   progressText: string;
   progressSource?: LiveTextSource;
+  thoughtSource?: LiveTextSource;
+  completion?: { id: string; text: string };
   engine?: CanvasEngineOptions;
   error: string;
   onOpenConfig(): void;
@@ -91,6 +109,7 @@ export interface CanvasAgentBarProps extends CodexSourceProps {
   onApplyProposal(): void;
   onDiscardProposal(): void;
   onOpenFullChat(): void;
+  transferDraft?(draft: ComposerInput): boolean;
 }
 
 const MENTION_KIND_LABELS: Record<AgentMention["kind"], string> = {
@@ -108,62 +127,6 @@ const ROUTING_PREF_LABELS: Record<RoutingPreference, string> = {
 };
 
 const noEpisodes: DesignEpisode[] = [];
-
-function contextualStarters(
-  selectedNode: DesignDocument["nodes"][number] | null | undefined,
-  document: DesignDocument,
-  selectionCount: number,
-): string[] {
-  if (selectionCount > 1) {
-    return [
-      "统一配色与圆角",
-      "整理为等距卡片",
-      "优化字体与视觉层次",
-      "切换为深色主题",
-    ];
-  }
-  if (!selectedNode) {
-    return [
-      "生成 H5 登录页",
-      "生成 SaaS 数据看板",
-      "生成电商商品详情页",
-      "生成个人中心页",
-    ];
-  }
-  if (selectedNode.type === "frame" || selectedNode.type === "section") {
-    const hasChildren = document.nodes.some(
-      (n) => n.parentId === selectedNode.id,
-    );
-    if (!hasChildren) {
-      return [
-        "生成完整移动端界面",
-        "添加顶部导航与卡片列表",
-        "生成登录与注册表单",
-        "添加数据指标与底部导航",
-      ];
-    }
-    return [
-      "优化留白与视觉层次",
-      "切换为深色主题",
-      "整理为自动布局",
-      "新增功能亮点卡片区",
-    ];
-  }
-  if (selectedNode.type === "text") {
-    return [
-      "润色文案更简洁专业",
-      "翻译为地道英文",
-      "改写为高转化标题",
-      "优化字号与对比度",
-    ];
-  }
-  return [
-    "优化圆角与阴影质感",
-    "切换为主视觉高亮风",
-    "绑定设计系统变量",
-    "生成一组状态变体",
-  ];
-}
 
 export function MentionKindIcon({ kind }: { kind: AgentMention["kind"] }) {
   switch (kind) {
@@ -444,6 +407,8 @@ export function CanvasAgentBar({
   busy,
   progressText,
   progressSource,
+  thoughtSource,
+  completion,
   engine,
   error,
   onOpenConfig,
@@ -452,6 +417,7 @@ export function CanvasAgentBar({
   onApplyProposal,
   onDiscardProposal,
   onOpenFullChat,
+  transferDraft,
 }: CanvasAgentBarProps) {
   const [prompt, setPrompt] = useState("");
   const [mentions, setMentions] = useState<AgentMention[]>([]);
@@ -462,6 +428,10 @@ export function CanvasAgentBar({
   const [routingPreference, setRoutingPreference] = useState<
     "" | RoutingPreference
   >("");
+  const routeOverride =
+    !localCodex && !engine?.managedCli && routingPreference
+      ? { routingPreference }
+      : {};
   const [draftExploration, setDraftExploration] = useState<1 | 3>(1);
   const explorationCount = engine?.explorationCount ?? draftExploration;
   const setExplorationCount =
@@ -469,8 +439,22 @@ export function CanvasAgentBar({
   const effectiveExplorationCount: 1 | 3 =
     localCodex || selectionCount > 0 ? 1 : explorationCount;
 
+  const stackRef = useRef<HTMLDivElement>(null);
   const textareaRef = useRef<HTMLTextAreaElement>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
+  const runningHere = useRef(false);
+  const [replyId, setReplyId] = useState<string>();
+
+  // Only surface a completed turn seen in this dock. A historical message
+  // must not appear to be the result of a new selection or cancelled request.
+  useLayoutEffect(() => {
+    if (!open || busy || pendingProposal || error) setReplyId(undefined);
+    else if (runningHere.current) setReplyId(completion?.id);
+    runningHere.current = open && busy;
+  }, [open, busy, pendingProposal, error, completion?.id]);
+  useLayoutEffect(() => {
+    setReplyId(undefined);
+  }, [selection, selectionCount, localCodex]);
 
   const selectedNode = useMemo(
     () => (selection ? document.nodes.find((n) => n.id === selection) : null),
@@ -495,14 +479,74 @@ export function CanvasAgentBar({
     });
   }, [projectEpisodes]);
 
+  // Recheck only on selection or workspace resize, never for each streamed token.
+  useLayoutEffect(() => {
+    const stack = stackRef.current;
+    if (!stack) return;
+    const stage = stack.closest?.(".app")?.querySelector(".editor-canvas");
+    if (!stage) return;
+    const place = () => {
+      const target = stage
+        .querySelector(".selection-overlay")
+        ?.getBoundingClientRect();
+      if (!target) {
+        stack.removeAttribute("data-dock");
+        return;
+      }
+      const canvas = stage.getBoundingClientRect();
+      const below = canvas.bottom - target.bottom - 72;
+      const above = target.top - canvas.top - 12;
+      stack.dataset.dock =
+        below < stack.offsetHeight + 8 && above > below ? "top" : "bottom";
+    };
+    place();
+    if (typeof ResizeObserver === "undefined") return;
+    const observer = new ResizeObserver(place);
+    observer.observe(stage);
+    return () => observer.disconnect();
+  }, [open, focusTick, selection, selectionCount, !!pendingProposal]);
+
   useEffect(() => {
     if (open) {
-      requestAnimationFrame(() => textareaRef.current?.focus());
+      const frame = requestAnimationFrame(() => {
+        const target =
+          textareaRef.current ??
+          stackRef.current?.querySelector<HTMLButtonElement>(
+            ".canvas-agent-stop-btn, .hud-refine",
+          );
+        target?.focus({ preventScroll: true });
+      });
+      return () => window.cancelAnimationFrame?.(frame);
     } else {
       setMentionOpen(false);
       setLocalError("");
     }
   }, [open, focusTick]);
+
+  // A replaced submit / stop control relinquishes focus to the body. Keep
+  // keyboard edits inside the dock unless the user has focused another surface.
+  useLayoutEffect(() => {
+    const stack = stackRef.current;
+    if (
+      !open ||
+      !stack ||
+      stack.ownerDocument.activeElement !== stack.ownerDocument.body
+    )
+      return;
+    const target =
+      textareaRef.current ??
+      stack.querySelector?.<HTMLButtonElement>(
+        ".canvas-agent-stop-btn, .hud-refine",
+      );
+    target?.focus({ preventScroll: true });
+  }, [
+    open,
+    busy,
+    !!pendingProposal,
+    applyingProposal,
+    mentions.length,
+    attachments.length,
+  ]);
 
   useEffect(() => {
     if (!open) return;
@@ -516,7 +560,7 @@ export function CanvasAgentBar({
     if (!el || typeof el.scrollHeight !== "number") return;
     el.style.height = "auto";
     el.style.height = `${Math.min(el.scrollHeight, 96)}px`;
-  }, [prompt, open]);
+  }, [prompt, open, busy, !!pendingProposal]);
 
   if (!open && !pendingProposal) return null;
 
@@ -527,6 +571,10 @@ export function CanvasAgentBar({
   const supportsVision = Boolean(
     status?.activeProfile?.capabilities.supportsVision,
   );
+  const hasContext = mentions.length > 0 || attachments.length > 0;
+  const localContextBlocked = localCodex && hasContext;
+  const submitBlocked =
+    localContextBlocked || (localCodex && selectionCount > 1);
   const isProposalStale =
     pendingProposal != null &&
     pendingProposal.transaction.baseRevision !== document.revision;
@@ -541,7 +589,7 @@ export function CanvasAgentBar({
 
   function handleSubmit() {
     const trimmed = prompt.trim();
-    if (!trimmed || busy || (localCodex && selectionCount > 1)) return;
+    if (!trimmed || busy || submitBlocked) return;
     if (!isConfigured) {
       onOpenConfig();
       return;
@@ -563,9 +611,7 @@ export function CanvasAgentBar({
       ...(localCodex
         ? {}
         : {
-            ...(!engine?.managedCli && routingPreference
-              ? { routingPreference }
-              : {}),
+            ...routeOverride,
             explorationCount: effectiveExplorationCount,
           }),
     });
@@ -608,14 +654,44 @@ export function CanvasAgentBar({
     }
   }
 
-  const displayError = error || localError;
+  function expandChat() {
+    if (!busy && transferDraft && (prompt || hasContext)) {
+      if (localContextBlocked) return;
+      if (!transferDraft({ prompt, mentions, attachments, ...routeOverride })) {
+        setLocalError("侧栏已有草稿。两份草稿已分别保留，请先处理侧栏内容。");
+        return;
+      }
+      setPrompt("");
+      setMentions([]);
+      setAttachments([]);
+    }
+    onOpenFullChat();
+  }
+
+  const displayError = localError || error;
+  const showSuggestions = !mentionOpen && !prompt.trim() && !hasContext;
+  const reply = replyId && completion?.id === replyId ? completion.text : "";
 
   return (
     <div
       className="canvas-agent-stack"
+      ref={stackRef}
       onPointerDown={(ev) => ev.stopPropagation()}
+      onCopy={(ev) => ev.stopPropagation()}
+      onCut={(ev) => ev.stopPropagation()}
+      onPaste={(ev) => ev.stopPropagation()}
+      onKeyDownCapture={(ev) => {
+        // WebKit can otherwise navigate back, including from a picker button.
+        if (
+          (ev.key === "Backspace" || ev.key === "Delete") &&
+          ev.target instanceof Element &&
+          ev.target.closest("button")
+        )
+          ev.preventDefault();
+      }}
       onKeyDown={(ev) => {
         // Isolate keyboard input from canvas shortcuts (V, F, R, T, Space, Backspace)
+        if (ev.key === "F6") return;
         ev.stopPropagation();
         if (ev.key === "Escape" && !ev.nativeEvent.isComposing) {
           ev.preventDefault();
@@ -644,7 +720,7 @@ export function CanvasAgentBar({
             ) : (
               <Sparkles
                 size={14}
-                style={{ color: "var(--figma-purple-soft)", flexShrink: 0 }}
+                style={{ color: "var(--forma-action)", flexShrink: 0 }}
               />
             )}
             <span title={formatProposalHudSummary(pendingProposal)}>
@@ -671,7 +747,7 @@ export function CanvasAgentBar({
             <button
               type="button"
               className="hud-accept"
-              disabled={isProposalStale || applyingProposal}
+              disabled={isProposalStale || applyingProposal || busy}
               onClick={onApplyProposal}
             >
               <Check size={12} />
@@ -680,6 +756,7 @@ export function CanvasAgentBar({
             <button
               type="button"
               className="hud-refine"
+              disabled={applyingProposal || busy}
               onClick={onOpenFullChat}
             >
               继续微调
@@ -687,6 +764,7 @@ export function CanvasAgentBar({
             <button
               type="button"
               className="hud-discard"
+              disabled={applyingProposal || busy}
               onClick={onDiscardProposal}
             >
               丢弃
@@ -696,7 +774,7 @@ export function CanvasAgentBar({
       )}
 
       {/* 2. Canvas Inline Prompt Bar */}
-      {open && (
+      {open && (!pendingProposal || busy) && (
         <div
           className="canvas-agent-bar"
           role="region"
@@ -718,61 +796,67 @@ export function CanvasAgentBar({
 
           <div className="canvas-agent-bar-top">
             <span className="canvas-agent-scope-pill" title={scopeText}>
-              <Sparkles size={11} style={{ flexShrink: 0 }} />
-              {scopeText}
+              <Sparkles size={14} aria-hidden="true" />
+              <span>{scopeText}</span>
             </span>
 
-            <CodexSourcePicker
-              localCodex={localCodex}
-              onLocalCodexChange={onLocalCodexChange}
-              disabled={busy}
-            />
-            {!localCodex && engine?.managedCli && (
-              <button
-                type="button"
-                className="canvas-agent-model-chip"
-                aria-label={`当前设计引擎 本机 CLI · ${engine.managedCli}，打开完整对话`}
-                data-tip="本机 CLI"
-                data-tip-desc="在完整对话的设计引擎菜单中切换"
-                data-tip-side="top"
-                onClick={onOpenFullChat}
-              >
-                <span>本机 CLI · {engine.managedCli}</span>
-              </button>
-            )}
-            {!localCodex &&
-              !engine?.managedCli &&
-              isConfigured &&
-              status?.activeProfile && (
-                <button
-                  type="button"
-                  className="canvas-agent-model-chip"
-                  aria-label={`当前模型 ${status.activeProfile.providerName} ${status.activeProfile.selectedModel}，点击切换或配置`}
-                  data-tip="切换或管理 AI 模型"
-                  data-tip-side="top"
-                  onClick={onOpenConfig}
-                >
-                  <span
-                    className="agent-status-dot is-ready"
-                    aria-hidden="true"
-                  />
-                  <span>
-                    {compactModelLabel(status.activeProfile.selectedModel)}
-                  </span>
-                </button>
-              )}
-
             <div className="canvas-agent-top-right">
+              {!busy && (
+                <>
+                  <CodexSourcePicker
+                    localCodex={localCodex}
+                    onLocalCodexChange={onLocalCodexChange}
+                    disabled={busy}
+                  />
+                  {!localCodex && engine?.managedCli && (
+                    <button
+                      type="button"
+                      className="canvas-agent-model-chip"
+                      aria-label={`当前设计引擎 本机 CLI · ${engine.managedCli}，打开完整对话`}
+                      data-tip="本机 CLI"
+                      data-tip-desc="在完整对话的设计引擎菜单中切换"
+                      data-tip-side="top"
+                      onClick={expandChat}
+                    >
+                      <span>本机 CLI · {engine.managedCli}</span>
+                    </button>
+                  )}
+                  {!localCodex &&
+                    !engine?.managedCli &&
+                    isConfigured &&
+                    status?.activeProfile && (
+                      <button
+                        type="button"
+                        className="canvas-agent-model-chip"
+                        aria-label={`当前模型 ${status.activeProfile.providerName} ${status.activeProfile.selectedModel}，点击切换或配置`}
+                        data-tip="切换或管理 AI 模型"
+                        data-tip-side="top"
+                        onClick={onOpenConfig}
+                      >
+                        <span
+                          className="agent-status-dot is-ready"
+                          aria-hidden="true"
+                        />
+                        <span>
+                          {compactModelLabel(
+                            status.activeProfile.selectedModel,
+                          )}
+                        </span>
+                      </button>
+                    )}
+                </>
+              )}
               <button
                 type="button"
                 className="icon-btn icon-btn-sm"
                 aria-label="展开完整 AI 对话面板"
+                disabled={!busy && localContextBlocked}
                 data-tip="打开侧栏完整对话"
                 data-tip-desc="查看多轮对话、历史设计与更多创作偏好"
                 data-tip-side="top"
-                onClick={onOpenFullChat}
+                onClick={expandChat}
               >
-                <MessageSquare size={13} />
+                <MessageSquare size={15} />
               </button>
               <button
                 type="button"
@@ -783,160 +867,23 @@ export function CanvasAgentBar({
                 data-tip-side="top"
                 onClick={onClose}
               >
-                <X size={13} />
+                <X size={15} />
               </button>
             </div>
           </div>
 
-          {!localCodex && (mentions.length > 0 || attachments.length > 0) && (
-            <div className="agent-chips-row">
-              {mentions.map((m) => (
-                <span key={`${m.kind}:${m.id}`} className="agent-mention-chip">
-                  <MentionKindIcon kind={m.kind} />
-                  <span className="agent-chip-label">@{m.label}</span>
-                  <button
-                    type="button"
-                    className="agent-chip-remove"
-                    aria-label={`移除引用 ${m.label}`}
-                    data-tip="移除引用"
-                    data-tip-side="top"
-                    onClick={() =>
-                      setMentions((prev) =>
-                        prev.filter(
-                          (item) => !(item.kind === m.kind && item.id === m.id),
-                        ),
-                      )
-                    }
-                  >
-                    <X size={10} />
-                  </button>
-                </span>
-              ))}
-              {attachments.map((att, idx) => (
-                <span
-                  key={`${att.name}:${idx}`}
-                  className="agent-attachment-chip"
-                >
-                  <img
-                    className="agent-attachment-thumb"
-                    src={att.dataUrl}
-                    alt={att.name}
-                  />
-                  <span className="agent-chip-label">{att.name}</span>
-                  <button
-                    type="button"
-                    className="agent-chip-remove"
-                    aria-label={`移除参考图 ${att.name}`}
-                    data-tip="移除参考图"
-                    data-tip-side="top"
-                    onClick={() =>
-                      setAttachments((prev) => prev.filter((_, i) => i !== idx))
-                    }
-                  >
-                    <X size={10} />
-                  </button>
-                </span>
-              ))}
-            </div>
-          )}
-
-          <div className="canvas-agent-input-row">
-            {!localCodex && (
-              <>
-                <button
-                  type="button"
-                  className={`icon-btn icon-btn-sm ${mentionOpen ? "active" : ""}`}
-                  aria-label="引用组件、变量、样式、画板或历史需求"
-                  aria-expanded={mentionOpen}
-                  data-tip="引用设计元素"
-                  data-tip-kbd="@"
-                  data-tip-desc="引用画布中的组件、样式变量或历史设计"
-                  data-tip-side="top"
-                  disabled={busy}
-                  onClick={() => {
-                    setMentionQuery("");
-                    setMentionOpen((v) => !v);
-                  }}
-                >
-                  <AtSign size={14} />
-                </button>
-
-                <button
-                  type="button"
-                  className="icon-btn icon-btn-sm"
-                  aria-label="添加参考图"
-                  data-tip="添加参考图"
-                  data-tip-desc={
-                    !isConfigured
-                      ? "连接支持识图的模型后可上传参考图"
-                      : supportsVision
-                        ? "上传截图或草图供 AI 参考（最多 3 张）"
-                        : "当前模型未开启识图，可在模型设置中调整"
-                  }
-                  data-tip-side="top"
-                  disabled={
-                    busy ||
-                    !isConfigured ||
-                    !supportsVision ||
-                    attachments.length >= 3
-                  }
-                  onClick={() => fileInputRef.current?.click()}
-                >
-                  <ImagePlus size={14} />
-                </button>
-
-                <input
-                  ref={fileInputRef}
-                  type="file"
-                  accept="image/jpeg,image/png,image/webp,image/gif"
-                  multiple
-                  hidden
-                  onChange={(ev) => {
-                    void handleAddImages(ev.currentTarget.files);
-                    ev.currentTarget.value = "";
-                  }}
+          {busy ? (
+            <div className="canvas-agent-busy">
+              <div className="canvas-agent-progress">
+                {progressSource && (
+                  <LiveText source={progressSource} limit={80} />
+                )}
+                <AgentActivity
+                  source={progressSource}
+                  thoughtSource={thoughtSource}
+                  tool={progressText}
                 />
-              </>
-            )}
-            <textarea
-              ref={textareaRef}
-              rows={1}
-              aria-label="画布 AI 指令"
-              placeholder={
-                localCodex
-                  ? selection
-                    ? "让 Codex 修改当前选区…"
-                    : selectionCount > 1
-                      ? "请选择一个图层，或清空选区"
-                      : "描述页面、弹窗与成功和失败路径…"
-                  : selectedNode
-                    ? `描述想对「${selectedNode.name}」做的调整，输入 @ 可引用元素…`
-                    : "描述想生成的页面或修改内容，输入 @ 可引用元素…"
-              }
-              value={prompt}
-              disabled={busy}
-              onChange={(ev) => {
-                const val = ev.target.value;
-                setPrompt(val);
-                const inlineMatch = val.match(/(?:^|\s)@([^\s@]*)$/);
-                if (!localCodex && inlineMatch) {
-                  setMentionQuery(inlineMatch[1] ?? "");
-                  setMentionOpen(true);
-                } else if (mentionOpen && mentionQuery !== "") {
-                  setMentionOpen(false);
-                  setMentionQuery("");
-                }
-              }}
-              onKeyDown={(ev) => {
-                if (ev.nativeEvent.isComposing || ev.keyCode === 229) return;
-                if (ev.key === "Enter" && !ev.shiftKey) {
-                  ev.preventDefault();
-                  handleSubmit();
-                }
-              }}
-            />
-
-            {busy ? (
+              </div>
               <button
                 type="button"
                 className="canvas-agent-stop-btn"
@@ -948,128 +895,308 @@ export function CanvasAgentBar({
                 <Stop size={10} fill="currentColor" />
                 停止
               </button>
-            ) : isConfigured ? (
-              <button
-                type="button"
-                className="canvas-agent-send-btn"
-                aria-label="发送 AI 指令"
-                disabled={!prompt.trim() || (localCodex && selectionCount > 1)}
-                onClick={handleSubmit}
-              >
-                <ArrowUp size={13} />
-                生成
-              </button>
-            ) : (
-              <button
-                type="button"
-                className="canvas-agent-send-btn"
-                onClick={onOpenConfig}
-              >
-                连接模型
-              </button>
-            )}
-          </div>
+            </div>
+          ) : (
+            <>
+              {hasContext && (
+                <div className="agent-chips-row">
+                  {mentions.map((m) => (
+                    <span
+                      key={`${m.kind}:${m.id}`}
+                      className="agent-mention-chip"
+                    >
+                      <MentionKindIcon kind={m.kind} />
+                      <span className="agent-chip-label">@{m.label}</span>
+                      <button
+                        type="button"
+                        className="agent-chip-remove"
+                        aria-label={`移除引用 ${m.label}`}
+                        data-tip="移除引用"
+                        data-tip-side="top"
+                        onClick={() =>
+                          setMentions((prev) =>
+                            prev.filter(
+                              (item) =>
+                                !(item.kind === m.kind && item.id === m.id),
+                            ),
+                          )
+                        }
+                      >
+                        <X size={10} />
+                      </button>
+                    </span>
+                  ))}
+                  {attachments.map((att, idx) => (
+                    <span
+                      key={`${att.name}:${idx}`}
+                      className="agent-attachment-chip"
+                    >
+                      <img
+                        className="agent-attachment-thumb"
+                        src={att.dataUrl}
+                        alt={att.name}
+                      />
+                      <span className="agent-chip-label">{att.name}</span>
+                      <button
+                        type="button"
+                        className="agent-chip-remove"
+                        aria-label={`移除参考图 ${att.name}`}
+                        data-tip="移除参考图"
+                        data-tip-side="top"
+                        onClick={() =>
+                          setAttachments((prev) =>
+                            prev.filter((_, i) => i !== idx),
+                          )
+                        }
+                      >
+                        <X size={10} />
+                      </button>
+                    </span>
+                  ))}
+                </div>
+              )}
 
-          {!localCodex && (
-            <div
-              className="wave-canvas-bar-footer"
-              role="group"
-              aria-label="画布生成偏好"
-            >
-              {!selectionCount && (
+              {localContextBlocked && (
+                <div className="harness-search-note" role="status">
+                  本机 Codex 不支持参考图或引用。请切回模型服务，或移除后发送。
+                </div>
+              )}
+              {showSuggestions && reply ? (
                 <button
                   type="button"
-                  className={`wave-composer-pill-btn ${effectiveExplorationCount === 3 ? "is-active" : ""}`}
-                  aria-pressed={effectiveExplorationCount === 3}
-                  aria-label="3方案并排探索"
-                  disabled={busy}
-                  data-tip="1 Prompt 并排探索 3 套方案"
-                  data-tip-desc="同时生成极简、专业高密与品牌张力 3 个方向供画布对比选用"
+                  className="canvas-agent-reply"
+                  aria-label="在侧栏查看完整回复"
+                  data-tip="查看完整回复"
                   data-tip-side="top"
-                  onClick={() =>
-                    setExplorationCount(explorationCount === 3 ? 1 : 3)
-                  }
+                  onClick={onOpenFullChat}
                 >
-                  <Columns3 size={12} aria-hidden="true" />
-                  <span>3方案</span>
+                  <span>
+                    <AssistantReply text={reply} />
+                  </span>
+                  <span>
+                    查看回复 <ArrowUpRight size={13} aria-hidden="true" />
+                  </span>
                 </button>
-              )}
-
-              {engine && (
-                <ParallelPagesButton
-                  options={engine}
-                  busy={busy}
-                  exploring={effectiveExplorationCount === 3}
-                />
-              )}
-              {!engine?.managedCli && (
-                <label
-                  className="wave-composer-route-pill"
-                  data-tip="模型路由策略"
-                  data-tip-desc="默认遵循模型配置中的路由策略，也可为本轮对话临时覆盖"
-                  data-tip-side="top"
-                >
-                  <Zap size={11} aria-hidden="true" />
-                  <select
-                    aria-label="模型路由策略"
-                    data-tip="模型路由策略"
-                    data-tip-desc="选择遵循配置，或临时切换智能路由、极速、旗舰策略"
-                    data-tip-side="top"
-                    value={routingPreference}
-                    disabled={busy}
-                    onChange={(ev) =>
-                      setRoutingPreference(
-                        ev.target.value as "" | RoutingPreference,
-                      )
-                    }
-                  >
-                    <option value="">
-                      {status?.activeProfile?.routingPreference
-                        ? `遵循配置 (${ROUTING_PREF_LABELS[status.activeProfile.routingPreference]})`
-                        : "遵循配置"}
-                    </option>
-                    <option value="auto">智能路由</option>
-                    <option value="fast">极速</option>
-                    <option value="flagship">旗舰</option>
-                  </select>
-                </label>
-              )}
-            </div>
-          )}
-
-          {busy && (
-            <div className="canvas-agent-progress" role="status">
-              <LoaderCircle size={13} className="agent-spin" />
-              {progressSource ? (
-                <LiveText source={progressSource} limit={80} />
               ) : (
-                <span>{progressText || "正在理解画布并构思设计方案…"}</span>
+                showSuggestions &&
+                starters.length > 0 && (
+                  <div
+                    className="canvas-agent-starters"
+                    aria-label="快捷设计提示"
+                  >
+                    {starters.map((starter) => (
+                      <button
+                        key={starter}
+                        type="button"
+                        className="canvas-agent-starter-chip"
+                        onClick={() => {
+                          setPrompt(starter);
+                          requestAnimationFrame(() =>
+                            textareaRef.current?.focus(),
+                          );
+                        }}
+                      >
+                        {starter}
+                      </button>
+                    ))}
+                  </div>
+                )
               )}
-            </div>
-          )}
+              <textarea
+                ref={textareaRef}
+                rows={1}
+                aria-label="画布 AI 指令"
+                placeholder={
+                  localCodex
+                    ? selection
+                      ? "让 Codex 修改当前选区…"
+                      : selectionCount > 1
+                        ? "请选择一个图层，或清空选区"
+                        : "描述页面、弹窗与成功和失败路径…"
+                    : selectedNode
+                      ? "想怎么调整这个图层？"
+                      : selectionCount > 1
+                        ? "想怎么调整这些图层？"
+                        : "描述想创建的页面或组件…"
+                }
+                value={prompt}
+                onChange={(ev) => {
+                  setLocalError("");
+                  const val = ev.target.value;
+                  setPrompt(val);
+                  const inlineMatch = val.match(/(?:^|\s)@([^\s@]*)$/);
+                  if (!localCodex && inlineMatch) {
+                    setMentionQuery(inlineMatch[1] ?? "");
+                    setMentionOpen(true);
+                  } else if (mentionOpen && mentionQuery !== "") {
+                    setMentionOpen(false);
+                    setMentionQuery("");
+                  }
+                }}
+                onKeyDown={(ev) => {
+                  if (ev.nativeEvent.isComposing || ev.keyCode === 229) return;
+                  if (ev.key === "Enter" && !ev.shiftKey) {
+                    ev.preventDefault();
+                    handleSubmit();
+                  }
+                }}
+              />
 
+              <div className="canvas-agent-input-row">
+                {!localCodex && (
+                  <>
+                    <button
+                      type="button"
+                      className={`icon-btn icon-btn-sm ${mentionOpen ? "active" : ""}`}
+                      aria-label="引用组件、变量、样式、画板或历史需求"
+                      aria-expanded={mentionOpen}
+                      data-tip="引用设计元素"
+                      data-tip-kbd="@"
+                      data-tip-desc="引用画布中的组件、样式变量或历史设计"
+                      data-tip-side="top"
+                      disabled={busy}
+                      onClick={() => {
+                        setMentionQuery("");
+                        setMentionOpen((v) => !v);
+                      }}
+                    >
+                      <AtSign size={14} />
+                    </button>
+
+                    <button
+                      type="button"
+                      className="icon-btn icon-btn-sm"
+                      aria-label="添加参考图"
+                      data-tip="添加参考图"
+                      data-tip-desc={
+                        !isConfigured
+                          ? "连接支持识图的模型后可上传参考图"
+                          : supportsVision
+                            ? "上传截图或草图供 AI 参考（最多 3 张）"
+                            : "当前模型未开启识图，可在模型设置中调整"
+                      }
+                      data-tip-side="top"
+                      disabled={
+                        busy ||
+                        !isConfigured ||
+                        !supportsVision ||
+                        attachments.length >= 3
+                      }
+                      onClick={() => fileInputRef.current?.click()}
+                    >
+                      <ImagePlus size={14} />
+                    </button>
+
+                    <input
+                      ref={fileInputRef}
+                      type="file"
+                      accept="image/jpeg,image/png,image/webp,image/gif"
+                      multiple
+                      hidden
+                      onChange={(ev) => {
+                        void handleAddImages(ev.currentTarget.files);
+                        ev.currentTarget.value = "";
+                      }}
+                    />
+                  </>
+                )}
+                {!localCodex && isConfigured && (
+                  <div
+                    className="wave-canvas-bar-footer"
+                    role="group"
+                    aria-label="画布生成偏好"
+                  >
+                    {!selectionCount && (
+                      <button
+                        type="button"
+                        className={`wave-composer-pill-btn ${effectiveExplorationCount === 3 ? "is-active" : ""}`}
+                        aria-pressed={effectiveExplorationCount === 3}
+                        aria-label="3方案并排探索"
+                        disabled={busy}
+                        data-tip="1 Prompt 并排探索 3 套方案"
+                        data-tip-desc="同时生成极简、专业高密与品牌张力 3 个方向供画布对比选用"
+                        data-tip-side="top"
+                        onClick={() =>
+                          setExplorationCount(explorationCount === 3 ? 1 : 3)
+                        }
+                      >
+                        <Columns3 size={12} aria-hidden="true" />
+                        <span>3方案</span>
+                      </button>
+                    )}
+
+                    {engine && (
+                      <ParallelPagesButton
+                        options={engine}
+                        busy={busy}
+                        exploring={effectiveExplorationCount === 3}
+                      />
+                    )}
+                    {!engine?.managedCli && (
+                      <label
+                        className="wave-composer-route-pill"
+                        data-tip="模型路由策略"
+                        data-tip-desc="默认遵循模型配置中的路由策略，也可为本轮对话临时覆盖"
+                        data-tip-side="top"
+                      >
+                        <Zap size={11} aria-hidden="true" />
+                        <select
+                          aria-label="模型路由策略"
+                          data-tip="模型路由策略"
+                          data-tip-desc="选择遵循配置，或临时切换智能路由、极速、旗舰策略"
+                          data-tip-side="top"
+                          value={routingPreference}
+                          disabled={busy}
+                          onChange={(ev) =>
+                            setRoutingPreference(
+                              ev.target.value as "" | RoutingPreference,
+                            )
+                          }
+                        >
+                          <option value="">
+                            {status?.activeProfile?.routingPreference
+                              ? `默认 · ${ROUTING_PREF_LABELS[status.activeProfile.routingPreference]}`
+                              : "遵循配置"}
+                          </option>
+                          <option value="auto">智能路由</option>
+                          <option value="fast">极速</option>
+                          <option value="flagship">旗舰</option>
+                        </select>
+                      </label>
+                    )}
+                  </div>
+                )}
+
+                {isConfigured ? (
+                  <button
+                    type="button"
+                    className="canvas-agent-send-btn"
+                    aria-label="发送 AI 指令"
+                    data-tip="发送 AI 指令"
+                    data-tip-kbd="Enter"
+                    data-tip-desc="按 Shift + Enter 换行"
+                    data-tip-side="top"
+                    disabled={!prompt.trim() || submitBlocked}
+                    onClick={handleSubmit}
+                  >
+                    <ArrowUp size={17} aria-hidden="true" />
+                  </button>
+                ) : (
+                  <button
+                    type="button"
+                    className="canvas-agent-send-btn is-connect"
+                    onClick={onOpenConfig}
+                  >
+                    连接模型
+                  </button>
+                )}
+              </div>
+            </>
+          )}
           {displayError && (
             <p className="canvas-agent-error" role="alert">
               {displayError}
             </p>
-          )}
-
-          {!busy && !prompt.trim() && starters.length > 0 && (
-            <div className="canvas-agent-starters" aria-label="快捷设计提示">
-              {starters.map((starter) => (
-                <button
-                  key={starter}
-                  type="button"
-                  className="canvas-agent-starter-chip"
-                  onClick={() => {
-                    setPrompt(starter);
-                    requestAnimationFrame(() => textareaRef.current?.focus());
-                  }}
-                >
-                  {starter}
-                </button>
-              ))}
-            </div>
           )}
         </div>
       )}

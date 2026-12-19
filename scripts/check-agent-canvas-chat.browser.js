@@ -40,6 +40,17 @@ async (page) => {
   const button = (name) => page.getByRole("button", { name, exact: true });
   const app = page.locator(".app:visible");
   const canvas = app.locator(".editor-canvas");
+  async function setTargetLibrary(id) {
+    const tools = app.getByRole("button", {
+      name: "添加内容与工具",
+      exact: true,
+    });
+    await tools.click();
+    const menu = app.getByRole("dialog", { name: "添加内容与工具" });
+    await menu.getByLabel("目标组件库").selectOption(id);
+    await menu.getByLabel("目标组件库").press("Escape");
+    await menu.waitFor({ state: "hidden" });
+  }
   const saved = () => app.getByTitle(/^已保存到(此浏览器|本机)$/).waitFor();
 
   // Track any premature /api/agent/* traffic before explicit user action
@@ -378,7 +389,7 @@ async (page) => {
       0,
       "Legacy 创作设置 popover button must not exist",
     );
-    await app.getByLabel("目标组件库").selectOption(libraryId);
+    await setTargetLibrary(libraryId);
     assert.equal(await app.getByLabel("目标组件库").inputValue(), libraryId);
     assert.deepEqual(
       initialAgentRequests,
@@ -387,7 +398,7 @@ async (page) => {
     );
     page.off("request", onReq);
     // Keep the existing unscoped scenarios independent of the shopping library.
-    await app.getByLabel("目标组件库").selectOption("");
+    await setTargetLibrary("");
     const original = await act("GET", "status", () =>
       button("配置模型供应商").click(),
     );
@@ -832,7 +843,7 @@ async (page) => {
     // Stage 1: exercise the real HTTP tool loop, sandbox compiler and editor history.
     await page.setViewportSize({ width: 1024, height: 480 });
     await newSession();
-    await app.getByLabel("目标组件库").selectOption(libraryId);
+    await setTargetLibrary(libraryId);
     const chatRequests = [];
     const onChat = (r) => {
       if (new URL(r.url()).pathname === "/api/agent/chat")
@@ -1166,13 +1177,13 @@ async (page) => {
       await scopeCard.getByText(scopePlan.summary, { exact: true }).waitFor();
     }
     await askForScope();
-    await app.getByLabel("目标组件库").selectOption("");
+    await setTargetLibrary("");
     await scopeCard
       .getByText("优先组件库已切换为「自动匹配」，原范围规划已失效")
       .waitFor();
     const confirm = scopeCard.getByRole("button", { name: "确认并直接生成" });
     assert.ok(await confirm.isDisabled());
-    await app.getByLabel("目标组件库").selectOption(libraryId);
+    await setTargetLibrary(libraryId);
     assert.ok(await confirm.isDisabled());
     await askForScope();
     await scopeCard.getByRole("button", { name: "满减" }).click();

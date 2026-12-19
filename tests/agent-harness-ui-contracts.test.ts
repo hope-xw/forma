@@ -27,6 +27,7 @@ const hook = registerHooks({
   },
 });
 const { CanvasWorkingHud } = await import("../src/editor/CanvasWorkingHud");
+const { AgentActivity } = await import("../src/editor/agent/AgentActivity");
 const { AgentPanel } = await import("../src/editor/AgentPanel");
 const { useAgentSession } = await import("../src/editor/agent/useAgentSession");
 hook.deregister();
@@ -34,24 +35,29 @@ hook.deregister();
 test("timeline keeps distinct tools, their outcomes and focus targets alongside the thought drawer", () => {
   const view = (props: Parameters<typeof AgentTimeline>[0]) =>
     renderToStaticMarkup(createElement(AgentTimeline, props));
-  assert.match(
-    view({ busy: true, thoughtText: "", items: [], elapsedSec: 3 }),
-    /正在连接设计 Agent….*3s/s,
-  );
-  assert.match(
-    view({ busy: true, thoughtText: "规划布局", items: [] }),
-    /<details[^>]* open=""/,
-  );
+  assert.equal(view({ busy: true, thoughtText: "", items: [] }), "");
+  const thought = view({ busy: true, thoughtText: "规划布局", items: [] });
+  assert.match(thought, /<details class="harness-thought-drawer">.*规划布局/s);
+  assert.doesNotMatch(thought, /<details[^>]* open=""/);
   const html = view({
     busy: true,
     thoughtText: "规划布局",
     onFocusNode() {},
     items: [
       {
+        id: "thinking",
+        kind: "thought",
+        step: 1,
+        title: "思考",
+        detail: "规划布局",
+        status: "ok",
+      },
+      {
         id: "read",
         kind: "tool",
         step: 1,
         title: "读取画板",
+        detail: "读取画板 · 春日茶单",
         status: "ok",
         durationMs: 340,
       },
@@ -73,8 +79,22 @@ test("timeline keeps distinct tools, their outcomes and focus targets alongside 
   );
   assert.match(
     html,
-    /<details class="harness-thought-drawer"><summary>查看思考过程/,
+    /<details class="harness-thought-drawer"><summary>.*查看思考过程/s,
   );
+  assert.match(html, /生成过程 · 2 步.*1 条提醒/);
+  assert.match(html, /<p>春日茶单<\/p>/);
+  assert.equal(html.match(/规划布局/g)?.length, 1);
+});
+
+test("the activity line keeps the timer out of live announcements and prioritizes real tools", () => {
+  const view = (tool?: string) =>
+    renderToStaticMarkup(createElement(AgentActivity, { elapsedSec: 3, tool }));
+  assert.match(
+    view(),
+    /role="status"[^>]*>等待回复<\/span><small aria-hidden="true">3 秒/,
+  );
+  assert.match(view("读取画板"), /data-agent-activity="working".*读取画板/s);
+  assert.doesNotMatch(view("读取画板"), /等待回复|正在思考/);
 });
 
 test("canvas HUD follows layout bounds at pan and zoom, with six dots and a skeleton only in remaining space", () => {

@@ -35,6 +35,7 @@ docs/initiatives/<YYYY-MM-DD>-<slug>/
 
 | 课题目录 | 状态 | 启动日期 | 核心目标 | 关联长期规格 |
 | --- | --- | --- | --- | --- |
+| [2026-12-19-agent-experience](2026-12-19-agent-experience/PRD.md) | 已实施并验收 | 2026-12-19 | 选区改稿、对话与流式等待 | [任务](2026-12-19-agent-experience/TASKS.md) |
 | [2026-12-19-selection-review](2026-12-19-selection-review/PRD.md) | 已实施并验收 | 2026-12-19 | 双主题逐选区操作、安全编辑、品牌与状态色 | [进度](2026-12-19-selection-review/TASKS.md) |
 | [2026-12-19-interface-review](2026-12-19-interface-review/PRD.md) | 已实施并验收 | 2026-12-19 | 防误改、原型与控件编辑、全局线面图标 | [进度](2026-12-19-interface-review/TASKS.md) |
 | [2026-12-19-inspector](2026-12-19-inspector/PRD.md) | 已实施并验收（v0.31.0） | 2026-12-19 | 设计与原型属性栏逐类检查、窄栏和键盘编辑 | [控件规范](../specs/INSPECTOR-CONTROLS.md) |

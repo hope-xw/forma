@@ -2,7 +2,7 @@
 
 - **最近更新日期**：2026-12-19
 - **状态**：已实施并验收
-- **关联源码**：[TooltipHost.tsx](../../src/editor/TooltipHost.tsx)、[ui3-theme.css](../../src/editor/ui3-theme.css)、[canvas-feel.css](../../src/editor/canvas-feel.css)、[agent-wave-a.css](../../src/editor/agent-wave-a.css)、[agent-wave-b.css](../../src/editor/agent-wave-b.css)、[Inspector.tsx](../../src/editor/Inspector.tsx)、[Canvas.tsx](../../src/editor/Canvas.tsx)及各编辑器区域组件
+- **关联源码**：[AgentPanel.tsx](../../src/editor/AgentPanel.tsx)、[CanvasAgentBar.tsx](../../src/editor/CanvasAgentBar.tsx)、[agent-workspace.css](../../src/editor/agent-workspace.css)、[TooltipHost.tsx](../../src/editor/TooltipHost.tsx)、[ui3-theme.css](../../src/editor/ui3-theme.css)、[canvas-feel.css](../../src/editor/canvas-feel.css)、[agent-wave-a.css](../../src/editor/agent-wave-a.css)、[agent-wave-b.css](../../src/editor/agent-wave-b.css)、[Inspector.tsx](../../src/editor/Inspector.tsx)、[Canvas.tsx](../../src/editor/Canvas.tsx)及各编辑器区域组件
 - **图标源码** [icons.tsx](../../src/editor/icons.tsx) · [layer-icon.ts](../../src/editor/layer-icon.ts) · [图标用例](../../tests/ui-icons.test.ts)
 - **关联验收**：[编辑器验收记录](../EDITOR-ACCEPTANCE.md)
 
@@ -47,13 +47,15 @@
 
 ## 设计助手的引擎、联网参考与多页计划
 
-最近更新于 2026-12-12。已实施并通过工作区集成验收。[面板](../../src/editor/AgentPanel.tsx) · [会话](../../src/editor/agent/useAgentSession.ts) · [模型设置](../../src/editor/ModelConfigModal.tsx) · [实测记录](../evidence/2026-12-02/agent-wave2-integration/REPORT.md)
+最近更新于 2026-12-19。已实施并通过工作区集成验收。[本次实测](../evidence/2026-12-19/agent-experience/README.md) · [面板](../../src/editor/AgentPanel.tsx) · [会话](../../src/editor/agent/useAgentSession.ts) · [模型设置](../../src/editor/ModelConfigModal.tsx) · [实测记录](../evidence/2026-12-02/agent-wave2-integration/REPORT.md)
 
 | 入口 | 状态与操作 | 验收方法 |
 | --- | --- | --- |
-| 助手输入栏「内置引擎」 | 默认使用内置模型。打开选择器才检查四种 CLI 的安装状态，未安装项禁用。选择已安装项后可直接发送文本需求。引擎和 CLI 分别存入 `forma.agent.engineMode` 和 `forma.agent.managedCli`，默认值为 `builtin` 和 `codex`。 | 在无 Forma 模型配置的空白文件打开助手，确认 Agent 请求数为 0。展开引擎列表后出现一次 `GET /api/agent/cli/status`。选择本机 CLI、绘制两个画板，用一次 `⌘Z` 撤回本轮。 |
-| 输入栏「多 Agent 并行绘制」 | 已选内置或托管 Codex CLI 时显示，悬停说明上限和用量。按钮在忙碌和三方案期间禁用。引擎菜单的「多 Agent」和「并行上限」分别对应 `forma.agent.parallelPages` 与 `forma.agent.parallelPageLimit`。画布快捷栏同步。见[分派条件](AGENT-DESIGN-DELIVERY.md)。 |
-| 侧栏「停止起稿」与「停止生成」 | 计划中的单路停止按钮为 24 × 24 CSS px，使用全局悬停提示。视口高度 ≤ 760 CSS px 且正在生成时收起禁用输入框和配置区，保留当前模型、进度和整轮停止。结束后恢复输入。 | 在 1200 × 460、520、600、720 的窗口检查整轮按钮命中，按任务定位后停一路，确认其他页继续、补位不抢回画布。[短窗口证据](../evidence/2026-12-12/observed-workflows/SUMMARY.md) |
+| 画布「AI 改稿」 | 选择工具下，可编辑选区旁显示 66 × 24 CSS px 按钮。避开尺寸标注、缩放点、小地图、底部工具栏及其他可选对象，找不到空位时隐藏。锁定、实例内部、开发/原型模式、预览、拖动或文字编辑时不显示。按钮和选区菜单使用「用 AI 优化选区」，快捷键 `⌘↵` / `Ctrl+Enter`。 | 选 Aura Studio 的「立即免费使用」，核对当前目标、可编辑建议、完整会话转交及焦点。按 Esc 关闭快捷栏并保持原选区。 |
+| 侧栏「添加内容与工具」与「引用设计元素」 | 「+」和「@」互斥，弹层可按 Esc 关闭。文字开头或空白后按 @ 可打开引用。选择草稿建议不会发送。图标使用 `aria-label`、`data-tip` 和全局提示。 | 在 1024 × 480、1200 × 600、1280 × 720 检查工具命中。切换弹层，聚焦助手按钮后按 Delete、退格、方向键或剪切，保持图层及草稿。 |
+| 助手输入栏「选择设计引擎」 | 默认使用内置模型。打开选择器才检查四种 CLI 的安装状态，未安装项禁用。选择已安装项后可直接发送文本需求。引擎和 CLI 分别存入 `forma.agent.engineMode` 和 `forma.agent.managedCli`，默认值为 `builtin` 和 `codex`。 | 在无 Forma 模型配置的空白文件打开助手，确认 Agent 请求数为 0。展开引擎列表后出现一次 `GET /api/agent/cli/status`。选择本机 CLI、绘制两个画板，用一次 `⌘Z` 撤回本轮。 |
+| 侧栏「+」或快捷栏「多 Agent 并行绘制」 | 已选内置或托管 Codex CLI 时显示，悬停说明上限和用量。按钮在忙碌和三方案期间禁用。引擎菜单的「多 Agent」和「并行上限」分别对应 `forma.agent.parallelPages` 与 `forma.agent.parallelPageLimit`。画布快捷栏同步。见[分派条件](AGENT-DESIGN-DELIVERY.md)。 |
+| 侧栏「停止起稿」与「停止生成」 | 计划中的单路停止按钮为 24 × 24 CSS px，使用全局悬停提示。正在生成时收起禁用输入框和配置区，保留状态和整轮停止。结束后恢复输入。 | 在 1200 × 460、520、600、720 的窗口检查整轮按钮命中，按任务定位后停一路，确认其他页继续、补位不抢回画布。[短窗口证据](../evidence/2026-12-12/observed-workflows/SUMMARY.md) |
 | 布局的换行间距 | 右侧布局面板可为 `rowGap` 单独绑定数值变量，水平间距与换行间距使用相同变量时也保留两条绑定。 | 从 Figma 的 Cards 同时改动 Space/1600，重开和预览核对两个方向。 |
 | 本机 Codex 提案切换 | 无待采纳提案时可按「切换到多 Agent 直绘」。切换到托管 Codex CLI 并启用分工，需按发送才执行。原模式仍可单独选择。 |
 | 原型 → 组件状态 | 支持的导入交互可选择「组件状态触发方式」与「目标组件状态」，支持悬停、点击、停用和撤销，详见[导入规格](DESIGN-FILE-IMPORT.md)。 |
@@ -417,7 +419,7 @@
 
 ## AI 输入区的设计助手来源
 
-侧栏和画布快捷输入均提供「设计助手来源」。选择「本机 Codex」时，空选区生成新流程，单选图层修改选区，多选时禁用发送。「查看改动」可展开逐项前后值，采纳和丢弃沿用现有操作栏。[交互与字段规格](AGENT-PROVIDER-AND-CANVAS-CHAT.md#本机-codex-选区改稿0200)
+侧栏和画布快捷输入均提供「设计助手来源」。侧栏已连接内置模型时，该选项位于「+」。已有引用、图片时切换到本机 Codex 会保留标签，提示移除或切回，禁止发送。选择「本机 Codex」时，空选区生成新流程，单选图层修改选区，多选时禁用发送。「查看改动」可展开逐项前后值，采纳和丢弃沿用现有操作栏。[交互与字段规格](AGENT-PROVIDER-AND-CANVAS-CHAT.md#本机-codex-选区改稿0200)
 
 ## 0.22.0 Forma AI Wave A + Wave B 交互控件与入口台账
 

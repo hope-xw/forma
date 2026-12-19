@@ -1,9 +1,21 @@
-import { memo, useLayoutEffect, useRef } from "react";
+import { memo, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { AssistantReply } from "./AssistantReply";
 import { MAX_CATCHUP_MS, RevealCursor } from "./live-text";
 import { DeliveryFilesCard } from "./DeliveryFilesCard";
 import { incompleteTurnSummary } from "./incomplete-turn";
-import { AlertTriangle, BookOpen, Check, History, Sparkles } from "../icons";
+import {
+  AlertTriangle,
+  BookOpen,
+  Check,
+  ChevronRight,
+  Copy,
+  CopyCheck,
+  Globe,
+  History,
+  Sparkles,
+} from "../icons";
+import { clipboardRequest } from "../../infrastructure/clipboard";
+import "../agent-messages.css";
 import type { DesignDocument } from "../../domain/document";
 import type { AgentChatResult, ScopeProposal } from "../agent-client";
 import { MentionKindIcon, type PendingAgentProposal } from "../CanvasAgentBar";
@@ -16,7 +28,7 @@ import {
 } from "./agent-copy";
 
 import type { PersistedAgentTurn } from "../../agent/harness/types";
-import { AgentTimeline } from "./AgentTimeline";
+import { AgentTimeline, visibleSteps } from "./AgentTimeline";
 
 interface FinalTail {
   at: number;
@@ -91,27 +103,66 @@ const CommittedReply = memo(function CommittedReply({
 
 export type SessionMessage = ChatMessage & Partial<PersistedAgentTurn>;
 
+function CopyMessage({ msg }: { msg: SessionMessage }) {
+  const [result, setResult] = useState<"ready" | "done" | "failed">("ready");
+  useEffect(() => {
+    if (result === "ready") return;
+    const timer = setTimeout(() => setResult("ready"), 2200);
+    return () => clearTimeout(timer);
+  }, [result]);
+  if (!msg.text) return null;
+  const label = msg.role === "user" ? "复制需求" : "复制回复";
+  const status =
+    result === "done"
+      ? "已复制"
+      : result === "failed"
+        ? "复制失败，请手动选择文字"
+        : "";
+  const Icon =
+    result === "done" ? CopyCheck : result === "failed" ? AlertTriangle : Copy;
+  return (
+    <div className="agent-message-copy" data-result={result}>
+      <button
+        className="icon-btn icon-btn-sm"
+        type="button"
+        aria-label={label}
+        data-tip={status || label}
+        data-tip-side="top"
+        data-tip-desc={
+          msg.role === "user" && msg.webSearchRequested === false
+            ? "本轮未请求联网"
+            : undefined
+        }
+        onClick={async () => {
+          try {
+            await clipboardRequest(navigator.clipboard.writeText(msg.text));
+            setResult("done");
+          } catch {
+            setResult("failed");
+          }
+        }}
+      >
+        <Icon size={13} aria-hidden="true" />
+      </button>
+      <span role="status">{status}</span>
+    </div>
+  );
+}
+
 export function StatsPills({ stats }: { stats: AgentChatResult["stats"] }) {
-  const items: { label: string; cls: string }[] = [];
-  if (stats.created > 0)
-    items.push({ label: `+${stats.created} 图层`, cls: "is-green" });
-  if (stats.updated > 0)
-    items.push({ label: `~${stats.updated} 调整`, cls: "is-blue" });
-  if (stats.removed > 0)
-    items.push({ label: `-${stats.removed} 移除`, cls: "" });
-  if (stats.componentsInserted > 0)
-    items.push({
-      label: `${stats.componentsInserted} 组件`,
-      cls: "is-purple",
-    });
-  if (stats.tokensBound > 0)
-    items.push({ label: `${stats.tokensBound} 变量`, cls: "is-blue" });
+  const items = [
+    stats.created > 0 && `新增 ${stats.created} 层`,
+    stats.updated > 0 && `调整 ${stats.updated} 层`,
+    stats.removed > 0 && `移除 ${stats.removed} 层`,
+    stats.componentsInserted > 0 && `${stats.componentsInserted} 组件`,
+    stats.tokensBound > 0 && `${stats.tokensBound} 变量`,
+  ].filter(Boolean);
   if (!items.length) return null;
   return (
-    <div className="agent-cap-pills">
-      {items.map((item, idx) => (
-        <span key={idx} className={`agent-cap-pill ${item.cls}`}>
-          {item.label}
+    <div className="agent-cap-pills agent-change-stats">
+      {items.map((label) => (
+        <span key={String(label)} className="agent-cap-pill">
+          {label}
         </span>
       ))}
     </div>
@@ -139,7 +190,7 @@ export function ScopeProposalCard({
   return (
     <div className="agent-scope-card" role="group" aria-label="生成范围确认">
       <div className="agent-scope-heading">
-        <strong>方案范围</strong>
+        <strong>方案范围 · {scope.screens.length} 页</strong>
         {libraryLabel && (
           <span className="agent-scope-library">{libraryLabel}</span>
         )}
@@ -151,10 +202,10 @@ export function ScopeProposalCard({
             <div>
               <strong>{screen.name}</strong>
               <span>{SCREEN_ROLE_LABELS[screen.role]}</span>
+              <small>
+                {screen.width} × {screen.height}
+              </small>
             </div>
-            <small>
-              {screen.width} × {screen.height}
-            </small>
             <p>{screen.summary}</p>
           </li>
         ))}
@@ -188,6 +239,9 @@ export function ScopeProposalCard({
                 aria-pressed={choices[i] === choice}
                 onClick={() => onChoice(i, choice)}
               >
+                {choices[i] === choice && (
+                  <Check aria-hidden="true" size={12} />
+                )}
                 {choice}
               </button>
             ))}
@@ -226,6 +280,7 @@ export function CallDetails({
     recalledEpisodes = [],
   } = message;
   if (
+    message.modelRequests === undefined &&
     !message.timeline?.length &&
     !message.thoughtText &&
     !toolTrace.length &&
@@ -236,19 +291,33 @@ export function CallDetails({
   )
     return null;
 
-  const summaryParts: string[] = [];
-  if (toolTrace.length > 0) summaryParts.push(`${toolTrace.length} 步操作`);
-  if (activatedSkills.length > 0)
-    summaryParts.push(`${activatedSkills.length} 项技能`);
-  if (critiqueNotes.length > 0) summaryParts.push("含视觉优化");
-  if (diagnostics.length > 0) summaryParts.push(`${diagnostics.length} 条提醒`);
-
+  const steps = message.timeline?.length
+    ? visibleSteps(message.timeline, message.thoughtText)
+    : toolTrace;
+  const errors =
+    diagnostics.filter((d) => d.severity === "error").length +
+    steps.filter((s) => s.status === "error").length;
+  const warnings =
+    diagnostics.length + steps.filter((s) => s.status === "warning").length;
   return (
     <details className="agent-call-details">
       <summary>
-        生成过程
-        {summaryParts.length > 0 ? ` · ${summaryParts.join(" · ")}` : ""}
+        <ChevronRight aria-hidden="true" size={12} />
+        生成过程{steps.length ? ` · ${steps.length} 步` : ""}
+        {errors ? (
+          <span className="agent-detail-errors">{errors} 条错误</span>
+        ) : (
+          warnings > 0 && <span>{warnings} 条提醒</span>
+        )}
       </summary>
+      {message.modelRequests !== undefined && (
+        <small
+          data-tip="主模型生成请求，含并行起稿与自动续做"
+          data-tip-side="top"
+        >
+          {message.modelRequests} 次生成请求
+        </small>
+      )}
       {message.timeline?.length || message.thoughtText ? (
         <AgentTimeline
           busy={false}
@@ -259,7 +328,10 @@ export function CallDetails({
       ) : null}
       {recalledEpisodes.length > 0 && (
         <div className="agent-detail-block">
-          <strong>参考的历史设计</strong>
+          <strong>
+            <History size={12} aria-hidden="true" /> 参考的历史设计 ·{" "}
+            {recalledEpisodes.length}
+          </strong>
           <ul aria-label="参考的项目记忆">
             {recalledEpisodes.map((ep) => (
               <li key={ep.id}>
@@ -350,10 +422,9 @@ export function ProposalPreviewCard({
     <div className="proposal" role="region" aria-label="设计预览待确认">
       <div className="agent-proposal-head">
         <h3>
-          <Sparkles size={13} className="agent-accent-purple" />
+          <Sparkles size={14} aria-hidden="true" />
           设计预览已就绪
         </h3>
-        <span className="agent-proposal-count">{opCount} 项变动</span>
       </div>
       {proposal.summary && (
         <p className="agent-proposal-summary">{proposal.summary}</p>
@@ -366,7 +437,10 @@ export function ProposalPreviewCard({
         </p>
       )}
       <details className="agent-proposal-ops">
-        <summary>查看改动明细（{opCount} 项）</summary>
+        <summary>
+          <ChevronRight aria-hidden="true" size={12} />
+          查看改动明细 · {opCount} 项
+        </summary>
         <ul>
           {proposal.transaction.operations.map((op, i) => {
             const id =
@@ -421,7 +495,7 @@ export function ProposalPreviewCard({
           <Check size={13} />
           应用到画布
         </button>
-        <button type="button" onClick={onDiscard}>
+        <button type="button" disabled={applying} onClick={onDiscard}>
           丢弃
         </button>
       </div>
@@ -465,72 +539,65 @@ export function ChatMessageItem({
     );
   const delivery =
     !partial && !msg.rolledBack && !msg.discarded ? msg.delivery : undefined;
+  const user = msg.role === "user";
   return (
     <div
-      className={`agent-msg ${msg.role === "user" ? "agent-msg-user" : "agent-msg-assistant"}`}
+      role="group"
+      aria-label={user ? "我的需求" : "助手回复"}
+      className={`agent-msg agent-msg-${msg.role}`}
     >
-      <div className="agent-msg-head">
-        <span className="agent-msg-role" title={msg.modelUsed || undefined}>
-          {msg.role === "user"
-            ? "我"
-            : msg.providerName === "本机 Codex"
-              ? msg.providerName
-              : "Forma AI"}
-        </span>
-        {msg.role === "user" && msg.webSearchRequested !== undefined && (
-          <small data-tip="本轮发送时的联网参考选项" data-tip-side="top">
-            {msg.webSearchRequested ? "已请求联网" : "未请求联网"}
-          </small>
-        )}
-        {msg.modelRequests !== undefined && (
-          <small
-            data-tip="主模型生成请求，含并行起稿与自动续做"
+      {user ? (
+        <CopyMessage msg={msg} />
+      ) : (
+        <div className="agent-msg-head">
+          <span
+            className="agent-msg-role"
+            data-tip={msg.modelUsed}
             data-tip-side="top"
           >
-            {msg.modelRequests} 次生成请求
-          </small>
-        )}
-        {!!msg.recalledEpisodes?.length && (
-          <span
-            className="agent-memory-recall-pill"
-            data-tip={msg.recalledEpisodes
-              .map((ep) => [ep.title, ...(ep.matchReasons ?? [])].join(" · "))
-              .join("\n")}
-          >
-            <History size={10} />
-            参考 {msg.recalledEpisodes.length} 条记忆
+            <Sparkles aria-hidden="true" size={14} />
+            {msg.providerName === "本机 Codex" ? msg.providerName : "Forma AI"}
           </span>
-        )}
-        {(msg.directApplied || msg.rolledBack) && (
-          <div className="harness-direct-bar">
-            <span
-              className="agent-msg-badge"
-              data-incomplete={partial || undefined}
-            >
-              {msg.rolledBack ? "已撤回" : partial ? "部分完成" : "已写入画布"}
-            </span>
-            {canRollbackTurn && !msg.rolledBack && (
-              <button
-                type="button"
-                onClick={onRollbackTurn}
-                data-tip="撤回本轮（⌘Z）"
-                data-tip-side="top"
+          {(msg.directApplied || msg.rolledBack) && (
+            <div className="harness-direct-bar">
+              <span
+                className="agent-msg-badge"
+                data-incomplete={partial || undefined}
+                data-reverted={msg.rolledBack || undefined}
               >
-                撤回本轮
-              </button>
-            )}
-          </div>
-        )}
-        {msg.applied && !msg.directApplied && (
-          <span className="agent-msg-badge">
-            <Check size={10} />
-            已应用
-          </span>
-        )}
-        {msg.discarded && (
-          <span className="agent-msg-badge is-discarded">已丢弃</span>
-        )}
-      </div>
+                {!msg.rolledBack && !partial && (
+                  <Check size={12} aria-hidden="true" />
+                )}
+                {msg.rolledBack
+                  ? "已撤回"
+                  : partial
+                    ? "部分完成"
+                    : "已写入画布"}
+              </span>
+              {canRollbackTurn && !msg.rolledBack && (
+                <button
+                  type="button"
+                  onClick={onRollbackTurn}
+                  data-tip="撤回本轮（⌘Z）"
+                  data-tip-side="top"
+                >
+                  撤回本轮
+                </button>
+              )}
+            </div>
+          )}
+          {msg.applied && !msg.directApplied && (
+            <span className="agent-msg-badge">
+              <Check size={10} />
+              已应用
+            </span>
+          )}
+          {msg.discarded && (
+            <span className="agent-msg-badge is-discarded">已丢弃</span>
+          )}
+          <CopyMessage msg={msg} />
+        </div>
+      )}
 
       {msg.mentions && msg.mentions.length > 0 && (
         <div className="agent-chips-row">
@@ -571,10 +638,14 @@ export function ChatMessageItem({
       )}
       {delivery ? (
         <details className="agent-delivery-explanation">
-          <summary>查看生成说明</summary>
+          <summary>
+            <ChevronRight aria-hidden="true" size={12} />
+            查看生成说明
+          </summary>
           <div className="agent-msg-text">
             <CommittedReply text={msg.text} />
           </div>
+          {msg.stats && <StatsPills stats={msg.stats} />}
         </details>
       ) : (
         <div className="agent-msg-text">
@@ -584,6 +655,17 @@ export function ChatMessageItem({
             msg.text
           )}
         </div>
+      )}
+      {user && msg.webSearchRequested !== undefined && (
+        <small
+          className="agent-request-receipt"
+          data-requested={msg.webSearchRequested}
+          data-tip="本轮发送时的联网参考选项"
+          data-tip-side="top"
+        >
+          {msg.webSearchRequested && <Globe aria-hidden="true" size={11} />}
+          {msg.webSearchRequested ? "已请求联网" : "未请求联网"}
+        </small>
       )}
       {msg.scopeProposal && (
         <ScopeProposalCard
@@ -600,7 +682,12 @@ export function ChatMessageItem({
           onConfirm={onScopeConfirm}
         />
       )}
-      {msg.stats && <StatsPills stats={msg.stats} />}
+      {msg.stats &&
+        !delivery &&
+        (!msg.proposalId ||
+          msg.applied ||
+          msg.directApplied ||
+          msg.discarded) && <StatsPills stats={msg.stats} />}
       {msg.role === "assistant" && (
         <CallDetails message={msg} onFocusNode={onFocusNode} />
       )}

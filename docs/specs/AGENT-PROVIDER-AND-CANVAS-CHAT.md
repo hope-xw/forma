@@ -1,6 +1,6 @@
 # Forma 多模型配置、能力识别与画布对话设计规格
 
-- **最近更新日期**：2026-12-12
+- **最近更新日期**：2026-12-19
 - **状态**：已实施并验收（v2.4：Design Agent Harness 实时流式架构、Direct-to-Canvas 单步撤销、透明时间轴与施工 HUD、多会话持久化与自动压缩；单测 + HTTP/Bridge 集成测试 + 生产构建 + 真实浏览器端到端验收）
 - **关联源码**：
   - Design Agent Harness：[src/agent/harness/](../../src/agent/harness/index.ts)、[agent-bridge.ts](../../server/agent-bridge.ts)、[agent-turn-history.ts](../../src/application/agent-turn-history.ts)、[agent-session-store.ts](../../src/infrastructure/agent-session-store.ts)
@@ -193,12 +193,11 @@ Web 开发/预览服务（[vite.config.ts](../../vite.config.ts)）与 Electron 
 
 ## 五、画布原生对话与侧栏设计师工作区闭环
 
-- **三处统一入口**：右栏 `✦ AI`、左栏「助手」面板、快捷键 `⌘↵` / `Ctrl+Enter` 均可唤起画布悬浮对话条 [CanvasAgentBar.tsx](../../src/editor/CanvasAgentBar.tsx)。
-- **设计师视角满高对话工作区与跨文件连接保持（v2.2）**：
-  - **跨文件/重启零丢失自动水合**：保存或激活模型配置后仅写入非敏感本地标记（`localStorage["forma.agent.configured-hint"]`），桌面端结合 `window.formaDesktop.hasConfiguredAgent()` 零网络磁盘探测本机配置文件；工作台首页、编辑器顶栏与 AI 面板在新建文件、切换文件、切页或重启桌面端后自动恢复已连接模型，未配置模型的新环境严格保持 `0` 次 `/api/agent/*` 请求。
-  - 左侧栏 `AgentPanel` 采用「极简顶栏（含设计记忆、设计技能管理与模型设置直达入口）+ `flex: 1` 独立滚动欢迎/对话画布 + 吸底一体化输入卡」三段式布局，统一支持 `Enter` 发送 / `Shift+Enter` 换行（并兼容 `⌘↵`）。
-  - **零内部工程参数暴露**：彻底移除「创作设置」浮层、「生成方式」底层引擎切换下拉（固定按选区自动智能路由）以及「生成后自动视觉优化」手动开关（支持视觉识别的模型默认自动自审，纯文本模型静默跳过）；目标组件库以内联紧凑药丸（默认继承项目默认库）直接置于输入卡工具栏；外部 Agent MCP 实时配对与高级 JSON 事务导入抽离至独立的 [IntegrationsModal.tsx](../../src/editor/IntegrationsModal.tsx)（从主菜单「外部工具集成（MCP）…」打开，以 `hidden` 保活会话）。
-  - 未连接模型时每处界面仅展示一次温和引导，移除双重提示与原始像素坐标；已连接后在输入卡底栏提供紧凑模型切换胶囊（窄栏自动双行排列并将发送按钮固定在右下角），未归入项目且无历史记录的草稿不常驻展示工程条。
-  - 视觉参考图上传按钮按 `capabilities.supportsVision` 控制；对于未知模型，用户可在「已保存连接 → 调整能力」手动开启视觉识图。
-- 所有画布写入均先通过 `useDocument.setPreview` 高保真预览（`.is-ai-preview` + 浮动 HUD「采纳到画布 / 继续微调 / 丢弃」），确认后写入单步可撤销原子事务，详见[Forma Agent 原生工具调用与第三方 Skill 生态规格](AGENT-TOOLS-AND-SKILLS.md)。
-- 同一文件内点击另一设计页时，编辑器从已提交的图层切页并关闭旧页的提案预览和操作栏。返回原页保留该页原有内容，之前的指令只发送一次。点击当前页或切换到图层面板可以继续审阅。
+[对照截图、录屏与验收边界](../evidence/2026-12-19/agent-experience/README.md) · [实时反馈](AGENT-LIVE-GENERATION.md) · [操作与键盘](EDITOR-UI-CONTROLS.md#设计助手的引擎联网参考与多页计划)
+
+- 选中可编辑图层后点「AI 改稿」，也可以右击「用 AI 优化选区」、点右侧属性栏的星形按钮或按 `⌘↵` / `Ctrl+Enter`。画布快捷栏显示当前对象或选中数量。按钮、文本、画板等使用不同的建议。点击建议仅填入文字，已有正文后换行追加，确认发送才调用模型。左栏「助手」打开完整会话。
+- 快捷栏可展开到侧栏，焦点跟随输入。带正文、引用、图片或显式路由的草稿按接收结果转交，侧栏已有草稿或有待审提案时不覆盖。空输入可以返回侧栏继续编辑。快捷栏中途关闭不等于停止生成。
+- 侧栏顶栏提供历史、新建、设计记忆、设计技能和模型设置。长对话可在历史列表内整理上下文。中间独立滚动，自己发出的消息靠右，助手正文靠左，过程明细按需查看，完成态保留复制、可用的预览与交付操作。底部输入框用 `Enter` 发送、`Shift+Enter` 换行，输入法组字不发送。
+- 「+」可选择参考图、截图重构、联网、多 Agent、目标组件库、三方案探索和路由。按能力与当前选区启用各项。视觉参考图由 `capabilities.supportsVision` 控制，上限 3 张。「@」打开设计元素与历史需求引用，和「+」互斥。「选择设计引擎」管理内置和托管 CLI。已连接内置模型时直接切换模型，来源选择收至「+」。本机 Codex 不接收引用和附件，切换后已有的标签仍可移除，移除或切回原来源后才能发送。
+- 激活配置后使用非敏感标记 `forma.agent.configured-hint`，桌面端可用 `window.formaDesktop.hasConfiguredAgent()` 探测。新环境未配置时打开编辑器不会自动请求 Agent。外部 MCP 和高级事务仍在主菜单「外部工具集成（MCP）…」中。
+- 内置工具或托管 CLI 的直绘结果可「撤回本轮」。本机 Codex 改稿提案先在画布查看与采纳，也可丢弃。切到其他设计页时关闭上一页的提案预览和操作栏。返回原页保留原有内容，不重发指令。见[工具与事务](AGENT-TOOLS-AND-SKILLS.md)。

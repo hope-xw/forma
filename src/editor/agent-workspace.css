@@ -1,0 +1,559 @@
+@layer panels {
+  /* Only the conversation scrolls during a turn. The composer and plan stay
+     within the sidebar, including when it is shorter than the canvas. */
+  .agent-panel-root {
+    container: agent-workspace / size;
+  }
+  .agent-panel-root .agent-session-body {
+    min-width: 0;
+  }
+  .agent-session-body > .agent-conversation {
+    display: flex;
+    position: relative;
+    flex: 1 0 min(40%, 140px);
+    min-height: 0;
+    min-width: 0;
+  }
+  .agent-session-body > .wave-agent-direction-slot {
+    min-height: min(34px, 24%);
+    padding: 4px 10px;
+    max-height: 48%;
+    overscroll-behavior: contain;
+  }
+  .agent-panel-root
+    .wave-agent-direction-slot:has(
+      .wave-direction-toggle[aria-expanded="false"]
+    ) {
+    flex: none;
+    padding: 1px 8px;
+    max-height: none;
+  }
+  .agent-panel-root .wave-direction-card {
+    padding: 0;
+    margin: 0;
+    border: 0;
+    border-radius: 0;
+  }
+  .agent-panel-root .wave-direction-bar {
+    padding: 0;
+  }
+  .agent-panel-root .wave-direction-toggle {
+    height: 30px;
+    color: var(--text-secondary);
+    font-weight: 500;
+  }
+  .agent-panel-root .wave-direction-toggle-icon,
+  .agent-panel-root .wave-route-banner svg {
+    color: var(--text-secondary);
+  }
+  .agent-panel-root .wave-direction-badge {
+    background: transparent;
+    color: var(--text-muted);
+    border: 0;
+    padding: 0;
+    font-size: 11px;
+  }
+  .agent-panel-root .wave-direction-badge.is-active {
+    color: var(--forma-action);
+  }
+  .agent-panel-root .agent-workspace-scroll {
+    padding: 15px 12px;
+    scrollbar-width: thin;
+    overflow-x: hidden;
+    overflow-anchor: none;
+  }
+  .agent-panel-root .agent-welcome {
+    gap: 19px;
+    margin: clamp(2px, 7cqh, 58px) 0 auto;
+  }
+  .agent-panel-root .agent-welcome-hero {
+    gap: 9px;
+  }
+  .agent-panel-root .agent-welcome-mark {
+    color: var(--forma-action);
+    background: transparent;
+    border: 0;
+    width: 26px;
+    height: 26px;
+  }
+  .agent-panel-root .agent-welcome-hero h3 {
+    font-size: 17px;
+    letter-spacing: -0.025em;
+  }
+  .agent-panel-root .agent-connect-card {
+    border: 0;
+    padding: 10px;
+    background: var(--bg-panel-alt);
+  }
+  .agent-panel-root .agent-quick-chips {
+    gap: 2px;
+  }
+  .agent-panel-root button.agent-quick-chip {
+    justify-content: space-between;
+    line-height: 1.5;
+    white-space: normal;
+    min-height: 34px;
+    height: auto;
+    background: transparent;
+    border: none;
+    padding: 6px;
+    font-size: 12px;
+    color: var(--text-primary);
+  }
+  .agent-quick-chip svg {
+    color: var(--text-muted);
+  }
+  .agent-quick-chip:is(:hover, :focus-visible) svg {
+    color: var(--forma-action);
+  }
+  .agent-panel-root .agent-chat-thread {
+    flex: none;
+    gap: 16px;
+  }
+  .agent-live-turn {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
+  }
+  .agent-panel-root .agent-jump {
+    position: absolute;
+    z-index: 2;
+    bottom: 6px;
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 6px;
+    gap: 3px;
+    border-radius: 18px;
+    border: 1px solid var(--border-subtle);
+    box-shadow: var(--shadow-dock);
+    color: var(--text-primary);
+    background: var(--bg-elevated);
+    font-size: 11px;
+  }
+  .agent-panel-root .agent-jump[data-busy="false"] {
+    left: auto;
+    right: 10px;
+    transform: none;
+  }
+  .agent-panel-root .agent-jump:hover {
+    color: var(--forma-action);
+  }
+  .agent-panel-root .wave-route-banner {
+    padding: 0;
+    border: 0;
+    color: var(--text-muted);
+    background: transparent;
+    margin-top: -8px;
+    font-size: 11px;
+  }
+  .agent-panel-root .agent-undo-bar.harness-direct-bar {
+    background: transparent;
+    border: none;
+    padding: 0;
+    align-items: flex-start;
+    margin: -4px 0 0;
+    gap: 6px;
+  }
+  .agent-panel-root .harness-direct-bar .agent-undo-actions {
+    justify-content: flex-start;
+    gap: 4px;
+  }
+  .agent-panel-root .agent-undo-actions button {
+    padding: 4px 6px;
+    font-size: 11px;
+    min-height: 25px;
+  }
+
+  /* Composer, attached context and one row of primary actions */
+  .agent-panel-root .agent-composer {
+    border: 0;
+    padding: 6px 9px 9px;
+  }
+  .agent-panel-root .agent-composer-box {
+    background: var(--bg-elevated);
+    border: 1px solid var(--border-strong);
+    border-radius: 14px;
+    box-shadow: 0 2px 7px #11132709;
+  }
+  .agent-panel-root .agent-composer-box:focus-within {
+    border-color: var(--forma-selection);
+    box-shadow: 0 0 0 2px var(--forma-tint);
+  }
+  .agent-panel-root .agent-composer-box > textarea {
+    border: 0;
+    background: transparent;
+    border-radius: 14px;
+    box-shadow: none;
+    font-size: 13px;
+    padding: 9px 11px 3px;
+    line-height: 1.55;
+    max-height: min(120px, 18cqh);
+    color: var(--text-primary);
+  }
+  .agent-panel-root .agent-composer-context,
+  .agent-panel-root .agent-intent {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px;
+    padding: 7px 7px 0;
+    max-height: min(80px, 14cqh);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+  .agent-panel-root .agent-intent > :is(button, span) {
+    display: inline-flex;
+    align-items: center;
+    min-width: 0;
+    max-width: 100%;
+    gap: 4px;
+    padding: 2px 6px;
+    border: 0;
+    border-radius: 6px;
+    background: var(--bg-input);
+    color: var(--text-secondary);
+    font-size: 11px;
+    height: 23px;
+  }
+  .agent-panel-root
+    .agent-intent
+    > :is(.agent-scope-target, .is-active, button:hover) {
+    background: var(--forma-tint);
+    color: var(--forma-action);
+  }
+  .agent-intent > * > span {
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+  .agent-panel-root .agent-composer-footer {
+    flex-wrap: nowrap;
+    gap: 3px;
+    padding: 4px 6px 6px;
+  }
+  .agent-panel-root .agent-composer-footer .agent-composer-tools {
+    flex: 0 1 auto;
+    flex-wrap: nowrap;
+    gap: 1px;
+  }
+  .agent-panel-root .agent-composer-footer .icon-btn {
+    width: 26px;
+    height: 28px;
+    padding: 0;
+    color: var(--text-secondary);
+  }
+  .agent-panel-root
+    .agent-composer-footer
+    .icon-btn:is([aria-expanded="true"], :hover) {
+    background: var(--bg-hover);
+    color: var(--text-primary);
+  }
+  .agent-panel-root .agent-composer-submit-group {
+    gap: 4px;
+  }
+  .agent-engine-name {
+    font-size: 11px;
+    text-overflow: ellipsis;
+    overflow: hidden;
+    color: var(--text-secondary);
+  }
+  .agent-panel-root .agent-composer-submit-group .agent-model-pill {
+    background: transparent;
+    border: 0;
+    overflow: hidden;
+    padding: 0;
+    display: inline-flex;
+    min-width: 0;
+    max-width: 108px;
+    border-radius: 5px;
+    gap: 3px;
+  }
+
+  .agent-panel-root .agent-model-pill select,
+  .agent-panel-root .agent-source-picker {
+    min-width: 0;
+    height: 26px;
+    padding: 0 15px 0 4px;
+    appearance: none;
+    background: var(--select-chevron) right 2px center / 11px no-repeat;
+    text-overflow: ellipsis;
+    color: var(--text-secondary);
+    font-size: 11px;
+    border: 0;
+  }
+  .agent-panel-root
+    .agent-composer-actions
+    :is(.agent-send-circle, .agent-stop-circle) {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+  }
+  .agent-panel-root .agent-composer-actions .agent-stop-circle {
+    color: var(--bg-panel);
+    background: var(--text-primary);
+    border: 0;
+  }
+  .agent-panel-root .agent-composer-actions .agent-stop-circle:hover {
+    background: var(--text-secondary);
+  }
+  .agent-panel-root .agent-composer-actions:has(.agent-stop-circle) {
+    padding: 6px;
+  }
+  .agent-panel-root
+    .agent-composer-actions:has(.agent-stop-circle)
+    .agent-composer-submit-group {
+    width: 100%;
+  }
+  .agent-panel-root
+    .agent-composer-box:has(.agent-stop-circle)
+    > :is(textarea, .agent-composer-context, .harness-search-note),
+  .agent-panel-root
+    .agent-composer-actions:has(.agent-stop-circle)
+    > .agent-composer-tools {
+    display: none;
+  }
+  .agent-panel-root .agent-compact-progress {
+    display: inline;
+    padding-inline: 4px;
+    font-size: 11px;
+    color: var(--text-secondary);
+    margin-right: auto;
+    white-space: nowrap;
+  }
+
+  /* The menu opens above the footer, even with a multi-line prompt. */
+  .agent-panel-root .agent-tools-menu:not([hidden]) {
+    position: absolute;
+    z-index: 10;
+    inset: auto 10px min(100%, calc(100cqh - 140px));
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding: 5px;
+    border: 1px solid var(--border-subtle);
+    border-radius: 12px;
+    background: var(--bg-elevated);
+    box-shadow: var(--shadow-popover);
+    overflow: auto;
+    max-height: clamp(128px, calc(100cqh - 100% - 10px), 390px);
+    overscroll-behavior: contain;
+  }
+  .agent-panel-root .agent-tools-menu > :is(button, label) {
+    display: flex;
+    align-items: center;
+    flex: none;
+    justify-content: flex-start;
+    width: 100%;
+    max-width: none;
+    padding: 0 8px;
+    border: 0;
+    background: transparent;
+    color: var(--text-primary);
+    gap: 8px;
+    border-radius: 7px;
+    height: 31px;
+    font-size: 12px;
+    font-weight: 400;
+  }
+  .agent-panel-root
+    .agent-tools-menu
+    > :is(button:enabled:hover, label:focus-within) {
+    background: var(--bg-hover);
+  }
+  .agent-panel-root .agent-tools-menu > button[aria-pressed="true"] {
+    background: var(--forma-tint);
+    color: var(--forma-action);
+  }
+  .agent-panel-root .agent-tools-menu > button[aria-pressed="true"]::after {
+    content: "";
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    margin-left: auto;
+    background: currentColor;
+  }
+  .agent-panel-root .agent-tools-menu label select {
+    flex: 1;
+    min-width: 0;
+    margin-left: auto;
+    width: auto;
+    max-width: 56%;
+    font-size: 11px;
+    height: 25px;
+    border-radius: 5px;
+    background-color: var(--bg-input);
+    color: var(--text-secondary);
+    padding-left: 5px;
+  }
+  .agent-panel-root .harness-mention-options:not([hidden]) {
+    max-height: clamp(128px, calc(100cqh - 100% - 10px), 300px);
+    overflow: auto;
+    box-shadow: var(--shadow-popover);
+    border-radius: 10px;
+    inset: auto 8px min(100%, calc(100cqh - 138px));
+  }
+  .agent-panel-root .harness-session-popover {
+    width: calc(100% - 16px);
+    box-shadow: var(--shadow-popover);
+    border-radius: 10px;
+  }
+  .agent-panel-root .harness-session-popover button {
+    border: 0;
+    border-radius: 6px;
+    padding: 6px 8px;
+    color: var(--text-primary);
+    min-height: 30px;
+    height: auto;
+    background: transparent;
+  }
+  .agent-panel-root .harness-session-row > button:first-child {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2px;
+  }
+  .agent-panel-root .harness-session-popover button:hover {
+    background: var(--bg-hover);
+  }
+  .agent-panel-root .harness-session-popover button[aria-current="true"] {
+    background: var(--forma-tint);
+  }
+  .agent-panel-root
+    .harness-session-popover
+    button[aria-current="true"]
+    strong {
+    color: var(--forma-action);
+  }
+  .agent-panel-root :is(button, select, summary):focus-visible {
+    outline: 2px solid var(--forma-selection);
+    outline-offset: -2px;
+  }
+  .agent-panel-root .agent-tools-menu > :is(label, button) > svg {
+    width: 14px;
+    height: 14px;
+    color: var(--text-secondary);
+  }
+  .agent-panel-root .agent-tools-menu > .agent-composer-lib-pill {
+    margin-top: 3px;
+  }
+  .agent-panel-root .agent-mention-tabs {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr) 1.65fr;
+    gap: 1px;
+    padding: 5px;
+  }
+  .agent-panel-root .agent-mention-tabs button {
+    padding: 0;
+    height: 23px;
+    white-space: nowrap;
+    font-size: 11px;
+  }
+  .agent-panel-root .harness-session-popover .agent-session-compact {
+    display: flex;
+    gap: 6px;
+    width: 100%;
+    margin-top: 4px;
+    align-items: center;
+    color: var(--text-secondary);
+  }
+  .harness-engine-menu[role="dialog"] {
+    border: 1px solid var(--border-subtle);
+    border-radius: 12px;
+    width: 256px;
+    box-shadow: var(--shadow-popover);
+    padding: 6px;
+  }
+  .harness-engine-menu[role="dialog"] > button {
+    min-height: 30px;
+    padding: 4px 9px;
+    border-radius: 6px;
+  }
+  .harness-engine-menu[role="dialog"] > button[aria-pressed="true"] {
+    color: var(--forma-action);
+    background: var(--forma-tint);
+  }
+  .harness-engine-menu .harness-delivery-options {
+    border: 0;
+    padding: 6px 8px 0;
+    margin: 4px 0;
+    gap: 6px;
+  }
+  .harness-engine-menu .harness-delivery-options legend {
+    border-top: 1px solid var(--border-subtle);
+    width: 100%;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 10px 0 0;
+  }
+  .harness-engine-menu .harness-delivery-options label {
+    font-size: 12px;
+  }
+  .harness-engine-menu
+    .harness-delivery-options
+    :is(select, input[type="number"]) {
+    margin-left: auto;
+    width: 92px;
+    height: 26px;
+    font-size: 12px;
+    background-color: var(--bg-input);
+    border: none;
+    border-radius: 5px;
+  }
+  .harness-engine-menu .harness-delivery-options small {
+    font-size: 11px;
+    line-height: 1.45;
+  }
+  @container agent-workspace (height < 540px) {
+    .agent-panel-root .agent-welcome {
+      gap: 10px;
+      margin-top: 0;
+    }
+    .agent-panel-root .agent-welcome-hero {
+      flex-direction: row;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .agent-panel-root .agent-welcome-mark {
+      height: 19px;
+      width: 19px;
+    }
+    .agent-panel-root .agent-welcome-hero h3 {
+      font-size: 15px;
+    }
+    .agent-panel-root button.agent-quick-chip {
+      min-height: 29px;
+      padding-block: 4px;
+    }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    @keyframes agent-surface-enter {
+      from {
+        opacity: 0;
+        transform: translateY(4px);
+      }
+    }
+    .agent-welcome,
+    .agent-tools-menu,
+    .agent-jump svg,
+    .agent-live-turn,
+    .harness-session-popover,
+    .harness-mention-options {
+      animation: agent-surface-enter 150ms ease-out;
+    }
+    .agent-quick-chip svg,
+    .agent-add-trigger svg {
+      transition: transform 150ms ease-out;
+    }
+    .agent-quick-chip:hover svg {
+      transform: translate(1px, -1px);
+    }
+    .agent-add-trigger[aria-expanded="true"] svg {
+      transform: rotate(45deg);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .agent-panel-root .agent-composer-box,
+    .agent-panel-root .agent-quick-chip {
+      transition: none;
+    }
+  }
+}
