@@ -619,3 +619,14 @@ export function bendSegment(
   b.incoming = { x: c2.x + (dx * w2) / denom, y: c2.y + (dy * w2) / denom };
   return true;
 }
+
+/** Bound decoding costs when identifying a line in the layer tree. */
+export function isStraightSegment(d: string): boolean {
+  if (d.length > 128) return false;
+  const contours = readContours(d);
+  return (
+    contours.length === 1 &&
+    contours[0].anchors.length === 2 &&
+    contours[0].anchors.every((a) => !a.incoming && !a.outgoing)
+  );
+}

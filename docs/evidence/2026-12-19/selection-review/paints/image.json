@@ -1,0 +1,613 @@
+{
+  "version": "159.0.8154.110",
+  "url": "http://127.0.0.1:5357/?editor=1",
+  "viewport": {
+    "width": 1240,
+    "height": 616
+  },
+  "width": 256,
+  "errors": [],
+  "checks": [
+    {
+      "action": "图像填充",
+      "result": {
+        "initial": "P3 red",
+        "entries": [
+          [
+            "在画布裁切",
+            false
+          ],
+          [
+            "移除图像",
+            false
+          ],
+          [
+            "图像适配",
+            false
+          ],
+          [
+            "图像顺时针旋转 90°",
+            false
+          ],
+          [
+            "水平焦点",
+            false
+          ],
+          [
+            "垂直焦点",
+            false
+          ],
+          [
+            "裁切倍率",
+            false
+          ],
+          [
+            "图像不透明度",
+            false
+          ],
+          [
+            "亮度",
+            false
+          ],
+          [
+            "对比度",
+            false
+          ],
+          [
+            "饱和度",
+            false
+          ],
+          [
+            "高级调色",
+            false
+          ],
+          [
+            "重置图像调色",
+            true
+          ],
+          [
+            "配置生图服务",
+            false
+          ],
+          [
+            "AI 生图或换背景提示词",
+            false
+          ],
+          [
+            "生图纵横比",
+            false
+          ],
+          [
+            "AI 生图",
+            true
+          ],
+          [
+            "换背景",
+            true
+          ],
+          [
+            "去背抠图",
+            false
+          ]
+        ]
+      }
+    },
+    {
+      "action": "更换本地素材",
+      "result": "选择蓝色图，再换橙色图。撤销回到蓝色，重做回到橙色"
+    },
+    {
+      "action": "适配和边界",
+      "result": "适应、拉伸、平铺 0.5 倍、填充，焦点 32% / 61%，裁切倍率 1.6，输入 9 回退，Esc 保留 32%"
+    },
+    {
+      "action": "顺时针旋转",
+      "result": [
+        "90°",
+        "180°",
+        "270°",
+        "0°",
+        "90°"
+      ]
+    },
+    {
+      "action": "调色和重置",
+      "result": {
+        "adjusted": {
+          "图像不透明度": "68",
+          "亮度": "115",
+          "对比度": "130",
+          "饱和度": "85",
+          "曝光": "1",
+          "色温": "-1",
+          "色调": "1",
+          "高光": "-1",
+          "阴影": "1"
+        },
+        "reset": {
+          "图像不透明度": "68",
+          "亮度": "100",
+          "对比度": "100",
+          "饱和度": "100",
+          "曝光": "0",
+          "色温": "0",
+          "色调": "0",
+          "高光": "0",
+          "阴影": "0"
+        },
+        "rotation": "90°",
+        "undo": true
+      }
+    },
+    {
+      "action": "高级调色滑块 Esc 后继续拖动、松手及重新提交撤销",
+      "result": [
+        {
+          "name": "曝光",
+          "cancelled": {
+            "draft": "48",
+            "beforeRelease": "1",
+            "final": "1"
+          },
+          "committed": {
+            "draft": "48",
+            "beforeRelease": "48",
+            "final": "48"
+          },
+          "undo": "1"
+        },
+        {
+          "name": "色温",
+          "cancelled": {
+            "draft": "48",
+            "beforeRelease": "-1",
+            "final": "-1"
+          },
+          "committed": {
+            "draft": "48",
+            "beforeRelease": "48",
+            "final": "48"
+          },
+          "undo": "-1"
+        },
+        {
+          "name": "色调",
+          "cancelled": {
+            "draft": "48",
+            "beforeRelease": "1",
+            "final": "1"
+          },
+          "committed": {
+            "draft": "48",
+            "beforeRelease": "48",
+            "final": "48"
+          },
+          "undo": "1"
+        },
+        {
+          "name": "高光",
+          "cancelled": {
+            "draft": "48",
+            "beforeRelease": "-1",
+            "final": "-1"
+          },
+          "committed": {
+            "draft": "48",
+            "beforeRelease": "48",
+            "final": "48"
+          },
+          "undo": "-1"
+        },
+        {
+          "name": "阴影",
+          "cancelled": {
+            "draft": "48",
+            "beforeRelease": "1",
+            "final": "1"
+          },
+          "committed": {
+            "draft": "48",
+            "beforeRelease": "48",
+            "final": "48"
+          },
+          "undo": "1"
+        }
+      ]
+    },
+    {
+      "action": "未配置服务",
+      "result": {
+        "config": "打开未配置服务对话框，Esc 返回，不保存",
+        "opts": [
+          "1:1",
+          "16:9",
+          "9:16",
+          "4:3"
+        ],
+        "disabled": [
+          "AI 生图",
+          "换背景"
+        ],
+        "active": "去背抠图"
+      }
+    },
+    {
+      "action": "去背提示文字对比度",
+      "result": {
+        "light": {
+          "bg": "rgb(248, 249, 252)",
+          "fg": "rgb(8, 105, 62)",
+          "font": "10px",
+          "contrast": 6.43
+        },
+        "dark": {
+          "bg": "rgb(36, 37, 43)",
+          "fg": "rgb(119, 221, 169)",
+          "font": "10px",
+          "contrast": 9.24
+        }
+      }
+    },
+    {
+      "action": "离线抠图",
+      "result": {
+        "transport": "拦截 /api/agent/images/edit，调用项目 editImageAsset，profile=null，禁用网络",
+        "engine": "local-alpha-matting",
+        "alphaSamples": "边角与中心",
+        "original": [
+          255,
+          255
+        ],
+        "alpha": [
+          0,
+          255
+        ],
+        "undo": true,
+        "successCleared": true
+      }
+    },
+    {
+      "action": "移除图像",
+      "result": "无图片时工作台的去背不可用，撤销恢复橙色图片"
+    },
+    {
+      "action": "裁切 pan",
+      "result": {
+        "center": false,
+        "cancel": true,
+        "start": [
+          "50",
+          "50",
+          "1.5"
+        ],
+        "draft": [
+          "30",
+          "30",
+          "1.5"
+        ],
+        "after": [
+          "50",
+          "50",
+          "1.5"
+        ],
+        "restored": [
+          "50",
+          "50",
+          "1.5"
+        ]
+      }
+    },
+    {
+      "action": "裁切 pan",
+      "result": {
+        "center": false,
+        "cancel": false,
+        "start": [
+          "50",
+          "50",
+          "1.5"
+        ],
+        "draft": [
+          "30",
+          "30",
+          "1.5"
+        ],
+        "after": [
+          "30",
+          "30",
+          "1.5"
+        ],
+        "restored": [
+          "50",
+          "50",
+          "1.5"
+        ]
+      }
+    },
+    {
+      "action": "裁切 nw",
+      "result": {
+        "center": false,
+        "cancel": false,
+        "start": [
+          "50",
+          "50",
+          "1.5"
+        ],
+        "draft": [
+          "59.5",
+          "59.5",
+          "1.7"
+        ],
+        "after": [
+          "59.5",
+          "59.5",
+          "1.7"
+        ],
+        "restored": [
+          "50",
+          "50",
+          "1.5"
+        ]
+      }
+    },
+    {
+      "action": "裁切 ne",
+      "result": {
+        "center": false,
+        "cancel": false,
+        "start": [
+          "50",
+          "50",
+          "1.5"
+        ],
+        "draft": [
+          "40.5",
+          "59.5",
+          "1.7"
+        ],
+        "after": [
+          "40.5",
+          "59.5",
+          "1.7"
+        ],
+        "restored": [
+          "50",
+          "50",
+          "1.5"
+        ]
+      }
+    },
+    {
+      "action": "裁切 sw",
+      "result": {
+        "center": false,
+        "cancel": false,
+        "start": [
+          "50",
+          "50",
+          "1.5"
+        ],
+        "draft": [
+          "59.5",
+          "40.5",
+          "1.7"
+        ],
+        "after": [
+          "59.5",
+          "40.5",
+          "1.7"
+        ],
+        "restored": [
+          "50",
+          "50",
+          "1.5"
+        ]
+      }
+    },
+    {
+      "action": "裁切 se",
+      "result": {
+        "center": false,
+        "cancel": false,
+        "start": [
+          "50",
+          "50",
+          "1.5"
+        ],
+        "draft": [
+          "40.5",
+          "40.5",
+          "1.7"
+        ],
+        "after": [
+          "40.5",
+          "40.5",
+          "1.7"
+        ],
+        "restored": [
+          "50",
+          "50",
+          "1.5"
+        ]
+      }
+    },
+    {
+      "action": "裁切 n",
+      "result": {
+        "center": false,
+        "cancel": false,
+        "start": [
+          "50",
+          "50",
+          "1.5"
+        ],
+        "draft": [
+          "50",
+          "59.5",
+          "1.7"
+        ],
+        "after": [
+          "50",
+          "59.5",
+          "1.7"
+        ],
+        "restored": [
+          "50",
+          "50",
+          "1.5"
+        ]
+      }
+    },
+    {
+      "action": "裁切 s",
+      "result": {
+        "center": false,
+        "cancel": false,
+        "start": [
+          "50",
+          "50",
+          "1.5"
+        ],
+        "draft": [
+          "50",
+          "40.5",
+          "1.7"
+        ],
+        "after": [
+          "50",
+          "40.5",
+          "1.7"
+        ],
+        "restored": [
+          "50",
+          "50",
+          "1.5"
+        ]
+      }
+    },
+    {
+      "action": "裁切 w",
+      "result": {
+        "center": false,
+        "cancel": false,
+        "start": [
+          "50",
+          "50",
+          "1.5"
+        ],
+        "draft": [
+          "59.5",
+          "50",
+          "1.7"
+        ],
+        "after": [
+          "59.5",
+          "50",
+          "1.7"
+        ],
+        "restored": [
+          "50",
+          "50",
+          "1.5"
+        ]
+      }
+    },
+    {
+      "action": "裁切 e",
+      "result": {
+        "center": false,
+        "cancel": false,
+        "start": [
+          "50",
+          "50",
+          "1.5"
+        ],
+        "draft": [
+          "40.5",
+          "50",
+          "1.7"
+        ],
+        "after": [
+          "40.5",
+          "50",
+          "1.7"
+        ],
+        "restored": [
+          "50",
+          "50",
+          "1.5"
+        ]
+      }
+    },
+    {
+      "action": "裁切 se",
+      "result": {
+        "center": true,
+        "cancel": false,
+        "start": [
+          "50",
+          "50",
+          "1.5"
+        ],
+        "draft": [
+          "50",
+          "50",
+          "1.7"
+        ],
+        "after": [
+          "50",
+          "50",
+          "1.7"
+        ],
+        "restored": [
+          "50",
+          "50",
+          "1.5"
+        ]
+      }
+    },
+    {
+      "action": "裁切 nw",
+      "result": {
+        "center": false,
+        "cancel": true,
+        "start": [
+          "50",
+          "50",
+          "1.5"
+        ],
+        "draft": [
+          "59.5",
+          "59.5",
+          "1.7"
+        ],
+        "after": [
+          "50",
+          "50",
+          "1.5"
+        ],
+        "restored": [
+          "50",
+          "50",
+          "1.5"
+        ]
+      }
+    },
+    {
+      "action": "键盘与双击完成",
+      "result": {
+        "stepped": [
+          "60",
+          "49",
+          "1.6"
+        ],
+        "restored": [
+          "50",
+          "50",
+          "1.5"
+        ]
+      }
+    }
+  ]
+}

@@ -1,3 +1,5 @@
+import { ColorField } from "./ColorField";
+import { FileColorContext } from "./ColorProfileDialog";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import {
   ChevronDown,
@@ -120,22 +122,6 @@ function GuideNumberInput({
   );
 }
 
-function normalizeHex(raw: string, fallback: string): string {
-  const cleaned = raw.trim().replace(/^#/, "");
-  if (/^[0-9a-fA-F]{6}$/.test(cleaned)) return `#${cleaned.toUpperCase()}`;
-  if (/^[0-9a-fA-F]{3}$/.test(cleaned)) {
-    return (
-      "#" +
-      cleaned
-        .split("")
-        .map((c) => c + c)
-        .join("")
-        .toUpperCase()
-    );
-  }
-  return fallback;
-}
-
 function guideSummary(g: LayoutGuide): string {
   if (g.kind === "grid") return `${g.size}px`;
   return `${g.count} ${g.kind === "columns" ? "列" : "行"}`;
@@ -145,62 +131,6 @@ function GuideKindIcon({ kind }: { kind: LayoutGuide["kind"] }) {
   if (kind === "grid") return <Grid3X3 size={13} aria-hidden="true" />;
   if (kind === "rows") return <Rows3 size={13} aria-hidden="true" />;
   return <Columns3 size={13} aria-hidden="true" />;
-}
-
-function GuideHexInput({
-  value,
-  disabled,
-  ariaLabel,
-  onCommit,
-}: {
-  value: string;
-  disabled: boolean;
-  ariaLabel: string;
-  onCommit(hex: string): void;
-}) {
-  const cancelledRef = useRef(false);
-  const [draft, setDraft] = useState(value.toUpperCase());
-  useEffect(() => {
-    setDraft(value.toUpperCase());
-  }, [value]);
-
-  const commit = () => {
-    if (cancelledRef.current || disabled) {
-      cancelledRef.current = false;
-      setDraft(value.toUpperCase());
-      return;
-    }
-    const normalized = normalizeHex(draft, value);
-    setDraft(normalized);
-    if (normalized.toUpperCase() !== value.toUpperCase()) {
-      onCommit(normalized);
-    }
-  };
-
-  return (
-    <input
-      type="text"
-      className="fp-mini-input fp-hex-input"
-      aria-label={ariaLabel}
-      disabled={disabled}
-      value={draft}
-      onChange={(ev) => setDraft(ev.target.value)}
-      onBlur={commit}
-      onKeyDown={(ev) => {
-        if (ev.nativeEvent.isComposing) return;
-        if (ev.key === "Enter" || ev.key === "Escape") ev.stopPropagation();
-        if (ev.key === "Enter") {
-          ev.preventDefault();
-          ev.currentTarget.blur();
-        } else if (ev.key === "Escape") {
-          ev.preventDefault();
-          cancelledRef.current = true;
-          setDraft(value.toUpperCase());
-          ev.currentTarget.blur();
-        }
-      }}
-    />
-  );
 }
 
 export function LayoutGuidesInspector({
@@ -287,7 +217,7 @@ export function LayoutGuidesInspector({
             const expanded = expandedId === guide.id;
             const alignLabels =
               guide.kind === "rows" ? ROW_ALIGN_LABELS : COLUMN_ALIGN_LABELS;
-            const opacityPct = Math.round(guide.opacity * 100);
+            const guideLabel = `参考网格 ${idx + 1}`;
 
             return (
               <div
@@ -375,49 +305,27 @@ export function LayoutGuidesInspector({
 
                 {expanded && (
                   <div className="fp-guide-details">
-                    <div className="fp-guide-color-row">
-                      <label className="fp-swatch-picker" title="参考网格颜色">
-                        <span
-                          className="fp-swatch-chip"
-                          style={{
-                            backgroundColor: guide.color,
-                            opacity: guide.opacity,
-                          }}
-                        />
-                        <input
-                          type="color"
-                          aria-label={`参考网格 ${idx + 1} 颜色`}
-                          disabled={locked}
-                          value={guide.color}
-                          onChange={(ev) =>
-                            updateGuide(guide.id, {
-                              color: normalizeHex(ev.target.value, guide.color),
-                            })
-                          }
-                        />
-                      </label>
-                      <GuideHexInput
-                        value={guide.color}
+                    {/* Guide overlays use CSS sRGB even in a Display P3 file. */}
+                    <FileColorContext.Provider value="srgb">
+                      <ColorField
+                        label={guideLabel}
+                        inlineLabels={{
+                          hex: `${guideLabel} 色值`,
+                          alpha: `${guideLabel} 不透明度`,
+                        }}
+                        prefixHex
+                        color={guide.color}
+                        alpha={guide.opacity}
                         disabled={locked}
-                        ariaLabel={`参考网格 ${idx + 1} 色值`}
-                        onCommit={(color) => updateGuide(guide.id, { color })}
+                        onChange={(hex, opacity, channel) => {
+                          const color = hex.toUpperCase();
+                          updateGuide(guide.id, {
+                            ...(channel === "alpha" ? {} : { color }),
+                            ...(channel === "color" ? {} : { opacity }),
+                          });
+                        }}
                       />
-                      <label className="fp-inline-field fp-opacity-field">
-                        <span>不透明度</span>
-                        <GuideNumberInput
-                          min={0}
-                          max={100}
-                          step={1}
-                          aria-label={`参考网格 ${idx + 1} 不透明度`}
-                          disabled={locked}
-                          value={opacityPct}
-                          onCommit={(opacity) =>
-                            updateGuide(guide.id, { opacity: opacity / 100 })
-                          }
-                        />
-                        <em>%</em>
-                      </label>
-                    </div>
+                    </FileColorContext.Provider>
 
                     {guide.kind === "grid" ? (
                       <div className="fp-guide-grid">

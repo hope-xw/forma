@@ -1,4 +1,5 @@
 import "./canvas-feel.css";
+import { resizeGroupContents, selectedGroups } from "../domain/group-resize";
 import { flushSync } from "react-dom";
 import {
   applyWheelToViewport,
@@ -748,6 +749,12 @@ export function Canvas({
   const roots = useMemo(
     () => selectionRoots(e.doc, e.selection),
     [e.doc, e.selection],
+  );
+  const groupResizeBlocked = useMemo(
+    () =>
+      e.selection.some((id) => findLayer(e.committed, id)?.type === "group") &&
+      selectedGroups(e.committed, e.selection).blocked,
+    [e.committed, e.selection],
   );
   const matrices = useMemo(
     () => sceneTransforms(e.doc, bounds),
@@ -1516,27 +1523,9 @@ export function Canvas({
           },
         });
         if (node.type === "group") {
-          const descendants = subtreeIds(state.base, [node.id]);
-          for (const childId of descendants) {
-            if (childId === node.id) continue;
-            const child = findLayer(state.base, childId);
-            if (!child) continue;
-            operations.push({
-              type: "update",
-              id: child.id,
-              patch: {},
-              style: {
-                x: child.style.x * sx,
-                y: child.style.y * sy,
-                width: Math.max(1, child.style.width * sx),
-                height: Math.max(1, child.style.height * sy),
-                fontSize: Math.min(
-                  500,
-                  Math.max(1, child.style.fontSize * Math.min(sx, sy)),
-                ),
-              },
-            });
-          }
+          operations.push(
+            ...resizeGroupContents(state.base, node, sx, sy, geometry),
+          );
         }
       }
       state.operations = operations;
@@ -1989,6 +1978,7 @@ export function Canvas({
     const items = selectionRoots(base, e.selection);
     if (
       !items.length ||
+      groupResizeBlocked ||
       items.some((n) => isLocked(base, n.id) || instanceAncestor(base, n.id))
     )
       return;
@@ -2316,7 +2306,7 @@ export function Canvas({
                 fontSize: 10,
                 fontWeight: 600,
                 background: "rgba(20, 174, 92, 0.16)",
-                color: "var(--figma-green, #14ae5c)",
+                color: "var(--forma-success)",
                 border: "1px solid rgba(20, 174, 92, 0.35)",
               }}
             >
@@ -2799,7 +2789,7 @@ export function Canvas({
             >
               <polyline
                 fill="none"
-                stroke="#0d99ff"
+                stroke="var(--forma-selection)"
                 strokeWidth={2}
                 strokeLinecap="round"
                 strokeLinejoin="round"
@@ -2975,6 +2965,7 @@ export function Canvas({
                 )}
               {!hasExternalPreview &&
                 !devMode &&
+                !groupResizeBlocked &&
                 !roots.some(
                   (n) => isLocked(e.doc, n.id) || instanceAncestor(e.doc, n.id),
                 ) &&
@@ -3033,10 +3024,10 @@ export function Canvas({
                     d={drawing.paths[0].d}
                     fill={
                       drawing.paths[0].fill
-                        ? "rgba(13, 153, 255, 0.14)"
+                        ? "color-mix(in srgb, var(--forma-selection) 14%, transparent)"
                         : "none"
                     }
-                    stroke="#0d99ff"
+                    stroke="var(--forma-selection)"
                     vectorEffect="non-scaling-stroke"
                   />
                 </svg>
@@ -3055,15 +3046,16 @@ export function Canvas({
                   ...(drawKind === "slice"
                     ? {
                         borderStyle: "dashed",
-                        borderColor: "#0d99ff",
-                        background: "rgba(13, 153, 255, 0.06)",
+                        borderColor: "var(--forma-selection)",
+                        background:
+                          "color-mix(in srgb, var(--forma-selection) 6%, transparent)",
                       }
                     : {}),
                   ...(drawKind === "section"
                     ? {
                         borderRadius: 8,
                         borderColor: "#525866",
-                        background: "rgba(99, 102, 241, 0.08)",
+                        background: "var(--forma-tint)",
                       }
                     : {}),
                 }}
@@ -3451,7 +3443,7 @@ export function Canvas({
             devMode
               ? {
                   background: "rgba(20, 174, 92, 0.18)",
-                  color: "var(--figma-green, #14ae5c)",
+                  color: "var(--forma-success)",
                 }
               : undefined
           }

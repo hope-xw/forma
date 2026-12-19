@@ -259,7 +259,6 @@ export function PreviewDialog({
               </button>
               <small
                 style={{
-                  color: "var(--text-muted)",
                   fontVariantNumeric: "tabular-nums",
                 }}
               >

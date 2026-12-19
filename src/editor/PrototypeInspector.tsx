@@ -15,6 +15,7 @@ import type { Interaction, PrototypeAction } from "../domain/prototype";
 import {
   actionSchema,
   isSceneFrame,
+  hiddenSceneFrame,
   prototypeIssues,
 } from "../domain/prototype";
 
@@ -79,7 +80,7 @@ export function PrototypeInspector({
   const node = e.selected.length === 1 ? e.selected[0] : undefined;
   const activeById = new Map(e.doc.nodes.map((n) => [n.id, n]));
   const boards = e.doc.nodes.filter(
-    (n) => isSceneFrame(n, activeById) && !n.hidden,
+    (n) => isSceneFrame(n, activeById) && !hiddenSceneFrame(n, activeById),
   );
   const boardGroups = [
     {
@@ -95,7 +96,9 @@ export function PrototypeInspector({
         return {
           name: p.name,
           id: p.id,
-          nodes: p.nodes!.filter((n) => isSceneFrame(n, pMap) && !n.hidden),
+          nodes: p.nodes!.filter(
+            (n) => isSceneFrame(n, pMap) && !hiddenSceneFrame(n, pMap),
+          ),
         };
       }),
   ];
@@ -162,6 +165,9 @@ export function PrototypeInspector({
   const [draft, setDraft] = useState<{ node: DesignNode; slot: string } | null>(
     null,
   );
+  // A draft belongs to the current selection only. Revisiting a previous
+  // layer must not resurrect an empty composer or take focus from the tree.
+  if (draft && draft.node !== node) setDraft(null);
   const drafting = draft?.node === node ? draft?.slot : null;
   const openDraft = (slot: string | null) =>
     setDraft(node && slot ? { node, slot } : null);
@@ -209,7 +215,10 @@ export function PrototypeInspector({
         </section>
       )}
       {node && catalog ? (
-        <fieldset aria-label={node.name + "的原型设置"} key={node.id}>
+        <fieldset
+          aria-label={node.name + "的原型设置"}
+          key={JSON.stringify([e.doc.id, activePage, node.id])}
+        >
           <section className="prototype-settings">
             <div className="section-title">
               <span className="truncate" title={node.name}>
@@ -220,6 +229,12 @@ export function PrototypeInspector({
                 <small>{previewBlocked ? "预览中" : "已锁定"}</small>
               )}
             </div>
+            {(node.type === "section" || node.type === "slice") && (
+              <small>
+                {node.type === "section" ? "分区" : "切片"}
+                不参与原型播放。请选择画板或画板内的图层设置交互。
+              </small>
+            )}
             {isSceneFrame(node, activeById) && (
               <label className="prototype-field">
                 流程起点
@@ -483,6 +498,9 @@ function RuleEditor({
   } = catalog;
   const [collapsed, setCollapsed] = useState(false);
   const [folded, setFolded] = useState({ actions: false, otherwise: false });
+  // Remount edited rows on structural changes. Two actions can have identical
+  // serialized values while only one has an invalid, uncommitted number.
+  const [version, setVersion] = useState({ actions: 0, otherwise: 0 });
   const [deleting, setDeleting] = useState<Interaction | null>(null);
   const section = useRef<HTMLElement>(null);
   const remember = useRef<
@@ -539,9 +557,7 @@ function RuleEditor({
     a.kind === "toggle"
       ? "boolean"
       : a.kind === "input"
-        ? node.control
-          ? typeof node.control.value
-          : "boolean"
+        ? catalog.inputType
         : setType(a);
   function sequence(key: "actions" | "otherwise") {
     const list = rule[key] ?? [];
@@ -575,6 +591,7 @@ function RuleEditor({
       const next = list.slice();
       [next[i], next[j]] = [next[j], next[i]];
       [memory[i], memory[j]] = [memory[j], memory[i]];
+      setVersion({ ...version, [key]: version[key] + 1 });
       patch({ [key]: next });
       focusAction(button, j);
     };
@@ -591,7 +608,10 @@ function RuleEditor({
               type="button"
               className="prototype-disclosure"
               aria-expanded={!hidden}
-              onClick={() => setFolded({ ...folded, [key]: !hidden })}
+              onClick={() => {
+                if (creating === key) setCreating(null);
+                setFolded({ ...folded, [key]: !hidden });
+              }}
             >
               <ChevronRight size={14} />
               {branch} · {list.length}
@@ -644,7 +664,7 @@ function RuleEditor({
         {!hidden &&
           list.map((a, i) => (
             <div
-              key={i}
+              key={key + ":" + version[key] + ":" + i}
               role="group"
               aria-label={`${branch} ${i + 1}`}
               className="prototype-action"
@@ -722,6 +742,7 @@ function RuleEditor({
                   data-tip="删除动作"
                   onClick={(ev) => {
                     memory.splice(i, 1);
+                    setVersion({ ...version, [key]: version[key] + 1 });
                     patch({ [key]: list.filter((_, j) => j !== i) });
                     focusAction(ev.currentTarget, Math.min(i, list.length - 2));
                   }}
@@ -802,7 +823,12 @@ function RuleEditor({
                           : e.doc.nodes
                     ).some((n) => n.id === a.target) && (
                       <option value={a.target} disabled>
-                        目标已删除
+                        {catalog.byId.has(a.target) ||
+                        e.doc.pages?.some((p) =>
+                          p.nodes?.some((item) => item.id === a.target),
+                        )
+                          ? "目标不可用"
+                          : "目标已删除"}
                       </option>
                     )}
                     <TargetOptions catalog={catalog} kind={a.kind} />
@@ -1019,7 +1045,13 @@ function RuleEditor({
                     {system?.variables[a.variable]?.type !==
                       variableType(a) && (
                       <option value={a.variable} disabled>
-                        变量不可用
+                        {a.kind === "input" &&
+                        node.control?.kind === "button" &&
+                        system?.variables[a.variable]?.type ===
+                          typeof node.control.value
+                          ? catalog.variableName(system.variables[a.variable]) +
+                            "（旧绑定）"
+                          : "变量不可用"}
                       </option>
                     )}
                     {vars
@@ -1032,11 +1064,31 @@ function RuleEditor({
                   </select>
                 </label>
               )}
+              {a.kind === "input" &&
+                node.control?.kind === "button" &&
+                system?.variables[a.variable]?.type ===
+                  typeof node.control.value &&
+                typeof node.control.value !== "boolean" && (
+                  <small>
+                    旧绑定仍写入按钮原值「{String(node.control.value)}
+                    」。改选布尔变量后写入「真」。
+                  </small>
+                )}
               {"value" in a && (
                 <div className="prototype-field">
                   值
                   <ValueField
                     disabled={disabled}
+                    key={JSON.stringify([
+                      a.kind,
+                      a.kind === "control" ? a.target : a.variable,
+                      a.value,
+                    ])}
+                    control={
+                      a.kind === "control"
+                        ? catalog.byId.get(a.target)?.control
+                        : undefined
+                    }
                     value={a.value}
                     colorLabel={
                       "variable" in a &&
@@ -1141,7 +1193,13 @@ function RuleEditor({
           type="button"
           className="prototype-summary"
           title={summary}
-          onClick={() => setCollapsed(false)}
+          onClick={() => {
+            setCollapsed(false);
+            focusAfterEdit(
+              section.current,
+              ".section-title .prototype-disclosure",
+            );
+          }}
         >
           {summary}
         </button>
@@ -1150,55 +1208,44 @@ function RuleEditor({
           <div className="prototype-settings">
             <div className="prototype-row prototype-field">
               触发方式
-              {number ||
-              !node.control ||
-              progress ||
-              node.control.kind === "button" ? (
-                <>
-                  <select
-                    aria-label={label("触发方式")}
+              <select
+                aria-label={label("触发方式")}
+                disabled={disabled}
+                className="prototype-trigger"
+                value={rule.trigger ?? "click"}
+                onChange={(ev) => {
+                  const trigger = ev.target.value as NonNullable<
+                    Interaction["trigger"]
+                  >;
+                  patch({
+                    trigger: trigger === "click" ? undefined : trigger,
+                    delayMs:
+                      trigger === "delay"
+                        ? (rule.delayMs ?? 1000)
+                        : rule.delayMs,
+                  });
+                }}
+              >
+                <option value="click" disabled={progress}>
+                  {invalidTrigger ? "选择触发方式" : triggerName(node, "click")}
+                </option>
+                <option value="hover">悬停时</option>
+                <option value="delay">延迟后</option>
+              </select>
+              {rule.trigger === "delay" && (
+                <label className="prototype-duration property-field">
+                  <DraftNumberInput
+                    feedback="inline"
+                    aria-label={label("延迟毫秒")}
                     disabled={disabled}
-                    className="prototype-trigger"
-                    value={rule.trigger ?? "click"}
-                    onChange={(ev) => {
-                      const trigger = ev.target.value as NonNullable<
-                        Interaction["trigger"]
-                      >;
-                      patch({
-                        trigger: trigger === "click" ? undefined : trigger,
-                        delayMs:
-                          trigger === "delay"
-                            ? (rule.delayMs ?? 1000)
-                            : rule.delayMs,
-                      });
-                    }}
-                  >
-                    <option value="click" disabled={progress}>
-                      {invalidTrigger
-                        ? "选择触发方式"
-                        : triggerName(node, "click")}
-                    </option>
-                    <option value="hover">悬停时</option>
-                    <option value="delay">延迟后</option>
-                  </select>
-                  {rule.trigger === "delay" && (
-                    <label className="prototype-duration property-field">
-                      <DraftNumberInput
-                        feedback="inline"
-                        aria-label={label("延迟毫秒")}
-                        disabled={disabled}
-                        min={0}
-                        max={60000}
-                        step={1}
-                        value={rule.delayMs ?? 1000}
-                        onCommit={(delayMs) => patch({ delayMs })}
-                      />
-                      <small aria-hidden="true">ms</small>
-                    </label>
-                  )}
-                </>
-              ) : (
-                <span>值变化时</span>
+                    min={0}
+                    max={60000}
+                    step={1}
+                    value={rule.delayMs ?? 1000}
+                    onCommit={(delayMs) => patch({ delayMs })}
+                  />
+                  <small aria-hidden="true">ms</small>
+                </label>
               )}
             </div>
             {invalidTrigger && (
@@ -1270,6 +1317,10 @@ function RuleEditor({
                 </select>
                 <ValueField
                   disabled={disabled}
+                  key={JSON.stringify([
+                    rule.condition.variable,
+                    rule.condition.value,
+                  ])}
                   value={rule.condition.value}
                   colorLabel={
                     system?.variables[rule.condition.variable]?.type === "color"

@@ -1,9 +1,11 @@
+import { isStraightSegment } from "../domain/vector-path";
 import type { DesignNode } from "../domain/document";
 import {
   Diamond,
   Component,
   Mask,
   PenTool,
+  Slash,
   Pentagon,
   Star,
   Combine,
@@ -83,6 +85,9 @@ export function layerIcon(node: DesignNode, isMaster: boolean) {
                         ? Star
                         : node.vector?.radial
                           ? Pentagon
-                          : PenTool,
+                          : node.vector?.paths.length === 1 &&
+                              isStraightSegment(node.vector.paths[0].d)
+                            ? Slash
+                            : PenTool,
                   }[node.type];
 }

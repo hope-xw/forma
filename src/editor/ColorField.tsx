@@ -41,6 +41,8 @@ function compositeOver(fgHex: string, fgAlpha: number, bgHex: string): string {
 interface Props {
   onCancelPreview?(): void;
   label: string;
+  inlineLabels?: { hex: string; alpha: string };
+  prefixHex?: boolean;
   color: string;
   alpha?: number;
   allowAlpha?: boolean;
@@ -55,6 +57,8 @@ interface Props {
 }
 export function ColorField({
   label,
+  inlineLabels,
+  prefixHex = false,
   color,
   alpha = 1,
   allowAlpha = true,
@@ -80,7 +84,8 @@ export function ColorField({
     contrastAgainst && /^#[0-9a-f]{6}$/i.test(contrastAgainst)
       ? contrastAgainst
       : fallbackBg;
-  const displayHex = mixedColor ? "" : color.slice(1).toUpperCase();
+  const formatHex = (hex: string) => hex.slice(prefixHex ? 0 : 1).toUpperCase();
+  const displayHex = mixedColor ? "" : formatHex(color);
   const [inline, setInline] = useState(displayHex);
   const [badHex, setBadHex] = useState(false);
   const hexHint = allowAlpha
@@ -305,7 +310,7 @@ export function ColorField({
     if (!match) return false;
     const hex = "#" + match[1].toLowerCase();
     setHsv(hexToHsv(hex));
-    setInline(match[1].toUpperCase());
+    setInline(formatHex(hex));
     change(hex, parseInt(match[2], 16) / 255, true, "both");
     setInvalid(false);
     return true;
@@ -330,18 +335,20 @@ export function ColorField({
       const rgbaMatch = input
         .trim()
         .match(
-          /^rgba?\(\s*(\d+)\s*[,\s]\s*(\d+)\s*[,\s]\s*(\d+)(?:\s*[,/]\s*([\d.]+%?))?\s*\)$/i,
+          /^rgba?\(\s*(\d+)\s*[,\s]\s*(\d+)\s*[,\s]\s*(\d+)(?:\s*[,/]\s*((?:\d+(?:\.\d+)?|\.\d+)%?))?\s*\)$/i,
         );
       if (rgbaMatch) {
         hex = parseColorInput(
           `${rgbaMatch[1]}, ${rgbaMatch[2]}, ${rgbaMatch[3]}`,
           "RGB",
         );
-        if (hex && rgbaMatch[4] && allowAlpha) {
+        if (hex && rgbaMatch[4]) {
           const rawA = rgbaMatch[4].endsWith("%")
             ? Number(rgbaMatch[4].slice(0, -1)) / 100
             : Number(rgbaMatch[4]);
-          if (Number.isFinite(rawA)) {
+          if (!Number.isFinite(rawA) || (!allowAlpha && rawA !== 1)) {
+            hex = null;
+          } else if (allowAlpha) {
             const clampedA = Math.max(0, Math.min(1, rawA));
             setHsv(hexToHsv(hex));
             change(hex, clampedA, true, "both");
@@ -352,8 +359,25 @@ export function ColorField({
       } else {
         hex = parseColorInput(input, "HEX");
       }
-    } else {
+    } else if (model === "HEX") {
       hex = parseColorInput(input, model);
+    } else {
+      const raw = input
+        .trim()
+        .replace(model === "RGB" ? /^rgb\((.*)\)$/i : /^hsl\((.*)\)$/i, "$1")
+        .trim();
+      const channels = raw.split(/\s*,\s*|\s+/);
+      if (
+        channels.length === 3 &&
+        channels.every((value, index) =>
+          (index && model === "HSL"
+            ? /^(?:\d+(?:\.\d+)?|\.\d+)%?$/
+            : /^(?:\d+(?:\.\d+)?|\.\d+)$/
+          ).test(value),
+        )
+      ) {
+        hex = parseColorInput(raw, model);
+      }
     }
     setInvalid(!hex);
     if (hex) {
@@ -378,9 +402,20 @@ export function ColorField({
       /* User cancelled the native picker. */
     }
   };
-  const pickerLabel = label.endsWith("色")
-    ? `编辑${label}`
-    : `编辑${label}颜色`;
+  const pickerLabel =
+    label.endsWith("色") || label.startsWith("选区颜色 ")
+      ? `编辑${label}`
+      : `编辑${label}颜色`;
+  const colorHint = invalid
+    ? "格式无效，示例 " +
+      {
+        HEX: "2277CC",
+        RGB: "34, 119, 204",
+        HSL: "210, 71%, 47%",
+        HSB: "210, 83%, 80%",
+        CSS: "rgb(34, 119, 204)",
+      }[model]
+    : undefined;
   return (
     <div className="paint-field">
       <button
@@ -404,7 +439,7 @@ export function ColorField({
         )}
       </button>
       <input
-        aria-label={`${label} HEX`}
+        aria-label={inlineLabels?.hex ?? `${label} HEX`}
         disabled={disabled}
         placeholder={mixedColor ? "多值" : undefined}
         value={inline}
@@ -423,7 +458,7 @@ export function ColorField({
           const hex = parseColorInput(value, "HEX");
           if (hex) {
             onChange(hex, alpha, "color");
-            setInline(hex.slice(1).toUpperCase());
+            setInline(formatHex(hex));
           } else setInline(displayHex);
         }}
         onKeyDown={(e) => {
@@ -466,12 +501,12 @@ export function ColorField({
           <input
             type="number"
             className="paint-alpha-input"
-            aria-label={`${label}不透明度`}
+            aria-label={inlineLabels?.alpha ?? `${label}不透明度`}
             title="不透明度 (%)"
             disabled={disabled}
             min={0}
             max={100}
-            placeholder={mixedAlpha ? "Mix" : undefined}
+            placeholder={mixedAlpha ? "多值" : undefined}
             value={alphaDraft}
             onFocus={(e) => e.currentTarget.select()}
             onChange={(e) => setAlphaDraft(e.target.value)}
@@ -673,11 +708,23 @@ export function ColorField({
                   placeholder={mixedColor ? "多值" : undefined}
                   aria-label="颜色值"
                   aria-invalid={invalid}
+                  aria-description={colorHint}
                   value={input}
-                  onChange={inPicker((e) => setInput(e.target.value))}
+                  onChange={inPicker((e) => {
+                    setInvalid(false);
+                    setInput(e.target.value);
+                  })}
                   onBlur={inPicker(commitInput)}
                   onKeyDown={inPicker((e) => {
-                    if (e.key === "Enter") commitInput();
+                    if (
+                      e.key === "Enter" &&
+                      !e.nativeEvent.isComposing &&
+                      e.keyCode !== 229
+                    ) {
+                      e.preventDefault();
+                      e.stopPropagation();
+                      commitInput();
+                    }
                   })}
                 />
                 <input
@@ -696,6 +743,19 @@ export function ColorField({
                   onKeyDown={inPicker(opacityKeyDown)}
                 />
               </div>
+              {colorHint && (
+                <small
+                  role="alert"
+                  style={{
+                    display: "block",
+                    padding: "0 12px",
+                    color: "var(--figma-danger)",
+                    fontSize: 11,
+                  }}
+                >
+                  {colorHint}
+                </small>
+              )}
               <div
                 className="color-contrast-bar"
                 role="status"
@@ -802,7 +862,7 @@ export function ColorField({
                               ? "rgba(20, 174, 92, 0.16)"
                               : "rgba(242, 72, 34, 0.14)",
                             color: aa
-                              ? "var(--figma-green, #14ae5c)"
+                              ? "var(--forma-success)"
                               : "var(--figma-danger, #f24822)",
                           }}
                         >
@@ -821,8 +881,8 @@ export function ColorField({
                               ? "rgba(20, 174, 92, 0.16)"
                               : "rgba(128, 128, 128, 0.14)",
                             color: aaa
-                              ? "var(--figma-green, #14ae5c)"
-                              : "var(--text-muted, #888)",
+                              ? "var(--forma-success)"
+                              : "var(--text-secondary, #555968)",
                           }}
                         >
                           AAA{" "}

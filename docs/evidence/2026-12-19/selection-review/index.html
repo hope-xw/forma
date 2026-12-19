@@ -1,0 +1,625 @@
+<!doctype html>
+<html lang="zh-CN">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  />
+  <title>Forma · 选区逐项复核</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      color: #1d2030;
+      font:
+        14px/1.55 -apple-system,
+        BlinkMacSystemFont,
+        "PingFang SC",
+        sans-serif;
+      background: #f5f6fa;
+      --blue: #2a3ffa;
+      --line: #dfe2ec;
+      --hint: #63697c;
+    }
+    h1,
+    h2,
+    p {
+      margin: 0;
+    }
+    h1 {
+      font-size: 19px;
+    }
+    h2 {
+      font-size: 17px;
+    }
+    header,
+    nav,
+    .bar,
+    .seg,
+    .row,
+    figure div {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    header {
+      padding: 14px 24px;
+      border-bottom: 1px solid var(--line);
+      background: white;
+      flex-wrap: wrap;
+    }
+    header img {
+      height: 26px;
+    }
+    header span {
+      color: var(--hint);
+    }
+    .space {
+      flex: 1;
+    }
+    a {
+      color: var(--blue);
+      text-underline-offset: 4px;
+      text-decoration: none;
+    }
+    a:hover {
+      text-decoration: underline;
+    }
+    nav {
+      padding: 12px 24px;
+      background: white;
+      flex-wrap: wrap;
+      border-bottom: 1px solid var(--line);
+      position: sticky;
+      top: 0;
+      z-index: 2;
+    }
+    button,
+    select,
+    input {
+      font: inherit;
+      color: inherit;
+      padding: 6px 11px;
+      border-radius: 7px;
+      border: 1px solid var(--line);
+      background: white;
+      min-width: 0;
+    }
+    button,
+    select {
+      cursor: pointer;
+    }
+    button:hover {
+      background: #edf0ff;
+    }
+    button:focus-visible,
+    select:focus,
+    input:focus {
+      outline: 2px solid var(--blue);
+      outline-offset: 2px;
+    }
+    .seg {
+      gap: 1px;
+      padding: 3px;
+      background: #f0f1f6;
+      border-radius: 9px;
+    }
+    .seg button {
+      background: none;
+      border: 0;
+      padding: 4px 11px;
+      border-radius: 6px;
+      color: var(--hint);
+    }
+    .seg button[aria-pressed="true"] {
+      background: white;
+      color: var(--blue);
+      box-shadow: 0 1px 4px #13183d20;
+      font-weight: 600;
+    }
+    .seg button:hover {
+      color: var(--blue);
+    }
+    main {
+      max-width: 1600px;
+      margin: auto;
+      padding: 16px 24px 28px;
+    }
+    .row {
+      margin: 0 0 14px;
+      align-items: baseline;
+      flex-wrap: wrap;
+    }
+    .row p {
+      color: #494f64;
+    }
+    section {
+      display: grid;
+      grid-template-columns: minmax(598px, 1.08fr) minmax(370px, 1fr);
+      gap: 16px;
+      align-items: start;
+    }
+    .shots,
+    .records {
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      overflow: hidden;
+      background: white;
+    }
+    .shots {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      background: #e4e6ee;
+      gap: 1px;
+      overflow: auto;
+      height: calc(100vh - 207px);
+      min-height: 370px;
+      align-items: start;
+    }
+    figure {
+      margin: 0;
+      text-align: center;
+    }
+    figure img {
+      display: block;
+      max-width: 100%;
+      margin: auto;
+    }
+    figure div {
+      font-size: 13px;
+      color: var(--hint);
+      padding: 10px 12px;
+      background: white;
+      position: sticky;
+      top: 0;
+      justify-content: center;
+      border-bottom: 1px solid var(--line);
+    }
+    figure b {
+      color: var(--blue);
+    }
+    .records {
+      height: calc(100vh - 207px);
+      min-height: 370px;
+      display: flex;
+      flex-direction: column;
+    }
+    .bar {
+      padding: 12px;
+      flex-wrap: wrap;
+    }
+    .bar input {
+      flex: 1;
+      min-width: 108px;
+    }
+    .table {
+      overflow: auto;
+      flex: 1;
+    }
+    table {
+      border-spacing: 0;
+      table-layout: fixed;
+      width: 100%;
+      font-size: 13px;
+      text-align: left;
+    }
+    th,
+    td {
+      border-bottom: 1px solid #eceef4;
+      padding: 9px 11px;
+      overflow-wrap: anywhere;
+      vertical-align: top;
+    }
+    tr:hover {
+      background: #f8f9ff;
+    }
+    th {
+      font-weight: 500;
+      position: sticky;
+      top: 0;
+      background: #f4f5fa;
+      color: var(--hint);
+    }
+    th:first-child {
+      width: 53px;
+    }
+    th:nth-child(2) {
+      width: 30%;
+    }
+    th:nth-child(3) {
+      width: 22%;
+    }
+    small,
+    td:first-child {
+      color: var(--hint);
+      font:
+        12px/1.5 ui-monospace,
+        monospace;
+    }
+    td small {
+      display: block;
+      margin-top: 2px;
+    }
+    td:last-child {
+      white-space: pre-line;
+    }
+    details {
+      max-width: 100%;
+    }
+    summary {
+      cursor: pointer;
+      color: var(--blue);
+    }
+    pre {
+      white-space: pre-wrap;
+      word-wrap: break-word;
+      font-size: 12px;
+    }
+    .foot {
+      border-top: 1px solid var(--line);
+      padding: 11px 14px;
+      font-size: 12px;
+      color: var(--hint);
+    }
+    dialog {
+      border: 0;
+      width: min(1100px, 96vw);
+      padding: 18px;
+      border-radius: 16px;
+      color: inherit;
+    }
+    dialog::backdrop {
+      background: #14182c88;
+    }
+    dialog img {
+      display: block;
+      width: 100%;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+    }
+    #contrast {
+      margin-top: 12px;
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    #contrast span {
+      padding: 7px 13px;
+      border-radius: 7px;
+    }
+    strong {
+      font-weight: 600;
+    }
+    @media (max-width: 1030px) {
+      section {
+        grid-template-columns: 1fr;
+      }
+      .shots {
+        height: 56vh;
+      }
+      .records {
+        height: 72vh;
+      }
+      header,
+      main,
+      nav {
+        padding: 12px;
+      }
+      .row p {
+        width: 100%;
+      }
+      nav {
+        position: relative;
+      }
+    }
+    @media (max-width: 650px) {
+      .seg button {
+        padding: 5px 8px;
+      }
+      header span {
+        width: 100%;
+      }
+      th,
+      td {
+        padding: 7px 5px;
+      }
+      .shots {
+        height: 54vh;
+      }
+      th:first-child {
+        width: 42px;
+      }
+      figure div {
+        font-size: 11px;
+        padding: 9px 2px;
+      }
+      nav {
+        gap: 6px;
+      }
+    }
+  </style>
+  <header>
+    <img alt="Forma" src="../../../../brand/forma/mark.svg" />
+    <h1>选区逐项复核</h1>
+    <span id="total"></span>
+    <div class="space"></div>
+    <button id="brand">界面配色</button><a href="README.md">验收说明 ↗</a>
+  </header>
+  <nav>
+    <button id="prev" aria-label="上一个选区">←</button
+    ><select aria-label="选区" id="selection"></select
+    ><button id="next" aria-label="下一个选区">→</button>
+    <div class="seg" id="themes">
+      <button value="light">浅色</button><button value="dark">深色</button>
+    </div>
+    <div class="space"></div>
+    <div class="seg" id="tabs">
+      <button value="design">设计</button><button value="prototype">原型</button
+      ><button value="deep">专项操作</button>
+    </div>
+  </nav>
+  <main>
+    <div class="row">
+      <h2 id="name"></h2>
+      <p id="note"></p>
+    </div>
+    <section>
+      <div class="shots" id="shots">
+        <figure>
+          <div>0.32.0 · 设计栏</div>
+          <a target="_blank"><img alt="原版展开图" /></a>
+        </figure>
+        <figure>
+          <div><b>0.33.0 · 设计栏</b></div>
+          <a target="_blank"><img alt="新版展开图" /></a>
+        </figure>
+      </div>
+      <div class="records">
+        <div class="bar">
+          <strong id="count"></strong
+          ><input
+            type="search"
+            id="q"
+            placeholder="筛选控件或选项"
+            aria-label="筛选控件或选项"
+          /><select id="kind" aria-label="操作类型">
+            <option value="">全部记录</option>
+            <option value="open">弹窗与菜单</option>
+            <option value="option">下拉选项</option>
+            <option value="disabled">禁用与占位</option>
+            <option value="undo">撤销还原</option>
+            <option value="keyCheck">退格与删除保护</option>
+            <option value="guard">保护提示</option>
+          </select>
+        </div>
+        <div class="table">
+          <table>
+            <thead>
+              <tr>
+                <th>位置</th>
+                <th>入口</th>
+                <th>操作</th>
+                <th>观察结果</th>
+              </tr>
+            </thead>
+            <tbody id="list"></tbody>
+          </table>
+        </div>
+        <div class="foot" id="foot"></div>
+      </div>
+    </section>
+  </main>
+  <dialog>
+    <div class="row">
+      <h2>品牌与功能色</h2>
+      <select id="page" aria-label="产品界面">
+        <option value="editor">编辑器</option>
+        <option value="home">工作台</option>
+        <option value="picker">取色器</option>
+        <option value="invalid">输入校验</option></select
+      ><button id="switch"></button>
+      <div class="space"></div>
+      <button id="close">关闭</button>
+    </div>
+    <img alt="界面实拍" id="product" />
+    <div id="contrast"></div>
+  </dialog>
+  <script src="data.js"></script>
+  <script>
+    const $ = (id) => document.getElementById(id),
+      { stats, selections, cases, palette } = window.review;
+    const fmt = (n) => n.toLocaleString("zh-CN");
+    $("total").textContent =
+      "52 个选区 · " +
+      fmt(stats.positions) +
+      " 个位置 · " +
+      fmt(stats.operated) +
+      " 次启用项操作";
+    selections.forEach(({ label, id }, i) =>
+      $("selection").add(
+        new Option(String(i + 1).padStart(2, 0) + "   " + label, id),
+      ),
+    );
+    let [id, theme, tab] = location.hash.slice(1).split("/");
+    if (!selections.some((r) => r.id === id)) id = "frame";
+    theme = theme === "dark" ? theme : "light";
+    if (!["design", "prototype", "deep"].includes(tab)) tab = "design";
+    const current = () => selections.find((s) => s.id === id);
+    function render() {
+      $("selection").value = id;
+      for (const b of document.querySelectorAll(".seg button"))
+        b.setAttribute("aria-pressed", [theme, tab].includes(b.value));
+      $("name").textContent = current().label;
+      $("note").textContent = current().note;
+      document.querySelectorAll("figure a").forEach((a, i) => {
+        a.href = a.firstChild.src =
+          (i ? "" : "../interface-delivery/") +
+          "expanded/" +
+          theme +
+          "-" +
+          id +
+          ".png";
+      });
+      $("shots").scrollTop = 0;
+      $("kind").hidden = tab === "deep";
+      $("foot").textContent =
+        tab === "deep"
+          ? "专项保留各自的测试环境。主题切换仅影响长图和四角、描边、滑块记录。"
+          : "按界面顺序编号，同一位置的下拉项共用编号。明细中的 keyCheck 表示复核过退格与删除键。长图为设计栏，点击可看原图。结果记录控件读数，文件回读见专项。";
+      location.replace("#" + [id, theme, tab].join("/"));
+      table();
+    }
+    const typeLabel = {
+      button: "按钮",
+      summary: "折叠项",
+      select: "下拉框",
+      "input.text": "输入框",
+      "input.number": "数值框",
+      "input.range": "滑块",
+      "input.checkbox": "复选框",
+      textarea: "多行文本",
+    };
+    function show(x) {
+      if (x === "true") return "开启";
+      if (x === "false") return "关闭";
+      return x == null ? "" : typeof x === "string" ? x : JSON.stringify(x);
+    }
+    function cell(tr, value, hint) {
+      const td = tr.insertCell();
+      td.textContent = value;
+      if (hint) {
+        const e = document.createElement("small");
+        e.textContent = hint;
+        td.append(e);
+      }
+      return td;
+    }
+    function table() {
+      const s = current(),
+        deep = tab === "deep",
+        key = $("q").value.toLowerCase().trim(),
+        filter = $("kind").value;
+      const rows = deep
+        ? [
+            ...s.geometry,
+            ...s.paint,
+            ...s.prototype,
+            ...s.edges.filter((r) => r.theme === theme),
+          ]
+        : cases[theme + "-" + id + "-" + tab];
+      const visible = rows.filter(
+        (z) =>
+          (deep || !filter || (z[filter] != null && z[filter] !== false)) &&
+          JSON.stringify(z).toLowerCase().includes(key),
+      );
+      $("count").textContent = visible.length + " / " + rows.length + " 条";
+      $("list").replaceChildren();
+      for (const [i, z] of visible.entries()) {
+        const tr = $("list").insertRow();
+        if (deep) {
+          cell(tr, rows.indexOf(z) + 1);
+          cell(
+            tr,
+            z.control || z.label || (z.theme ? "四角与描边" : "原型"),
+            z.group || z.kind || z.theme,
+          );
+          cell(tr, z.action || z.dialog || (z.disabled ? "禁用" : "逐项操作"));
+          cell(
+            tr,
+            z.status || (z.disabled ? "禁用" : z.ok ? "已核验" : "见明细"),
+          );
+        } else {
+          cell(tr, z.pos + 1);
+          cell(tr, z.n, typeLabel[z.type] || z.type);
+          cell(tr, [z.action, z.choice ?? z.input].filter(Boolean).join(" · "));
+          const text =
+            z.guard ||
+            z.open?.join(" / ") ||
+            z.events?.join(" / ") ||
+            (z.disabled
+              ? z.hidden
+                ? "隐藏"
+                : "不可用"
+              : z.type === "summary"
+                ? "已重新展开"
+                : z.before === z.after
+                  ? show(z.after) || "已点击"
+                  : [show(z.before) || "空", show(z.after) || "空"].join(
+                      " → ",
+                    ));
+          cell(tr, text, z.undo ? "撤销还原" : z.reset ? "重载样本" : "");
+        }
+        const d = document.createElement("details"),
+          sm = document.createElement("summary"),
+          pre = document.createElement("pre");
+        sm.textContent = "明细";
+        d.append(sm, pre);
+        pre.textContent = JSON.stringify(z, null, 2);
+        tr.lastChild.append(d);
+      }
+      if (!visible.length)
+        cell($("list").insertRow(), "没有匹配的记录").colSpan = 4;
+      document.querySelector(".table").scrollTop = 0;
+    }
+    $("q").oninput = $("kind").onchange = table;
+    $("selection").onchange = (e) => {
+      id = e.target.value;
+      render();
+    };
+    function step(n) {
+      id =
+        selections[
+          ($("selection").selectedIndex + n + selections.length) %
+            selections.length
+        ].id;
+      render();
+    }
+    $("prev").onclick = () => step(-1);
+    $("next").onclick = () => step(1);
+    document.onkeydown = (e) => {
+      if (
+        e.target.matches("input,select") ||
+        document.querySelector("dialog").open
+      )
+        return;
+      if (e.key === "ArrowRight") step(1);
+      if (e.key === "ArrowLeft") step(-1);
+    };
+    for (const b of document.querySelectorAll(".seg button"))
+      b.onclick = () => {
+        if (b.parentNode.id === "themes") theme = b.value;
+        else {
+          tab = b.value;
+          $("kind").value = "";
+        }
+        render();
+      };
+    let mode = theme;
+    function preview() {
+      $("switch").textContent = mode === "dark" ? "切换浅色" : "切换深色";
+      $("product").src = "states/" + mode + "-" + $("page").value + ".png";
+      $("contrast").replaceChildren();
+      for (const r of palette.filter((r) => r.theme === mode)) {
+        const el = document.createElement("span");
+        el.textContent = r.control + " " + r.result.ratio + "∶1";
+        el.style.background = r.result.bg;
+        el.style.color = r.result.fg;
+        el.title = r.result.fg + " / " + r.result.bg;
+        $("contrast").append(el);
+      }
+    }
+    $("brand").onclick = () => {
+      mode = theme;
+      preview();
+      document.querySelector("dialog").showModal();
+    };
+    $("switch").onclick = () => {
+      mode = mode === "light" ? "dark" : "light";
+      preview();
+    };
+    $("page").onchange = preview;
+    $("close").onclick = () => document.querySelector("dialog").close();
+    render();
+  </script>
+</html>

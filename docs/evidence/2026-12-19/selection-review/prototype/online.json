@@ -1,0 +1,33 @@
+{
+  "engine": "159.0.8154.110",
+  "records": [
+    {
+      "id": "Guard",
+      "action": "预览点击已声明的联网与变量复合条件",
+      "observed": {
+        "online": true,
+        "condition": "true",
+        "expected": "Detail"
+      }
+    },
+    {
+      "id": "Guard",
+      "action": "预览点击已声明的联网与变量复合条件",
+      "observed": {
+        "online": true,
+        "condition": "false",
+        "expected": "Sheet"
+      }
+    },
+    {
+      "id": "Guard",
+      "action": "预览点击已声明的联网与变量复合条件",
+      "observed": {
+        "online": false,
+        "condition": "true",
+        "expected": "Sheet"
+      }
+    }
+  ],
+  "errors": []
+}

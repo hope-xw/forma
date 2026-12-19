@@ -1,3 +1,4 @@
+import { isInspectorEditKey } from "./inspector-keys";
 import { displayColor } from "../domain/color-profile";
 import {
   useLayoutEffect,
@@ -468,11 +469,24 @@ export function VectorEditor({
     };
     e.activeEditHandlerRef.current = handlers;
     const key = (ev: KeyboardEvent) => {
-      if (!canEditNow() || ev.defaultPrevented || ev.isComposing) return;
+      if (
+        !canEditNow() ||
+        ev.defaultPrevented ||
+        ev.isComposing ||
+        isInspectorEditKey(ev)
+      )
+        return;
       if (
         (ev.target as Element)?.closest?.(
           "input,textarea,select,[contenteditable=true],[role=dialog],.canvas-minimap",
         )
+      )
+        return;
+      // A disclosure or button in the inspector owns its activation key,
+      // even while a path remains open on the canvas.
+      if (
+        ev.key === "Enter" &&
+        (ev.target as Element)?.closest?.("summary,button,a,[role=button]")
       )
         return;
       if (node && ev.key === "Alt") {
@@ -552,6 +566,10 @@ export function VectorEditor({
     if (!canEditNow() || ev.button !== 0 || panning || drag.current) return;
     ev.preventDefault();
     ev.stopPropagation();
+    // Cancelling pointerdown also cancels native focus transfer from the inspector.
+    ev.currentTarget
+      .closest<HTMLElement>(".editor-canvas")
+      ?.focus({ preventScroll: true });
     const pos = point(ev);
     if (!pos) return;
     const el = (ev.target as Element).closest<SVGElement>("[data-anchor]");
@@ -822,7 +840,7 @@ export function VectorEditor({
               className="pen-guide"
               pointerEvents="none"
               fill="none"
-              stroke="#0d99ff"
+              stroke="var(--forma-selection)"
               strokeWidth={unit}
               d={pathData([
                 {
@@ -894,8 +912,8 @@ export function VectorEditor({
                     cx={v.x}
                     cy={v.y}
                     r={4 * unit}
-                    fill={active ? "#7159ed" : "white"}
-                    stroke="#7159ed"
+                    fill={active ? "var(--forma-selection)" : "white"}
+                    stroke="var(--forma-selection)"
                     strokeWidth={1.3 * unit}
                   />
                 );
@@ -914,7 +932,7 @@ export function VectorEditor({
                       y1={a.y}
                       x2={a[key].x}
                       y2={a[key].y}
-                      stroke="#8670fa"
+                      stroke="var(--forma-selection)"
                       strokeWidth={unit}
                     />
                     <rect
@@ -928,7 +946,7 @@ export function VectorEditor({
                       height={6 * unit}
                       transform={`rotate(45 ${a[key].x} ${a[key].y})`}
                       fill="white"
-                      stroke="#7159ed"
+                      stroke="var(--forma-selection)"
                       strokeWidth={unit}
                     />
                   </g>

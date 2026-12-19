@@ -371,6 +371,33 @@ test("subset ZIP keeps the collision-resolved path from the original picker", as
   );
 });
 
+test("export preview measures bleed before scaling and only rounds raster output to whole pixels", async (t) => {
+  const ui = await mount(t);
+  const node = createNode("rectangle");
+  Object.assign(node.style, { width: 100.4, height: 80.25, blur: 2 });
+  node.exportSettings = [
+    { id: "raster", format: "png", scale: 1.5, suffix: "" },
+    { id: "vector", format: "svg", scale: 1.5, suffix: "" },
+  ];
+  const { doc } = fixture(node);
+  await ui.show(
+    h(ExportPanel, {
+      document: doc,
+      node,
+      onUpdateSettings: () =>
+        assert.fail("changing the active row must be read-only"),
+    }),
+  );
+  await ui.click("切换导出预览");
+  const size = () => ui.named("切换导出预览").getAttribute("data-tip-desc");
+  assert.equal(size(), "169×138 px");
+  await ui.fire(ui.named("导出倍率 2"), "focusin");
+  assert.equal(size(), "168.6×138.375 px");
+  await ui.fire(ui.named("导出后缀"), "focusin");
+  assert.equal(size(), "169×138 px");
+  await ui.close();
+});
+
 test("export suffix retains focus and row identity through promotion, and a different layer starts clean", async (t) => {
   const ui = await mount(t);
   const a = createNode("rectangle"),
@@ -969,7 +996,7 @@ test("selection colors read zero nodes while collapsed and match editable tint, 
       .all("input")
       .some((el) => el.getAttribute("aria-label")?.includes("#badbad")),
   );
-  await ui.click("编辑选区颜色 #abcdef颜色");
+  await ui.click("编辑选区颜色 #abcdef");
   const dialog = ui.named("颜色 · 选区颜色 #abcdef");
   const plane = ui.named("饱和度与亮度");
   await ui.fire(plane, "pointerdown", {
@@ -1046,6 +1073,48 @@ test("an owned gradient preview can be cancelled; stale pointer cancellation, co
   assert.ok(ui.named("渐变角度").hasAttribute("disabled"));
   await ui.close();
   assert.equal(f.previewRef.current, foreign);
+});
+test("stack gradient stops list only shared and matching fill or stroke variables", async (t) => {
+  const ui = await mount(t);
+  const system = variables();
+  for (const kind of ["stroke", "fill"] as const) {
+    system.variables[kind] = {
+      ...system.variables.ink,
+      id: kind,
+      name: kind,
+      scopes: [kind],
+    };
+  }
+  for (const kind of ["stroke", "fill"] as const) {
+    await ui.show(
+      h(PaintStack, {
+        kind,
+        system,
+        update: noop,
+        layers: [
+          {
+            id: "layer",
+            color: "#000000",
+            visible: true,
+            opacity: 1,
+            gradient,
+          },
+        ],
+      }),
+    );
+    ui.named(kind === "stroke" ? "描边类型" : "填充类型");
+    for (const index of [1, 2]) {
+      const select = ui.named(`色标 ${index} 颜色变量`);
+      assert.deepEqual(
+        Array.from(
+          select.getElementsByTagName("option"),
+          (el) => el.textContent,
+        ),
+        ["多值", "直接颜色", "ink", kind],
+      );
+    }
+  }
+  await ui.close();
 });
 test("paint summaries identify all four gradients, reads remain available and preview disables changes", async (t) => {
   const ui = await mount(t);
@@ -1181,6 +1250,45 @@ test("image adjustments preview every drag sample, create one transaction per ge
   await ui.close();
   assert.equal(f.operations.length, 2);
   assert.equal(f.previewRef.current, foreign);
+});
+test("image studio feedback belongs to the rendered asset, including after undo or replacement", async (t) => {
+  const ui = await mount(t);
+  const layer = createNode("rectangle");
+  const first = "img-" + "1".repeat(64);
+  const second = "img-" + "2".repeat(64);
+  layer.image = { assetId: first, fit: "cover", zoom: 1, x: 50, y: 50 };
+  const f = fixture(layer);
+  const asset = {
+    name: "source",
+    width: 1,
+    height: 1,
+    data: "data:image/png;base64,AA==",
+  };
+  f.doc.images = { [first]: asset };
+  install(t, {
+    fetch: async () =>
+      Response.json({
+        assetId: second,
+        asset: { ...asset, name: "output", data: "data:image/png;base64,AQ==" },
+        engine: "local-alpha-matting",
+        note: "已去背",
+      }),
+  });
+  const show = () => {
+    const editor = f.editor();
+    return ui.show(h(ImageInspector, { editor, node: editor.selected[0] }));
+  };
+  const hasNote = () =>
+    ui.all("span").some((el) => el.textContent === "已去背");
+  await show();
+  await ui.click("去背抠图");
+  await show();
+  assert.equal(f.historyRef.current.present.nodes[0].image?.assetId, second);
+  assert.ok(hasNote());
+  f.historyRef.current.present = f.doc;
+  await show();
+  assert.equal(hasNote(), false);
+  await ui.close();
 });
 test("competing image pickers discard the slow first decode and recheck layer lock, file lifetime and external previews", async (t) => {
   const ui = await mount(t);

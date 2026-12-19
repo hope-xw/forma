@@ -1,0 +1,2005 @@
+[
+  {
+    "selection": "frame",
+    "targets": [
+      "frame"
+    ],
+    "group": "layout",
+    "control": "断点冲突",
+    "action": "输入与上一断点同宽，按 Esc",
+    "observed": "{\"first\":\"768\",\"second\":\"480\",\"duplicate\":\"已存在 768 px 断点\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "frame",
+    "targets": [
+      "frame"
+    ],
+    "group": "layout",
+    "control": "断点草稿",
+    "action": "首个断点输入超限圆角后直接移除，检查原第二项",
+    "observed": "{\"bad\":\"true\",\"next\":\"\",\"nextMax\":\"480\",\"reason\":null}",
+    "status": "通过",
+    "shot": "frame-breakpoint.png"
+  },
+  {
+    "selection": "frame",
+    "targets": [
+      "frame"
+    ],
+    "group": "layout",
+    "control": "断点撤销",
+    "action": "撤销移除",
+    "observed": "{\"first\":\"768\",\"restored\":\"768\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "frame",
+    "targets": [
+      "frame"
+    ],
+    "group": "layout",
+    "control": "断点覆盖",
+    "action": "输入圆角 26 和不透明度 73%，回读设计文件",
+    "observed": "[[{\"maxWidth\":768,\"radius\":26,\"opacity\":0.73},{\"maxWidth\":480}]]",
+    "status": "通过"
+  },
+  {
+    "selection": "frame",
+    "targets": [
+      "frame"
+    ],
+    "group": "layout",
+    "control": "布局参考网格",
+    "action": "新建后确认列数聚焦，Esc、合法提交、撤销",
+    "observed": "{\"old\":0,\"focus\":true,\"cancelled\":\"12\",\"count\":\"9\",\"undo\":\"12\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "frame",
+    "targets": [
+      "frame"
+    ],
+    "group": "layout",
+    "control": "布局参考网格",
+    "action": "再撤销一次移除新增网格",
+    "observed": "{\"old\":0,\"now\":0}",
+    "status": "通过"
+  },
+  {
+    "selection": "frame",
+    "targets": [
+      "frame"
+    ],
+    "group": "layout",
+    "control": "容器内对齐",
+    "action": "上左对齐",
+    "observed": "{\"pressed\":\"true\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "frame",
+    "targets": [
+      "frame"
+    ],
+    "group": "layout",
+    "control": "容器内对齐",
+    "action": "上中对齐",
+    "observed": "{\"pressed\":\"true\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "frame",
+    "targets": [
+      "frame"
+    ],
+    "group": "layout",
+    "control": "容器内对齐",
+    "action": "上右对齐",
+    "observed": "{\"pressed\":\"true\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "frame",
+    "targets": [
+      "frame"
+    ],
+    "group": "layout",
+    "control": "容器内对齐",
+    "action": "中左对齐",
+    "observed": "{\"pressed\":\"true\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "frame",
+    "targets": [
+      "frame"
+    ],
+    "group": "layout",
+    "control": "容器内对齐",
+    "action": "中中对齐",
+    "observed": "{\"pressed\":\"true\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "frame",
+    "targets": [
+      "frame"
+    ],
+    "group": "layout",
+    "control": "容器内对齐",
+    "action": "中右对齐",
+    "observed": "{\"pressed\":\"true\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "frame",
+    "targets": [
+      "frame"
+    ],
+    "group": "layout",
+    "control": "容器内对齐",
+    "action": "下左对齐",
+    "observed": "{\"pressed\":\"true\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "frame",
+    "targets": [
+      "frame"
+    ],
+    "group": "layout",
+    "control": "容器内对齐",
+    "action": "下中对齐",
+    "observed": "{\"pressed\":\"true\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "frame",
+    "targets": [
+      "frame"
+    ],
+    "group": "layout",
+    "control": "容器内对齐",
+    "action": "下右对齐",
+    "observed": "{\"pressed\":\"true\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "frame",
+    "targets": [
+      "frame"
+    ],
+    "group": "layout",
+    "control": "独立内边距",
+    "action": "四边分别输入 3、4、5、6，收起再展开",
+    "observed": "{\"before\":[\"3\",\"4\",\"5\",\"6\"],\"mixed\":\"多值\",\"after\":[\"3\",\"4\",\"5\",\"6\"]}",
+    "status": "通过"
+  },
+  {
+    "selection": "frame",
+    "targets": [
+      "frame"
+    ],
+    "group": "layout",
+    "control": "独立内边距",
+    "action": "撤销最后一边，检查其余三边",
+    "observed": "[\"3\",\"4\",\"5\",\"16\"]",
+    "status": "通过"
+  },
+  {
+    "selection": "frame",
+    "targets": [
+      "frame"
+    ],
+    "group": "layout",
+    "control": "网格列轨道",
+    "action": "新增，固定 px，取消、提交、撤销并删除",
+    "observed": "{\"before\":2,\"original\":\"131\",\"entered\":\"36\",\"undone\":\"131\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "frame",
+    "targets": [
+      "frame"
+    ],
+    "group": "layout",
+    "control": "网格行轨道",
+    "action": "新增，固定 px，取消、提交、撤销并删除",
+    "observed": "{\"before\":1,\"original\":\"426\",\"entered\":\"36\",\"undone\":\"426\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "grid",
+    "targets": [
+      "grid"
+    ],
+    "group": "layout",
+    "control": "断点冲突",
+    "action": "输入与上一断点同宽，按 Esc",
+    "observed": "{\"first\":\"768\",\"second\":\"480\",\"duplicate\":\"已存在 768 px 断点\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "grid",
+    "targets": [
+      "grid"
+    ],
+    "group": "layout",
+    "control": "断点草稿",
+    "action": "首个断点输入超限圆角后直接移除，检查原第二项",
+    "observed": "{\"bad\":\"true\",\"next\":\"\",\"nextMax\":\"480\",\"reason\":null}",
+    "status": "通过"
+  },
+  {
+    "selection": "grid",
+    "targets": [
+      "grid"
+    ],
+    "group": "layout",
+    "control": "断点撤销",
+    "action": "撤销移除",
+    "observed": "{\"first\":\"768\",\"restored\":\"768\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "grid",
+    "targets": [
+      "grid"
+    ],
+    "group": "layout",
+    "control": "断点覆盖",
+    "action": "输入圆角 26 和不透明度 73%，回读设计文件",
+    "observed": "[[{\"maxWidth\":768,\"columns\":1,\"radius\":26,\"opacity\":0.73},{\"maxWidth\":480,\"columns\":1}]]",
+    "status": "通过"
+  },
+  {
+    "selection": "grid",
+    "targets": [
+      "grid"
+    ],
+    "group": "layout",
+    "control": "布局参考网格",
+    "action": "新建后确认列数聚焦，Esc、合法提交、撤销",
+    "observed": "{\"old\":0,\"focus\":true,\"cancelled\":\"12\",\"count\":\"9\",\"undo\":\"12\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "grid",
+    "targets": [
+      "grid"
+    ],
+    "group": "layout",
+    "control": "布局参考网格",
+    "action": "再撤销一次移除新增网格",
+    "observed": "{\"old\":0,\"now\":0}",
+    "status": "通过"
+  },
+  {
+    "selection": "grid",
+    "targets": [
+      "grid"
+    ],
+    "group": "layout",
+    "control": "容器内对齐",
+    "action": "上左对齐",
+    "observed": "{\"pressed\":\"true\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "grid",
+    "targets": [
+      "grid"
+    ],
+    "group": "layout",
+    "control": "容器内对齐",
+    "action": "上中对齐",
+    "observed": "{\"pressed\":\"true\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "grid",
+    "targets": [
+      "grid"
+    ],
+    "group": "layout",
+    "control": "容器内对齐",
+    "action": "上右对齐",
+    "observed": "{\"pressed\":\"true\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "grid",
+    "targets": [
+      "grid"
+    ],
+    "group": "layout",
+    "control": "容器内对齐",
+    "action": "中左对齐",
+    "observed": "{\"pressed\":\"true\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "grid",
+    "targets": [
+      "grid"
+    ],
+    "group": "layout",
+    "control": "容器内对齐",
+    "action": "中中对齐",
+    "observed": "{\"pressed\":\"true\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "grid",
+    "targets": [
+      "grid"
+    ],
+    "group": "layout",
+    "control": "容器内对齐",
+    "action": "中右对齐",
+    "observed": "{\"pressed\":\"true\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "grid",
+    "targets": [
+      "grid"
+    ],
+    "group": "layout",
+    "control": "容器内对齐",
+    "action": "下左对齐",
+    "observed": "{\"pressed\":\"true\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "grid",
+    "targets": [
+      "grid"
+    ],
+    "group": "layout",
+    "control": "容器内对齐",
+    "action": "下中对齐",
+    "observed": "{\"pressed\":\"true\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "grid",
+    "targets": [
+      "grid"
+    ],
+    "group": "layout",
+    "control": "容器内对齐",
+    "action": "下右对齐",
+    "observed": "{\"pressed\":\"true\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "grid",
+    "targets": [
+      "grid"
+    ],
+    "group": "layout",
+    "control": "独立内边距",
+    "action": "四边分别输入 3、4、5、6，收起再展开",
+    "observed": "{\"before\":[\"3\",\"4\",\"5\",\"6\"],\"mixed\":\"多值\",\"after\":[\"3\",\"4\",\"5\",\"6\"]}",
+    "status": "通过"
+  },
+  {
+    "selection": "grid",
+    "targets": [
+      "grid"
+    ],
+    "group": "layout",
+    "control": "独立内边距",
+    "action": "撤销最后一边，检查其余三边",
+    "observed": "[\"3\",\"4\",\"5\",\"16\"]",
+    "status": "通过"
+  },
+  {
+    "selection": "grid",
+    "targets": [
+      "grid"
+    ],
+    "group": "layout",
+    "control": "网格列轨道",
+    "action": "新增，固定 px，取消、提交、撤销并删除",
+    "observed": "{\"before\":2,\"original\":\"130\",\"entered\":\"36\",\"undone\":\"130\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "grid",
+    "targets": [
+      "grid"
+    ],
+    "group": "layout",
+    "control": "网格行轨道",
+    "action": "新增，固定 px，取消、提交、撤销并删除",
+    "observed": "{\"before\":1,\"original\":\"50\",\"entered\":\"36\",\"undone\":\"50\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "row",
+    "targets": [
+      "row"
+    ],
+    "group": "layout",
+    "control": "断点冲突",
+    "action": "输入与上一断点同宽，按 Esc",
+    "observed": "{\"first\":\"768\",\"second\":\"480\",\"duplicate\":\"已存在 768 px 断点\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "row",
+    "targets": [
+      "row"
+    ],
+    "group": "layout",
+    "control": "断点草稿",
+    "action": "首个断点输入超限圆角后直接移除，检查原第二项",
+    "observed": "{\"bad\":\"true\",\"next\":\"\",\"nextMax\":\"480\",\"reason\":null}",
+    "status": "通过"
+  },
+  {
+    "selection": "row",
+    "targets": [
+      "row"
+    ],
+    "group": "layout",
+    "control": "断点撤销",
+    "action": "撤销移除",
+    "observed": "{\"first\":\"768\",\"restored\":\"768\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "row",
+    "targets": [
+      "row"
+    ],
+    "group": "layout",
+    "control": "断点覆盖",
+    "action": "输入圆角 26 和不透明度 73%，回读设计文件",
+    "observed": "[[{\"maxWidth\":768,\"radius\":26,\"opacity\":0.73},{\"maxWidth\":480}]]",
+    "status": "通过"
+  },
+  {
+    "selection": "row",
+    "targets": [
+      "row"
+    ],
+    "group": "layout",
+    "control": "布局参考网格",
+    "action": "新建后确认列数聚焦，Esc、合法提交、撤销",
+    "observed": "{\"old\":0,\"focus\":true,\"cancelled\":\"12\",\"count\":\"9\",\"undo\":\"12\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "row",
+    "targets": [
+      "row"
+    ],
+    "group": "layout",
+    "control": "布局参考网格",
+    "action": "再撤销一次移除新增网格",
+    "observed": "{\"old\":0,\"now\":0}",
+    "status": "通过"
+  },
+  {
+    "selection": "row",
+    "targets": [
+      "row"
+    ],
+    "group": "layout",
+    "control": "容器内对齐",
+    "action": "上左对齐",
+    "observed": "{\"pressed\":\"true\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "row",
+    "targets": [
+      "row"
+    ],
+    "group": "layout",
+    "control": "容器内对齐",
+    "action": "上中对齐",
+    "observed": "{\"pressed\":\"true\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "row",
+    "targets": [
+      "row"
+    ],
+    "group": "layout",
+    "control": "容器内对齐",
+    "action": "上右对齐",
+    "observed": "{\"pressed\":\"true\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "row",
+    "targets": [
+      "row"
+    ],
+    "group": "layout",
+    "control": "容器内对齐",
+    "action": "中左对齐",
+    "observed": "{\"pressed\":\"true\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "row",
+    "targets": [
+      "row"
+    ],
+    "group": "layout",
+    "control": "容器内对齐",
+    "action": "中中对齐",
+    "observed": "{\"pressed\":\"true\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "row",
+    "targets": [
+      "row"
+    ],
+    "group": "layout",
+    "control": "容器内对齐",
+    "action": "中右对齐",
+    "observed": "{\"pressed\":\"true\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "row",
+    "targets": [
+      "row"
+    ],
+    "group": "layout",
+    "control": "容器内对齐",
+    "action": "下左对齐",
+    "observed": "{\"pressed\":\"true\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "row",
+    "targets": [
+      "row"
+    ],
+    "group": "layout",
+    "control": "容器内对齐",
+    "action": "下中对齐",
+    "observed": "{\"pressed\":\"true\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "row",
+    "targets": [
+      "row"
+    ],
+    "group": "layout",
+    "control": "容器内对齐",
+    "action": "下右对齐",
+    "observed": "{\"pressed\":\"true\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "row",
+    "targets": [
+      "row"
+    ],
+    "group": "layout",
+    "control": "独立内边距",
+    "action": "四边分别输入 3、4、5、6，收起再展开",
+    "observed": "{\"before\":[\"3\",\"4\",\"5\",\"6\"],\"mixed\":\"多值\",\"after\":[\"3\",\"4\",\"5\",\"6\"]}",
+    "status": "通过",
+    "shot": "row-insets.png"
+  },
+  {
+    "selection": "row",
+    "targets": [
+      "row"
+    ],
+    "group": "layout",
+    "control": "独立内边距",
+    "action": "撤销最后一边，检查其余三边",
+    "observed": "[\"3\",\"4\",\"5\",\"16\"]",
+    "status": "通过"
+  },
+  {
+    "selection": "row",
+    "targets": [
+      "row"
+    ],
+    "group": "layout",
+    "control": "网格列轨道",
+    "action": "新增，固定 px，取消、提交、撤销并删除",
+    "observed": "{\"before\":2,\"original\":\"130\",\"entered\":\"36\",\"undone\":\"130\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "row",
+    "targets": [
+      "row"
+    ],
+    "group": "layout",
+    "control": "网格行轨道",
+    "action": "新增，固定 px，取消、提交、撤销并删除",
+    "observed": "{\"before\":1,\"original\":\"50\",\"entered\":\"36\",\"undone\":\"50\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "column",
+    "targets": [
+      "column"
+    ],
+    "group": "layout",
+    "control": "断点冲突",
+    "action": "输入与上一断点同宽，按 Esc",
+    "observed": "{\"first\":\"768\",\"second\":\"480\",\"duplicate\":\"已存在 768 px 断点\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "column",
+    "targets": [
+      "column"
+    ],
+    "group": "layout",
+    "control": "断点草稿",
+    "action": "首个断点输入超限圆角后直接移除，检查原第二项",
+    "observed": "{\"bad\":\"true\",\"next\":\"\",\"nextMax\":\"480\",\"reason\":null}",
+    "status": "通过"
+  },
+  {
+    "selection": "column",
+    "targets": [
+      "column"
+    ],
+    "group": "layout",
+    "control": "断点撤销",
+    "action": "撤销移除",
+    "observed": "{\"first\":\"768\",\"restored\":\"768\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "column",
+    "targets": [
+      "column"
+    ],
+    "group": "layout",
+    "control": "断点覆盖",
+    "action": "输入圆角 26 和不透明度 73%，回读设计文件",
+    "observed": "[[{\"maxWidth\":768,\"radius\":26,\"opacity\":0.73},{\"maxWidth\":480}]]",
+    "status": "通过"
+  },
+  {
+    "selection": "column",
+    "targets": [
+      "column"
+    ],
+    "group": "layout",
+    "control": "布局参考网格",
+    "action": "新建后确认列数聚焦，Esc、合法提交、撤销",
+    "observed": "{\"old\":0,\"focus\":true,\"cancelled\":\"12\",\"count\":\"9\",\"undo\":\"12\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "column",
+    "targets": [
+      "column"
+    ],
+    "group": "layout",
+    "control": "布局参考网格",
+    "action": "再撤销一次移除新增网格",
+    "observed": "{\"old\":0,\"now\":0}",
+    "status": "通过"
+  },
+  {
+    "selection": "column",
+    "targets": [
+      "column"
+    ],
+    "group": "layout",
+    "control": "容器内对齐",
+    "action": "上左对齐",
+    "observed": "{\"pressed\":\"true\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "column",
+    "targets": [
+      "column"
+    ],
+    "group": "layout",
+    "control": "容器内对齐",
+    "action": "上中对齐",
+    "observed": "{\"pressed\":\"true\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "column",
+    "targets": [
+      "column"
+    ],
+    "group": "layout",
+    "control": "容器内对齐",
+    "action": "上右对齐",
+    "observed": "{\"pressed\":\"true\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "column",
+    "targets": [
+      "column"
+    ],
+    "group": "layout",
+    "control": "容器内对齐",
+    "action": "中左对齐",
+    "observed": "{\"pressed\":\"true\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "column",
+    "targets": [
+      "column"
+    ],
+    "group": "layout",
+    "control": "容器内对齐",
+    "action": "中中对齐",
+    "observed": "{\"pressed\":\"true\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "column",
+    "targets": [
+      "column"
+    ],
+    "group": "layout",
+    "control": "容器内对齐",
+    "action": "中右对齐",
+    "observed": "{\"pressed\":\"true\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "column",
+    "targets": [
+      "column"
+    ],
+    "group": "layout",
+    "control": "容器内对齐",
+    "action": "下左对齐",
+    "observed": "{\"pressed\":\"true\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "column",
+    "targets": [
+      "column"
+    ],
+    "group": "layout",
+    "control": "容器内对齐",
+    "action": "下中对齐",
+    "observed": "{\"pressed\":\"true\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "column",
+    "targets": [
+      "column"
+    ],
+    "group": "layout",
+    "control": "容器内对齐",
+    "action": "下右对齐",
+    "observed": "{\"pressed\":\"true\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "column",
+    "targets": [
+      "column"
+    ],
+    "group": "layout",
+    "control": "独立内边距",
+    "action": "四边分别输入 3、4、5、6，收起再展开",
+    "observed": "{\"before\":[\"3\",\"4\",\"5\",\"6\"],\"mixed\":\"多值\",\"after\":[\"3\",\"4\",\"5\",\"6\"]}",
+    "status": "通过"
+  },
+  {
+    "selection": "column",
+    "targets": [
+      "column"
+    ],
+    "group": "layout",
+    "control": "独立内边距",
+    "action": "撤销最后一边，检查其余三边",
+    "observed": "[\"3\",\"4\",\"5\",\"16\"]",
+    "status": "通过"
+  },
+  {
+    "selection": "column",
+    "targets": [
+      "column"
+    ],
+    "group": "layout",
+    "control": "网格列轨道",
+    "action": "新增，固定 px，取消、提交、撤销并删除",
+    "observed": "{\"before\":2,\"original\":\"130\",\"entered\":\"36\",\"undone\":\"130\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "column",
+    "targets": [
+      "column"
+    ],
+    "group": "layout",
+    "control": "网格行轨道",
+    "action": "新增，固定 px，取消、提交、撤销并删除",
+    "observed": "{\"before\":1,\"original\":\"50\",\"entered\":\"36\",\"undone\":\"50\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "section",
+    "targets": [
+      "section"
+    ],
+    "group": "layout",
+    "control": "布局参考网格",
+    "action": "新建后确认列数聚焦，Esc、合法提交、撤销",
+    "observed": "{\"old\":0,\"focus\":true,\"cancelled\":\"12\",\"count\":\"9\",\"undo\":\"12\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "section",
+    "targets": [
+      "section"
+    ],
+    "group": "layout",
+    "control": "布局参考网格",
+    "action": "再撤销一次移除新增网格",
+    "observed": "{\"old\":0,\"now\":0}",
+    "status": "通过"
+  },
+  {
+    "selection": "guides",
+    "targets": [
+      "guides"
+    ],
+    "group": "layout",
+    "control": "断点冲突",
+    "action": "输入与上一断点同宽，按 Esc",
+    "observed": "{\"first\":\"768\",\"second\":\"480\",\"duplicate\":\"已存在 768 px 断点\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "guides",
+    "targets": [
+      "guides"
+    ],
+    "group": "layout",
+    "control": "断点草稿",
+    "action": "首个断点输入超限圆角后直接移除，检查原第二项",
+    "observed": "{\"bad\":\"true\",\"next\":\"\",\"nextMax\":\"480\",\"reason\":null}",
+    "status": "通过"
+  },
+  {
+    "selection": "guides",
+    "targets": [
+      "guides"
+    ],
+    "group": "layout",
+    "control": "断点撤销",
+    "action": "撤销移除",
+    "observed": "{\"first\":\"768\",\"restored\":\"768\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "guides",
+    "targets": [
+      "guides"
+    ],
+    "group": "layout",
+    "control": "断点覆盖",
+    "action": "输入圆角 26 和不透明度 73%，回读设计文件",
+    "observed": "[[{\"maxWidth\":768,\"radius\":26,\"opacity\":0.73},{\"maxWidth\":480}]]",
+    "status": "通过"
+  },
+  {
+    "selection": "guides",
+    "targets": [
+      "guides"
+    ],
+    "group": "layout",
+    "control": "布局参考网格",
+    "action": "新建后确认列数聚焦，Esc、合法提交、撤销",
+    "observed": "{\"old\":3,\"focus\":true,\"cancelled\":\"12\",\"count\":\"9\",\"undo\":\"12\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "guides",
+    "targets": [
+      "guides"
+    ],
+    "group": "layout",
+    "control": "布局参考网格",
+    "action": "再撤销一次移除新增网格",
+    "observed": "{\"old\":3,\"now\":3}",
+    "status": "通过"
+  },
+  {
+    "selection": "guides",
+    "targets": [
+      "guides"
+    ],
+    "group": "layout",
+    "control": "容器内对齐",
+    "action": "上左对齐",
+    "observed": "{\"pressed\":\"true\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "guides",
+    "targets": [
+      "guides"
+    ],
+    "group": "layout",
+    "control": "容器内对齐",
+    "action": "上中对齐",
+    "observed": "{\"pressed\":\"true\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "guides",
+    "targets": [
+      "guides"
+    ],
+    "group": "layout",
+    "control": "容器内对齐",
+    "action": "上右对齐",
+    "observed": "{\"pressed\":\"true\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "guides",
+    "targets": [
+      "guides"
+    ],
+    "group": "layout",
+    "control": "容器内对齐",
+    "action": "中左对齐",
+    "observed": "{\"pressed\":\"true\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "guides",
+    "targets": [
+      "guides"
+    ],
+    "group": "layout",
+    "control": "容器内对齐",
+    "action": "中中对齐",
+    "observed": "{\"pressed\":\"true\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "guides",
+    "targets": [
+      "guides"
+    ],
+    "group": "layout",
+    "control": "容器内对齐",
+    "action": "中右对齐",
+    "observed": "{\"pressed\":\"true\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "guides",
+    "targets": [
+      "guides"
+    ],
+    "group": "layout",
+    "control": "容器内对齐",
+    "action": "下左对齐",
+    "observed": "{\"pressed\":\"true\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "guides",
+    "targets": [
+      "guides"
+    ],
+    "group": "layout",
+    "control": "容器内对齐",
+    "action": "下中对齐",
+    "observed": "{\"pressed\":\"true\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "guides",
+    "targets": [
+      "guides"
+    ],
+    "group": "layout",
+    "control": "容器内对齐",
+    "action": "下右对齐",
+    "observed": "{\"pressed\":\"true\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "guides",
+    "targets": [
+      "guides"
+    ],
+    "group": "layout",
+    "control": "独立内边距",
+    "action": "四边分别输入 3、4、5、6，收起再展开",
+    "observed": "{\"before\":[\"3\",\"4\",\"5\",\"6\"],\"mixed\":\"多值\",\"after\":[\"3\",\"4\",\"5\",\"6\"]}",
+    "status": "通过"
+  },
+  {
+    "selection": "guides",
+    "targets": [
+      "guides"
+    ],
+    "group": "layout",
+    "control": "独立内边距",
+    "action": "撤销最后一边，检查其余三边",
+    "observed": "[\"3\",\"4\",\"5\",\"16\"]",
+    "status": "通过"
+  },
+  {
+    "selection": "guides",
+    "targets": [
+      "guides"
+    ],
+    "group": "layout",
+    "control": "网格列轨道",
+    "action": "新增，固定 px，取消、提交、撤销并删除",
+    "observed": "{\"before\":2,\"original\":\"130\",\"entered\":\"36\",\"undone\":\"130\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "guides",
+    "targets": [
+      "guides"
+    ],
+    "group": "layout",
+    "control": "网格行轨道",
+    "action": "新增，固定 px，取消、提交、撤销并删除",
+    "observed": "{\"before\":1,\"original\":\"422\",\"entered\":\"36\",\"undone\":\"422\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "master-normal",
+    "targets": [
+      "master-normal"
+    ],
+    "group": "layout",
+    "control": "断点冲突",
+    "action": "输入与上一断点同宽，按 Esc",
+    "observed": "{\"first\":\"768\",\"second\":\"480\",\"duplicate\":\"已存在 768 px 断点\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "master-normal",
+    "targets": [
+      "master-normal"
+    ],
+    "group": "layout",
+    "control": "断点草稿",
+    "action": "首个断点输入超限圆角后直接移除，检查原第二项",
+    "observed": "{\"bad\":\"true\",\"next\":\"\",\"nextMax\":\"480\",\"reason\":null}",
+    "status": "通过"
+  },
+  {
+    "selection": "master-normal",
+    "targets": [
+      "master-normal"
+    ],
+    "group": "layout",
+    "control": "断点撤销",
+    "action": "撤销移除",
+    "observed": "{\"first\":\"768\",\"restored\":\"768\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "master-normal",
+    "targets": [
+      "master-normal"
+    ],
+    "group": "layout",
+    "control": "断点覆盖",
+    "action": "输入圆角 26 和不透明度 73%，回读设计文件",
+    "observed": "[[{\"maxWidth\":768,\"radius\":26,\"opacity\":0.73},{\"maxWidth\":480}]]",
+    "status": "通过"
+  },
+  {
+    "selection": "master-normal",
+    "targets": [
+      "master-normal"
+    ],
+    "group": "layout",
+    "control": "布局参考网格",
+    "action": "新建后确认列数聚焦，Esc、合法提交、撤销",
+    "observed": "{\"old\":0,\"focus\":true,\"cancelled\":\"12\",\"count\":\"9\",\"undo\":\"12\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "master-normal",
+    "targets": [
+      "master-normal"
+    ],
+    "group": "layout",
+    "control": "布局参考网格",
+    "action": "再撤销一次移除新增网格",
+    "observed": "{\"old\":0,\"now\":0}",
+    "status": "通过"
+  },
+  {
+    "selection": "master-normal",
+    "targets": [
+      "master-normal"
+    ],
+    "group": "layout",
+    "control": "容器内对齐",
+    "action": "上左对齐",
+    "observed": "{\"pressed\":\"true\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "master-normal",
+    "targets": [
+      "master-normal"
+    ],
+    "group": "layout",
+    "control": "容器内对齐",
+    "action": "上中对齐",
+    "observed": "{\"pressed\":\"true\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "master-normal",
+    "targets": [
+      "master-normal"
+    ],
+    "group": "layout",
+    "control": "容器内对齐",
+    "action": "上右对齐",
+    "observed": "{\"pressed\":\"true\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "master-normal",
+    "targets": [
+      "master-normal"
+    ],
+    "group": "layout",
+    "control": "容器内对齐",
+    "action": "中左对齐",
+    "observed": "{\"pressed\":\"true\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "master-normal",
+    "targets": [
+      "master-normal"
+    ],
+    "group": "layout",
+    "control": "容器内对齐",
+    "action": "中中对齐",
+    "observed": "{\"pressed\":\"true\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "master-normal",
+    "targets": [
+      "master-normal"
+    ],
+    "group": "layout",
+    "control": "容器内对齐",
+    "action": "中右对齐",
+    "observed": "{\"pressed\":\"true\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "master-normal",
+    "targets": [
+      "master-normal"
+    ],
+    "group": "layout",
+    "control": "容器内对齐",
+    "action": "下左对齐",
+    "observed": "{\"pressed\":\"true\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "master-normal",
+    "targets": [
+      "master-normal"
+    ],
+    "group": "layout",
+    "control": "容器内对齐",
+    "action": "下中对齐",
+    "observed": "{\"pressed\":\"true\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "master-normal",
+    "targets": [
+      "master-normal"
+    ],
+    "group": "layout",
+    "control": "容器内对齐",
+    "action": "下右对齐",
+    "observed": "{\"pressed\":\"true\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "master-normal",
+    "targets": [
+      "master-normal"
+    ],
+    "group": "layout",
+    "control": "独立内边距",
+    "action": "四边分别输入 3、4、5、6，收起再展开",
+    "observed": "{\"before\":[\"3\",\"4\",\"5\",\"6\"],\"mixed\":\"多值\",\"after\":[\"3\",\"4\",\"5\",\"6\"]}",
+    "status": "通过"
+  },
+  {
+    "selection": "master-normal",
+    "targets": [
+      "master-normal"
+    ],
+    "group": "layout",
+    "control": "独立内边距",
+    "action": "撤销最后一边，检查其余三边",
+    "observed": "[\"3\",\"4\",\"5\",\"16\"]",
+    "status": "通过"
+  },
+  {
+    "selection": "master-normal",
+    "targets": [
+      "master-normal"
+    ],
+    "group": "layout",
+    "control": "网格列轨道",
+    "action": "新增，固定 px，取消、提交、撤销并删除",
+    "observed": "{\"before\":2,\"original\":\"100\",\"entered\":\"36\",\"undone\":\"100\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "master-normal",
+    "targets": [
+      "master-normal"
+    ],
+    "group": "layout",
+    "control": "网格行轨道",
+    "action": "新增，固定 px，取消、提交、撤销并删除",
+    "observed": "{\"before\":1,\"original\":\"50\",\"entered\":\"36\",\"undone\":\"50\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "master-hover",
+    "targets": [
+      "master-hover"
+    ],
+    "group": "layout",
+    "control": "断点冲突",
+    "action": "输入与上一断点同宽，按 Esc",
+    "observed": "{\"first\":\"768\",\"second\":\"480\",\"duplicate\":\"已存在 768 px 断点\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "master-hover",
+    "targets": [
+      "master-hover"
+    ],
+    "group": "layout",
+    "control": "断点草稿",
+    "action": "首个断点输入超限圆角后直接移除，检查原第二项",
+    "observed": "{\"bad\":\"true\",\"next\":\"\",\"nextMax\":\"480\",\"reason\":null}",
+    "status": "通过"
+  },
+  {
+    "selection": "master-hover",
+    "targets": [
+      "master-hover"
+    ],
+    "group": "layout",
+    "control": "断点撤销",
+    "action": "撤销移除",
+    "observed": "{\"first\":\"768\",\"restored\":\"768\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "master-hover",
+    "targets": [
+      "master-hover"
+    ],
+    "group": "layout",
+    "control": "断点覆盖",
+    "action": "输入圆角 26 和不透明度 73%，回读设计文件",
+    "observed": "[[{\"maxWidth\":768,\"radius\":26,\"opacity\":0.73},{\"maxWidth\":480}]]",
+    "status": "通过"
+  },
+  {
+    "selection": "master-hover",
+    "targets": [
+      "master-hover"
+    ],
+    "group": "layout",
+    "control": "布局参考网格",
+    "action": "新建后确认列数聚焦，Esc、合法提交、撤销",
+    "observed": "{\"old\":0,\"focus\":true,\"cancelled\":\"12\",\"count\":\"9\",\"undo\":\"12\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "master-hover",
+    "targets": [
+      "master-hover"
+    ],
+    "group": "layout",
+    "control": "布局参考网格",
+    "action": "再撤销一次移除新增网格",
+    "observed": "{\"old\":0,\"now\":0}",
+    "status": "通过"
+  },
+  {
+    "selection": "master-hover",
+    "targets": [
+      "master-hover"
+    ],
+    "group": "layout",
+    "control": "容器内对齐",
+    "action": "上左对齐",
+    "observed": "{\"pressed\":\"true\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "master-hover",
+    "targets": [
+      "master-hover"
+    ],
+    "group": "layout",
+    "control": "容器内对齐",
+    "action": "上中对齐",
+    "observed": "{\"pressed\":\"true\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "master-hover",
+    "targets": [
+      "master-hover"
+    ],
+    "group": "layout",
+    "control": "容器内对齐",
+    "action": "上右对齐",
+    "observed": "{\"pressed\":\"true\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "master-hover",
+    "targets": [
+      "master-hover"
+    ],
+    "group": "layout",
+    "control": "容器内对齐",
+    "action": "中左对齐",
+    "observed": "{\"pressed\":\"true\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "master-hover",
+    "targets": [
+      "master-hover"
+    ],
+    "group": "layout",
+    "control": "容器内对齐",
+    "action": "中中对齐",
+    "observed": "{\"pressed\":\"true\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "master-hover",
+    "targets": [
+      "master-hover"
+    ],
+    "group": "layout",
+    "control": "容器内对齐",
+    "action": "中右对齐",
+    "observed": "{\"pressed\":\"true\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "master-hover",
+    "targets": [
+      "master-hover"
+    ],
+    "group": "layout",
+    "control": "容器内对齐",
+    "action": "下左对齐",
+    "observed": "{\"pressed\":\"true\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "master-hover",
+    "targets": [
+      "master-hover"
+    ],
+    "group": "layout",
+    "control": "容器内对齐",
+    "action": "下中对齐",
+    "observed": "{\"pressed\":\"true\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "master-hover",
+    "targets": [
+      "master-hover"
+    ],
+    "group": "layout",
+    "control": "容器内对齐",
+    "action": "下右对齐",
+    "observed": "{\"pressed\":\"true\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "master-hover",
+    "targets": [
+      "master-hover"
+    ],
+    "group": "layout",
+    "control": "独立内边距",
+    "action": "四边分别输入 3、4、5、6，收起再展开",
+    "observed": "{\"before\":[\"3\",\"4\",\"5\",\"6\"],\"mixed\":\"多值\",\"after\":[\"3\",\"4\",\"5\",\"6\"]}",
+    "status": "通过"
+  },
+  {
+    "selection": "master-hover",
+    "targets": [
+      "master-hover"
+    ],
+    "group": "layout",
+    "control": "独立内边距",
+    "action": "撤销最后一边，检查其余三边",
+    "observed": "[\"3\",\"4\",\"5\",\"16\"]",
+    "status": "通过"
+  },
+  {
+    "selection": "master-hover",
+    "targets": [
+      "master-hover"
+    ],
+    "group": "layout",
+    "control": "网格列轨道",
+    "action": "新增，固定 px，取消、提交、撤销并删除",
+    "observed": "{\"before\":2,\"original\":\"100\",\"entered\":\"36\",\"undone\":\"100\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "master-hover",
+    "targets": [
+      "master-hover"
+    ],
+    "group": "layout",
+    "control": "网格行轨道",
+    "action": "新增，固定 px，取消、提交、撤销并删除",
+    "observed": "{\"before\":1,\"original\":\"50\",\"entered\":\"36\",\"undone\":\"50\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "instance-normal",
+    "targets": [
+      "instance-normal"
+    ],
+    "group": "layout",
+    "control": "容器断点",
+    "action": "实例展开断点",
+    "observed": "{\"locked\":true}",
+    "status": "禁用"
+  },
+  {
+    "selection": "instance-normal",
+    "targets": [
+      "instance-normal"
+    ],
+    "group": "layout",
+    "control": "布局参考网格",
+    "action": "新建后确认列数聚焦，Esc、合法提交、撤销",
+    "observed": "{\"old\":0,\"focus\":true,\"cancelled\":\"12\",\"count\":\"9\",\"undo\":\"12\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "instance-normal",
+    "targets": [
+      "instance-normal"
+    ],
+    "group": "layout",
+    "control": "布局参考网格",
+    "action": "再撤销一次移除新增网格",
+    "observed": "{\"old\":0,\"now\":0}",
+    "status": "通过"
+  },
+  {
+    "selection": "instance-normal",
+    "targets": [
+      "instance-normal"
+    ],
+    "group": "layout",
+    "control": "布局方向",
+    "action": "检查实例布局限制",
+    "observed": "[true,true,true]",
+    "status": "禁用"
+  },
+  {
+    "selection": "instance-hover",
+    "targets": [
+      "instance-hover"
+    ],
+    "group": "layout",
+    "control": "容器断点",
+    "action": "实例展开断点",
+    "observed": "{\"locked\":true}",
+    "status": "禁用"
+  },
+  {
+    "selection": "instance-hover",
+    "targets": [
+      "instance-hover"
+    ],
+    "group": "layout",
+    "control": "布局参考网格",
+    "action": "新建后确认列数聚焦，Esc、合法提交、撤销",
+    "observed": "{\"old\":0,\"focus\":true,\"cancelled\":\"12\",\"count\":\"9\",\"undo\":\"12\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "instance-hover",
+    "targets": [
+      "instance-hover"
+    ],
+    "group": "layout",
+    "control": "布局参考网格",
+    "action": "再撤销一次移除新增网格",
+    "observed": "{\"old\":0,\"now\":0}",
+    "status": "通过"
+  },
+  {
+    "selection": "instance-hover",
+    "targets": [
+      "instance-hover"
+    ],
+    "group": "layout",
+    "control": "布局方向",
+    "action": "检查实例布局限制",
+    "observed": "[true,true,true]",
+    "status": "禁用"
+  },
+  {
+    "selection": "multi-master",
+    "targets": [
+      "master-normal",
+      "master-hover"
+    ],
+    "group": "layout",
+    "control": "断点冲突",
+    "action": "输入与上一断点同宽，按 Esc",
+    "observed": "{\"first\":\"768\",\"second\":\"480\",\"duplicate\":\"已存在 768 px 断点\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "multi-master",
+    "targets": [
+      "master-normal",
+      "master-hover"
+    ],
+    "group": "layout",
+    "control": "断点草稿",
+    "action": "首个断点输入超限圆角后直接移除，检查原第二项",
+    "observed": "{\"bad\":\"true\",\"next\":\"\",\"nextMax\":\"480\",\"reason\":null}",
+    "status": "通过"
+  },
+  {
+    "selection": "multi-master",
+    "targets": [
+      "master-normal",
+      "master-hover"
+    ],
+    "group": "layout",
+    "control": "断点撤销",
+    "action": "撤销移除",
+    "observed": "{\"first\":\"768\",\"restored\":\"768\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "multi-master",
+    "targets": [
+      "master-normal",
+      "master-hover"
+    ],
+    "group": "layout",
+    "control": "断点覆盖",
+    "action": "输入圆角 26 和不透明度 73%，回读设计文件",
+    "observed": "[[{\"maxWidth\":768,\"radius\":26,\"opacity\":0.73},{\"maxWidth\":480}],[{\"maxWidth\":768,\"radius\":26,\"opacity\":0.73},{\"maxWidth\":480}]]",
+    "status": "通过"
+  },
+  {
+    "selection": "multi-master",
+    "targets": [
+      "master-normal",
+      "master-hover"
+    ],
+    "group": "layout",
+    "control": "容器内对齐",
+    "action": "上左对齐",
+    "observed": "{\"pressed\":\"true\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "multi-master",
+    "targets": [
+      "master-normal",
+      "master-hover"
+    ],
+    "group": "layout",
+    "control": "容器内对齐",
+    "action": "上中对齐",
+    "observed": "{\"pressed\":\"true\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "multi-master",
+    "targets": [
+      "master-normal",
+      "master-hover"
+    ],
+    "group": "layout",
+    "control": "容器内对齐",
+    "action": "上右对齐",
+    "observed": "{\"pressed\":\"true\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "multi-master",
+    "targets": [
+      "master-normal",
+      "master-hover"
+    ],
+    "group": "layout",
+    "control": "容器内对齐",
+    "action": "中左对齐",
+    "observed": "{\"pressed\":\"true\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "multi-master",
+    "targets": [
+      "master-normal",
+      "master-hover"
+    ],
+    "group": "layout",
+    "control": "容器内对齐",
+    "action": "中中对齐",
+    "observed": "{\"pressed\":\"true\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "multi-master",
+    "targets": [
+      "master-normal",
+      "master-hover"
+    ],
+    "group": "layout",
+    "control": "容器内对齐",
+    "action": "中右对齐",
+    "observed": "{\"pressed\":\"true\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "multi-master",
+    "targets": [
+      "master-normal",
+      "master-hover"
+    ],
+    "group": "layout",
+    "control": "容器内对齐",
+    "action": "下左对齐",
+    "observed": "{\"pressed\":\"true\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "multi-master",
+    "targets": [
+      "master-normal",
+      "master-hover"
+    ],
+    "group": "layout",
+    "control": "容器内对齐",
+    "action": "下中对齐",
+    "observed": "{\"pressed\":\"true\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "multi-master",
+    "targets": [
+      "master-normal",
+      "master-hover"
+    ],
+    "group": "layout",
+    "control": "容器内对齐",
+    "action": "下右对齐",
+    "observed": "{\"pressed\":\"true\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "multi-master",
+    "targets": [
+      "master-normal",
+      "master-hover"
+    ],
+    "group": "layout",
+    "control": "独立内边距",
+    "action": "四边分别输入 3、4、5、6，收起再展开",
+    "observed": "{\"before\":[\"3\",\"4\",\"5\",\"6\"],\"mixed\":\"多值\",\"after\":[\"3\",\"4\",\"5\",\"6\"]}",
+    "status": "通过"
+  },
+  {
+    "selection": "multi-master",
+    "targets": [
+      "master-normal",
+      "master-hover"
+    ],
+    "group": "layout",
+    "control": "独立内边距",
+    "action": "撤销最后一边，检查其余三边",
+    "observed": "[\"3\",\"4\",\"5\",\"16\"]",
+    "status": "通过"
+  },
+  {
+    "selection": "multi-instance",
+    "targets": [
+      "instance-normal",
+      "instance-hover"
+    ],
+    "group": "layout",
+    "control": "容器断点",
+    "action": "实例展开断点",
+    "observed": "{\"locked\":true}",
+    "status": "禁用"
+  },
+  {
+    "selection": "multi-instance",
+    "targets": [
+      "instance-normal",
+      "instance-hover"
+    ],
+    "group": "layout",
+    "control": "布局方向",
+    "action": "检查实例布局限制",
+    "observed": "[true,true,true]",
+    "status": "禁用"
+  },
+  {
+    "selection": "multi-layout",
+    "targets": [
+      "row",
+      "column"
+    ],
+    "group": "layout",
+    "control": "断点冲突",
+    "action": "输入与上一断点同宽，按 Esc",
+    "observed": "{\"first\":\"768\",\"second\":\"480\",\"duplicate\":\"已存在 768 px 断点\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "multi-layout",
+    "targets": [
+      "row",
+      "column"
+    ],
+    "group": "layout",
+    "control": "断点草稿",
+    "action": "首个断点输入超限圆角后直接移除，检查原第二项",
+    "observed": "{\"bad\":\"true\",\"next\":\"\",\"nextMax\":\"480\",\"reason\":null}",
+    "status": "通过"
+  },
+  {
+    "selection": "multi-layout",
+    "targets": [
+      "row",
+      "column"
+    ],
+    "group": "layout",
+    "control": "断点撤销",
+    "action": "撤销移除",
+    "observed": "{\"first\":\"768\",\"restored\":\"768\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "multi-layout",
+    "targets": [
+      "row",
+      "column"
+    ],
+    "group": "layout",
+    "control": "断点覆盖",
+    "action": "输入圆角 26 和不透明度 73%，回读设计文件",
+    "observed": "[[{\"maxWidth\":768,\"radius\":26,\"opacity\":0.73},{\"maxWidth\":480}],[{\"maxWidth\":768,\"radius\":26,\"opacity\":0.73},{\"maxWidth\":480}]]",
+    "status": "通过"
+  },
+  {
+    "selection": "multi-layout",
+    "targets": [
+      "row",
+      "column"
+    ],
+    "group": "layout",
+    "control": "容器内对齐",
+    "action": "上左对齐",
+    "observed": "{\"pressed\":\"true\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "multi-layout",
+    "targets": [
+      "row",
+      "column"
+    ],
+    "group": "layout",
+    "control": "容器内对齐",
+    "action": "上中对齐",
+    "observed": "{\"pressed\":\"true\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "multi-layout",
+    "targets": [
+      "row",
+      "column"
+    ],
+    "group": "layout",
+    "control": "容器内对齐",
+    "action": "上右对齐",
+    "observed": "{\"pressed\":\"true\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "multi-layout",
+    "targets": [
+      "row",
+      "column"
+    ],
+    "group": "layout",
+    "control": "容器内对齐",
+    "action": "中左对齐",
+    "observed": "{\"pressed\":\"true\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "multi-layout",
+    "targets": [
+      "row",
+      "column"
+    ],
+    "group": "layout",
+    "control": "容器内对齐",
+    "action": "中中对齐",
+    "observed": "{\"pressed\":\"true\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "multi-layout",
+    "targets": [
+      "row",
+      "column"
+    ],
+    "group": "layout",
+    "control": "容器内对齐",
+    "action": "中右对齐",
+    "observed": "{\"pressed\":\"true\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "multi-layout",
+    "targets": [
+      "row",
+      "column"
+    ],
+    "group": "layout",
+    "control": "容器内对齐",
+    "action": "下左对齐",
+    "observed": "{\"pressed\":\"true\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "multi-layout",
+    "targets": [
+      "row",
+      "column"
+    ],
+    "group": "layout",
+    "control": "容器内对齐",
+    "action": "下中对齐",
+    "observed": "{\"pressed\":\"true\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "multi-layout",
+    "targets": [
+      "row",
+      "column"
+    ],
+    "group": "layout",
+    "control": "容器内对齐",
+    "action": "下右对齐",
+    "observed": "{\"pressed\":\"true\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "multi-layout",
+    "targets": [
+      "row",
+      "column"
+    ],
+    "group": "layout",
+    "control": "独立内边距",
+    "action": "四边分别输入 3、4、5、6，收起再展开",
+    "observed": "{\"before\":[\"3\",\"4\",\"5\",\"6\"],\"mixed\":\"多值\",\"after\":[\"3\",\"4\",\"5\",\"6\"]}",
+    "status": "通过"
+  },
+  {
+    "selection": "multi-layout",
+    "targets": [
+      "row",
+      "column"
+    ],
+    "group": "layout",
+    "control": "独立内边距",
+    "action": "撤销最后一边，检查其余三边",
+    "observed": "[\"3\",\"4\",\"5\",\"16\"]",
+    "status": "通过"
+  },
+  {
+    "selection": "grid-cell",
+    "targets": [
+      "grid-cell"
+    ],
+    "group": "layout",
+    "control": "跨列数",
+    "action": "输入 3 取消，再输入 2 后撤销",
+    "observed": "{\"initial\":\"1\",\"cancelled\":\"1\",\"after\":\"2\",\"undone\":\"1\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "grid-cell",
+    "targets": [
+      "grid-cell"
+    ],
+    "group": "layout",
+    "control": "跨行数",
+    "action": "输入 3 取消，再输入 2 后撤销",
+    "observed": "{\"initial\":\"1\",\"cancelled\":\"1\",\"after\":\"2\",\"undone\":\"1\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "grid-cell",
+    "targets": [
+      "grid-cell"
+    ],
+    "group": "layout",
+    "control": "起始行",
+    "action": "输入 3 取消，再输入 2 后撤销",
+    "observed": "{\"initial\":\"1\",\"cancelled\":\"1\",\"after\":\"2\",\"undone\":\"1\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "grid-cell",
+    "targets": [
+      "grid-cell"
+    ],
+    "group": "layout",
+    "control": "起始列",
+    "action": "输入 3 取消，再输入 2 后撤销",
+    "observed": "{\"initial\":\"1\",\"cancelled\":\"1\",\"after\":\"2\",\"undone\":\"1\"}",
+    "status": "通过"
+  }
+]

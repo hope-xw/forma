@@ -47,6 +47,9 @@ export function TokenBinding({
   useLayoutEffect(() => {
     if (disabled) setOpen(false);
   }, [disabled]);
+  useLayoutEffect(() => {
+    if (!open) setQuery("");
+  }, [open]);
   const ids = e.selected.map((n) => n.variableBindings?.[property]);
   const allSame = ids.every((x) => x === ids[0]);
   const id = allSame ? ids[0] : undefined;
@@ -249,7 +252,7 @@ export function StyleBinding({
     grid: "网格样式",
     effect: "效果样式",
   }[kind];
-  const defaultName =
+  const baseName =
     {
       paint: "Color",
       stroke: "Stroke",
@@ -258,6 +261,71 @@ export function StyleBinding({
       effect: "Effect",
     }[kind] + "/New style";
 
+  const styleNames = new Set(
+    Object.values(system?.styles ?? {})
+      .filter((s) => s.kind === kind)
+      .map((s) => s.name),
+  );
+  let defaultName = baseName;
+  for (let index = 2; styleNames.has(defaultName); index++)
+    defaultName = baseName + " " + index;
+  const trimmed = name.trim();
+  const nameError = !trimmed
+    ? "请输入样式名称"
+    : trimmed.length > 200
+      ? "样式名称不能超过 200 个字符"
+      : styleNames.has(trimmed)
+        ? "同类样式名称重复，请更换名称"
+        : undefined;
+  const createForm = creating && (
+    <>
+      <form
+        className="style-create"
+        onKeyDown={(ev) => {
+          if (ev.key === "Escape" && !ev.nativeEvent.isComposing) {
+            ev.stopPropagation();
+            close();
+            trigger.current?.focus();
+          }
+        }}
+        onSubmit={(ev) => {
+          ev.preventDefault();
+          if (locked || nameError || e.previewRef?.current) return;
+          e.attempt(() => {
+            const style = captureStyle(e.doc, source, kind, trimmed),
+              next = structuredClone(e.doc.designSystem ?? emptyDesignSystem());
+            next.styles[style.id] = style;
+            e.apply([
+              { type: "setDesignSystem", system: next },
+              ...e.selected.map((n) => applyReusableStyle(n, style, kind)),
+            ]);
+            close();
+          });
+        }}
+      >
+        <input
+          autoFocus
+          aria-label="新样式名称"
+          aria-invalid={!!nameError}
+          aria-description={nameError}
+          value={name}
+          onChange={(ev) => setName(ev.target.value)}
+          required
+        />
+        <button type="submit" disabled={locked || !!nameError}>
+          创建
+        </button>
+      </form>
+      {nameError && (
+        <small
+          role="alert"
+          style={{ color: "var(--figma-danger)", fontSize: 11 }}
+        >
+          {nameError}
+        </small>
+      )}
+    </>
+  );
   if (placement === "header") {
     if (bound) return null;
     return (
@@ -310,46 +378,7 @@ export function StyleBinding({
                   <Plus size={13} />
                 </button>
               </div>
-              {creating && (
-                <form
-                  className="style-create"
-                  onSubmit={(ev) => {
-                    ev.preventDefault();
-                    if (locked || e.previewRef?.current) return;
-                    e.attempt(() => {
-                      const style = captureStyle(
-                          e.doc,
-                          source,
-                          kind,
-                          name.trim(),
-                        ),
-                        next = structuredClone(
-                          e.doc.designSystem ?? emptyDesignSystem(),
-                        );
-                      next.styles[style.id] = style;
-                      e.apply([
-                        { type: "setDesignSystem", system: next },
-                        ...e.selected.map((n) =>
-                          applyReusableStyle(n, style, kind),
-                        ),
-                      ]);
-                      setCreating(false);
-                      setOpen(false);
-                    });
-                  }}
-                >
-                  <input
-                    autoFocus
-                    aria-label="新样式名称"
-                    value={name}
-                    onChange={(ev) => setName(ev.target.value)}
-                    required
-                  />
-                  <button type="submit" disabled={locked}>
-                    创建
-                  </button>
-                </form>
-              )}
+              {createForm}
               {styles.map((s) => (
                 <button
                   key={s.id}
@@ -449,6 +478,7 @@ export function StyleBinding({
       {placement === "inline" && (
         <button
           disabled={locked}
+          ref={trigger}
           title="从当前选区创建样式"
           aria-label={`创建${kindLabel}`}
           data-tip="从当前选区创建样式"
@@ -460,38 +490,7 @@ export function StyleBinding({
           <Plus size={14} />
         </button>
       )}
-      {creating && (
-        <form
-          className="style-create"
-          onSubmit={(ev) => {
-            ev.preventDefault();
-            if (locked || e.previewRef?.current) return;
-            e.attempt(() => {
-              const style = captureStyle(e.doc, source, kind, name.trim()),
-                next = structuredClone(
-                  e.doc.designSystem ?? emptyDesignSystem(),
-                );
-              next.styles[style.id] = style;
-              e.apply([
-                { type: "setDesignSystem", system: next },
-                ...e.selected.map((n) => applyReusableStyle(n, style, kind)),
-              ]);
-              setCreating(false);
-            });
-          }}
-        >
-          <input
-            autoFocus
-            aria-label="新样式名称"
-            value={name}
-            onChange={(ev) => setName(ev.target.value)}
-            required
-          />
-          <button type="submit" disabled={locked}>
-            创建
-          </button>
-        </form>
-      )}
+      {createForm}
     </div>
   );
 }

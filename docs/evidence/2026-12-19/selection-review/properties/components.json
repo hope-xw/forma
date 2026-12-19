@@ -1,0 +1,560 @@
+[
+  {
+    "selection": "master-normal",
+    "targets": [
+      "master-normal"
+    ],
+    "group": "components",
+    "control": "变体当前值",
+    "action": "改名草稿、检查新增入口、按 Esc",
+    "observed": "{\"disabled\":true,\"restored\":\"normal\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "master-normal",
+    "targets": [
+      "master-normal"
+    ],
+    "group": "components",
+    "control": "变体当前值",
+    "action": "不点应用，切换同组件的另一变体",
+    "observed": "{\"expected\":\"hover\",\"next\":\"hover\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "master-normal",
+    "targets": [
+      "master-normal"
+    ],
+    "group": "components",
+    "control": "变体当前值",
+    "action": "改轴名及当前值，应用后撤销",
+    "observed": "{\"newAxis\":\"交互态\",\"newValue\":\"已提交\",\"oldAxis\":\"状态\",\"restored\":\"normal\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "master-normal",
+    "targets": [
+      "master-normal"
+    ],
+    "group": "components",
+    "control": "重命名属性 文案",
+    "action": "取消、改名为标签、撤销",
+    "observed": "{\"cancel\":\"文案\",\"changed\":\"标签\",\"restored\":\"文案\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "master-normal",
+    "targets": [
+      "master-normal"
+    ],
+    "group": "components",
+    "control": "组件属性名称",
+    "action": "输入重复名称后检查发布入口",
+    "observed": "{\"duplicate\":\"true\",\"publish\":true}",
+    "status": "禁用"
+  },
+  {
+    "selection": "master-normal",
+    "targets": [
+      "master-normal"
+    ],
+    "group": "components",
+    "control": "公开属性",
+    "action": "新增可见副本、删除及撤销",
+    "observed": "{\"removed\":true,\"appeared\":true,\"restored\":1}",
+    "status": "通过"
+  },
+  {
+    "selection": "master-normal",
+    "targets": [
+      "master-normal"
+    ],
+    "group": "components",
+    "control": "锁定主组件",
+    "action": "核对变体及公开属性禁用",
+    "observed": "{\"active\":0}",
+    "status": "禁用"
+  },
+  {
+    "selection": "master-normal",
+    "targets": [
+      "master-normal"
+    ],
+    "group": "components",
+    "control": "新增变体值",
+    "action": "尝试添加已存在的变体，核对保存后的成员数和选区",
+    "observed": "{\"size\":2,\"current\":[\"master-normal\"]}",
+    "status": "通过"
+  },
+  {
+    "selection": "master-normal",
+    "targets": [
+      "master-normal"
+    ],
+    "group": "components",
+    "control": "新增变体值",
+    "action": "新增按下后保存，撤销，返回组件集",
+    "observed": "{\"count\":3,\"existing\":2}",
+    "status": "通过"
+  },
+  {
+    "selection": "master-hover",
+    "targets": [
+      "master-hover"
+    ],
+    "group": "components",
+    "control": "变体当前值",
+    "action": "改名草稿、检查新增入口、按 Esc",
+    "observed": "{\"disabled\":true,\"restored\":\"hover\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "master-hover",
+    "targets": [
+      "master-hover"
+    ],
+    "group": "components",
+    "control": "变体当前值",
+    "action": "不点应用，切换同组件的另一变体",
+    "observed": "{\"expected\":\"normal\",\"next\":\"normal\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "master-hover",
+    "targets": [
+      "master-hover"
+    ],
+    "group": "components",
+    "control": "变体当前值",
+    "action": "改轴名及当前值，应用后撤销",
+    "observed": "{\"newAxis\":\"交互态\",\"newValue\":\"已提交\",\"oldAxis\":\"状态\",\"restored\":\"hover\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "master-hover",
+    "targets": [
+      "master-hover"
+    ],
+    "group": "components",
+    "control": "重命名属性 文案",
+    "action": "取消、改名为标签、撤销",
+    "observed": "{\"cancel\":\"文案\",\"changed\":\"标签\",\"restored\":\"文案\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "master-hover",
+    "targets": [
+      "master-hover"
+    ],
+    "group": "components",
+    "control": "组件属性名称",
+    "action": "输入重复名称后检查发布入口",
+    "observed": "{\"duplicate\":\"true\",\"publish\":true}",
+    "status": "禁用",
+    "shot": "master-hover-duplicate.png"
+  },
+  {
+    "selection": "master-hover",
+    "targets": [
+      "master-hover"
+    ],
+    "group": "components",
+    "control": "公开属性",
+    "action": "新增可见副本、删除及撤销",
+    "observed": "{\"removed\":true,\"appeared\":true,\"restored\":1}",
+    "status": "通过"
+  },
+  {
+    "selection": "master-hover",
+    "targets": [
+      "master-hover"
+    ],
+    "group": "components",
+    "control": "锁定主组件",
+    "action": "核对变体及公开属性禁用",
+    "observed": "{\"active\":0}",
+    "status": "禁用"
+  },
+  {
+    "selection": "master-hover",
+    "targets": [
+      "master-hover"
+    ],
+    "group": "components",
+    "control": "新增变体值",
+    "action": "尝试添加已存在的变体，核对保存后的成员数和选区",
+    "observed": "{\"size\":2,\"current\":[\"master-hover\"]}",
+    "status": "通过"
+  },
+  {
+    "selection": "master-hover",
+    "targets": [
+      "master-hover"
+    ],
+    "group": "components",
+    "control": "新增变体值",
+    "action": "新增按下后保存，撤销，返回组件集",
+    "observed": "{\"count\":3,\"existing\":2}",
+    "status": "通过"
+  },
+  {
+    "selection": "component-set",
+    "targets": [
+      "component-set"
+    ],
+    "group": "components",
+    "control": "重新排列变体网格",
+    "action": "重新排列后按一次撤销，回读组件集成员坐标",
+    "observed": "{\"arranged\":[[0,0],[324,0]],\"ids\":[\"master-normal\",\"master-hover\"]}",
+    "status": "通过"
+  },
+  {
+    "selection": "component-set",
+    "targets": [
+      "component-set"
+    ],
+    "group": "components",
+    "control": "组件集成员 1",
+    "action": "点击定位 master-normal",
+    "observed": "[\"master-normal\"]",
+    "status": "通过"
+  },
+  {
+    "selection": "component-set",
+    "targets": [
+      "component-set"
+    ],
+    "group": "components",
+    "control": "组件集成员 2",
+    "action": "点击定位 master-hover",
+    "observed": "[\"master-hover\"]",
+    "status": "通过"
+  },
+  {
+    "selection": "component-set",
+    "targets": [
+      "component-set"
+    ],
+    "group": "components",
+    "control": "组件集锁定",
+    "action": "核对排列命令",
+    "observed": "{\"locked\":true}",
+    "status": "禁用"
+  },
+  {
+    "selection": "instance-normal",
+    "targets": [
+      "instance-normal"
+    ],
+    "group": "components",
+    "control": "替换实例组件",
+    "action": "仅一个组件时禁用",
+    "observed": "{\"disabled\":true}",
+    "status": "禁用"
+  },
+  {
+    "selection": "instance-normal",
+    "targets": [
+      "instance-normal"
+    ],
+    "group": "components",
+    "control": "实例属性 文案",
+    "action": "取消、编辑并撤销",
+    "observed": "{\"initial\":\"输入你的文字\",\"cancelled\":\"输入你的文字\",\"edited\":\"批量\",\"undo\":\"输入你的文字\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "instance-normal",
+    "targets": [
+      "instance-normal"
+    ],
+    "group": "components",
+    "control": "锁定实例",
+    "action": "检查文案、可见性和变体禁用",
+    "observed": "[true,true,true]",
+    "status": "禁用"
+  },
+  {
+    "selection": "instance-normal",
+    "targets": [
+      "instance-normal"
+    ],
+    "group": "components",
+    "control": "实例属性 文案",
+    "action": "输入后切层，回到原选区",
+    "observed": "{\"after\":\"手动覆盖\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "instance-normal",
+    "targets": [
+      "instance-normal"
+    ],
+    "group": "components",
+    "control": "实例 状态",
+    "action": "切换至 hover，核对文字和可见性覆盖",
+    "observed": "{\"hidden\":true,\"text\":\"手动覆盖\",\"state\":\"hover\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "instance-normal",
+    "targets": [
+      "instance-normal"
+    ],
+    "group": "components",
+    "control": "重置覆盖",
+    "action": "点击重置再撤销",
+    "observed": "{\"reset\":\"输入你的文字\",\"undo\":\"手动覆盖\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "instance-normal",
+    "targets": [
+      "instance-normal"
+    ],
+    "group": "components",
+    "control": "分离组件",
+    "action": "分离再撤销",
+    "observed": "{\"detached\":true,\"restored\":\"手动覆盖\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "instance-normal",
+    "targets": [
+      "instance-normal"
+    ],
+    "group": "components",
+    "control": "定位主组件",
+    "action": "核对选中的变体",
+    "observed": "[\"master-normal\"]",
+    "status": "通过"
+  },
+  {
+    "selection": "instance-hover",
+    "targets": [
+      "instance-hover"
+    ],
+    "group": "components",
+    "control": "替换实例组件",
+    "action": "仅一个组件时禁用",
+    "observed": "{\"disabled\":true}",
+    "status": "禁用"
+  },
+  {
+    "selection": "instance-hover",
+    "targets": [
+      "instance-hover"
+    ],
+    "group": "components",
+    "control": "实例属性 文案",
+    "action": "取消、编辑并撤销",
+    "observed": "{\"initial\":\"输入你的文字\",\"cancelled\":\"输入你的文字\",\"edited\":\"批量\",\"undo\":\"输入你的文字\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "instance-hover",
+    "targets": [
+      "instance-hover"
+    ],
+    "group": "components",
+    "control": "锁定实例",
+    "action": "检查文案、可见性和变体禁用",
+    "observed": "[true,true,true]",
+    "status": "禁用"
+  },
+  {
+    "selection": "instance-hover",
+    "targets": [
+      "instance-hover"
+    ],
+    "group": "components",
+    "control": "实例属性 文案",
+    "action": "输入后切层，回到原选区",
+    "observed": "{\"after\":\"手动覆盖\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "instance-hover",
+    "targets": [
+      "instance-hover"
+    ],
+    "group": "components",
+    "control": "实例 状态",
+    "action": "切换至 normal，核对文字和可见性覆盖",
+    "observed": "{\"hidden\":true,\"text\":\"手动覆盖\",\"state\":\"normal\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "instance-hover",
+    "targets": [
+      "instance-hover"
+    ],
+    "group": "components",
+    "control": "重置覆盖",
+    "action": "点击重置再撤销",
+    "observed": "{\"reset\":\"输入你的文字\",\"undo\":\"手动覆盖\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "instance-hover",
+    "targets": [
+      "instance-hover"
+    ],
+    "group": "components",
+    "control": "分离组件",
+    "action": "分离再撤销",
+    "observed": "{\"detached\":true,\"restored\":\"手动覆盖\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "instance-hover",
+    "targets": [
+      "instance-hover"
+    ],
+    "group": "components",
+    "control": "定位主组件",
+    "action": "核对选中的变体",
+    "observed": "[\"master-hover\"]",
+    "status": "通过"
+  },
+  {
+    "selection": "multi-instance",
+    "targets": [
+      "instance-normal",
+      "instance-hover"
+    ],
+    "group": "components",
+    "control": "混合覆盖",
+    "action": "检查文字、布尔和状态是否各自展示多值",
+    "observed": "[\"多值\",true,\"多值\"]",
+    "status": "通过",
+    "shot": "multi-instance-overrides.png"
+  },
+  {
+    "selection": "multi-instance",
+    "targets": [
+      "instance-normal",
+      "instance-hover"
+    ],
+    "group": "components",
+    "control": "实例属性 文案",
+    "action": "取消、编辑并撤销",
+    "observed": "{\"initial\":\"\",\"cancelled\":\"\",\"edited\":\"批量\",\"undo\":\"\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "multi-instance",
+    "targets": [
+      "instance-normal",
+      "instance-hover"
+    ],
+    "group": "components",
+    "control": "锁定实例",
+    "action": "检查文案、可见性和变体禁用",
+    "observed": "[true,true,true]",
+    "status": "禁用"
+  },
+  {
+    "selection": "multi-instance",
+    "targets": [
+      "instance-normal",
+      "instance-hover"
+    ],
+    "group": "components",
+    "control": "实例属性 文案",
+    "action": "输入后切层，回到原选区",
+    "observed": "{\"after\":\"手动覆盖\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "multi-instance",
+    "targets": [
+      "instance-normal",
+      "instance-hover"
+    ],
+    "group": "components",
+    "control": "实例 状态",
+    "action": "切换至 hover，核对文字和可见性覆盖",
+    "observed": "{\"hidden\":true,\"text\":\"手动覆盖\",\"state\":\"hover\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "nested-normal",
+    "targets": [
+      "nested-normal"
+    ],
+    "group": "components",
+    "control": "实例内部几何",
+    "action": "检查位置、尺寸和旋转保护",
+    "observed": "[true,true,true,true,true]",
+    "status": "禁用"
+  },
+  {
+    "selection": "nested-normal",
+    "targets": [
+      "nested-normal"
+    ],
+    "group": "components",
+    "control": "选择所属组件",
+    "action": "点击返回实例",
+    "observed": "[\"instance-normal\"]",
+    "status": "通过"
+  },
+  {
+    "selection": "nested-hover",
+    "targets": [
+      "nested-hover"
+    ],
+    "group": "components",
+    "control": "实例内部几何",
+    "action": "检查位置、尺寸和旋转保护",
+    "observed": "[true,true,true,true,true]",
+    "status": "禁用"
+  },
+  {
+    "selection": "nested-hover",
+    "targets": [
+      "nested-hover"
+    ],
+    "group": "components",
+    "control": "选择所属组件",
+    "action": "点击返回实例",
+    "observed": "[\"instance-hover\"]",
+    "status": "通过"
+  },
+  {
+    "selection": "multi-master",
+    "targets": [
+      "master-normal",
+      "master-hover"
+    ],
+    "group": "components",
+    "control": "多变体",
+    "action": "两个变体同选，检查不显示单个变体改名表单",
+    "observed": "{\"heading\":\"组件变体\\n2 个已选\\nPrimaryButtonWithVeryLongUnbrokenName\\n2 变体\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "title-normal",
+    "targets": [
+      "title-normal"
+    ],
+    "group": "components",
+    "control": "主组件标题",
+    "action": "编辑后切到对应实例并撤销",
+    "observed": "{\"actual\":\"同步标题\",\"undo\":\"输入你的文字\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "title-hover",
+    "targets": [
+      "title-hover"
+    ],
+    "group": "components",
+    "control": "主组件标题",
+    "action": "编辑后切到对应实例并撤销",
+    "observed": "{\"actual\":\"同步标题\",\"undo\":\"输入你的文字\"}",
+    "status": "通过"
+  }
+]

@@ -1,0 +1,37 @@
+{
+  "engine": "159.0.8154.110",
+  "records": [
+    {
+      "id": "起点/商品详情",
+      "action": "由流程起点列表定位",
+      "observed": "商品详情"
+    },
+    {
+      "id": "起点/确认浮层",
+      "action": "由流程起点列表定位",
+      "observed": "确认浮层"
+    },
+    {
+      "id": "起点/完成订单",
+      "action": "由流程起点列表定位",
+      "observed": "完成订单"
+    },
+    {
+      "id": "起点/首页",
+      "action": "由流程起点列表定位",
+      "observed": "首页"
+    },
+    {
+      "id": "ChipInstance",
+      "action": "停用 → 点击 → Green → 悬停",
+      "observed": "停用时状态不可选，恢复后目标 Green",
+      "shot": "variant.png"
+    },
+    {
+      "id": "同名图层",
+      "action": "跨页定位返回、填写未确认动作后切选，在另一个同名图层重开",
+      "observed": "目标为 Receipt，新草稿显示访客，保存副本核实无串写"
+    }
+  ],
+  "errors": []
+}

@@ -37,12 +37,14 @@ function TextEntry({
   commit,
   validate,
   numeric = false,
+  step,
 }: {
   label: string;
   value: string | undefined;
   commit: (raw: string) => void;
   validate: (raw: string) => string | undefined;
   numeric?: boolean;
+  step?: number;
 }) {
   const [draft, setDraft] = useState<string | null>(null);
   const [error, setError] = useState<string>();
@@ -89,7 +91,8 @@ function TextEntry({
           const next =
             n +
             (ev.key === "ArrowUp" ? 1 : -1) *
-              (ev.shiftKey ? 10 : ev.altKey ? 0.1 : 1);
+              (step ?? 1) *
+              (ev.shiftKey ? 10 : ev.altKey && step === undefined ? 0.1 : 1);
           setDraft(String(Number(next.toPrecision(14))));
           setError(undefined);
         }
@@ -433,6 +436,14 @@ export function ControlInspector({ editor: e, nodes, disabled }: Props) {
                       <TextEntry
                         label={label}
                         numeric
+                        step={
+                          key === "value" && kind !== "progress"
+                            ? shared(
+                                controls,
+                                (c) => c.step ?? numericDefaults.step,
+                              )
+                            : undefined
+                        }
                         value={shared(controls, (c) =>
                           String(
                             key === "value"

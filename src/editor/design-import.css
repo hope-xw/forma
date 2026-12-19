@@ -136,7 +136,7 @@
     border-radius: 8px;
     background: rgba(20, 174, 92, 0.1);
     border: 1px solid rgba(20, 174, 92, 0.3);
-    color: var(--figma-green);
+    color: var(--forma-success);
   }
 
   .design-import-clean h4 {

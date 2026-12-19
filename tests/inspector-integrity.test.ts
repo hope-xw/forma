@@ -551,6 +551,14 @@ test("corner smoothing previews without history, cancels, commits once and yield
   await act(() => ui.fire("pointercancel", slider));
   assert.equal(ui.e.previewRef.current, null);
   assert.equal(ui.e.historyRef.current.past.length, 0);
+  await act(() => ui.fire("pointerdown", slider, { button: 0 }));
+  await act(() => slide("72"));
+  await act(() => ui.fire("keydown", slider, { key: "Escape" }));
+  await act(() => slide("87"));
+  await act(() => ui.fire("pointerup", slider));
+  assert.equal(ui.e.previewRef.current, null);
+  assert.equal(ui.e.historyRef.current.past.length, 0);
+  assert.equal(slider.getAttribute("aria-valuetext"), "多值");
   await act(() => slide("35"));
   await act(() => slide("40"));
   await act(() => ui.fire("pointerup", slider));

@@ -108,6 +108,7 @@ export function act(
   previous: Session,
   actions: Action[],
   input: Value = true,
+  legacyButtonValue?: Value,
 ): Session {
   let next = {
     ...previous,
@@ -154,12 +155,21 @@ export function act(
       case "set":
       case "input":
       case "toggle": {
+        // Older files allowed a numeric or text button value to be bound to
+        // a matching variable. Keep the original type without rewriting files.
+        const legacy =
+          legacyButtonValue !== undefined &&
+          typeof legacyButtonValue !== "boolean" &&
+          typeof legacyButtonValue ===
+            typeof program.variables[action.variable];
         const value =
           action.kind === "set"
             ? action.value
             : action.kind === "toggle"
               ? !next.variables[action.variable]
-              : input;
+              : legacy
+                ? legacyButtonValue
+                : input;
         next.changes = { ...next.changes, [action.variable]: value };
         next.variables = { ...next.variables, [action.variable]: value };
         const boundControls = inputControlTargets(program, action.variable);
@@ -215,6 +225,7 @@ export function runTrigger(
   event: Trigger,
   online: boolean,
   deadline?: number,
+  legacyButtonValue?: Value,
 ): { session: Session; actions: Action[] } | undefined {
   const matching = rulesFor(program, id).filter(
     (rule) =>
@@ -232,7 +243,7 @@ export function runTrigger(
   for (const rule of matching) {
     const branch = actionsFor(rule, next, online);
     actions.push(...branch);
-    next = act(program, next, branch, input);
+    next = act(program, next, branch, input, legacyButtonValue);
   }
   return { session: next, actions };
 }

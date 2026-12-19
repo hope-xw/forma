@@ -927,9 +927,6 @@
     background: #ece8ff;
     color: #6652d8;
   }
-  .layer-row.hidden-layer {
-    opacity: 0.5;
-  }
   .layer-main {
     padding: 4px 2px;
     min-width: 0;
@@ -1832,7 +1829,7 @@
   }
   button.ruler-guide:hover::after,
   button.ruler-guide:focus-visible::after {
-    background: #0d99ff;
+    background: var(--forma-primary);
   }
   button.ruler-guide::after {
     content: "";

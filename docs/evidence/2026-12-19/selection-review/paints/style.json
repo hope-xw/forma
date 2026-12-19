@@ -1,0 +1,57 @@
+{
+  "version": "159.0.8154.110",
+  "errors": [],
+  "checks": [
+    {
+      "action": "rectangle 颜色样式",
+      "result": {
+        "created": "Color/New style",
+        "checks": "拒绝空格、超长和重复，创建、解绑、避免默认重名、Esc 保留焦点、重绑、撤销"
+      }
+    },
+    {
+      "action": "effects 描边样式",
+      "result": {
+        "created": "Stroke/New style",
+        "checks": "拒绝空格、超长和重复，创建、解绑、避免默认重名、Esc 保留焦点、重绑、撤销"
+      }
+    },
+    {
+      "action": "effects 效果样式",
+      "result": {
+        "created": "Effect/New style",
+        "checks": "拒绝空格、超长和重复，创建、解绑、避免默认重名、Esc 保留焦点、重绑、撤销"
+      }
+    },
+    {
+      "action": "text 文字样式",
+      "result": {
+        "created": "Text/New style",
+        "checks": "拒绝空格、超长和重复，创建、解绑、避免默认重名、Esc 保留焦点、重绑、撤销"
+      }
+    },
+    {
+      "action": "grid 网格样式",
+      "result": {
+        "created": "Grid/New style",
+        "checks": "拒绝空格、超长和重复，创建、解绑、避免默认重名、Esc 保留焦点、重绑、撤销"
+      }
+    },
+    {
+      "action": "批量替换与撤销",
+      "result": "同一颜色在渐变、投影分别保留 60%、20% 透明度；拒绝带透明度输入"
+    },
+    {
+      "action": "效果列表",
+      "result": "添加、隐藏显示、下移上移、删除再撤销"
+    },
+    {
+      "action": "文件颜色和切换图层",
+      "result": {
+        "afterSwitch": "FF8844",
+        "other": "E5E7EB",
+        "focus": "选择图层 rectangle"
+      }
+    }
+  ]
+}

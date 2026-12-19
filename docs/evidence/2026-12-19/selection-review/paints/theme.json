@@ -1,0 +1,351 @@
+{
+  "version": "159.0.8154.110",
+  "url": "http://127.0.0.1:5360/?editor=1",
+  "viewport": {
+    "width": 1360,
+    "height": 790
+  },
+  "samples": [
+    {
+      "theme": "dark",
+      "label": "隐藏图层的标题",
+      "property": "color",
+      "min": 4.5,
+      "raw": "#a6a9b8",
+      "foreground": "#a6a9b8",
+      "background": "#292a30",
+      "contrast": 6.12
+    },
+    {
+      "theme": "dark",
+      "label": "隐藏图层的图标",
+      "property": "color",
+      "min": 3,
+      "raw": "#a6a9b8",
+      "foreground": "#a6a9b8",
+      "background": "#292a30",
+      "contrast": 6.12
+    },
+    {
+      "theme": "dark",
+      "label": "显示图层",
+      "property": "color",
+      "min": 3,
+      "raw": "#a6a9b8",
+      "foreground": "#a6a9b8",
+      "background": "#292a30",
+      "contrast": 6.12
+    },
+    {
+      "theme": "dark",
+      "label": "AA 未通过",
+      "property": "color",
+      "min": 4.5,
+      "raw": "#ffa9a5",
+      "foreground": "#ffa9a5",
+      "background": "#4f3939",
+      "contrast": 5.81
+    },
+    {
+      "theme": "dark",
+      "label": "AAA 未通过",
+      "property": "color",
+      "min": 4.5,
+      "raw": "#c4c6d0",
+      "foreground": "#c4c6d0",
+      "background": "#3f4146",
+      "contrast": 6.02
+    },
+    {
+      "theme": "dark",
+      "label": "AA 通过",
+      "property": "color",
+      "min": 4.5,
+      "raw": "#77dda9",
+      "foreground": "#77dda9",
+      "background": "#2f4a42",
+      "contrast": 5.86
+    },
+    {
+      "theme": "dark",
+      "label": "AAA 通过",
+      "property": "color",
+      "min": 4.5,
+      "raw": "#77dda9",
+      "foreground": "#77dda9",
+      "background": "#2f4a42",
+      "contrast": 5.86
+    },
+    {
+      "theme": "dark",
+      "label": "预览页码",
+      "property": "color",
+      "min": 4.5,
+      "raw": "#cccccc",
+      "foreground": "#cccccc",
+      "background": "#1e1e1e",
+      "contrast": 10.38
+    },
+    {
+      "theme": "dark",
+      "label": "流程记录状态",
+      "property": "color",
+      "min": 4.5,
+      "raw": "#b8ceff",
+      "foreground": "#b8ceff",
+      "background": "#232324",
+      "contrast": 9.95
+    },
+    {
+      "theme": "dark",
+      "label": "锚点",
+      "property": "stroke",
+      "min": 3,
+      "raw": "#798bf5",
+      "foreground": "#798bf5",
+      "background": "#ffffff",
+      "contrast": 3.08
+    },
+    {
+      "theme": "dark",
+      "label": "入手柄",
+      "property": "stroke",
+      "min": 3,
+      "raw": "#798bf5",
+      "foreground": "#798bf5",
+      "background": "#ffffff",
+      "contrast": 3.08
+    },
+    {
+      "theme": "dark",
+      "label": "出手柄",
+      "property": "stroke",
+      "min": 3,
+      "raw": "#798bf5",
+      "foreground": "#798bf5",
+      "background": "#ffffff",
+      "contrast": 3.08
+    },
+    {
+      "theme": "dark",
+      "label": "控制线",
+      "property": "stroke",
+      "min": 3,
+      "raw": "#798bf5",
+      "foreground": "#798bf5",
+      "background": "#ffffff",
+      "contrast": 3.08
+    },
+    {
+      "theme": "dark",
+      "label": "评论计数 未解决0",
+      "property": "color",
+      "min": 4.5,
+      "raw": "#f4f5f9",
+      "foreground": "#f4f5f9",
+      "background": "#292a30",
+      "contrast": 13.13
+    },
+    {
+      "theme": "dark",
+      "label": "评论计数 已解决0",
+      "property": "color",
+      "min": 4.5,
+      "raw": "#c4c6d0",
+      "foreground": "#c4c6d0",
+      "background": "#363840",
+      "contrast": 6.87
+    },
+    {
+      "theme": "dark",
+      "label": "评论计数 全部0",
+      "property": "color",
+      "min": 4.5,
+      "raw": "#c4c6d0",
+      "foreground": "#c4c6d0",
+      "background": "#363840",
+      "contrast": 6.87
+    },
+    {
+      "theme": "dark",
+      "label": "画布助手引用标签",
+      "property": "color",
+      "min": 4.5,
+      "raw": "#b8ceff",
+      "foreground": "#b8ceff",
+      "background": "#33374e",
+      "contrast": 7.39
+    },
+    {
+      "theme": "light",
+      "label": "隐藏图层的标题",
+      "property": "color",
+      "min": 4.5,
+      "raw": "#6b7080",
+      "foreground": "#6b7080",
+      "background": "#ffffff",
+      "contrast": 4.94
+    },
+    {
+      "theme": "light",
+      "label": "隐藏图层的图标",
+      "property": "color",
+      "min": 3,
+      "raw": "#6b7080",
+      "foreground": "#6b7080",
+      "background": "#ffffff",
+      "contrast": 4.94
+    },
+    {
+      "theme": "light",
+      "label": "显示图层",
+      "property": "color",
+      "min": 3,
+      "raw": "#6b7080",
+      "foreground": "#6b7080",
+      "background": "#ffffff",
+      "contrast": 4.94
+    },
+    {
+      "theme": "light",
+      "label": "AA 未通过",
+      "property": "color",
+      "min": 4.5,
+      "raw": "#b42332",
+      "foreground": "#b42332",
+      "background": "#f4ddd7",
+      "contrast": 5.01
+    },
+    {
+      "theme": "light",
+      "label": "AAA 未通过",
+      "property": "color",
+      "min": 4.5,
+      "raw": "#555968",
+      "foreground": "#555968",
+      "background": "#e4e4e4",
+      "contrast": 5.5
+    },
+    {
+      "theme": "light",
+      "label": "AA 通过",
+      "property": "color",
+      "min": 4.5,
+      "raw": "#08693e",
+      "foreground": "#08693e",
+      "background": "#d1eadc",
+      "contrast": 5.31
+    },
+    {
+      "theme": "light",
+      "label": "AAA 通过",
+      "property": "color",
+      "min": 4.5,
+      "raw": "#08693e",
+      "foreground": "#08693e",
+      "background": "#d1eadc",
+      "contrast": 5.31
+    },
+    {
+      "theme": "light",
+      "label": "预览页码",
+      "property": "color",
+      "min": 4.5,
+      "raw": "#cccccc",
+      "foreground": "#cccccc",
+      "background": "#1e1e1e",
+      "contrast": 10.38
+    },
+    {
+      "theme": "light",
+      "label": "流程记录状态",
+      "property": "color",
+      "min": 4.5,
+      "raw": "#b8ceff",
+      "foreground": "#b8ceff",
+      "background": "#232324",
+      "contrast": 9.95
+    },
+    {
+      "theme": "light",
+      "label": "锚点",
+      "property": "stroke",
+      "min": 3,
+      "raw": "#2a3ffa",
+      "foreground": "#2a3ffa",
+      "background": "#ffffff",
+      "contrast": 6.58
+    },
+    {
+      "theme": "light",
+      "label": "入手柄",
+      "property": "stroke",
+      "min": 3,
+      "raw": "#2a3ffa",
+      "foreground": "#2a3ffa",
+      "background": "#ffffff",
+      "contrast": 6.58
+    },
+    {
+      "theme": "light",
+      "label": "出手柄",
+      "property": "stroke",
+      "min": 3,
+      "raw": "#2a3ffa",
+      "foreground": "#2a3ffa",
+      "background": "#ffffff",
+      "contrast": 6.58
+    },
+    {
+      "theme": "light",
+      "label": "控制线",
+      "property": "stroke",
+      "min": 3,
+      "raw": "#2a3ffa",
+      "foreground": "#2a3ffa",
+      "background": "#ffffff",
+      "contrast": 6.58
+    },
+    {
+      "theme": "light",
+      "label": "评论计数 未解决0",
+      "property": "color",
+      "min": 4.5,
+      "raw": "#20222c",
+      "foreground": "#20222c",
+      "background": "#ffffff",
+      "contrast": 15.83
+    },
+    {
+      "theme": "light",
+      "label": "评论计数 已解决0",
+      "property": "color",
+      "min": 4.5,
+      "raw": "#555968",
+      "foreground": "#555968",
+      "background": "#f2f3f7",
+      "contrast": 6.28
+    },
+    {
+      "theme": "light",
+      "label": "评论计数 全部0",
+      "property": "color",
+      "min": 4.5,
+      "raw": "#555968",
+      "foreground": "#555968",
+      "background": "#f2f3f7",
+      "contrast": 6.28
+    },
+    {
+      "theme": "light",
+      "label": "画布助手引用标签",
+      "property": "color",
+      "min": 4.5,
+      "raw": "#2a3ffa",
+      "foreground": "#2a3ffa",
+      "background": "#e5e8fc",
+      "contrast": 5.43
+    }
+  ],
+  "errors": []
+}

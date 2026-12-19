@@ -666,6 +666,25 @@ export function createNode(
   };
 }
 
+/** Shared by the parent picker and validation. The page root accepts every layer type. */
+export function parentTypeError(
+  node: DesignNode,
+  parent: DesignNode | undefined,
+) {
+  if (node.type === "section" && parent?.type !== "section")
+    return "分区只能位于画布顶层或其他分区内";
+  if (
+    parent?.booleanOperation &&
+    !(
+      node.type === "rectangle" ||
+      node.type === "ellipse" ||
+      node.booleanOperation ||
+      node.vector?.paths.every((p) => p.fill)
+    )
+  )
+    return "布尔组只接受填充形状";
+}
+
 export function validateLayerGeometry(
   node: DesignNode,
   nodes: ReadonlyMap<string, DesignNode>,
@@ -693,15 +712,8 @@ export function validateLayerGeometry(
   }
   if (node.booleanOperation && node.type !== "group")
     throw new Error("布尔运算需要组图层");
-  if (
-    node.parentId &&
-    nodes.get(node.parentId)?.booleanOperation &&
-    !(
-      node.type === "rectangle" ||
-      node.type === "ellipse" ||
-      node.booleanOperation ||
-      node.vector?.paths.every((p) => p.fill)
-    )
-  )
-    throw new Error("布尔组只接受填充形状");
+  if (node.parentId !== null) {
+    const reason = parentTypeError(node, nodes.get(node.parentId));
+    if (reason) throw new Error(reason);
+  }
 }

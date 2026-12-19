@@ -62,6 +62,15 @@
   .prototype-panel .prototype-check:has(:disabled) {
     cursor: default;
   }
+  .prototype-panel .prototype-number {
+    min-width: 0;
+    display: grid;
+    gap: 4px;
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .prototype-panel .prototype-number > input[aria-invalid="true"] {
+    border-color: var(--figma-danger);
+  }
   .prototype-panel .prototype-duration {
     width: 78px;
   }
@@ -203,7 +212,7 @@
     padding: 0 10px;
   }
   .prototype-panel .prototype-composer-buttons .prototype-save {
-    background-color: var(--figma-blue);
+    background-color: var(--forma-primary);
     color: white;
     font-weight: 600;
   }

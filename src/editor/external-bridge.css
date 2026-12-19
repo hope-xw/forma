@@ -118,7 +118,7 @@
     height: 14px;
     margin: 0;
     padding: 0;
-    accent-color: var(--figma-blue);
+    accent-color: var(--forma-primary);
   }
 
   .bridge-config-tabs {
@@ -306,7 +306,7 @@
   }
 
   .bridge-task-actions button.bridge-deliver {
-    background: var(--figma-blue);
+    background: var(--forma-primary);
     color: white;
   }
 

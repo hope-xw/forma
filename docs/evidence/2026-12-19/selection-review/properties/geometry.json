@@ -1,0 +1,6747 @@
+[
+  {
+    "selection": "empty",
+    "targets": [],
+    "group": "geometry",
+    "control": "页面",
+    "action": "不选图层，检查图层专有输入",
+    "observed": "{\"X\":0,\"宽度\":0,\"高度\":0,\"字体\":0,\"可访问名称\":0}",
+    "status": "通过"
+  },
+  {
+    "selection": "frame",
+    "targets": [
+      "frame"
+    ],
+    "group": "geometry",
+    "control": "X",
+    "action": "输入 18/0，Enter 后 Esc",
+    "observed": "{\"old\":\"80\",\"invalid\":true,\"restored\":\"80\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "frame",
+    "targets": [
+      "frame"
+    ],
+    "group": "geometry",
+    "control": "Y",
+    "action": "输入 18/0，Enter 后 Esc",
+    "observed": "{\"old\":\"80\",\"invalid\":true,\"restored\":\"80\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "frame",
+    "targets": [
+      "frame"
+    ],
+    "group": "geometry",
+    "control": "宽度",
+    "action": "输入 18/0，Enter 后 Esc",
+    "observed": "{\"old\":\"393\",\"invalid\":true,\"restored\":\"393\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "frame",
+    "targets": [
+      "frame"
+    ],
+    "group": "geometry",
+    "control": "高度",
+    "action": "输入 18/0，Enter 后 Esc",
+    "observed": "{\"old\":\"852\",\"invalid\":true,\"restored\":\"852\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "frame",
+    "targets": [
+      "frame"
+    ],
+    "group": "geometry",
+    "control": "旋转角度",
+    "action": "输入 18/0，Enter 后 Esc",
+    "observed": "{\"old\":\"0\",\"invalid\":true,\"restored\":\"0\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "frame",
+    "targets": [
+      "frame"
+    ],
+    "group": "geometry",
+    "control": "最小宽度",
+    "action": "输入零并取消",
+    "observed": "{\"old\":\"\",\"reason\":\"请输入 1–10000 的数字\",\"restored\":\"\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "frame",
+    "targets": [
+      "frame"
+    ],
+    "group": "geometry",
+    "control": "最大宽度",
+    "action": "输入零并取消",
+    "observed": "{\"old\":\"\",\"reason\":\"请输入 1–10000 的数字\",\"restored\":\"\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "frame",
+    "targets": [
+      "frame"
+    ],
+    "group": "geometry",
+    "control": "最小高度",
+    "action": "输入零并取消",
+    "observed": "{\"old\":\"\",\"reason\":\"请输入 1–10000 的数字\",\"restored\":\"\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "frame",
+    "targets": [
+      "frame"
+    ],
+    "group": "geometry",
+    "control": "最大高度",
+    "action": "输入零并取消",
+    "observed": "{\"old\":\"\",\"reason\":\"请输入 1–10000 的数字\",\"restored\":\"\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "frame",
+    "targets": [
+      "frame"
+    ],
+    "group": "geometry",
+    "control": "尺寸范围",
+    "action": "最小宽度 19，最大宽度 18 冲突后 Esc，撤销一次",
+    "observed": "{\"min\":\"19\",\"reason\":\"最大宽度不能小于最小宽度 19 px\",\"undone\":\"\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "frame",
+    "targets": [
+      "frame"
+    ],
+    "group": "geometry",
+    "control": "宽度",
+    "action": "输入 177 后直接切至 rectangle，保存并解析设计文件",
+    "observed": "{\"before\":\"393\",\"layers\":[177],\"next\":\"160\",\"writtenOther\":160,\"expectedOther\":160}",
+    "status": "通过"
+  },
+  {
+    "selection": "frame",
+    "targets": [
+      "frame"
+    ],
+    "group": "geometry",
+    "control": "宽度",
+    "action": "切层后撤销一次并重新选择",
+    "observed": "{\"before\":\"393\",\"reverted\":\"393\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "rectangle",
+    "targets": [
+      "rectangle"
+    ],
+    "group": "geometry",
+    "control": "X",
+    "action": "输入 18/0，Enter 后 Esc",
+    "observed": "{\"old\":\"12\",\"invalid\":true,\"restored\":\"12\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "rectangle",
+    "targets": [
+      "rectangle"
+    ],
+    "group": "geometry",
+    "control": "Y",
+    "action": "输入 18/0，Enter 后 Esc",
+    "observed": "{\"old\":\"45\",\"invalid\":true,\"restored\":\"45\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "rectangle",
+    "targets": [
+      "rectangle"
+    ],
+    "group": "geometry",
+    "control": "宽度",
+    "action": "输入 18/0，Enter 后 Esc",
+    "observed": "{\"old\":\"160\",\"invalid\":true,\"restored\":\"160\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "rectangle",
+    "targets": [
+      "rectangle"
+    ],
+    "group": "geometry",
+    "control": "高度",
+    "action": "输入 18/0，Enter 后 Esc",
+    "observed": "{\"old\":\"80\",\"invalid\":true,\"restored\":\"80\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "rectangle",
+    "targets": [
+      "rectangle"
+    ],
+    "group": "geometry",
+    "control": "旋转角度",
+    "action": "输入 18/0，Enter 后 Esc",
+    "observed": "{\"old\":\"0\",\"invalid\":true,\"restored\":\"0\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "rectangle",
+    "targets": [
+      "rectangle"
+    ],
+    "group": "geometry",
+    "control": "最小宽度",
+    "action": "输入零并取消",
+    "observed": "{\"old\":\"\",\"reason\":\"请输入 1–10000 的数字\",\"restored\":\"\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "rectangle",
+    "targets": [
+      "rectangle"
+    ],
+    "group": "geometry",
+    "control": "最大宽度",
+    "action": "输入零并取消",
+    "observed": "{\"old\":\"\",\"reason\":\"请输入 1–10000 的数字\",\"restored\":\"\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "rectangle",
+    "targets": [
+      "rectangle"
+    ],
+    "group": "geometry",
+    "control": "最小高度",
+    "action": "输入零并取消",
+    "observed": "{\"old\":\"\",\"reason\":\"请输入 1–10000 的数字\",\"restored\":\"\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "rectangle",
+    "targets": [
+      "rectangle"
+    ],
+    "group": "geometry",
+    "control": "最大高度",
+    "action": "输入零并取消",
+    "observed": "{\"old\":\"\",\"reason\":\"请输入 1–10000 的数字\",\"restored\":\"\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "rectangle",
+    "targets": [
+      "rectangle"
+    ],
+    "group": "geometry",
+    "control": "尺寸范围",
+    "action": "最小宽度 19，最大宽度 18 冲突后 Esc，撤销一次",
+    "observed": "{\"min\":\"19\",\"reason\":\"最大宽度不能小于最小宽度 19 px\",\"undone\":\"\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "rectangle",
+    "targets": [
+      "rectangle"
+    ],
+    "group": "geometry",
+    "control": "宽度",
+    "action": "输入 177 后直接切至 image，保存并解析设计文件",
+    "observed": "{\"before\":\"160\",\"layers\":[177],\"next\":\"160\",\"writtenOther\":160,\"expectedOther\":160}",
+    "status": "通过"
+  },
+  {
+    "selection": "rectangle",
+    "targets": [
+      "rectangle"
+    ],
+    "group": "geometry",
+    "control": "宽度",
+    "action": "切层后撤销一次并重新选择",
+    "observed": "{\"before\":\"160\",\"reverted\":\"160\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "button",
+    "targets": [
+      "button"
+    ],
+    "group": "geometry",
+    "control": "X",
+    "action": "输入 18/0，Enter 后 Esc",
+    "observed": "{\"old\":\"12\",\"invalid\":true,\"restored\":\"12\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "button",
+    "targets": [
+      "button"
+    ],
+    "group": "geometry",
+    "control": "Y",
+    "action": "输入 18/0，Enter 后 Esc",
+    "observed": "{\"old\":\"90\",\"invalid\":true,\"restored\":\"90\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "button",
+    "targets": [
+      "button"
+    ],
+    "group": "geometry",
+    "control": "宽度",
+    "action": "输入 18/0，Enter 后 Esc",
+    "observed": "{\"old\":\"160\",\"invalid\":true,\"restored\":\"160\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "button",
+    "targets": [
+      "button"
+    ],
+    "group": "geometry",
+    "control": "高度",
+    "action": "输入 18/0，Enter 后 Esc",
+    "observed": "{\"old\":\"44\",\"invalid\":true,\"restored\":\"44\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "button",
+    "targets": [
+      "button"
+    ],
+    "group": "geometry",
+    "control": "旋转角度",
+    "action": "输入 18/0，Enter 后 Esc",
+    "observed": "{\"old\":\"0\",\"invalid\":true,\"restored\":\"0\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "button",
+    "targets": [
+      "button"
+    ],
+    "group": "geometry",
+    "control": "最小宽度",
+    "action": "输入零并取消",
+    "observed": "{\"old\":\"\",\"reason\":\"请输入 1–10000 的数字\",\"restored\":\"\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "button",
+    "targets": [
+      "button"
+    ],
+    "group": "geometry",
+    "control": "最大宽度",
+    "action": "输入零并取消",
+    "observed": "{\"old\":\"\",\"reason\":\"请输入 1–10000 的数字\",\"restored\":\"\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "button",
+    "targets": [
+      "button"
+    ],
+    "group": "geometry",
+    "control": "最小高度",
+    "action": "输入零并取消",
+    "observed": "{\"old\":\"\",\"reason\":\"请输入 1–10000 的数字\",\"restored\":\"\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "button",
+    "targets": [
+      "button"
+    ],
+    "group": "geometry",
+    "control": "最大高度",
+    "action": "输入零并取消",
+    "observed": "{\"old\":\"\",\"reason\":\"请输入 1–10000 的数字\",\"restored\":\"\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "button",
+    "targets": [
+      "button"
+    ],
+    "group": "geometry",
+    "control": "尺寸范围",
+    "action": "最小宽度 19，最大宽度 18 冲突后 Esc，撤销一次",
+    "observed": "{\"min\":\"19\",\"reason\":\"最大宽度不能小于最小宽度 19 px\",\"undone\":\"\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "button",
+    "targets": [
+      "button"
+    ],
+    "group": "geometry",
+    "control": "宽度",
+    "action": "输入 177 后直接切至 rectangle，保存并解析设计文件",
+    "observed": "{\"before\":\"160\",\"layers\":[177],\"next\":\"160\",\"writtenOther\":160,\"expectedOther\":160}",
+    "status": "通过"
+  },
+  {
+    "selection": "button",
+    "targets": [
+      "button"
+    ],
+    "group": "geometry",
+    "control": "宽度",
+    "action": "切层后撤销一次并重新选择",
+    "observed": "{\"before\":\"160\",\"reverted\":\"160\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "text",
+    "targets": [
+      "text"
+    ],
+    "group": "geometry",
+    "control": "X",
+    "action": "输入 18/0，Enter 后 Esc",
+    "observed": "{\"old\":\"12\",\"invalid\":true,\"restored\":\"12\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "text",
+    "targets": [
+      "text"
+    ],
+    "group": "geometry",
+    "control": "Y",
+    "action": "输入 18/0，Enter 后 Esc",
+    "observed": "{\"old\":\"135\",\"invalid\":true,\"restored\":\"135\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "text",
+    "targets": [
+      "text"
+    ],
+    "group": "geometry",
+    "control": "宽度",
+    "action": "输入 18/0，Enter 后 Esc",
+    "observed": "{\"old\":\"160\",\"invalid\":true,\"restored\":\"160\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "text",
+    "targets": [
+      "text"
+    ],
+    "group": "geometry",
+    "control": "高度",
+    "action": "输入 18/0，Enter 后 Esc",
+    "observed": "{\"old\":\"36\",\"invalid\":true,\"restored\":\"36\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "text",
+    "targets": [
+      "text"
+    ],
+    "group": "geometry",
+    "control": "旋转角度",
+    "action": "输入 18/0，Enter 后 Esc",
+    "observed": "{\"old\":\"0\",\"invalid\":true,\"restored\":\"0\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "text",
+    "targets": [
+      "text"
+    ],
+    "group": "geometry",
+    "control": "最小宽度",
+    "action": "输入零并取消",
+    "observed": "{\"old\":\"\",\"reason\":\"请输入 1–10000 的数字\",\"restored\":\"\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "text",
+    "targets": [
+      "text"
+    ],
+    "group": "geometry",
+    "control": "最大宽度",
+    "action": "输入零并取消",
+    "observed": "{\"old\":\"\",\"reason\":\"请输入 1–10000 的数字\",\"restored\":\"\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "text",
+    "targets": [
+      "text"
+    ],
+    "group": "geometry",
+    "control": "最小高度",
+    "action": "输入零并取消",
+    "observed": "{\"old\":\"\",\"reason\":\"请输入 1–10000 的数字\",\"restored\":\"\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "text",
+    "targets": [
+      "text"
+    ],
+    "group": "geometry",
+    "control": "最大高度",
+    "action": "输入零并取消",
+    "observed": "{\"old\":\"\",\"reason\":\"请输入 1–10000 的数字\",\"restored\":\"\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "text",
+    "targets": [
+      "text"
+    ],
+    "group": "geometry",
+    "control": "尺寸范围",
+    "action": "最小宽度 19，最大宽度 18 冲突后 Esc，撤销一次",
+    "observed": "{\"min\":\"19\",\"reason\":\"最大宽度不能小于最小宽度 19 px\",\"undone\":\"\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "text",
+    "targets": [
+      "text"
+    ],
+    "group": "geometry",
+    "control": "宽度",
+    "action": "输入 177 后直接切至 rectangle，保存并解析设计文件",
+    "observed": "{\"before\":\"160\",\"layers\":[177],\"next\":\"160\",\"writtenOther\":160,\"expectedOther\":160}",
+    "status": "通过"
+  },
+  {
+    "selection": "text",
+    "targets": [
+      "text"
+    ],
+    "group": "geometry",
+    "control": "宽度",
+    "action": "切层后撤销一次并重新选择",
+    "observed": "{\"before\":\"160\",\"reverted\":\"160\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "ellipse",
+    "targets": [
+      "ellipse"
+    ],
+    "group": "geometry",
+    "control": "X",
+    "action": "输入 18/0，Enter 后 Esc",
+    "observed": "{\"old\":\"12\",\"invalid\":true,\"restored\":\"12\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "ellipse",
+    "targets": [
+      "ellipse"
+    ],
+    "group": "geometry",
+    "control": "Y",
+    "action": "输入 18/0，Enter 后 Esc",
+    "observed": "{\"old\":\"180\",\"invalid\":true,\"restored\":\"180\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "ellipse",
+    "targets": [
+      "ellipse"
+    ],
+    "group": "geometry",
+    "control": "宽度",
+    "action": "输入 18/0，Enter 后 Esc",
+    "observed": "{\"old\":\"160\",\"invalid\":true,\"restored\":\"160\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "ellipse",
+    "targets": [
+      "ellipse"
+    ],
+    "group": "geometry",
+    "control": "高度",
+    "action": "输入 18/0，Enter 后 Esc",
+    "observed": "{\"old\":\"80\",\"invalid\":true,\"restored\":\"80\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "ellipse",
+    "targets": [
+      "ellipse"
+    ],
+    "group": "geometry",
+    "control": "旋转角度",
+    "action": "输入 18/0，Enter 后 Esc",
+    "observed": "{\"old\":\"0\",\"invalid\":true,\"restored\":\"0\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "ellipse",
+    "targets": [
+      "ellipse"
+    ],
+    "group": "geometry",
+    "control": "最小宽度",
+    "action": "输入零并取消",
+    "observed": "{\"old\":\"\",\"reason\":\"请输入 1–10000 的数字\",\"restored\":\"\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "ellipse",
+    "targets": [
+      "ellipse"
+    ],
+    "group": "geometry",
+    "control": "最大宽度",
+    "action": "输入零并取消",
+    "observed": "{\"old\":\"\",\"reason\":\"请输入 1–10000 的数字\",\"restored\":\"\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "ellipse",
+    "targets": [
+      "ellipse"
+    ],
+    "group": "geometry",
+    "control": "最小高度",
+    "action": "输入零并取消",
+    "observed": "{\"old\":\"\",\"reason\":\"请输入 1–10000 的数字\",\"restored\":\"\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "ellipse",
+    "targets": [
+      "ellipse"
+    ],
+    "group": "geometry",
+    "control": "最大高度",
+    "action": "输入零并取消",
+    "observed": "{\"old\":\"\",\"reason\":\"请输入 1–10000 的数字\",\"restored\":\"\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "ellipse",
+    "targets": [
+      "ellipse"
+    ],
+    "group": "geometry",
+    "control": "尺寸范围",
+    "action": "最小宽度 19，最大宽度 18 冲突后 Esc，撤销一次",
+    "observed": "{\"min\":\"19\",\"reason\":\"最大宽度不能小于最小宽度 19 px\",\"undone\":\"\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "ellipse",
+    "targets": [
+      "ellipse"
+    ],
+    "group": "geometry",
+    "control": "宽度",
+    "action": "输入 177 后直接切至 rectangle，保存并解析设计文件",
+    "observed": "{\"before\":\"160\",\"layers\":[177],\"next\":\"160\",\"writtenOther\":160,\"expectedOther\":160}",
+    "status": "通过"
+  },
+  {
+    "selection": "ellipse",
+    "targets": [
+      "ellipse"
+    ],
+    "group": "geometry",
+    "control": "宽度",
+    "action": "切层后撤销一次并重新选择",
+    "observed": "{\"before\":\"160\",\"reverted\":\"160\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "vector",
+    "targets": [
+      "vector"
+    ],
+    "group": "geometry",
+    "control": "X",
+    "action": "输入 18/0，Enter 后 Esc",
+    "observed": "{\"old\":\"12\",\"invalid\":true,\"restored\":\"12\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "vector",
+    "targets": [
+      "vector"
+    ],
+    "group": "geometry",
+    "control": "Y",
+    "action": "输入 18/0，Enter 后 Esc",
+    "observed": "{\"old\":\"225\",\"invalid\":true,\"restored\":\"225\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "vector",
+    "targets": [
+      "vector"
+    ],
+    "group": "geometry",
+    "control": "宽度",
+    "action": "输入 18/0，Enter 后 Esc",
+    "observed": "{\"old\":\"160\",\"invalid\":true,\"restored\":\"160\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "vector",
+    "targets": [
+      "vector"
+    ],
+    "group": "geometry",
+    "control": "高度",
+    "action": "输入 18/0，Enter 后 Esc",
+    "observed": "{\"old\":\"80\",\"invalid\":true,\"restored\":\"80\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "vector",
+    "targets": [
+      "vector"
+    ],
+    "group": "geometry",
+    "control": "旋转角度",
+    "action": "输入 18/0，Enter 后 Esc",
+    "observed": "{\"old\":\"0\",\"invalid\":true,\"restored\":\"0\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "vector",
+    "targets": [
+      "vector"
+    ],
+    "group": "geometry",
+    "control": "最小宽度",
+    "action": "输入零并取消",
+    "observed": "{\"old\":\"\",\"reason\":\"请输入 1–10000 的数字\",\"restored\":\"\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "vector",
+    "targets": [
+      "vector"
+    ],
+    "group": "geometry",
+    "control": "最大宽度",
+    "action": "输入零并取消",
+    "observed": "{\"old\":\"\",\"reason\":\"请输入 1–10000 的数字\",\"restored\":\"\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "vector",
+    "targets": [
+      "vector"
+    ],
+    "group": "geometry",
+    "control": "最小高度",
+    "action": "输入零并取消",
+    "observed": "{\"old\":\"\",\"reason\":\"请输入 1–10000 的数字\",\"restored\":\"\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "vector",
+    "targets": [
+      "vector"
+    ],
+    "group": "geometry",
+    "control": "最大高度",
+    "action": "输入零并取消",
+    "observed": "{\"old\":\"\",\"reason\":\"请输入 1–10000 的数字\",\"restored\":\"\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "vector",
+    "targets": [
+      "vector"
+    ],
+    "group": "geometry",
+    "control": "尺寸范围",
+    "action": "最小宽度 19，最大宽度 18 冲突后 Esc，撤销一次",
+    "observed": "{\"min\":\"19\",\"reason\":\"最大宽度不能小于最小宽度 19 px\",\"undone\":\"\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "vector",
+    "targets": [
+      "vector"
+    ],
+    "group": "geometry",
+    "control": "宽度",
+    "action": "输入 177 后直接切至 rectangle，保存并解析设计文件",
+    "observed": "{\"before\":\"160\",\"layers\":[177],\"next\":\"160\",\"writtenOther\":160,\"expectedOther\":160}",
+    "status": "通过"
+  },
+  {
+    "selection": "vector",
+    "targets": [
+      "vector"
+    ],
+    "group": "geometry",
+    "control": "宽度",
+    "action": "切层后撤销一次并重新选择",
+    "observed": "{\"before\":\"160\",\"reverted\":\"160\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "line",
+    "targets": [
+      "line"
+    ],
+    "group": "geometry",
+    "control": "X",
+    "action": "输入 18/0，Enter 后 Esc",
+    "observed": "{\"old\":\"12\",\"invalid\":true,\"restored\":\"12\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "line",
+    "targets": [
+      "line"
+    ],
+    "group": "geometry",
+    "control": "Y",
+    "action": "输入 18/0，Enter 后 Esc",
+    "observed": "{\"old\":\"270\",\"invalid\":true,\"restored\":\"270\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "line",
+    "targets": [
+      "line"
+    ],
+    "group": "geometry",
+    "control": "宽度",
+    "action": "输入 18/0，Enter 后 Esc",
+    "observed": "{\"old\":\"160\",\"invalid\":true,\"restored\":\"160\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "line",
+    "targets": [
+      "line"
+    ],
+    "group": "geometry",
+    "control": "高度",
+    "action": "输入 18/0，Enter 后 Esc",
+    "observed": "{\"old\":\"80\",\"invalid\":true,\"restored\":\"80\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "line",
+    "targets": [
+      "line"
+    ],
+    "group": "geometry",
+    "control": "旋转角度",
+    "action": "输入 18/0，Enter 后 Esc",
+    "observed": "{\"old\":\"0\",\"invalid\":true,\"restored\":\"0\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "line",
+    "targets": [
+      "line"
+    ],
+    "group": "geometry",
+    "control": "最小宽度",
+    "action": "输入零并取消",
+    "observed": "{\"old\":\"\",\"reason\":\"请输入 1–10000 的数字\",\"restored\":\"\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "line",
+    "targets": [
+      "line"
+    ],
+    "group": "geometry",
+    "control": "最大宽度",
+    "action": "输入零并取消",
+    "observed": "{\"old\":\"\",\"reason\":\"请输入 1–10000 的数字\",\"restored\":\"\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "line",
+    "targets": [
+      "line"
+    ],
+    "group": "geometry",
+    "control": "最小高度",
+    "action": "输入零并取消",
+    "observed": "{\"old\":\"\",\"reason\":\"请输入 1–10000 的数字\",\"restored\":\"\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "line",
+    "targets": [
+      "line"
+    ],
+    "group": "geometry",
+    "control": "最大高度",
+    "action": "输入零并取消",
+    "observed": "{\"old\":\"\",\"reason\":\"请输入 1–10000 的数字\",\"restored\":\"\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "line",
+    "targets": [
+      "line"
+    ],
+    "group": "geometry",
+    "control": "尺寸范围",
+    "action": "最小宽度 19，最大宽度 18 冲突后 Esc，撤销一次",
+    "observed": "{\"min\":\"19\",\"reason\":\"最大宽度不能小于最小宽度 19 px\",\"undone\":\"\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "line",
+    "targets": [
+      "line"
+    ],
+    "group": "geometry",
+    "control": "宽度",
+    "action": "输入 177 后直接切至 rectangle，保存并解析设计文件",
+    "observed": "{\"before\":\"160\",\"layers\":[177],\"next\":\"160\",\"writtenOther\":160,\"expectedOther\":160}",
+    "status": "通过"
+  },
+  {
+    "selection": "line",
+    "targets": [
+      "line"
+    ],
+    "group": "geometry",
+    "control": "宽度",
+    "action": "切层后撤销一次并重新选择",
+    "observed": "{\"before\":\"160\",\"reverted\":\"160\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "star",
+    "targets": [
+      "star"
+    ],
+    "group": "geometry",
+    "control": "X",
+    "action": "输入 18/0，Enter 后 Esc",
+    "observed": "{\"old\":\"12\",\"invalid\":true,\"restored\":\"12\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "star",
+    "targets": [
+      "star"
+    ],
+    "group": "geometry",
+    "control": "Y",
+    "action": "输入 18/0，Enter 后 Esc",
+    "observed": "{\"old\":\"315\",\"invalid\":true,\"restored\":\"315\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "star",
+    "targets": [
+      "star"
+    ],
+    "group": "geometry",
+    "control": "宽度",
+    "action": "输入 18/0，Enter 后 Esc",
+    "observed": "{\"old\":\"160\",\"invalid\":true,\"restored\":\"160\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "star",
+    "targets": [
+      "star"
+    ],
+    "group": "geometry",
+    "control": "高度",
+    "action": "输入 18/0，Enter 后 Esc",
+    "observed": "{\"old\":\"80\",\"invalid\":true,\"restored\":\"80\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "star",
+    "targets": [
+      "star"
+    ],
+    "group": "geometry",
+    "control": "旋转角度",
+    "action": "输入 18/0，Enter 后 Esc",
+    "observed": "{\"old\":\"0\",\"invalid\":true,\"restored\":\"0\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "star",
+    "targets": [
+      "star"
+    ],
+    "group": "geometry",
+    "control": "最小宽度",
+    "action": "输入零并取消",
+    "observed": "{\"old\":\"\",\"reason\":\"请输入 1–10000 的数字\",\"restored\":\"\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "star",
+    "targets": [
+      "star"
+    ],
+    "group": "geometry",
+    "control": "最大宽度",
+    "action": "输入零并取消",
+    "observed": "{\"old\":\"\",\"reason\":\"请输入 1–10000 的数字\",\"restored\":\"\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "star",
+    "targets": [
+      "star"
+    ],
+    "group": "geometry",
+    "control": "最小高度",
+    "action": "输入零并取消",
+    "observed": "{\"old\":\"\",\"reason\":\"请输入 1–10000 的数字\",\"restored\":\"\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "star",
+    "targets": [
+      "star"
+    ],
+    "group": "geometry",
+    "control": "最大高度",
+    "action": "输入零并取消",
+    "observed": "{\"old\":\"\",\"reason\":\"请输入 1–10000 的数字\",\"restored\":\"\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "star",
+    "targets": [
+      "star"
+    ],
+    "group": "geometry",
+    "control": "尺寸范围",
+    "action": "最小宽度 19，最大宽度 18 冲突后 Esc，撤销一次",
+    "observed": "{\"min\":\"19\",\"reason\":\"最大宽度不能小于最小宽度 19 px\",\"undone\":\"\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "star",
+    "targets": [
+      "star"
+    ],
+    "group": "geometry",
+    "control": "宽度",
+    "action": "输入 177 后直接切至 rectangle，保存并解析设计文件",
+    "observed": "{\"before\":\"160\",\"layers\":[177],\"next\":\"160\",\"writtenOther\":160,\"expectedOther\":160}",
+    "status": "通过"
+  },
+  {
+    "selection": "star",
+    "targets": [
+      "star"
+    ],
+    "group": "geometry",
+    "control": "宽度",
+    "action": "切层后撤销一次并重新选择",
+    "observed": "{\"before\":\"160\",\"reverted\":\"160\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "polygon",
+    "targets": [
+      "polygon"
+    ],
+    "group": "geometry",
+    "control": "X",
+    "action": "输入 18/0，Enter 后 Esc",
+    "observed": "{\"old\":\"12\",\"invalid\":true,\"restored\":\"12\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "polygon",
+    "targets": [
+      "polygon"
+    ],
+    "group": "geometry",
+    "control": "Y",
+    "action": "输入 18/0，Enter 后 Esc",
+    "observed": "{\"old\":\"360\",\"invalid\":true,\"restored\":\"360\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "polygon",
+    "targets": [
+      "polygon"
+    ],
+    "group": "geometry",
+    "control": "宽度",
+    "action": "输入 18/0，Enter 后 Esc",
+    "observed": "{\"old\":\"160\",\"invalid\":true,\"restored\":\"160\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "polygon",
+    "targets": [
+      "polygon"
+    ],
+    "group": "geometry",
+    "control": "高度",
+    "action": "输入 18/0，Enter 后 Esc",
+    "observed": "{\"old\":\"80\",\"invalid\":true,\"restored\":\"80\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "polygon",
+    "targets": [
+      "polygon"
+    ],
+    "group": "geometry",
+    "control": "旋转角度",
+    "action": "输入 18/0，Enter 后 Esc",
+    "observed": "{\"old\":\"0\",\"invalid\":true,\"restored\":\"0\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "polygon",
+    "targets": [
+      "polygon"
+    ],
+    "group": "geometry",
+    "control": "最小宽度",
+    "action": "输入零并取消",
+    "observed": "{\"old\":\"\",\"reason\":\"请输入 1–10000 的数字\",\"restored\":\"\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "polygon",
+    "targets": [
+      "polygon"
+    ],
+    "group": "geometry",
+    "control": "最大宽度",
+    "action": "输入零并取消",
+    "observed": "{\"old\":\"\",\"reason\":\"请输入 1–10000 的数字\",\"restored\":\"\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "polygon",
+    "targets": [
+      "polygon"
+    ],
+    "group": "geometry",
+    "control": "最小高度",
+    "action": "输入零并取消",
+    "observed": "{\"old\":\"\",\"reason\":\"请输入 1–10000 的数字\",\"restored\":\"\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "polygon",
+    "targets": [
+      "polygon"
+    ],
+    "group": "geometry",
+    "control": "最大高度",
+    "action": "输入零并取消",
+    "observed": "{\"old\":\"\",\"reason\":\"请输入 1–10000 的数字\",\"restored\":\"\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "polygon",
+    "targets": [
+      "polygon"
+    ],
+    "group": "geometry",
+    "control": "尺寸范围",
+    "action": "最小宽度 19，最大宽度 18 冲突后 Esc，撤销一次",
+    "observed": "{\"min\":\"19\",\"reason\":\"最大宽度不能小于最小宽度 19 px\",\"undone\":\"\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "polygon",
+    "targets": [
+      "polygon"
+    ],
+    "group": "geometry",
+    "control": "宽度",
+    "action": "输入 177 后直接切至 rectangle，保存并解析设计文件",
+    "observed": "{\"before\":\"160\",\"layers\":[177],\"next\":\"160\",\"writtenOther\":160,\"expectedOther\":160}",
+    "status": "通过"
+  },
+  {
+    "selection": "polygon",
+    "targets": [
+      "polygon"
+    ],
+    "group": "geometry",
+    "control": "宽度",
+    "action": "切层后撤销一次并重新选择",
+    "observed": "{\"before\":\"160\",\"reverted\":\"160\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "group",
+    "targets": [
+      "group"
+    ],
+    "group": "geometry",
+    "control": "X",
+    "action": "输入 18/0，Enter 后 Esc",
+    "observed": "{\"old\":\"12\",\"invalid\":true,\"restored\":\"12\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "group",
+    "targets": [
+      "group"
+    ],
+    "group": "geometry",
+    "control": "Y",
+    "action": "输入 18/0，Enter 后 Esc",
+    "observed": "{\"old\":\"405\",\"invalid\":true,\"restored\":\"405\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "group",
+    "targets": [
+      "group"
+    ],
+    "group": "geometry",
+    "control": "宽度",
+    "action": "输入 18/0，Enter 后 Esc",
+    "observed": "{\"old\":\"160\",\"invalid\":true,\"restored\":\"160\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "group",
+    "targets": [
+      "group"
+    ],
+    "group": "geometry",
+    "control": "高度",
+    "action": "输入 18/0，Enter 后 Esc",
+    "observed": "{\"old\":\"80\",\"invalid\":true,\"restored\":\"80\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "group",
+    "targets": [
+      "group"
+    ],
+    "group": "geometry",
+    "control": "旋转角度",
+    "action": "输入 18/0，Enter 后 Esc",
+    "observed": "{\"old\":\"0\",\"invalid\":true,\"restored\":\"0\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "group",
+    "targets": [
+      "group"
+    ],
+    "group": "geometry",
+    "control": "最小宽度",
+    "action": "输入零并取消",
+    "observed": "{\"old\":\"\",\"reason\":\"请输入 1–10000 的数字\",\"restored\":\"\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "group",
+    "targets": [
+      "group"
+    ],
+    "group": "geometry",
+    "control": "最大宽度",
+    "action": "输入零并取消",
+    "observed": "{\"old\":\"\",\"reason\":\"请输入 1–10000 的数字\",\"restored\":\"\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "group",
+    "targets": [
+      "group"
+    ],
+    "group": "geometry",
+    "control": "最小高度",
+    "action": "输入零并取消",
+    "observed": "{\"old\":\"\",\"reason\":\"请输入 1–10000 的数字\",\"restored\":\"\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "group",
+    "targets": [
+      "group"
+    ],
+    "group": "geometry",
+    "control": "最大高度",
+    "action": "输入零并取消",
+    "observed": "{\"old\":\"\",\"reason\":\"请输入 1–10000 的数字\",\"restored\":\"\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "group",
+    "targets": [
+      "group"
+    ],
+    "group": "geometry",
+    "control": "尺寸范围",
+    "action": "最小宽度 19，最大宽度 18 冲突后 Esc，撤销一次",
+    "observed": "{\"min\":\"19\",\"reason\":\"最大宽度不能小于最小宽度 19 px\",\"undone\":\"\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "group",
+    "targets": [
+      "group"
+    ],
+    "group": "geometry",
+    "control": "宽度",
+    "action": "输入 177 后直接切至 rectangle，保存并解析设计文件",
+    "observed": "{\"before\":\"160\",\"layers\":[177],\"next\":\"160\",\"writtenOther\":160,\"expectedOther\":160}",
+    "status": "通过"
+  },
+  {
+    "selection": "group",
+    "targets": [
+      "group"
+    ],
+    "group": "geometry",
+    "control": "宽度",
+    "action": "切层后撤销一次并重新选择",
+    "observed": "{\"before\":\"160\",\"reverted\":\"160\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "child",
+    "targets": [
+      "child"
+    ],
+    "group": "geometry",
+    "control": "X",
+    "action": "输入 18/0，Enter 后 Esc",
+    "observed": "{\"old\":\"0\",\"invalid\":true,\"restored\":\"0\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "child",
+    "targets": [
+      "child"
+    ],
+    "group": "geometry",
+    "control": "Y",
+    "action": "输入 18/0，Enter 后 Esc",
+    "observed": "{\"old\":\"0\",\"invalid\":true,\"restored\":\"0\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "child",
+    "targets": [
+      "child"
+    ],
+    "group": "geometry",
+    "control": "宽度",
+    "action": "输入 18/0，Enter 后 Esc",
+    "observed": "{\"old\":\"160\",\"invalid\":true,\"restored\":\"160\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "child",
+    "targets": [
+      "child"
+    ],
+    "group": "geometry",
+    "control": "高度",
+    "action": "输入 18/0，Enter 后 Esc",
+    "observed": "{\"old\":\"80\",\"invalid\":true,\"restored\":\"80\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "child",
+    "targets": [
+      "child"
+    ],
+    "group": "geometry",
+    "control": "旋转角度",
+    "action": "输入 18/0，Enter 后 Esc",
+    "observed": "{\"old\":\"0\",\"invalid\":true,\"restored\":\"0\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "child",
+    "targets": [
+      "child"
+    ],
+    "group": "geometry",
+    "control": "最小宽度",
+    "action": "输入零并取消",
+    "observed": "{\"old\":\"\",\"reason\":\"请输入 1–10000 的数字\",\"restored\":\"\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "child",
+    "targets": [
+      "child"
+    ],
+    "group": "geometry",
+    "control": "最大宽度",
+    "action": "输入零并取消",
+    "observed": "{\"old\":\"\",\"reason\":\"请输入 1–10000 的数字\",\"restored\":\"\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "child",
+    "targets": [
+      "child"
+    ],
+    "group": "geometry",
+    "control": "最小高度",
+    "action": "输入零并取消",
+    "observed": "{\"old\":\"\",\"reason\":\"请输入 1–10000 的数字\",\"restored\":\"\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "child",
+    "targets": [
+      "child"
+    ],
+    "group": "geometry",
+    "control": "最大高度",
+    "action": "输入零并取消",
+    "observed": "{\"old\":\"\",\"reason\":\"请输入 1–10000 的数字\",\"restored\":\"\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "child",
+    "targets": [
+      "child"
+    ],
+    "group": "geometry",
+    "control": "尺寸范围",
+    "action": "最小宽度 19，最大宽度 18 冲突后 Esc，撤销一次",
+    "observed": "{\"min\":\"19\",\"reason\":\"最大宽度不能小于最小宽度 19 px\",\"undone\":\"\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "child",
+    "targets": [
+      "child"
+    ],
+    "group": "geometry",
+    "control": "宽度",
+    "action": "输入 177 后直接切至 rectangle，保存并解析设计文件",
+    "observed": "{\"before\":\"160\",\"layers\":[177],\"next\":\"160\",\"writtenOther\":160,\"expectedOther\":160}",
+    "status": "通过"
+  },
+  {
+    "selection": "child",
+    "targets": [
+      "child"
+    ],
+    "group": "geometry",
+    "control": "宽度",
+    "action": "切层后撤销一次并重新选择",
+    "observed": "{\"before\":\"160\",\"reverted\":\"160\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "section",
+    "targets": [
+      "section"
+    ],
+    "group": "geometry",
+    "control": "X",
+    "action": "输入 18/0，Enter 后 Esc",
+    "observed": "{\"old\":\"540\",\"invalid\":true,\"restored\":\"540\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "section",
+    "targets": [
+      "section"
+    ],
+    "group": "geometry",
+    "control": "Y",
+    "action": "输入 18/0，Enter 后 Esc",
+    "observed": "{\"old\":\"80\",\"invalid\":true,\"restored\":\"80\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "section",
+    "targets": [
+      "section"
+    ],
+    "group": "geometry",
+    "control": "宽度",
+    "action": "输入 18/0，Enter 后 Esc",
+    "observed": "{\"old\":\"640\",\"invalid\":true,\"restored\":\"640\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "section",
+    "targets": [
+      "section"
+    ],
+    "group": "geometry",
+    "control": "高度",
+    "action": "输入 18/0，Enter 后 Esc",
+    "observed": "{\"old\":\"480\",\"invalid\":true,\"restored\":\"480\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "section",
+    "targets": [
+      "section"
+    ],
+    "group": "geometry",
+    "control": "旋转角度",
+    "action": "输入 18/0，Enter 后 Esc",
+    "observed": "{\"old\":\"0\",\"invalid\":true,\"restored\":\"0\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "section",
+    "targets": [
+      "section"
+    ],
+    "group": "geometry",
+    "control": "最小宽度",
+    "action": "输入零并取消",
+    "observed": "{\"old\":\"\",\"reason\":\"请输入 1–10000 的数字\",\"restored\":\"\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "section",
+    "targets": [
+      "section"
+    ],
+    "group": "geometry",
+    "control": "最大宽度",
+    "action": "输入零并取消",
+    "observed": "{\"old\":\"\",\"reason\":\"请输入 1–10000 的数字\",\"restored\":\"\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "section",
+    "targets": [
+      "section"
+    ],
+    "group": "geometry",
+    "control": "最小高度",
+    "action": "输入零并取消",
+    "observed": "{\"old\":\"\",\"reason\":\"请输入 1–10000 的数字\",\"restored\":\"\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "section",
+    "targets": [
+      "section"
+    ],
+    "group": "geometry",
+    "control": "最大高度",
+    "action": "输入零并取消",
+    "observed": "{\"old\":\"\",\"reason\":\"请输入 1–10000 的数字\",\"restored\":\"\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "section",
+    "targets": [
+      "section"
+    ],
+    "group": "geometry",
+    "control": "尺寸范围",
+    "action": "最小宽度 19，最大宽度 18 冲突后 Esc，撤销一次",
+    "observed": "{\"min\":\"19\",\"reason\":\"最大宽度不能小于最小宽度 19 px\",\"undone\":\"\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "section",
+    "targets": [
+      "section"
+    ],
+    "group": "geometry",
+    "control": "宽度",
+    "action": "输入 177 后直接切至 rectangle，保存并解析设计文件",
+    "observed": "{\"before\":\"640\",\"layers\":[177],\"next\":\"160\",\"writtenOther\":160,\"expectedOther\":160}",
+    "status": "通过"
+  },
+  {
+    "selection": "section",
+    "targets": [
+      "section"
+    ],
+    "group": "geometry",
+    "control": "宽度",
+    "action": "切层后撤销一次并重新选择",
+    "observed": "{\"before\":\"640\",\"reverted\":\"640\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "slice",
+    "targets": [
+      "slice"
+    ],
+    "group": "geometry",
+    "control": "X",
+    "action": "输入 18/0，Enter 后 Esc",
+    "observed": "{\"old\":\"570\",\"invalid\":true,\"restored\":\"570\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "slice",
+    "targets": [
+      "slice"
+    ],
+    "group": "geometry",
+    "control": "Y",
+    "action": "输入 18/0，Enter 后 Esc",
+    "observed": "{\"old\":\"100\",\"invalid\":true,\"restored\":\"100\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "slice",
+    "targets": [
+      "slice"
+    ],
+    "group": "geometry",
+    "control": "宽度",
+    "action": "输入 18/0，Enter 后 Esc",
+    "observed": "{\"old\":\"200\",\"invalid\":true,\"restored\":\"200\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "slice",
+    "targets": [
+      "slice"
+    ],
+    "group": "geometry",
+    "control": "高度",
+    "action": "输入 18/0，Enter 后 Esc",
+    "observed": "{\"old\":\"160\",\"invalid\":true,\"restored\":\"160\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "slice",
+    "targets": [
+      "slice"
+    ],
+    "group": "geometry",
+    "control": "宽度",
+    "action": "输入 177 后直接切至 rectangle，保存并解析设计文件",
+    "observed": "{\"before\":\"200\",\"layers\":[177],\"next\":\"160\",\"writtenOther\":160,\"expectedOther\":160}",
+    "status": "通过"
+  },
+  {
+    "selection": "slice",
+    "targets": [
+      "slice"
+    ],
+    "group": "geometry",
+    "control": "宽度",
+    "action": "切层后撤销一次并重新选择",
+    "observed": "{\"before\":\"200\",\"reverted\":\"200\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "row",
+    "targets": [
+      "row"
+    ],
+    "group": "geometry",
+    "control": "X",
+    "action": "输入 18/0，Enter 后 Esc",
+    "observed": "{\"old\":\"1200\",\"invalid\":true,\"restored\":\"1200\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "row",
+    "targets": [
+      "row"
+    ],
+    "group": "geometry",
+    "control": "Y",
+    "action": "输入 18/0，Enter 后 Esc",
+    "observed": "{\"old\":\"1560\",\"invalid\":true,\"restored\":\"1560\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "row",
+    "targets": [
+      "row"
+    ],
+    "group": "geometry",
+    "control": "宽度",
+    "action": "输入 18/0，Enter 后 Esc",
+    "observed": "{\"old\":\"390\",\"invalid\":true,\"restored\":\"390\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "row",
+    "targets": [
+      "row"
+    ],
+    "group": "geometry",
+    "control": "高度",
+    "action": "输入 18/0，Enter 后 Esc",
+    "observed": "{\"old\":\"100\",\"invalid\":true,\"restored\":\"100\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "row",
+    "targets": [
+      "row"
+    ],
+    "group": "geometry",
+    "control": "旋转角度",
+    "action": "输入 18/0，Enter 后 Esc",
+    "observed": "{\"old\":\"0\",\"invalid\":true,\"restored\":\"0\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "row",
+    "targets": [
+      "row"
+    ],
+    "group": "geometry",
+    "control": "最小宽度",
+    "action": "输入零并取消",
+    "observed": "{\"old\":\"\",\"reason\":\"请输入 1–10000 的数字\",\"restored\":\"\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "row",
+    "targets": [
+      "row"
+    ],
+    "group": "geometry",
+    "control": "最大宽度",
+    "action": "输入零并取消",
+    "observed": "{\"old\":\"\",\"reason\":\"请输入 1–10000 的数字\",\"restored\":\"\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "row",
+    "targets": [
+      "row"
+    ],
+    "group": "geometry",
+    "control": "最小高度",
+    "action": "输入零并取消",
+    "observed": "{\"old\":\"\",\"reason\":\"请输入 1–10000 的数字\",\"restored\":\"\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "row",
+    "targets": [
+      "row"
+    ],
+    "group": "geometry",
+    "control": "最大高度",
+    "action": "输入零并取消",
+    "observed": "{\"old\":\"\",\"reason\":\"请输入 1–10000 的数字\",\"restored\":\"\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "row",
+    "targets": [
+      "row"
+    ],
+    "group": "geometry",
+    "control": "尺寸范围",
+    "action": "最小宽度 19，最大宽度 18 冲突后 Esc，撤销一次",
+    "observed": "{\"min\":\"19\",\"reason\":\"最大宽度不能小于最小宽度 19 px\",\"undone\":\"\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "row",
+    "targets": [
+      "row"
+    ],
+    "group": "geometry",
+    "control": "宽度",
+    "action": "输入 177 后直接切至 rectangle，保存并解析设计文件",
+    "observed": "{\"before\":\"390\",\"layers\":[177],\"next\":\"160\",\"writtenOther\":160,\"expectedOther\":160}",
+    "status": "通过"
+  },
+  {
+    "selection": "row",
+    "targets": [
+      "row"
+    ],
+    "group": "geometry",
+    "control": "宽度",
+    "action": "切层后撤销一次并重新选择",
+    "observed": "{\"before\":\"390\",\"reverted\":\"390\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "column",
+    "targets": [
+      "column"
+    ],
+    "group": "geometry",
+    "control": "X",
+    "action": "输入 18/0，Enter 后 Esc",
+    "observed": "{\"old\":\"1200\",\"invalid\":true,\"restored\":\"1200\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "column",
+    "targets": [
+      "column"
+    ],
+    "group": "geometry",
+    "control": "Y",
+    "action": "输入 18/0，Enter 后 Esc",
+    "observed": "{\"old\":\"1680\",\"invalid\":true,\"restored\":\"1680\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "column",
+    "targets": [
+      "column"
+    ],
+    "group": "geometry",
+    "control": "宽度",
+    "action": "输入 18/0，Enter 后 Esc",
+    "observed": "{\"old\":\"390\",\"invalid\":true,\"restored\":\"390\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "column",
+    "targets": [
+      "column"
+    ],
+    "group": "geometry",
+    "control": "高度",
+    "action": "输入 18/0，Enter 后 Esc",
+    "observed": "{\"old\":\"100\",\"invalid\":true,\"restored\":\"100\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "column",
+    "targets": [
+      "column"
+    ],
+    "group": "geometry",
+    "control": "旋转角度",
+    "action": "输入 18/0，Enter 后 Esc",
+    "observed": "{\"old\":\"0\",\"invalid\":true,\"restored\":\"0\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "column",
+    "targets": [
+      "column"
+    ],
+    "group": "geometry",
+    "control": "最小宽度",
+    "action": "输入零并取消",
+    "observed": "{\"old\":\"\",\"reason\":\"请输入 1–10000 的数字\",\"restored\":\"\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "column",
+    "targets": [
+      "column"
+    ],
+    "group": "geometry",
+    "control": "最大宽度",
+    "action": "输入零并取消",
+    "observed": "{\"old\":\"\",\"reason\":\"请输入 1–10000 的数字\",\"restored\":\"\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "column",
+    "targets": [
+      "column"
+    ],
+    "group": "geometry",
+    "control": "最小高度",
+    "action": "输入零并取消",
+    "observed": "{\"old\":\"\",\"reason\":\"请输入 1–10000 的数字\",\"restored\":\"\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "column",
+    "targets": [
+      "column"
+    ],
+    "group": "geometry",
+    "control": "最大高度",
+    "action": "输入零并取消",
+    "observed": "{\"old\":\"\",\"reason\":\"请输入 1–10000 的数字\",\"restored\":\"\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "column",
+    "targets": [
+      "column"
+    ],
+    "group": "geometry",
+    "control": "尺寸范围",
+    "action": "最小宽度 19，最大宽度 18 冲突后 Esc，撤销一次",
+    "observed": "{\"min\":\"19\",\"reason\":\"最大宽度不能小于最小宽度 19 px\",\"undone\":\"\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "column",
+    "targets": [
+      "column"
+    ],
+    "group": "geometry",
+    "control": "宽度",
+    "action": "输入 177 后直接切至 rectangle，保存并解析设计文件",
+    "observed": "{\"before\":\"390\",\"layers\":[177],\"next\":\"160\",\"writtenOther\":160,\"expectedOther\":160}",
+    "status": "通过"
+  },
+  {
+    "selection": "column",
+    "targets": [
+      "column"
+    ],
+    "group": "geometry",
+    "control": "宽度",
+    "action": "切层后撤销一次并重新选择",
+    "observed": "{\"before\":\"390\",\"reverted\":\"390\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "grid",
+    "targets": [
+      "grid"
+    ],
+    "group": "geometry",
+    "control": "X",
+    "action": "输入 18/0，Enter 后 Esc",
+    "observed": "{\"old\":\"1200\",\"invalid\":true,\"restored\":\"1200\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "grid",
+    "targets": [
+      "grid"
+    ],
+    "group": "geometry",
+    "control": "Y",
+    "action": "输入 18/0，Enter 后 Esc",
+    "observed": "{\"old\":\"1800\",\"invalid\":true,\"restored\":\"1800\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "grid",
+    "targets": [
+      "grid"
+    ],
+    "group": "geometry",
+    "control": "宽度",
+    "action": "输入 18/0，Enter 后 Esc",
+    "observed": "{\"old\":\"390\",\"invalid\":true,\"restored\":\"390\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "grid",
+    "targets": [
+      "grid"
+    ],
+    "group": "geometry",
+    "control": "高度",
+    "action": "输入 18/0，Enter 后 Esc",
+    "observed": "{\"old\":\"100\",\"invalid\":true,\"restored\":\"100\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "grid",
+    "targets": [
+      "grid"
+    ],
+    "group": "geometry",
+    "control": "旋转角度",
+    "action": "输入 18/0，Enter 后 Esc",
+    "observed": "{\"old\":\"0\",\"invalid\":true,\"restored\":\"0\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "grid",
+    "targets": [
+      "grid"
+    ],
+    "group": "geometry",
+    "control": "最小宽度",
+    "action": "输入零并取消",
+    "observed": "{\"old\":\"\",\"reason\":\"请输入 1–10000 的数字\",\"restored\":\"\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "grid",
+    "targets": [
+      "grid"
+    ],
+    "group": "geometry",
+    "control": "最大宽度",
+    "action": "输入零并取消",
+    "observed": "{\"old\":\"\",\"reason\":\"请输入 1–10000 的数字\",\"restored\":\"\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "grid",
+    "targets": [
+      "grid"
+    ],
+    "group": "geometry",
+    "control": "最小高度",
+    "action": "输入零并取消",
+    "observed": "{\"old\":\"\",\"reason\":\"请输入 1–10000 的数字\",\"restored\":\"\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "grid",
+    "targets": [
+      "grid"
+    ],
+    "group": "geometry",
+    "control": "最大高度",
+    "action": "输入零并取消",
+    "observed": "{\"old\":\"\",\"reason\":\"请输入 1–10000 的数字\",\"restored\":\"\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "grid",
+    "targets": [
+      "grid"
+    ],
+    "group": "geometry",
+    "control": "尺寸范围",
+    "action": "最小宽度 19，最大宽度 18 冲突后 Esc，撤销一次",
+    "observed": "{\"min\":\"19\",\"reason\":\"最大宽度不能小于最小宽度 19 px\",\"undone\":\"\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "grid",
+    "targets": [
+      "grid"
+    ],
+    "group": "geometry",
+    "control": "宽度",
+    "action": "输入 177 后直接切至 rectangle，保存并解析设计文件",
+    "observed": "{\"before\":\"390\",\"layers\":[177],\"next\":\"160\",\"writtenOther\":160,\"expectedOther\":160}",
+    "status": "通过"
+  },
+  {
+    "selection": "grid",
+    "targets": [
+      "grid"
+    ],
+    "group": "geometry",
+    "control": "宽度",
+    "action": "切层后撤销一次并重新选择",
+    "observed": "{\"before\":\"390\",\"reverted\":\"390\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "grid-cell",
+    "targets": [
+      "grid-cell"
+    ],
+    "group": "geometry",
+    "control": "X",
+    "action": "核对锁定、内部层或自动布局的可编辑性",
+    "observed": "{\"disabled\":true,\"expected\":true}",
+    "status": "禁用"
+  },
+  {
+    "selection": "grid-cell",
+    "targets": [
+      "grid-cell"
+    ],
+    "group": "geometry",
+    "control": "Y",
+    "action": "核对锁定、内部层或自动布局的可编辑性",
+    "observed": "{\"disabled\":true,\"expected\":true}",
+    "status": "禁用"
+  },
+  {
+    "selection": "grid-cell",
+    "targets": [
+      "grid-cell"
+    ],
+    "group": "geometry",
+    "control": "宽度",
+    "action": "输入 18/0，Enter 后 Esc",
+    "observed": "{\"old\":\"173\",\"invalid\":true,\"restored\":\"173\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "grid-cell",
+    "targets": [
+      "grid-cell"
+    ],
+    "group": "geometry",
+    "control": "高度",
+    "action": "输入 18/0，Enter 后 Esc",
+    "observed": "{\"old\":\"80\",\"invalid\":true,\"restored\":\"80\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "grid-cell",
+    "targets": [
+      "grid-cell"
+    ],
+    "group": "geometry",
+    "control": "旋转角度",
+    "action": "输入 18/0，Enter 后 Esc",
+    "observed": "{\"old\":\"0\",\"invalid\":true,\"restored\":\"0\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "grid-cell",
+    "targets": [
+      "grid-cell"
+    ],
+    "group": "geometry",
+    "control": "最小宽度",
+    "action": "输入零并取消",
+    "observed": "{\"old\":\"\",\"reason\":\"请输入 1–10000 的数字\",\"restored\":\"\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "grid-cell",
+    "targets": [
+      "grid-cell"
+    ],
+    "group": "geometry",
+    "control": "最大宽度",
+    "action": "输入零并取消",
+    "observed": "{\"old\":\"\",\"reason\":\"请输入 1–10000 的数字\",\"restored\":\"\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "grid-cell",
+    "targets": [
+      "grid-cell"
+    ],
+    "group": "geometry",
+    "control": "最小高度",
+    "action": "输入零并取消",
+    "observed": "{\"old\":\"\",\"reason\":\"请输入 1–10000 的数字\",\"restored\":\"\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "grid-cell",
+    "targets": [
+      "grid-cell"
+    ],
+    "group": "geometry",
+    "control": "最大高度",
+    "action": "输入零并取消",
+    "observed": "{\"old\":\"\",\"reason\":\"请输入 1–10000 的数字\",\"restored\":\"\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "grid-cell",
+    "targets": [
+      "grid-cell"
+    ],
+    "group": "geometry",
+    "control": "尺寸范围",
+    "action": "最小宽度 19，最大宽度 18 冲突后 Esc，撤销一次",
+    "observed": "{\"min\":\"19\",\"reason\":\"最大宽度不能小于最小宽度 19 px\",\"undone\":\"\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "grid-cell",
+    "targets": [
+      "grid-cell"
+    ],
+    "group": "geometry",
+    "control": "宽度",
+    "action": "输入 177 后直接切至 rectangle，保存并解析设计文件",
+    "observed": "{\"before\":\"173\",\"layers\":[177],\"next\":\"160\",\"writtenOther\":160,\"expectedOther\":160}",
+    "status": "通过"
+  },
+  {
+    "selection": "grid-cell",
+    "targets": [
+      "grid-cell"
+    ],
+    "group": "geometry",
+    "control": "宽度",
+    "action": "切层后撤销一次并重新选择",
+    "observed": "{\"before\":\"173\",\"reverted\":\"173\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "rich-text",
+    "targets": [
+      "rich-text"
+    ],
+    "group": "geometry",
+    "control": "X",
+    "action": "核对锁定、内部层或自动布局的可编辑性",
+    "observed": "{\"disabled\":true,\"expected\":true}",
+    "status": "禁用"
+  },
+  {
+    "selection": "rich-text",
+    "targets": [
+      "rich-text"
+    ],
+    "group": "geometry",
+    "control": "Y",
+    "action": "核对锁定、内部层或自动布局的可编辑性",
+    "observed": "{\"disabled\":true,\"expected\":true}",
+    "status": "禁用"
+  },
+  {
+    "selection": "rich-text",
+    "targets": [
+      "rich-text"
+    ],
+    "group": "geometry",
+    "control": "宽度",
+    "action": "输入 18/0，Enter 后 Esc",
+    "observed": "{\"old\":\"67.88\",\"invalid\":true,\"restored\":\"67.88\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "rich-text",
+    "targets": [
+      "rich-text"
+    ],
+    "group": "geometry",
+    "control": "高度",
+    "action": "输入 18/0，Enter 后 Esc",
+    "observed": "{\"old\":\"22.39\",\"invalid\":true,\"restored\":\"22.39\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "rich-text",
+    "targets": [
+      "rich-text"
+    ],
+    "group": "geometry",
+    "control": "旋转角度",
+    "action": "输入 18/0，Enter 后 Esc",
+    "observed": "{\"old\":\"0\",\"invalid\":true,\"restored\":\"0\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "rich-text",
+    "targets": [
+      "rich-text"
+    ],
+    "group": "geometry",
+    "control": "最小宽度",
+    "action": "输入零并取消",
+    "observed": "{\"old\":\"\",\"reason\":\"请输入 1–10000 的数字\",\"restored\":\"\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "rich-text",
+    "targets": [
+      "rich-text"
+    ],
+    "group": "geometry",
+    "control": "最大宽度",
+    "action": "输入零并取消",
+    "observed": "{\"old\":\"\",\"reason\":\"请输入 1–10000 的数字\",\"restored\":\"\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "rich-text",
+    "targets": [
+      "rich-text"
+    ],
+    "group": "geometry",
+    "control": "最小高度",
+    "action": "输入零并取消",
+    "observed": "{\"old\":\"\",\"reason\":\"请输入 1–10000 的数字\",\"restored\":\"\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "rich-text",
+    "targets": [
+      "rich-text"
+    ],
+    "group": "geometry",
+    "control": "最大高度",
+    "action": "输入零并取消",
+    "observed": "{\"old\":\"\",\"reason\":\"请输入 1–10000 的数字\",\"restored\":\"\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "rich-text",
+    "targets": [
+      "rich-text"
+    ],
+    "group": "geometry",
+    "control": "尺寸范围",
+    "action": "最小宽度 19，最大宽度 18 冲突后 Esc，撤销一次",
+    "observed": "{\"min\":\"19\",\"reason\":\"最大宽度不能小于最小宽度 19 px\",\"undone\":\"\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "rich-text",
+    "targets": [
+      "rich-text"
+    ],
+    "group": "geometry",
+    "control": "宽度",
+    "action": "输入 177 后直接切至 rectangle，保存并解析设计文件",
+    "observed": "{\"before\":\"67.88\",\"layers\":[177],\"next\":\"160\",\"writtenOther\":160,\"expectedOther\":160}",
+    "status": "通过"
+  },
+  {
+    "selection": "rich-text",
+    "targets": [
+      "rich-text"
+    ],
+    "group": "geometry",
+    "control": "宽度",
+    "action": "切层后撤销一次并重新选择",
+    "observed": "{\"before\":\"67.88\",\"reverted\":\"67.88\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "mask",
+    "targets": [
+      "mask"
+    ],
+    "group": "geometry",
+    "control": "X",
+    "action": "输入 18/0，Enter 后 Esc",
+    "observed": "{\"old\":\"12\",\"invalid\":true,\"restored\":\"12\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "mask",
+    "targets": [
+      "mask"
+    ],
+    "group": "geometry",
+    "control": "Y",
+    "action": "输入 18/0，Enter 后 Esc",
+    "observed": "{\"old\":\"810\",\"invalid\":true,\"restored\":\"810\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "mask",
+    "targets": [
+      "mask"
+    ],
+    "group": "geometry",
+    "control": "宽度",
+    "action": "输入 18/0，Enter 后 Esc",
+    "observed": "{\"old\":\"160\",\"invalid\":true,\"restored\":\"160\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "mask",
+    "targets": [
+      "mask"
+    ],
+    "group": "geometry",
+    "control": "高度",
+    "action": "输入 18/0，Enter 后 Esc",
+    "observed": "{\"old\":\"80\",\"invalid\":true,\"restored\":\"80\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "mask",
+    "targets": [
+      "mask"
+    ],
+    "group": "geometry",
+    "control": "旋转角度",
+    "action": "输入 18/0，Enter 后 Esc",
+    "observed": "{\"old\":\"0\",\"invalid\":true,\"restored\":\"0\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "mask",
+    "targets": [
+      "mask"
+    ],
+    "group": "geometry",
+    "control": "最小宽度",
+    "action": "输入零并取消",
+    "observed": "{\"old\":\"\",\"reason\":\"请输入 1–10000 的数字\",\"restored\":\"\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "mask",
+    "targets": [
+      "mask"
+    ],
+    "group": "geometry",
+    "control": "最大宽度",
+    "action": "输入零并取消",
+    "observed": "{\"old\":\"\",\"reason\":\"请输入 1–10000 的数字\",\"restored\":\"\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "mask",
+    "targets": [
+      "mask"
+    ],
+    "group": "geometry",
+    "control": "最小高度",
+    "action": "输入零并取消",
+    "observed": "{\"old\":\"\",\"reason\":\"请输入 1–10000 的数字\",\"restored\":\"\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "mask",
+    "targets": [
+      "mask"
+    ],
+    "group": "geometry",
+    "control": "最大高度",
+    "action": "输入零并取消",
+    "observed": "{\"old\":\"\",\"reason\":\"请输入 1–10000 的数字\",\"restored\":\"\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "mask",
+    "targets": [
+      "mask"
+    ],
+    "group": "geometry",
+    "control": "尺寸范围",
+    "action": "最小宽度 19，最大宽度 18 冲突后 Esc，撤销一次",
+    "observed": "{\"min\":\"19\",\"reason\":\"最大宽度不能小于最小宽度 19 px\",\"undone\":\"\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "mask",
+    "targets": [
+      "mask"
+    ],
+    "group": "geometry",
+    "control": "宽度",
+    "action": "输入 177 后直接切至 rectangle，保存并解析设计文件",
+    "observed": "{\"before\":\"160\",\"layers\":[177],\"next\":\"160\",\"writtenOther\":160,\"expectedOther\":160}",
+    "status": "通过"
+  },
+  {
+    "selection": "mask",
+    "targets": [
+      "mask"
+    ],
+    "group": "geometry",
+    "control": "宽度",
+    "action": "切层后撤销一次并重新选择",
+    "observed": "{\"before\":\"160\",\"reverted\":\"160\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "mask-source",
+    "targets": [
+      "mask-source"
+    ],
+    "group": "geometry",
+    "control": "X",
+    "action": "输入 18/0，Enter 后 Esc",
+    "observed": "{\"old\":\"12\",\"invalid\":true,\"restored\":\"12\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "mask-source",
+    "targets": [
+      "mask-source"
+    ],
+    "group": "geometry",
+    "control": "Y",
+    "action": "输入 18/0，Enter 后 Esc",
+    "observed": "{\"old\":\"0\",\"invalid\":true,\"restored\":\"0\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "mask-source",
+    "targets": [
+      "mask-source"
+    ],
+    "group": "geometry",
+    "control": "宽度",
+    "action": "输入 18/0，Enter 后 Esc",
+    "observed": "{\"old\":\"160\",\"invalid\":true,\"restored\":\"160\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "mask-source",
+    "targets": [
+      "mask-source"
+    ],
+    "group": "geometry",
+    "control": "高度",
+    "action": "输入 18/0，Enter 后 Esc",
+    "observed": "{\"old\":\"80\",\"invalid\":true,\"restored\":\"80\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "mask-source",
+    "targets": [
+      "mask-source"
+    ],
+    "group": "geometry",
+    "control": "旋转角度",
+    "action": "输入 18/0，Enter 后 Esc",
+    "observed": "{\"old\":\"0\",\"invalid\":true,\"restored\":\"0\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "mask-source",
+    "targets": [
+      "mask-source"
+    ],
+    "group": "geometry",
+    "control": "最小宽度",
+    "action": "输入零并取消",
+    "observed": "{\"old\":\"\",\"reason\":\"请输入 1–10000 的数字\",\"restored\":\"\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "mask-source",
+    "targets": [
+      "mask-source"
+    ],
+    "group": "geometry",
+    "control": "最大宽度",
+    "action": "输入零并取消",
+    "observed": "{\"old\":\"\",\"reason\":\"请输入 1–10000 的数字\",\"restored\":\"\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "mask-source",
+    "targets": [
+      "mask-source"
+    ],
+    "group": "geometry",
+    "control": "最小高度",
+    "action": "输入零并取消",
+    "observed": "{\"old\":\"\",\"reason\":\"请输入 1–10000 的数字\",\"restored\":\"\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "mask-source",
+    "targets": [
+      "mask-source"
+    ],
+    "group": "geometry",
+    "control": "最大高度",
+    "action": "输入零并取消",
+    "observed": "{\"old\":\"\",\"reason\":\"请输入 1–10000 的数字\",\"restored\":\"\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "mask-source",
+    "targets": [
+      "mask-source"
+    ],
+    "group": "geometry",
+    "control": "尺寸范围",
+    "action": "最小宽度 19，最大宽度 18 冲突后 Esc，撤销一次",
+    "observed": "{\"min\":\"19\",\"reason\":\"最大宽度不能小于最小宽度 19 px\",\"undone\":\"\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "mask-source",
+    "targets": [
+      "mask-source"
+    ],
+    "group": "geometry",
+    "control": "宽度",
+    "action": "输入 177 后直接切至 rectangle，保存并解析设计文件",
+    "observed": "{\"before\":\"160\",\"layers\":[177],\"next\":\"160\",\"writtenOther\":160,\"expectedOther\":160}",
+    "status": "通过"
+  },
+  {
+    "selection": "mask-source",
+    "targets": [
+      "mask-source"
+    ],
+    "group": "geometry",
+    "control": "宽度",
+    "action": "切层后撤销一次并重新选择",
+    "observed": "{\"before\":\"160\",\"reverted\":\"160\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "masked",
+    "targets": [
+      "masked"
+    ],
+    "group": "geometry",
+    "control": "X",
+    "action": "输入 18/0，Enter 后 Esc",
+    "observed": "{\"old\":\"12\",\"invalid\":true,\"restored\":\"12\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "masked",
+    "targets": [
+      "masked"
+    ],
+    "group": "geometry",
+    "control": "Y",
+    "action": "输入 18/0，Enter 后 Esc",
+    "observed": "{\"old\":\"0\",\"invalid\":true,\"restored\":\"0\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "masked",
+    "targets": [
+      "masked"
+    ],
+    "group": "geometry",
+    "control": "宽度",
+    "action": "输入 18/0，Enter 后 Esc",
+    "observed": "{\"old\":\"160\",\"invalid\":true,\"restored\":\"160\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "masked",
+    "targets": [
+      "masked"
+    ],
+    "group": "geometry",
+    "control": "高度",
+    "action": "输入 18/0，Enter 后 Esc",
+    "observed": "{\"old\":\"80\",\"invalid\":true,\"restored\":\"80\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "masked",
+    "targets": [
+      "masked"
+    ],
+    "group": "geometry",
+    "control": "旋转角度",
+    "action": "输入 18/0，Enter 后 Esc",
+    "observed": "{\"old\":\"0\",\"invalid\":true,\"restored\":\"0\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "masked",
+    "targets": [
+      "masked"
+    ],
+    "group": "geometry",
+    "control": "最小宽度",
+    "action": "输入零并取消",
+    "observed": "{\"old\":\"\",\"reason\":\"请输入 1–10000 的数字\",\"restored\":\"\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "masked",
+    "targets": [
+      "masked"
+    ],
+    "group": "geometry",
+    "control": "最大宽度",
+    "action": "输入零并取消",
+    "observed": "{\"old\":\"\",\"reason\":\"请输入 1–10000 的数字\",\"restored\":\"\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "masked",
+    "targets": [
+      "masked"
+    ],
+    "group": "geometry",
+    "control": "最小高度",
+    "action": "输入零并取消",
+    "observed": "{\"old\":\"\",\"reason\":\"请输入 1–10000 的数字\",\"restored\":\"\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "masked",
+    "targets": [
+      "masked"
+    ],
+    "group": "geometry",
+    "control": "最大高度",
+    "action": "输入零并取消",
+    "observed": "{\"old\":\"\",\"reason\":\"请输入 1–10000 的数字\",\"restored\":\"\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "masked",
+    "targets": [
+      "masked"
+    ],
+    "group": "geometry",
+    "control": "尺寸范围",
+    "action": "最小宽度 19，最大宽度 18 冲突后 Esc，撤销一次",
+    "observed": "{\"min\":\"19\",\"reason\":\"最大宽度不能小于最小宽度 19 px\",\"undone\":\"\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "masked",
+    "targets": [
+      "masked"
+    ],
+    "group": "geometry",
+    "control": "宽度",
+    "action": "输入 177 后直接切至 rectangle，保存并解析设计文件",
+    "observed": "{\"before\":\"160\",\"layers\":[177],\"next\":\"160\",\"writtenOther\":160,\"expectedOther\":160}",
+    "status": "通过"
+  },
+  {
+    "selection": "masked",
+    "targets": [
+      "masked"
+    ],
+    "group": "geometry",
+    "control": "宽度",
+    "action": "切层后撤销一次并重新选择",
+    "observed": "{\"before\":\"160\",\"reverted\":\"160\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "boolean",
+    "targets": [
+      "boolean"
+    ],
+    "group": "geometry",
+    "control": "X",
+    "action": "输入 18/0，Enter 后 Esc",
+    "observed": "{\"old\":\"12\",\"invalid\":true,\"restored\":\"12\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "boolean",
+    "targets": [
+      "boolean"
+    ],
+    "group": "geometry",
+    "control": "Y",
+    "action": "输入 18/0，Enter 后 Esc",
+    "observed": "{\"old\":\"945\",\"invalid\":true,\"restored\":\"945\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "boolean",
+    "targets": [
+      "boolean"
+    ],
+    "group": "geometry",
+    "control": "宽度",
+    "action": "输入 18/0，Enter 后 Esc",
+    "observed": "{\"old\":\"160\",\"invalid\":true,\"restored\":\"160\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "boolean",
+    "targets": [
+      "boolean"
+    ],
+    "group": "geometry",
+    "control": "高度",
+    "action": "输入 18/0，Enter 后 Esc",
+    "observed": "{\"old\":\"80\",\"invalid\":true,\"restored\":\"80\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "boolean",
+    "targets": [
+      "boolean"
+    ],
+    "group": "geometry",
+    "control": "旋转角度",
+    "action": "输入 18/0，Enter 后 Esc",
+    "observed": "{\"old\":\"0\",\"invalid\":true,\"restored\":\"0\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "boolean",
+    "targets": [
+      "boolean"
+    ],
+    "group": "geometry",
+    "control": "最小宽度",
+    "action": "输入零并取消",
+    "observed": "{\"old\":\"\",\"reason\":\"请输入 1–10000 的数字\",\"restored\":\"\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "boolean",
+    "targets": [
+      "boolean"
+    ],
+    "group": "geometry",
+    "control": "最大宽度",
+    "action": "输入零并取消",
+    "observed": "{\"old\":\"\",\"reason\":\"请输入 1–10000 的数字\",\"restored\":\"\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "boolean",
+    "targets": [
+      "boolean"
+    ],
+    "group": "geometry",
+    "control": "最小高度",
+    "action": "输入零并取消",
+    "observed": "{\"old\":\"\",\"reason\":\"请输入 1–10000 的数字\",\"restored\":\"\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "boolean",
+    "targets": [
+      "boolean"
+    ],
+    "group": "geometry",
+    "control": "最大高度",
+    "action": "输入零并取消",
+    "observed": "{\"old\":\"\",\"reason\":\"请输入 1–10000 的数字\",\"restored\":\"\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "boolean",
+    "targets": [
+      "boolean"
+    ],
+    "group": "geometry",
+    "control": "尺寸范围",
+    "action": "最小宽度 19，最大宽度 18 冲突后 Esc，撤销一次",
+    "observed": "{\"min\":\"19\",\"reason\":\"最大宽度不能小于最小宽度 19 px\",\"undone\":\"\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "boolean",
+    "targets": [
+      "boolean"
+    ],
+    "group": "geometry",
+    "control": "宽度",
+    "action": "输入 177 后直接切至 rectangle，保存并解析设计文件",
+    "observed": "{\"before\":\"160\",\"layers\":[177],\"next\":\"160\",\"writtenOther\":160,\"expectedOther\":160}",
+    "status": "通过"
+  },
+  {
+    "selection": "boolean",
+    "targets": [
+      "boolean"
+    ],
+    "group": "geometry",
+    "control": "宽度",
+    "action": "切层后撤销一次并重新选择",
+    "observed": "{\"before\":\"160\",\"reverted\":\"160\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "operand",
+    "targets": [
+      "operand"
+    ],
+    "group": "geometry",
+    "control": "X",
+    "action": "输入 18/0，Enter 后 Esc",
+    "observed": "{\"old\":\"12\",\"invalid\":true,\"restored\":\"12\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "operand",
+    "targets": [
+      "operand"
+    ],
+    "group": "geometry",
+    "control": "Y",
+    "action": "输入 18/0，Enter 后 Esc",
+    "observed": "{\"old\":\"0\",\"invalid\":true,\"restored\":\"0\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "operand",
+    "targets": [
+      "operand"
+    ],
+    "group": "geometry",
+    "control": "宽度",
+    "action": "输入 18/0，Enter 后 Esc",
+    "observed": "{\"old\":\"160\",\"invalid\":true,\"restored\":\"160\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "operand",
+    "targets": [
+      "operand"
+    ],
+    "group": "geometry",
+    "control": "高度",
+    "action": "输入 18/0，Enter 后 Esc",
+    "observed": "{\"old\":\"80\",\"invalid\":true,\"restored\":\"80\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "operand",
+    "targets": [
+      "operand"
+    ],
+    "group": "geometry",
+    "control": "旋转角度",
+    "action": "输入 18/0，Enter 后 Esc",
+    "observed": "{\"old\":\"0\",\"invalid\":true,\"restored\":\"0\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "operand",
+    "targets": [
+      "operand"
+    ],
+    "group": "geometry",
+    "control": "最小宽度",
+    "action": "输入零并取消",
+    "observed": "{\"old\":\"\",\"reason\":\"请输入 1–10000 的数字\",\"restored\":\"\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "operand",
+    "targets": [
+      "operand"
+    ],
+    "group": "geometry",
+    "control": "最大宽度",
+    "action": "输入零并取消",
+    "observed": "{\"old\":\"\",\"reason\":\"请输入 1–10000 的数字\",\"restored\":\"\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "operand",
+    "targets": [
+      "operand"
+    ],
+    "group": "geometry",
+    "control": "最小高度",
+    "action": "输入零并取消",
+    "observed": "{\"old\":\"\",\"reason\":\"请输入 1–10000 的数字\",\"restored\":\"\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "operand",
+    "targets": [
+      "operand"
+    ],
+    "group": "geometry",
+    "control": "最大高度",
+    "action": "输入零并取消",
+    "observed": "{\"old\":\"\",\"reason\":\"请输入 1–10000 的数字\",\"restored\":\"\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "operand",
+    "targets": [
+      "operand"
+    ],
+    "group": "geometry",
+    "control": "尺寸范围",
+    "action": "最小宽度 19，最大宽度 18 冲突后 Esc，撤销一次",
+    "observed": "{\"min\":\"19\",\"reason\":\"最大宽度不能小于最小宽度 19 px\",\"undone\":\"\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "operand",
+    "targets": [
+      "operand"
+    ],
+    "group": "geometry",
+    "control": "宽度",
+    "action": "输入 177 后直接切至 rectangle，保存并解析设计文件",
+    "observed": "{\"before\":\"160\",\"layers\":[177],\"next\":\"160\",\"writtenOther\":160,\"expectedOther\":160}",
+    "status": "通过"
+  },
+  {
+    "selection": "operand",
+    "targets": [
+      "operand"
+    ],
+    "group": "geometry",
+    "control": "宽度",
+    "action": "切层后撤销一次并重新选择",
+    "observed": "{\"before\":\"160\",\"reverted\":\"160\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "cut",
+    "targets": [
+      "cut"
+    ],
+    "group": "geometry",
+    "control": "X",
+    "action": "输入 18/0，Enter 后 Esc",
+    "observed": "{\"old\":\"80\",\"invalid\":true,\"restored\":\"80\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "cut",
+    "targets": [
+      "cut"
+    ],
+    "group": "geometry",
+    "control": "Y",
+    "action": "输入 18/0，Enter 后 Esc",
+    "observed": "{\"old\":\"0\",\"invalid\":true,\"restored\":\"0\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "cut",
+    "targets": [
+      "cut"
+    ],
+    "group": "geometry",
+    "control": "宽度",
+    "action": "输入 18/0，Enter 后 Esc",
+    "observed": "{\"old\":\"160\",\"invalid\":true,\"restored\":\"160\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "cut",
+    "targets": [
+      "cut"
+    ],
+    "group": "geometry",
+    "control": "高度",
+    "action": "输入 18/0，Enter 后 Esc",
+    "observed": "{\"old\":\"80\",\"invalid\":true,\"restored\":\"80\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "cut",
+    "targets": [
+      "cut"
+    ],
+    "group": "geometry",
+    "control": "旋转角度",
+    "action": "输入 18/0，Enter 后 Esc",
+    "observed": "{\"old\":\"0\",\"invalid\":true,\"restored\":\"0\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "cut",
+    "targets": [
+      "cut"
+    ],
+    "group": "geometry",
+    "control": "最小宽度",
+    "action": "输入零并取消",
+    "observed": "{\"old\":\"\",\"reason\":\"请输入 1–10000 的数字\",\"restored\":\"\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "cut",
+    "targets": [
+      "cut"
+    ],
+    "group": "geometry",
+    "control": "最大宽度",
+    "action": "输入零并取消",
+    "observed": "{\"old\":\"\",\"reason\":\"请输入 1–10000 的数字\",\"restored\":\"\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "cut",
+    "targets": [
+      "cut"
+    ],
+    "group": "geometry",
+    "control": "最小高度",
+    "action": "输入零并取消",
+    "observed": "{\"old\":\"\",\"reason\":\"请输入 1–10000 的数字\",\"restored\":\"\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "cut",
+    "targets": [
+      "cut"
+    ],
+    "group": "geometry",
+    "control": "最大高度",
+    "action": "输入零并取消",
+    "observed": "{\"old\":\"\",\"reason\":\"请输入 1–10000 的数字\",\"restored\":\"\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "cut",
+    "targets": [
+      "cut"
+    ],
+    "group": "geometry",
+    "control": "尺寸范围",
+    "action": "最小宽度 19，最大宽度 18 冲突后 Esc，撤销一次",
+    "observed": "{\"min\":\"19\",\"reason\":\"最大宽度不能小于最小宽度 19 px\",\"undone\":\"\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "cut",
+    "targets": [
+      "cut"
+    ],
+    "group": "geometry",
+    "control": "宽度",
+    "action": "输入 177 后直接切至 rectangle，保存并解析设计文件",
+    "observed": "{\"before\":\"160\",\"layers\":[177],\"next\":\"160\",\"writtenOther\":160,\"expectedOther\":160}",
+    "status": "通过"
+  },
+  {
+    "selection": "cut",
+    "targets": [
+      "cut"
+    ],
+    "group": "geometry",
+    "control": "宽度",
+    "action": "切层后撤销一次并重新选择",
+    "observed": "{\"before\":\"160\",\"reverted\":\"160\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "locked",
+    "targets": [
+      "locked"
+    ],
+    "group": "geometry",
+    "control": "X",
+    "action": "核对锁定、内部层或自动布局的可编辑性",
+    "observed": "{\"disabled\":true,\"expected\":true}",
+    "status": "禁用"
+  },
+  {
+    "selection": "locked",
+    "targets": [
+      "locked"
+    ],
+    "group": "geometry",
+    "control": "Y",
+    "action": "核对锁定、内部层或自动布局的可编辑性",
+    "observed": "{\"disabled\":true,\"expected\":true}",
+    "status": "禁用"
+  },
+  {
+    "selection": "locked",
+    "targets": [
+      "locked"
+    ],
+    "group": "geometry",
+    "control": "宽度",
+    "action": "核对锁定、内部层或自动布局的可编辑性",
+    "observed": "{\"disabled\":true,\"expected\":true}",
+    "status": "禁用"
+  },
+  {
+    "selection": "locked",
+    "targets": [
+      "locked"
+    ],
+    "group": "geometry",
+    "control": "高度",
+    "action": "核对锁定、内部层或自动布局的可编辑性",
+    "observed": "{\"disabled\":true,\"expected\":true}",
+    "status": "禁用"
+  },
+  {
+    "selection": "locked",
+    "targets": [
+      "locked"
+    ],
+    "group": "geometry",
+    "control": "旋转角度",
+    "action": "核对锁定、内部层或自动布局的可编辑性",
+    "observed": "{\"disabled\":true,\"expected\":true}",
+    "status": "禁用"
+  },
+  {
+    "selection": "locked",
+    "targets": [
+      "locked"
+    ],
+    "group": "geometry",
+    "control": "最小宽度",
+    "action": "展开尺寸范围，核对禁用",
+    "observed": "{\"disabled\":true}",
+    "status": "禁用"
+  },
+  {
+    "selection": "locked",
+    "targets": [
+      "locked"
+    ],
+    "group": "geometry",
+    "control": "最大宽度",
+    "action": "展开尺寸范围，核对禁用",
+    "observed": "{\"disabled\":true}",
+    "status": "禁用"
+  },
+  {
+    "selection": "locked",
+    "targets": [
+      "locked"
+    ],
+    "group": "geometry",
+    "control": "最小高度",
+    "action": "展开尺寸范围，核对禁用",
+    "observed": "{\"disabled\":true}",
+    "status": "禁用"
+  },
+  {
+    "selection": "locked",
+    "targets": [
+      "locked"
+    ],
+    "group": "geometry",
+    "control": "最大高度",
+    "action": "展开尺寸范围，核对禁用",
+    "observed": "{\"disabled\":true}",
+    "status": "禁用"
+  },
+  {
+    "selection": "hidden",
+    "targets": [
+      "hidden"
+    ],
+    "group": "geometry",
+    "control": "X",
+    "action": "输入 18/0，Enter 后 Esc",
+    "observed": "{\"old\":\"12\",\"invalid\":true,\"restored\":\"12\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "hidden",
+    "targets": [
+      "hidden"
+    ],
+    "group": "geometry",
+    "control": "Y",
+    "action": "输入 18/0，Enter 后 Esc",
+    "observed": "{\"old\":\"1125\",\"invalid\":true,\"restored\":\"1125\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "hidden",
+    "targets": [
+      "hidden"
+    ],
+    "group": "geometry",
+    "control": "宽度",
+    "action": "输入 18/0，Enter 后 Esc",
+    "observed": "{\"old\":\"160\",\"invalid\":true,\"restored\":\"160\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "hidden",
+    "targets": [
+      "hidden"
+    ],
+    "group": "geometry",
+    "control": "高度",
+    "action": "输入 18/0，Enter 后 Esc",
+    "observed": "{\"old\":\"80\",\"invalid\":true,\"restored\":\"80\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "hidden",
+    "targets": [
+      "hidden"
+    ],
+    "group": "geometry",
+    "control": "旋转角度",
+    "action": "输入 18/0，Enter 后 Esc",
+    "observed": "{\"old\":\"0\",\"invalid\":true,\"restored\":\"0\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "hidden",
+    "targets": [
+      "hidden"
+    ],
+    "group": "geometry",
+    "control": "最小宽度",
+    "action": "输入零并取消",
+    "observed": "{\"old\":\"\",\"reason\":\"请输入 1–10000 的数字\",\"restored\":\"\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "hidden",
+    "targets": [
+      "hidden"
+    ],
+    "group": "geometry",
+    "control": "最大宽度",
+    "action": "输入零并取消",
+    "observed": "{\"old\":\"\",\"reason\":\"请输入 1–10000 的数字\",\"restored\":\"\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "hidden",
+    "targets": [
+      "hidden"
+    ],
+    "group": "geometry",
+    "control": "最小高度",
+    "action": "输入零并取消",
+    "observed": "{\"old\":\"\",\"reason\":\"请输入 1–10000 的数字\",\"restored\":\"\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "hidden",
+    "targets": [
+      "hidden"
+    ],
+    "group": "geometry",
+    "control": "最大高度",
+    "action": "输入零并取消",
+    "observed": "{\"old\":\"\",\"reason\":\"请输入 1–10000 的数字\",\"restored\":\"\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "hidden",
+    "targets": [
+      "hidden"
+    ],
+    "group": "geometry",
+    "control": "尺寸范围",
+    "action": "最小宽度 19，最大宽度 18 冲突后 Esc，撤销一次",
+    "observed": "{\"min\":\"19\",\"reason\":\"最大宽度不能小于最小宽度 19 px\",\"undone\":\"\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "hidden",
+    "targets": [
+      "hidden"
+    ],
+    "group": "geometry",
+    "control": "宽度",
+    "action": "输入 177 后直接切至 rectangle，保存并解析设计文件",
+    "observed": "{\"before\":\"160\",\"layers\":[177],\"next\":\"160\",\"writtenOther\":160,\"expectedOther\":160}",
+    "status": "通过"
+  },
+  {
+    "selection": "hidden",
+    "targets": [
+      "hidden"
+    ],
+    "group": "geometry",
+    "control": "宽度",
+    "action": "切层后撤销一次并重新选择",
+    "observed": "{\"before\":\"160\",\"reverted\":\"160\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "image",
+    "targets": [
+      "image"
+    ],
+    "group": "geometry",
+    "control": "X",
+    "action": "输入 18/0，Enter 后 Esc",
+    "observed": "{\"old\":\"12\",\"invalid\":true,\"restored\":\"12\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "image",
+    "targets": [
+      "image"
+    ],
+    "group": "geometry",
+    "control": "Y",
+    "action": "输入 18/0，Enter 后 Esc",
+    "observed": "{\"old\":\"1170\",\"invalid\":true,\"restored\":\"1170\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "image",
+    "targets": [
+      "image"
+    ],
+    "group": "geometry",
+    "control": "宽度",
+    "action": "输入 18/0，Enter 后 Esc",
+    "observed": "{\"old\":\"160\",\"invalid\":true,\"restored\":\"160\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "image",
+    "targets": [
+      "image"
+    ],
+    "group": "geometry",
+    "control": "高度",
+    "action": "输入 18/0，Enter 后 Esc",
+    "observed": "{\"old\":\"80\",\"invalid\":true,\"restored\":\"80\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "image",
+    "targets": [
+      "image"
+    ],
+    "group": "geometry",
+    "control": "旋转角度",
+    "action": "输入 18/0，Enter 后 Esc",
+    "observed": "{\"old\":\"0\",\"invalid\":true,\"restored\":\"0\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "image",
+    "targets": [
+      "image"
+    ],
+    "group": "geometry",
+    "control": "最小宽度",
+    "action": "输入零并取消",
+    "observed": "{\"old\":\"\",\"reason\":\"请输入 1–10000 的数字\",\"restored\":\"\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "image",
+    "targets": [
+      "image"
+    ],
+    "group": "geometry",
+    "control": "最大宽度",
+    "action": "输入零并取消",
+    "observed": "{\"old\":\"\",\"reason\":\"请输入 1–10000 的数字\",\"restored\":\"\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "image",
+    "targets": [
+      "image"
+    ],
+    "group": "geometry",
+    "control": "最小高度",
+    "action": "输入零并取消",
+    "observed": "{\"old\":\"\",\"reason\":\"请输入 1–10000 的数字\",\"restored\":\"\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "image",
+    "targets": [
+      "image"
+    ],
+    "group": "geometry",
+    "control": "最大高度",
+    "action": "输入零并取消",
+    "observed": "{\"old\":\"\",\"reason\":\"请输入 1–10000 的数字\",\"restored\":\"\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "image",
+    "targets": [
+      "image"
+    ],
+    "group": "geometry",
+    "control": "尺寸范围",
+    "action": "最小宽度 19，最大宽度 18 冲突后 Esc，撤销一次",
+    "observed": "{\"min\":\"19\",\"reason\":\"最大宽度不能小于最小宽度 19 px\",\"undone\":\"\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "image",
+    "targets": [
+      "image"
+    ],
+    "group": "geometry",
+    "control": "宽度",
+    "action": "输入 177 后直接切至 rectangle，保存并解析设计文件",
+    "observed": "{\"before\":\"160\",\"layers\":[177],\"next\":\"160\",\"writtenOther\":160,\"expectedOther\":160}",
+    "status": "通过"
+  },
+  {
+    "selection": "image",
+    "targets": [
+      "image"
+    ],
+    "group": "geometry",
+    "control": "宽度",
+    "action": "切层后撤销一次并重新选择",
+    "observed": "{\"before\":\"160\",\"reverted\":\"160\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "effects",
+    "targets": [
+      "effects"
+    ],
+    "group": "geometry",
+    "control": "X",
+    "action": "输入 18/0，Enter 后 Esc",
+    "observed": "{\"old\":\"12\",\"invalid\":true,\"restored\":\"12\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "effects",
+    "targets": [
+      "effects"
+    ],
+    "group": "geometry",
+    "control": "Y",
+    "action": "输入 18/0，Enter 后 Esc",
+    "observed": "{\"old\":\"1215\",\"invalid\":true,\"restored\":\"1215\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "effects",
+    "targets": [
+      "effects"
+    ],
+    "group": "geometry",
+    "control": "宽度",
+    "action": "输入 18/0，Enter 后 Esc",
+    "observed": "{\"old\":\"160\",\"invalid\":true,\"restored\":\"160\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "effects",
+    "targets": [
+      "effects"
+    ],
+    "group": "geometry",
+    "control": "高度",
+    "action": "输入 18/0，Enter 后 Esc",
+    "observed": "{\"old\":\"80\",\"invalid\":true,\"restored\":\"80\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "effects",
+    "targets": [
+      "effects"
+    ],
+    "group": "geometry",
+    "control": "旋转角度",
+    "action": "输入 18/0，Enter 后 Esc",
+    "observed": "{\"old\":\"0\",\"invalid\":true,\"restored\":\"0\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "effects",
+    "targets": [
+      "effects"
+    ],
+    "group": "geometry",
+    "control": "最小宽度",
+    "action": "输入零并取消",
+    "observed": "{\"old\":\"\",\"reason\":\"请输入 1–10000 的数字\",\"restored\":\"\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "effects",
+    "targets": [
+      "effects"
+    ],
+    "group": "geometry",
+    "control": "最大宽度",
+    "action": "输入零并取消",
+    "observed": "{\"old\":\"\",\"reason\":\"请输入 1–10000 的数字\",\"restored\":\"\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "effects",
+    "targets": [
+      "effects"
+    ],
+    "group": "geometry",
+    "control": "最小高度",
+    "action": "输入零并取消",
+    "observed": "{\"old\":\"\",\"reason\":\"请输入 1–10000 的数字\",\"restored\":\"\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "effects",
+    "targets": [
+      "effects"
+    ],
+    "group": "geometry",
+    "control": "最大高度",
+    "action": "输入零并取消",
+    "observed": "{\"old\":\"\",\"reason\":\"请输入 1–10000 的数字\",\"restored\":\"\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "effects",
+    "targets": [
+      "effects"
+    ],
+    "group": "geometry",
+    "control": "尺寸范围",
+    "action": "最小宽度 19，最大宽度 18 冲突后 Esc，撤销一次",
+    "observed": "{\"min\":\"19\",\"reason\":\"最大宽度不能小于最小宽度 19 px\",\"undone\":\"\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "effects",
+    "targets": [
+      "effects"
+    ],
+    "group": "geometry",
+    "control": "宽度",
+    "action": "输入 177 后直接切至 rectangle，保存并解析设计文件",
+    "observed": "{\"before\":\"160\",\"layers\":[177],\"next\":\"160\",\"writtenOther\":160,\"expectedOther\":160}",
+    "status": "通过"
+  },
+  {
+    "selection": "effects",
+    "targets": [
+      "effects"
+    ],
+    "group": "geometry",
+    "control": "宽度",
+    "action": "切层后撤销一次并重新选择",
+    "observed": "{\"before\":\"160\",\"reverted\":\"160\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "guides",
+    "targets": [
+      "guides"
+    ],
+    "group": "geometry",
+    "control": "X",
+    "action": "输入 18/0，Enter 后 Esc",
+    "observed": "{\"old\":\"1750\",\"invalid\":true,\"restored\":\"1750\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "guides",
+    "targets": [
+      "guides"
+    ],
+    "group": "geometry",
+    "control": "Y",
+    "action": "输入 18/0，Enter 后 Esc",
+    "observed": "{\"old\":\"100\",\"invalid\":true,\"restored\":\"100\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "guides",
+    "targets": [
+      "guides"
+    ],
+    "group": "geometry",
+    "control": "宽度",
+    "action": "输入 18/0，Enter 后 Esc",
+    "observed": "{\"old\":\"390\",\"invalid\":true,\"restored\":\"390\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "guides",
+    "targets": [
+      "guides"
+    ],
+    "group": "geometry",
+    "control": "高度",
+    "action": "输入 18/0，Enter 后 Esc",
+    "observed": "{\"old\":\"844\",\"invalid\":true,\"restored\":\"844\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "guides",
+    "targets": [
+      "guides"
+    ],
+    "group": "geometry",
+    "control": "旋转角度",
+    "action": "输入 18/0，Enter 后 Esc",
+    "observed": "{\"old\":\"0\",\"invalid\":true,\"restored\":\"0\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "guides",
+    "targets": [
+      "guides"
+    ],
+    "group": "geometry",
+    "control": "最小宽度",
+    "action": "输入零并取消",
+    "observed": "{\"old\":\"\",\"reason\":\"请输入 1–10000 的数字\",\"restored\":\"\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "guides",
+    "targets": [
+      "guides"
+    ],
+    "group": "geometry",
+    "control": "最大宽度",
+    "action": "输入零并取消",
+    "observed": "{\"old\":\"\",\"reason\":\"请输入 1–10000 的数字\",\"restored\":\"\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "guides",
+    "targets": [
+      "guides"
+    ],
+    "group": "geometry",
+    "control": "最小高度",
+    "action": "输入零并取消",
+    "observed": "{\"old\":\"\",\"reason\":\"请输入 1–10000 的数字\",\"restored\":\"\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "guides",
+    "targets": [
+      "guides"
+    ],
+    "group": "geometry",
+    "control": "最大高度",
+    "action": "输入零并取消",
+    "observed": "{\"old\":\"\",\"reason\":\"请输入 1–10000 的数字\",\"restored\":\"\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "guides",
+    "targets": [
+      "guides"
+    ],
+    "group": "geometry",
+    "control": "尺寸范围",
+    "action": "最小宽度 19，最大宽度 18 冲突后 Esc，撤销一次",
+    "observed": "{\"min\":\"19\",\"reason\":\"最大宽度不能小于最小宽度 19 px\",\"undone\":\"\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "guides",
+    "targets": [
+      "guides"
+    ],
+    "group": "geometry",
+    "control": "宽度",
+    "action": "输入 177 后直接切至 rectangle，保存并解析设计文件",
+    "observed": "{\"before\":\"390\",\"layers\":[177],\"next\":\"160\",\"writtenOther\":160,\"expectedOther\":160}",
+    "status": "通过"
+  },
+  {
+    "selection": "guides",
+    "targets": [
+      "guides"
+    ],
+    "group": "geometry",
+    "control": "宽度",
+    "action": "切层后撤销一次并重新选择",
+    "observed": "{\"before\":\"390\",\"reverted\":\"390\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "control-button",
+    "targets": [
+      "control-button"
+    ],
+    "group": "geometry",
+    "control": "X",
+    "action": "核对锁定、内部层或自动布局的可编辑性",
+    "observed": "{\"disabled\":true,\"expected\":true}",
+    "status": "禁用"
+  },
+  {
+    "selection": "control-button",
+    "targets": [
+      "control-button"
+    ],
+    "group": "geometry",
+    "control": "Y",
+    "action": "核对锁定、内部层或自动布局的可编辑性",
+    "observed": "{\"disabled\":true,\"expected\":true}",
+    "status": "禁用"
+  },
+  {
+    "selection": "control-button",
+    "targets": [
+      "control-button"
+    ],
+    "group": "geometry",
+    "control": "宽度",
+    "action": "输入 18/0，Enter 后 Esc",
+    "observed": "{\"old\":\"160\",\"invalid\":true,\"restored\":\"160\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "control-button",
+    "targets": [
+      "control-button"
+    ],
+    "group": "geometry",
+    "control": "高度",
+    "action": "输入 18/0，Enter 后 Esc",
+    "observed": "{\"old\":\"80\",\"invalid\":true,\"restored\":\"80\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "control-button",
+    "targets": [
+      "control-button"
+    ],
+    "group": "geometry",
+    "control": "旋转角度",
+    "action": "输入 18/0，Enter 后 Esc",
+    "observed": "{\"old\":\"0\",\"invalid\":true,\"restored\":\"0\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "control-button",
+    "targets": [
+      "control-button"
+    ],
+    "group": "geometry",
+    "control": "最小宽度",
+    "action": "输入零并取消",
+    "observed": "{\"old\":\"\",\"reason\":\"请输入 1–10000 的数字\",\"restored\":\"\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "control-button",
+    "targets": [
+      "control-button"
+    ],
+    "group": "geometry",
+    "control": "最大宽度",
+    "action": "输入零并取消",
+    "observed": "{\"old\":\"\",\"reason\":\"请输入 1–10000 的数字\",\"restored\":\"\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "control-button",
+    "targets": [
+      "control-button"
+    ],
+    "group": "geometry",
+    "control": "最小高度",
+    "action": "输入零并取消",
+    "observed": "{\"old\":\"\",\"reason\":\"请输入 1–10000 的数字\",\"restored\":\"\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "control-button",
+    "targets": [
+      "control-button"
+    ],
+    "group": "geometry",
+    "control": "最大高度",
+    "action": "输入零并取消",
+    "observed": "{\"old\":\"\",\"reason\":\"请输入 1–10000 的数字\",\"restored\":\"\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "control-button",
+    "targets": [
+      "control-button"
+    ],
+    "group": "geometry",
+    "control": "尺寸范围",
+    "action": "最小宽度 19，最大宽度 18 冲突后 Esc，撤销一次",
+    "observed": "{\"min\":\"19\",\"reason\":\"最大宽度不能小于最小宽度 19 px\",\"undone\":\"\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "control-button",
+    "targets": [
+      "control-button"
+    ],
+    "group": "geometry",
+    "control": "宽度",
+    "action": "输入 177 后直接切至 rectangle，保存并解析设计文件",
+    "observed": "{\"before\":\"160\",\"layers\":[177],\"next\":\"160\",\"writtenOther\":160,\"expectedOther\":160}",
+    "status": "通过"
+  },
+  {
+    "selection": "control-button",
+    "targets": [
+      "control-button"
+    ],
+    "group": "geometry",
+    "control": "宽度",
+    "action": "切层后撤销一次并重新选择",
+    "observed": "{\"before\":\"160\",\"reverted\":\"160\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "control-switch",
+    "targets": [
+      "control-switch"
+    ],
+    "group": "geometry",
+    "control": "X",
+    "action": "核对锁定、内部层或自动布局的可编辑性",
+    "observed": "{\"disabled\":true,\"expected\":true}",
+    "status": "禁用"
+  },
+  {
+    "selection": "control-switch",
+    "targets": [
+      "control-switch"
+    ],
+    "group": "geometry",
+    "control": "Y",
+    "action": "核对锁定、内部层或自动布局的可编辑性",
+    "observed": "{\"disabled\":true,\"expected\":true}",
+    "status": "禁用"
+  },
+  {
+    "selection": "control-switch",
+    "targets": [
+      "control-switch"
+    ],
+    "group": "geometry",
+    "control": "宽度",
+    "action": "输入 18/0，Enter 后 Esc",
+    "observed": "{\"old\":\"160\",\"invalid\":true,\"restored\":\"160\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "control-switch",
+    "targets": [
+      "control-switch"
+    ],
+    "group": "geometry",
+    "control": "高度",
+    "action": "输入 18/0，Enter 后 Esc",
+    "observed": "{\"old\":\"80\",\"invalid\":true,\"restored\":\"80\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "control-switch",
+    "targets": [
+      "control-switch"
+    ],
+    "group": "geometry",
+    "control": "旋转角度",
+    "action": "输入 18/0，Enter 后 Esc",
+    "observed": "{\"old\":\"0\",\"invalid\":true,\"restored\":\"0\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "control-switch",
+    "targets": [
+      "control-switch"
+    ],
+    "group": "geometry",
+    "control": "最小宽度",
+    "action": "输入零并取消",
+    "observed": "{\"old\":\"\",\"reason\":\"请输入 1–10000 的数字\",\"restored\":\"\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "control-switch",
+    "targets": [
+      "control-switch"
+    ],
+    "group": "geometry",
+    "control": "最大宽度",
+    "action": "输入零并取消",
+    "observed": "{\"old\":\"\",\"reason\":\"请输入 1–10000 的数字\",\"restored\":\"\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "control-switch",
+    "targets": [
+      "control-switch"
+    ],
+    "group": "geometry",
+    "control": "最小高度",
+    "action": "输入零并取消",
+    "observed": "{\"old\":\"\",\"reason\":\"请输入 1–10000 的数字\",\"restored\":\"\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "control-switch",
+    "targets": [
+      "control-switch"
+    ],
+    "group": "geometry",
+    "control": "最大高度",
+    "action": "输入零并取消",
+    "observed": "{\"old\":\"\",\"reason\":\"请输入 1–10000 的数字\",\"restored\":\"\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "control-switch",
+    "targets": [
+      "control-switch"
+    ],
+    "group": "geometry",
+    "control": "尺寸范围",
+    "action": "最小宽度 19，最大宽度 18 冲突后 Esc，撤销一次",
+    "observed": "{\"min\":\"19\",\"reason\":\"最大宽度不能小于最小宽度 19 px\",\"undone\":\"\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "control-switch",
+    "targets": [
+      "control-switch"
+    ],
+    "group": "geometry",
+    "control": "宽度",
+    "action": "输入 177 后直接切至 rectangle，保存并解析设计文件",
+    "observed": "{\"before\":\"160\",\"layers\":[177],\"next\":\"160\",\"writtenOther\":160,\"expectedOther\":160}",
+    "status": "通过"
+  },
+  {
+    "selection": "control-switch",
+    "targets": [
+      "control-switch"
+    ],
+    "group": "geometry",
+    "control": "宽度",
+    "action": "切层后撤销一次并重新选择",
+    "observed": "{\"before\":\"160\",\"reverted\":\"160\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "control-checkbox",
+    "targets": [
+      "control-checkbox"
+    ],
+    "group": "geometry",
+    "control": "X",
+    "action": "核对锁定、内部层或自动布局的可编辑性",
+    "observed": "{\"disabled\":true,\"expected\":true}",
+    "status": "禁用"
+  },
+  {
+    "selection": "control-checkbox",
+    "targets": [
+      "control-checkbox"
+    ],
+    "group": "geometry",
+    "control": "Y",
+    "action": "核对锁定、内部层或自动布局的可编辑性",
+    "observed": "{\"disabled\":true,\"expected\":true}",
+    "status": "禁用"
+  },
+  {
+    "selection": "control-checkbox",
+    "targets": [
+      "control-checkbox"
+    ],
+    "group": "geometry",
+    "control": "宽度",
+    "action": "输入 18/0，Enter 后 Esc",
+    "observed": "{\"old\":\"160\",\"invalid\":true,\"restored\":\"160\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "control-checkbox",
+    "targets": [
+      "control-checkbox"
+    ],
+    "group": "geometry",
+    "control": "高度",
+    "action": "输入 18/0，Enter 后 Esc",
+    "observed": "{\"old\":\"80\",\"invalid\":true,\"restored\":\"80\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "control-checkbox",
+    "targets": [
+      "control-checkbox"
+    ],
+    "group": "geometry",
+    "control": "旋转角度",
+    "action": "输入 18/0，Enter 后 Esc",
+    "observed": "{\"old\":\"0\",\"invalid\":true,\"restored\":\"0\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "control-checkbox",
+    "targets": [
+      "control-checkbox"
+    ],
+    "group": "geometry",
+    "control": "最小宽度",
+    "action": "输入零并取消",
+    "observed": "{\"old\":\"\",\"reason\":\"请输入 1–10000 的数字\",\"restored\":\"\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "control-checkbox",
+    "targets": [
+      "control-checkbox"
+    ],
+    "group": "geometry",
+    "control": "最大宽度",
+    "action": "输入零并取消",
+    "observed": "{\"old\":\"\",\"reason\":\"请输入 1–10000 的数字\",\"restored\":\"\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "control-checkbox",
+    "targets": [
+      "control-checkbox"
+    ],
+    "group": "geometry",
+    "control": "最小高度",
+    "action": "输入零并取消",
+    "observed": "{\"old\":\"\",\"reason\":\"请输入 1–10000 的数字\",\"restored\":\"\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "control-checkbox",
+    "targets": [
+      "control-checkbox"
+    ],
+    "group": "geometry",
+    "control": "最大高度",
+    "action": "输入零并取消",
+    "observed": "{\"old\":\"\",\"reason\":\"请输入 1–10000 的数字\",\"restored\":\"\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "control-checkbox",
+    "targets": [
+      "control-checkbox"
+    ],
+    "group": "geometry",
+    "control": "尺寸范围",
+    "action": "最小宽度 19，最大宽度 18 冲突后 Esc，撤销一次",
+    "observed": "{\"min\":\"19\",\"reason\":\"最大宽度不能小于最小宽度 19 px\",\"undone\":\"\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "control-checkbox",
+    "targets": [
+      "control-checkbox"
+    ],
+    "group": "geometry",
+    "control": "宽度",
+    "action": "输入 177 后直接切至 rectangle，保存并解析设计文件",
+    "observed": "{\"before\":\"160\",\"layers\":[177],\"next\":\"160\",\"writtenOther\":160,\"expectedOther\":160}",
+    "status": "通过"
+  },
+  {
+    "selection": "control-checkbox",
+    "targets": [
+      "control-checkbox"
+    ],
+    "group": "geometry",
+    "control": "宽度",
+    "action": "切层后撤销一次并重新选择",
+    "observed": "{\"before\":\"160\",\"reverted\":\"160\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "control-textfield",
+    "targets": [
+      "control-textfield"
+    ],
+    "group": "geometry",
+    "control": "X",
+    "action": "核对锁定、内部层或自动布局的可编辑性",
+    "observed": "{\"disabled\":true,\"expected\":true}",
+    "status": "禁用"
+  },
+  {
+    "selection": "control-textfield",
+    "targets": [
+      "control-textfield"
+    ],
+    "group": "geometry",
+    "control": "Y",
+    "action": "核对锁定、内部层或自动布局的可编辑性",
+    "observed": "{\"disabled\":true,\"expected\":true}",
+    "status": "禁用"
+  },
+  {
+    "selection": "control-textfield",
+    "targets": [
+      "control-textfield"
+    ],
+    "group": "geometry",
+    "control": "宽度",
+    "action": "输入 18/0，Enter 后 Esc",
+    "observed": "{\"old\":\"160\",\"invalid\":true,\"restored\":\"160\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "control-textfield",
+    "targets": [
+      "control-textfield"
+    ],
+    "group": "geometry",
+    "control": "高度",
+    "action": "输入 18/0，Enter 后 Esc",
+    "observed": "{\"old\":\"80\",\"invalid\":true,\"restored\":\"80\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "control-textfield",
+    "targets": [
+      "control-textfield"
+    ],
+    "group": "geometry",
+    "control": "旋转角度",
+    "action": "输入 18/0，Enter 后 Esc",
+    "observed": "{\"old\":\"0\",\"invalid\":true,\"restored\":\"0\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "control-textfield",
+    "targets": [
+      "control-textfield"
+    ],
+    "group": "geometry",
+    "control": "最小宽度",
+    "action": "输入零并取消",
+    "observed": "{\"old\":\"\",\"reason\":\"请输入 1–10000 的数字\",\"restored\":\"\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "control-textfield",
+    "targets": [
+      "control-textfield"
+    ],
+    "group": "geometry",
+    "control": "最大宽度",
+    "action": "输入零并取消",
+    "observed": "{\"old\":\"\",\"reason\":\"请输入 1–10000 的数字\",\"restored\":\"\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "control-textfield",
+    "targets": [
+      "control-textfield"
+    ],
+    "group": "geometry",
+    "control": "最小高度",
+    "action": "输入零并取消",
+    "observed": "{\"old\":\"\",\"reason\":\"请输入 1–10000 的数字\",\"restored\":\"\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "control-textfield",
+    "targets": [
+      "control-textfield"
+    ],
+    "group": "geometry",
+    "control": "最大高度",
+    "action": "输入零并取消",
+    "observed": "{\"old\":\"\",\"reason\":\"请输入 1–10000 的数字\",\"restored\":\"\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "control-textfield",
+    "targets": [
+      "control-textfield"
+    ],
+    "group": "geometry",
+    "control": "尺寸范围",
+    "action": "最小宽度 19，最大宽度 18 冲突后 Esc，撤销一次",
+    "observed": "{\"min\":\"19\",\"reason\":\"最大宽度不能小于最小宽度 19 px\",\"undone\":\"\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "control-textfield",
+    "targets": [
+      "control-textfield"
+    ],
+    "group": "geometry",
+    "control": "宽度",
+    "action": "输入 177 后直接切至 rectangle，保存并解析设计文件",
+    "observed": "{\"before\":\"160\",\"layers\":[177],\"next\":\"160\",\"writtenOther\":160,\"expectedOther\":160}",
+    "status": "通过"
+  },
+  {
+    "selection": "control-textfield",
+    "targets": [
+      "control-textfield"
+    ],
+    "group": "geometry",
+    "control": "宽度",
+    "action": "切层后撤销一次并重新选择",
+    "observed": "{\"before\":\"160\",\"reverted\":\"160\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "control-slider",
+    "targets": [
+      "control-slider"
+    ],
+    "group": "geometry",
+    "control": "X",
+    "action": "核对锁定、内部层或自动布局的可编辑性",
+    "observed": "{\"disabled\":true,\"expected\":true}",
+    "status": "禁用"
+  },
+  {
+    "selection": "control-slider",
+    "targets": [
+      "control-slider"
+    ],
+    "group": "geometry",
+    "control": "Y",
+    "action": "核对锁定、内部层或自动布局的可编辑性",
+    "observed": "{\"disabled\":true,\"expected\":true}",
+    "status": "禁用"
+  },
+  {
+    "selection": "control-slider",
+    "targets": [
+      "control-slider"
+    ],
+    "group": "geometry",
+    "control": "宽度",
+    "action": "输入 18/0，Enter 后 Esc",
+    "observed": "{\"old\":\"160\",\"invalid\":true,\"restored\":\"160\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "control-slider",
+    "targets": [
+      "control-slider"
+    ],
+    "group": "geometry",
+    "control": "高度",
+    "action": "输入 18/0，Enter 后 Esc",
+    "observed": "{\"old\":\"80\",\"invalid\":true,\"restored\":\"80\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "control-slider",
+    "targets": [
+      "control-slider"
+    ],
+    "group": "geometry",
+    "control": "旋转角度",
+    "action": "输入 18/0，Enter 后 Esc",
+    "observed": "{\"old\":\"0\",\"invalid\":true,\"restored\":\"0\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "control-slider",
+    "targets": [
+      "control-slider"
+    ],
+    "group": "geometry",
+    "control": "最小宽度",
+    "action": "输入零并取消",
+    "observed": "{\"old\":\"\",\"reason\":\"请输入 1–10000 的数字\",\"restored\":\"\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "control-slider",
+    "targets": [
+      "control-slider"
+    ],
+    "group": "geometry",
+    "control": "最大宽度",
+    "action": "输入零并取消",
+    "observed": "{\"old\":\"\",\"reason\":\"请输入 1–10000 的数字\",\"restored\":\"\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "control-slider",
+    "targets": [
+      "control-slider"
+    ],
+    "group": "geometry",
+    "control": "最小高度",
+    "action": "输入零并取消",
+    "observed": "{\"old\":\"\",\"reason\":\"请输入 1–10000 的数字\",\"restored\":\"\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "control-slider",
+    "targets": [
+      "control-slider"
+    ],
+    "group": "geometry",
+    "control": "最大高度",
+    "action": "输入零并取消",
+    "observed": "{\"old\":\"\",\"reason\":\"请输入 1–10000 的数字\",\"restored\":\"\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "control-slider",
+    "targets": [
+      "control-slider"
+    ],
+    "group": "geometry",
+    "control": "尺寸范围",
+    "action": "最小宽度 19，最大宽度 18 冲突后 Esc，撤销一次",
+    "observed": "{\"min\":\"19\",\"reason\":\"最大宽度不能小于最小宽度 19 px\",\"undone\":\"\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "control-slider",
+    "targets": [
+      "control-slider"
+    ],
+    "group": "geometry",
+    "control": "宽度",
+    "action": "输入 177 后直接切至 rectangle，保存并解析设计文件",
+    "observed": "{\"before\":\"160\",\"layers\":[177],\"next\":\"160\",\"writtenOther\":160,\"expectedOther\":160}",
+    "status": "通过"
+  },
+  {
+    "selection": "control-slider",
+    "targets": [
+      "control-slider"
+    ],
+    "group": "geometry",
+    "control": "宽度",
+    "action": "切层后撤销一次并重新选择",
+    "observed": "{\"before\":\"160\",\"reverted\":\"160\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "control-stepper",
+    "targets": [
+      "control-stepper"
+    ],
+    "group": "geometry",
+    "control": "X",
+    "action": "核对锁定、内部层或自动布局的可编辑性",
+    "observed": "{\"disabled\":true,\"expected\":true}",
+    "status": "禁用"
+  },
+  {
+    "selection": "control-stepper",
+    "targets": [
+      "control-stepper"
+    ],
+    "group": "geometry",
+    "control": "Y",
+    "action": "核对锁定、内部层或自动布局的可编辑性",
+    "observed": "{\"disabled\":true,\"expected\":true}",
+    "status": "禁用"
+  },
+  {
+    "selection": "control-stepper",
+    "targets": [
+      "control-stepper"
+    ],
+    "group": "geometry",
+    "control": "宽度",
+    "action": "输入 18/0，Enter 后 Esc",
+    "observed": "{\"old\":\"160\",\"invalid\":true,\"restored\":\"160\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "control-stepper",
+    "targets": [
+      "control-stepper"
+    ],
+    "group": "geometry",
+    "control": "高度",
+    "action": "输入 18/0，Enter 后 Esc",
+    "observed": "{\"old\":\"80\",\"invalid\":true,\"restored\":\"80\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "control-stepper",
+    "targets": [
+      "control-stepper"
+    ],
+    "group": "geometry",
+    "control": "旋转角度",
+    "action": "输入 18/0，Enter 后 Esc",
+    "observed": "{\"old\":\"0\",\"invalid\":true,\"restored\":\"0\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "control-stepper",
+    "targets": [
+      "control-stepper"
+    ],
+    "group": "geometry",
+    "control": "最小宽度",
+    "action": "输入零并取消",
+    "observed": "{\"old\":\"\",\"reason\":\"请输入 1–10000 的数字\",\"restored\":\"\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "control-stepper",
+    "targets": [
+      "control-stepper"
+    ],
+    "group": "geometry",
+    "control": "最大宽度",
+    "action": "输入零并取消",
+    "observed": "{\"old\":\"\",\"reason\":\"请输入 1–10000 的数字\",\"restored\":\"\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "control-stepper",
+    "targets": [
+      "control-stepper"
+    ],
+    "group": "geometry",
+    "control": "最小高度",
+    "action": "输入零并取消",
+    "observed": "{\"old\":\"\",\"reason\":\"请输入 1–10000 的数字\",\"restored\":\"\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "control-stepper",
+    "targets": [
+      "control-stepper"
+    ],
+    "group": "geometry",
+    "control": "最大高度",
+    "action": "输入零并取消",
+    "observed": "{\"old\":\"\",\"reason\":\"请输入 1–10000 的数字\",\"restored\":\"\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "control-stepper",
+    "targets": [
+      "control-stepper"
+    ],
+    "group": "geometry",
+    "control": "尺寸范围",
+    "action": "最小宽度 19，最大宽度 18 冲突后 Esc，撤销一次",
+    "observed": "{\"min\":\"19\",\"reason\":\"最大宽度不能小于最小宽度 19 px\",\"undone\":\"\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "control-stepper",
+    "targets": [
+      "control-stepper"
+    ],
+    "group": "geometry",
+    "control": "宽度",
+    "action": "输入 177 后直接切至 rectangle，保存并解析设计文件",
+    "observed": "{\"before\":\"160\",\"layers\":[177],\"next\":\"160\",\"writtenOther\":160,\"expectedOther\":160}",
+    "status": "通过"
+  },
+  {
+    "selection": "control-stepper",
+    "targets": [
+      "control-stepper"
+    ],
+    "group": "geometry",
+    "control": "宽度",
+    "action": "切层后撤销一次并重新选择",
+    "observed": "{\"before\":\"160\",\"reverted\":\"160\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "control-segmented",
+    "targets": [
+      "control-segmented"
+    ],
+    "group": "geometry",
+    "control": "X",
+    "action": "核对锁定、内部层或自动布局的可编辑性",
+    "observed": "{\"disabled\":true,\"expected\":true}",
+    "status": "禁用"
+  },
+  {
+    "selection": "control-segmented",
+    "targets": [
+      "control-segmented"
+    ],
+    "group": "geometry",
+    "control": "Y",
+    "action": "核对锁定、内部层或自动布局的可编辑性",
+    "observed": "{\"disabled\":true,\"expected\":true}",
+    "status": "禁用"
+  },
+  {
+    "selection": "control-segmented",
+    "targets": [
+      "control-segmented"
+    ],
+    "group": "geometry",
+    "control": "宽度",
+    "action": "输入 18/0，Enter 后 Esc",
+    "observed": "{\"old\":\"160\",\"invalid\":true,\"restored\":\"160\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "control-segmented",
+    "targets": [
+      "control-segmented"
+    ],
+    "group": "geometry",
+    "control": "高度",
+    "action": "输入 18/0，Enter 后 Esc",
+    "observed": "{\"old\":\"80\",\"invalid\":true,\"restored\":\"80\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "control-segmented",
+    "targets": [
+      "control-segmented"
+    ],
+    "group": "geometry",
+    "control": "旋转角度",
+    "action": "输入 18/0，Enter 后 Esc",
+    "observed": "{\"old\":\"0\",\"invalid\":true,\"restored\":\"0\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "control-segmented",
+    "targets": [
+      "control-segmented"
+    ],
+    "group": "geometry",
+    "control": "最小宽度",
+    "action": "输入零并取消",
+    "observed": "{\"old\":\"\",\"reason\":\"请输入 1–10000 的数字\",\"restored\":\"\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "control-segmented",
+    "targets": [
+      "control-segmented"
+    ],
+    "group": "geometry",
+    "control": "最大宽度",
+    "action": "输入零并取消",
+    "observed": "{\"old\":\"\",\"reason\":\"请输入 1–10000 的数字\",\"restored\":\"\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "control-segmented",
+    "targets": [
+      "control-segmented"
+    ],
+    "group": "geometry",
+    "control": "最小高度",
+    "action": "输入零并取消",
+    "observed": "{\"old\":\"\",\"reason\":\"请输入 1–10000 的数字\",\"restored\":\"\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "control-segmented",
+    "targets": [
+      "control-segmented"
+    ],
+    "group": "geometry",
+    "control": "最大高度",
+    "action": "输入零并取消",
+    "observed": "{\"old\":\"\",\"reason\":\"请输入 1–10000 的数字\",\"restored\":\"\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "control-segmented",
+    "targets": [
+      "control-segmented"
+    ],
+    "group": "geometry",
+    "control": "尺寸范围",
+    "action": "最小宽度 19，最大宽度 18 冲突后 Esc，撤销一次",
+    "observed": "{\"min\":\"19\",\"reason\":\"最大宽度不能小于最小宽度 19 px\",\"undone\":\"\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "control-segmented",
+    "targets": [
+      "control-segmented"
+    ],
+    "group": "geometry",
+    "control": "宽度",
+    "action": "输入 177 后直接切至 rectangle，保存并解析设计文件",
+    "observed": "{\"before\":\"160\",\"layers\":[177],\"next\":\"160\",\"writtenOther\":160,\"expectedOther\":160}",
+    "status": "通过"
+  },
+  {
+    "selection": "control-segmented",
+    "targets": [
+      "control-segmented"
+    ],
+    "group": "geometry",
+    "control": "宽度",
+    "action": "切层后撤销一次并重新选择",
+    "observed": "{\"before\":\"160\",\"reverted\":\"160\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "control-progress",
+    "targets": [
+      "control-progress"
+    ],
+    "group": "geometry",
+    "control": "X",
+    "action": "核对锁定、内部层或自动布局的可编辑性",
+    "observed": "{\"disabled\":true,\"expected\":true}",
+    "status": "禁用"
+  },
+  {
+    "selection": "control-progress",
+    "targets": [
+      "control-progress"
+    ],
+    "group": "geometry",
+    "control": "Y",
+    "action": "核对锁定、内部层或自动布局的可编辑性",
+    "observed": "{\"disabled\":true,\"expected\":true}",
+    "status": "禁用"
+  },
+  {
+    "selection": "control-progress",
+    "targets": [
+      "control-progress"
+    ],
+    "group": "geometry",
+    "control": "宽度",
+    "action": "输入 18/0，Enter 后 Esc",
+    "observed": "{\"old\":\"160\",\"invalid\":true,\"restored\":\"160\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "control-progress",
+    "targets": [
+      "control-progress"
+    ],
+    "group": "geometry",
+    "control": "高度",
+    "action": "输入 18/0，Enter 后 Esc",
+    "observed": "{\"old\":\"80\",\"invalid\":true,\"restored\":\"80\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "control-progress",
+    "targets": [
+      "control-progress"
+    ],
+    "group": "geometry",
+    "control": "旋转角度",
+    "action": "输入 18/0，Enter 后 Esc",
+    "observed": "{\"old\":\"0\",\"invalid\":true,\"restored\":\"0\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "control-progress",
+    "targets": [
+      "control-progress"
+    ],
+    "group": "geometry",
+    "control": "最小宽度",
+    "action": "输入零并取消",
+    "observed": "{\"old\":\"\",\"reason\":\"请输入 1–10000 的数字\",\"restored\":\"\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "control-progress",
+    "targets": [
+      "control-progress"
+    ],
+    "group": "geometry",
+    "control": "最大宽度",
+    "action": "输入零并取消",
+    "observed": "{\"old\":\"\",\"reason\":\"请输入 1–10000 的数字\",\"restored\":\"\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "control-progress",
+    "targets": [
+      "control-progress"
+    ],
+    "group": "geometry",
+    "control": "最小高度",
+    "action": "输入零并取消",
+    "observed": "{\"old\":\"\",\"reason\":\"请输入 1–10000 的数字\",\"restored\":\"\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "control-progress",
+    "targets": [
+      "control-progress"
+    ],
+    "group": "geometry",
+    "control": "最大高度",
+    "action": "输入零并取消",
+    "observed": "{\"old\":\"\",\"reason\":\"请输入 1–10000 的数字\",\"restored\":\"\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "control-progress",
+    "targets": [
+      "control-progress"
+    ],
+    "group": "geometry",
+    "control": "尺寸范围",
+    "action": "最小宽度 19，最大宽度 18 冲突后 Esc，撤销一次",
+    "observed": "{\"min\":\"19\",\"reason\":\"最大宽度不能小于最小宽度 19 px\",\"undone\":\"\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "control-progress",
+    "targets": [
+      "control-progress"
+    ],
+    "group": "geometry",
+    "control": "宽度",
+    "action": "输入 177 后直接切至 rectangle，保存并解析设计文件",
+    "observed": "{\"before\":\"160\",\"layers\":[177],\"next\":\"160\",\"writtenOther\":160,\"expectedOther\":160}",
+    "status": "通过"
+  },
+  {
+    "selection": "control-progress",
+    "targets": [
+      "control-progress"
+    ],
+    "group": "geometry",
+    "control": "宽度",
+    "action": "切层后撤销一次并重新选择",
+    "observed": "{\"before\":\"160\",\"reverted\":\"160\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "bound",
+    "targets": [
+      "bound"
+    ],
+    "group": "geometry",
+    "control": "X",
+    "action": "输入 18/0，Enter 后 Esc",
+    "observed": "{\"old\":\"12\",\"invalid\":true,\"restored\":\"12\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "bound",
+    "targets": [
+      "bound"
+    ],
+    "group": "geometry",
+    "control": "Y",
+    "action": "输入 18/0，Enter 后 Esc",
+    "observed": "{\"old\":\"1665\",\"invalid\":true,\"restored\":\"1665\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "bound",
+    "targets": [
+      "bound"
+    ],
+    "group": "geometry",
+    "control": "宽度",
+    "action": "输入 18/0，Enter 后 Esc",
+    "observed": "{\"old\":\"160\",\"invalid\":true,\"restored\":\"160\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "bound",
+    "targets": [
+      "bound"
+    ],
+    "group": "geometry",
+    "control": "高度",
+    "action": "输入 18/0，Enter 后 Esc",
+    "observed": "{\"old\":\"80\",\"invalid\":true,\"restored\":\"80\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "bound",
+    "targets": [
+      "bound"
+    ],
+    "group": "geometry",
+    "control": "旋转角度",
+    "action": "输入 18/0，Enter 后 Esc",
+    "observed": "{\"old\":\"0\",\"invalid\":true,\"restored\":\"0\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "bound",
+    "targets": [
+      "bound"
+    ],
+    "group": "geometry",
+    "control": "最小宽度",
+    "action": "输入零并取消",
+    "observed": "{\"old\":\"\",\"reason\":\"请输入 1–10000 的数字\",\"restored\":\"\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "bound",
+    "targets": [
+      "bound"
+    ],
+    "group": "geometry",
+    "control": "最大宽度",
+    "action": "输入零并取消",
+    "observed": "{\"old\":\"\",\"reason\":\"请输入 1–10000 的数字\",\"restored\":\"\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "bound",
+    "targets": [
+      "bound"
+    ],
+    "group": "geometry",
+    "control": "最小高度",
+    "action": "输入零并取消",
+    "observed": "{\"old\":\"\",\"reason\":\"请输入 1–10000 的数字\",\"restored\":\"\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "bound",
+    "targets": [
+      "bound"
+    ],
+    "group": "geometry",
+    "control": "最大高度",
+    "action": "输入零并取消",
+    "observed": "{\"old\":\"\",\"reason\":\"请输入 1–10000 的数字\",\"restored\":\"\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "bound",
+    "targets": [
+      "bound"
+    ],
+    "group": "geometry",
+    "control": "尺寸范围",
+    "action": "最小宽度 19，最大宽度 18 冲突后 Esc，撤销一次",
+    "observed": "{\"min\":\"19\",\"reason\":\"最大宽度不能小于最小宽度 19 px\",\"undone\":\"\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "bound",
+    "targets": [
+      "bound"
+    ],
+    "group": "geometry",
+    "control": "宽度",
+    "action": "输入 177 后直接切至 rectangle，保存并解析设计文件",
+    "observed": "{\"before\":\"160\",\"layers\":[177],\"next\":\"160\",\"writtenOther\":160,\"expectedOther\":160}",
+    "status": "通过"
+  },
+  {
+    "selection": "bound",
+    "targets": [
+      "bound"
+    ],
+    "group": "geometry",
+    "control": "宽度",
+    "action": "切层后撤销一次并重新选择",
+    "observed": "{\"before\":\"160\",\"reverted\":\"160\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "component-set",
+    "targets": [
+      "component-set"
+    ],
+    "group": "geometry",
+    "control": "X",
+    "action": "输入 18/0，Enter 后 Esc",
+    "observed": "{\"old\":\"2200\",\"invalid\":true,\"restored\":\"2200\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "component-set",
+    "targets": [
+      "component-set"
+    ],
+    "group": "geometry",
+    "control": "Y",
+    "action": "输入 18/0，Enter 后 Esc",
+    "observed": "{\"old\":\"80\",\"invalid\":true,\"restored\":\"80\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "component-set",
+    "targets": [
+      "component-set"
+    ],
+    "group": "geometry",
+    "control": "宽度",
+    "action": "输入 18/0，Enter 后 Esc",
+    "observed": "{\"old\":\"680\",\"invalid\":true,\"restored\":\"680\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "component-set",
+    "targets": [
+      "component-set"
+    ],
+    "group": "geometry",
+    "control": "高度",
+    "action": "输入 18/0，Enter 后 Esc",
+    "observed": "{\"old\":\"200\",\"invalid\":true,\"restored\":\"200\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "component-set",
+    "targets": [
+      "component-set"
+    ],
+    "group": "geometry",
+    "control": "旋转角度",
+    "action": "输入 18/0，Enter 后 Esc",
+    "observed": "{\"old\":\"0\",\"invalid\":true,\"restored\":\"0\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "component-set",
+    "targets": [
+      "component-set"
+    ],
+    "group": "geometry",
+    "control": "最小宽度",
+    "action": "输入零并取消",
+    "observed": "{\"old\":\"\",\"reason\":\"请输入 1–10000 的数字\",\"restored\":\"\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "component-set",
+    "targets": [
+      "component-set"
+    ],
+    "group": "geometry",
+    "control": "最大宽度",
+    "action": "输入零并取消",
+    "observed": "{\"old\":\"\",\"reason\":\"请输入 1–10000 的数字\",\"restored\":\"\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "component-set",
+    "targets": [
+      "component-set"
+    ],
+    "group": "geometry",
+    "control": "最小高度",
+    "action": "输入零并取消",
+    "observed": "{\"old\":\"\",\"reason\":\"请输入 1–10000 的数字\",\"restored\":\"\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "component-set",
+    "targets": [
+      "component-set"
+    ],
+    "group": "geometry",
+    "control": "最大高度",
+    "action": "输入零并取消",
+    "observed": "{\"old\":\"\",\"reason\":\"请输入 1–10000 的数字\",\"restored\":\"\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "component-set",
+    "targets": [
+      "component-set"
+    ],
+    "group": "geometry",
+    "control": "尺寸范围",
+    "action": "最小宽度 19，最大宽度 18 冲突后 Esc，撤销一次",
+    "observed": "{\"min\":\"19\",\"reason\":\"最大宽度不能小于最小宽度 19 px\",\"undone\":\"\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "component-set",
+    "targets": [
+      "component-set"
+    ],
+    "group": "geometry",
+    "control": "宽度",
+    "action": "输入 177 后直接切至 rectangle，保存并解析设计文件",
+    "observed": "{\"before\":\"680\",\"layers\":[177],\"next\":\"160\",\"writtenOther\":160,\"expectedOther\":160}",
+    "status": "通过"
+  },
+  {
+    "selection": "component-set",
+    "targets": [
+      "component-set"
+    ],
+    "group": "geometry",
+    "control": "宽度",
+    "action": "切层后撤销一次并重新选择",
+    "observed": "{\"before\":\"680\",\"reverted\":\"680\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "master-normal",
+    "targets": [
+      "master-normal"
+    ],
+    "group": "geometry",
+    "control": "X",
+    "action": "输入 18/0，Enter 后 Esc",
+    "observed": "{\"old\":\"0\",\"invalid\":true,\"restored\":\"0\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "master-normal",
+    "targets": [
+      "master-normal"
+    ],
+    "group": "geometry",
+    "control": "Y",
+    "action": "输入 18/0，Enter 后 Esc",
+    "observed": "{\"old\":\"0\",\"invalid\":true,\"restored\":\"0\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "master-normal",
+    "targets": [
+      "master-normal"
+    ],
+    "group": "geometry",
+    "control": "宽度",
+    "action": "输入 18/0，Enter 后 Esc",
+    "observed": "{\"old\":\"300\",\"invalid\":true,\"restored\":\"300\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "master-normal",
+    "targets": [
+      "master-normal"
+    ],
+    "group": "geometry",
+    "control": "高度",
+    "action": "输入 18/0，Enter 后 Esc",
+    "observed": "{\"old\":\"100\",\"invalid\":true,\"restored\":\"100\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "master-normal",
+    "targets": [
+      "master-normal"
+    ],
+    "group": "geometry",
+    "control": "旋转角度",
+    "action": "输入 18/0，Enter 后 Esc",
+    "observed": "{\"old\":\"0\",\"invalid\":true,\"restored\":\"0\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "master-normal",
+    "targets": [
+      "master-normal"
+    ],
+    "group": "geometry",
+    "control": "最小宽度",
+    "action": "输入零并取消",
+    "observed": "{\"old\":\"\",\"reason\":\"请输入 1–10000 的数字\",\"restored\":\"\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "master-normal",
+    "targets": [
+      "master-normal"
+    ],
+    "group": "geometry",
+    "control": "最大宽度",
+    "action": "输入零并取消",
+    "observed": "{\"old\":\"\",\"reason\":\"请输入 1–10000 的数字\",\"restored\":\"\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "master-normal",
+    "targets": [
+      "master-normal"
+    ],
+    "group": "geometry",
+    "control": "最小高度",
+    "action": "输入零并取消",
+    "observed": "{\"old\":\"\",\"reason\":\"请输入 1–10000 的数字\",\"restored\":\"\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "master-normal",
+    "targets": [
+      "master-normal"
+    ],
+    "group": "geometry",
+    "control": "最大高度",
+    "action": "输入零并取消",
+    "observed": "{\"old\":\"\",\"reason\":\"请输入 1–10000 的数字\",\"restored\":\"\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "master-normal",
+    "targets": [
+      "master-normal"
+    ],
+    "group": "geometry",
+    "control": "尺寸范围",
+    "action": "最小宽度 19，最大宽度 18 冲突后 Esc，撤销一次",
+    "observed": "{\"min\":\"19\",\"reason\":\"最大宽度不能小于最小宽度 19 px\",\"undone\":\"\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "master-normal",
+    "targets": [
+      "master-normal"
+    ],
+    "group": "geometry",
+    "control": "宽度",
+    "action": "输入 177 后直接切至 rectangle，保存并解析设计文件",
+    "observed": "{\"before\":\"300\",\"layers\":[177],\"next\":\"160\",\"writtenOther\":160,\"expectedOther\":160}",
+    "status": "通过"
+  },
+  {
+    "selection": "master-normal",
+    "targets": [
+      "master-normal"
+    ],
+    "group": "geometry",
+    "control": "宽度",
+    "action": "切层后撤销一次并重新选择",
+    "observed": "{\"before\":\"300\",\"reverted\":\"300\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "title-normal",
+    "targets": [
+      "title-normal"
+    ],
+    "group": "geometry",
+    "control": "X",
+    "action": "输入 18/0，Enter 后 Esc",
+    "observed": "{\"old\":\"8\",\"invalid\":true,\"restored\":\"8\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "title-normal",
+    "targets": [
+      "title-normal"
+    ],
+    "group": "geometry",
+    "control": "Y",
+    "action": "输入 18/0，Enter 后 Esc",
+    "observed": "{\"old\":\"8\",\"invalid\":true,\"restored\":\"8\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "title-normal",
+    "targets": [
+      "title-normal"
+    ],
+    "group": "geometry",
+    "control": "宽度",
+    "action": "输入 18/0，Enter 后 Esc",
+    "observed": "{\"old\":\"160\",\"invalid\":true,\"restored\":\"160\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "title-normal",
+    "targets": [
+      "title-normal"
+    ],
+    "group": "geometry",
+    "control": "高度",
+    "action": "输入 18/0，Enter 后 Esc",
+    "observed": "{\"old\":\"36\",\"invalid\":true,\"restored\":\"36\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "title-normal",
+    "targets": [
+      "title-normal"
+    ],
+    "group": "geometry",
+    "control": "旋转角度",
+    "action": "输入 18/0，Enter 后 Esc",
+    "observed": "{\"old\":\"0\",\"invalid\":true,\"restored\":\"0\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "title-normal",
+    "targets": [
+      "title-normal"
+    ],
+    "group": "geometry",
+    "control": "最小宽度",
+    "action": "输入零并取消",
+    "observed": "{\"old\":\"\",\"reason\":\"请输入 1–10000 的数字\",\"restored\":\"\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "title-normal",
+    "targets": [
+      "title-normal"
+    ],
+    "group": "geometry",
+    "control": "最大宽度",
+    "action": "输入零并取消",
+    "observed": "{\"old\":\"\",\"reason\":\"请输入 1–10000 的数字\",\"restored\":\"\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "title-normal",
+    "targets": [
+      "title-normal"
+    ],
+    "group": "geometry",
+    "control": "最小高度",
+    "action": "输入零并取消",
+    "observed": "{\"old\":\"\",\"reason\":\"请输入 1–10000 的数字\",\"restored\":\"\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "title-normal",
+    "targets": [
+      "title-normal"
+    ],
+    "group": "geometry",
+    "control": "最大高度",
+    "action": "输入零并取消",
+    "observed": "{\"old\":\"\",\"reason\":\"请输入 1–10000 的数字\",\"restored\":\"\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "title-normal",
+    "targets": [
+      "title-normal"
+    ],
+    "group": "geometry",
+    "control": "尺寸范围",
+    "action": "最小宽度 19，最大宽度 18 冲突后 Esc，撤销一次",
+    "observed": "{\"min\":\"19\",\"reason\":\"最大宽度不能小于最小宽度 19 px\",\"undone\":\"\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "title-normal",
+    "targets": [
+      "title-normal"
+    ],
+    "group": "geometry",
+    "control": "宽度",
+    "action": "输入 177 后直接切至 rectangle，保存并解析设计文件",
+    "observed": "{\"before\":\"160\",\"layers\":[177],\"next\":\"160\",\"writtenOther\":160,\"expectedOther\":160}",
+    "status": "通过"
+  },
+  {
+    "selection": "title-normal",
+    "targets": [
+      "title-normal"
+    ],
+    "group": "geometry",
+    "control": "宽度",
+    "action": "切层后撤销一次并重新选择",
+    "observed": "{\"before\":\"160\",\"reverted\":\"160\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "instance-normal",
+    "targets": [
+      "instance-normal"
+    ],
+    "group": "geometry",
+    "control": "X",
+    "action": "输入 18/0，Enter 后 Esc",
+    "observed": "{\"old\":\"2200\",\"invalid\":true,\"restored\":\"2200\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "instance-normal",
+    "targets": [
+      "instance-normal"
+    ],
+    "group": "geometry",
+    "control": "Y",
+    "action": "输入 18/0，Enter 后 Esc",
+    "observed": "{\"old\":\"400\",\"invalid\":true,\"restored\":\"400\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "instance-normal",
+    "targets": [
+      "instance-normal"
+    ],
+    "group": "geometry",
+    "control": "宽度",
+    "action": "输入 18/0，Enter 后 Esc",
+    "observed": "{\"old\":\"300\",\"invalid\":true,\"restored\":\"300\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "instance-normal",
+    "targets": [
+      "instance-normal"
+    ],
+    "group": "geometry",
+    "control": "高度",
+    "action": "输入 18/0，Enter 后 Esc",
+    "observed": "{\"old\":\"100\",\"invalid\":true,\"restored\":\"100\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "instance-normal",
+    "targets": [
+      "instance-normal"
+    ],
+    "group": "geometry",
+    "control": "旋转角度",
+    "action": "输入 18/0，Enter 后 Esc",
+    "observed": "{\"old\":\"0\",\"invalid\":true,\"restored\":\"0\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "instance-normal",
+    "targets": [
+      "instance-normal"
+    ],
+    "group": "geometry",
+    "control": "最小宽度",
+    "action": "输入零并取消",
+    "observed": "{\"old\":\"\",\"reason\":\"请输入 1–10000 的数字\",\"restored\":\"\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "instance-normal",
+    "targets": [
+      "instance-normal"
+    ],
+    "group": "geometry",
+    "control": "最大宽度",
+    "action": "输入零并取消",
+    "observed": "{\"old\":\"\",\"reason\":\"请输入 1–10000 的数字\",\"restored\":\"\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "instance-normal",
+    "targets": [
+      "instance-normal"
+    ],
+    "group": "geometry",
+    "control": "最小高度",
+    "action": "输入零并取消",
+    "observed": "{\"old\":\"\",\"reason\":\"请输入 1–10000 的数字\",\"restored\":\"\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "instance-normal",
+    "targets": [
+      "instance-normal"
+    ],
+    "group": "geometry",
+    "control": "最大高度",
+    "action": "输入零并取消",
+    "observed": "{\"old\":\"\",\"reason\":\"请输入 1–10000 的数字\",\"restored\":\"\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "instance-normal",
+    "targets": [
+      "instance-normal"
+    ],
+    "group": "geometry",
+    "control": "尺寸范围",
+    "action": "最小宽度 19，最大宽度 18 冲突后 Esc，撤销一次",
+    "observed": "{\"min\":\"19\",\"reason\":\"最大宽度不能小于最小宽度 19 px\",\"undone\":\"\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "instance-normal",
+    "targets": [
+      "instance-normal"
+    ],
+    "group": "geometry",
+    "control": "宽度",
+    "action": "输入 177 后直接切至 rectangle，保存并解析设计文件",
+    "observed": "{\"before\":\"300\",\"layers\":[177],\"next\":\"160\",\"writtenOther\":160,\"expectedOther\":160}",
+    "status": "通过"
+  },
+  {
+    "selection": "instance-normal",
+    "targets": [
+      "instance-normal"
+    ],
+    "group": "geometry",
+    "control": "宽度",
+    "action": "切层后撤销一次并重新选择",
+    "observed": "{\"before\":\"300\",\"reverted\":\"300\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "nested-normal",
+    "targets": [
+      "nested-normal"
+    ],
+    "group": "geometry",
+    "control": "X",
+    "action": "核对锁定、内部层或自动布局的可编辑性",
+    "observed": "{\"disabled\":true,\"expected\":true}",
+    "status": "禁用"
+  },
+  {
+    "selection": "nested-normal",
+    "targets": [
+      "nested-normal"
+    ],
+    "group": "geometry",
+    "control": "Y",
+    "action": "核对锁定、内部层或自动布局的可编辑性",
+    "observed": "{\"disabled\":true,\"expected\":true}",
+    "status": "禁用"
+  },
+  {
+    "selection": "nested-normal",
+    "targets": [
+      "nested-normal"
+    ],
+    "group": "geometry",
+    "control": "宽度",
+    "action": "核对锁定、内部层或自动布局的可编辑性",
+    "observed": "{\"disabled\":true,\"expected\":true}",
+    "status": "禁用"
+  },
+  {
+    "selection": "nested-normal",
+    "targets": [
+      "nested-normal"
+    ],
+    "group": "geometry",
+    "control": "高度",
+    "action": "核对锁定、内部层或自动布局的可编辑性",
+    "observed": "{\"disabled\":true,\"expected\":true}",
+    "status": "禁用"
+  },
+  {
+    "selection": "nested-normal",
+    "targets": [
+      "nested-normal"
+    ],
+    "group": "geometry",
+    "control": "旋转角度",
+    "action": "核对锁定、内部层或自动布局的可编辑性",
+    "observed": "{\"disabled\":true,\"expected\":true}",
+    "status": "禁用"
+  },
+  {
+    "selection": "nested-normal",
+    "targets": [
+      "nested-normal"
+    ],
+    "group": "geometry",
+    "control": "最小宽度",
+    "action": "展开尺寸范围，核对禁用",
+    "observed": "{\"disabled\":true}",
+    "status": "禁用"
+  },
+  {
+    "selection": "nested-normal",
+    "targets": [
+      "nested-normal"
+    ],
+    "group": "geometry",
+    "control": "最大宽度",
+    "action": "展开尺寸范围，核对禁用",
+    "observed": "{\"disabled\":true}",
+    "status": "禁用"
+  },
+  {
+    "selection": "nested-normal",
+    "targets": [
+      "nested-normal"
+    ],
+    "group": "geometry",
+    "control": "最小高度",
+    "action": "展开尺寸范围，核对禁用",
+    "observed": "{\"disabled\":true}",
+    "status": "禁用"
+  },
+  {
+    "selection": "nested-normal",
+    "targets": [
+      "nested-normal"
+    ],
+    "group": "geometry",
+    "control": "最大高度",
+    "action": "展开尺寸范围，核对禁用",
+    "observed": "{\"disabled\":true}",
+    "status": "禁用"
+  },
+  {
+    "selection": "master-hover",
+    "targets": [
+      "master-hover"
+    ],
+    "group": "geometry",
+    "control": "X",
+    "action": "输入 18/0，Enter 后 Esc",
+    "observed": "{\"old\":\"320\",\"invalid\":true,\"restored\":\"320\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "master-hover",
+    "targets": [
+      "master-hover"
+    ],
+    "group": "geometry",
+    "control": "Y",
+    "action": "输入 18/0，Enter 后 Esc",
+    "observed": "{\"old\":\"0\",\"invalid\":true,\"restored\":\"0\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "master-hover",
+    "targets": [
+      "master-hover"
+    ],
+    "group": "geometry",
+    "control": "宽度",
+    "action": "输入 18/0，Enter 后 Esc",
+    "observed": "{\"old\":\"300\",\"invalid\":true,\"restored\":\"300\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "master-hover",
+    "targets": [
+      "master-hover"
+    ],
+    "group": "geometry",
+    "control": "高度",
+    "action": "输入 18/0，Enter 后 Esc",
+    "observed": "{\"old\":\"100\",\"invalid\":true,\"restored\":\"100\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "master-hover",
+    "targets": [
+      "master-hover"
+    ],
+    "group": "geometry",
+    "control": "旋转角度",
+    "action": "输入 18/0，Enter 后 Esc",
+    "observed": "{\"old\":\"0\",\"invalid\":true,\"restored\":\"0\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "master-hover",
+    "targets": [
+      "master-hover"
+    ],
+    "group": "geometry",
+    "control": "最小宽度",
+    "action": "输入零并取消",
+    "observed": "{\"old\":\"\",\"reason\":\"请输入 1–10000 的数字\",\"restored\":\"\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "master-hover",
+    "targets": [
+      "master-hover"
+    ],
+    "group": "geometry",
+    "control": "最大宽度",
+    "action": "输入零并取消",
+    "observed": "{\"old\":\"\",\"reason\":\"请输入 1–10000 的数字\",\"restored\":\"\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "master-hover",
+    "targets": [
+      "master-hover"
+    ],
+    "group": "geometry",
+    "control": "最小高度",
+    "action": "输入零并取消",
+    "observed": "{\"old\":\"\",\"reason\":\"请输入 1–10000 的数字\",\"restored\":\"\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "master-hover",
+    "targets": [
+      "master-hover"
+    ],
+    "group": "geometry",
+    "control": "最大高度",
+    "action": "输入零并取消",
+    "observed": "{\"old\":\"\",\"reason\":\"请输入 1–10000 的数字\",\"restored\":\"\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "master-hover",
+    "targets": [
+      "master-hover"
+    ],
+    "group": "geometry",
+    "control": "尺寸范围",
+    "action": "最小宽度 19，最大宽度 18 冲突后 Esc，撤销一次",
+    "observed": "{\"min\":\"19\",\"reason\":\"最大宽度不能小于最小宽度 19 px\",\"undone\":\"\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "master-hover",
+    "targets": [
+      "master-hover"
+    ],
+    "group": "geometry",
+    "control": "宽度",
+    "action": "输入 177 后直接切至 rectangle，保存并解析设计文件",
+    "observed": "{\"before\":\"300\",\"layers\":[177],\"next\":\"160\",\"writtenOther\":160,\"expectedOther\":160}",
+    "status": "通过"
+  },
+  {
+    "selection": "master-hover",
+    "targets": [
+      "master-hover"
+    ],
+    "group": "geometry",
+    "control": "宽度",
+    "action": "切层后撤销一次并重新选择",
+    "observed": "{\"before\":\"300\",\"reverted\":\"300\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "title-hover",
+    "targets": [
+      "title-hover"
+    ],
+    "group": "geometry",
+    "control": "X",
+    "action": "输入 18/0，Enter 后 Esc",
+    "observed": "{\"old\":\"8\",\"invalid\":true,\"restored\":\"8\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "title-hover",
+    "targets": [
+      "title-hover"
+    ],
+    "group": "geometry",
+    "control": "Y",
+    "action": "输入 18/0，Enter 后 Esc",
+    "observed": "{\"old\":\"8\",\"invalid\":true,\"restored\":\"8\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "title-hover",
+    "targets": [
+      "title-hover"
+    ],
+    "group": "geometry",
+    "control": "宽度",
+    "action": "输入 18/0，Enter 后 Esc",
+    "observed": "{\"old\":\"160\",\"invalid\":true,\"restored\":\"160\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "title-hover",
+    "targets": [
+      "title-hover"
+    ],
+    "group": "geometry",
+    "control": "高度",
+    "action": "输入 18/0，Enter 后 Esc",
+    "observed": "{\"old\":\"36\",\"invalid\":true,\"restored\":\"36\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "title-hover",
+    "targets": [
+      "title-hover"
+    ],
+    "group": "geometry",
+    "control": "旋转角度",
+    "action": "输入 18/0，Enter 后 Esc",
+    "observed": "{\"old\":\"0\",\"invalid\":true,\"restored\":\"0\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "title-hover",
+    "targets": [
+      "title-hover"
+    ],
+    "group": "geometry",
+    "control": "最小宽度",
+    "action": "输入零并取消",
+    "observed": "{\"old\":\"\",\"reason\":\"请输入 1–10000 的数字\",\"restored\":\"\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "title-hover",
+    "targets": [
+      "title-hover"
+    ],
+    "group": "geometry",
+    "control": "最大宽度",
+    "action": "输入零并取消",
+    "observed": "{\"old\":\"\",\"reason\":\"请输入 1–10000 的数字\",\"restored\":\"\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "title-hover",
+    "targets": [
+      "title-hover"
+    ],
+    "group": "geometry",
+    "control": "最小高度",
+    "action": "输入零并取消",
+    "observed": "{\"old\":\"\",\"reason\":\"请输入 1–10000 的数字\",\"restored\":\"\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "title-hover",
+    "targets": [
+      "title-hover"
+    ],
+    "group": "geometry",
+    "control": "最大高度",
+    "action": "输入零并取消",
+    "observed": "{\"old\":\"\",\"reason\":\"请输入 1–10000 的数字\",\"restored\":\"\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "title-hover",
+    "targets": [
+      "title-hover"
+    ],
+    "group": "geometry",
+    "control": "尺寸范围",
+    "action": "最小宽度 19，最大宽度 18 冲突后 Esc，撤销一次",
+    "observed": "{\"min\":\"19\",\"reason\":\"最大宽度不能小于最小宽度 19 px\",\"undone\":\"\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "title-hover",
+    "targets": [
+      "title-hover"
+    ],
+    "group": "geometry",
+    "control": "宽度",
+    "action": "输入 177 后直接切至 rectangle，保存并解析设计文件",
+    "observed": "{\"before\":\"160\",\"layers\":[177],\"next\":\"160\",\"writtenOther\":160,\"expectedOther\":160}",
+    "status": "通过"
+  },
+  {
+    "selection": "title-hover",
+    "targets": [
+      "title-hover"
+    ],
+    "group": "geometry",
+    "control": "宽度",
+    "action": "切层后撤销一次并重新选择",
+    "observed": "{\"before\":\"160\",\"reverted\":\"160\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "instance-hover",
+    "targets": [
+      "instance-hover"
+    ],
+    "group": "geometry",
+    "control": "X",
+    "action": "输入 18/0，Enter 后 Esc",
+    "observed": "{\"old\":\"2520\",\"invalid\":true,\"restored\":\"2520\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "instance-hover",
+    "targets": [
+      "instance-hover"
+    ],
+    "group": "geometry",
+    "control": "Y",
+    "action": "输入 18/0，Enter 后 Esc",
+    "observed": "{\"old\":\"400\",\"invalid\":true,\"restored\":\"400\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "instance-hover",
+    "targets": [
+      "instance-hover"
+    ],
+    "group": "geometry",
+    "control": "宽度",
+    "action": "输入 18/0，Enter 后 Esc",
+    "observed": "{\"old\":\"300\",\"invalid\":true,\"restored\":\"300\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "instance-hover",
+    "targets": [
+      "instance-hover"
+    ],
+    "group": "geometry",
+    "control": "高度",
+    "action": "输入 18/0，Enter 后 Esc",
+    "observed": "{\"old\":\"100\",\"invalid\":true,\"restored\":\"100\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "instance-hover",
+    "targets": [
+      "instance-hover"
+    ],
+    "group": "geometry",
+    "control": "旋转角度",
+    "action": "输入 18/0，Enter 后 Esc",
+    "observed": "{\"old\":\"0\",\"invalid\":true,\"restored\":\"0\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "instance-hover",
+    "targets": [
+      "instance-hover"
+    ],
+    "group": "geometry",
+    "control": "最小宽度",
+    "action": "输入零并取消",
+    "observed": "{\"old\":\"\",\"reason\":\"请输入 1–10000 的数字\",\"restored\":\"\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "instance-hover",
+    "targets": [
+      "instance-hover"
+    ],
+    "group": "geometry",
+    "control": "最大宽度",
+    "action": "输入零并取消",
+    "observed": "{\"old\":\"\",\"reason\":\"请输入 1–10000 的数字\",\"restored\":\"\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "instance-hover",
+    "targets": [
+      "instance-hover"
+    ],
+    "group": "geometry",
+    "control": "最小高度",
+    "action": "输入零并取消",
+    "observed": "{\"old\":\"\",\"reason\":\"请输入 1–10000 的数字\",\"restored\":\"\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "instance-hover",
+    "targets": [
+      "instance-hover"
+    ],
+    "group": "geometry",
+    "control": "最大高度",
+    "action": "输入零并取消",
+    "observed": "{\"old\":\"\",\"reason\":\"请输入 1–10000 的数字\",\"restored\":\"\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "instance-hover",
+    "targets": [
+      "instance-hover"
+    ],
+    "group": "geometry",
+    "control": "尺寸范围",
+    "action": "最小宽度 19，最大宽度 18 冲突后 Esc，撤销一次",
+    "observed": "{\"min\":\"19\",\"reason\":\"最大宽度不能小于最小宽度 19 px\",\"undone\":\"\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "instance-hover",
+    "targets": [
+      "instance-hover"
+    ],
+    "group": "geometry",
+    "control": "宽度",
+    "action": "输入 177 后直接切至 rectangle，保存并解析设计文件",
+    "observed": "{\"before\":\"300\",\"layers\":[177],\"next\":\"160\",\"writtenOther\":160,\"expectedOther\":160}",
+    "status": "通过"
+  },
+  {
+    "selection": "instance-hover",
+    "targets": [
+      "instance-hover"
+    ],
+    "group": "geometry",
+    "control": "宽度",
+    "action": "切层后撤销一次并重新选择",
+    "observed": "{\"before\":\"300\",\"reverted\":\"300\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "nested-hover",
+    "targets": [
+      "nested-hover"
+    ],
+    "group": "geometry",
+    "control": "X",
+    "action": "核对锁定、内部层或自动布局的可编辑性",
+    "observed": "{\"disabled\":true,\"expected\":true}",
+    "status": "禁用"
+  },
+  {
+    "selection": "nested-hover",
+    "targets": [
+      "nested-hover"
+    ],
+    "group": "geometry",
+    "control": "Y",
+    "action": "核对锁定、内部层或自动布局的可编辑性",
+    "observed": "{\"disabled\":true,\"expected\":true}",
+    "status": "禁用"
+  },
+  {
+    "selection": "nested-hover",
+    "targets": [
+      "nested-hover"
+    ],
+    "group": "geometry",
+    "control": "宽度",
+    "action": "核对锁定、内部层或自动布局的可编辑性",
+    "observed": "{\"disabled\":true,\"expected\":true}",
+    "status": "禁用"
+  },
+  {
+    "selection": "nested-hover",
+    "targets": [
+      "nested-hover"
+    ],
+    "group": "geometry",
+    "control": "高度",
+    "action": "核对锁定、内部层或自动布局的可编辑性",
+    "observed": "{\"disabled\":true,\"expected\":true}",
+    "status": "禁用"
+  },
+  {
+    "selection": "nested-hover",
+    "targets": [
+      "nested-hover"
+    ],
+    "group": "geometry",
+    "control": "旋转角度",
+    "action": "核对锁定、内部层或自动布局的可编辑性",
+    "observed": "{\"disabled\":true,\"expected\":true}",
+    "status": "禁用"
+  },
+  {
+    "selection": "nested-hover",
+    "targets": [
+      "nested-hover"
+    ],
+    "group": "geometry",
+    "control": "最小宽度",
+    "action": "展开尺寸范围，核对禁用",
+    "observed": "{\"disabled\":true}",
+    "status": "禁用"
+  },
+  {
+    "selection": "nested-hover",
+    "targets": [
+      "nested-hover"
+    ],
+    "group": "geometry",
+    "control": "最大宽度",
+    "action": "展开尺寸范围，核对禁用",
+    "observed": "{\"disabled\":true}",
+    "status": "禁用"
+  },
+  {
+    "selection": "nested-hover",
+    "targets": [
+      "nested-hover"
+    ],
+    "group": "geometry",
+    "control": "最小高度",
+    "action": "展开尺寸范围，核对禁用",
+    "observed": "{\"disabled\":true}",
+    "status": "禁用"
+  },
+  {
+    "selection": "nested-hover",
+    "targets": [
+      "nested-hover"
+    ],
+    "group": "geometry",
+    "control": "最大高度",
+    "action": "展开尺寸范围，核对禁用",
+    "observed": "{\"disabled\":true}",
+    "status": "禁用"
+  },
+  {
+    "selection": "mixed",
+    "targets": [
+      "rectangle",
+      "text"
+    ],
+    "group": "geometry",
+    "control": "X",
+    "action": "输入 18/0，Enter 后 Esc",
+    "observed": "{\"old\":\"12\",\"invalid\":true,\"restored\":\"12\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "mixed",
+    "targets": [
+      "rectangle",
+      "text"
+    ],
+    "group": "geometry",
+    "control": "Y",
+    "action": "输入 18/0，Enter 后 Esc",
+    "observed": "{\"old\":\"\",\"invalid\":true,\"restored\":\"\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "mixed",
+    "targets": [
+      "rectangle",
+      "text"
+    ],
+    "group": "geometry",
+    "control": "宽度",
+    "action": "输入 18/0，Enter 后 Esc",
+    "observed": "{\"old\":\"160\",\"invalid\":true,\"restored\":\"160\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "mixed",
+    "targets": [
+      "rectangle",
+      "text"
+    ],
+    "group": "geometry",
+    "control": "高度",
+    "action": "输入 18/0，Enter 后 Esc",
+    "observed": "{\"old\":\"\",\"invalid\":true,\"restored\":\"\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "mixed",
+    "targets": [
+      "rectangle",
+      "text"
+    ],
+    "group": "geometry",
+    "control": "旋转角度",
+    "action": "输入 18/0，Enter 后 Esc",
+    "observed": "{\"old\":\"0\",\"invalid\":true,\"restored\":\"0\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "mixed",
+    "targets": [
+      "rectangle",
+      "text"
+    ],
+    "group": "geometry",
+    "control": "最小宽度",
+    "action": "输入零并取消",
+    "observed": "{\"old\":\"\",\"reason\":\"请输入 1–10000 的数字\",\"restored\":\"\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "mixed",
+    "targets": [
+      "rectangle",
+      "text"
+    ],
+    "group": "geometry",
+    "control": "最大宽度",
+    "action": "输入零并取消",
+    "observed": "{\"old\":\"\",\"reason\":\"请输入 1–10000 的数字\",\"restored\":\"\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "mixed",
+    "targets": [
+      "rectangle",
+      "text"
+    ],
+    "group": "geometry",
+    "control": "最小高度",
+    "action": "输入零并取消",
+    "observed": "{\"old\":\"\",\"reason\":\"请输入 1–10000 的数字\",\"restored\":\"\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "mixed",
+    "targets": [
+      "rectangle",
+      "text"
+    ],
+    "group": "geometry",
+    "control": "最大高度",
+    "action": "输入零并取消",
+    "observed": "{\"old\":\"\",\"reason\":\"请输入 1–10000 的数字\",\"restored\":\"\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "mixed",
+    "targets": [
+      "rectangle",
+      "text"
+    ],
+    "group": "geometry",
+    "control": "尺寸范围",
+    "action": "最小宽度 19，最大宽度 18 冲突后 Esc，撤销一次",
+    "observed": "{\"min\":\"19\",\"reason\":\"最大宽度不能小于最小宽度 19 px\",\"undone\":\"\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "mixed",
+    "targets": [
+      "rectangle",
+      "text"
+    ],
+    "group": "geometry",
+    "control": "宽度",
+    "action": "输入 177 后直接切至 image，保存并解析设计文件",
+    "observed": "{\"before\":\"160\",\"layers\":[177,177],\"next\":\"160\",\"writtenOther\":160,\"expectedOther\":160}",
+    "status": "通过"
+  },
+  {
+    "selection": "mixed",
+    "targets": [
+      "rectangle",
+      "text"
+    ],
+    "group": "geometry",
+    "control": "宽度",
+    "action": "切层后撤销一次并重新选择",
+    "observed": "{\"before\":\"160\",\"reverted\":\"160\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "multi-instance",
+    "targets": [
+      "instance-normal",
+      "instance-hover"
+    ],
+    "group": "geometry",
+    "control": "X",
+    "action": "输入 18/0，Enter 后 Esc",
+    "observed": "{\"old\":\"\",\"invalid\":true,\"restored\":\"\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "multi-instance",
+    "targets": [
+      "instance-normal",
+      "instance-hover"
+    ],
+    "group": "geometry",
+    "control": "Y",
+    "action": "输入 18/0，Enter 后 Esc",
+    "observed": "{\"old\":\"400\",\"invalid\":true,\"restored\":\"400\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "multi-instance",
+    "targets": [
+      "instance-normal",
+      "instance-hover"
+    ],
+    "group": "geometry",
+    "control": "宽度",
+    "action": "输入 18/0，Enter 后 Esc",
+    "observed": "{\"old\":\"300\",\"invalid\":true,\"restored\":\"300\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "multi-instance",
+    "targets": [
+      "instance-normal",
+      "instance-hover"
+    ],
+    "group": "geometry",
+    "control": "高度",
+    "action": "输入 18/0，Enter 后 Esc",
+    "observed": "{\"old\":\"100\",\"invalid\":true,\"restored\":\"100\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "multi-instance",
+    "targets": [
+      "instance-normal",
+      "instance-hover"
+    ],
+    "group": "geometry",
+    "control": "旋转角度",
+    "action": "输入 18/0，Enter 后 Esc",
+    "observed": "{\"old\":\"0\",\"invalid\":true,\"restored\":\"0\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "multi-instance",
+    "targets": [
+      "instance-normal",
+      "instance-hover"
+    ],
+    "group": "geometry",
+    "control": "最小宽度",
+    "action": "输入零并取消",
+    "observed": "{\"old\":\"\",\"reason\":\"请输入 1–10000 的数字\",\"restored\":\"\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "multi-instance",
+    "targets": [
+      "instance-normal",
+      "instance-hover"
+    ],
+    "group": "geometry",
+    "control": "最大宽度",
+    "action": "输入零并取消",
+    "observed": "{\"old\":\"\",\"reason\":\"请输入 1–10000 的数字\",\"restored\":\"\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "multi-instance",
+    "targets": [
+      "instance-normal",
+      "instance-hover"
+    ],
+    "group": "geometry",
+    "control": "最小高度",
+    "action": "输入零并取消",
+    "observed": "{\"old\":\"\",\"reason\":\"请输入 1–10000 的数字\",\"restored\":\"\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "multi-instance",
+    "targets": [
+      "instance-normal",
+      "instance-hover"
+    ],
+    "group": "geometry",
+    "control": "最大高度",
+    "action": "输入零并取消",
+    "observed": "{\"old\":\"\",\"reason\":\"请输入 1–10000 的数字\",\"restored\":\"\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "multi-instance",
+    "targets": [
+      "instance-normal",
+      "instance-hover"
+    ],
+    "group": "geometry",
+    "control": "尺寸范围",
+    "action": "最小宽度 19，最大宽度 18 冲突后 Esc，撤销一次",
+    "observed": "{\"min\":\"19\",\"reason\":\"最大宽度不能小于最小宽度 19 px\",\"undone\":\"\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "multi-instance",
+    "targets": [
+      "instance-normal",
+      "instance-hover"
+    ],
+    "group": "geometry",
+    "control": "宽度",
+    "action": "输入 177 后直接切至 rectangle，保存并解析设计文件",
+    "observed": "{\"before\":\"300\",\"layers\":[177,177],\"next\":\"160\",\"writtenOther\":160,\"expectedOther\":160}",
+    "status": "通过"
+  },
+  {
+    "selection": "multi-instance",
+    "targets": [
+      "instance-normal",
+      "instance-hover"
+    ],
+    "group": "geometry",
+    "control": "宽度",
+    "action": "切层后撤销一次并重新选择",
+    "observed": "{\"before\":\"300\",\"reverted\":\"300\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "multi-master",
+    "targets": [
+      "master-normal",
+      "master-hover"
+    ],
+    "group": "geometry",
+    "control": "X",
+    "action": "输入 18/0，Enter 后 Esc",
+    "observed": "{\"old\":\"\",\"invalid\":true,\"restored\":\"\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "multi-master",
+    "targets": [
+      "master-normal",
+      "master-hover"
+    ],
+    "group": "geometry",
+    "control": "Y",
+    "action": "输入 18/0，Enter 后 Esc",
+    "observed": "{\"old\":\"0\",\"invalid\":true,\"restored\":\"0\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "multi-master",
+    "targets": [
+      "master-normal",
+      "master-hover"
+    ],
+    "group": "geometry",
+    "control": "宽度",
+    "action": "输入 18/0，Enter 后 Esc",
+    "observed": "{\"old\":\"300\",\"invalid\":true,\"restored\":\"300\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "multi-master",
+    "targets": [
+      "master-normal",
+      "master-hover"
+    ],
+    "group": "geometry",
+    "control": "高度",
+    "action": "输入 18/0，Enter 后 Esc",
+    "observed": "{\"old\":\"100\",\"invalid\":true,\"restored\":\"100\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "multi-master",
+    "targets": [
+      "master-normal",
+      "master-hover"
+    ],
+    "group": "geometry",
+    "control": "旋转角度",
+    "action": "输入 18/0，Enter 后 Esc",
+    "observed": "{\"old\":\"0\",\"invalid\":true,\"restored\":\"0\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "multi-master",
+    "targets": [
+      "master-normal",
+      "master-hover"
+    ],
+    "group": "geometry",
+    "control": "最小宽度",
+    "action": "输入零并取消",
+    "observed": "{\"old\":\"\",\"reason\":\"请输入 1–10000 的数字\",\"restored\":\"\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "multi-master",
+    "targets": [
+      "master-normal",
+      "master-hover"
+    ],
+    "group": "geometry",
+    "control": "最大宽度",
+    "action": "输入零并取消",
+    "observed": "{\"old\":\"\",\"reason\":\"请输入 1–10000 的数字\",\"restored\":\"\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "multi-master",
+    "targets": [
+      "master-normal",
+      "master-hover"
+    ],
+    "group": "geometry",
+    "control": "最小高度",
+    "action": "输入零并取消",
+    "observed": "{\"old\":\"\",\"reason\":\"请输入 1–10000 的数字\",\"restored\":\"\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "multi-master",
+    "targets": [
+      "master-normal",
+      "master-hover"
+    ],
+    "group": "geometry",
+    "control": "最大高度",
+    "action": "输入零并取消",
+    "observed": "{\"old\":\"\",\"reason\":\"请输入 1–10000 的数字\",\"restored\":\"\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "multi-master",
+    "targets": [
+      "master-normal",
+      "master-hover"
+    ],
+    "group": "geometry",
+    "control": "尺寸范围",
+    "action": "最小宽度 19，最大宽度 18 冲突后 Esc，撤销一次",
+    "observed": "{\"min\":\"19\",\"reason\":\"最大宽度不能小于最小宽度 19 px\",\"undone\":\"\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "multi-master",
+    "targets": [
+      "master-normal",
+      "master-hover"
+    ],
+    "group": "geometry",
+    "control": "宽度",
+    "action": "输入 177 后直接切至 rectangle，保存并解析设计文件",
+    "observed": "{\"before\":\"300\",\"layers\":[177,177],\"next\":\"160\",\"writtenOther\":160,\"expectedOther\":160}",
+    "status": "通过"
+  },
+  {
+    "selection": "multi-master",
+    "targets": [
+      "master-normal",
+      "master-hover"
+    ],
+    "group": "geometry",
+    "control": "宽度",
+    "action": "切层后撤销一次并重新选择",
+    "observed": "{\"before\":\"300\",\"reverted\":\"300\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "multi-shape",
+    "targets": [
+      "rectangle",
+      "ellipse",
+      "polygon"
+    ],
+    "group": "geometry",
+    "control": "X",
+    "action": "输入 18/0，Enter 后 Esc",
+    "observed": "{\"old\":\"12\",\"invalid\":true,\"restored\":\"12\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "multi-shape",
+    "targets": [
+      "rectangle",
+      "ellipse",
+      "polygon"
+    ],
+    "group": "geometry",
+    "control": "Y",
+    "action": "输入 18/0，Enter 后 Esc",
+    "observed": "{\"old\":\"\",\"invalid\":true,\"restored\":\"\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "multi-shape",
+    "targets": [
+      "rectangle",
+      "ellipse",
+      "polygon"
+    ],
+    "group": "geometry",
+    "control": "宽度",
+    "action": "输入 18/0，Enter 后 Esc",
+    "observed": "{\"old\":\"160\",\"invalid\":true,\"restored\":\"160\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "multi-shape",
+    "targets": [
+      "rectangle",
+      "ellipse",
+      "polygon"
+    ],
+    "group": "geometry",
+    "control": "高度",
+    "action": "输入 18/0，Enter 后 Esc",
+    "observed": "{\"old\":\"80\",\"invalid\":true,\"restored\":\"80\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "multi-shape",
+    "targets": [
+      "rectangle",
+      "ellipse",
+      "polygon"
+    ],
+    "group": "geometry",
+    "control": "旋转角度",
+    "action": "输入 18/0，Enter 后 Esc",
+    "observed": "{\"old\":\"0\",\"invalid\":true,\"restored\":\"0\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "multi-shape",
+    "targets": [
+      "rectangle",
+      "ellipse",
+      "polygon"
+    ],
+    "group": "geometry",
+    "control": "最小宽度",
+    "action": "输入零并取消",
+    "observed": "{\"old\":\"\",\"reason\":\"请输入 1–10000 的数字\",\"restored\":\"\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "multi-shape",
+    "targets": [
+      "rectangle",
+      "ellipse",
+      "polygon"
+    ],
+    "group": "geometry",
+    "control": "最大宽度",
+    "action": "输入零并取消",
+    "observed": "{\"old\":\"\",\"reason\":\"请输入 1–10000 的数字\",\"restored\":\"\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "multi-shape",
+    "targets": [
+      "rectangle",
+      "ellipse",
+      "polygon"
+    ],
+    "group": "geometry",
+    "control": "最小高度",
+    "action": "输入零并取消",
+    "observed": "{\"old\":\"\",\"reason\":\"请输入 1–10000 的数字\",\"restored\":\"\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "multi-shape",
+    "targets": [
+      "rectangle",
+      "ellipse",
+      "polygon"
+    ],
+    "group": "geometry",
+    "control": "最大高度",
+    "action": "输入零并取消",
+    "observed": "{\"old\":\"\",\"reason\":\"请输入 1–10000 的数字\",\"restored\":\"\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "multi-shape",
+    "targets": [
+      "rectangle",
+      "ellipse",
+      "polygon"
+    ],
+    "group": "geometry",
+    "control": "尺寸范围",
+    "action": "最小宽度 19，最大宽度 18 冲突后 Esc，撤销一次",
+    "observed": "{\"min\":\"19\",\"reason\":\"最大宽度不能小于最小宽度 19 px\",\"undone\":\"\"}",
+    "status": "通过",
+    "shot": "multi-shape-conflict.png"
+  },
+  {
+    "selection": "multi-shape",
+    "targets": [
+      "rectangle",
+      "ellipse",
+      "polygon"
+    ],
+    "group": "geometry",
+    "control": "宽度",
+    "action": "输入 177 后直接切至 image，保存并解析设计文件",
+    "observed": "{\"before\":\"160\",\"layers\":[177,177,177],\"next\":\"160\",\"writtenOther\":160,\"expectedOther\":160}",
+    "status": "通过"
+  },
+  {
+    "selection": "multi-shape",
+    "targets": [
+      "rectangle",
+      "ellipse",
+      "polygon"
+    ],
+    "group": "geometry",
+    "control": "宽度",
+    "action": "切层后撤销一次并重新选择",
+    "observed": "{\"before\":\"160\",\"reverted\":\"160\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "multi-locked",
+    "targets": [
+      "rectangle",
+      "locked"
+    ],
+    "group": "geometry",
+    "control": "X",
+    "action": "核对锁定、内部层或自动布局的可编辑性",
+    "observed": "{\"disabled\":true,\"expected\":true}",
+    "status": "禁用"
+  },
+  {
+    "selection": "multi-locked",
+    "targets": [
+      "rectangle",
+      "locked"
+    ],
+    "group": "geometry",
+    "control": "Y",
+    "action": "核对锁定、内部层或自动布局的可编辑性",
+    "observed": "{\"disabled\":true,\"expected\":true}",
+    "status": "禁用"
+  },
+  {
+    "selection": "multi-locked",
+    "targets": [
+      "rectangle",
+      "locked"
+    ],
+    "group": "geometry",
+    "control": "宽度",
+    "action": "核对锁定、内部层或自动布局的可编辑性",
+    "observed": "{\"disabled\":true,\"expected\":true}",
+    "status": "禁用"
+  },
+  {
+    "selection": "multi-locked",
+    "targets": [
+      "rectangle",
+      "locked"
+    ],
+    "group": "geometry",
+    "control": "高度",
+    "action": "核对锁定、内部层或自动布局的可编辑性",
+    "observed": "{\"disabled\":true,\"expected\":true}",
+    "status": "禁用"
+  },
+  {
+    "selection": "multi-locked",
+    "targets": [
+      "rectangle",
+      "locked"
+    ],
+    "group": "geometry",
+    "control": "旋转角度",
+    "action": "核对锁定、内部层或自动布局的可编辑性",
+    "observed": "{\"disabled\":true,\"expected\":true}",
+    "status": "禁用"
+  },
+  {
+    "selection": "multi-locked",
+    "targets": [
+      "rectangle",
+      "locked"
+    ],
+    "group": "geometry",
+    "control": "最小宽度",
+    "action": "展开尺寸范围，核对禁用",
+    "observed": "{\"disabled\":true}",
+    "status": "禁用"
+  },
+  {
+    "selection": "multi-locked",
+    "targets": [
+      "rectangle",
+      "locked"
+    ],
+    "group": "geometry",
+    "control": "最大宽度",
+    "action": "展开尺寸范围，核对禁用",
+    "observed": "{\"disabled\":true}",
+    "status": "禁用"
+  },
+  {
+    "selection": "multi-locked",
+    "targets": [
+      "rectangle",
+      "locked"
+    ],
+    "group": "geometry",
+    "control": "最小高度",
+    "action": "展开尺寸范围，核对禁用",
+    "observed": "{\"disabled\":true}",
+    "status": "禁用"
+  },
+  {
+    "selection": "multi-locked",
+    "targets": [
+      "rectangle",
+      "locked"
+    ],
+    "group": "geometry",
+    "control": "最大高度",
+    "action": "展开尺寸范围，核对禁用",
+    "observed": "{\"disabled\":true}",
+    "status": "禁用"
+  }
+]

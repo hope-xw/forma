@@ -250,11 +250,6 @@
     background: var(--select-chevron) right 3px center / 12px 12px no-repeat;
   }
 
-  .fp-guides-list .fp-swatch-picker:focus-within {
-    outline: 2px solid var(--figma-blue);
-    outline-offset: 1px;
-  }
-
   .right-panel .font-axis span {
     width: 50px;
     flex: none;
@@ -373,5 +368,51 @@
     color: var(--text-secondary);
     font-size: 11px;
     line-height: 16px;
+  }
+}
+
+@layer panels {
+  .right-panel button.wide {
+    min-height: var(--inspector-field-height);
+    padding: 5px 8px;
+    border-color: var(--border-subtle);
+  }
+
+  .right-panel button.wide.danger {
+    border-color: transparent;
+  }
+
+  .right-panel .path-ends [role="group"] > button[aria-pressed="true"] {
+    color: var(--inspector-action);
+  }
+
+  .right-panel .constraints-diagram:has([aria-disabled="true"]) {
+    opacity: 0.55;
+  }
+
+  .right-panel
+    .track-editor
+    :is(select, input):not(:focus, [aria-invalid="true"]) {
+    border-color: transparent;
+  }
+
+  .right-panel .gradient-stop-row > input {
+    height: var(--inspector-field-height);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .right-panel .gradient-stop-row > .gradient-variable {
+    padding-inline: 8px 24px;
+  }
+
+  .right-panel .wave-image-studio-title svg {
+    color: var(--text-secondary);
+  }
+
+  .right-panel .wave-image-studio-actions button:disabled {
+    background: var(--bg-input);
+    color: var(--text-muted);
+    border-color: transparent;
+    opacity: 1;
   }
 }

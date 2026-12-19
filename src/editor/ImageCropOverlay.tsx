@@ -323,7 +323,7 @@ export function ImageCropOverlay({
             position: "absolute",
             padding: 0,
             background: "#ffffff",
-            border: "1.5px solid var(--figma-blue, #0d99ff)",
+            border: "1.5px solid var(--forma-selection)",
             boxShadow: "0 1px 3px rgba(0, 0, 0, 0.28)",
             cursor: h.cursor,
             ...h.style,

@@ -29,17 +29,17 @@
   }
   .theater-dialog .flow-actions button.primary {
     color: white;
-    background: #116fce;
+    background: var(--forma-primary);
   }
   .theater-dialog .flow-actions button.primary:enabled:hover {
-    background: #117bdc;
+    background: var(--forma-primary-hover);
   }
   .theater-dialog .flow-actions button:disabled {
     opacity: 0.5;
   }
   .theater-dialog .flow-actions button:focus-visible,
   .flow-review input:focus-visible {
-    outline: 2px solid #74baff;
+    outline: 2px solid #b8ceff;
     outline-offset: 1px;
   }
   .theater-dialog .flow-toolbar button {
@@ -65,7 +65,7 @@
   }
   .flow-progress strong {
     flex: none;
-    color: #87caff;
+    color: #b8ceff;
     font-variant-numeric: tabular-nums;
   }
   .flow-progress span {
@@ -143,7 +143,7 @@
   }
   .flow-review li span {
     font-variant-numeric: tabular-nums;
-    color: #87caff;
+    color: #b8ceff;
   }
   .flow-review li strong {
     font-weight: 500;

@@ -266,7 +266,7 @@ export function CanvasRulers({
                     ? strip
                     : `calc(${selection.height} * var(--ruler-unit))`,
                 }}
-                fill="#0d99ff"
+                fill="var(--forma-selection)"
                 opacity={0.28}
               />
             )}

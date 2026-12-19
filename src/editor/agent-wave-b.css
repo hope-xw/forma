@@ -30,12 +30,12 @@
   }
 
   .wave-b-btn-primary {
-    background: var(--figma-blue);
+    background: var(--forma-primary);
     color: #ffffff;
   }
 
   .wave-b-btn-primary:hover:not(:disabled) {
-    background: var(--figma-blue-hover, #007be5);
+    background: var(--figma-blue-hover, #2134d5);
   }
 
   .wave-b-btn-primary.is-purple {
@@ -155,10 +155,14 @@
   }
 
   .wave-pin-marker.is-active {
-    background: var(--figma-blue);
+    background: var(--forma-primary);
     transform: translate(-50%, -110%) scale(1.1);
     box-shadow:
-      0 0 0 3px var(--figma-blue-tint, rgba(13, 153, 255, 0.28)),
+      0 0 0 3px
+        var(
+          --figma-blue-tint,
+          color-mix(in srgb, var(--forma-selection) 28%, transparent)
+        ),
       var(--shadow-popover);
   }
 
@@ -293,7 +297,7 @@
   }
 
   .wave-pin-summary-label svg {
-    color: var(--figma-purple);
+    color: var(--figma-purple-soft);
   }
 
   .wave-pin-summary-actions {
@@ -359,12 +363,15 @@
     align-items: center;
     justify-content: center;
     background: var(--figma-purple-tint, rgba(151, 71, 255, 0.16));
-    color: var(--figma-purple);
+    color: var(--figma-purple-soft);
     flex-shrink: 0;
   }
 
   .wave-modal-title-icon.is-blue {
-    background: var(--figma-blue-tint, rgba(13, 153, 255, 0.16));
+    background: var(
+      --figma-blue-tint,
+      color-mix(in srgb, var(--forma-selection) 16%, transparent)
+    );
     color: var(--figma-blue);
   }
 
@@ -764,7 +771,7 @@
     align-items: center;
     padding: 1px 6px;
     border-radius: 99px;
-    background: var(--figma-green);
+    background: var(--forma-success-solid);
     color: #ffffff;
     font-size: 10px;
     font-weight: 600;
@@ -779,14 +786,14 @@
     gap: 4px;
     border-radius: 999px;
     padding: 3px 10px;
-    background: var(--figma-blue);
+    background: var(--forma-primary);
     border-color: var(--figma-blue);
     color: #ffffff;
     font-weight: 600;
   }
 
   .agent-undo-bar button.wave-play-prototype-pill:hover:not(:disabled) {
-    background: var(--figma-blue-hover, #007be5);
-    border-color: var(--figma-blue-hover, #007be5);
+    background: var(--figma-blue-hover, #2134d5);
+    border-color: var(--figma-blue-hover, #2134d5);
   }
 }

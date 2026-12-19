@@ -61,7 +61,7 @@ export function LayoutBreakpoints({
         {activeMaxWidth !== undefined && ` · 当前 ≤ ${activeMaxWidth}`}
       </summary>
       {rules.map((r, i) => (
-        <fieldset key={i} disabled={disabled}>
+        <fieldset key={r.maxWidth} disabled={disabled}>
           <legend>
             <span>
               {activeMaxWidth === r.maxWidth && "当前 "}≤ {r.maxWidth} px

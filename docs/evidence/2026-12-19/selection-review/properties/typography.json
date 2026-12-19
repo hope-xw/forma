@@ -1,0 +1,3168 @@
+[
+  {
+    "selection": "text",
+    "targets": [
+      "text"
+    ],
+    "group": "typography",
+    "control": "文字详情",
+    "action": "480 px 短窗打开并检查内部文字尺寸保护",
+    "observed": "{\"bounds\":{\"x\":648,\"y\":205,\"width\":268,\"height\":263},\"disabled\":false}",
+    "status": "通过"
+  },
+  {
+    "selection": "text",
+    "targets": [
+      "text"
+    ],
+    "group": "typography",
+    "control": "最大行数截断",
+    "action": "输入 9 后 Esc，再输入 5 后 Enter",
+    "observed": "{\"initial\":\"0\",\"afterCancel\":\"0\",\"afterSubmit\":\"5\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "text",
+    "targets": [
+      "text"
+    ],
+    "group": "typography",
+    "control": "文字详情",
+    "action": "打开时切换至 title-hover",
+    "observed": "{\"open\":false}",
+    "status": "通过"
+  },
+  {
+    "selection": "text",
+    "targets": [
+      "text"
+    ],
+    "group": "typography",
+    "control": "最大行数截断",
+    "action": "撤销后返回原选区，Esc 关闭并归还焦点",
+    "observed": "{\"initial\":\"0\",\"afterUndo\":\"0\",\"closed\":true}",
+    "status": "通过"
+  },
+  {
+    "selection": "text",
+    "targets": [
+      "text"
+    ],
+    "group": "typography",
+    "control": "文本内容",
+    "action": "输入后取消",
+    "observed": "{\"old\":\"输入你的文字\",\"current\":\"输入你的文字\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "text",
+    "targets": [
+      "text"
+    ],
+    "group": "typography",
+    "control": "文本内容",
+    "action": "输入两行并切到 title-hover 保存",
+    "observed": "{\"changed\":[\"保留两行\\ntext\"],\"currentOther\":\"输入你的文字\",\"previousOther\":\"输入你的文字\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "text",
+    "targets": [
+      "text"
+    ],
+    "group": "typography",
+    "control": "文本内容",
+    "action": "返回原层，核对一次撤销",
+    "observed": "{\"old\":\"输入你的文字\",\"value\":\"输入你的文字\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "text",
+    "targets": [
+      "text"
+    ],
+    "group": "typography",
+    "control": "可变字体轴",
+    "action": "拒绝非法值，Esc，提交合法表达式并撤销",
+    "observed": "{\"orig\":\"\",\"failed\":true,\"cancel\":\"\",\"committed\":\"\\\"wght\\\" 510\",\"undo\":\"\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "text",
+    "targets": [
+      "text"
+    ],
+    "group": "typography",
+    "control": "OpenType 特性",
+    "action": "拒绝非法值，Esc，提交合法表达式并撤销",
+    "observed": "{\"orig\":\"\",\"failed\":true,\"cancel\":\"\",\"committed\":\"\\\"liga\\\" 1\",\"undo\":\"\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "text",
+    "targets": [
+      "text"
+    ],
+    "group": "typography",
+    "control": "锁定",
+    "action": "锁定选区并核对字体、字号、内容、高级特性、文件字体",
+    "observed": "[true,true,true,true,true]",
+    "status": "禁用"
+  },
+  {
+    "selection": "text",
+    "targets": [
+      "text"
+    ],
+    "group": "typography",
+    "control": "opsz 滑块",
+    "action": "方向键修改一次并撤销",
+    "observed": "{\"from\":\"14\",\"to\":\"15.36\",\"undo\":\"14\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "text",
+    "targets": [
+      "text"
+    ],
+    "group": "typography",
+    "control": "wght 滑块",
+    "action": "方向键修改一次并撤销",
+    "observed": "{\"from\":\"400\",\"to\":\"409\",\"undo\":\"400\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "text",
+    "targets": [
+      "text"
+    ],
+    "group": "typography",
+    "control": "GRAD 滑块",
+    "action": "方向键修改一次并撤销",
+    "observed": "{\"from\":\"0\",\"to\":\"3.5\",\"undo\":\"0\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "text",
+    "targets": [
+      "text"
+    ],
+    "group": "typography",
+    "control": "wdth 滑块",
+    "action": "方向键修改一次并撤销",
+    "observed": "{\"from\":\"100\",\"to\":\"101.26\",\"undo\":\"100\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "text",
+    "targets": [
+      "text"
+    ],
+    "group": "typography",
+    "control": "slnt 滑块",
+    "action": "方向键修改一次并撤销",
+    "observed": "{\"from\":\"0\",\"to\":\"-0.1\",\"undo\":\"0\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "text",
+    "targets": [
+      "text"
+    ],
+    "group": "typography",
+    "control": "XOPQ 滑块",
+    "action": "方向键修改一次并撤销",
+    "observed": "{\"from\":\"96\",\"to\":\"97.48\",\"undo\":\"96\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "text",
+    "targets": [
+      "text"
+    ],
+    "group": "typography",
+    "control": "YOPQ 滑块",
+    "action": "方向键修改一次并撤销",
+    "observed": "{\"from\":\"79\",\"to\":\"80.1\",\"undo\":\"79\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "text",
+    "targets": [
+      "text"
+    ],
+    "group": "typography",
+    "control": "XTRA 滑块",
+    "action": "方向键修改一次并撤销",
+    "observed": "{\"from\":\"468\",\"to\":\"470.8\",\"undo\":\"468\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "text",
+    "targets": [
+      "text"
+    ],
+    "group": "typography",
+    "control": "YTUC 滑块",
+    "action": "方向键修改一次并撤销",
+    "observed": "{\"from\":\"712\",\"to\":\"714.32\",\"undo\":\"712\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "text",
+    "targets": [
+      "text"
+    ],
+    "group": "typography",
+    "control": "YTLC 滑块",
+    "action": "方向键修改一次并撤销",
+    "observed": "{\"from\":\"514\",\"to\":\"515.54\",\"undo\":\"514\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "text",
+    "targets": [
+      "text"
+    ],
+    "group": "typography",
+    "control": "YTAS 滑块",
+    "action": "方向键修改一次并撤销",
+    "observed": "{\"from\":\"750\",\"to\":\"752.05\",\"undo\":\"750\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "text",
+    "targets": [
+      "text"
+    ],
+    "group": "typography",
+    "control": "YTDE 滑块",
+    "action": "方向键修改一次并撤销",
+    "observed": "{\"from\":\"-203\",\"to\":\"-200.93\",\"undo\":\"-203\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "text",
+    "targets": [
+      "text"
+    ],
+    "group": "typography",
+    "control": "YTFI 滑块",
+    "action": "方向键修改一次并撤销",
+    "observed": "{\"from\":\"738\",\"to\":\"740.28\",\"undo\":\"738\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "text",
+    "targets": [
+      "text"
+    ],
+    "group": "typography",
+    "control": "字重轴",
+    "action": "拖动中按 Esc，松手保存",
+    "observed": "{\"original\":\"400\",\"draft\":\"843.282860824742\",\"result\":\"400\",\"stored\":[\"\"]}",
+    "status": "通过",
+    "shot": "text-weight.png"
+  },
+  {
+    "selection": "text",
+    "targets": [
+      "text"
+    ],
+    "group": "typography",
+    "control": "字体特性 kern",
+    "action": "启用特性，撤销一次",
+    "observed": "{\"initial\":\"default\",\"on\":\"1\",\"back\":\"default\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "text",
+    "targets": [
+      "text"
+    ],
+    "group": "typography",
+    "control": "字体特性 liga",
+    "action": "启用特性，撤销一次",
+    "observed": "{\"initial\":\"default\",\"on\":\"1\",\"back\":\"default\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "text",
+    "targets": [
+      "text"
+    ],
+    "group": "typography",
+    "control": "字体特性 locl",
+    "action": "启用特性，撤销一次",
+    "observed": "{\"initial\":\"default\",\"on\":\"1\",\"back\":\"default\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "text",
+    "targets": [
+      "text"
+    ],
+    "group": "typography",
+    "control": "字体特性 pnum",
+    "action": "启用特性，撤销一次",
+    "observed": "{\"initial\":\"default\",\"on\":\"1\",\"back\":\"default\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "button",
+    "targets": [
+      "button"
+    ],
+    "group": "typography",
+    "control": "文字详情",
+    "action": "480 px 短窗打开并检查内部文字尺寸保护",
+    "observed": "{\"bounds\":{\"x\":648,\"y\":205,\"width\":268,\"height\":263},\"disabled\":false}",
+    "status": "通过"
+  },
+  {
+    "selection": "button",
+    "targets": [
+      "button"
+    ],
+    "group": "typography",
+    "control": "最大行数截断",
+    "action": "输入 9 后 Esc，再输入 5 后 Enter",
+    "observed": "{\"initial\":\"0\",\"afterCancel\":\"0\",\"afterSubmit\":\"5\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "button",
+    "targets": [
+      "button"
+    ],
+    "group": "typography",
+    "control": "文字详情",
+    "action": "打开时切换至 text",
+    "observed": "{\"open\":false}",
+    "status": "通过"
+  },
+  {
+    "selection": "button",
+    "targets": [
+      "button"
+    ],
+    "group": "typography",
+    "control": "最大行数截断",
+    "action": "撤销后返回原选区，Esc 关闭并归还焦点",
+    "observed": "{\"initial\":\"0\",\"afterUndo\":\"0\",\"closed\":true}",
+    "status": "通过"
+  },
+  {
+    "selection": "button",
+    "targets": [
+      "button"
+    ],
+    "group": "typography",
+    "control": "文本内容",
+    "action": "输入后取消",
+    "observed": "{\"old\":\"继续\",\"current\":\"继续\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "button",
+    "targets": [
+      "button"
+    ],
+    "group": "typography",
+    "control": "文本内容",
+    "action": "输入两行并切到 text 保存",
+    "observed": "{\"changed\":[\"保留两行\\nbutton\"],\"currentOther\":\"输入你的文字\",\"previousOther\":\"输入你的文字\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "button",
+    "targets": [
+      "button"
+    ],
+    "group": "typography",
+    "control": "文本内容",
+    "action": "返回原层，核对一次撤销",
+    "observed": "{\"old\":\"继续\",\"value\":\"继续\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "button",
+    "targets": [
+      "button"
+    ],
+    "group": "typography",
+    "control": "可变字体轴",
+    "action": "拒绝非法值，Esc，提交合法表达式并撤销",
+    "observed": "{\"orig\":\"\",\"failed\":true,\"cancel\":\"\",\"committed\":\"\\\"wght\\\" 510\",\"undo\":\"\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "button",
+    "targets": [
+      "button"
+    ],
+    "group": "typography",
+    "control": "OpenType 特性",
+    "action": "拒绝非法值，Esc，提交合法表达式并撤销",
+    "observed": "{\"orig\":\"\",\"failed\":true,\"cancel\":\"\",\"committed\":\"\\\"liga\\\" 1\",\"undo\":\"\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "button",
+    "targets": [
+      "button"
+    ],
+    "group": "typography",
+    "control": "锁定",
+    "action": "锁定选区并核对字体、字号、内容、高级特性、文件字体",
+    "observed": "[true,true,true,true,true]",
+    "status": "禁用"
+  },
+  {
+    "selection": "button",
+    "targets": [
+      "button"
+    ],
+    "group": "typography",
+    "control": "opsz 滑块",
+    "action": "方向键修改一次并撤销",
+    "observed": "{\"from\":\"14\",\"to\":\"15.36\",\"undo\":\"14\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "button",
+    "targets": [
+      "button"
+    ],
+    "group": "typography",
+    "control": "wght 滑块",
+    "action": "方向键修改一次并撤销",
+    "observed": "{\"from\":\"400\",\"to\":\"409\",\"undo\":\"400\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "button",
+    "targets": [
+      "button"
+    ],
+    "group": "typography",
+    "control": "GRAD 滑块",
+    "action": "方向键修改一次并撤销",
+    "observed": "{\"from\":\"0\",\"to\":\"3.5\",\"undo\":\"0\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "button",
+    "targets": [
+      "button"
+    ],
+    "group": "typography",
+    "control": "wdth 滑块",
+    "action": "方向键修改一次并撤销",
+    "observed": "{\"from\":\"100\",\"to\":\"101.26\",\"undo\":\"100\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "button",
+    "targets": [
+      "button"
+    ],
+    "group": "typography",
+    "control": "slnt 滑块",
+    "action": "方向键修改一次并撤销",
+    "observed": "{\"from\":\"0\",\"to\":\"-0.1\",\"undo\":\"0\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "button",
+    "targets": [
+      "button"
+    ],
+    "group": "typography",
+    "control": "XOPQ 滑块",
+    "action": "方向键修改一次并撤销",
+    "observed": "{\"from\":\"96\",\"to\":\"97.48\",\"undo\":\"96\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "button",
+    "targets": [
+      "button"
+    ],
+    "group": "typography",
+    "control": "YOPQ 滑块",
+    "action": "方向键修改一次并撤销",
+    "observed": "{\"from\":\"79\",\"to\":\"80.1\",\"undo\":\"79\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "button",
+    "targets": [
+      "button"
+    ],
+    "group": "typography",
+    "control": "XTRA 滑块",
+    "action": "方向键修改一次并撤销",
+    "observed": "{\"from\":\"468\",\"to\":\"470.8\",\"undo\":\"468\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "button",
+    "targets": [
+      "button"
+    ],
+    "group": "typography",
+    "control": "YTUC 滑块",
+    "action": "方向键修改一次并撤销",
+    "observed": "{\"from\":\"712\",\"to\":\"714.32\",\"undo\":\"712\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "button",
+    "targets": [
+      "button"
+    ],
+    "group": "typography",
+    "control": "YTLC 滑块",
+    "action": "方向键修改一次并撤销",
+    "observed": "{\"from\":\"514\",\"to\":\"515.54\",\"undo\":\"514\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "button",
+    "targets": [
+      "button"
+    ],
+    "group": "typography",
+    "control": "YTAS 滑块",
+    "action": "方向键修改一次并撤销",
+    "observed": "{\"from\":\"750\",\"to\":\"752.05\",\"undo\":\"750\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "button",
+    "targets": [
+      "button"
+    ],
+    "group": "typography",
+    "control": "YTDE 滑块",
+    "action": "方向键修改一次并撤销",
+    "observed": "{\"from\":\"-203\",\"to\":\"-200.93\",\"undo\":\"-203\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "button",
+    "targets": [
+      "button"
+    ],
+    "group": "typography",
+    "control": "YTFI 滑块",
+    "action": "方向键修改一次并撤销",
+    "observed": "{\"from\":\"738\",\"to\":\"740.28\",\"undo\":\"738\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "button",
+    "targets": [
+      "button"
+    ],
+    "group": "typography",
+    "control": "字重轴",
+    "action": "拖动中按 Esc，松手保存",
+    "observed": "{\"original\":\"400\",\"draft\":\"843.282860824742\",\"result\":\"400\",\"stored\":[\"\"]}",
+    "status": "通过"
+  },
+  {
+    "selection": "button",
+    "targets": [
+      "button"
+    ],
+    "group": "typography",
+    "control": "字体特性 kern",
+    "action": "启用特性，撤销一次",
+    "observed": "{\"initial\":\"default\",\"on\":\"1\",\"back\":\"default\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "button",
+    "targets": [
+      "button"
+    ],
+    "group": "typography",
+    "control": "字体特性 liga",
+    "action": "启用特性，撤销一次",
+    "observed": "{\"initial\":\"default\",\"on\":\"1\",\"back\":\"default\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "button",
+    "targets": [
+      "button"
+    ],
+    "group": "typography",
+    "control": "字体特性 locl",
+    "action": "启用特性，撤销一次",
+    "observed": "{\"initial\":\"default\",\"on\":\"1\",\"back\":\"default\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "button",
+    "targets": [
+      "button"
+    ],
+    "group": "typography",
+    "control": "字体特性 pnum",
+    "action": "启用特性，撤销一次",
+    "observed": "{\"initial\":\"default\",\"on\":\"1\",\"back\":\"default\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "rich-text",
+    "targets": [
+      "rich-text"
+    ],
+    "group": "typography",
+    "control": "文字详情",
+    "action": "480 px 短窗打开并检查内部文字尺寸保护",
+    "observed": "{\"bounds\":{\"x\":648,\"y\":205,\"width\":268,\"height\":263},\"disabled\":false}",
+    "status": "通过"
+  },
+  {
+    "selection": "rich-text",
+    "targets": [
+      "rich-text"
+    ],
+    "group": "typography",
+    "control": "最大行数截断",
+    "action": "输入 9 后 Esc，再输入 5 后 Enter",
+    "observed": "{\"initial\":\"0\",\"afterCancel\":\"0\",\"afterSubmit\":\"5\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "rich-text",
+    "targets": [
+      "rich-text"
+    ],
+    "group": "typography",
+    "control": "文字详情",
+    "action": "打开时切换至 text",
+    "observed": "{\"open\":false}",
+    "status": "通过"
+  },
+  {
+    "selection": "rich-text",
+    "targets": [
+      "rich-text"
+    ],
+    "group": "typography",
+    "control": "最大行数截断",
+    "action": "撤销后返回原选区，Esc 关闭并归还焦点",
+    "observed": "{\"initial\":\"0\",\"afterUndo\":\"0\",\"closed\":true}",
+    "status": "通过"
+  },
+  {
+    "selection": "rich-text",
+    "targets": [
+      "rich-text"
+    ],
+    "group": "typography",
+    "control": "文本内容",
+    "action": "输入后取消",
+    "observed": "{\"old\":\"套餐 ¥99\",\"current\":\"套餐 ¥99\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "rich-text",
+    "targets": [
+      "rich-text"
+    ],
+    "group": "typography",
+    "control": "文本内容",
+    "action": "输入两行并切到 text 保存",
+    "observed": "{\"changed\":[\"保留两行\\nrich-text\"],\"currentOther\":\"输入你的文字\",\"previousOther\":\"输入你的文字\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "rich-text",
+    "targets": [
+      "rich-text"
+    ],
+    "group": "typography",
+    "control": "文本内容",
+    "action": "返回原层，核对一次撤销",
+    "observed": "{\"old\":\"套餐 ¥99\",\"value\":\"套餐 ¥99\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "rich-text",
+    "targets": [
+      "rich-text"
+    ],
+    "group": "typography",
+    "control": "可变字体轴",
+    "action": "拒绝非法值，Esc，提交合法表达式并撤销",
+    "observed": "{\"orig\":\"\",\"failed\":true,\"cancel\":\"\",\"committed\":\"\\\"wght\\\" 510\",\"undo\":\"\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "rich-text",
+    "targets": [
+      "rich-text"
+    ],
+    "group": "typography",
+    "control": "OpenType 特性",
+    "action": "拒绝非法值，Esc，提交合法表达式并撤销",
+    "observed": "{\"orig\":\"\",\"failed\":true,\"cancel\":\"\",\"committed\":\"\\\"liga\\\" 1\",\"undo\":\"\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "rich-text",
+    "targets": [
+      "rich-text"
+    ],
+    "group": "typography",
+    "control": "锁定",
+    "action": "锁定选区并核对字体、字号、内容、高级特性、文件字体",
+    "observed": "[true,true,true,true,true]",
+    "status": "禁用"
+  },
+  {
+    "selection": "rich-text",
+    "targets": [
+      "rich-text"
+    ],
+    "group": "typography",
+    "control": "opsz 滑块",
+    "action": "方向键修改一次并撤销",
+    "observed": "{\"from\":\"14\",\"to\":\"15.36\",\"undo\":\"14\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "rich-text",
+    "targets": [
+      "rich-text"
+    ],
+    "group": "typography",
+    "control": "wght 滑块",
+    "action": "方向键修改一次并撤销",
+    "observed": "{\"from\":\"400\",\"to\":\"409\",\"undo\":\"400\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "rich-text",
+    "targets": [
+      "rich-text"
+    ],
+    "group": "typography",
+    "control": "GRAD 滑块",
+    "action": "方向键修改一次并撤销",
+    "observed": "{\"from\":\"0\",\"to\":\"3.5\",\"undo\":\"0\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "rich-text",
+    "targets": [
+      "rich-text"
+    ],
+    "group": "typography",
+    "control": "wdth 滑块",
+    "action": "方向键修改一次并撤销",
+    "observed": "{\"from\":\"100\",\"to\":\"101.26\",\"undo\":\"100\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "rich-text",
+    "targets": [
+      "rich-text"
+    ],
+    "group": "typography",
+    "control": "slnt 滑块",
+    "action": "方向键修改一次并撤销",
+    "observed": "{\"from\":\"0\",\"to\":\"-0.1\",\"undo\":\"0\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "rich-text",
+    "targets": [
+      "rich-text"
+    ],
+    "group": "typography",
+    "control": "XOPQ 滑块",
+    "action": "方向键修改一次并撤销",
+    "observed": "{\"from\":\"96\",\"to\":\"97.48\",\"undo\":\"96\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "rich-text",
+    "targets": [
+      "rich-text"
+    ],
+    "group": "typography",
+    "control": "YOPQ 滑块",
+    "action": "方向键修改一次并撤销",
+    "observed": "{\"from\":\"79\",\"to\":\"80.1\",\"undo\":\"79\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "rich-text",
+    "targets": [
+      "rich-text"
+    ],
+    "group": "typography",
+    "control": "XTRA 滑块",
+    "action": "方向键修改一次并撤销",
+    "observed": "{\"from\":\"468\",\"to\":\"470.8\",\"undo\":\"468\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "rich-text",
+    "targets": [
+      "rich-text"
+    ],
+    "group": "typography",
+    "control": "YTUC 滑块",
+    "action": "方向键修改一次并撤销",
+    "observed": "{\"from\":\"712\",\"to\":\"714.32\",\"undo\":\"712\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "rich-text",
+    "targets": [
+      "rich-text"
+    ],
+    "group": "typography",
+    "control": "YTLC 滑块",
+    "action": "方向键修改一次并撤销",
+    "observed": "{\"from\":\"514\",\"to\":\"515.54\",\"undo\":\"514\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "rich-text",
+    "targets": [
+      "rich-text"
+    ],
+    "group": "typography",
+    "control": "YTAS 滑块",
+    "action": "方向键修改一次并撤销",
+    "observed": "{\"from\":\"750\",\"to\":\"752.05\",\"undo\":\"750\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "rich-text",
+    "targets": [
+      "rich-text"
+    ],
+    "group": "typography",
+    "control": "YTDE 滑块",
+    "action": "方向键修改一次并撤销",
+    "observed": "{\"from\":\"-203\",\"to\":\"-200.93\",\"undo\":\"-203\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "rich-text",
+    "targets": [
+      "rich-text"
+    ],
+    "group": "typography",
+    "control": "YTFI 滑块",
+    "action": "方向键修改一次并撤销",
+    "observed": "{\"from\":\"738\",\"to\":\"740.28\",\"undo\":\"738\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "rich-text",
+    "targets": [
+      "rich-text"
+    ],
+    "group": "typography",
+    "control": "字重轴",
+    "action": "拖动中按 Esc，松手保存",
+    "observed": "{\"original\":\"400\",\"draft\":\"843.282860824742\",\"result\":\"400\",\"stored\":[\"\"]}",
+    "status": "通过"
+  },
+  {
+    "selection": "rich-text",
+    "targets": [
+      "rich-text"
+    ],
+    "group": "typography",
+    "control": "字体特性 kern",
+    "action": "启用特性，撤销一次",
+    "observed": "{\"initial\":\"default\",\"on\":\"1\",\"back\":\"default\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "rich-text",
+    "targets": [
+      "rich-text"
+    ],
+    "group": "typography",
+    "control": "字体特性 liga",
+    "action": "启用特性，撤销一次",
+    "observed": "{\"initial\":\"default\",\"on\":\"1\",\"back\":\"default\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "rich-text",
+    "targets": [
+      "rich-text"
+    ],
+    "group": "typography",
+    "control": "字体特性 locl",
+    "action": "启用特性，撤销一次",
+    "observed": "{\"initial\":\"default\",\"on\":\"1\",\"back\":\"default\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "rich-text",
+    "targets": [
+      "rich-text"
+    ],
+    "group": "typography",
+    "control": "字体特性 pnum",
+    "action": "启用特性，撤销一次",
+    "observed": "{\"initial\":\"default\",\"on\":\"1\",\"back\":\"default\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "title-normal",
+    "targets": [
+      "title-normal"
+    ],
+    "group": "typography",
+    "control": "文字详情",
+    "action": "480 px 短窗打开并检查内部文字尺寸保护",
+    "observed": "{\"bounds\":{\"x\":648,\"y\":205,\"width\":268,\"height\":263},\"disabled\":false}",
+    "status": "通过"
+  },
+  {
+    "selection": "title-normal",
+    "targets": [
+      "title-normal"
+    ],
+    "group": "typography",
+    "control": "最大行数截断",
+    "action": "输入 9 后 Esc，再输入 5 后 Enter",
+    "observed": "{\"initial\":\"0\",\"afterCancel\":\"0\",\"afterSubmit\":\"5\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "title-normal",
+    "targets": [
+      "title-normal"
+    ],
+    "group": "typography",
+    "control": "文字详情",
+    "action": "打开时切换至 text",
+    "observed": "{\"open\":false}",
+    "status": "通过"
+  },
+  {
+    "selection": "title-normal",
+    "targets": [
+      "title-normal"
+    ],
+    "group": "typography",
+    "control": "最大行数截断",
+    "action": "撤销后返回原选区，Esc 关闭并归还焦点",
+    "observed": "{\"initial\":\"0\",\"afterUndo\":\"0\",\"closed\":true}",
+    "status": "通过"
+  },
+  {
+    "selection": "title-normal",
+    "targets": [
+      "title-normal"
+    ],
+    "group": "typography",
+    "control": "文本内容",
+    "action": "输入后取消",
+    "observed": "{\"old\":\"输入你的文字\",\"current\":\"输入你的文字\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "title-normal",
+    "targets": [
+      "title-normal"
+    ],
+    "group": "typography",
+    "control": "文本内容",
+    "action": "输入两行并切到 text 保存",
+    "observed": "{\"changed\":[\"保留两行\\ntitle-normal\"],\"currentOther\":\"输入你的文字\",\"previousOther\":\"输入你的文字\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "title-normal",
+    "targets": [
+      "title-normal"
+    ],
+    "group": "typography",
+    "control": "文本内容",
+    "action": "返回原层，核对一次撤销",
+    "observed": "{\"old\":\"输入你的文字\",\"value\":\"输入你的文字\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "title-normal",
+    "targets": [
+      "title-normal"
+    ],
+    "group": "typography",
+    "control": "可变字体轴",
+    "action": "拒绝非法值，Esc，提交合法表达式并撤销",
+    "observed": "{\"orig\":\"\",\"failed\":true,\"cancel\":\"\",\"committed\":\"\\\"wght\\\" 510\",\"undo\":\"\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "title-normal",
+    "targets": [
+      "title-normal"
+    ],
+    "group": "typography",
+    "control": "OpenType 特性",
+    "action": "拒绝非法值，Esc，提交合法表达式并撤销",
+    "observed": "{\"orig\":\"\",\"failed\":true,\"cancel\":\"\",\"committed\":\"\\\"liga\\\" 1\",\"undo\":\"\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "title-normal",
+    "targets": [
+      "title-normal"
+    ],
+    "group": "typography",
+    "control": "锁定",
+    "action": "锁定选区并核对字体、字号、内容、高级特性、文件字体",
+    "observed": "[true,true,true,true,true]",
+    "status": "禁用"
+  },
+  {
+    "selection": "title-normal",
+    "targets": [
+      "title-normal"
+    ],
+    "group": "typography",
+    "control": "opsz 滑块",
+    "action": "方向键修改一次并撤销",
+    "observed": "{\"from\":\"14\",\"to\":\"15.36\",\"undo\":\"14\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "title-normal",
+    "targets": [
+      "title-normal"
+    ],
+    "group": "typography",
+    "control": "wght 滑块",
+    "action": "方向键修改一次并撤销",
+    "observed": "{\"from\":\"400\",\"to\":\"409\",\"undo\":\"400\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "title-normal",
+    "targets": [
+      "title-normal"
+    ],
+    "group": "typography",
+    "control": "GRAD 滑块",
+    "action": "方向键修改一次并撤销",
+    "observed": "{\"from\":\"0\",\"to\":\"3.5\",\"undo\":\"0\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "title-normal",
+    "targets": [
+      "title-normal"
+    ],
+    "group": "typography",
+    "control": "wdth 滑块",
+    "action": "方向键修改一次并撤销",
+    "observed": "{\"from\":\"100\",\"to\":\"101.26\",\"undo\":\"100\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "title-normal",
+    "targets": [
+      "title-normal"
+    ],
+    "group": "typography",
+    "control": "slnt 滑块",
+    "action": "方向键修改一次并撤销",
+    "observed": "{\"from\":\"0\",\"to\":\"-0.1\",\"undo\":\"0\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "title-normal",
+    "targets": [
+      "title-normal"
+    ],
+    "group": "typography",
+    "control": "XOPQ 滑块",
+    "action": "方向键修改一次并撤销",
+    "observed": "{\"from\":\"96\",\"to\":\"97.48\",\"undo\":\"96\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "title-normal",
+    "targets": [
+      "title-normal"
+    ],
+    "group": "typography",
+    "control": "YOPQ 滑块",
+    "action": "方向键修改一次并撤销",
+    "observed": "{\"from\":\"79\",\"to\":\"80.1\",\"undo\":\"79\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "title-normal",
+    "targets": [
+      "title-normal"
+    ],
+    "group": "typography",
+    "control": "XTRA 滑块",
+    "action": "方向键修改一次并撤销",
+    "observed": "{\"from\":\"468\",\"to\":\"470.8\",\"undo\":\"468\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "title-normal",
+    "targets": [
+      "title-normal"
+    ],
+    "group": "typography",
+    "control": "YTUC 滑块",
+    "action": "方向键修改一次并撤销",
+    "observed": "{\"from\":\"712\",\"to\":\"714.32\",\"undo\":\"712\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "title-normal",
+    "targets": [
+      "title-normal"
+    ],
+    "group": "typography",
+    "control": "YTLC 滑块",
+    "action": "方向键修改一次并撤销",
+    "observed": "{\"from\":\"514\",\"to\":\"515.54\",\"undo\":\"514\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "title-normal",
+    "targets": [
+      "title-normal"
+    ],
+    "group": "typography",
+    "control": "YTAS 滑块",
+    "action": "方向键修改一次并撤销",
+    "observed": "{\"from\":\"750\",\"to\":\"752.05\",\"undo\":\"750\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "title-normal",
+    "targets": [
+      "title-normal"
+    ],
+    "group": "typography",
+    "control": "YTDE 滑块",
+    "action": "方向键修改一次并撤销",
+    "observed": "{\"from\":\"-203\",\"to\":\"-200.93\",\"undo\":\"-203\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "title-normal",
+    "targets": [
+      "title-normal"
+    ],
+    "group": "typography",
+    "control": "YTFI 滑块",
+    "action": "方向键修改一次并撤销",
+    "observed": "{\"from\":\"738\",\"to\":\"740.28\",\"undo\":\"738\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "title-normal",
+    "targets": [
+      "title-normal"
+    ],
+    "group": "typography",
+    "control": "字重轴",
+    "action": "拖动中按 Esc，松手保存",
+    "observed": "{\"original\":\"400\",\"draft\":\"843.282860824742\",\"result\":\"400\",\"stored\":[\"\"]}",
+    "status": "通过"
+  },
+  {
+    "selection": "title-normal",
+    "targets": [
+      "title-normal"
+    ],
+    "group": "typography",
+    "control": "字体特性 kern",
+    "action": "启用特性，撤销一次",
+    "observed": "{\"initial\":\"default\",\"on\":\"1\",\"back\":\"default\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "title-normal",
+    "targets": [
+      "title-normal"
+    ],
+    "group": "typography",
+    "control": "字体特性 liga",
+    "action": "启用特性，撤销一次",
+    "observed": "{\"initial\":\"default\",\"on\":\"1\",\"back\":\"default\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "title-normal",
+    "targets": [
+      "title-normal"
+    ],
+    "group": "typography",
+    "control": "字体特性 locl",
+    "action": "启用特性，撤销一次",
+    "observed": "{\"initial\":\"default\",\"on\":\"1\",\"back\":\"default\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "title-normal",
+    "targets": [
+      "title-normal"
+    ],
+    "group": "typography",
+    "control": "字体特性 pnum",
+    "action": "启用特性，撤销一次",
+    "observed": "{\"initial\":\"default\",\"on\":\"1\",\"back\":\"default\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "title-hover",
+    "targets": [
+      "title-hover"
+    ],
+    "group": "typography",
+    "control": "文字详情",
+    "action": "480 px 短窗打开并检查内部文字尺寸保护",
+    "observed": "{\"bounds\":{\"x\":648,\"y\":205,\"width\":268,\"height\":263},\"disabled\":false}",
+    "status": "通过"
+  },
+  {
+    "selection": "title-hover",
+    "targets": [
+      "title-hover"
+    ],
+    "group": "typography",
+    "control": "最大行数截断",
+    "action": "输入 9 后 Esc，再输入 5 后 Enter",
+    "observed": "{\"initial\":\"0\",\"afterCancel\":\"0\",\"afterSubmit\":\"5\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "title-hover",
+    "targets": [
+      "title-hover"
+    ],
+    "group": "typography",
+    "control": "文字详情",
+    "action": "打开时切换至 text",
+    "observed": "{\"open\":false}",
+    "status": "通过"
+  },
+  {
+    "selection": "title-hover",
+    "targets": [
+      "title-hover"
+    ],
+    "group": "typography",
+    "control": "最大行数截断",
+    "action": "撤销后返回原选区，Esc 关闭并归还焦点",
+    "observed": "{\"initial\":\"0\",\"afterUndo\":\"0\",\"closed\":true}",
+    "status": "通过"
+  },
+  {
+    "selection": "title-hover",
+    "targets": [
+      "title-hover"
+    ],
+    "group": "typography",
+    "control": "文本内容",
+    "action": "输入后取消",
+    "observed": "{\"old\":\"输入你的文字\",\"current\":\"输入你的文字\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "title-hover",
+    "targets": [
+      "title-hover"
+    ],
+    "group": "typography",
+    "control": "文本内容",
+    "action": "输入两行并切到 text 保存",
+    "observed": "{\"changed\":[\"保留两行\\ntitle-hover\"],\"currentOther\":\"输入你的文字\",\"previousOther\":\"输入你的文字\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "title-hover",
+    "targets": [
+      "title-hover"
+    ],
+    "group": "typography",
+    "control": "文本内容",
+    "action": "返回原层，核对一次撤销",
+    "observed": "{\"old\":\"输入你的文字\",\"value\":\"输入你的文字\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "title-hover",
+    "targets": [
+      "title-hover"
+    ],
+    "group": "typography",
+    "control": "可变字体轴",
+    "action": "拒绝非法值，Esc，提交合法表达式并撤销",
+    "observed": "{\"orig\":\"\",\"failed\":true,\"cancel\":\"\",\"committed\":\"\\\"wght\\\" 510\",\"undo\":\"\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "title-hover",
+    "targets": [
+      "title-hover"
+    ],
+    "group": "typography",
+    "control": "OpenType 特性",
+    "action": "拒绝非法值，Esc，提交合法表达式并撤销",
+    "observed": "{\"orig\":\"\",\"failed\":true,\"cancel\":\"\",\"committed\":\"\\\"liga\\\" 1\",\"undo\":\"\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "title-hover",
+    "targets": [
+      "title-hover"
+    ],
+    "group": "typography",
+    "control": "锁定",
+    "action": "锁定选区并核对字体、字号、内容、高级特性、文件字体",
+    "observed": "[true,true,true,true,true]",
+    "status": "禁用"
+  },
+  {
+    "selection": "title-hover",
+    "targets": [
+      "title-hover"
+    ],
+    "group": "typography",
+    "control": "opsz 滑块",
+    "action": "方向键修改一次并撤销",
+    "observed": "{\"from\":\"14\",\"to\":\"15.36\",\"undo\":\"14\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "title-hover",
+    "targets": [
+      "title-hover"
+    ],
+    "group": "typography",
+    "control": "wght 滑块",
+    "action": "方向键修改一次并撤销",
+    "observed": "{\"from\":\"400\",\"to\":\"409\",\"undo\":\"400\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "title-hover",
+    "targets": [
+      "title-hover"
+    ],
+    "group": "typography",
+    "control": "GRAD 滑块",
+    "action": "方向键修改一次并撤销",
+    "observed": "{\"from\":\"0\",\"to\":\"3.5\",\"undo\":\"0\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "title-hover",
+    "targets": [
+      "title-hover"
+    ],
+    "group": "typography",
+    "control": "wdth 滑块",
+    "action": "方向键修改一次并撤销",
+    "observed": "{\"from\":\"100\",\"to\":\"101.26\",\"undo\":\"100\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "title-hover",
+    "targets": [
+      "title-hover"
+    ],
+    "group": "typography",
+    "control": "slnt 滑块",
+    "action": "方向键修改一次并撤销",
+    "observed": "{\"from\":\"0\",\"to\":\"-0.1\",\"undo\":\"0\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "title-hover",
+    "targets": [
+      "title-hover"
+    ],
+    "group": "typography",
+    "control": "XOPQ 滑块",
+    "action": "方向键修改一次并撤销",
+    "observed": "{\"from\":\"96\",\"to\":\"97.48\",\"undo\":\"96\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "title-hover",
+    "targets": [
+      "title-hover"
+    ],
+    "group": "typography",
+    "control": "YOPQ 滑块",
+    "action": "方向键修改一次并撤销",
+    "observed": "{\"from\":\"79\",\"to\":\"80.1\",\"undo\":\"79\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "title-hover",
+    "targets": [
+      "title-hover"
+    ],
+    "group": "typography",
+    "control": "XTRA 滑块",
+    "action": "方向键修改一次并撤销",
+    "observed": "{\"from\":\"468\",\"to\":\"470.8\",\"undo\":\"468\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "title-hover",
+    "targets": [
+      "title-hover"
+    ],
+    "group": "typography",
+    "control": "YTUC 滑块",
+    "action": "方向键修改一次并撤销",
+    "observed": "{\"from\":\"712\",\"to\":\"714.32\",\"undo\":\"712\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "title-hover",
+    "targets": [
+      "title-hover"
+    ],
+    "group": "typography",
+    "control": "YTLC 滑块",
+    "action": "方向键修改一次并撤销",
+    "observed": "{\"from\":\"514\",\"to\":\"515.54\",\"undo\":\"514\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "title-hover",
+    "targets": [
+      "title-hover"
+    ],
+    "group": "typography",
+    "control": "YTAS 滑块",
+    "action": "方向键修改一次并撤销",
+    "observed": "{\"from\":\"750\",\"to\":\"752.05\",\"undo\":\"750\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "title-hover",
+    "targets": [
+      "title-hover"
+    ],
+    "group": "typography",
+    "control": "YTDE 滑块",
+    "action": "方向键修改一次并撤销",
+    "observed": "{\"from\":\"-203\",\"to\":\"-200.93\",\"undo\":\"-203\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "title-hover",
+    "targets": [
+      "title-hover"
+    ],
+    "group": "typography",
+    "control": "YTFI 滑块",
+    "action": "方向键修改一次并撤销",
+    "observed": "{\"from\":\"738\",\"to\":\"740.28\",\"undo\":\"738\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "title-hover",
+    "targets": [
+      "title-hover"
+    ],
+    "group": "typography",
+    "control": "字重轴",
+    "action": "拖动中按 Esc，松手保存",
+    "observed": "{\"original\":\"400\",\"draft\":\"843.282860824742\",\"result\":\"400\",\"stored\":[\"\"]}",
+    "status": "通过"
+  },
+  {
+    "selection": "title-hover",
+    "targets": [
+      "title-hover"
+    ],
+    "group": "typography",
+    "control": "字体特性 kern",
+    "action": "启用特性，撤销一次",
+    "observed": "{\"initial\":\"default\",\"on\":\"1\",\"back\":\"default\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "title-hover",
+    "targets": [
+      "title-hover"
+    ],
+    "group": "typography",
+    "control": "字体特性 liga",
+    "action": "启用特性，撤销一次",
+    "observed": "{\"initial\":\"default\",\"on\":\"1\",\"back\":\"default\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "title-hover",
+    "targets": [
+      "title-hover"
+    ],
+    "group": "typography",
+    "control": "字体特性 locl",
+    "action": "启用特性，撤销一次",
+    "observed": "{\"initial\":\"default\",\"on\":\"1\",\"back\":\"default\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "title-hover",
+    "targets": [
+      "title-hover"
+    ],
+    "group": "typography",
+    "control": "字体特性 pnum",
+    "action": "启用特性，撤销一次",
+    "observed": "{\"initial\":\"default\",\"on\":\"1\",\"back\":\"default\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "nested-normal",
+    "targets": [
+      "nested-normal"
+    ],
+    "group": "typography",
+    "control": "文字详情",
+    "action": "480 px 短窗打开并检查内部文字尺寸保护",
+    "observed": "{\"bounds\":{\"x\":648,\"y\":205,\"width\":268,\"height\":263},\"disabled\":true}",
+    "status": "禁用"
+  },
+  {
+    "selection": "nested-normal",
+    "targets": [
+      "nested-normal"
+    ],
+    "group": "typography",
+    "control": "最大行数截断",
+    "action": "输入 9 后 Esc，再输入 5 后 Enter",
+    "observed": "{\"initial\":\"0\",\"afterCancel\":\"0\",\"afterSubmit\":\"5\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "nested-normal",
+    "targets": [
+      "nested-normal"
+    ],
+    "group": "typography",
+    "control": "文字详情",
+    "action": "打开时切换至 text",
+    "observed": "{\"open\":false}",
+    "status": "通过"
+  },
+  {
+    "selection": "nested-normal",
+    "targets": [
+      "nested-normal"
+    ],
+    "group": "typography",
+    "control": "最大行数截断",
+    "action": "撤销后返回原选区，Esc 关闭并归还焦点",
+    "observed": "{\"initial\":\"0\",\"afterUndo\":\"0\",\"closed\":true}",
+    "status": "通过"
+  },
+  {
+    "selection": "nested-normal",
+    "targets": [
+      "nested-normal"
+    ],
+    "group": "typography",
+    "control": "文本内容",
+    "action": "输入后取消",
+    "observed": "{\"old\":\"输入你的文字\",\"current\":\"输入你的文字\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "nested-normal",
+    "targets": [
+      "nested-normal"
+    ],
+    "group": "typography",
+    "control": "文本内容",
+    "action": "输入两行并切到 text 保存",
+    "observed": "{\"changed\":[\"保留两行\\nnested-normal\"],\"currentOther\":\"输入你的文字\",\"previousOther\":\"输入你的文字\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "nested-normal",
+    "targets": [
+      "nested-normal"
+    ],
+    "group": "typography",
+    "control": "文本内容",
+    "action": "返回原层，核对一次撤销",
+    "observed": "{\"old\":\"输入你的文字\",\"value\":\"输入你的文字\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "nested-normal",
+    "targets": [
+      "nested-normal"
+    ],
+    "group": "typography",
+    "control": "可变字体轴",
+    "action": "拒绝非法值，Esc，提交合法表达式并撤销",
+    "observed": "{\"orig\":\"\",\"failed\":true,\"cancel\":\"\",\"committed\":\"\\\"wght\\\" 510\",\"undo\":\"\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "nested-normal",
+    "targets": [
+      "nested-normal"
+    ],
+    "group": "typography",
+    "control": "OpenType 特性",
+    "action": "拒绝非法值，Esc，提交合法表达式并撤销",
+    "observed": "{\"orig\":\"\",\"failed\":true,\"cancel\":\"\",\"committed\":\"\\\"liga\\\" 1\",\"undo\":\"\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "nested-normal",
+    "targets": [
+      "nested-normal"
+    ],
+    "group": "typography",
+    "control": "锁定",
+    "action": "锁定选区并核对字体、字号、内容、高级特性、文件字体",
+    "observed": "[true,true,true,true,true]",
+    "status": "禁用"
+  },
+  {
+    "selection": "nested-normal",
+    "targets": [
+      "nested-normal"
+    ],
+    "group": "typography",
+    "control": "opsz 滑块",
+    "action": "方向键修改一次并撤销",
+    "observed": "{\"from\":\"14\",\"to\":\"15.36\",\"undo\":\"14\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "nested-normal",
+    "targets": [
+      "nested-normal"
+    ],
+    "group": "typography",
+    "control": "wght 滑块",
+    "action": "方向键修改一次并撤销",
+    "observed": "{\"from\":\"400\",\"to\":\"409\",\"undo\":\"400\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "nested-normal",
+    "targets": [
+      "nested-normal"
+    ],
+    "group": "typography",
+    "control": "GRAD 滑块",
+    "action": "方向键修改一次并撤销",
+    "observed": "{\"from\":\"0\",\"to\":\"3.5\",\"undo\":\"0\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "nested-normal",
+    "targets": [
+      "nested-normal"
+    ],
+    "group": "typography",
+    "control": "wdth 滑块",
+    "action": "方向键修改一次并撤销",
+    "observed": "{\"from\":\"100\",\"to\":\"101.26\",\"undo\":\"100\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "nested-normal",
+    "targets": [
+      "nested-normal"
+    ],
+    "group": "typography",
+    "control": "slnt 滑块",
+    "action": "方向键修改一次并撤销",
+    "observed": "{\"from\":\"0\",\"to\":\"-0.1\",\"undo\":\"0\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "nested-normal",
+    "targets": [
+      "nested-normal"
+    ],
+    "group": "typography",
+    "control": "XOPQ 滑块",
+    "action": "方向键修改一次并撤销",
+    "observed": "{\"from\":\"96\",\"to\":\"97.48\",\"undo\":\"96\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "nested-normal",
+    "targets": [
+      "nested-normal"
+    ],
+    "group": "typography",
+    "control": "YOPQ 滑块",
+    "action": "方向键修改一次并撤销",
+    "observed": "{\"from\":\"79\",\"to\":\"80.1\",\"undo\":\"79\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "nested-normal",
+    "targets": [
+      "nested-normal"
+    ],
+    "group": "typography",
+    "control": "XTRA 滑块",
+    "action": "方向键修改一次并撤销",
+    "observed": "{\"from\":\"468\",\"to\":\"470.8\",\"undo\":\"468\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "nested-normal",
+    "targets": [
+      "nested-normal"
+    ],
+    "group": "typography",
+    "control": "YTUC 滑块",
+    "action": "方向键修改一次并撤销",
+    "observed": "{\"from\":\"712\",\"to\":\"714.32\",\"undo\":\"712\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "nested-normal",
+    "targets": [
+      "nested-normal"
+    ],
+    "group": "typography",
+    "control": "YTLC 滑块",
+    "action": "方向键修改一次并撤销",
+    "observed": "{\"from\":\"514\",\"to\":\"515.54\",\"undo\":\"514\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "nested-normal",
+    "targets": [
+      "nested-normal"
+    ],
+    "group": "typography",
+    "control": "YTAS 滑块",
+    "action": "方向键修改一次并撤销",
+    "observed": "{\"from\":\"750\",\"to\":\"752.05\",\"undo\":\"750\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "nested-normal",
+    "targets": [
+      "nested-normal"
+    ],
+    "group": "typography",
+    "control": "YTDE 滑块",
+    "action": "方向键修改一次并撤销",
+    "observed": "{\"from\":\"-203\",\"to\":\"-200.93\",\"undo\":\"-203\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "nested-normal",
+    "targets": [
+      "nested-normal"
+    ],
+    "group": "typography",
+    "control": "YTFI 滑块",
+    "action": "方向键修改一次并撤销",
+    "observed": "{\"from\":\"738\",\"to\":\"740.28\",\"undo\":\"738\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "nested-normal",
+    "targets": [
+      "nested-normal"
+    ],
+    "group": "typography",
+    "control": "字重轴",
+    "action": "拖动中按 Esc，松手保存",
+    "observed": "{\"original\":\"400\",\"draft\":\"843.282860824742\",\"result\":\"400\",\"stored\":[\"\"]}",
+    "status": "通过"
+  },
+  {
+    "selection": "nested-normal",
+    "targets": [
+      "nested-normal"
+    ],
+    "group": "typography",
+    "control": "字体特性 kern",
+    "action": "启用特性，撤销一次",
+    "observed": "{\"initial\":\"default\",\"on\":\"1\",\"back\":\"default\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "nested-normal",
+    "targets": [
+      "nested-normal"
+    ],
+    "group": "typography",
+    "control": "字体特性 liga",
+    "action": "启用特性，撤销一次",
+    "observed": "{\"initial\":\"default\",\"on\":\"1\",\"back\":\"default\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "nested-normal",
+    "targets": [
+      "nested-normal"
+    ],
+    "group": "typography",
+    "control": "字体特性 locl",
+    "action": "启用特性，撤销一次",
+    "observed": "{\"initial\":\"default\",\"on\":\"1\",\"back\":\"default\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "nested-normal",
+    "targets": [
+      "nested-normal"
+    ],
+    "group": "typography",
+    "control": "字体特性 pnum",
+    "action": "启用特性，撤销一次",
+    "observed": "{\"initial\":\"default\",\"on\":\"1\",\"back\":\"default\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "nested-hover",
+    "targets": [
+      "nested-hover"
+    ],
+    "group": "typography",
+    "control": "文字详情",
+    "action": "480 px 短窗打开并检查内部文字尺寸保护",
+    "observed": "{\"bounds\":{\"x\":648,\"y\":205,\"width\":268,\"height\":263},\"disabled\":true}",
+    "status": "禁用"
+  },
+  {
+    "selection": "nested-hover",
+    "targets": [
+      "nested-hover"
+    ],
+    "group": "typography",
+    "control": "最大行数截断",
+    "action": "输入 9 后 Esc，再输入 5 后 Enter",
+    "observed": "{\"initial\":\"0\",\"afterCancel\":\"0\",\"afterSubmit\":\"5\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "nested-hover",
+    "targets": [
+      "nested-hover"
+    ],
+    "group": "typography",
+    "control": "文字详情",
+    "action": "打开时切换至 text",
+    "observed": "{\"open\":false}",
+    "status": "通过"
+  },
+  {
+    "selection": "nested-hover",
+    "targets": [
+      "nested-hover"
+    ],
+    "group": "typography",
+    "control": "最大行数截断",
+    "action": "撤销后返回原选区，Esc 关闭并归还焦点",
+    "observed": "{\"initial\":\"0\",\"afterUndo\":\"0\",\"closed\":true}",
+    "status": "通过"
+  },
+  {
+    "selection": "nested-hover",
+    "targets": [
+      "nested-hover"
+    ],
+    "group": "typography",
+    "control": "文本内容",
+    "action": "输入后取消",
+    "observed": "{\"old\":\"输入你的文字\",\"current\":\"输入你的文字\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "nested-hover",
+    "targets": [
+      "nested-hover"
+    ],
+    "group": "typography",
+    "control": "文本内容",
+    "action": "输入两行并切到 text 保存",
+    "observed": "{\"changed\":[\"保留两行\\nnested-hover\"],\"currentOther\":\"输入你的文字\",\"previousOther\":\"输入你的文字\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "nested-hover",
+    "targets": [
+      "nested-hover"
+    ],
+    "group": "typography",
+    "control": "文本内容",
+    "action": "返回原层，核对一次撤销",
+    "observed": "{\"old\":\"输入你的文字\",\"value\":\"输入你的文字\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "nested-hover",
+    "targets": [
+      "nested-hover"
+    ],
+    "group": "typography",
+    "control": "可变字体轴",
+    "action": "拒绝非法值，Esc，提交合法表达式并撤销",
+    "observed": "{\"orig\":\"\",\"failed\":true,\"cancel\":\"\",\"committed\":\"\\\"wght\\\" 510\",\"undo\":\"\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "nested-hover",
+    "targets": [
+      "nested-hover"
+    ],
+    "group": "typography",
+    "control": "OpenType 特性",
+    "action": "拒绝非法值，Esc，提交合法表达式并撤销",
+    "observed": "{\"orig\":\"\",\"failed\":true,\"cancel\":\"\",\"committed\":\"\\\"liga\\\" 1\",\"undo\":\"\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "nested-hover",
+    "targets": [
+      "nested-hover"
+    ],
+    "group": "typography",
+    "control": "锁定",
+    "action": "锁定选区并核对字体、字号、内容、高级特性、文件字体",
+    "observed": "[true,true,true,true,true]",
+    "status": "禁用"
+  },
+  {
+    "selection": "nested-hover",
+    "targets": [
+      "nested-hover"
+    ],
+    "group": "typography",
+    "control": "opsz 滑块",
+    "action": "方向键修改一次并撤销",
+    "observed": "{\"from\":\"14\",\"to\":\"15.36\",\"undo\":\"14\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "nested-hover",
+    "targets": [
+      "nested-hover"
+    ],
+    "group": "typography",
+    "control": "wght 滑块",
+    "action": "方向键修改一次并撤销",
+    "observed": "{\"from\":\"400\",\"to\":\"409\",\"undo\":\"400\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "nested-hover",
+    "targets": [
+      "nested-hover"
+    ],
+    "group": "typography",
+    "control": "GRAD 滑块",
+    "action": "方向键修改一次并撤销",
+    "observed": "{\"from\":\"0\",\"to\":\"3.5\",\"undo\":\"0\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "nested-hover",
+    "targets": [
+      "nested-hover"
+    ],
+    "group": "typography",
+    "control": "wdth 滑块",
+    "action": "方向键修改一次并撤销",
+    "observed": "{\"from\":\"100\",\"to\":\"101.26\",\"undo\":\"100\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "nested-hover",
+    "targets": [
+      "nested-hover"
+    ],
+    "group": "typography",
+    "control": "slnt 滑块",
+    "action": "方向键修改一次并撤销",
+    "observed": "{\"from\":\"0\",\"to\":\"-0.1\",\"undo\":\"0\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "nested-hover",
+    "targets": [
+      "nested-hover"
+    ],
+    "group": "typography",
+    "control": "XOPQ 滑块",
+    "action": "方向键修改一次并撤销",
+    "observed": "{\"from\":\"96\",\"to\":\"97.48\",\"undo\":\"96\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "nested-hover",
+    "targets": [
+      "nested-hover"
+    ],
+    "group": "typography",
+    "control": "YOPQ 滑块",
+    "action": "方向键修改一次并撤销",
+    "observed": "{\"from\":\"79\",\"to\":\"80.1\",\"undo\":\"79\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "nested-hover",
+    "targets": [
+      "nested-hover"
+    ],
+    "group": "typography",
+    "control": "XTRA 滑块",
+    "action": "方向键修改一次并撤销",
+    "observed": "{\"from\":\"468\",\"to\":\"470.8\",\"undo\":\"468\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "nested-hover",
+    "targets": [
+      "nested-hover"
+    ],
+    "group": "typography",
+    "control": "YTUC 滑块",
+    "action": "方向键修改一次并撤销",
+    "observed": "{\"from\":\"712\",\"to\":\"714.32\",\"undo\":\"712\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "nested-hover",
+    "targets": [
+      "nested-hover"
+    ],
+    "group": "typography",
+    "control": "YTLC 滑块",
+    "action": "方向键修改一次并撤销",
+    "observed": "{\"from\":\"514\",\"to\":\"515.54\",\"undo\":\"514\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "nested-hover",
+    "targets": [
+      "nested-hover"
+    ],
+    "group": "typography",
+    "control": "YTAS 滑块",
+    "action": "方向键修改一次并撤销",
+    "observed": "{\"from\":\"750\",\"to\":\"752.05\",\"undo\":\"750\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "nested-hover",
+    "targets": [
+      "nested-hover"
+    ],
+    "group": "typography",
+    "control": "YTDE 滑块",
+    "action": "方向键修改一次并撤销",
+    "observed": "{\"from\":\"-203\",\"to\":\"-200.93\",\"undo\":\"-203\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "nested-hover",
+    "targets": [
+      "nested-hover"
+    ],
+    "group": "typography",
+    "control": "YTFI 滑块",
+    "action": "方向键修改一次并撤销",
+    "observed": "{\"from\":\"738\",\"to\":\"740.28\",\"undo\":\"738\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "nested-hover",
+    "targets": [
+      "nested-hover"
+    ],
+    "group": "typography",
+    "control": "字重轴",
+    "action": "拖动中按 Esc，松手保存",
+    "observed": "{\"original\":\"400\",\"draft\":\"843.282860824742\",\"result\":\"400\",\"stored\":[\"\"]}",
+    "status": "通过"
+  },
+  {
+    "selection": "nested-hover",
+    "targets": [
+      "nested-hover"
+    ],
+    "group": "typography",
+    "control": "字体特性 kern",
+    "action": "启用特性，撤销一次",
+    "observed": "{\"initial\":\"default\",\"on\":\"1\",\"back\":\"default\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "nested-hover",
+    "targets": [
+      "nested-hover"
+    ],
+    "group": "typography",
+    "control": "字体特性 liga",
+    "action": "启用特性，撤销一次",
+    "observed": "{\"initial\":\"default\",\"on\":\"1\",\"back\":\"default\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "nested-hover",
+    "targets": [
+      "nested-hover"
+    ],
+    "group": "typography",
+    "control": "字体特性 locl",
+    "action": "启用特性，撤销一次",
+    "observed": "{\"initial\":\"default\",\"on\":\"1\",\"back\":\"default\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "nested-hover",
+    "targets": [
+      "nested-hover"
+    ],
+    "group": "typography",
+    "control": "字体特性 pnum",
+    "action": "启用特性，撤销一次",
+    "observed": "{\"initial\":\"default\",\"on\":\"1\",\"back\":\"default\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "multi-text",
+    "targets": [
+      "text",
+      "rich-text"
+    ],
+    "group": "typography",
+    "control": "文字详情",
+    "action": "480 px 短窗打开并检查内部文字尺寸保护",
+    "observed": "{\"bounds\":{\"x\":648,\"y\":205,\"width\":268,\"height\":263},\"disabled\":false}",
+    "status": "通过"
+  },
+  {
+    "selection": "multi-text",
+    "targets": [
+      "text",
+      "rich-text"
+    ],
+    "group": "typography",
+    "control": "最大行数截断",
+    "action": "输入 9 后 Esc，再输入 5 后 Enter",
+    "observed": "{\"initial\":\"0\",\"afterCancel\":\"0\",\"afterSubmit\":\"5\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "multi-text",
+    "targets": [
+      "text",
+      "rich-text"
+    ],
+    "group": "typography",
+    "control": "文字详情",
+    "action": "打开时切换至 title-hover",
+    "observed": "{\"open\":false}",
+    "status": "通过"
+  },
+  {
+    "selection": "multi-text",
+    "targets": [
+      "text",
+      "rich-text"
+    ],
+    "group": "typography",
+    "control": "最大行数截断",
+    "action": "撤销后返回原选区，Esc 关闭并归还焦点",
+    "observed": "{\"initial\":\"0\",\"afterUndo\":\"0\",\"closed\":true}",
+    "status": "通过"
+  },
+  {
+    "selection": "multi-text",
+    "targets": [
+      "text",
+      "rich-text"
+    ],
+    "group": "typography",
+    "control": "文本内容",
+    "action": "输入后取消",
+    "observed": "{\"old\":\"\",\"current\":\"\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "multi-text",
+    "targets": [
+      "text",
+      "rich-text"
+    ],
+    "group": "typography",
+    "control": "文本内容",
+    "action": "输入两行并切到 title-hover 保存",
+    "observed": "{\"changed\":[\"保留两行\\nmulti-text\",\"保留两行\\nmulti-text\"],\"currentOther\":\"输入你的文字\",\"previousOther\":\"输入你的文字\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "multi-text",
+    "targets": [
+      "text",
+      "rich-text"
+    ],
+    "group": "typography",
+    "control": "文本内容",
+    "action": "返回原层，核对一次撤销",
+    "observed": "{\"old\":\"\",\"value\":\"\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "multi-text",
+    "targets": [
+      "text",
+      "rich-text"
+    ],
+    "group": "typography",
+    "control": "可变字体轴",
+    "action": "拒绝非法值，Esc，提交合法表达式并撤销",
+    "observed": "{\"orig\":\"\",\"failed\":true,\"cancel\":\"\",\"committed\":\"\\\"wght\\\" 510\",\"undo\":\"\"}",
+    "status": "通过",
+    "shot": "multi-text-type.png"
+  },
+  {
+    "selection": "multi-text",
+    "targets": [
+      "text",
+      "rich-text"
+    ],
+    "group": "typography",
+    "control": "OpenType 特性",
+    "action": "拒绝非法值，Esc，提交合法表达式并撤销",
+    "observed": "{\"orig\":\"\",\"failed\":true,\"cancel\":\"\",\"committed\":\"\\\"liga\\\" 1\",\"undo\":\"\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "multi-text",
+    "targets": [
+      "text",
+      "rich-text"
+    ],
+    "group": "typography",
+    "control": "锁定",
+    "action": "锁定选区并核对字体、字号、内容、高级特性、文件字体",
+    "observed": "[true,true,true,true,true]",
+    "status": "禁用"
+  },
+  {
+    "selection": "multi-text",
+    "targets": [
+      "text",
+      "rich-text"
+    ],
+    "group": "typography",
+    "control": "opsz 滑块",
+    "action": "方向键修改一次并撤销",
+    "observed": "{\"from\":\"14\",\"to\":\"15.36\",\"undo\":\"14\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "multi-text",
+    "targets": [
+      "text",
+      "rich-text"
+    ],
+    "group": "typography",
+    "control": "wght 滑块",
+    "action": "方向键修改一次并撤销",
+    "observed": "{\"from\":\"400\",\"to\":\"409\",\"undo\":\"400\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "multi-text",
+    "targets": [
+      "text",
+      "rich-text"
+    ],
+    "group": "typography",
+    "control": "GRAD 滑块",
+    "action": "方向键修改一次并撤销",
+    "observed": "{\"from\":\"0\",\"to\":\"3.5\",\"undo\":\"0\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "multi-text",
+    "targets": [
+      "text",
+      "rich-text"
+    ],
+    "group": "typography",
+    "control": "wdth 滑块",
+    "action": "方向键修改一次并撤销",
+    "observed": "{\"from\":\"100\",\"to\":\"101.26\",\"undo\":\"100\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "multi-text",
+    "targets": [
+      "text",
+      "rich-text"
+    ],
+    "group": "typography",
+    "control": "slnt 滑块",
+    "action": "方向键修改一次并撤销",
+    "observed": "{\"from\":\"0\",\"to\":\"-0.1\",\"undo\":\"0\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "multi-text",
+    "targets": [
+      "text",
+      "rich-text"
+    ],
+    "group": "typography",
+    "control": "XOPQ 滑块",
+    "action": "方向键修改一次并撤销",
+    "observed": "{\"from\":\"96\",\"to\":\"97.48\",\"undo\":\"96\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "multi-text",
+    "targets": [
+      "text",
+      "rich-text"
+    ],
+    "group": "typography",
+    "control": "YOPQ 滑块",
+    "action": "方向键修改一次并撤销",
+    "observed": "{\"from\":\"79\",\"to\":\"80.1\",\"undo\":\"79\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "multi-text",
+    "targets": [
+      "text",
+      "rich-text"
+    ],
+    "group": "typography",
+    "control": "XTRA 滑块",
+    "action": "方向键修改一次并撤销",
+    "observed": "{\"from\":\"468\",\"to\":\"470.8\",\"undo\":\"468\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "multi-text",
+    "targets": [
+      "text",
+      "rich-text"
+    ],
+    "group": "typography",
+    "control": "YTUC 滑块",
+    "action": "方向键修改一次并撤销",
+    "observed": "{\"from\":\"712\",\"to\":\"714.32\",\"undo\":\"712\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "multi-text",
+    "targets": [
+      "text",
+      "rich-text"
+    ],
+    "group": "typography",
+    "control": "YTLC 滑块",
+    "action": "方向键修改一次并撤销",
+    "observed": "{\"from\":\"514\",\"to\":\"515.54\",\"undo\":\"514\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "multi-text",
+    "targets": [
+      "text",
+      "rich-text"
+    ],
+    "group": "typography",
+    "control": "YTAS 滑块",
+    "action": "方向键修改一次并撤销",
+    "observed": "{\"from\":\"750\",\"to\":\"752.05\",\"undo\":\"750\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "multi-text",
+    "targets": [
+      "text",
+      "rich-text"
+    ],
+    "group": "typography",
+    "control": "YTDE 滑块",
+    "action": "方向键修改一次并撤销",
+    "observed": "{\"from\":\"-203\",\"to\":\"-200.93\",\"undo\":\"-203\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "multi-text",
+    "targets": [
+      "text",
+      "rich-text"
+    ],
+    "group": "typography",
+    "control": "YTFI 滑块",
+    "action": "方向键修改一次并撤销",
+    "observed": "{\"from\":\"738\",\"to\":\"740.28\",\"undo\":\"738\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "multi-text",
+    "targets": [
+      "text",
+      "rich-text"
+    ],
+    "group": "typography",
+    "control": "字重轴",
+    "action": "拖动中按 Esc，松手保存",
+    "observed": "{\"original\":\"400\",\"draft\":\"843.282860824742\",\"result\":\"400\",\"stored\":[\"\",\"\"]}",
+    "status": "通过"
+  },
+  {
+    "selection": "multi-text",
+    "targets": [
+      "text",
+      "rich-text"
+    ],
+    "group": "typography",
+    "control": "字体特性 kern",
+    "action": "启用特性，撤销一次",
+    "observed": "{\"initial\":\"default\",\"on\":\"1\",\"back\":\"default\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "multi-text",
+    "targets": [
+      "text",
+      "rich-text"
+    ],
+    "group": "typography",
+    "control": "字体特性 liga",
+    "action": "启用特性，撤销一次",
+    "observed": "{\"initial\":\"default\",\"on\":\"1\",\"back\":\"default\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "multi-text",
+    "targets": [
+      "text",
+      "rich-text"
+    ],
+    "group": "typography",
+    "control": "字体特性 locl",
+    "action": "启用特性，撤销一次",
+    "observed": "{\"initial\":\"default\",\"on\":\"1\",\"back\":\"default\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "multi-text",
+    "targets": [
+      "text",
+      "rich-text"
+    ],
+    "group": "typography",
+    "control": "字体特性 pnum",
+    "action": "启用特性，撤销一次",
+    "observed": "{\"initial\":\"default\",\"on\":\"1\",\"back\":\"default\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "multi-typography",
+    "targets": [
+      "button",
+      "text"
+    ],
+    "group": "typography",
+    "control": "文字详情",
+    "action": "480 px 短窗打开并检查内部文字尺寸保护",
+    "observed": "{\"bounds\":{\"x\":648,\"y\":205,\"width\":268,\"height\":263},\"disabled\":false}",
+    "status": "通过"
+  },
+  {
+    "selection": "multi-typography",
+    "targets": [
+      "button",
+      "text"
+    ],
+    "group": "typography",
+    "control": "最大行数截断",
+    "action": "输入 9 后 Esc，再输入 5 后 Enter",
+    "observed": "{\"initial\":\"0\",\"afterCancel\":\"0\",\"afterSubmit\":\"5\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "multi-typography",
+    "targets": [
+      "button",
+      "text"
+    ],
+    "group": "typography",
+    "control": "文字详情",
+    "action": "打开时切换至 title-hover",
+    "observed": "{\"open\":false}",
+    "status": "通过"
+  },
+  {
+    "selection": "multi-typography",
+    "targets": [
+      "button",
+      "text"
+    ],
+    "group": "typography",
+    "control": "最大行数截断",
+    "action": "撤销后返回原选区，Esc 关闭并归还焦点",
+    "observed": "{\"initial\":\"0\",\"afterUndo\":\"0\",\"closed\":true}",
+    "status": "通过"
+  },
+  {
+    "selection": "multi-typography",
+    "targets": [
+      "button",
+      "text"
+    ],
+    "group": "typography",
+    "control": "文本内容",
+    "action": "输入后取消",
+    "observed": "{\"old\":\"\",\"current\":\"\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "multi-typography",
+    "targets": [
+      "button",
+      "text"
+    ],
+    "group": "typography",
+    "control": "文本内容",
+    "action": "输入两行并切到 title-hover 保存",
+    "observed": "{\"changed\":[\"保留两行\\nmulti-typography\",\"保留两行\\nmulti-typography\"],\"currentOther\":\"输入你的文字\",\"previousOther\":\"输入你的文字\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "multi-typography",
+    "targets": [
+      "button",
+      "text"
+    ],
+    "group": "typography",
+    "control": "文本内容",
+    "action": "返回原层，核对一次撤销",
+    "observed": "{\"old\":\"\",\"value\":\"\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "multi-typography",
+    "targets": [
+      "button",
+      "text"
+    ],
+    "group": "typography",
+    "control": "可变字体轴",
+    "action": "拒绝非法值，Esc，提交合法表达式并撤销",
+    "observed": "{\"orig\":\"\",\"failed\":true,\"cancel\":\"\",\"committed\":\"\\\"wght\\\" 510\",\"undo\":\"\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "multi-typography",
+    "targets": [
+      "button",
+      "text"
+    ],
+    "group": "typography",
+    "control": "OpenType 特性",
+    "action": "拒绝非法值，Esc，提交合法表达式并撤销",
+    "observed": "{\"orig\":\"\",\"failed\":true,\"cancel\":\"\",\"committed\":\"\\\"liga\\\" 1\",\"undo\":\"\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "multi-typography",
+    "targets": [
+      "button",
+      "text"
+    ],
+    "group": "typography",
+    "control": "锁定",
+    "action": "锁定选区并核对字体、字号、内容、高级特性、文件字体",
+    "observed": "[true,true,true,true,true]",
+    "status": "禁用"
+  },
+  {
+    "selection": "multi-typography",
+    "targets": [
+      "button",
+      "text"
+    ],
+    "group": "typography",
+    "control": "opsz 滑块",
+    "action": "方向键修改一次并撤销",
+    "observed": "{\"from\":\"14\",\"to\":\"15.36\",\"undo\":\"14\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "multi-typography",
+    "targets": [
+      "button",
+      "text"
+    ],
+    "group": "typography",
+    "control": "wght 滑块",
+    "action": "方向键修改一次并撤销",
+    "observed": "{\"from\":\"400\",\"to\":\"409\",\"undo\":\"400\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "multi-typography",
+    "targets": [
+      "button",
+      "text"
+    ],
+    "group": "typography",
+    "control": "GRAD 滑块",
+    "action": "方向键修改一次并撤销",
+    "observed": "{\"from\":\"0\",\"to\":\"3.5\",\"undo\":\"0\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "multi-typography",
+    "targets": [
+      "button",
+      "text"
+    ],
+    "group": "typography",
+    "control": "wdth 滑块",
+    "action": "方向键修改一次并撤销",
+    "observed": "{\"from\":\"100\",\"to\":\"101.26\",\"undo\":\"100\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "multi-typography",
+    "targets": [
+      "button",
+      "text"
+    ],
+    "group": "typography",
+    "control": "slnt 滑块",
+    "action": "方向键修改一次并撤销",
+    "observed": "{\"from\":\"0\",\"to\":\"-0.1\",\"undo\":\"0\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "multi-typography",
+    "targets": [
+      "button",
+      "text"
+    ],
+    "group": "typography",
+    "control": "XOPQ 滑块",
+    "action": "方向键修改一次并撤销",
+    "observed": "{\"from\":\"96\",\"to\":\"97.48\",\"undo\":\"96\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "multi-typography",
+    "targets": [
+      "button",
+      "text"
+    ],
+    "group": "typography",
+    "control": "YOPQ 滑块",
+    "action": "方向键修改一次并撤销",
+    "observed": "{\"from\":\"79\",\"to\":\"80.1\",\"undo\":\"79\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "multi-typography",
+    "targets": [
+      "button",
+      "text"
+    ],
+    "group": "typography",
+    "control": "XTRA 滑块",
+    "action": "方向键修改一次并撤销",
+    "observed": "{\"from\":\"468\",\"to\":\"470.8\",\"undo\":\"468\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "multi-typography",
+    "targets": [
+      "button",
+      "text"
+    ],
+    "group": "typography",
+    "control": "YTUC 滑块",
+    "action": "方向键修改一次并撤销",
+    "observed": "{\"from\":\"712\",\"to\":\"714.32\",\"undo\":\"712\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "multi-typography",
+    "targets": [
+      "button",
+      "text"
+    ],
+    "group": "typography",
+    "control": "YTLC 滑块",
+    "action": "方向键修改一次并撤销",
+    "observed": "{\"from\":\"514\",\"to\":\"515.54\",\"undo\":\"514\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "multi-typography",
+    "targets": [
+      "button",
+      "text"
+    ],
+    "group": "typography",
+    "control": "YTAS 滑块",
+    "action": "方向键修改一次并撤销",
+    "observed": "{\"from\":\"750\",\"to\":\"752.05\",\"undo\":\"750\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "multi-typography",
+    "targets": [
+      "button",
+      "text"
+    ],
+    "group": "typography",
+    "control": "YTDE 滑块",
+    "action": "方向键修改一次并撤销",
+    "observed": "{\"from\":\"-203\",\"to\":\"-200.93\",\"undo\":\"-203\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "multi-typography",
+    "targets": [
+      "button",
+      "text"
+    ],
+    "group": "typography",
+    "control": "YTFI 滑块",
+    "action": "方向键修改一次并撤销",
+    "observed": "{\"from\":\"738\",\"to\":\"740.28\",\"undo\":\"738\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "multi-typography",
+    "targets": [
+      "button",
+      "text"
+    ],
+    "group": "typography",
+    "control": "字重轴",
+    "action": "拖动中按 Esc，松手保存",
+    "observed": "{\"original\":\"400\",\"draft\":\"843.282860824742\",\"result\":\"400\",\"stored\":[\"\",\"\"]}",
+    "status": "通过"
+  },
+  {
+    "selection": "multi-typography",
+    "targets": [
+      "button",
+      "text"
+    ],
+    "group": "typography",
+    "control": "字体特性 kern",
+    "action": "启用特性，撤销一次",
+    "observed": "{\"initial\":\"default\",\"on\":\"1\",\"back\":\"default\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "multi-typography",
+    "targets": [
+      "button",
+      "text"
+    ],
+    "group": "typography",
+    "control": "字体特性 liga",
+    "action": "启用特性，撤销一次",
+    "observed": "{\"initial\":\"default\",\"on\":\"1\",\"back\":\"default\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "multi-typography",
+    "targets": [
+      "button",
+      "text"
+    ],
+    "group": "typography",
+    "control": "字体特性 locl",
+    "action": "启用特性，撤销一次",
+    "observed": "{\"initial\":\"default\",\"on\":\"1\",\"back\":\"default\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "multi-typography",
+    "targets": [
+      "button",
+      "text"
+    ],
+    "group": "typography",
+    "control": "字体特性 pnum",
+    "action": "启用特性，撤销一次",
+    "observed": "{\"initial\":\"default\",\"on\":\"1\",\"back\":\"default\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "multi-protected",
+    "targets": [
+      "title-normal",
+      "nested-hover"
+    ],
+    "group": "typography",
+    "control": "文字详情",
+    "action": "480 px 短窗打开并检查内部文字尺寸保护",
+    "observed": "{\"bounds\":{\"x\":648,\"y\":205,\"width\":268,\"height\":263},\"disabled\":true}",
+    "status": "禁用"
+  },
+  {
+    "selection": "multi-protected",
+    "targets": [
+      "title-normal",
+      "nested-hover"
+    ],
+    "group": "typography",
+    "control": "最大行数截断",
+    "action": "输入 9 后 Esc，再输入 5 后 Enter",
+    "observed": "{\"initial\":\"0\",\"afterCancel\":\"0\",\"afterSubmit\":\"5\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "multi-protected",
+    "targets": [
+      "title-normal",
+      "nested-hover"
+    ],
+    "group": "typography",
+    "control": "文字详情",
+    "action": "打开时切换至 text",
+    "observed": "{\"open\":false}",
+    "status": "通过"
+  },
+  {
+    "selection": "multi-protected",
+    "targets": [
+      "title-normal",
+      "nested-hover"
+    ],
+    "group": "typography",
+    "control": "最大行数截断",
+    "action": "撤销后返回原选区，Esc 关闭并归还焦点",
+    "observed": "{\"initial\":\"0\",\"afterUndo\":\"0\",\"closed\":true}",
+    "status": "通过"
+  },
+  {
+    "selection": "multi-protected",
+    "targets": [
+      "title-normal",
+      "nested-hover"
+    ],
+    "group": "typography",
+    "control": "文本内容",
+    "action": "输入后取消",
+    "observed": "{\"old\":\"输入你的文字\",\"current\":\"输入你的文字\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "multi-protected",
+    "targets": [
+      "title-normal",
+      "nested-hover"
+    ],
+    "group": "typography",
+    "control": "文本内容",
+    "action": "输入两行并切到 text 保存",
+    "observed": "{\"changed\":[\"保留两行\\nmulti-protected\",\"保留两行\\nmulti-protected\"],\"currentOther\":\"输入你的文字\",\"previousOther\":\"输入你的文字\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "multi-protected",
+    "targets": [
+      "title-normal",
+      "nested-hover"
+    ],
+    "group": "typography",
+    "control": "文本内容",
+    "action": "返回原层，核对一次撤销",
+    "observed": "{\"old\":\"输入你的文字\",\"value\":\"输入你的文字\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "multi-protected",
+    "targets": [
+      "title-normal",
+      "nested-hover"
+    ],
+    "group": "typography",
+    "control": "可变字体轴",
+    "action": "拒绝非法值，Esc，提交合法表达式并撤销",
+    "observed": "{\"orig\":\"\",\"failed\":true,\"cancel\":\"\",\"committed\":\"\\\"wght\\\" 510\",\"undo\":\"\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "multi-protected",
+    "targets": [
+      "title-normal",
+      "nested-hover"
+    ],
+    "group": "typography",
+    "control": "OpenType 特性",
+    "action": "拒绝非法值，Esc，提交合法表达式并撤销",
+    "observed": "{\"orig\":\"\",\"failed\":true,\"cancel\":\"\",\"committed\":\"\\\"liga\\\" 1\",\"undo\":\"\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "multi-protected",
+    "targets": [
+      "title-normal",
+      "nested-hover"
+    ],
+    "group": "typography",
+    "control": "锁定",
+    "action": "锁定选区并核对字体、字号、内容、高级特性、文件字体",
+    "observed": "[true,true,true,true,true]",
+    "status": "禁用"
+  },
+  {
+    "selection": "multi-protected",
+    "targets": [
+      "title-normal",
+      "nested-hover"
+    ],
+    "group": "typography",
+    "control": "opsz 滑块",
+    "action": "方向键修改一次并撤销",
+    "observed": "{\"from\":\"14\",\"to\":\"15.36\",\"undo\":\"14\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "multi-protected",
+    "targets": [
+      "title-normal",
+      "nested-hover"
+    ],
+    "group": "typography",
+    "control": "wght 滑块",
+    "action": "方向键修改一次并撤销",
+    "observed": "{\"from\":\"400\",\"to\":\"409\",\"undo\":\"400\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "multi-protected",
+    "targets": [
+      "title-normal",
+      "nested-hover"
+    ],
+    "group": "typography",
+    "control": "GRAD 滑块",
+    "action": "方向键修改一次并撤销",
+    "observed": "{\"from\":\"0\",\"to\":\"3.5\",\"undo\":\"0\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "multi-protected",
+    "targets": [
+      "title-normal",
+      "nested-hover"
+    ],
+    "group": "typography",
+    "control": "wdth 滑块",
+    "action": "方向键修改一次并撤销",
+    "observed": "{\"from\":\"100\",\"to\":\"101.26\",\"undo\":\"100\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "multi-protected",
+    "targets": [
+      "title-normal",
+      "nested-hover"
+    ],
+    "group": "typography",
+    "control": "slnt 滑块",
+    "action": "方向键修改一次并撤销",
+    "observed": "{\"from\":\"0\",\"to\":\"-0.1\",\"undo\":\"0\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "multi-protected",
+    "targets": [
+      "title-normal",
+      "nested-hover"
+    ],
+    "group": "typography",
+    "control": "XOPQ 滑块",
+    "action": "方向键修改一次并撤销",
+    "observed": "{\"from\":\"96\",\"to\":\"97.48\",\"undo\":\"96\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "multi-protected",
+    "targets": [
+      "title-normal",
+      "nested-hover"
+    ],
+    "group": "typography",
+    "control": "YOPQ 滑块",
+    "action": "方向键修改一次并撤销",
+    "observed": "{\"from\":\"79\",\"to\":\"80.1\",\"undo\":\"79\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "multi-protected",
+    "targets": [
+      "title-normal",
+      "nested-hover"
+    ],
+    "group": "typography",
+    "control": "XTRA 滑块",
+    "action": "方向键修改一次并撤销",
+    "observed": "{\"from\":\"468\",\"to\":\"470.8\",\"undo\":\"468\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "multi-protected",
+    "targets": [
+      "title-normal",
+      "nested-hover"
+    ],
+    "group": "typography",
+    "control": "YTUC 滑块",
+    "action": "方向键修改一次并撤销",
+    "observed": "{\"from\":\"712\",\"to\":\"714.32\",\"undo\":\"712\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "multi-protected",
+    "targets": [
+      "title-normal",
+      "nested-hover"
+    ],
+    "group": "typography",
+    "control": "YTLC 滑块",
+    "action": "方向键修改一次并撤销",
+    "observed": "{\"from\":\"514\",\"to\":\"515.54\",\"undo\":\"514\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "multi-protected",
+    "targets": [
+      "title-normal",
+      "nested-hover"
+    ],
+    "group": "typography",
+    "control": "YTAS 滑块",
+    "action": "方向键修改一次并撤销",
+    "observed": "{\"from\":\"750\",\"to\":\"752.05\",\"undo\":\"750\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "multi-protected",
+    "targets": [
+      "title-normal",
+      "nested-hover"
+    ],
+    "group": "typography",
+    "control": "YTDE 滑块",
+    "action": "方向键修改一次并撤销",
+    "observed": "{\"from\":\"-203\",\"to\":\"-200.93\",\"undo\":\"-203\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "multi-protected",
+    "targets": [
+      "title-normal",
+      "nested-hover"
+    ],
+    "group": "typography",
+    "control": "YTFI 滑块",
+    "action": "方向键修改一次并撤销",
+    "observed": "{\"from\":\"738\",\"to\":\"740.28\",\"undo\":\"738\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "multi-protected",
+    "targets": [
+      "title-normal",
+      "nested-hover"
+    ],
+    "group": "typography",
+    "control": "字重轴",
+    "action": "拖动中按 Esc，松手保存",
+    "observed": "{\"original\":\"400\",\"draft\":\"843.282860824742\",\"result\":\"400\",\"stored\":[\"\",\"\"]}",
+    "status": "通过"
+  },
+  {
+    "selection": "multi-protected",
+    "targets": [
+      "title-normal",
+      "nested-hover"
+    ],
+    "group": "typography",
+    "control": "字体特性 kern",
+    "action": "启用特性，撤销一次",
+    "observed": "{\"initial\":\"default\",\"on\":\"1\",\"back\":\"default\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "multi-protected",
+    "targets": [
+      "title-normal",
+      "nested-hover"
+    ],
+    "group": "typography",
+    "control": "字体特性 liga",
+    "action": "启用特性，撤销一次",
+    "observed": "{\"initial\":\"default\",\"on\":\"1\",\"back\":\"default\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "multi-protected",
+    "targets": [
+      "title-normal",
+      "nested-hover"
+    ],
+    "group": "typography",
+    "control": "字体特性 locl",
+    "action": "启用特性，撤销一次",
+    "observed": "{\"initial\":\"default\",\"on\":\"1\",\"back\":\"default\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "multi-protected",
+    "targets": [
+      "title-normal",
+      "nested-hover"
+    ],
+    "group": "typography",
+    "control": "字体特性 pnum",
+    "action": "启用特性，撤销一次",
+    "observed": "{\"initial\":\"default\",\"on\":\"1\",\"back\":\"default\"}",
+    "status": "通过"
+  }
+]

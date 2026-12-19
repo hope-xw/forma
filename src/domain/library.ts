@@ -260,8 +260,13 @@ export function planSwitchInstance(
   );
   const previous = new Map(
     source.variant.nodes.map((n) => {
-      if (!n.interaction) return [n.templateKey, n] as const;
-      const original = { ...n, interaction: structuredClone(n.interaction) };
+      if (!n.interaction && !n.interactions?.length)
+        return [n.templateKey, n] as const;
+      const original = {
+        ...n,
+        interaction: structuredClone(n.interaction),
+        interactions: structuredClone(n.interactions),
+      };
       remapInteraction(original, instanceIds);
       return [n.templateKey, original] as const;
     }),
@@ -351,7 +356,8 @@ export function planSwitchInstance(
     const original = previous.get(template.templateKey);
     if (!reset && old && original) {
       const changes = changedFields(old, original);
-      Object.assign(node, changes.patch);
+      // remapInteraction edits action targets in place. Never share an override with the live instance.
+      Object.assign(node, structuredClone(changes.patch));
       if (old.instanceOverrides)
         node.instanceOverrides = old.instanceOverrides.slice();
       if (old.control && original.control && template.control) {
@@ -410,6 +416,7 @@ export function planSwitchInstance(
           compoundWindingRule: node.compoundWindingRule,
           operandOperation: node.operandOperation,
           interaction: node.interaction,
+          interactions: node.interactions,
           image: node.image,
           variableBindings: node.variableBindings,
           variableModes: node.variableModes,

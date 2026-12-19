@@ -504,7 +504,7 @@
     background: var(--text-primary);
   }
   .lib-switch input:checked + span {
-    background: var(--figma-blue);
+    background: var(--forma-primary);
   }
   .lib-switch input:checked + span::after {
     transform: translateX(12px);
@@ -604,7 +604,7 @@
   }
   .library-quick-card input[type="checkbox"] {
     margin: 0;
-    accent-color: var(--figma-blue);
+    accent-color: var(--forma-primary);
   }
   .library-manager input:not([type="checkbox"], [type="file"]) {
     width: 100%;

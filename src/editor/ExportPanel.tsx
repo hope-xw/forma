@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import {
   Download,
   FolderArchive,
@@ -13,11 +13,11 @@ import type {
   DesignNode,
   ExportSetting,
 } from "../domain/document";
-import { layoutBounds } from "../domain/geometry";
 import { isLocked } from "../domain/tree";
 import {
   exportNodeAsRaster,
   exportNodeToSvg,
+  svgAsset,
 } from "../infrastructure/static-export";
 import {
   collectExportTargets,
@@ -199,15 +199,29 @@ export function ExportPanel({
       : targets[activeIndex].path;
 
   // Live SVG preview (computed only when collapsible preview is open)
-  const previewSvg = useMemo(() => {
+  const previewAsset = useMemo(() => {
     if (!previewOpen) return null;
     try {
-      return exportNodeToSvg(document, node.id, 1);
+      return svgAsset(document, node.id);
     } catch {
       return null;
     }
   }, [previewOpen, document, node.id]);
 
+  const previewSvg = previewAsset?.svg;
+  // Match the painted extent (including effects), then scale exactly once.
+  // SVGs retain fractional dimensions while raster targets use whole pixels.
+  const outputDimension = (size: number) => {
+    const scaled = size * primaryRow.scale;
+    return primaryRow.format === "svg"
+      ? Number(scaled.toFixed(4))
+      : Math.max(1, Math.round(scaled));
+  };
+  const outputSize = previewAsset
+    ? outputDimension(previewAsset.width) +
+      "×" +
+      outputDimension(previewAsset.height)
+    : undefined;
   const [previewUrl, setPreviewUrl] = useState<string | null>(null);
   useEffect(() => {
     if (!previewSvg) {
@@ -220,14 +234,6 @@ export function ExportPanel({
     setPreviewUrl(url);
     return () => URL.revokeObjectURL(url);
   }, [previewSvg]);
-
-  const nodeBox = useMemo(() => {
-    const box = layoutBounds(document).get(node.id);
-    return {
-      width: Math.round(box?.width ?? node.style.width),
-      height: Math.round(box?.height ?? node.style.height),
-    };
-  }, [document, node.id, node.style.width, node.style.height]);
 
   const updateRow = (index: number, patch: Partial<ExportSetting>) => {
     if (locked) return;
@@ -310,7 +316,11 @@ export function ExportPanel({
             aria-expanded={previewOpen}
             title="预览导出效果"
             data-tip="导出预览"
-            data-tip-desc={`${Math.max(1, Math.round(nodeBox.width * primaryRow.scale))} × ${Math.max(1, Math.round(nodeBox.height * primaryRow.scale))} px`}
+            data-tip-desc={
+              outputSize
+                ? outputSize + " px"
+                : "展开预览，查看当前规格的输出尺寸"
+            }
             data-tip-side="left"
             onClick={() => setPreviewOpen((v) => !v)}
           >
@@ -439,9 +449,8 @@ export function ExportPanel({
               {filename}
             </span>
             <span>
-              {primaryRow.format.toUpperCase()} @{primaryRow.scale}x ·{" "}
-              {Math.max(1, Math.round(nodeBox.width * primaryRow.scale))}×
-              {Math.max(1, Math.round(nodeBox.height * primaryRow.scale))}
+              {primaryRow.format.toUpperCase()} @{primaryRow.scale}x
+              {outputSize && " · " + outputSize}
             </span>
           </div>
         </div>
@@ -502,7 +511,7 @@ export function BatchExportModal({
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     if (open) {
       setSelectedPaths(new Set(targets.map((t) => t.path)));
       setError("");

@@ -34,6 +34,13 @@ function Axis({
 }) {
   const [draft, setDraft] = useState<number | null>(null);
   const val = draft ?? value;
+  const dragging = useRef(false);
+  const cancelled = useRef(false);
+  function discard() {
+    cancelled.current = true;
+    dragging.current = false;
+    setDraft(null);
+  }
   const finish = (v: number) => {
     setDraft(null);
     if (!Number.isFinite(v) || v < axis.min || v > axis.max) return false;
@@ -52,13 +59,36 @@ function Axis({
         step="any"
         value={val}
         aria-valuetext={draft === null && mixed ? "多值" : String(val)}
-        onChange={(ev) => setDraft(ev.currentTarget.valueAsNumber)}
-        onPointerUp={(ev) => finish(ev.currentTarget.valueAsNumber)}
+        onPointerDown={() => {
+          dragging.current = true;
+          cancelled.current = false;
+        }}
+        onChange={(ev) => {
+          if (!cancelled.current) setDraft(ev.currentTarget.valueAsNumber);
+        }}
+        onPointerUp={(ev) => {
+          dragging.current = false;
+          if (!cancelled.current) finish(ev.currentTarget.valueAsNumber);
+        }}
+        onPointerCancel={discard}
+        onLostPointerCapture={() => {
+          if (dragging.current) discard();
+        }}
+        onKeyDown={(ev) => {
+          if (ev.key === "Escape") {
+            ev.stopPropagation();
+            ev.preventDefault();
+            discard();
+          } else if (!dragging.current) cancelled.current = false;
+        }}
         onKeyUp={(ev) => {
-          if (draft !== null) finish(ev.currentTarget.valueAsNumber);
+          if (!cancelled.current && !dragging.current && draft !== null)
+            finish(ev.currentTarget.valueAsNumber);
         }}
         onBlur={(ev) => {
-          if (draft !== null) finish(ev.currentTarget.valueAsNumber);
+          if (dragging.current) discard();
+          else if (!cancelled.current && draft !== null)
+            finish(ev.currentTarget.valueAsNumber);
         }}
       />
       <input
@@ -336,7 +366,7 @@ export function FontAssets({
               a.default;
             return (
               <Axis
-                key={a.tag}
+                key={selectionKey + a.tag}
                 axis={a}
                 disabled={locked}
                 value={first}

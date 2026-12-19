@@ -1,0 +1,1876 @@
+{
+  "engine": "159.0.8154.110",
+  "observations": [
+    {
+      "name": "初始深色",
+      "detail": {
+        "background": "rgb(41, 42, 48)",
+        "width": 320,
+        "height": 450,
+        "contentHeight": 1703,
+        "top": 0,
+        "header": 118,
+        "overflow": 0,
+        "outside": [],
+        "n": 88,
+        "minNumber": 47
+      }
+    },
+    {
+      "name": "分隔条 Shift+ArrowRight",
+      "detail": {
+        "background": "rgb(41, 42, 48)",
+        "width": 288,
+        "height": 450,
+        "contentHeight": 1703,
+        "top": 0,
+        "header": 118,
+        "overflow": 0,
+        "outside": [],
+        "n": 88,
+        "minNumber": 47
+      }
+    },
+    {
+      "name": "分隔条 Home",
+      "detail": {
+        "background": "rgb(41, 42, 48)",
+        "width": 256,
+        "height": 450,
+        "contentHeight": 1703,
+        "top": 0,
+        "header": 118,
+        "overflow": 0,
+        "outside": [],
+        "n": 88,
+        "minNumber": 47
+      }
+    },
+    {
+      "name": "缩至 1024 × 470",
+      "detail": {
+        "background": "rgb(41, 42, 48)",
+        "width": 256,
+        "height": 390,
+        "contentHeight": 1703,
+        "top": 0,
+        "header": 118,
+        "overflow": 0,
+        "outside": [],
+        "n": 88,
+        "minNumber": 47
+      },
+      "shot": "short-compact.png"
+    },
+    {
+      "name": "正向制表导航",
+      "detail": {
+        "count": 75,
+        "hidden": [],
+        "focus": [
+          {
+            "tag": "BUTTON",
+            "name": "交互 1",
+            "top": 208,
+            "bottom": 236,
+            "inside": true,
+            "visible": true
+          },
+          {
+            "tag": "BUTTON",
+            "name": "管理原型变量",
+            "top": 210,
+            "bottom": 234,
+            "inside": true,
+            "visible": true
+          },
+          {
+            "tag": "SELECT",
+            "name": "触发方式",
+            "top": 242,
+            "bottom": 270,
+            "inside": true,
+            "visible": true
+          },
+          {
+            "tag": "INPUT",
+            "name": "延迟毫秒",
+            "top": 244,
+            "bottom": 268,
+            "inside": true,
+            "visible": true
+          },
+          {
+            "tag": "SELECT",
+            "name": "条件变量",
+            "top": 276,
+            "bottom": 304,
+            "inside": true,
+            "visible": true
+          },
+          {
+            "tag": "SELECT",
+            "name": "比较方式",
+            "top": 310,
+            "bottom": 338,
+            "inside": true,
+            "visible": true
+          },
+          {
+            "tag": "BUTTON",
+            "name": "编辑条件颜色",
+            "top": 315,
+            "bottom": 333,
+            "inside": true,
+            "visible": true
+          },
+          {
+            "tag": "INPUT",
+            "name": "条件 HEX",
+            "top": 312,
+            "bottom": 336,
+            "inside": true,
+            "visible": true
+          },
+          {
+            "tag": "INPUT",
+            "name": "需要联网",
+            "top": 349,
+            "bottom": 363,
+            "inside": true,
+            "visible": true
+          },
+          {
+            "tag": "BUTTON",
+            "name": "条件成立时 · 3",
+            "top": 407,
+            "bottom": 435,
+            "branch": "actions",
+            "inside": true,
+            "visible": true
+          },
+          {
+            "tag": "BUTTON",
+            "name": "添加动作",
+            "top": 409,
+            "bottom": 433,
+            "branch": "actions",
+            "inside": true,
+            "visible": true
+          },
+          {
+            "tag": "SELECT",
+            "name": "动作类型",
+            "top": 434,
+            "bottom": 462,
+            "branch": "actions",
+            "row": "0",
+            "inside": true,
+            "visible": true
+          },
+          {
+            "tag": "BUTTON",
+            "name": "下移动作",
+            "top": 436,
+            "bottom": 460,
+            "branch": "actions",
+            "row": "0",
+            "inside": true,
+            "visible": true
+          },
+          {
+            "tag": "BUTTON",
+            "name": "删除动作",
+            "top": 436,
+            "bottom": 460,
+            "branch": "actions",
+            "row": "0",
+            "inside": true,
+            "visible": true
+          },
+          {
+            "tag": "SELECT",
+            "name": "动作目标",
+            "top": 279,
+            "bottom": 307,
+            "branch": "actions",
+            "row": "0",
+            "inside": true,
+            "visible": true
+          },
+          {
+            "tag": "BUTTON",
+            "name": "定位目标画板",
+            "top": 281,
+            "bottom": 305,
+            "branch": "actions",
+            "row": "0",
+            "inside": true,
+            "visible": true
+          },
+          {
+            "tag": "SELECT",
+            "name": "转场动画",
+            "top": 313,
+            "bottom": 341,
+            "branch": "actions",
+            "row": "0",
+            "inside": true,
+            "visible": true
+          },
+          {
+            "tag": "INPUT",
+            "name": "转场时长毫秒",
+            "top": 315,
+            "bottom": 339,
+            "branch": "actions",
+            "row": "0",
+            "inside": true,
+            "visible": true
+          },
+          {
+            "tag": "SELECT",
+            "name": "转场方向",
+            "top": 347,
+            "bottom": 375,
+            "branch": "actions",
+            "row": "0",
+            "inside": true,
+            "visible": true
+          },
+          {
+            "tag": "SELECT",
+            "name": "缓动曲线",
+            "top": 347,
+            "bottom": 375,
+            "branch": "actions",
+            "row": "0",
+            "inside": true,
+            "visible": true
+          },
+          {
+            "tag": "INPUT",
+            "name": "重置目标滚动位置",
+            "top": 386,
+            "bottom": 400,
+            "branch": "actions",
+            "row": "0",
+            "inside": true,
+            "visible": true
+          },
+          {
+            "tag": "SELECT",
+            "name": "动作类型",
+            "top": 422,
+            "bottom": 450,
+            "branch": "actions",
+            "row": "1",
+            "inside": true,
+            "visible": true
+          },
+          {
+            "tag": "BUTTON",
+            "name": "上移动作",
+            "top": 424,
+            "bottom": 448,
+            "branch": "actions",
+            "row": "1",
+            "inside": true,
+            "visible": true
+          },
+          {
+            "tag": "BUTTON",
+            "name": "下移动作",
+            "top": 424,
+            "bottom": 448,
+            "branch": "actions",
+            "row": "1",
+            "inside": true,
+            "visible": true
+          },
+          {
+            "tag": "BUTTON",
+            "name": "删除动作",
+            "top": 424,
+            "bottom": 448,
+            "branch": "actions",
+            "row": "1",
+            "inside": true,
+            "visible": true
+          },
+          {
+            "tag": "SELECT",
+            "name": "赋值类型",
+            "top": 434,
+            "bottom": 462,
+            "branch": "actions",
+            "row": "1",
+            "inside": true,
+            "visible": true
+          },
+          {
+            "tag": "SELECT",
+            "name": "目标变量",
+            "top": 279,
+            "bottom": 307,
+            "branch": "actions",
+            "row": "1",
+            "inside": true,
+            "visible": true
+          },
+          {
+            "tag": "INPUT",
+            "name": "值",
+            "top": 313,
+            "bottom": 338,
+            "branch": "actions",
+            "row": "1",
+            "inside": true,
+            "visible": true
+          },
+          {
+            "tag": "SELECT",
+            "name": "动作类型",
+            "top": 355,
+            "bottom": 383,
+            "branch": "actions",
+            "row": "2",
+            "inside": true,
+            "visible": true
+          },
+          {
+            "tag": "BUTTON",
+            "name": "上移动作",
+            "top": 357,
+            "bottom": 381,
+            "branch": "actions",
+            "row": "2",
+            "inside": true,
+            "visible": true
+          },
+          {
+            "tag": "BUTTON",
+            "name": "删除动作",
+            "top": 357,
+            "bottom": 381,
+            "branch": "actions",
+            "row": "2",
+            "inside": true,
+            "visible": true
+          },
+          {
+            "tag": "SELECT",
+            "name": "赋值类型",
+            "top": 389,
+            "bottom": 417,
+            "branch": "actions",
+            "row": "2",
+            "inside": true,
+            "visible": true
+          },
+          {
+            "tag": "SELECT",
+            "name": "目标变量",
+            "top": 423,
+            "bottom": 451,
+            "branch": "actions",
+            "row": "2",
+            "inside": true,
+            "visible": true
+          },
+          {
+            "tag": "BUTTON",
+            "name": "编辑赋值颜色",
+            "top": 284,
+            "bottom": 302,
+            "branch": "actions",
+            "row": "2",
+            "inside": true,
+            "visible": true
+          },
+          {
+            "tag": "INPUT",
+            "name": "赋值 HEX",
+            "top": 281,
+            "bottom": 305,
+            "branch": "actions",
+            "row": "2",
+            "inside": true,
+            "visible": true
+          },
+          {
+            "tag": "BUTTON",
+            "name": "否则 · 2",
+            "top": 324,
+            "bottom": 352,
+            "branch": "otherwise",
+            "inside": true,
+            "visible": true
+          },
+          {
+            "tag": "BUTTON",
+            "name": "添加否则动作",
+            "top": 326,
+            "bottom": 350,
+            "branch": "otherwise",
+            "inside": true,
+            "visible": true
+          },
+          {
+            "tag": "SELECT",
+            "name": "动作类型",
+            "top": 358,
+            "bottom": 386,
+            "branch": "otherwise",
+            "row": "0",
+            "inside": true,
+            "visible": true
+          },
+          {
+            "tag": "BUTTON",
+            "name": "下移动作",
+            "top": 360,
+            "bottom": 384,
+            "branch": "otherwise",
+            "row": "0",
+            "inside": true,
+            "visible": true
+          },
+          {
+            "tag": "BUTTON",
+            "name": "删除动作",
+            "top": 360,
+            "bottom": 384,
+            "branch": "otherwise",
+            "row": "0",
+            "inside": true,
+            "visible": true
+          },
+          {
+            "tag": "SELECT",
+            "name": "动作目标",
+            "top": 392,
+            "bottom": 420,
+            "branch": "otherwise",
+            "row": "0",
+            "inside": true,
+            "visible": true
+          },
+          {
+            "tag": "SELECT",
+            "name": "值",
+            "top": 426,
+            "bottom": 454,
+            "branch": "otherwise",
+            "row": "0",
+            "inside": true,
+            "visible": true
+          },
+          {
+            "tag": "SELECT",
+            "name": "动作类型",
+            "top": 279,
+            "bottom": 307,
+            "branch": "otherwise",
+            "row": "1",
+            "inside": true,
+            "visible": true
+          },
+          {
+            "tag": "BUTTON",
+            "name": "上移动作",
+            "top": 281,
+            "bottom": 305,
+            "branch": "otherwise",
+            "row": "1",
+            "inside": true,
+            "visible": true
+          },
+          {
+            "tag": "BUTTON",
+            "name": "删除动作",
+            "top": 281,
+            "bottom": 305,
+            "branch": "otherwise",
+            "row": "1",
+            "inside": true,
+            "visible": true
+          },
+          {
+            "tag": "SELECT",
+            "name": "动作目标",
+            "top": 313,
+            "bottom": 341,
+            "branch": "otherwise",
+            "row": "1",
+            "inside": true,
+            "visible": true
+          },
+          {
+            "tag": "BUTTON",
+            "name": "定位目标画板",
+            "top": 315,
+            "bottom": 339,
+            "branch": "otherwise",
+            "row": "1",
+            "inside": true,
+            "visible": true
+          },
+          {
+            "tag": "SELECT",
+            "name": "转场动画",
+            "top": 347,
+            "bottom": 375,
+            "branch": "otherwise",
+            "row": "1",
+            "inside": true,
+            "visible": true
+          },
+          {
+            "tag": "INPUT",
+            "name": "转场时长毫秒",
+            "top": 349,
+            "bottom": 373,
+            "branch": "otherwise",
+            "row": "1",
+            "inside": true,
+            "visible": true
+          },
+          {
+            "tag": "SELECT",
+            "name": "转场方向",
+            "top": 381,
+            "bottom": 409,
+            "branch": "otherwise",
+            "row": "1",
+            "inside": true,
+            "visible": true
+          },
+          {
+            "tag": "SELECT",
+            "name": "缓动曲线",
+            "top": 381,
+            "bottom": 409,
+            "branch": "otherwise",
+            "row": "1",
+            "inside": true,
+            "visible": true
+          },
+          {
+            "tag": "SELECT",
+            "name": "浮层位置",
+            "top": 415,
+            "bottom": 443,
+            "branch": "otherwise",
+            "row": "1",
+            "inside": true,
+            "visible": true
+          },
+          {
+            "tag": "BUTTON",
+            "name": "交互 2",
+            "top": 434,
+            "bottom": 462,
+            "inside": true,
+            "visible": true
+          },
+          {
+            "tag": "BUTTON",
+            "name": "删除交互 2",
+            "top": 436,
+            "bottom": 460,
+            "inside": true,
+            "visible": true
+          },
+          {
+            "tag": "SELECT",
+            "name": "交互 2 触发方式",
+            "top": 279,
+            "bottom": 307,
+            "inside": true,
+            "visible": true
+          },
+          {
+            "tag": "SELECT",
+            "name": "交互 2 条件变量",
+            "top": 313,
+            "bottom": 341,
+            "inside": true,
+            "visible": true
+          },
+          {
+            "tag": "SELECT",
+            "name": "交互 2 比较方式",
+            "top": 347,
+            "bottom": 375,
+            "inside": true,
+            "visible": true
+          },
+          {
+            "tag": "INPUT",
+            "name": "值",
+            "top": 349,
+            "bottom": 374,
+            "inside": true,
+            "visible": true
+          },
+          {
+            "tag": "INPUT",
+            "name": "交互 2 需要联网",
+            "top": 386,
+            "bottom": 400,
+            "inside": true,
+            "visible": true
+          },
+          {
+            "tag": "BUTTON",
+            "name": "条件成立时 · 2",
+            "top": 422,
+            "bottom": 450,
+            "branch": "actions",
+            "inside": true,
+            "visible": true
+          },
+          {
+            "tag": "BUTTON",
+            "name": "添加交互 2 动作",
+            "top": 424,
+            "bottom": 448,
+            "branch": "actions",
+            "inside": true,
+            "visible": true
+          },
+          {
+            "tag": "SELECT",
+            "name": "交互 2 动作类型",
+            "top": 434,
+            "bottom": 462,
+            "branch": "actions",
+            "row": "0",
+            "inside": true,
+            "visible": true
+          },
+          {
+            "tag": "BUTTON",
+            "name": "交互 2 下移动作",
+            "top": 436,
+            "bottom": 460,
+            "branch": "actions",
+            "row": "0",
+            "inside": true,
+            "visible": true
+          },
+          {
+            "tag": "BUTTON",
+            "name": "删除交互 2 动作",
+            "top": 436,
+            "bottom": 460,
+            "branch": "actions",
+            "row": "0",
+            "inside": true,
+            "visible": true
+          },
+          {
+            "tag": "SELECT",
+            "name": "交互 2 赋值类型",
+            "top": 279,
+            "bottom": 307,
+            "branch": "actions",
+            "row": "0",
+            "inside": true,
+            "visible": true
+          },
+          {
+            "tag": "SELECT",
+            "name": "交互 2 目标变量",
+            "top": 313,
+            "bottom": 341,
+            "branch": "actions",
+            "row": "0",
+            "inside": true,
+            "visible": true
+          },
+          {
+            "tag": "INPUT",
+            "name": "值",
+            "top": 347,
+            "bottom": 372,
+            "branch": "actions",
+            "row": "0",
+            "inside": true,
+            "visible": true
+          },
+          {
+            "tag": "SELECT",
+            "name": "交互 2 动作类型",
+            "top": 389,
+            "bottom": 417,
+            "branch": "actions",
+            "row": "1",
+            "inside": true,
+            "visible": true
+          },
+          {
+            "tag": "BUTTON",
+            "name": "交互 2 上移动作",
+            "top": 391,
+            "bottom": 415,
+            "branch": "actions",
+            "row": "1",
+            "inside": true,
+            "visible": true
+          },
+          {
+            "tag": "BUTTON",
+            "name": "删除交互 2 动作",
+            "top": 391,
+            "bottom": 415,
+            "branch": "actions",
+            "row": "1",
+            "inside": true,
+            "visible": true
+          },
+          {
+            "tag": "BUTTON",
+            "name": "交互 2 添加否则动作",
+            "top": 434,
+            "bottom": 458,
+            "branch": "otherwise",
+            "inside": true,
+            "visible": true
+          },
+          {
+            "tag": "SELECT",
+            "name": "交互 2 动作类型",
+            "top": 354,
+            "bottom": 382,
+            "branch": "otherwise",
+            "row": "0",
+            "inside": true,
+            "visible": true
+          },
+          {
+            "tag": "BUTTON",
+            "name": "删除交互 2 动作",
+            "top": 356,
+            "bottom": 380,
+            "branch": "otherwise",
+            "row": "0",
+            "inside": true,
+            "visible": true
+          },
+          {
+            "tag": "SELECT",
+            "name": "交互 2 目标变量",
+            "top": 388,
+            "bottom": 416,
+            "branch": "otherwise",
+            "row": "0",
+            "inside": true,
+            "visible": true
+          },
+          {
+            "tag": "BUTTON",
+            "name": "添加交互",
+            "top": 433,
+            "bottom": 461,
+            "inside": true,
+            "visible": true
+          }
+        ]
+      }
+    },
+    {
+      "name": "反向制表导航",
+      "detail": {
+        "count": 75,
+        "hidden": [],
+        "focus": [
+          {
+            "tag": "SELECT",
+            "name": "交互 2 目标变量",
+            "top": 388,
+            "bottom": 416,
+            "branch": "otherwise",
+            "row": "0",
+            "inside": true,
+            "visible": true
+          },
+          {
+            "tag": "BUTTON",
+            "name": "删除交互 2 动作",
+            "top": 356,
+            "bottom": 380,
+            "branch": "otherwise",
+            "row": "0",
+            "inside": true,
+            "visible": true
+          },
+          {
+            "tag": "SELECT",
+            "name": "交互 2 动作类型",
+            "top": 354,
+            "bottom": 382,
+            "branch": "otherwise",
+            "row": "0",
+            "inside": true,
+            "visible": true
+          },
+          {
+            "tag": "BUTTON",
+            "name": "交互 2 添加否则动作",
+            "top": 324,
+            "bottom": 348,
+            "branch": "otherwise",
+            "inside": true,
+            "visible": true
+          },
+          {
+            "tag": "BUTTON",
+            "name": "删除交互 2 动作",
+            "top": 281,
+            "bottom": 305,
+            "branch": "actions",
+            "row": "1",
+            "inside": true,
+            "visible": true
+          },
+          {
+            "tag": "BUTTON",
+            "name": "交互 2 上移动作",
+            "top": 281,
+            "bottom": 305,
+            "branch": "actions",
+            "row": "1",
+            "inside": true,
+            "visible": true
+          },
+          {
+            "tag": "SELECT",
+            "name": "交互 2 动作类型",
+            "top": 279,
+            "bottom": 307,
+            "branch": "actions",
+            "row": "1",
+            "inside": true,
+            "visible": true
+          },
+          {
+            "tag": "INPUT",
+            "name": "值",
+            "top": 237,
+            "bottom": 262,
+            "branch": "actions",
+            "row": "0",
+            "inside": true,
+            "visible": true
+          },
+          {
+            "tag": "SELECT",
+            "name": "交互 2 目标变量",
+            "top": 203,
+            "bottom": 231,
+            "branch": "actions",
+            "row": "0",
+            "inside": true,
+            "visible": true
+          },
+          {
+            "tag": "SELECT",
+            "name": "交互 2 赋值类型",
+            "top": 169,
+            "bottom": 197,
+            "branch": "actions",
+            "row": "0",
+            "inside": true,
+            "visible": true
+          },
+          {
+            "tag": "BUTTON",
+            "name": "删除交互 2 动作",
+            "top": 137,
+            "bottom": 161,
+            "branch": "actions",
+            "row": "0",
+            "inside": true,
+            "visible": true
+          },
+          {
+            "tag": "BUTTON",
+            "name": "交互 2 下移动作",
+            "top": 137,
+            "bottom": 161,
+            "branch": "actions",
+            "row": "0",
+            "inside": true,
+            "visible": true
+          },
+          {
+            "tag": "SELECT",
+            "name": "交互 2 动作类型",
+            "top": 135,
+            "bottom": 163,
+            "branch": "actions",
+            "row": "0",
+            "inside": true,
+            "visible": true
+          },
+          {
+            "tag": "BUTTON",
+            "name": "添加交互 2 动作",
+            "top": 124,
+            "bottom": 148,
+            "branch": "actions",
+            "inside": true,
+            "visible": true
+          },
+          {
+            "tag": "BUTTON",
+            "name": "条件成立时 · 2",
+            "top": 124,
+            "bottom": 152,
+            "branch": "actions",
+            "inside": true,
+            "visible": true
+          },
+          {
+            "tag": "INPUT",
+            "name": "交互 2 需要联网",
+            "top": 286,
+            "bottom": 300,
+            "inside": true,
+            "visible": true
+          },
+          {
+            "tag": "INPUT",
+            "name": "值",
+            "top": 249,
+            "bottom": 274,
+            "inside": true,
+            "visible": true
+          },
+          {
+            "tag": "SELECT",
+            "name": "交互 2 比较方式",
+            "top": 247,
+            "bottom": 275,
+            "inside": true,
+            "visible": true
+          },
+          {
+            "tag": "SELECT",
+            "name": "交互 2 条件变量",
+            "top": 213,
+            "bottom": 241,
+            "inside": true,
+            "visible": true
+          },
+          {
+            "tag": "SELECT",
+            "name": "交互 2 触发方式",
+            "top": 179,
+            "bottom": 207,
+            "inside": true,
+            "visible": true
+          },
+          {
+            "tag": "BUTTON",
+            "name": "删除交互 2",
+            "top": 147,
+            "bottom": 171,
+            "inside": true,
+            "visible": true
+          },
+          {
+            "tag": "BUTTON",
+            "name": "交互 2",
+            "top": 145,
+            "bottom": 173,
+            "inside": true,
+            "visible": true
+          },
+          {
+            "tag": "SELECT",
+            "name": "浮层位置",
+            "top": 124,
+            "bottom": 152,
+            "branch": "otherwise",
+            "row": "1",
+            "inside": true,
+            "visible": true
+          },
+          {
+            "tag": "SELECT",
+            "name": "缓动曲线",
+            "top": 279,
+            "bottom": 307,
+            "branch": "otherwise",
+            "row": "1",
+            "inside": true,
+            "visible": true
+          },
+          {
+            "tag": "SELECT",
+            "name": "转场方向",
+            "top": 279,
+            "bottom": 307,
+            "branch": "otherwise",
+            "row": "1",
+            "inside": true,
+            "visible": true
+          },
+          {
+            "tag": "INPUT",
+            "name": "转场时长毫秒",
+            "top": 247,
+            "bottom": 271,
+            "branch": "otherwise",
+            "row": "1",
+            "inside": true,
+            "visible": true
+          },
+          {
+            "tag": "SELECT",
+            "name": "转场动画",
+            "top": 245,
+            "bottom": 273,
+            "branch": "otherwise",
+            "row": "1",
+            "inside": true,
+            "visible": true
+          },
+          {
+            "tag": "BUTTON",
+            "name": "定位目标画板",
+            "top": 213,
+            "bottom": 237,
+            "branch": "otherwise",
+            "row": "1",
+            "inside": true,
+            "visible": true
+          },
+          {
+            "tag": "SELECT",
+            "name": "动作目标",
+            "top": 211,
+            "bottom": 239,
+            "branch": "otherwise",
+            "row": "1",
+            "inside": true,
+            "visible": true
+          },
+          {
+            "tag": "BUTTON",
+            "name": "删除动作",
+            "top": 179,
+            "bottom": 203,
+            "branch": "otherwise",
+            "row": "1",
+            "inside": true,
+            "visible": true
+          },
+          {
+            "tag": "BUTTON",
+            "name": "上移动作",
+            "top": 179,
+            "bottom": 203,
+            "branch": "otherwise",
+            "row": "1",
+            "inside": true,
+            "visible": true
+          },
+          {
+            "tag": "SELECT",
+            "name": "动作类型",
+            "top": 177,
+            "bottom": 205,
+            "branch": "otherwise",
+            "row": "1",
+            "inside": true,
+            "visible": true
+          },
+          {
+            "tag": "SELECT",
+            "name": "值",
+            "top": 132,
+            "bottom": 160,
+            "branch": "otherwise",
+            "row": "0",
+            "inside": true,
+            "visible": true
+          },
+          {
+            "tag": "SELECT",
+            "name": "动作目标",
+            "top": 124,
+            "bottom": 152,
+            "branch": "otherwise",
+            "row": "0",
+            "inside": true,
+            "visible": true
+          },
+          {
+            "tag": "BUTTON",
+            "name": "删除动作",
+            "top": 281,
+            "bottom": 305,
+            "branch": "otherwise",
+            "row": "0",
+            "inside": true,
+            "visible": true
+          },
+          {
+            "tag": "BUTTON",
+            "name": "下移动作",
+            "top": 281,
+            "bottom": 305,
+            "branch": "otherwise",
+            "row": "0",
+            "inside": true,
+            "visible": true
+          },
+          {
+            "tag": "SELECT",
+            "name": "动作类型",
+            "top": 279,
+            "bottom": 307,
+            "branch": "otherwise",
+            "row": "0",
+            "inside": true,
+            "visible": true
+          },
+          {
+            "tag": "BUTTON",
+            "name": "添加否则动作",
+            "top": 247,
+            "bottom": 271,
+            "branch": "otherwise",
+            "inside": true,
+            "visible": true
+          },
+          {
+            "tag": "BUTTON",
+            "name": "否则 · 2",
+            "top": 245,
+            "bottom": 273,
+            "branch": "otherwise",
+            "inside": true,
+            "visible": true
+          },
+          {
+            "tag": "INPUT",
+            "name": "赋值 HEX",
+            "top": 202,
+            "bottom": 226,
+            "branch": "actions",
+            "row": "2",
+            "inside": true,
+            "visible": true
+          },
+          {
+            "tag": "BUTTON",
+            "name": "编辑赋值颜色",
+            "top": 205,
+            "bottom": 223,
+            "branch": "actions",
+            "row": "2",
+            "inside": true,
+            "visible": true
+          },
+          {
+            "tag": "SELECT",
+            "name": "目标变量",
+            "top": 166,
+            "bottom": 194,
+            "branch": "actions",
+            "row": "2",
+            "inside": true,
+            "visible": true
+          },
+          {
+            "tag": "SELECT",
+            "name": "赋值类型",
+            "top": 132,
+            "bottom": 160,
+            "branch": "actions",
+            "row": "2",
+            "inside": true,
+            "visible": true
+          },
+          {
+            "tag": "BUTTON",
+            "name": "删除动作",
+            "top": 281,
+            "bottom": 305,
+            "branch": "actions",
+            "row": "2",
+            "inside": true,
+            "visible": true
+          },
+          {
+            "tag": "BUTTON",
+            "name": "上移动作",
+            "top": 281,
+            "bottom": 305,
+            "branch": "actions",
+            "row": "2",
+            "inside": true,
+            "visible": true
+          },
+          {
+            "tag": "SELECT",
+            "name": "动作类型",
+            "top": 279,
+            "bottom": 307,
+            "branch": "actions",
+            "row": "2",
+            "inside": true,
+            "visible": true
+          },
+          {
+            "tag": "INPUT",
+            "name": "值",
+            "top": 237,
+            "bottom": 262,
+            "branch": "actions",
+            "row": "1",
+            "inside": true,
+            "visible": true
+          },
+          {
+            "tag": "SELECT",
+            "name": "目标变量",
+            "top": 203,
+            "bottom": 231,
+            "branch": "actions",
+            "row": "1",
+            "inside": true,
+            "visible": true
+          },
+          {
+            "tag": "SELECT",
+            "name": "赋值类型",
+            "top": 169,
+            "bottom": 197,
+            "branch": "actions",
+            "row": "1",
+            "inside": true,
+            "visible": true
+          },
+          {
+            "tag": "BUTTON",
+            "name": "删除动作",
+            "top": 137,
+            "bottom": 161,
+            "branch": "actions",
+            "row": "1",
+            "inside": true,
+            "visible": true
+          },
+          {
+            "tag": "BUTTON",
+            "name": "下移动作",
+            "top": 137,
+            "bottom": 161,
+            "branch": "actions",
+            "row": "1",
+            "inside": true,
+            "visible": true
+          },
+          {
+            "tag": "BUTTON",
+            "name": "上移动作",
+            "top": 137,
+            "bottom": 161,
+            "branch": "actions",
+            "row": "1",
+            "inside": true,
+            "visible": true
+          },
+          {
+            "tag": "SELECT",
+            "name": "动作类型",
+            "top": 135,
+            "bottom": 163,
+            "branch": "actions",
+            "row": "1",
+            "inside": true,
+            "visible": true
+          },
+          {
+            "tag": "INPUT",
+            "name": "重置目标滚动位置",
+            "top": 286,
+            "bottom": 300,
+            "branch": "actions",
+            "row": "0",
+            "inside": true,
+            "visible": true
+          },
+          {
+            "tag": "SELECT",
+            "name": "缓动曲线",
+            "top": 247,
+            "bottom": 275,
+            "branch": "actions",
+            "row": "0",
+            "inside": true,
+            "visible": true
+          },
+          {
+            "tag": "SELECT",
+            "name": "转场方向",
+            "top": 247,
+            "bottom": 275,
+            "branch": "actions",
+            "row": "0",
+            "inside": true,
+            "visible": true
+          },
+          {
+            "tag": "INPUT",
+            "name": "转场时长毫秒",
+            "top": 215,
+            "bottom": 239,
+            "branch": "actions",
+            "row": "0",
+            "inside": true,
+            "visible": true
+          },
+          {
+            "tag": "SELECT",
+            "name": "转场动画",
+            "top": 213,
+            "bottom": 241,
+            "branch": "actions",
+            "row": "0",
+            "inside": true,
+            "visible": true
+          },
+          {
+            "tag": "BUTTON",
+            "name": "定位目标画板",
+            "top": 181,
+            "bottom": 205,
+            "branch": "actions",
+            "row": "0",
+            "inside": true,
+            "visible": true
+          },
+          {
+            "tag": "SELECT",
+            "name": "动作目标",
+            "top": 179,
+            "bottom": 207,
+            "branch": "actions",
+            "row": "0",
+            "inside": true,
+            "visible": true
+          },
+          {
+            "tag": "BUTTON",
+            "name": "删除动作",
+            "top": 147,
+            "bottom": 171,
+            "branch": "actions",
+            "row": "0",
+            "inside": true,
+            "visible": true
+          },
+          {
+            "tag": "BUTTON",
+            "name": "下移动作",
+            "top": 147,
+            "bottom": 171,
+            "branch": "actions",
+            "row": "0",
+            "inside": true,
+            "visible": true
+          },
+          {
+            "tag": "SELECT",
+            "name": "动作类型",
+            "top": 145,
+            "bottom": 173,
+            "branch": "actions",
+            "row": "0",
+            "inside": true,
+            "visible": true
+          },
+          {
+            "tag": "BUTTON",
+            "name": "添加动作",
+            "top": 124,
+            "bottom": 148,
+            "branch": "actions",
+            "inside": true,
+            "visible": true
+          },
+          {
+            "tag": "BUTTON",
+            "name": "条件成立时 · 3",
+            "top": 124,
+            "bottom": 152,
+            "branch": "actions",
+            "inside": true,
+            "visible": true
+          },
+          {
+            "tag": "INPUT",
+            "name": "需要联网",
+            "top": 286,
+            "bottom": 300,
+            "inside": true,
+            "visible": true
+          },
+          {
+            "tag": "INPUT",
+            "name": "条件 HEX",
+            "top": 249,
+            "bottom": 273,
+            "inside": true,
+            "visible": true
+          },
+          {
+            "tag": "BUTTON",
+            "name": "编辑条件颜色",
+            "top": 252,
+            "bottom": 270,
+            "inside": true,
+            "visible": true
+          },
+          {
+            "tag": "SELECT",
+            "name": "比较方式",
+            "top": 247,
+            "bottom": 275,
+            "inside": true,
+            "visible": true
+          },
+          {
+            "tag": "SELECT",
+            "name": "条件变量",
+            "top": 213,
+            "bottom": 241,
+            "inside": true,
+            "visible": true
+          },
+          {
+            "tag": "INPUT",
+            "name": "延迟毫秒",
+            "top": 181,
+            "bottom": 205,
+            "inside": true,
+            "visible": true
+          },
+          {
+            "tag": "SELECT",
+            "name": "触发方式",
+            "top": 179,
+            "bottom": 207,
+            "inside": true,
+            "visible": true
+          },
+          {
+            "tag": "BUTTON",
+            "name": "管理原型变量",
+            "top": 147,
+            "bottom": 171,
+            "inside": true,
+            "visible": true
+          },
+          {
+            "tag": "BUTTON",
+            "name": "交互 1",
+            "top": 145,
+            "bottom": 173,
+            "inside": true,
+            "visible": true
+          },
+          {
+            "tag": "SUMMARY",
+            "name": "全部流程起点 · 3",
+            "top": 126,
+            "bottom": 150,
+            "inside": true,
+            "visible": true
+          }
+        ]
+      }
+    },
+    {
+      "name": "回车新建交互",
+      "detail": {
+        "tag": "SELECT",
+        "name": "新交互触发方式",
+        "top": 397,
+        "bottom": 425,
+        "inside": true,
+        "visible": true
+      }
+    },
+    {
+      "name": "草稿色板",
+      "detail": {
+        "x": 496,
+        "y": 17,
+        "width": 264,
+        "height": 441
+      },
+      "shot": "short-popover.png"
+    },
+    {
+      "name": "Esc 退出色板",
+      "detail": {
+        "focus": {
+          "tag": "BUTTON",
+          "name": "编辑新动作赋值颜色",
+          "top": 402,
+          "bottom": 420,
+          "inside": true,
+          "visible": true
+        },
+        "draft": 1
+      }
+    },
+    {
+      "name": "Esc 退出草稿",
+      "detail": {
+        "focus": {
+          "tag": "BUTTON",
+          "name": "添加交互",
+          "top": 433,
+          "bottom": 461,
+          "inside": true,
+          "visible": true
+        },
+        "draft": 0
+      }
+    },
+    {
+      "name": "长列表删除确认",
+      "detail": {
+        "tag": "BUTTON",
+        "name": "取消",
+        "top": 333,
+        "bottom": 365,
+        "inside": true,
+        "visible": true
+      },
+      "shot": "../short-confirm.png"
+    },
+    {
+      "name": "确认中 Esc",
+      "detail": {
+        "tag": "BUTTON",
+        "name": "删除交互 2",
+        "top": 281,
+        "bottom": 305,
+        "inside": true,
+        "visible": true
+      }
+    },
+    {
+      "name": "切同名、同延迟图层",
+      "detail": {
+        "value": "15400",
+        "invalid": null,
+        "target": "FF6600",
+        "geo": {
+          "background": "rgb(41, 42, 48)",
+          "width": 256,
+          "height": 390,
+          "contentHeight": 590,
+          "top": 0,
+          "header": 118,
+          "overflow": 0,
+          "outside": [],
+          "n": 28,
+          "minNumber": 47
+        }
+      },
+      "shot": "../short-switch.png"
+    },
+    {
+      "name": "再切回",
+      "detail": {
+        "value": "15400",
+        "invalid": null,
+        "target": "0066DD"
+      }
+    },
+    {
+      "name": "空格收起主动作",
+      "detail": {
+        "actions": 0,
+        "other": 2
+      }
+    },
+    {
+      "name": "回车收起交互 1",
+      "detail": {
+        "summary": "延迟 15400 ms · 跳转至画板 · Detail · +4",
+        "other": 1
+      },
+      "shot": "../short-folded.png"
+    },
+    {
+      "name": "从摘要回车展开",
+      "detail": {
+        "focus": {
+          "tag": "BUTTON",
+          "name": "交互 1",
+          "top": 208,
+          "bottom": 236,
+          "inside": true,
+          "visible": true
+        },
+        "folded": "false"
+      }
+    },
+    {
+      "name": "摘要展开后继续 Tab",
+      "detail": {
+        "tag": "BUTTON",
+        "name": "管理原型变量",
+        "top": 210,
+        "bottom": 234,
+        "inside": true,
+        "visible": true
+      },
+      "shot": "../short-after-tab.png"
+    },
+    {
+      "name": "变量表选中行对比度",
+      "detail": {
+        "row": "rgba(0, 0, 0, 0)",
+        "cell": "rgba(126, 144, 248, 0.17)",
+        "variable": {
+          "fg": [
+            244,
+            245,
+            249
+          ],
+          "bg": [
+            54,
+            56,
+            64
+          ],
+          "ratio": 10.73
+        },
+        "deletion": {
+          "fg": [
+            244,
+            245,
+            249
+          ],
+          "bg": [
+            60,
+            64,
+            88
+          ],
+          "ratio": 9.31
+        }
+      },
+      "shot": "short-selected.png"
+    },
+    {
+      "name": "变量表悬停行对比度",
+      "detail": {
+        "row": "rgba(0, 0, 0, 0)",
+        "cell": "rgba(255, 255, 255, 0.07)",
+        "variable": {
+          "fg": [
+            244,
+            245,
+            249
+          ],
+          "bg": [
+            54,
+            56,
+            64
+          ],
+          "ratio": 10.73
+        },
+        "deletion": {
+          "fg": [
+            244,
+            245,
+            249
+          ],
+          "bg": [
+            61,
+            62,
+            69
+          ],
+          "ratio": 9.73
+        }
+      }
+    },
+    {
+      "name": "变量窗口内再开色板",
+      "detail": {
+        "dialog": {
+          "x": 62,
+          "y": 18,
+          "width": 900,
+          "height": 434
+        },
+        "popup": {
+          "x": 231.046875,
+          "y": 17,
+          "width": 264,
+          "height": 441
+        }
+      },
+      "shot": "short-nested.png"
+    },
+    {
+      "name": "嵌套 Esc 1",
+      "detail": {
+        "dialog": 1,
+        "popover": 0,
+        "focus": {
+          "tag": "BUTTON",
+          "name": "编辑颜色/品牌色 默认颜色",
+          "top": 339,
+          "bottom": 357,
+          "inside": false,
+          "visible": true
+        }
+      }
+    },
+    {
+      "name": "嵌套 Esc 2",
+      "detail": {
+        "dialog": 0,
+        "focus": {
+          "tag": "BUTTON",
+          "name": "管理原型变量",
+          "top": 210,
+          "bottom": 234,
+          "inside": true,
+          "visible": true
+        }
+      }
+    },
+    {
+      "name": "极短窗条件色板",
+      "detail": {
+        "viewport": {
+          "width": 964,
+          "height": 368
+        },
+        "bounds": {
+          "x": 436,
+          "y": 12,
+          "width": 264,
+          "height": 344
+        },
+        "scroll": [
+          342,
+          342,
+          398
+        ]
+      },
+      "shot": "../short-tiny.png"
+    },
+    {
+      "name": "极短窗色板内 Tab 触底",
+      "detail": [
+        {
+          "tag": "DIV",
+          "name": "饱和度与亮度",
+          "top": 54,
+          "bottom": 244,
+          "inside": false,
+          "visible": true,
+          "scrollTop": 0
+        },
+        {
+          "tag": "BUTTON",
+          "name": "吸管",
+          "top": 258,
+          "bottom": 288,
+          "inside": false,
+          "visible": true,
+          "scrollTop": 0
+        },
+        {
+          "tag": "INPUT",
+          "name": "色相",
+          "top": 268,
+          "bottom": 278,
+          "inside": false,
+          "visible": true,
+          "scrollTop": 0
+        },
+        {
+          "tag": "SELECT",
+          "name": "颜色模型",
+          "top": 305,
+          "bottom": 331,
+          "inside": false,
+          "visible": true,
+          "scrollTop": 0
+        },
+        {
+          "tag": "INPUT",
+          "name": "颜色值",
+          "top": 305,
+          "bottom": 332,
+          "inside": false,
+          "visible": true,
+          "scrollTop": 0
+        },
+        {
+          "tag": "BUTTON",
+          "name": "对比度参照背景",
+          "top": 261,
+          "bottom": 279,
+          "inside": false,
+          "visible": true,
+          "scrollTop": 97
+        },
+        {
+          "tag": "BUTTON",
+          "name": "使用颜色 #0066dd",
+          "top": 324,
+          "bottom": 343,
+          "inside": false,
+          "visible": true,
+          "scrollTop": 97
+        }
+      ],
+      "shot": "../short-tiny-bottom.png"
+    },
+    {
+      "name": "小窗色板退出",
+      "detail": {
+        "tag": "BUTTON",
+        "name": "编辑条件颜色",
+        "top": 315,
+        "bottom": 333,
+        "inside": true,
+        "visible": true
+      }
+    },
+    {
+      "name": "在隔离样本复核摘要展开后的退格键",
+      "detail": {
+        "afterExpand": {
+          "tag": "BUTTON",
+          "name": "交互 1",
+          "top": 208,
+          "bottom": 236,
+          "inside": true,
+          "visible": true
+        },
+        "layerRemains": false,
+        "selected": []
+      }
+    }
+  ],
+  "errors": [],
+  "build": "/assets/index-cDV-h7C_.js"
+}

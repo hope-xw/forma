@@ -83,6 +83,17 @@ async (page) => {
   const before = await result();
   await button("编辑锚点").click();
   await anchors(1, 0).click();
+  if (!(await page.locator(".editor-canvas:focus").count()))
+    throw Error("Selecting an anchor did not return focus to the canvas");
+  const disclosure = page
+    .locator(".right-panel summary")
+    .filter({ hasText: /^模糊$/ });
+  for (const key of ["ArrowRight", "Backspace", "Delete"]) {
+    await disclosure.press(key);
+    if (JSON.stringify(await result()) !== JSON.stringify(before))
+      throw Error("A key on an inspector disclosure changed a vertex");
+  }
+  await anchors(1, 0).click();
   await page.keyboard.press("Shift+ArrowRight");
   const joined = await result();
   if (joined.some(([d], i) => d === before[i][0]))

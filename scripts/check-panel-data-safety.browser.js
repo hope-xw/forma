@@ -76,6 +76,25 @@ async (page) => {
     .evaluateAll((els) => els.map((el) => el.dataset.layerId));
   assert.deepEqual(rows, ["txt1", "txt0"]);
   await select("乙");
+  const inspector = page.locator(".right-panel");
+  const design = inspector.getByRole("button", { name: "设计", exact: true });
+  const disclosure = inspector
+    .locator("summary")
+    .filter({ hasText: "尺寸范围" });
+  for (const control of [design, disclosure]) {
+    for (const key of [
+      "ArrowRight",
+      "ArrowLeft",
+      "Delete",
+      "Backspace",
+      "[",
+      "]",
+    ]) {
+      await control.press(key);
+      assert.deepEqual(await measured(), initial, key);
+      assert.equal(await layer(1).count(), 1);
+    }
+  }
   await b("选择图层 乙").press("ArrowDown");
   await layer(0)
     .locator("xpath=self::*[contains(@class,'selected')]")
@@ -142,6 +161,7 @@ async (page) => {
   await page.getByTitle("已保存到此浏览器", { exact: true }).waitFor();
   return {
     topFirst: rows,
+    inspectorKeys: true,
     treeKeyboard: true,
     untouchedMixedLimits: [40, 60],
     untouchedMixedText: ["甲", "乙"],

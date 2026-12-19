@@ -1,0 +1,42 @@
+{
+  "engine": "159.0.8154.110",
+  "records": [
+    {
+      "id": "slice",
+      "action": "预览范围",
+      "observed": "切片不参与原型播放。请选择画板或画板内的图层设置交互。"
+    },
+    {
+      "id": "section",
+      "action": "预览范围",
+      "observed": "分区不参与原型播放。请选择画板或画板内的图层设置交互。",
+      "shot": "section.png"
+    },
+    {
+      "id": "instance-normal",
+      "action": "主组件新增延迟跳转，切实例核对继承",
+      "observed": "row",
+      "shot": "inherited.png"
+    },
+    {
+      "id": "instance-normal",
+      "action": "打开实例预览，延迟后激活",
+      "observed": "instance-normal → row",
+      "shot": "inherit-preview.png"
+    },
+    {
+      "id": "instance-normal",
+      "action": "实例改指 grid，主组件改指 column，保存后读回",
+      "observed": {
+        "master": "column",
+        "override": "grid"
+      }
+    },
+    {
+      "id": "instance-normal",
+      "action": "再次打开实例预览",
+      "observed": "instance-normal → grid"
+    }
+  ],
+  "errors": []
+}

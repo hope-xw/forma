@@ -1,3 +1,4 @@
+import { isInspectorEditKey } from "./inspector-keys";
 import {
   outlineStrokeOperations,
   outlineTextFromShapeOperations,
@@ -825,7 +826,13 @@ export function useEditor(options?: import("./useDocument").EditorFileOptions) {
   useEffect(() => {
     if (!tabActive) return;
     const key = (e: KeyboardEvent) => {
-      if (e.defaultPrevented || e.isComposing || isInput(e.target)) return;
+      if (
+        e.defaultPrevented ||
+        e.isComposing ||
+        isInput(e.target) ||
+        isInspectorEditKey(e)
+      )
+        return;
       if (
         e.key === "Enter" &&
         e.target instanceof HTMLElement &&

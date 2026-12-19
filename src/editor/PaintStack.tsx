@@ -230,6 +230,7 @@ export function PaintStack({
               </>
             )}
             <GradientControls
+              property={kind}
               system={system}
               disabled={disabled}
               color={paint.color}

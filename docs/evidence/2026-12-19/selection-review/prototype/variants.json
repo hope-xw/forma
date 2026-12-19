@@ -1,0 +1,751 @@
+{
+  "engine": "159.0.8154.110",
+  "records": [
+    {
+      "id": "component-set",
+      "action": "组件集",
+      "observed": {
+        "triggers": [
+          "delay",
+          "hover",
+          "click"
+        ],
+        "test": {
+          "qty": 38,
+          "operator": "greater",
+          "requiresOnline": true
+        },
+        "order": [
+          "toggle ↑",
+          "toggle ↓",
+          "折叠",
+          "展开"
+        ],
+        "cancel": "删除备用分支前 Esc 保留",
+        "extra": {
+          "trigger": "delay",
+          "delayMs": 938,
+          "target": "guides"
+        },
+        "main": [
+          {
+            "kind": "navigate",
+            "target": "column"
+          },
+          {
+            "kind": "overlay",
+            "target": "grid",
+            "position": "center"
+          },
+          {
+            "kind": "scrollTo",
+            "target": "text"
+          },
+          {
+            "kind": "control",
+            "target": "control-stepper",
+            "value": 38
+          },
+          {
+            "kind": "input",
+            "variable": "stock"
+          },
+          {
+            "kind": "toggle",
+            "variable": "ready"
+          }
+        ],
+        "otherwise": [
+          {
+            "kind": "set",
+            "variable": "note",
+            "value": "回退-component-set"
+          },
+          {
+            "kind": "openLink",
+            "url": "https://example.invalid/component-set"
+          },
+          {
+            "kind": "close"
+          },
+          {
+            "kind": "back"
+          },
+          {
+            "kind": "reset"
+          }
+        ]
+      }
+    },
+    {
+      "id": "master-normal",
+      "action": "主组件",
+      "observed": {
+        "scroll": [
+          "vertical",
+          "horizontal",
+          "both",
+          ""
+        ],
+        "triggers": [
+          "delay",
+          "hover",
+          "click"
+        ],
+        "test": {
+          "qty": 39,
+          "operator": "greater",
+          "requiresOnline": true
+        },
+        "order": [
+          "toggle ↑",
+          "toggle ↓",
+          "折叠",
+          "展开"
+        ],
+        "cancel": "删除备用分支前 Esc 保留",
+        "extra": {
+          "trigger": "delay",
+          "delayMs": 939,
+          "target": "guides"
+        },
+        "main": [
+          {
+            "kind": "navigate",
+            "target": "column"
+          },
+          {
+            "kind": "overlay",
+            "target": "grid",
+            "position": "center"
+          },
+          {
+            "kind": "scrollTo",
+            "target": "text"
+          },
+          {
+            "kind": "control",
+            "target": "control-stepper",
+            "value": 39
+          },
+          {
+            "kind": "input",
+            "variable": "stock"
+          },
+          {
+            "kind": "toggle",
+            "variable": "ready"
+          }
+        ],
+        "otherwise": [
+          {
+            "kind": "set",
+            "variable": "note",
+            "value": "回退-master-normal"
+          },
+          {
+            "kind": "openLink",
+            "url": "https://example.invalid/master-normal"
+          },
+          {
+            "kind": "close"
+          },
+          {
+            "kind": "back"
+          },
+          {
+            "kind": "reset"
+          }
+        ]
+      }
+    },
+    {
+      "id": "title-normal",
+      "action": "主组件文字",
+      "observed": {
+        "triggers": [
+          "delay",
+          "hover",
+          "click"
+        ],
+        "test": {
+          "qty": 40,
+          "operator": "greater",
+          "requiresOnline": true
+        },
+        "order": [
+          "toggle ↑",
+          "toggle ↓",
+          "折叠",
+          "展开"
+        ],
+        "cancel": "删除备用分支前 Esc 保留",
+        "extra": {
+          "trigger": "delay",
+          "delayMs": 940,
+          "target": "guides"
+        },
+        "main": [
+          {
+            "kind": "navigate",
+            "target": "column"
+          },
+          {
+            "kind": "overlay",
+            "target": "grid",
+            "position": "center"
+          },
+          {
+            "kind": "scrollTo",
+            "target": "text"
+          },
+          {
+            "kind": "control",
+            "target": "control-stepper",
+            "value": 40
+          },
+          {
+            "kind": "input",
+            "variable": "stock"
+          },
+          {
+            "kind": "toggle",
+            "variable": "ready"
+          }
+        ],
+        "otherwise": [
+          {
+            "kind": "set",
+            "variable": "note",
+            "value": "回退-title-normal"
+          },
+          {
+            "kind": "openLink",
+            "url": "https://example.invalid/title-normal"
+          },
+          {
+            "kind": "close"
+          },
+          {
+            "kind": "back"
+          },
+          {
+            "kind": "reset"
+          }
+        ]
+      }
+    },
+    {
+      "id": "master-hover",
+      "action": "悬停主组件",
+      "observed": {
+        "scroll": [
+          "vertical",
+          "horizontal",
+          "both",
+          ""
+        ],
+        "triggers": [
+          "delay",
+          "hover",
+          "click"
+        ],
+        "test": {
+          "qty": 43,
+          "operator": "greater",
+          "requiresOnline": true
+        },
+        "order": [
+          "toggle ↑",
+          "toggle ↓",
+          "折叠",
+          "展开"
+        ],
+        "cancel": "删除备用分支前 Esc 保留",
+        "extra": {
+          "trigger": "delay",
+          "delayMs": 943,
+          "target": "guides"
+        },
+        "main": [
+          {
+            "kind": "navigate",
+            "target": "column"
+          },
+          {
+            "kind": "overlay",
+            "target": "grid",
+            "position": "center"
+          },
+          {
+            "kind": "scrollTo",
+            "target": "text"
+          },
+          {
+            "kind": "control",
+            "target": "control-stepper",
+            "value": 43
+          },
+          {
+            "kind": "input",
+            "variable": "stock"
+          },
+          {
+            "kind": "toggle",
+            "variable": "ready"
+          }
+        ],
+        "otherwise": [
+          {
+            "kind": "set",
+            "variable": "note",
+            "value": "回退-master-hover"
+          },
+          {
+            "kind": "openLink",
+            "url": "https://example.invalid/master-hover"
+          },
+          {
+            "kind": "close"
+          },
+          {
+            "kind": "back"
+          },
+          {
+            "kind": "reset"
+          }
+        ]
+      }
+    },
+    {
+      "id": "title-hover",
+      "action": "悬停主组件文字",
+      "observed": {
+        "triggers": [
+          "delay",
+          "hover",
+          "click"
+        ],
+        "test": {
+          "qty": 44,
+          "operator": "greater",
+          "requiresOnline": true
+        },
+        "order": [
+          "toggle ↑",
+          "toggle ↓",
+          "折叠",
+          "展开"
+        ],
+        "cancel": "删除备用分支前 Esc 保留",
+        "extra": {
+          "trigger": "delay",
+          "delayMs": 944,
+          "target": "guides"
+        },
+        "main": [
+          {
+            "kind": "navigate",
+            "target": "column"
+          },
+          {
+            "kind": "overlay",
+            "target": "grid",
+            "position": "center"
+          },
+          {
+            "kind": "scrollTo",
+            "target": "text"
+          },
+          {
+            "kind": "control",
+            "target": "control-stepper",
+            "value": 44
+          },
+          {
+            "kind": "input",
+            "variable": "stock"
+          },
+          {
+            "kind": "toggle",
+            "variable": "ready"
+          }
+        ],
+        "otherwise": [
+          {
+            "kind": "set",
+            "variable": "note",
+            "value": "回退-title-hover"
+          },
+          {
+            "kind": "openLink",
+            "url": "https://example.invalid/title-hover"
+          },
+          {
+            "kind": "close"
+          },
+          {
+            "kind": "back"
+          },
+          {
+            "kind": "reset"
+          }
+        ]
+      }
+    },
+    {
+      "id": "mixed",
+      "action": "混合多选",
+      "observed": "一次只能编辑一个图层"
+    },
+    {
+      "id": "multi-instance",
+      "action": "实例多选",
+      "observed": "一次只能编辑一个图层"
+    },
+    {
+      "id": "multi-master",
+      "action": "主组件多选",
+      "observed": "一次只能编辑一个图层"
+    },
+    {
+      "id": "multi-shape",
+      "action": "形状多选",
+      "observed": "一次只能编辑一个图层"
+    },
+    {
+      "id": "saved",
+      "action": "下载 .forma 并按图层 ID 读回两分支、条件、延迟、目标与起点",
+      "observed": {
+        "matched": 5
+      }
+    },
+    {
+      "id": "instance-normal",
+      "action": "实例",
+      "observed": {
+        "flow": "演示41",
+        "scroll": [
+          "vertical",
+          "horizontal",
+          "both",
+          ""
+        ],
+        "triggers": [
+          "delay",
+          "hover",
+          "click"
+        ],
+        "test": {
+          "qty": 41,
+          "operator": "greater",
+          "requiresOnline": true
+        },
+        "order": [
+          "toggle ↑",
+          "toggle ↓",
+          "折叠",
+          "展开"
+        ],
+        "cancel": "删除备用分支前 Esc 保留",
+        "extra": {
+          "trigger": "delay",
+          "delayMs": 941,
+          "target": "guides"
+        },
+        "main": [
+          {
+            "kind": "navigate",
+            "target": "column"
+          },
+          {
+            "kind": "overlay",
+            "target": "grid",
+            "position": "center"
+          },
+          {
+            "kind": "scrollTo",
+            "target": "text"
+          },
+          {
+            "kind": "control",
+            "target": "control-stepper",
+            "value": 41
+          },
+          {
+            "kind": "input",
+            "variable": "stock"
+          },
+          {
+            "kind": "toggle",
+            "variable": "ready"
+          }
+        ],
+        "otherwise": [
+          {
+            "kind": "set",
+            "variable": "note",
+            "value": "回退-instance-normal"
+          },
+          {
+            "kind": "openLink",
+            "url": "https://example.invalid/instance-normal"
+          },
+          {
+            "kind": "close"
+          },
+          {
+            "kind": "back"
+          },
+          {
+            "kind": "reset"
+          }
+        ]
+      },
+      "shot": "matrix-instance-normal.png"
+    },
+    {
+      "id": "nested-normal",
+      "action": "实例文字",
+      "observed": {
+        "triggers": [
+          "delay",
+          "hover",
+          "click"
+        ],
+        "test": {
+          "qty": 42,
+          "operator": "greater",
+          "requiresOnline": true
+        },
+        "order": [
+          "toggle ↑",
+          "toggle ↓",
+          "折叠",
+          "展开"
+        ],
+        "cancel": "删除备用分支前 Esc 保留",
+        "extra": {
+          "trigger": "delay",
+          "delayMs": 942,
+          "target": "guides"
+        },
+        "main": [
+          {
+            "kind": "navigate",
+            "target": "column"
+          },
+          {
+            "kind": "overlay",
+            "target": "grid",
+            "position": "center"
+          },
+          {
+            "kind": "scrollTo",
+            "target": "text"
+          },
+          {
+            "kind": "control",
+            "target": "control-stepper",
+            "value": 42
+          },
+          {
+            "kind": "input",
+            "variable": "stock"
+          },
+          {
+            "kind": "toggle",
+            "variable": "ready"
+          }
+        ],
+        "otherwise": [
+          {
+            "kind": "set",
+            "variable": "note",
+            "value": "回退-nested-normal"
+          },
+          {
+            "kind": "openLink",
+            "url": "https://example.invalid/nested-normal"
+          },
+          {
+            "kind": "close"
+          },
+          {
+            "kind": "back"
+          },
+          {
+            "kind": "reset"
+          }
+        ]
+      }
+    },
+    {
+      "id": "instance-hover",
+      "action": "悬停实例",
+      "observed": {
+        "flow": "演示45",
+        "scroll": [
+          "vertical",
+          "horizontal",
+          "both",
+          ""
+        ],
+        "triggers": [
+          "delay",
+          "hover",
+          "click"
+        ],
+        "test": {
+          "qty": 45,
+          "operator": "greater",
+          "requiresOnline": true
+        },
+        "order": [
+          "toggle ↑",
+          "toggle ↓",
+          "折叠",
+          "展开"
+        ],
+        "cancel": "删除备用分支前 Esc 保留",
+        "extra": {
+          "trigger": "delay",
+          "delayMs": 945,
+          "target": "guides"
+        },
+        "main": [
+          {
+            "kind": "navigate",
+            "target": "column"
+          },
+          {
+            "kind": "overlay",
+            "target": "grid",
+            "position": "center"
+          },
+          {
+            "kind": "scrollTo",
+            "target": "text"
+          },
+          {
+            "kind": "control",
+            "target": "control-stepper",
+            "value": 45
+          },
+          {
+            "kind": "input",
+            "variable": "stock"
+          },
+          {
+            "kind": "toggle",
+            "variable": "ready"
+          }
+        ],
+        "otherwise": [
+          {
+            "kind": "set",
+            "variable": "note",
+            "value": "回退-instance-hover"
+          },
+          {
+            "kind": "openLink",
+            "url": "https://example.invalid/instance-hover"
+          },
+          {
+            "kind": "close"
+          },
+          {
+            "kind": "back"
+          },
+          {
+            "kind": "reset"
+          }
+        ]
+      }
+    },
+    {
+      "id": "nested-hover",
+      "action": "悬停实例文字",
+      "observed": {
+        "triggers": [
+          "delay",
+          "hover",
+          "click"
+        ],
+        "test": {
+          "qty": 46,
+          "operator": "greater",
+          "requiresOnline": true
+        },
+        "order": [
+          "toggle ↑",
+          "toggle ↓",
+          "折叠",
+          "展开"
+        ],
+        "cancel": "删除备用分支前 Esc 保留",
+        "extra": {
+          "trigger": "delay",
+          "delayMs": 946,
+          "target": "guides"
+        },
+        "main": [
+          {
+            "kind": "navigate",
+            "target": "column"
+          },
+          {
+            "kind": "overlay",
+            "target": "grid",
+            "position": "center"
+          },
+          {
+            "kind": "scrollTo",
+            "target": "text"
+          },
+          {
+            "kind": "control",
+            "target": "control-stepper",
+            "value": 46
+          },
+          {
+            "kind": "input",
+            "variable": "stock"
+          },
+          {
+            "kind": "toggle",
+            "variable": "ready"
+          }
+        ],
+        "otherwise": [
+          {
+            "kind": "set",
+            "variable": "note",
+            "value": "回退-nested-hover"
+          },
+          {
+            "kind": "openLink",
+            "url": "https://example.invalid/nested-hover"
+          },
+          {
+            "kind": "close"
+          },
+          {
+            "kind": "back"
+          },
+          {
+            "kind": "reset"
+          }
+        ]
+      }
+    },
+    {
+      "id": "saved",
+      "action": "下载 .forma 并按图层 ID 读回两分支、条件、延迟、目标与起点",
+      "observed": {
+        "matched": 4
+      }
+    }
+  ],
+  "errors": []
+}

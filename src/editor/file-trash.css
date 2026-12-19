@@ -74,7 +74,7 @@
 }
 .file-trash-dialog button:focus-visible,
 .file-trash-dialog[role="alertdialog"] button:focus {
-  outline: 2px solid var(--accent, #0d99ff);
+  outline: 2px solid var(--forma-action, #2a3ffa);
   outline-offset: 2px;
 }
 .file-trash-dialog button:hover:not(:disabled) {

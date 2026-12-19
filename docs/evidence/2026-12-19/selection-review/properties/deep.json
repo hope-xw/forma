@@ -1,0 +1,233 @@
+[
+  {
+    "selection": "deep-swap",
+    "targets": [
+      "instance-normal",
+      "instance-hover"
+    ],
+    "group": "deep",
+    "control": "替换实例组件",
+    "action": "双选后在 480 px 短窗打开并检查前 60 个候选项",
+    "observed": "{\"count\":60,\"info\":\"已显示前 60 / 65 项，输入关键词缩小范围\",\"rect\":{\"x\":646,\"y\":12,\"width\":270,\"height\":456}}",
+    "status": "通过"
+  },
+  {
+    "selection": "deep-swap",
+    "targets": [
+      "instance-normal",
+      "instance-hover"
+    ],
+    "group": "deep",
+    "control": "替换实例组件",
+    "action": "空结果按 Esc，检查关闭和焦点归还",
+    "observed": "{\"noMatch\":\"无匹配组件\",\"restored\":true}",
+    "status": "通过"
+  },
+  {
+    "selection": "deep-swap",
+    "targets": [
+      "instance-normal",
+      "instance-hover"
+    ],
+    "group": "deep",
+    "control": "替换实例组件",
+    "action": "搜索时点击另一图层，检查浮窗和选区",
+    "observed": "{\"closed\":true,\"selected\":[\"instance-hover\"]}",
+    "status": "通过"
+  },
+  {
+    "selection": "deep-swap",
+    "targets": [
+      "instance-normal",
+      "instance-hover"
+    ],
+    "group": "deep",
+    "control": "替换实例组件",
+    "action": "选中缺少文案子层的候选组件，按 Enter 后逐实例比对保存文件",
+    "observed": "{\"alert\":\"目标变体没有已编辑的图层“nested-normal”，请先分离或重置，避免丢失修改\",\"still\":true,\"before\":[{\"component\":\"action\",\"variant\":\"normal\",\"slot\":null,\"label\":\"保留用户覆盖\"},{\"component\":\"action\",\"variant\":\"hover\",\"slot\":null,\"label\":\"保留用户覆盖\"}],\"after\":[{\"component\":\"action\",\"variant\":\"normal\",\"slot\":null,\"label\":\"保留用户覆盖\"},{\"component\":\"action\",\"variant\":\"hover\",\"slot\":null,\"label\":\"保留用户覆盖\"}]}",
+    "status": "禁用",
+    "shot": "deep-swap-blocked.png"
+  },
+  {
+    "selection": "deep-swap",
+    "targets": [
+      "instance-normal",
+      "instance-hover"
+    ],
+    "group": "deep",
+    "control": "替换实例组件",
+    "action": "搜索前 60 项外的兼容组件，按 Enter 后回读双选实例及原文案",
+    "observed": "[{\"component\":\"Item-64\",\"variant\":\"shape-64\",\"slot\":null,\"label\":\"保留用户覆盖\"},{\"component\":\"Item-64\",\"variant\":\"shape-64\",\"slot\":null,\"label\":\"保留用户覆盖\"}]",
+    "status": "通过"
+  },
+  {
+    "selection": "deep-swap",
+    "targets": [
+      "instance-normal",
+      "instance-hover"
+    ],
+    "group": "deep",
+    "control": "替换实例组件",
+    "action": "一次撤销，同时恢复两个实例原变体及文案",
+    "observed": "[{\"component\":\"action\",\"variant\":\"normal\",\"slot\":null,\"label\":\"保留用户覆盖\"},{\"component\":\"action\",\"variant\":\"hover\",\"slot\":null,\"label\":\"保留用户覆盖\"}]",
+    "status": "通过"
+  },
+  {
+    "selection": "deep-swap",
+    "targets": [
+      "instance-normal",
+      "instance-hover"
+    ],
+    "group": "deep",
+    "control": "替换实例组件",
+    "action": "锁定一个实例后检查多选入口",
+    "observed": "{\"locked\":true}",
+    "status": "禁用"
+  },
+  {
+    "selection": "deep-slot",
+    "targets": [
+      "instance-normal",
+      "instance-hover"
+    ],
+    "group": "deep",
+    "control": "实例属性 图标",
+    "action": "双选后在 480 px 短窗打开并检查前 60 个候选项",
+    "observed": "{\"count\":61,\"info\":\"已显示前 60 / 64 项，输入关键词缩小范围\",\"rect\":{\"x\":646,\"y\":12,\"width\":270,\"height\":456}}",
+    "status": "通过"
+  },
+  {
+    "selection": "deep-slot",
+    "targets": [
+      "instance-normal",
+      "instance-hover"
+    ],
+    "group": "deep",
+    "control": "实例属性 图标",
+    "action": "空结果按 Esc，检查关闭和焦点归还",
+    "observed": "{\"noMatch\":\"无匹配组件\",\"restored\":true}",
+    "status": "通过"
+  },
+  {
+    "selection": "deep-slot",
+    "targets": [
+      "instance-normal",
+      "instance-hover"
+    ],
+    "group": "deep",
+    "control": "实例属性 图标",
+    "action": "搜索时点击另一图层，检查浮窗和选区",
+    "observed": "{\"closed\":true,\"selected\":[\"instance-hover\"]}",
+    "status": "通过"
+  },
+  {
+    "selection": "deep-slot",
+    "targets": [
+      "instance-normal",
+      "instance-hover"
+    ],
+    "group": "deep",
+    "control": "实例属性 图标",
+    "action": "先单独覆盖常规实例，再与悬停实例多选",
+    "observed": "{\"label\":\"多值\",\"initial\":[{\"component\":\"action\",\"variant\":\"normal\",\"slot\":\"Item-61\",\"label\":\"输入你的文字\"},{\"component\":\"action\",\"variant\":\"hover\",\"slot\":null,\"label\":\"输入你的文字\"}]}",
+    "status": "通过"
+  },
+  {
+    "selection": "deep-slot",
+    "targets": [
+      "instance-normal",
+      "instance-hover"
+    ],
+    "group": "deep",
+    "control": "实例属性 图标",
+    "action": "键盘提交长列表中的另一项，核对两个插槽",
+    "observed": "[{\"component\":\"action\",\"variant\":\"normal\",\"slot\":\"Item-62\",\"label\":\"输入你的文字\"},{\"component\":\"action\",\"variant\":\"hover\",\"slot\":\"Item-62\",\"label\":\"输入你的文字\"}]",
+    "status": "通过",
+    "shot": "deep-slot-applied.png"
+  },
+  {
+    "selection": "deep-slot",
+    "targets": [
+      "instance-normal",
+      "instance-hover"
+    ],
+    "group": "deep",
+    "control": "实例属性 图标",
+    "action": "恢复主组件默认，再连续撤销两次，逐实例回读",
+    "observed": "{\"reset\":[{\"component\":\"action\",\"variant\":\"normal\",\"slot\":null,\"label\":\"输入你的文字\"},{\"component\":\"action\",\"variant\":\"hover\",\"slot\":null,\"label\":\"输入你的文字\"}],\"undo1\":[{\"component\":\"action\",\"variant\":\"normal\",\"slot\":\"Item-62\",\"label\":\"输入你的文字\"},{\"component\":\"action\",\"variant\":\"hover\",\"slot\":\"Item-62\",\"label\":\"输入你的文字\"}],\"undo2\":[{\"component\":\"action\",\"variant\":\"normal\",\"slot\":\"Item-61\",\"label\":\"输入你的文字\"},{\"component\":\"action\",\"variant\":\"hover\",\"slot\":null,\"label\":\"输入你的文字\"}]}",
+    "status": "通过"
+  },
+  {
+    "selection": "deep-slot",
+    "targets": [
+      "instance-normal",
+      "instance-hover"
+    ],
+    "group": "deep",
+    "control": "实例属性 图标",
+    "action": "锁定一个实例后检查多选入口",
+    "observed": "{\"locked\":true}",
+    "status": "禁用"
+  },
+  {
+    "selection": "deep-segment",
+    "targets": [
+      "control-segmented",
+      "segment-index"
+    ],
+    "group": "deep",
+    "control": "混合默认值",
+    "action": "同时选择首项字符串 1 和索引 1，检查两项保护",
+    "observed": "{\"mixed\":\"多值\",\"blocked\":[true,true,false]}",
+    "status": "禁用",
+    "shot": "deep-segment-mixed.png"
+  },
+  {
+    "selection": "deep-segment",
+    "targets": [
+      "control-segmented",
+      "segment-index"
+    ],
+    "group": "deep",
+    "control": "选项排序",
+    "action": "把第一个默认项下移，保存后分别核对字符串和数字索引",
+    "observed": "[{\"options\":[\"下午\",\"1\",\"晚上\"],\"value\":\"1\"},{\"options\":[\"下午\",\"1\",\"晚上\"],\"value\":0}]",
+    "status": "通过"
+  },
+  {
+    "selection": "deep-segment",
+    "targets": [
+      "control-segmented",
+      "segment-index"
+    ],
+    "group": "deep",
+    "control": "选项名称",
+    "action": "取消后重新提交，回读两种默认值及选项列表",
+    "observed": "{\"cancel\":\"1\",\"renamed\":[{\"options\":[\"下午\",\"重命名\",\"晚上\"],\"value\":\"重命名\"},{\"options\":[\"下午\",\"重命名\",\"晚上\"],\"value\":0}]}",
+    "status": "通过"
+  },
+  {
+    "selection": "deep-segment",
+    "targets": [
+      "control-segmented",
+      "segment-index"
+    ],
+    "group": "deep",
+    "control": "混合撤销",
+    "action": "删除未使用的第三项，连续三次撤销，每次保存核对",
+    "observed": "{\"removed\":[{\"options\":[\"下午\",\"重命名\"],\"value\":\"重命名\"},{\"options\":[\"下午\",\"重命名\"],\"value\":0}],\"undo1\":[{\"options\":[\"下午\",\"重命名\",\"晚上\"],\"value\":\"重命名\"},{\"options\":[\"下午\",\"重命名\",\"晚上\"],\"value\":0}],\"undo2\":[{\"options\":[\"下午\",\"1\",\"晚上\"],\"value\":\"1\"},{\"options\":[\"下午\",\"1\",\"晚上\"],\"value\":0}],\"undo3\":[{\"options\":[\"1\",\"下午\",\"晚上\"],\"value\":\"1\"},{\"options\":[\"1\",\"下午\",\"晚上\"],\"value\":1}]}",
+    "status": "通过"
+  },
+  {
+    "selection": "deep-segment",
+    "targets": [
+      "control-segmented",
+      "segment-index"
+    ],
+    "group": "deep",
+    "control": "不同选项列表",
+    "action": "切换至同类型但选项内容不同的两个控件",
+    "observed": "{\"text\":\"所选控件的选项不同，请单独编辑\",\"editable\":0}",
+    "status": "禁用"
+  }
+]

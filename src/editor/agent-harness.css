@@ -44,7 +44,7 @@
     color: var(--figma-blue);
   }
   .harness-plan button[data-status="done"] {
-    color: var(--figma-green);
+    color: var(--forma-success);
   }
   .harness-plan button[data-status="review"],
   .harness-plan button[data-status="qa_failed"] {
@@ -208,7 +208,7 @@
     font-size: 10px;
   }
   .harness-step[data-status="ok"] .harness-step-status {
-    color: var(--figma-green);
+    color: var(--forma-success);
   }
   .harness-step[data-status="error"] .harness-step-status,
   .harness-step[data-status="warning"] .harness-step-status {
@@ -287,7 +287,7 @@
     flex-wrap: wrap;
   }
   .harness-direct-bar .agent-msg-badge {
-    color: var(--figma-green);
+    color: var(--forma-success);
   }
   .agent-panel-root {
     --harness-amber-text: #704000;
@@ -569,7 +569,7 @@
     height: 1em;
     margin-inline-start: 3px;
     vertical-align: -0.14em;
-    background: var(--figma-blue);
+    background: var(--forma-primary);
   }
 
   .canvas-agent-progress > span {

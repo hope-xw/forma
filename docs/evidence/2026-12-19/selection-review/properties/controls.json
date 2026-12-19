@@ -1,0 +1,927 @@
+[
+  {
+    "selection": "control-button",
+    "targets": [
+      "control-button"
+    ],
+    "group": "controls",
+    "control": "可访问名称",
+    "action": "输入 201 字，取消后输入合法名称并撤销",
+    "observed": "{\"before\":\"检查 button\",\"blocked\":\"true\",\"restored\":\"检查 button\",\"added\":\"临时编辑\",\"undo\":\"检查 button\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "control-button",
+    "targets": [
+      "control-button"
+    ],
+    "group": "controls",
+    "control": "禁用控件",
+    "action": "勾选并撤销",
+    "observed": "{\"current\":true,\"undo\":false}",
+    "status": "通过"
+  },
+  {
+    "selection": "control-button",
+    "targets": [
+      "control-button"
+    ],
+    "group": "controls",
+    "control": "图层锁定",
+    "action": "锁定选区检查全部控件输入、选择与按键",
+    "observed": "{\"writable\":0}",
+    "status": "禁用"
+  },
+  {
+    "selection": "control-button",
+    "targets": [
+      "control-button"
+    ],
+    "group": "controls",
+    "control": "可访问名称",
+    "action": "输入后直接切换至矩形，保存并核对原选区与矩形",
+    "observed": "{\"labels\":[\"提交control-button\"],\"rectangle\":null}",
+    "status": "通过"
+  },
+  {
+    "selection": "control-button",
+    "targets": [
+      "control-button"
+    ],
+    "group": "controls",
+    "control": "可访问名称",
+    "action": "跨选区提交后撤销，再回选",
+    "observed": "{\"before\":\"检查 button\",\"undo\":\"检查 button\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "control-switch",
+    "targets": [
+      "control-switch"
+    ],
+    "group": "controls",
+    "control": "可访问名称",
+    "action": "输入 201 字，取消后输入合法名称并撤销",
+    "observed": "{\"before\":\"检查 switch\",\"blocked\":\"true\",\"restored\":\"检查 switch\",\"added\":\"临时编辑\",\"undo\":\"检查 switch\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "control-switch",
+    "targets": [
+      "control-switch"
+    ],
+    "group": "controls",
+    "control": "禁用控件",
+    "action": "勾选并撤销",
+    "observed": "{\"current\":true,\"undo\":false}",
+    "status": "通过"
+  },
+  {
+    "selection": "control-switch",
+    "targets": [
+      "control-switch"
+    ],
+    "group": "controls",
+    "control": "初始开启",
+    "action": "空格切换，检查混合状态并撤销",
+    "observed": "{\"original\":[true,false],\"current\":[false,false],\"undo\":[true,false]}",
+    "status": "通过"
+  },
+  {
+    "selection": "control-switch",
+    "targets": [
+      "control-switch"
+    ],
+    "group": "controls",
+    "control": "图层锁定",
+    "action": "锁定选区检查全部控件输入、选择与按键",
+    "observed": "{\"writable\":0}",
+    "status": "禁用"
+  },
+  {
+    "selection": "control-switch",
+    "targets": [
+      "control-switch"
+    ],
+    "group": "controls",
+    "control": "可访问名称",
+    "action": "输入后直接切换至矩形，保存并核对原选区与矩形",
+    "observed": "{\"labels\":[\"提交control-switch\"],\"rectangle\":null}",
+    "status": "通过"
+  },
+  {
+    "selection": "control-switch",
+    "targets": [
+      "control-switch"
+    ],
+    "group": "controls",
+    "control": "可访问名称",
+    "action": "跨选区提交后撤销，再回选",
+    "observed": "{\"before\":\"检查 switch\",\"undo\":\"检查 switch\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "control-checkbox",
+    "targets": [
+      "control-checkbox"
+    ],
+    "group": "controls",
+    "control": "可访问名称",
+    "action": "输入 201 字，取消后输入合法名称并撤销",
+    "observed": "{\"before\":\"检查 checkbox\",\"blocked\":\"true\",\"restored\":\"检查 checkbox\",\"added\":\"临时编辑\",\"undo\":\"检查 checkbox\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "control-checkbox",
+    "targets": [
+      "control-checkbox"
+    ],
+    "group": "controls",
+    "control": "禁用控件",
+    "action": "勾选并撤销",
+    "observed": "{\"current\":true,\"undo\":false}",
+    "status": "通过"
+  },
+  {
+    "selection": "control-checkbox",
+    "targets": [
+      "control-checkbox"
+    ],
+    "group": "controls",
+    "control": "初始选中",
+    "action": "空格切换，检查混合状态并撤销",
+    "observed": "{\"original\":[true,false],\"current\":[false,false],\"undo\":[true,false]}",
+    "status": "通过"
+  },
+  {
+    "selection": "control-checkbox",
+    "targets": [
+      "control-checkbox"
+    ],
+    "group": "controls",
+    "control": "图层锁定",
+    "action": "锁定选区检查全部控件输入、选择与按键",
+    "observed": "{\"writable\":0}",
+    "status": "禁用"
+  },
+  {
+    "selection": "control-checkbox",
+    "targets": [
+      "control-checkbox"
+    ],
+    "group": "controls",
+    "control": "可访问名称",
+    "action": "输入后直接切换至矩形，保存并核对原选区与矩形",
+    "observed": "{\"labels\":[\"提交control-checkbox\"],\"rectangle\":null}",
+    "status": "通过"
+  },
+  {
+    "selection": "control-checkbox",
+    "targets": [
+      "control-checkbox"
+    ],
+    "group": "controls",
+    "control": "可访问名称",
+    "action": "跨选区提交后撤销，再回选",
+    "observed": "{\"before\":\"检查 checkbox\",\"undo\":\"检查 checkbox\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "control-textfield",
+    "targets": [
+      "control-textfield"
+    ],
+    "group": "controls",
+    "control": "可访问名称",
+    "action": "输入 201 字，取消后输入合法名称并撤销",
+    "observed": "{\"before\":\"检查 textfield\",\"blocked\":\"true\",\"restored\":\"检查 textfield\",\"added\":\"临时编辑\",\"undo\":\"检查 textfield\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "control-textfield",
+    "targets": [
+      "control-textfield"
+    ],
+    "group": "controls",
+    "control": "禁用控件",
+    "action": "勾选并撤销",
+    "observed": "{\"current\":true,\"undo\":false}",
+    "status": "通过"
+  },
+  {
+    "selection": "control-textfield",
+    "targets": [
+      "control-textfield"
+    ],
+    "group": "controls",
+    "control": "初始文本",
+    "action": "取消后清空，Enter，再撤销",
+    "observed": "{\"cancel\":\"输入\",\"empty\":\"\",\"undo\":\"输入\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "control-textfield",
+    "targets": [
+      "control-textfield"
+    ],
+    "group": "controls",
+    "control": "图层锁定",
+    "action": "锁定选区检查全部控件输入、选择与按键",
+    "observed": "{\"writable\":0}",
+    "status": "禁用"
+  },
+  {
+    "selection": "control-textfield",
+    "targets": [
+      "control-textfield"
+    ],
+    "group": "controls",
+    "control": "可访问名称",
+    "action": "输入后直接切换至矩形，保存并核对原选区与矩形",
+    "observed": "{\"labels\":[\"提交control-textfield\"],\"rectangle\":null}",
+    "status": "通过"
+  },
+  {
+    "selection": "control-textfield",
+    "targets": [
+      "control-textfield"
+    ],
+    "group": "controls",
+    "control": "可访问名称",
+    "action": "跨选区提交后撤销，再回选",
+    "observed": "{\"before\":\"检查 textfield\",\"undo\":\"检查 textfield\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "control-slider",
+    "targets": [
+      "control-slider"
+    ],
+    "group": "controls",
+    "control": "可访问名称",
+    "action": "输入 201 字，取消后输入合法名称并撤销",
+    "observed": "{\"before\":\"检查 slider\",\"blocked\":\"true\",\"restored\":\"检查 slider\",\"added\":\"临时编辑\",\"undo\":\"检查 slider\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "control-slider",
+    "targets": [
+      "control-slider"
+    ],
+    "group": "controls",
+    "control": "禁用控件",
+    "action": "勾选并撤销",
+    "observed": "{\"current\":true,\"undo\":false}",
+    "status": "通过"
+  },
+  {
+    "selection": "control-slider",
+    "targets": [
+      "control-slider"
+    ],
+    "group": "controls",
+    "control": "初始值",
+    "action": "输入 101，核对越界拒绝并取消",
+    "observed": "{\"original\":\"5\",\"invalid\":\"true\",\"cancelled\":\"5\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "control-slider",
+    "targets": [
+      "control-slider"
+    ],
+    "group": "controls",
+    "control": "最小值",
+    "action": "输入 6，核对越界拒绝并取消",
+    "observed": "{\"original\":\"0\",\"invalid\":\"true\",\"cancelled\":\"0\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "control-slider",
+    "targets": [
+      "control-slider"
+    ],
+    "group": "controls",
+    "control": "最大值",
+    "action": "输入 4，核对越界拒绝并取消",
+    "observed": "{\"original\":\"100\",\"invalid\":\"true\",\"cancelled\":\"100\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "control-slider",
+    "targets": [
+      "control-slider"
+    ],
+    "group": "controls",
+    "control": "步长",
+    "action": "输入 0，核对越界拒绝并取消",
+    "observed": "{\"original\":\"1\",\"invalid\":\"true\",\"cancelled\":\"1\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "control-slider",
+    "targets": [
+      "control-slider"
+    ],
+    "group": "controls",
+    "control": "初始值",
+    "action": "按方向上键，Enter 后保存，回读数值与步长",
+    "observed": "{\"draft\":\"10\",\"actual\":{\"kind\":\"slider\",\"label\":\"检查 slider\",\"value\":10,\"step\":5}}",
+    "status": "通过",
+    "shot": "control-slider-increment.png"
+  },
+  {
+    "selection": "control-slider",
+    "targets": [
+      "control-slider"
+    ],
+    "group": "controls",
+    "control": "图层锁定",
+    "action": "锁定选区检查全部控件输入、选择与按键",
+    "observed": "{\"writable\":0}",
+    "status": "禁用"
+  },
+  {
+    "selection": "control-slider",
+    "targets": [
+      "control-slider"
+    ],
+    "group": "controls",
+    "control": "可访问名称",
+    "action": "输入后直接切换至矩形，保存并核对原选区与矩形",
+    "observed": "{\"labels\":[\"提交control-slider\"],\"rectangle\":null}",
+    "status": "通过"
+  },
+  {
+    "selection": "control-slider",
+    "targets": [
+      "control-slider"
+    ],
+    "group": "controls",
+    "control": "可访问名称",
+    "action": "跨选区提交后撤销，再回选",
+    "observed": "{\"before\":\"检查 slider\",\"undo\":\"检查 slider\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "control-stepper",
+    "targets": [
+      "control-stepper"
+    ],
+    "group": "controls",
+    "control": "可访问名称",
+    "action": "输入 201 字，取消后输入合法名称并撤销",
+    "observed": "{\"before\":\"检查 stepper\",\"blocked\":\"true\",\"restored\":\"检查 stepper\",\"added\":\"临时编辑\",\"undo\":\"检查 stepper\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "control-stepper",
+    "targets": [
+      "control-stepper"
+    ],
+    "group": "controls",
+    "control": "禁用控件",
+    "action": "勾选并撤销",
+    "observed": "{\"current\":true,\"undo\":false}",
+    "status": "通过"
+  },
+  {
+    "selection": "control-stepper",
+    "targets": [
+      "control-stepper"
+    ],
+    "group": "controls",
+    "control": "初始值",
+    "action": "输入 101，核对越界拒绝并取消",
+    "observed": "{\"original\":\"5\",\"invalid\":\"true\",\"cancelled\":\"5\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "control-stepper",
+    "targets": [
+      "control-stepper"
+    ],
+    "group": "controls",
+    "control": "最小值",
+    "action": "输入 6，核对越界拒绝并取消",
+    "observed": "{\"original\":\"0\",\"invalid\":\"true\",\"cancelled\":\"0\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "control-stepper",
+    "targets": [
+      "control-stepper"
+    ],
+    "group": "controls",
+    "control": "最大值",
+    "action": "输入 4，核对越界拒绝并取消",
+    "observed": "{\"original\":\"100\",\"invalid\":\"true\",\"cancelled\":\"100\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "control-stepper",
+    "targets": [
+      "control-stepper"
+    ],
+    "group": "controls",
+    "control": "步长",
+    "action": "输入 0，核对越界拒绝并取消",
+    "observed": "{\"original\":\"1\",\"invalid\":\"true\",\"cancelled\":\"1\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "control-stepper",
+    "targets": [
+      "control-stepper"
+    ],
+    "group": "controls",
+    "control": "初始值",
+    "action": "按方向上键，Enter 后保存，回读数值与步长",
+    "observed": "{\"draft\":\"10\",\"actual\":{\"kind\":\"stepper\",\"label\":\"检查 stepper\",\"value\":10,\"step\":5}}",
+    "status": "通过"
+  },
+  {
+    "selection": "control-stepper",
+    "targets": [
+      "control-stepper"
+    ],
+    "group": "controls",
+    "control": "图层锁定",
+    "action": "锁定选区检查全部控件输入、选择与按键",
+    "observed": "{\"writable\":0}",
+    "status": "禁用"
+  },
+  {
+    "selection": "control-stepper",
+    "targets": [
+      "control-stepper"
+    ],
+    "group": "controls",
+    "control": "可访问名称",
+    "action": "输入后直接切换至矩形，保存并核对原选区与矩形",
+    "observed": "{\"labels\":[\"提交control-stepper\"],\"rectangle\":null}",
+    "status": "通过"
+  },
+  {
+    "selection": "control-stepper",
+    "targets": [
+      "control-stepper"
+    ],
+    "group": "controls",
+    "control": "可访问名称",
+    "action": "跨选区提交后撤销，再回选",
+    "observed": "{\"before\":\"检查 stepper\",\"undo\":\"检查 stepper\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "control-progress",
+    "targets": [
+      "control-progress"
+    ],
+    "group": "controls",
+    "control": "可访问名称",
+    "action": "输入 201 字，取消后输入合法名称并撤销",
+    "observed": "{\"before\":\"检查 progress\",\"blocked\":\"true\",\"restored\":\"检查 progress\",\"added\":\"临时编辑\",\"undo\":\"检查 progress\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "control-progress",
+    "targets": [
+      "control-progress"
+    ],
+    "group": "controls",
+    "control": "禁用控件",
+    "action": "包含只读进度条时隐藏",
+    "observed": "{\"id\":\"control-progress\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "control-progress",
+    "targets": [
+      "control-progress"
+    ],
+    "group": "controls",
+    "control": "当前值",
+    "action": "输入 101，核对越界拒绝并取消",
+    "observed": "{\"original\":\"5\",\"invalid\":\"true\",\"cancelled\":\"5\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "control-progress",
+    "targets": [
+      "control-progress"
+    ],
+    "group": "controls",
+    "control": "最小值",
+    "action": "输入 6，核对越界拒绝并取消",
+    "observed": "{\"original\":\"0\",\"invalid\":\"true\",\"cancelled\":\"0\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "control-progress",
+    "targets": [
+      "control-progress"
+    ],
+    "group": "controls",
+    "control": "最大值",
+    "action": "输入 4，核对越界拒绝并取消",
+    "observed": "{\"original\":\"100\",\"invalid\":\"true\",\"cancelled\":\"100\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "control-progress",
+    "targets": [
+      "control-progress"
+    ],
+    "group": "controls",
+    "control": "当前值",
+    "action": "按方向上键，Enter 后保存，回读数值与步长",
+    "observed": "{\"draft\":\"6\",\"actual\":{\"kind\":\"progress\",\"label\":\"检查 progress\",\"value\":6}}",
+    "status": "通过"
+  },
+  {
+    "selection": "control-progress",
+    "targets": [
+      "control-progress"
+    ],
+    "group": "controls",
+    "control": "图层锁定",
+    "action": "锁定选区检查全部控件输入、选择与按键",
+    "observed": "{\"writable\":0}",
+    "status": "禁用"
+  },
+  {
+    "selection": "control-progress",
+    "targets": [
+      "control-progress"
+    ],
+    "group": "controls",
+    "control": "可访问名称",
+    "action": "输入后直接切换至矩形，保存并核对原选区与矩形",
+    "observed": "{\"labels\":[\"提交control-progress\"],\"rectangle\":null}",
+    "status": "通过"
+  },
+  {
+    "selection": "control-progress",
+    "targets": [
+      "control-progress"
+    ],
+    "group": "controls",
+    "control": "可访问名称",
+    "action": "跨选区提交后撤销，再回选",
+    "observed": "{\"before\":\"检查 progress\",\"undo\":\"检查 progress\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "control-segmented",
+    "targets": [
+      "control-segmented"
+    ],
+    "group": "controls",
+    "control": "可访问名称",
+    "action": "输入 201 字，取消后输入合法名称并撤销",
+    "observed": "{\"before\":\"检查 segmented\",\"blocked\":\"true\",\"restored\":\"检查 segmented\",\"added\":\"临时编辑\",\"undo\":\"检查 segmented\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "control-segmented",
+    "targets": [
+      "control-segmented"
+    ],
+    "group": "controls",
+    "control": "禁用控件",
+    "action": "勾选并撤销",
+    "observed": "{\"current\":true,\"undo\":false}",
+    "status": "通过"
+  },
+  {
+    "selection": "control-segmented",
+    "targets": [
+      "control-segmented"
+    ],
+    "group": "controls",
+    "control": "分段",
+    "action": "核对首项上移、末项下移、当前项删除",
+    "observed": "[true,true,true]",
+    "status": "禁用"
+  },
+  {
+    "selection": "control-segmented",
+    "targets": [
+      "control-segmented"
+    ],
+    "group": "controls",
+    "control": "选项 1",
+    "action": "输入重复值再取消",
+    "observed": "{\"invalid\":\"true\",\"first\":\"上午\",\"second\":\"下午\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "control-segmented",
+    "targets": [
+      "control-segmented"
+    ],
+    "group": "controls",
+    "control": "默认选项",
+    "action": "上移后默认项跟随，撤销",
+    "observed": "{\"moved\":\"0\",\"undo\":\"1\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "control-segmented",
+    "targets": [
+      "control-segmented"
+    ],
+    "group": "controls",
+    "control": "选项 3",
+    "action": "新增、自动聚焦、改名为晚上、移除、撤销",
+    "observed": "{\"focused\":true,\"removed\":true,\"undo\":\"晚上\"}",
+    "status": "通过",
+    "shot": "control-segmented-items.png"
+  },
+  {
+    "selection": "control-segmented",
+    "targets": [
+      "control-segmented"
+    ],
+    "group": "controls",
+    "control": "图层锁定",
+    "action": "锁定选区检查全部控件输入、选择与按键",
+    "observed": "{\"writable\":0}",
+    "status": "禁用"
+  },
+  {
+    "selection": "control-segmented",
+    "targets": [
+      "control-segmented"
+    ],
+    "group": "controls",
+    "control": "可访问名称",
+    "action": "输入后直接切换至矩形，保存并核对原选区与矩形",
+    "observed": "{\"labels\":[\"提交control-segmented\"],\"rectangle\":null}",
+    "status": "通过"
+  },
+  {
+    "selection": "control-segmented",
+    "targets": [
+      "control-segmented"
+    ],
+    "group": "controls",
+    "control": "可访问名称",
+    "action": "跨选区提交后撤销，再回选",
+    "observed": "{\"before\":\"检查 segmented\",\"undo\":\"检查 segmented\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "multi-controls",
+    "targets": [
+      "control-switch",
+      "control-checkbox"
+    ],
+    "group": "controls",
+    "control": "可访问名称",
+    "action": "检查多选占位符",
+    "observed": "{\"before\":\"\",\"placeholder\":\"多值\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "multi-controls",
+    "targets": [
+      "control-switch",
+      "control-checkbox"
+    ],
+    "group": "controls",
+    "control": "可访问名称",
+    "action": "输入 201 字，取消后输入合法名称并撤销",
+    "observed": "{\"before\":\"\",\"blocked\":\"true\",\"restored\":\"\",\"added\":\"临时编辑\",\"undo\":\"\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "multi-controls",
+    "targets": [
+      "control-switch",
+      "control-checkbox"
+    ],
+    "group": "controls",
+    "control": "禁用控件",
+    "action": "勾选并撤销",
+    "observed": "{\"current\":true,\"undo\":false}",
+    "status": "通过"
+  },
+  {
+    "selection": "multi-controls",
+    "targets": [
+      "control-switch",
+      "control-checkbox"
+    ],
+    "group": "controls",
+    "control": "初始选中",
+    "action": "空格切换，检查混合状态并撤销",
+    "observed": "{\"original\":[false,true],\"current\":[true,false],\"undo\":[false,true]}",
+    "status": "通过"
+  },
+  {
+    "selection": "multi-controls",
+    "targets": [
+      "control-switch",
+      "control-checkbox"
+    ],
+    "group": "controls",
+    "control": "图层锁定",
+    "action": "锁定选区检查全部控件输入、选择与按键",
+    "observed": "{\"writable\":0}",
+    "status": "禁用"
+  },
+  {
+    "selection": "multi-controls",
+    "targets": [
+      "control-switch",
+      "control-checkbox"
+    ],
+    "group": "controls",
+    "control": "可访问名称",
+    "action": "输入后直接切换至矩形，保存并核对原选区与矩形",
+    "observed": "{\"labels\":[\"提交multi-controls\",\"提交multi-controls\"],\"rectangle\":null}",
+    "status": "通过"
+  },
+  {
+    "selection": "multi-controls",
+    "targets": [
+      "control-switch",
+      "control-checkbox"
+    ],
+    "group": "controls",
+    "control": "可访问名称",
+    "action": "跨选区提交后撤销，再回选",
+    "observed": "{\"before\":\"\",\"undo\":\"\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "multi-values",
+    "targets": [
+      "control-slider",
+      "control-stepper"
+    ],
+    "group": "controls",
+    "control": "可访问名称",
+    "action": "检查多选占位符",
+    "observed": "{\"before\":\"\",\"placeholder\":\"多值\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "multi-values",
+    "targets": [
+      "control-slider",
+      "control-stepper"
+    ],
+    "group": "controls",
+    "control": "可访问名称",
+    "action": "输入 201 字，取消后输入合法名称并撤销",
+    "observed": "{\"before\":\"\",\"blocked\":\"true\",\"restored\":\"\",\"added\":\"临时编辑\",\"undo\":\"\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "multi-values",
+    "targets": [
+      "control-slider",
+      "control-stepper"
+    ],
+    "group": "controls",
+    "control": "禁用控件",
+    "action": "勾选并撤销",
+    "observed": "{\"current\":true,\"undo\":false}",
+    "status": "通过"
+  },
+  {
+    "selection": "multi-values",
+    "targets": [
+      "control-slider",
+      "control-stepper"
+    ],
+    "group": "controls",
+    "control": "多类选区",
+    "action": "不显示不共享的初始值和选项",
+    "observed": "{\"count\":1}",
+    "status": "通过"
+  },
+  {
+    "selection": "multi-values",
+    "targets": [
+      "control-slider",
+      "control-stepper"
+    ],
+    "group": "controls",
+    "control": "图层锁定",
+    "action": "锁定选区检查全部控件输入、选择与按键",
+    "observed": "{\"writable\":0}",
+    "status": "禁用"
+  },
+  {
+    "selection": "multi-values",
+    "targets": [
+      "control-slider",
+      "control-stepper"
+    ],
+    "group": "controls",
+    "control": "可访问名称",
+    "action": "输入后直接切换至矩形，保存并核对原选区与矩形",
+    "observed": "{\"labels\":[\"提交multi-values\",\"提交multi-values\"],\"rectangle\":null}",
+    "status": "通过"
+  },
+  {
+    "selection": "multi-values",
+    "targets": [
+      "control-slider",
+      "control-stepper"
+    ],
+    "group": "controls",
+    "control": "可访问名称",
+    "action": "跨选区提交后撤销，再回选",
+    "observed": "{\"before\":\"\",\"undo\":\"\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "multi-heterogeneous",
+    "targets": [
+      "control-textfield",
+      "control-progress"
+    ],
+    "group": "controls",
+    "control": "可访问名称",
+    "action": "检查多选占位符",
+    "observed": "{\"before\":\"\",\"placeholder\":\"多值\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "multi-heterogeneous",
+    "targets": [
+      "control-textfield",
+      "control-progress"
+    ],
+    "group": "controls",
+    "control": "可访问名称",
+    "action": "输入 201 字，取消后输入合法名称并撤销",
+    "observed": "{\"before\":\"\",\"blocked\":\"true\",\"restored\":\"\",\"added\":\"临时编辑\",\"undo\":\"\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "multi-heterogeneous",
+    "targets": [
+      "control-textfield",
+      "control-progress"
+    ],
+    "group": "controls",
+    "control": "禁用控件",
+    "action": "包含只读进度条时隐藏",
+    "observed": "{\"id\":\"multi-heterogeneous\"}",
+    "status": "通过"
+  },
+  {
+    "selection": "multi-heterogeneous",
+    "targets": [
+      "control-textfield",
+      "control-progress"
+    ],
+    "group": "controls",
+    "control": "多类选区",
+    "action": "不显示不共享的初始值和选项",
+    "observed": "{\"count\":1}",
+    "status": "通过"
+  },
+  {
+    "selection": "multi-heterogeneous",
+    "targets": [
+      "control-textfield",
+      "control-progress"
+    ],
+    "group": "controls",
+    "control": "图层锁定",
+    "action": "锁定选区检查全部控件输入、选择与按键",
+    "observed": "{\"writable\":0}",
+    "status": "禁用"
+  },
+  {
+    "selection": "multi-heterogeneous",
+    "targets": [
+      "control-textfield",
+      "control-progress"
+    ],
+    "group": "controls",
+    "control": "可访问名称",
+    "action": "输入后直接切换至矩形，保存并核对原选区与矩形",
+    "observed": "{\"labels\":[\"提交multi-heterogeneous\",\"提交multi-heterogeneous\"],\"rectangle\":null}",
+    "status": "通过"
+  },
+  {
+    "selection": "multi-heterogeneous",
+    "targets": [
+      "control-textfield",
+      "control-progress"
+    ],
+    "group": "controls",
+    "control": "可访问名称",
+    "action": "跨选区提交后撤销，再回选",
+    "observed": "{\"before\":\"\",\"undo\":\"\"}",
+    "status": "通过"
+  }
+]

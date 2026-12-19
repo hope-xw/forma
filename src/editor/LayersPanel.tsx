@@ -383,7 +383,7 @@ export const LayersPanel = memo(
                     node.devStatus === "completed"
                       ? "rgba(20, 174, 92, 0.2)"
                       : "rgba(20, 174, 92, 0.12)",
-                  color: "var(--figma-green, #14ae5c)",
+                  color: "var(--forma-success)",
                   border: "1px solid rgba(20, 174, 92, 0.3)",
                 }}
               >

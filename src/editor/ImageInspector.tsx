@@ -1,3 +1,4 @@
+import { useRangeGesture } from "./useRangeGesture";
 import {
   type ChangeEvent,
   useEffect,
@@ -219,8 +220,11 @@ export function ImageInspector({
   const [activeAction, setActiveAction] = useState<ImageStudioAction | null>(
     null,
   );
-  const [studioError, setStudioError] = useState("");
-  const [studioNote, setStudioNote] = useState("");
+  const [studioFeedback, setStudioFeedback] = useState<{
+    assetId: string | undefined;
+    note?: string;
+    error?: string;
+  }>();
   const studioGenRef = useRef(0);
   const studioAbortRef = useRef<AbortController | null>(null);
 
@@ -247,8 +251,7 @@ export function ImageInspector({
     studioAbortRef.current = null;
     setStudioBusy(false);
     setActiveAction(null);
-    setStudioError("");
-    setStudioNote("");
+    setStudioFeedback(undefined);
     return () => {
       studioGenRef.current++;
       studioAbortRef.current?.abort();
@@ -259,6 +262,12 @@ export function ImageInspector({
   const fill = node.image,
     asset = fill && e.doc.images?.[fill.assetId];
   const hasImage = Boolean(fill && asset);
+  // A replacement or undo can keep this inspector mounted on the same layer.
+  useLayoutEffect(() => {
+    setStudioFeedback((current) =>
+      current?.assetId === fill?.assetId ? current : undefined,
+    );
+  }, [fill?.assetId]);
   const preview = useInspectorPreview(
     e,
     JSON.stringify([e.doc.id, node.id, fill?.assetId, advancedOpen]),
@@ -276,6 +285,7 @@ export function ImageInspector({
     if (operation && !locked && preview.owns())
       e.attempt(() => preview.apply([operation]));
   };
+  const adjustmentGesture = useRangeGesture(finishAdjustment, cancelAdjustment);
   const disabled = locked || preview.blocked;
   function update(patch: Partial<DesignNode>) {
     if (!disabled && !e.previewRef?.current) e.update(patch);
@@ -328,8 +338,7 @@ export function ImageInspector({
     };
     setStudioBusy(true);
     setActiveAction(action);
-    setStudioError("");
-    setStudioNote("");
+    setStudioFeedback(undefined);
     try {
       const res = await task(controller.signal);
       if (!isCurrent()) return;
@@ -364,12 +373,17 @@ export function ImageInspector({
             : action === "replace_bg"
               ? "已替换当前图像背景"
               : "已完成去背抠图";
-      setStudioNote(res.note || defaultNote);
+      setStudioFeedback({
+        assetId: res.assetId,
+        note: res.note || defaultNote,
+      });
     } catch (error) {
       if (isCurrent()) {
-        setStudioError(
-          error instanceof Error ? error.message : "图像处理失败，请重试",
-        );
+        setStudioFeedback({
+          assetId: fill?.assetId,
+          error:
+            error instanceof Error ? error.message : "图像处理失败，请重试",
+        });
       }
     } finally {
       if (requests.get(targetNodeId) === token) {
@@ -638,37 +652,14 @@ export function ImageInspector({
                         max={100}
                         step={1}
                         value={pct}
-                        onPointerDown={(ev) =>
-                          ev.currentTarget.setPointerCapture(ev.pointerId)
-                        }
-                        onPointerUp={finishAdjustment}
-                        onPointerCancel={cancelAdjustment}
-                        onLostPointerCapture={cancelAdjustment}
-                        onBlur={finishAdjustment}
-                        onKeyUp={(ev) => {
-                          if (
-                            [
-                              "ArrowLeft",
-                              "ArrowRight",
-                              "ArrowDown",
-                              "ArrowUp",
-                              "Home",
-                              "End",
-                              "PageUp",
-                              "PageDown",
-                            ].includes(ev.key)
-                          )
-                            finishAdjustment();
-                        }}
-                        onKeyDown={(ev) => {
-                          if (ev.key === "Escape") {
-                            ev.preventDefault();
-                            ev.stopPropagation();
-                            cancelAdjustment();
-                          }
-                        }}
+                        {...adjustmentGesture.events}
                         onChange={(ev) => {
-                          if (locked || preview.blocked) return;
+                          if (
+                            locked ||
+                            preview.blocked ||
+                            adjustmentGesture.cancelled()
+                          )
+                            return;
                           const v = ev.currentTarget.valueAsNumber;
                           const operation: Operation = {
                             type: "update",
@@ -703,8 +694,8 @@ export function ImageInspector({
           configured={configured}
           busy={studioBusy}
           activeAction={activeAction}
-          error={studioError || undefined}
-          lastNote={studioNote || undefined}
+          error={studioFeedback?.error}
+          lastNote={studioFeedback?.note}
           onGenerate={(prompt, aspectRatio) => {
             void runStudioAction("generate", (signal) =>
               generateImageStudio(

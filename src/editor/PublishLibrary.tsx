@@ -158,7 +158,7 @@ export function PublishLibrary({ library }: { library: ComponentLibrary }) {
         </button>
       </form>
       {notice && (
-        <small style={{ color: "var(--figma-green)", display: "block" }}>
+        <small style={{ color: "var(--forma-success)", display: "block" }}>
           {notice}
         </small>
       )}

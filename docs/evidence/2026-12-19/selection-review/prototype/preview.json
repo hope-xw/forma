@@ -1,0 +1,35 @@
+{
+  "engine": "159.0.8154.110",
+  "records": [
+    {
+      "id": "Next",
+      "action": "旧按钮数值绑定与新布尔绑定",
+      "observed": "文件副本仍保留原始两个 ID",
+      "shot": "legacy.png"
+    },
+    {
+      "id": "预览",
+      "action": "延迟、悬停、清空、旧数值按钮与新布尔混合写入",
+      "observed": [
+        "访客",
+        "本地改写",
+        "",
+        "3 → 5",
+        "false → true"
+      ]
+    },
+    {
+      "id": "React",
+      "action": "延迟、悬停、清空、旧数值按钮与新布尔混合写入",
+      "observed": [
+        "访客",
+        "本地改写",
+        "",
+        "3 → 5",
+        "false → true"
+      ],
+      "shot": "react.png"
+    }
+  ],
+  "errors": []
+}

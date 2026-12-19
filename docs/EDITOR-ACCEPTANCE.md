@@ -1,5 +1,9 @@
 # Forma 手动设计与交付验收
 
+**2026-12-19 · 选区操作与品牌配色**　[可离线查看的前后长图与逐项结果](evidence/2026-12-19/selection-review/index.html) · [复验记录和边界](evidence/2026-12-19/selection-review/README.md) · [回归清单](evidence/2026-12-19/selection-review/release/regression.json)
+
+0.32.0 到 0.33.0 的施工版本，macOS 27.3 arm64、Chrome 159。52 种选区原始 104 张设计长图逐张复看。明暗两套窗口分别切到设计与原型，10,114 个控件位置保留重复项，14,312 条启用项操作。5,944 个按钮及折叠项各按退格和删除，核对选区和读数。修复原型误删、取消拖动后写入、组合缩放、变量与色标、实例交互、参考网格及导出尺寸。新版配色保留画布内容与定稿标识。期间完成 74 条浏览器流程和 42 个下载工程安装、构建与回放。按改动复跑 38 条不同流程，包含返回画布编辑共享节点的回归。专项与总表有重叠，原生系统取色和真实模型未纳入。
+
 **0.32.0 已发布**　[GitHub Release](https://github.com/hope-xw/forma/releases/tag/v0.32.0) · [完整下载校验](evidence/2026-12-19/interface-delivery/release/downloads.json) · [回归清单](evidence/2026-12-19/interface-delivery/release/regression.json)。macOS 27.3 arm64 候选生产构建，Chrome 159 复验 394 个去重控件、74 组浏览器流程和 42 份导出工程。补拍 104 张展开长图。单元测试 1,985 通过、2 条按环境跳过，桌面 DMG 只读挂载验收通过。
 
 **2026-12-19 · 属性栏与图标工程验收**　[完成范围与复验](evidence/2026-12-19/interface-delivery/README.md) · [图标与选区实拍](evidence/2026-12-19/interface-delivery/index.html) · [0.31.1 评审基线](evidence/2026-12-19/interface-review/README.md)。设计、原型共 52 组选区、208 个视图。三种引擎复核几何与导出。八类原生控件逐一保存重开、预览并运行导出工程。网关请求采用隔离或模拟，系统取色只验证启动与取消。

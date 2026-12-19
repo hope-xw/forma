@@ -1,0 +1,223 @@
+[
+  {
+    "selection": "group",
+    "targets": [
+      "group"
+    ],
+    "group": "groups",
+    "control": "子层尺寸",
+    "action": "输入宽度 177，保存并计算子层边界并集",
+    "observed": "{\"after\":[{\"id\":\"group\",\"width\":177,\"height\":80,\"x\":12,\"y\":405},{\"id\":\"child\",\"width\":177,\"height\":80,\"x\":0,\"y\":0}],\"union\":177,\"height\":80}",
+    "status": "通过"
+  },
+  {
+    "selection": "group",
+    "targets": [
+      "group"
+    ],
+    "group": "groups",
+    "control": "等比缩放",
+    "action": "锁定宽高比，高度翻倍，读取每个子层宽高",
+    "observed": "[{\"id\":\"group\",\"width\":354,\"height\":160,\"x\":12,\"y\":405},{\"id\":\"child\",\"width\":354,\"height\":160,\"x\":0,\"y\":0}]",
+    "status": "通过"
+  },
+  {
+    "selection": "group",
+    "targets": [
+      "group"
+    ],
+    "group": "groups",
+    "control": "组合撤销",
+    "action": "撤销等比缩放，再撤销宽度，逐层对照坐标与尺寸",
+    "observed": "{\"first\":[{\"id\":\"group\",\"width\":177,\"height\":80,\"x\":12,\"y\":405},{\"id\":\"child\",\"width\":177,\"height\":80,\"x\":0,\"y\":0}],\"second\":[{\"id\":\"group\",\"width\":160,\"height\":80,\"x\":12,\"y\":405},{\"id\":\"child\",\"width\":160,\"height\":80,\"x\":0,\"y\":0}]}",
+    "status": "通过"
+  },
+  {
+    "selection": "group",
+    "targets": [
+      "group"
+    ],
+    "group": "groups",
+    "control": "锁定子层",
+    "action": "单独锁定第一个子层，回到外层检查尺寸输入和画布手柄",
+    "observed": "{\"disabled\":[true,true],\"handles\":0}",
+    "status": "禁用"
+  },
+  {
+    "selection": "group",
+    "targets": [
+      "group"
+    ],
+    "group": "groups",
+    "control": "解锁",
+    "action": "撤销锁定后回选检查能编辑",
+    "observed": "160",
+    "status": "通过"
+  },
+  {
+    "selection": "mask",
+    "targets": [
+      "mask"
+    ],
+    "group": "groups",
+    "control": "子层尺寸",
+    "action": "输入宽度 177，保存并计算子层边界并集",
+    "observed": "{\"after\":[{\"id\":\"mask\",\"width\":177,\"height\":80,\"x\":24,\"y\":810},{\"id\":\"mask-source\",\"width\":177,\"height\":80,\"x\":0,\"y\":0},{\"id\":\"masked\",\"width\":177,\"height\":80,\"x\":0,\"y\":0}],\"union\":177,\"height\":80}",
+    "status": "通过"
+  },
+  {
+    "selection": "mask",
+    "targets": [
+      "mask"
+    ],
+    "group": "groups",
+    "control": "等比缩放",
+    "action": "锁定宽高比，高度翻倍，读取每个子层宽高",
+    "observed": "[{\"id\":\"mask\",\"width\":354,\"height\":160,\"x\":24,\"y\":810},{\"id\":\"mask-source\",\"width\":354,\"height\":160,\"x\":0,\"y\":0},{\"id\":\"masked\",\"width\":354,\"height\":160,\"x\":0,\"y\":0}]",
+    "status": "通过"
+  },
+  {
+    "selection": "mask",
+    "targets": [
+      "mask"
+    ],
+    "group": "groups",
+    "control": "组合撤销",
+    "action": "撤销等比缩放，再撤销宽度，逐层对照坐标与尺寸",
+    "observed": "{\"first\":[{\"id\":\"mask\",\"width\":177,\"height\":80,\"x\":24,\"y\":810},{\"id\":\"mask-source\",\"width\":177,\"height\":80,\"x\":0,\"y\":0},{\"id\":\"masked\",\"width\":177,\"height\":80,\"x\":0,\"y\":0}],\"second\":[{\"id\":\"mask\",\"width\":160,\"height\":80,\"x\":12,\"y\":810},{\"id\":\"mask-source\",\"width\":160,\"height\":80,\"x\":12,\"y\":0},{\"id\":\"masked\",\"width\":160,\"height\":80,\"x\":12,\"y\":0}]}",
+    "status": "通过"
+  },
+  {
+    "selection": "mask",
+    "targets": [
+      "mask"
+    ],
+    "group": "groups",
+    "control": "锁定子层",
+    "action": "单独锁定第一个子层，回到外层检查尺寸输入和画布手柄",
+    "observed": "{\"disabled\":[true,true],\"handles\":0}",
+    "status": "禁用"
+  },
+  {
+    "selection": "mask",
+    "targets": [
+      "mask"
+    ],
+    "group": "groups",
+    "control": "解锁",
+    "action": "撤销锁定后回选检查能编辑",
+    "observed": "160",
+    "status": "通过"
+  },
+  {
+    "selection": "boolean",
+    "targets": [
+      "boolean"
+    ],
+    "group": "groups",
+    "control": "子层尺寸",
+    "action": "输入宽度 177，保存并计算子层边界并集",
+    "observed": "{\"after\":[{\"id\":\"boolean\",\"width\":177,\"height\":80,\"x\":24,\"y\":945},{\"id\":\"operand\",\"width\":124.21052631578947,\"height\":80,\"x\":0,\"y\":0},{\"id\":\"cut\",\"width\":124.21052631578947,\"height\":80,\"x\":52.78947368421052,\"y\":0}],\"union\":177,\"height\":80}",
+    "status": "通过"
+  },
+  {
+    "selection": "boolean",
+    "targets": [
+      "boolean"
+    ],
+    "group": "groups",
+    "control": "等比缩放",
+    "action": "锁定宽高比，高度翻倍，读取每个子层宽高",
+    "observed": "[{\"id\":\"boolean\",\"width\":354,\"height\":160,\"x\":24,\"y\":945},{\"id\":\"operand\",\"width\":248.42105263157893,\"height\":160,\"x\":0,\"y\":0},{\"id\":\"cut\",\"width\":248.42105263157893,\"height\":160,\"x\":105.57894736842104,\"y\":0}]",
+    "status": "通过"
+  },
+  {
+    "selection": "boolean",
+    "targets": [
+      "boolean"
+    ],
+    "group": "groups",
+    "control": "组合撤销",
+    "action": "撤销等比缩放，再撤销宽度，逐层对照坐标与尺寸",
+    "observed": "{\"first\":[{\"id\":\"boolean\",\"width\":177,\"height\":80,\"x\":24,\"y\":945},{\"id\":\"operand\",\"width\":124.21052631578947,\"height\":80,\"x\":0,\"y\":0},{\"id\":\"cut\",\"width\":124.21052631578947,\"height\":80,\"x\":52.78947368421052,\"y\":0}],\"second\":[{\"id\":\"boolean\",\"width\":160,\"height\":80,\"x\":12,\"y\":945},{\"id\":\"operand\",\"width\":160,\"height\":80,\"x\":12,\"y\":0},{\"id\":\"cut\",\"width\":160,\"height\":80,\"x\":80,\"y\":0}]}",
+    "status": "通过"
+  },
+  {
+    "selection": "boolean",
+    "targets": [
+      "boolean"
+    ],
+    "group": "groups",
+    "control": "锁定子层",
+    "action": "单独锁定第一个子层，回到外层检查尺寸输入和画布手柄",
+    "observed": "{\"disabled\":[true,true],\"handles\":0}",
+    "status": "禁用",
+    "shot": "boolean-locked.png"
+  },
+  {
+    "selection": "boolean",
+    "targets": [
+      "boolean"
+    ],
+    "group": "groups",
+    "control": "解锁",
+    "action": "撤销锁定后回选检查能编辑",
+    "observed": "160",
+    "status": "通过"
+  },
+  {
+    "selection": "component-set",
+    "targets": [
+      "component-set"
+    ],
+    "group": "groups",
+    "control": "子层尺寸",
+    "action": "输入宽度 177，保存并计算子层边界并集",
+    "observed": "{\"after\":[{\"id\":\"component-set\",\"width\":177,\"height\":100,\"x\":2200,\"y\":80},{\"id\":\"master-normal\",\"width\":85.64516129032258,\"height\":100,\"x\":0,\"y\":0},{\"id\":\"master-hover\",\"width\":85.64516129032258,\"height\":100,\"x\":91.35483870967741,\"y\":0}],\"union\":177,\"height\":100}",
+    "status": "通过"
+  },
+  {
+    "selection": "component-set",
+    "targets": [
+      "component-set"
+    ],
+    "group": "groups",
+    "control": "等比缩放",
+    "action": "锁定宽高比，高度翻倍，读取每个子层宽高",
+    "observed": "[{\"id\":\"component-set\",\"width\":354,\"height\":200,\"x\":2200,\"y\":80},{\"id\":\"master-normal\",\"width\":171.29032258064515,\"height\":200,\"x\":0,\"y\":0},{\"id\":\"master-hover\",\"width\":171.29032258064515,\"height\":200,\"x\":182.70967741935482,\"y\":0}]",
+    "status": "通过"
+  },
+  {
+    "selection": "component-set",
+    "targets": [
+      "component-set"
+    ],
+    "group": "groups",
+    "control": "组合撤销",
+    "action": "撤销等比缩放，再撤销宽度，逐层对照坐标与尺寸",
+    "observed": "{\"first\":[{\"id\":\"component-set\",\"width\":177,\"height\":100,\"x\":2200,\"y\":80},{\"id\":\"master-normal\",\"width\":85.64516129032258,\"height\":100,\"x\":0,\"y\":0},{\"id\":\"master-hover\",\"width\":85.64516129032258,\"height\":100,\"x\":91.35483870967741,\"y\":0}],\"second\":[{\"id\":\"component-set\",\"width\":680,\"height\":200,\"x\":2200,\"y\":80},{\"id\":\"master-normal\",\"width\":300,\"height\":100,\"x\":0,\"y\":0},{\"id\":\"master-hover\",\"width\":300,\"height\":100,\"x\":320,\"y\":0}]}",
+    "status": "通过"
+  },
+  {
+    "selection": "component-set",
+    "targets": [
+      "component-set"
+    ],
+    "group": "groups",
+    "control": "锁定子层",
+    "action": "单独锁定第一个子层，回到外层检查尺寸输入和画布手柄",
+    "observed": "{\"disabled\":[true,true],\"handles\":0}",
+    "status": "禁用"
+  },
+  {
+    "selection": "component-set",
+    "targets": [
+      "component-set"
+    ],
+    "group": "groups",
+    "control": "解锁",
+    "action": "撤销锁定后回选检查能编辑",
+    "observed": "680",
+    "status": "通过"
+  }
+]

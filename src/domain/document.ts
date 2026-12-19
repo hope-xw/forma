@@ -235,11 +235,6 @@ function validatePage(doc: DesignDocument) {
       throw new Error("图层缺少图像资源：" + node.name);
     if (node.fillToken && !doc.tokens[node.fillToken])
       throw new Error("颜色变量引用不存在");
-    if (node.type === "section" && node.parentId !== null) {
-      const directParent = nodes.get(node.parentId);
-      if (!directParent || directParent.type !== "section")
-        throw new Error("分区只能位于画布顶层或其他分区内");
-    }
     const seen = new Set([node.id]);
     let parentId = node.parentId;
     while (parentId !== null) {

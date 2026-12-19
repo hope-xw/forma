@@ -94,7 +94,7 @@
   }
 
   .fp-empty-state-icon.is-success {
-    color: var(--figma-green);
+    color: var(--forma-success);
     opacity: 1;
   }
 
@@ -178,7 +178,6 @@
 
   .fp-segmented > button > span {
     font-size: 10px;
-    opacity: 0.72;
     font-variant-numeric: tabular-nums;
   }
 
@@ -220,7 +219,7 @@
   .fp-chip.is-active {
     background: var(--figma-blue-tint);
     color: var(--figma-blue);
-    border-color: rgba(13, 153, 255, 0.35);
+    border-color: color-mix(in srgb, var(--forma-selection) 35%, transparent);
     font-weight: 500;
   }
 
@@ -249,7 +248,7 @@
   .fp-pill-btn.is-active {
     background: var(--figma-blue-tint);
     color: var(--figma-blue);
-    border-color: rgba(13, 153, 255, 0.4);
+    border-color: color-mix(in srgb, var(--forma-selection) 40%, transparent);
     font-weight: 600;
   }
 
@@ -287,7 +286,7 @@
     border-radius: 99px;
     font-size: 10px;
     font-weight: 500;
-    color: var(--figma-green);
+    color: var(--forma-success);
     background: rgba(20, 174, 92, 0.14);
   }
 
@@ -366,7 +365,7 @@
   }
 
   .fp-view-preset-btn.is-active {
-    background: var(--figma-blue);
+    background: var(--forma-primary);
     color: #ffffff;
     font-weight: 600;
   }
@@ -386,7 +385,7 @@
   }
 
   .fp-view-menu .fp-menu-item:hover:not(:disabled) {
-    background: var(--figma-blue);
+    background: var(--forma-primary);
     color: #ffffff;
   }
 
@@ -521,7 +520,7 @@
   .fp-anchor-cell.is-active i {
     width: 6px;
     height: 6px;
-    background: var(--figma-blue);
+    background: var(--forma-primary);
   }
 
   .fp-scale-note {
@@ -630,66 +629,6 @@
     padding: 7px 8px 8px;
     border-top: 1px solid var(--border-subtle);
     background: var(--bg-panel-alt);
-  }
-
-  .fp-guide-color-row {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-  }
-
-  .fp-swatch-picker {
-    position: relative;
-    width: 24px;
-    height: 24px;
-    border-radius: 5px;
-    border: 1px solid var(--border-strong);
-    overflow: hidden;
-    flex-shrink: 0;
-    cursor: pointer;
-    background: repeating-conic-gradient(#80808033 0% 25%, transparent 0% 50%)
-      0 / 8px 8px;
-  }
-
-  .fp-swatch-chip {
-    position: absolute;
-    inset: 0;
-  }
-
-  .fp-swatch-picker input[type="color"] {
-    position: absolute;
-    inset: 0;
-    opacity: 0;
-    width: 100%;
-    height: 100%;
-    cursor: pointer;
-  }
-
-  .fp-mini-input {
-    height: 26px;
-    padding: 0 6px;
-    border-radius: 5px;
-    background: var(--bg-input);
-    border: 1px solid transparent;
-    color: var(--text-primary);
-    font-size: 11px;
-    font-variant-numeric: tabular-nums;
-  }
-
-  .fp-mini-input:focus {
-    border-color: var(--figma-blue);
-    outline: none;
-  }
-
-  .fp-hex-input {
-    width: 72px;
-    font-family:
-      ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-    text-transform: uppercase;
-  }
-
-  .fp-opacity-field {
-    flex: 1;
   }
 
   .fp-guide-grid {
@@ -915,12 +854,12 @@
   }
 
   .fp-batch-item.is-selected {
-    border-color: rgba(13, 153, 255, 0.45);
+    border-color: color-mix(in srgb, var(--forma-selection) 45%, transparent);
     background: var(--figma-blue-tint);
   }
 
   .fp-batch-item input[type="checkbox"] {
-    accent-color: var(--figma-blue);
+    accent-color: var(--forma-primary);
     flex-shrink: 0;
   }
 
@@ -1191,7 +1130,7 @@
   }
 
   .fp-lint-fix-btn:hover {
-    background: var(--figma-blue);
+    background: var(--forma-primary);
     color: #ffffff;
   }
 
@@ -1228,28 +1167,28 @@
 
   .fp-comment-pin:hover {
     transform: translate(-50%, -106%) scale(1.08);
-    background: var(--figma-blue);
+    background: var(--forma-primary);
     color: #ffffff;
   }
 
   .fp-comment-pin.is-active {
-    background: var(--figma-blue);
+    background: var(--forma-primary);
     color: #ffffff;
     box-shadow:
       0 0 0 3px var(--figma-blue-tint),
-      0 6px 16px rgba(13, 153, 255, 0.42);
+      0 6px 16px color-mix(in srgb, var(--forma-selection) 42%, transparent);
     z-index: 2;
   }
 
   .fp-comment-pin.is-resolved {
     opacity: 0.62;
     border-color: var(--figma-green);
-    color: var(--figma-green);
+    color: var(--forma-success);
   }
 
   .fp-comment-pin.is-resolved.is-active {
     opacity: 1;
-    background: var(--figma-green);
+    background: var(--forma-success-solid);
     color: #ffffff;
   }
 
@@ -1332,7 +1271,7 @@
     width: 22px;
     height: 22px;
     border-radius: 50%;
-    background: var(--figma-blue);
+    background: var(--forma-primary);
     color: #ffffff;
     font-size: 10px;
     font-weight: 700;
@@ -1413,7 +1352,7 @@
   }
 
   .fp-comment-send:not(:disabled) {
-    background: var(--figma-blue);
+    background: var(--forma-primary);
     color: #ffffff;
   }
 
@@ -1535,7 +1474,7 @@
     font-size: 10.5px;
     font-weight: 700;
     letter-spacing: 0.01em;
-    color: var(--figma-green);
+    color: var(--forma-success);
     background: rgba(20, 174, 92, 0.16);
     border: 1px solid rgba(20, 174, 92, 0.35);
   }
@@ -1588,7 +1527,7 @@
   }
 
   .fp-unit-switch button.is-active {
-    background: var(--figma-green);
+    background: var(--forma-success-solid);
     color: #ffffff;
   }
 
@@ -1631,7 +1570,7 @@
 
   .fp-dev-status-btn.is-ready.is-active {
     background: rgba(20, 174, 92, 0.16);
-    color: var(--figma-green);
+    color: var(--forma-success);
     border-color: rgba(20, 174, 92, 0.5);
     font-weight: 600;
   }
@@ -1639,7 +1578,7 @@
   .fp-dev-status-btn.is-completed.is-active {
     background: var(--figma-blue-tint);
     color: var(--figma-blue);
-    border-color: rgba(13, 153, 255, 0.45);
+    border-color: color-mix(in srgb, var(--forma-selection) 45%, transparent);
     font-weight: 600;
   }
 
@@ -1702,7 +1641,7 @@
   }
 
   .fp-dev-status-chip.is-ready {
-    color: var(--figma-green);
+    color: var(--forma-success);
     background: rgba(20, 174, 92, 0.16);
   }
 
@@ -1723,7 +1662,7 @@
   .fp-dev-layout-tag {
     font-size: 10px;
     font-weight: 500;
-    color: var(--figma-green);
+    color: var(--forma-success);
     background: rgba(20, 174, 92, 0.12);
     padding: 1px 6px;
     border-radius: 4px;
@@ -1802,7 +1741,8 @@
     min-height: 30px;
     padding: 6px 8px;
     border-radius: 4px;
-    border: 1px solid rgba(13, 153, 255, 0.45);
+    border: 1px solid
+      color-mix(in srgb, var(--forma-selection) 45%, transparent);
     background: var(--figma-blue-tint);
     color: var(--text-primary);
     font-size: 11px;
@@ -1844,7 +1784,7 @@
 
   .fp-platform-pills button.is-active {
     background: var(--bg-panel);
-    color: var(--figma-green);
+    color: var(--forma-success);
     font-weight: 600;
   }
 
@@ -1917,7 +1857,7 @@
     flex: 1;
     min-width: 0;
     font-size: 10.5px;
-    color: var(--figma-green);
+    color: var(--forma-success);
     font-family:
       ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
   }
@@ -2019,7 +1959,7 @@
 
   .fp-prop-tag.is-active {
     background: rgba(20, 174, 92, 0.16);
-    color: var(--figma-green);
+    color: var(--forma-success);
     font-weight: 600;
   }
 
@@ -2062,12 +2002,12 @@
   .fp-chip.is-cat-spec.is-active {
     color: var(--figma-blue);
     background: var(--figma-blue-tint);
-    border-color: rgba(13, 153, 255, 0.35);
+    border-color: color-mix(in srgb, var(--forma-selection) 35%, transparent);
   }
 
   .fp-annotation-badge.is-cat-dev,
   .fp-chip.is-cat-dev.is-active {
-    color: var(--figma-green);
+    color: var(--forma-success);
     background: rgba(20, 174, 92, 0.16);
     border-color: rgba(20, 174, 92, 0.4);
   }
@@ -2132,7 +2072,7 @@
   }
 
   .fp-dev-action-btn.is-green {
-    background: var(--figma-green);
+    background: var(--forma-success-solid);
     color: #ffffff;
     border-color: transparent;
   }
@@ -2157,7 +2097,7 @@
     gap: 6px;
     font-size: 11px;
     font-weight: 600;
-    color: var(--figma-green);
+    color: var(--forma-success);
   }
 
   .right-panel.is-dev-mode {
@@ -2168,19 +2108,20 @@
   .editor-canvas.is-outline-mode .canvas-world .design-node {
     background: transparent !important;
     box-shadow: none !important;
-    outline: 1px solid rgba(13, 153, 255, 0.72) !important;
+    outline: 1px solid
+      color-mix(in srgb, var(--forma-selection) 72%, transparent) !important;
     outline-offset: -1px;
   }
 
   .editor-canvas.is-outline-mode .canvas-world .design-node svg path {
     fill: none;
-    stroke: rgba(13, 153, 255, 0.85);
+    stroke: color-mix(in srgb, var(--forma-selection) 85%, transparent);
     --forma-vector-stroke-width: 1px;
     stroke-width: 1px;
   }
 
   .design-node.is-ai-preview {
-    outline: 2px solid var(--figma-blue, #0d99ff);
+    outline: 2px solid var(--figma-blue, #2a3ffa);
     outline-offset: 2px;
     animation: fp-ai-preview-pulse 1.8s ease-in-out infinite;
   }
@@ -2188,7 +2129,8 @@
   @keyframes fp-ai-preview-pulse {
     0%,
     100% {
-      box-shadow: 0 0 0 2px rgba(13, 153, 255, 0.28);
+      box-shadow: 0 0 0 2px
+        color-mix(in srgb, var(--forma-selection) 28%, transparent);
     }
     50% {
       box-shadow: 0 0 0 6px rgba(151, 71, 255, 0.24);

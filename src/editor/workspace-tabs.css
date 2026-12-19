@@ -262,7 +262,7 @@
     cursor: pointer;
   }
   .leave-draft .leave-copy {
-    background: var(--figma-blue);
+    background: var(--forma-primary);
     color: white;
   }
   .leave-draft .leave-discard {

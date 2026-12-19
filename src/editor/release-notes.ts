@@ -503,6 +503,18 @@ export const releaseUpdates: ReleaseUpdate[] = [
       "区分旋转读数与操作、组件与实例、变量与样式。补齐明暗主题和窄栏下的反馈。",
     ],
   },
+  {
+    version: "0.33.0",
+    date: "2026-12-19",
+    title: "更安全的属性编辑与全新明暗配色",
+    summary:
+      "在属性栏操作时保护画布内容，组合尺寸与导出预览更准确。工作台和编辑器沿用 Forma 标识的蓝色。",
+    highlights: [
+      "在属性栏按退格或删除键不会误删图层，拖动调色、圆角或字体滑块时按 Esc 可取消。",
+      "更新编组尺寸会同步缩放子层。带阴影的素材和小数倍率的 SVG 可以在导出前核对尺寸。",
+      "切换原型动作时保留各自的设置，实例能继承更多交互。明暗主题下的选区、取色器和变量列表更容易辨认。",
+    ],
+  },
 ];
 
 export function publishedReleaseNotes(updates: readonly ReleaseUpdate[]) {

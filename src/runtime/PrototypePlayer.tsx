@@ -402,6 +402,15 @@ export function PrototypePlayer({
     return bindings;
   }, [program, wired]);
   const controls = resolvePlayerControls(inputBindings, session);
+  const initialControls = useMemo(() => {
+    const values = new Map<string, NonNullable<RuntimeNode["control"]>>();
+    function collect(node: RuntimeNode) {
+      if (node.control && wired.has(node.id)) values.set(node.id, node.control);
+      node.children.forEach(collect);
+    }
+    nodes.forEach(collect);
+    return values;
+  }, [nodes, wired]);
   const reset = useRef(session.resetCount);
   const previousTop = useRef("");
   const returningTo = useRef<string | undefined>(undefined);
@@ -480,14 +489,25 @@ export function PrototypePlayer({
     deadline?: number,
   ) {
     const before = live.current;
+    // Hover and timer events have no input payload. Use the displayed value
+    // at firing time, including false, zero and an explicitly cleared field.
+    const bound = inputBindings.get(id);
+    const control = initialControls.get(id);
+    const input =
+      event === "click" || !control || control.kind === "button"
+        ? value
+        : (before.controls[id] ??
+          (bound ? before.variables[bound] : undefined) ??
+          control.value);
     const result = runTrigger(
       program,
       before,
       id,
-      value,
+      input,
       event,
       navigator.onLine !== false,
       deadline,
+      control?.kind === "button" ? control.value : undefined,
     );
     if (!result) {
       // An input still edits its own value when its prototype rule uses another trigger.

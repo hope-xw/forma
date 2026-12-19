@@ -1,4 +1,6 @@
+import { useRangeGesture } from "./useRangeGesture";
 import { layerIcon } from "./layer-icon";
+import { canIncludeSetDrawing } from "../domain/variant-authoring";
 import { localMasters } from "../domain/component-masters";
 import { ControlInspector } from "./ControlInspector";
 import {
@@ -38,6 +40,7 @@ import {
 } from "../domain/sizing";
 import { arrangeGrid } from "../domain/smart-selection";
 import { layoutBounds } from "../domain/geometry";
+import { expandGroupDimensions, selectedGroups } from "../domain/group-resize";
 import type { Operation } from "../domain/commands";
 import {
   AlignLeft,
@@ -112,7 +115,7 @@ import {
   useAnchoredPopover,
 } from "./useAnchoredPopover";
 import { compositeSurface } from "../domain/surface-color";
-import { fillUsesTextColor, maxShadows } from "../domain/node";
+import { fillUsesTextColor, maxShadows, parentTypeError } from "../domain/node";
 import { resolveNode } from "../domain/design-system";
 import type { VariableProperty } from "../domain/design-properties";
 import { useGestureEditor, type EditorController } from "./useEditor";
@@ -785,6 +788,10 @@ function InspectorPanel({
     const parent = findLayer(e.doc, n.parentId);
     return parent && resolveNode(e.doc, parent);
   };
+  const groupTargets = useMemo(
+    () => selectedGroups(e.committed, e.selection),
+    [e.committed, e.selection],
+  );
   const sizingDisabled =
     anyLocked || nodes.some((n) => instanceAncestor(e.doc, n.id));
   function setSizing(modes: Partial<Record<Axis, SizeMode>>) {
@@ -860,6 +867,10 @@ function InspectorPanel({
     if (ops && gesture.owns("cornerSmoothing"))
       e.attempt(() => gesture.change("cornerSmoothing", ops));
   }
+  const smoothingGesture = useRangeGesture(finishSmoothing, () => {
+    smoothingPending.current = null;
+    gesture.cancel("cornerSmoothing");
+  });
   const layoutDisabled =
     anyLocked || nodes.some((n) => !!instanceOwner(e.doc, n.id));
   const hasInsets = nodes.some((n) => !!n.style.insets);
@@ -972,6 +983,11 @@ function InspectorPanel({
       ].includes(key));
   const geometryHint = (key: keyof NodeStyle) => {
     if (key === "columnSpan") return gridSummary;
+    if (
+      (key === "x" || key === "y") &&
+      nodes.some((n) => parentOf(n)?.type === "group")
+    )
+      return "坐标相对组内原点。移动最外侧的图层时，编组边界会跟随图层更新。";
     if (key === "gap" || key === "rowGap") {
       if (
         nodes.some(
@@ -1033,7 +1049,8 @@ function InspectorPanel({
             : undefined;
     const overrides =
       group && nodes.some((n) => n.style[group]) ? group : undefined;
-    const buildOps = (value: number) => {
+    const dimension = key === "width" || key === "height";
+    const buildBaseOps = (value: number): Operation[] => {
       const allowNegativeGap =
         key === "gap" && nodes.every((n) => supportsOverlap(n.style));
       const range = numericRanges[key];
@@ -1086,6 +1103,17 @@ function InspectorPanel({
         },
       }));
     };
+    const buildOps = (value: number) => {
+      const ops = buildBaseOps(value);
+      return dimension && groupTargets.groups.length
+        ? expandGroupDimensions(
+            e.committed,
+            groupTargets,
+            ops,
+            e.doc === e.committed ? bounds : layoutBounds(e.committed),
+          )
+        : ops;
+    };
     const hint = geometryHint(key);
     return (
       <Field
@@ -1130,15 +1158,17 @@ function InspectorPanel({
                           } as Partial<Record<keyof NodeStyle, number>>
                         )[key],
         )}
-        disabled={protectedGeometry(key)}
+        disabled={protectedGeometry(key) || (dimension && groupTargets.blocked)}
         disabledHint={
-          previewBlocked
-            ? "预览期间无法修改"
-            : anyLocked
-              ? "请先解锁所选图层或其父层"
-              : inFlow && (key === "x" || key === "y")
-                ? "位置由父容器的自动布局决定"
-                : "此属性由主组件控制"
+          dimension && groupTargets.blocked
+            ? "请先解锁组内图层"
+            : previewBlocked
+              ? "预览期间无法修改"
+              : anyLocked
+                ? "请先解锁所选图层或其父层"
+                : inFlow && (key === "x" || key === "y")
+                  ? "位置由父容器的自动布局决定"
+                  : "此属性由主组件控制"
         }
         percent={key === "opacity"}
         onPreview={(v) => {
@@ -1226,10 +1256,32 @@ function InspectorPanel({
       preview,
       "shadow-" + index,
     );
-  const blocked = useMemo(
-    () => (moreOpen ? subtreeIds(e.doc, e.selection) : new Set<string>()),
-    [e.doc, e.selection, moreOpen],
-  );
+  const blocked = useMemo(() => {
+    if (!moreOpen) return new Set<string>();
+    const ids = subtreeIds(e.doc, e.selection);
+    // Moving a container also moves the instances inside it. Their own
+    // masters and descendants cannot be new parents.
+    const variants = new Set<string>();
+    for (const id of ids) {
+      const ref = findLayer(e.doc, id)?.instance;
+      if (ref)
+        variants.add(
+          JSON.stringify([ref.libraryId, ref.componentId, ref.variantId]),
+        );
+    }
+    if (variants.size) {
+      const masters = localMasters(e.doc).filter(
+        ({ library, component, variant }) =>
+          variants.has(JSON.stringify([library.id, component.id, variant.id])),
+      );
+      for (const id of subtreeIds(
+        e.doc,
+        masters.map((m) => m.nodeId),
+      ))
+        ids.add(id);
+    }
+    return ids;
+  }, [e.doc, e.selection, moreOpen]);
   const text = nodes.every((n) => n.type === "text" || n.type === "button");
   const fillProperty = (n: DesignNode) =>
     fillUsesTextColor(n) ? "color" : "fill";
@@ -1329,6 +1381,12 @@ function InspectorPanel({
   const allDevReady =
     nodes.length > 0 &&
     nodes.every((n) => n.devStatus === "ready" || n.devStatus === "completed");
+  const currentParent = common((n) => n.parentId ?? "") ?? "__mixed__";
+  const parentHint = nodes.some((n) => instanceAncestor(e.doc, n.id))
+    ? "实例内部图层不能更换父容器"
+    : nodes.some((n) => parentOf(n)?.componentSet)
+      ? "请先从主组件面板移出变体"
+      : undefined;
   const isSingleSlice = nodes.length === 1 && node.type === "slice";
   const isSingleSection = nodes.length === 1 && node.type === "section";
   const sectionChildCount = isSingleSection
@@ -1400,7 +1458,7 @@ function InspectorPanel({
             style={
               allDevReady
                 ? {
-                    color: "var(--figma-green, #14ae5c)",
+                    color: "var(--forma-success)",
                     background: "rgba(20, 174, 92, 0.14)",
                   }
                 : undefined
@@ -1487,7 +1545,7 @@ function InspectorPanel({
                 fontSize: 10,
                 fontWeight: 600,
                 background: "rgba(20, 174, 92, 0.14)",
-                color: "var(--figma-green, #14ae5c)",
+                color: "var(--forma-success)",
                 border: "1px solid rgba(20, 174, 92, 0.3)",
               }}
             >
@@ -1509,10 +1567,7 @@ function InspectorPanel({
               color: "var(--text-secondary)",
             }}
           >
-            <Scissors
-              size={13}
-              style={{ color: "var(--figma-blue, #0d99ff)" }}
-            />
+            <Scissors size={13} />
             <span>导出切片 · 仅用于静态与批量资产导出</span>
           </div>
           <section>
@@ -2229,7 +2284,10 @@ function InspectorPanel({
                           aria-pressed={value === undefined ? "mixed" : active}
                           {...{
                             role: "button",
-                            tabIndex: locked ? -1 : 0,
+                            tabIndex: locked ? undefined : 0,
+                            onMouseDown: locked
+                              ? (ev: React.MouseEvent) => ev.preventDefault()
+                              : undefined,
                             "aria-label": label,
                             "aria-disabled": locked,
                             onClick: (ev: React.MouseEvent) =>
@@ -2784,7 +2842,9 @@ function InspectorPanel({
                     style={{ width: "100%", minWidth: 0, margin: 0 }}
                     value={Math.round((smoothing ?? 0) * 100)}
                     aria-valuetext={smoothingText}
+                    {...smoothingGesture.events}
                     onChange={(ev) => {
+                      if (smoothingGesture.cancelled()) return;
                       const cornerSmoothing =
                         Number(ev.target.value) / 100 || undefined;
                       const ops = nodes.map((n) => ({
@@ -2795,13 +2855,6 @@ function InspectorPanel({
                       }));
                       smoothingPending.current = ops;
                       gesture.change("cornerSmoothing", ops, true);
-                    }}
-                    onPointerUp={finishSmoothing}
-                    onKeyUp={finishSmoothing}
-                    onBlur={finishSmoothing}
-                    onPointerCancel={() => {
-                      smoothingPending.current = null;
-                      gesture.cancel("cornerSmoothing");
                     }}
                   />
                   <span
@@ -4054,26 +4107,33 @@ function InspectorPanel({
                     父容器
                     <select
                       aria-label="父容器"
-                      disabled={
-                        anyLocked ||
-                        nodes.some((n) => !!instanceAncestor(e.doc, n.id))
-                      }
-                      value={common((n) => n.parentId ?? "") ?? "__mixed__"}
+                      disabled={anyLocked || Boolean(parentHint)}
+                      data-tip={parentHint && "父容器"}
+                      data-tip-desc={parentHint}
+                      value={currentParent}
                       onChange={(ev) =>
                         e.reparent(e.selection, ev.target.value || null)
                       }
                     >
-                      <option value="__mixed__" hidden>
+                      <option value="__mixed__" hidden disabled>
                         多值
                       </option>
                       <option value="">页面根层</option>
                       {e.doc.nodes
                         .filter(
                           (n) =>
-                            isContainer(n) &&
-                            !isLocked(e.doc, n.id) &&
-                            !instanceOwner(e.doc, n.id) &&
-                            !blocked.has(n.id),
+                            n.id === currentParent ||
+                            (isContainer(n) &&
+                              !isLocked(e.doc, n.id) &&
+                              !instanceOwner(e.doc, n.id) &&
+                              !blocked.has(n.id) &&
+                              nodes.every(
+                                (child) => !parentTypeError(child, n),
+                              ) &&
+                              (!n.componentSet ||
+                                nodes.every((child) =>
+                                  canIncludeSetDrawing(e.doc, child.id, n.id),
+                                ))),
                         )
                         .map((n) => (
                           <option value={n.id} key={n.id}>

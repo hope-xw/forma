@@ -45,7 +45,7 @@ function canvasColors(canvas: HTMLCanvasElement) {
   return {
     grid: color("--hud-grid", "rgba(162, 168, 180, 0.28)"),
     red: color("--figma-red", "#f24822"),
-    blue: color("--figma-blue", "#0d99ff"),
+    blue: color("--forma-selection", "#2a3ffa"),
     purple: color("--figma-purple", "#9747ff"),
     frame: color("--minimap-frame", "#626873"),
     outline: color("--minimap-outline", "#949ba5"),

@@ -179,7 +179,7 @@ function arrangeSet(doc: DesignDocument, masterId: string) {
   group.style.height = 32 + offset(heights, heights.length);
   return group;
 }
-function includeSetDrawing(doc: DesignDocument, id: string, setId: string) {
+function setDrawingTarget(doc: DesignDocument, id: string, setId: string) {
   const group = doc.nodes.find((n) => n.id === setId);
   const source = doc.nodes.find((n) => n.id === id);
   const ref = group?.componentSet;
@@ -202,7 +202,22 @@ function includeSetDrawing(doc: DesignDocument, id: string, setId: string) {
     ancestors(doc, setId).some((n) => n.id === id) ||
     ancestors(doc, id).some((n) => n.id === setId)
   )
-    throw Error("请拖入可编辑且类型一致的独立图层或主组件");
+    return;
+  return { source, library, component, first };
+}
+
+export function canIncludeSetDrawing(
+  doc: DesignDocument,
+  id: string,
+  setId: string,
+) {
+  return Boolean(setDrawingTarget(doc, id, setId));
+}
+
+function includeSetDrawing(doc: DesignDocument, id: string, setId: string) {
+  const target = setDrawingTarget(doc, id, setId);
+  if (!target) throw Error("请拖入可编辑且类型一致的独立图层或主组件");
+  const { source, library, component, first } = target;
   const original = localMasters(doc).find((m) => m.nodeId === id);
   let drawing = source,
     previous: ComponentVariant | undefined;

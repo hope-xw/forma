@@ -2,11 +2,13 @@ import { useLayoutEffect, useRef, useState } from "react";
 import type { DesignNode, DesignDocument } from "../domain/document";
 import {
   actionSchema,
+  prototypeInputType,
   type PrototypeAction,
   type Interaction,
 } from "../domain/prototype";
 import { resolveVariable } from "../domain/design-system";
 import { ColorField } from "./ColorField";
+import { rangeError } from "./ControlInspector";
 export const labels: Record<PrototypeAction["kind"], string> = {
   navigate: "跳转至画板",
   overlay: "打开浮层",
@@ -25,15 +27,52 @@ export function ValueField({
   value,
   colorLabel,
   disabled = false,
+  control,
+  onInvalid,
   onChange,
   name = "值",
 }: {
   value: Value;
   colorLabel?: string;
   disabled?: boolean;
+  control?: DesignNode["control"];
+  onInvalid?(invalid: boolean): void;
   name?: string;
   onChange: (v: Value) => void;
 }) {
+  const [issue, setIssue] = useState<string>();
+  if (control?.kind === "segmented" && control.options?.length) {
+    const named = typeof control.value === "string";
+    const selected = named
+      ? control.options.indexOf(String(value))
+      : Number(value);
+    const missing =
+      !Number.isInteger(selected) ||
+      selected < 0 ||
+      selected >= control.options.length;
+    return (
+      <select
+        disabled={disabled}
+        aria-label={name}
+        value={missing ? "" : selected}
+        onChange={(ev) => {
+          const index = Number(ev.target.value);
+          onChange(named ? control.options![index] : index);
+        }}
+      >
+        {missing && (
+          <option value="" disabled>
+            选项不可用
+          </option>
+        )}
+        {control.options.map((text, i) => (
+          <option value={i} key={i}>
+            {text}
+          </option>
+        ))}
+      </select>
+    );
+  }
   if (
     colorLabel &&
     typeof value === "string" &&
@@ -47,6 +86,49 @@ export function ValueField({
         allowAlpha={false}
         onChange={(hex) => onChange(hex)}
       />
+    );
+  }
+  if (typeof value === "number") {
+    const validate = (input: HTMLInputElement) => {
+      const reason = !Number.isFinite(input.valueAsNumber)
+        ? "请输入有效数字"
+        : control && ["slider", "stepper", "progress"].includes(control.kind)
+          ? rangeError([control], "value", input.value)
+          : undefined;
+      setIssue(reason);
+      onInvalid?.(!!reason);
+      return !reason;
+    };
+    return (
+      <div className="prototype-number">
+        <input
+          type="number"
+          step="any"
+          defaultValue={value}
+          disabled={disabled}
+          aria-label={name}
+          aria-invalid={!!issue}
+          aria-description={issue}
+          onChange={(ev) => validate(ev.currentTarget)}
+          onBlur={(ev) => {
+            const el = ev.currentTarget;
+            if (validate(el) && el.valueAsNumber !== value)
+              onChange(el.valueAsNumber);
+          }}
+          onKeyDown={(ev) => {
+            if (
+              ev.nativeEvent.isComposing ||
+              !["Enter", "Escape"].includes(ev.key)
+            )
+              return;
+            ev.preventDefault();
+            ev.stopPropagation();
+            if (ev.key === "Escape") ev.currentTarget.value = String(value);
+            if (validate(ev.currentTarget)) ev.currentTarget.blur();
+          }}
+        />
+        {issue && <small role="alert">{issue}</small>}
+      </div>
     );
   }
   return typeof value === "boolean" ? (
@@ -64,16 +146,11 @@ export function ValueField({
       disabled={disabled}
       aria-label={name}
       key={String(value)}
-      type={typeof value === "number" ? "number" : "text"}
-      step={typeof value === "number" ? "any" : undefined}
+      type="text"
       defaultValue={value}
-      maxLength={typeof value === "string" ? 10000 : undefined}
+      maxLength={10000}
       onBlur={(e) => {
-        const v =
-          typeof value === "number" ? e.target.valueAsNumber : e.target.value;
-        if (typeof v === "number" && !Number.isFinite(v))
-          e.currentTarget.value = String(value);
-        else if (v !== value) onChange(v);
+        if (e.target.value !== value) onChange(e.target.value);
       }}
       onKeyDown={(e) => {
         if (e.nativeEvent.isComposing || !["Enter", "Escape"].includes(e.key))
@@ -147,7 +224,7 @@ export function actionCatalog(
       : v.name;
   const initial = (id: string) =>
     resolveVariable(system!, id, system!.activeModes);
-  const inputType = node.control ? typeof node.control.value : "boolean";
+  const inputType = prototypeInputType(node);
   const toggles = vars.filter((v) => v.type === "boolean"),
     inputs = vars.filter((v) => v.type === inputType);
   const variablesFor = (kind: Kind) =>
@@ -170,7 +247,9 @@ export function actionCatalog(
         return target ? { kind, target } : undefined;
       }
       case "control": {
-        const c = id ? byId.get(id) : controls[0];
+        const c = id
+          ? byId.get(id)
+          : controls.find((n) => n.control?.kind !== "button");
         return c?.control
           ? { kind, target: c.id, value: c.control.value }
           : undefined;
@@ -239,11 +318,18 @@ export function TargetOptions({
         ))
     : (kind === "control" ? controls : [...byId.values()]).map((n) => (
         <option
-          disabled={kind === "scrollTo" && (n.hidden || n.id === node.id)}
+          disabled={
+            kind === "scrollTo"
+              ? n.hidden || n.id === node.id
+              : n.control?.kind === "button"
+          }
           key={n.id}
           value={n.id}
         >
           {layerName(n)}
+          {kind === "control" && n.control?.kind === "button"
+            ? "（无可设状态）"
+            : ""}
         </option>
       ));
 }
@@ -265,6 +351,7 @@ export function PrototypeComposer({
   const [delay, setDelay] = useState("1000");
   const [target, setTarget] = useState("");
   const [value, setValue] = useState<Value>();
+  const [invalidValue, setInvalidValue] = useState(false);
   const { node, make, system, available, variablesFor, variableName } = catalog;
   const variable = kind && variableKinds.has(kind);
   const destination = kind && targetKinds.has(kind);
@@ -286,6 +373,7 @@ export function PrototypeComposer({
       Number(delay) <= 60000);
   const ready =
     action &&
+    !invalidValue &&
     actionSchema.safeParse(action).success &&
     (!createRule || (!!trigger && validDelay));
   const duplicate =
@@ -374,6 +462,7 @@ export function PrototypeComposer({
               setKind(ev.target.value as Kind);
               setTarget("");
               setValue(undefined);
+              setInvalidValue(false);
             }}
           >
             <option value="" disabled>
@@ -396,6 +485,7 @@ export function PrototypeComposer({
             onChange={(ev) => {
               setTarget(ev.target.value);
               setValue(undefined);
+              setInvalidValue(false);
             }}
           >
             <option value="" disabled>
@@ -435,7 +525,14 @@ export function PrototypeComposer({
         <div className="prototype-field">
           值
           <ValueField
+            key={target}
             name="新动作值"
+            control={
+              action.kind === "control"
+                ? catalog.byId.get(action.target)?.control
+                : undefined
+            }
+            onInvalid={setInvalidValue}
             colorLabel={
               action.kind === "set" &&
               system?.variables[action.variable]?.type === "color"
@@ -447,9 +544,10 @@ export function PrototypeComposer({
           />
         </div>
       )}
-      {kind === "input" && !node.control && (
-        <small>普通图层触发时写入「真」。</small>
-      )}
+      {kind === "input" &&
+        (!node.control || node.control.kind === "button") && (
+          <small>触发时写入「真」。</small>
+        )}
       <div className="prototype-composer-buttons">
         <button type="button" onClick={cancel}>
           取消

@@ -291,7 +291,7 @@
     white-space: nowrap;
   }
   .workspace-home .wh-primary-cta {
-    background: var(--figma-blue);
+    background: var(--forma-primary);
   }
   .workspace-home .wh-primary-cta:hover:not(:disabled) {
     background: var(--figma-blue-hover);
@@ -388,7 +388,7 @@
     height: 82px;
     overflow: hidden;
     background-color: var(--figma-blue-tint);
-    color: var(--figma-blue-hover);
+    color: var(--forma-action);
     background-image: radial-gradient(
       var(--border-strong) 0.75px,
       transparent 0.75px

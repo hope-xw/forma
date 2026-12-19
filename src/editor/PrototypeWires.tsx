@@ -13,7 +13,7 @@ import type { Interaction } from "../domain/prototype";
 import { isLocked } from "../domain/tree";
 
 type Link = { branch: "actions" | "otherwise"; index: number; target: string };
-const WIRE_BLUE = "#0d99ff";
+const WIRE_BLUE = "var(--forma-selection)";
 
 export function PrototypeWires({
   editor: e,
@@ -375,7 +375,7 @@ export function PrototypeWires({
             height={highlight.height * viewport.zoom}
             stroke={WIRE_BLUE}
             strokeWidth={2}
-            fill="rgba(13, 153, 255, 0.06)"
+            fill="color-mix(in srgb, var(--forma-selection) 6%, transparent)"
           />
         )}
       </svg>

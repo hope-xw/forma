@@ -1,0 +1,133 @@
+{
+  "engine": "159.0.8154.110",
+  "records": [
+    {
+      "id": "Actions",
+      "action": "同名图层 A 新动作选择 Detail，改选 B 后返回 A",
+      "observed": {
+        "reopened": 1
+      },
+      "shot": "before-draft.png"
+    },
+    {
+      "id": "Actions",
+      "action": "相同转场时间，首行输入无效值后下移",
+      "observed": {
+        "durations": [
+          "5555",
+          "300"
+        ]
+      },
+      "shot": "before-reorder.png"
+    },
+    {
+      "id": "Input",
+      "action": "初始访客延迟写变量，再输入本地改写并悬停",
+      "observed": {
+        "delay": "true",
+        "hover": "true"
+      },
+      "shot": "before-typed.png"
+    },
+    {
+      "id": "nested-normal",
+      "action": "写入触发值选项、勾选联网",
+      "observed": {
+        "vars": [
+          "ready",
+          "stock"
+        ],
+        "checked": true,
+        "trigger": 1
+      }
+    },
+    {
+      "id": "slice",
+      "action": "写入触发值选项、勾选联网",
+      "observed": {
+        "vars": [
+          "ready",
+          "stock"
+        ],
+        "checked": true,
+        "trigger": 1
+      }
+    },
+    {
+      "id": "section",
+      "action": "写入触发值选项、勾选联网",
+      "observed": {
+        "vars": [
+          "ready",
+          "stock"
+        ],
+        "checked": true,
+        "trigger": 1
+      }
+    },
+    {
+      "id": "control-button",
+      "action": "写入触发值选项、勾选联网",
+      "observed": {
+        "vars": [
+          "qty"
+        ],
+        "checked": true,
+        "trigger": 1
+      }
+    },
+    {
+      "id": "control-slider",
+      "action": "写入触发值选项、勾选联网",
+      "observed": {
+        "vars": [
+          "qty"
+        ],
+        "checked": true,
+        "trigger": 0
+      }
+    },
+    {
+      "id": "control-switch",
+      "action": "写入触发值选项、勾选联网",
+      "observed": {
+        "vars": [
+          "ready",
+          "stock"
+        ],
+        "checked": true,
+        "trigger": 0
+      }
+    },
+    {
+      "id": "control-progress",
+      "action": "添加动作",
+      "observed": "禁用"
+    },
+    {
+      "id": "mask-source",
+      "action": "写入触发值选项、勾选联网",
+      "observed": {
+        "vars": [
+          "ready",
+          "stock"
+        ],
+        "checked": true,
+        "trigger": 1
+      }
+    },
+    {
+      "id": "cut",
+      "action": "写入触发值选项、勾选联网",
+      "observed": {
+        "vars": [
+          "ready",
+          "stock"
+        ],
+        "checked": true,
+        "trigger": 1
+      }
+    }
+  ],
+  "errors": []
+}

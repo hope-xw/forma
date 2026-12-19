@@ -5,7 +5,7 @@
     pointer-events: none;
   }
   /* ==========================================================================
-   Forma Figma UI3 Design System — Light & Dark Semantic Tokens + Controls
+   Forma UI — Light & Dark Semantic Tokens + Controls
    Single source of truth for layout density, surfaces, semantic accents,
    custom form controls, and panel alignment across all 50 numbered panels.
    ========================================================================== */
@@ -13,35 +13,44 @@
   :root,
   [data-theme="dark"] {
     color-scheme: dark;
+    /* The mark has light ink on dark surfaces. Solid controls retain white ink. */
     --forma-action: #b8ceff;
+    --forma-primary: #4057db;
+    --forma-primary-hover: #344bc6;
+    /* Slightly deeper than the mark for a 3:1 edge against white handles. */
+    --forma-selection: #798bf5;
+    --forma-tint: rgba(126, 144, 248, 0.17);
     --bg-canvas: #1e1e1e;
-    --bg-panel: #2c2c2c;
-    --bg-panel-alt: #252525;
-    --bg-elevated: #2c2c2c;
-    --bg-menu: #1e1e1e;
-    --bg-input: #383838;
-    --bg-input-hover: #424242;
+    --bg-panel: #292a30;
+    --bg-panel-alt: #24252b;
+    --bg-elevated: #2e3037;
+    --bg-menu: #212228;
+    --bg-input: #363840;
+    --bg-input-hover: #41444e;
     --bg-hover: rgba(255, 255, 255, 0.07);
-    --bg-active: rgba(13, 153, 255, 0.22);
+    --bg-active: var(--forma-tint);
     --bg-subtle: rgba(255, 255, 255, 0.04);
-    --border-subtle: #3d3d3d;
-    --border-strong: #4d4d4d;
-    --text-primary: #ffffff;
-    --text-secondary: #b3b3b3;
-    --text-muted: #8a8a8a;
+    --border-subtle: #3d3f48;
+    --border-strong: #555865;
+    --text-primary: #f4f5f9;
+    --text-secondary: #c4c6d0;
+    --text-muted: #a6a9b8;
 
-    /* Figma UI3 Semantic Accents */
-    --figma-blue: #0d99ff;
-    --figma-blue-hover: #007be5;
-    --figma-blue-tint: rgba(13, 153, 255, 0.18);
+    /* Legacy UI3 names resolve to the current Forma palette */
+    --figma-blue: var(--forma-action);
+    --figma-blue-hover: var(--forma-primary-hover);
+    --figma-blue-tint: var(--forma-tint);
     --figma-purple: #9747ff;
+    --forma-component-solid: #7841c8;
     --figma-purple-soft: #c59bff;
     --figma-purple-tint: rgba(151, 71, 255, 0.18);
     --figma-red: #f24822;
     --figma-pink: #ff2e88;
     --figma-green: #14ae5c;
-    --figma-danger: #f24822;
-    --figma-danger-bg: rgba(242, 72, 34, 0.14);
+    --forma-success: #77dda9;
+    --forma-success-solid: #097346;
+    --figma-danger: #ffa9a5;
+    --figma-danger-bg: rgba(255, 117, 112, 0.1);
 
     /* Elevation */
     --shadow-popover:
@@ -69,33 +78,40 @@
   [data-theme="light"] {
     color-scheme: light;
     --forma-action: #2a3ffa;
+    --forma-primary: var(--forma-action);
+    --forma-primary-hover: #2134d5;
+    --forma-selection: var(--forma-action);
+    --forma-tint: rgba(42, 63, 250, 0.09);
     --bg-canvas: #f5f5f5;
     --bg-panel: #ffffff;
-    --bg-panel-alt: #fafafa;
+    --bg-panel-alt: #f8f9fc;
     --bg-elevated: #ffffff;
-    --bg-menu: #1e1e1e;
-    --bg-input: #f2f2f4;
-    --bg-input-hover: #e8e8ec;
+    --bg-menu: #212228;
+    --bg-input: #f2f3f7;
+    --bg-input-hover: #e8eaf1;
     --bg-hover: rgba(0, 0, 0, 0.05);
-    --bg-active: rgba(13, 153, 255, 0.14);
+    --bg-active: var(--forma-tint);
     --bg-subtle: rgba(0, 0, 0, 0.03);
-    --border-subtle: #e6e6e6;
-    --border-strong: #d4d4d8;
-    --text-primary: #1e1e1e;
-    --text-secondary: #5c5c5c;
-    --text-muted: #8c8c8c;
+    --border-subtle: #e4e6ed;
+    --border-strong: #c9ccd8;
+    --text-primary: #20222c;
+    --text-secondary: #555968;
+    --text-muted: #6b7080;
 
-    --figma-blue: #0d99ff;
-    --figma-blue-hover: #007be5;
-    --figma-blue-tint: rgba(13, 153, 255, 0.12);
+    --figma-blue: var(--forma-action);
+    --figma-blue-hover: var(--forma-primary-hover);
+    --figma-blue-tint: var(--forma-tint);
     --figma-purple: #9747ff;
+    --forma-component-solid: #7841c8;
     --figma-purple-soft: #7b35d9;
     --figma-purple-tint: rgba(151, 71, 255, 0.12);
     --figma-red: #f24822;
     --figma-pink: #ff2e88;
     --figma-green: #14ae5c;
-    --figma-danger: #d93025;
-    --figma-danger-bg: rgba(217, 48, 37, 0.1);
+    --forma-success: #08693e;
+    --forma-success-solid: #097346;
+    --figma-danger: #b42332;
+    --figma-danger-bg: rgba(195, 39, 55, 0.065);
 
     --shadow-popover:
       0 10px 28px rgba(0, 0, 0, 0.14), 0 2px 6px rgba(0, 0, 0, 0.08),
@@ -225,11 +241,12 @@
     background: var(--bg-hover);
   }
   button.danger {
+    border-color: transparent;
     color: var(--figma-danger);
     background: var(--figma-danger-bg);
   }
   button.danger:hover:not(:disabled) {
-    background: rgba(242, 72, 34, 0.22);
+    background: color-mix(in srgb, var(--figma-danger) 14%, transparent);
   }
 
   :is(
@@ -463,8 +480,8 @@
       .ds-dialog
     )
     input[type="checkbox"]:is(:checked, :indeterminate) {
-    background: var(--figma-blue);
-    border-color: var(--figma-blue);
+    background: var(--forma-primary);
+    border-color: var(--forma-primary);
   }
   :is(
       header,
@@ -661,7 +678,7 @@
     border-radius: 6px;
     font-size: 11px;
     font-weight: 500;
-    background: var(--figma-blue);
+    background: var(--forma-primary);
     color: #fff;
   }
   .header-export-btn:hover:not(:disabled) {
@@ -693,7 +710,7 @@
     white-space: nowrap;
   }
   .file-menu button:hover:not(:disabled) {
-    background: var(--figma-blue);
+    background: var(--forma-primary);
     color: #ffffff;
   }
   .file-menu button kbd {
@@ -808,7 +825,7 @@
   }
   .panel-divider:hover::after,
   .panel-divider.dragging::after {
-    background: var(--figma-blue);
+    background: var(--forma-primary);
   }
 
   .panel-tabs {
@@ -900,7 +917,7 @@
     transition: background-color 120ms ease;
   }
   .pages-resizer:hover {
-    background: var(--figma-blue);
+    background: var(--forma-primary);
   }
 
   /* Layers Search & Filter Bar */
@@ -1008,6 +1025,12 @@
   .layer-main svg {
     color: var(--text-muted);
     flex-shrink: 0;
+  }
+  .layer-row.hidden-layer .layer-main {
+    color: var(--text-muted);
+  }
+  .layer-row.hidden-layer.active .layer-main {
+    color: var(--text-secondary);
   }
   .layer-row .layer-control {
     display: none;
@@ -1154,22 +1177,22 @@
     display: none;
   }
 
-  /* Selection Overlay & Handles — Figma Blue vs Component Purple */
+  /* Selection Overlay & Handles — Forma Blue vs Component Purple */
   .selection-overlay {
-    border: 1px solid var(--figma-blue);
+    border: 1px solid var(--forma-selection);
     box-shadow: none;
   }
   .selection-overlay[data-selection-kind="component"] {
     border-color: var(--figma-purple);
   }
   .selection-overlay[data-selection-kind="component"] .dimension-label {
-    background: var(--figma-purple);
+    background: var(--forma-component-solid);
   }
   .selection-overlay[data-selection-kind="component"] .resize-handle {
     border-color: var(--figma-purple);
   }
   .dimension-label {
-    background: var(--figma-blue);
+    background: var(--forma-primary);
     color: #ffffff;
     font-size: 10px;
     font-weight: 500;
@@ -1185,7 +1208,7 @@
     height: 8px;
     border-radius: 1.5px;
     background: #ffffff;
-    border: 1.5px solid var(--figma-blue);
+    border: 1.5px solid var(--forma-selection);
     box-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
   }
   .resize-handle.handle-n,
@@ -1239,7 +1262,7 @@
   /* Marquee & Measure Lines */
   .marquee {
     border: 1px solid var(--figma-blue);
-    background: rgba(13, 153, 255, 0.1);
+    background: color-mix(in srgb, var(--forma-selection) 10%, transparent);
   }
   .measure-line {
     background: var(--figma-red);
@@ -1297,7 +1320,7 @@
   }
   .toolbar .tool-btn.active,
   .toolbar .tool-btn[aria-pressed="true"] {
-    background: var(--figma-blue);
+    background: var(--forma-primary);
     color: #ffffff;
   }
   .toolbar .shape-disclosure {
@@ -1325,7 +1348,7 @@
     grid-template-columns: 14px 16px 1fr auto;
   }
   .shape-menu button:hover {
-    background: var(--figma-blue);
+    background: var(--forma-primary);
     color: #ffffff;
   }
   .shape-menu button kbd {
@@ -1345,7 +1368,7 @@
     gap: 3px;
   }
   .vector-tools button[aria-pressed="true"] {
-    background: var(--figma-blue);
+    background: var(--forma-primary);
     color: #ffffff;
   }
   .inline-type-options {
@@ -1555,7 +1578,7 @@
     opacity: 0.9;
   }
   .flow-anchor button[aria-pressed="true"] i {
-    background: var(--figma-blue);
+    background: var(--forma-primary);
   }
   .flow-anchor button i {
     background: var(--text-muted);
@@ -1846,7 +1869,7 @@
   }
   .compact-context button:hover:not(:disabled),
   .compact-context button:focus-visible:not(:disabled) {
-    background: var(--figma-blue);
+    background: var(--forma-primary);
     color: #ffffff;
     outline: none;
   }
@@ -1915,7 +1938,7 @@
   }
   .command-palette .menu-items button.is-highlighted,
   .command-palette .menu-items button:hover:not(:disabled) {
-    background: var(--figma-blue);
+    background: var(--forma-primary);
     color: #ffffff;
   }
   .command-palette .menu-items button.is-highlighted kbd,
@@ -2248,7 +2271,7 @@
   }
   .review-badge.added {
     background: rgba(20, 174, 92, 0.16);
-    color: var(--figma-green);
+    color: var(--forma-success);
   }
   .review-badge.modified {
     background: var(--figma-blue-tint);
@@ -2330,7 +2353,7 @@
     stroke: var(--figma-blue);
   }
   .wire-source {
-    background: var(--figma-blue);
+    background: var(--forma-primary);
     border-color: #ffffff;
   }
   .wire-target {
@@ -2345,13 +2368,14 @@
     gap: 4px;
     padding: 2px 8px;
     border-radius: 5px;
-    background: var(--figma-blue);
+    background: var(--forma-primary);
     color: #ffffff;
     font-size: 10px;
     font-weight: 600;
     cursor: pointer;
     pointer-events: auto;
-    box-shadow: 0 2px 6px rgba(13, 153, 255, 0.35);
+    box-shadow: 0 2px 6px
+      color-mix(in srgb, var(--forma-selection) 35%, transparent);
     z-index: 6;
   }
   .flow-canvas-badge:hover {
@@ -2416,7 +2440,7 @@
   }
   .code-file-tabs button.active {
     background: rgba(20, 174, 92, 0.16);
-    color: var(--figma-green);
+    color: var(--forma-success);
     font-weight: 600;
   }
   .code-modal pre {
@@ -2841,16 +2865,6 @@
     opacity: 0.34;
   }
 
-  [data-theme="dark"] {
-    --project-action-bg: #85caff;
-    --project-action-text: #122737;
-    --project-alert-text: #ffa99c;
-  }
-  [data-theme="light"] {
-    --project-action-bg: #075da8;
-    --project-action-text: #fff;
-    --project-alert-text: #a62b20;
-  }
   .file-browser-wide > .panel-heading,
   .promote-modal > .panel-heading {
     flex: none;
@@ -2921,26 +2935,28 @@
     box-shadow: var(--shadow-modal);
   }
   .promote-modal input[type="checkbox"] {
-    accent-color: var(--figma-blue);
+    accent-color: var(--forma-primary);
   }
   .promote-modal ::placeholder,
   .file-browser-toolbar ::placeholder {
     opacity: 1;
     color: var(--text-secondary);
   }
-  :is(.file-browser-wide, .promote-modal) button.project-submit,
+  :is(.file-browser-wide, .promote-modal) button.project-submit {
+    color: #fff;
+    background: var(--forma-primary);
+    font-weight: 600;
+  }
   :is(.file-browser-wide, .promote-modal)
     button.project-submit:hover:not(:disabled) {
-    color: var(--project-action-text);
-    background: var(--project-action-bg);
-    font-weight: 600;
+    background: var(--forma-primary-hover);
   }
   .file-browser-notice {
     background: var(--bg-panel);
     color: var(--text-primary);
   }
   .file-browser-notice[role="alert"] {
-    color: var(--project-alert-text);
+    color: var(--figma-danger);
   }
   .project-status-toast {
     border-color: var(--border-strong);

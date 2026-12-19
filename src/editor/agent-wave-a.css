@@ -32,12 +32,12 @@
   }
 
   .wave-btn-primary {
-    background: var(--figma-blue);
+    background: var(--forma-primary);
     color: #ffffff;
   }
 
   .wave-btn-primary:hover:not(:disabled) {
-    background: var(--figma-blue-hover, #007be5);
+    background: var(--figma-blue-hover, #2134d5);
   }
 
   .wave-btn-primary.is-purple {
@@ -140,7 +140,7 @@
   }
 
   .wave-style-popover-title svg {
-    color: var(--figma-purple);
+    color: var(--figma-purple-soft);
     flex-shrink: 0;
   }
 
@@ -369,7 +369,7 @@
   }
 
   .wave-direction-toggle-icon {
-    color: var(--figma-purple);
+    color: var(--figma-purple-soft);
     flex-shrink: 0;
   }
 
@@ -444,7 +444,10 @@
   }
 
   .wave-direction-chip.is-active {
-    background: var(--figma-blue-tint, rgba(13, 153, 255, 0.14));
+    background: var(
+      --figma-blue-tint,
+      color-mix(in srgb, var(--forma-selection) 14%, transparent)
+    );
     border-color: var(--figma-blue);
     color: var(--text-primary);
     font-weight: 600;
@@ -527,7 +530,7 @@
   }
 
   .wave-image-studio-title svg {
-    color: var(--figma-purple);
+    color: var(--figma-purple-soft);
   }
 
   .wave-image-studio-banner {
@@ -602,7 +605,7 @@
   }
 
   .wave-image-studio-note.is-success {
-    color: var(--figma-green);
+    color: var(--forma-success);
   }
 
   .wave-image-studio-error {
@@ -639,7 +642,7 @@
   }
 
   .wave-img-privacy-badge svg {
-    color: var(--figma-green);
+    color: var(--forma-success);
     flex-shrink: 0;
   }
 
@@ -689,7 +692,10 @@
   }
 
   .wave-img-preset-card.is-selected {
-    background: var(--figma-blue-tint, rgba(13, 153, 255, 0.14));
+    background: var(
+      --figma-blue-tint,
+      color-mix(in srgb, var(--forma-selection) 14%, transparent)
+    );
     border-color: var(--figma-blue);
     box-shadow: 0 0 0 1px var(--figma-blue);
   }
@@ -870,7 +876,7 @@
     font-size: 10px;
     font-weight: 600;
     background: rgba(20, 174, 92, 0.15);
-    color: var(--figma-green);
+    color: var(--forma-success);
   }
 
   .wave-img-profile-meta {
@@ -1062,7 +1068,7 @@
   }
 
   .wave-route-banner svg {
-    color: var(--figma-purple);
+    color: var(--figma-purple-soft);
     flex-shrink: 0;
   }
 
@@ -1174,7 +1180,7 @@
   }
 
   .wave-composer-route-pill svg {
-    color: var(--figma-purple);
+    color: var(--figma-purple-soft);
     flex-shrink: 0;
   }
 

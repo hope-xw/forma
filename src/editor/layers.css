@@ -257,7 +257,7 @@
     height: 14px;
     padding: 0 3px;
     border-radius: 99px;
-    background: var(--figma-blue);
+    background: var(--forma-primary);
     color: #ffffff;
     font-size: 9px;
     font-weight: 700;
@@ -438,7 +438,7 @@
   .primary:not(
     :where(.canvas-world, .runtime-stage, .canvas-world *, .runtime-stage *)
   ) {
-    background: var(--figma-blue);
+    background: var(--forma-primary);
     color: #ffffff;
     border-color: transparent;
     font-weight: 500;
@@ -451,7 +451,7 @@
   }
 
   .editor-canvas:not(.is-outline-mode) .design-node[data-editing-text] {
-    outline: calc(1px / var(--canvas-zoom)) solid var(--ui-accent, #0d99ff);
+    outline: calc(1px / var(--canvas-zoom)) solid var(--ui-accent, #2a3ffa);
     outline-offset: 0;
   }
 }

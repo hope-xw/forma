@@ -2,7 +2,7 @@ import { DraftNumberInput } from "./GridTracks";
 import { isEditActionEnabled } from "./actions";
 import { radialVector } from "../domain/shape-tools";
 import { useMemo, useState } from "react";
-import { readContours } from "../domain/vector-path";
+import { isStraightSegment } from "../domain/vector-path";
 import { PenTool, Shapes } from "./icons";
 import { ColorField } from "./ColorField";
 import type { DesignNode } from "../domain/document";
@@ -19,15 +19,7 @@ export function VectorInspector({
     vector = node.vector!;
   const i = Math.min(index, vector.paths.length - 1),
     path = vector.paths[i];
-  const straightLine = useMemo(() => {
-    if (path.d.length > 128) return false;
-    const contours = readContours(path.d);
-    return (
-      contours.length === 1 &&
-      contours[0].anchors.length === 2 &&
-      contours[0].anchors.every((a) => !a.incoming && !a.outgoing)
-    );
-  }, [path.d]);
+  const straightLine = useMemo(() => isStraightSegment(path.d), [path.d]);
   const previewBlocked = Boolean(
     e.previewRef?.current && e.doc !== e.committed,
   );

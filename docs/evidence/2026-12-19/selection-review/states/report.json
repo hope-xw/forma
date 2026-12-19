@@ -1,0 +1,1007 @@
+{
+  "browser": "159.0.8154.110",
+  "report": [
+    {
+      "theme": "light",
+      "id": "home",
+      "control": "新建设计",
+      "result": {
+        "fg": "#ffffff",
+        "bg": "#2a3ffa",
+        "ratio": 6.58
+      }
+    },
+    {
+      "theme": "light",
+      "id": "frame",
+      "control": "裁剪内容勾选",
+      "result": {
+        "fg": "#ffffff",
+        "bg": "#2a3ffa",
+        "ratio": 6.58
+      }
+    },
+    {
+      "theme": "light",
+      "id": "frame",
+      "control": "自由定位",
+      "result": {
+        "fg": "#2a3ffa",
+        "bg": "#ffffff",
+        "ratio": 6.58
+      }
+    },
+    {
+      "theme": "light",
+      "id": "frame",
+      "control": "选区标题",
+      "result": {
+        "fg": "#20222c",
+        "bg": "#ffffff",
+        "ratio": 15.83
+      }
+    },
+    {
+      "theme": "light",
+      "id": "frame",
+      "control": "删除所选图层",
+      "result": {
+        "fg": "#b42332",
+        "bg": "#fbf1f2",
+        "ratio": 5.88
+      }
+    },
+    {
+      "theme": "light",
+      "id": "text",
+      "control": "字重输入",
+      "result": {
+        "fg": "#20222c",
+        "bg": "#f2f3f7",
+        "ratio": 14.28
+      }
+    },
+    {
+      "theme": "light",
+      "id": "text",
+      "control": "填入示例",
+      "result": {
+        "fg": "#2a3ffa",
+        "bg": "#f2f3f7",
+        "ratio": 5.94
+      }
+    },
+    {
+      "theme": "light",
+      "id": "vector",
+      "control": "编辑锚点时回车展开模糊，删除与移动快捷键未改变路径",
+      "result": {
+        "icon": "PenTool",
+        "pathEditing": true,
+        "initial": [
+          [
+            "0",
+            "0",
+            "true"
+          ],
+          [
+            "40",
+            "10",
+            null
+          ],
+          [
+            "80",
+            "50",
+            null
+          ]
+        ]
+      }
+    },
+    {
+      "theme": "light",
+      "id": "line",
+      "control": "编辑锚点时回车展开模糊，删除与移动快捷键未改变路径",
+      "result": {
+        "icon": "Slash",
+        "pathEditing": true,
+        "initial": [
+          [
+            "1",
+            "1",
+            "true"
+          ],
+          [
+            "121",
+            "36",
+            null
+          ]
+        ]
+      }
+    },
+    {
+      "theme": "light",
+      "id": "star",
+      "control": "编辑锚点时回车展开模糊，删除与移动快捷键未改变路径",
+      "result": {
+        "icon": "Star",
+        "pathEditing": true,
+        "initial": [
+          [
+            "60",
+            "0",
+            "true"
+          ],
+          [
+            "76.68692",
+            "33.39633",
+            null
+          ],
+          [
+            "120",
+            "36.28677",
+            null
+          ],
+          [
+            "87",
+            "59.81728",
+            null
+          ],
+          [
+            "97.08204",
+            "95",
+            null
+          ],
+          [
+            "60",
+            "76.14633",
+            null
+          ],
+          [
+            "22.91796",
+            "95",
+            null
+          ],
+          [
+            "33",
+            "59.81728",
+            null
+          ],
+          [
+            "0",
+            "36.28677",
+            null
+          ],
+          [
+            "43.31308",
+            "33.39633",
+            null
+          ]
+        ]
+      }
+    },
+    {
+      "theme": "light",
+      "id": "polygon",
+      "control": "编辑锚点时回车展开模糊，删除与移动快捷键未改变路径",
+      "result": {
+        "icon": "Pentagon",
+        "pathEditing": true,
+        "initial": [
+          [
+            "60",
+            "0",
+            "true"
+          ],
+          [
+            "120",
+            "95",
+            null
+          ],
+          [
+            "0",
+            "95",
+            null
+          ]
+        ]
+      }
+    },
+    {
+      "theme": "light",
+      "id": "locked",
+      "control": "禁用六个约束点及父容器",
+      "result": {
+        "active": false,
+        "parent": "iPhone 16"
+      }
+    },
+    {
+      "theme": "light",
+      "id": "nested-normal",
+      "control": "禁用六个约束点及父容器",
+      "result": {
+        "active": false,
+        "parent": "instance-normal"
+      }
+    },
+    {
+      "theme": "light",
+      "id": "nested-hover",
+      "control": "禁用六个约束点及父容器",
+      "result": {
+        "active": false,
+        "parent": "instance-hover"
+      }
+    },
+    {
+      "theme": "light",
+      "id": "guides",
+      "control": "参考网格 1 类型、对齐、尺寸、色值与焦点",
+      "result": [
+        {
+          "kind": "grid",
+          "alignment": "grid",
+          "edits": {
+            "网格大小": "9"
+          }
+        },
+        {
+          "kind": "rows",
+          "alignment": "stretch",
+          "edits": {
+            "行数": "9",
+            "网格边距": "9",
+            "槽宽": "9"
+          }
+        },
+        {
+          "kind": "rows",
+          "alignment": "min",
+          "edits": {
+            "行数": "10",
+            "行高": "10",
+            "网格偏移": "10",
+            "槽宽": "10"
+          }
+        },
+        {
+          "kind": "rows",
+          "alignment": "center",
+          "edits": {
+            "行数": "9",
+            "行高": "9",
+            "槽宽": "9"
+          }
+        },
+        {
+          "kind": "rows",
+          "alignment": "max",
+          "edits": {
+            "行数": "10",
+            "行高": "10",
+            "网格偏移": "9",
+            "槽宽": "10"
+          }
+        },
+        {
+          "kind": "columns",
+          "alignment": "stretch",
+          "edits": {
+            "列数": "9",
+            "网格边距": "10",
+            "槽宽": "9"
+          }
+        },
+        {
+          "kind": "columns",
+          "alignment": "min",
+          "edits": {
+            "列数": "10",
+            "列宽": "9",
+            "网格偏移": "9",
+            "槽宽": "10"
+          }
+        },
+        {
+          "kind": "columns",
+          "alignment": "center",
+          "edits": {
+            "列数": "9",
+            "列宽": "10",
+            "槽宽": "9"
+          }
+        },
+        {
+          "kind": "columns",
+          "alignment": "max",
+          "edits": {
+            "列数": "10",
+            "列宽": "9",
+            "网格偏移": "10",
+            "槽宽": "10"
+          }
+        }
+      ]
+    },
+    {
+      "theme": "light",
+      "id": "guides",
+      "control": "参考网格 2 类型、对齐、尺寸、色值与焦点",
+      "result": [
+        {
+          "kind": "grid",
+          "alignment": "grid",
+          "edits": {
+            "网格大小": "9"
+          }
+        },
+        {
+          "kind": "rows",
+          "alignment": "stretch",
+          "edits": {
+            "行数": "9",
+            "网格边距": "9",
+            "槽宽": "9"
+          }
+        },
+        {
+          "kind": "rows",
+          "alignment": "min",
+          "edits": {
+            "行数": "10",
+            "行高": "10",
+            "网格偏移": "10",
+            "槽宽": "10"
+          }
+        },
+        {
+          "kind": "rows",
+          "alignment": "center",
+          "edits": {
+            "行数": "9",
+            "行高": "9",
+            "槽宽": "9"
+          }
+        },
+        {
+          "kind": "rows",
+          "alignment": "max",
+          "edits": {
+            "行数": "10",
+            "行高": "10",
+            "网格偏移": "9",
+            "槽宽": "10"
+          }
+        },
+        {
+          "kind": "columns",
+          "alignment": "stretch",
+          "edits": {
+            "列数": "9",
+            "网格边距": "10",
+            "槽宽": "9"
+          }
+        },
+        {
+          "kind": "columns",
+          "alignment": "min",
+          "edits": {
+            "列数": "10",
+            "列宽": "9",
+            "网格偏移": "9",
+            "槽宽": "10"
+          }
+        },
+        {
+          "kind": "columns",
+          "alignment": "center",
+          "edits": {
+            "列数": "9",
+            "列宽": "10",
+            "槽宽": "9"
+          }
+        },
+        {
+          "kind": "columns",
+          "alignment": "max",
+          "edits": {
+            "列数": "10",
+            "列宽": "9",
+            "网格偏移": "10",
+            "槽宽": "10"
+          }
+        }
+      ]
+    },
+    {
+      "theme": "light",
+      "id": "guides",
+      "control": "参考网格 3 类型、对齐、尺寸、色值与焦点",
+      "result": [
+        {
+          "kind": "grid",
+          "alignment": "grid",
+          "edits": {
+            "网格大小": "9"
+          }
+        },
+        {
+          "kind": "rows",
+          "alignment": "stretch",
+          "edits": {
+            "行数": "9",
+            "网格边距": "9",
+            "槽宽": "9"
+          }
+        },
+        {
+          "kind": "rows",
+          "alignment": "min",
+          "edits": {
+            "行数": "10",
+            "行高": "10",
+            "网格偏移": "10",
+            "槽宽": "10"
+          }
+        },
+        {
+          "kind": "rows",
+          "alignment": "center",
+          "edits": {
+            "行数": "9",
+            "行高": "9",
+            "槽宽": "9"
+          }
+        },
+        {
+          "kind": "rows",
+          "alignment": "max",
+          "edits": {
+            "行数": "10",
+            "行高": "10",
+            "网格偏移": "9",
+            "槽宽": "10"
+          }
+        },
+        {
+          "kind": "columns",
+          "alignment": "stretch",
+          "edits": {
+            "列数": "9",
+            "网格边距": "10",
+            "槽宽": "9"
+          }
+        },
+        {
+          "kind": "columns",
+          "alignment": "min",
+          "edits": {
+            "列数": "10",
+            "列宽": "9",
+            "网格偏移": "9",
+            "槽宽": "10"
+          }
+        },
+        {
+          "kind": "columns",
+          "alignment": "center",
+          "edits": {
+            "列数": "9",
+            "列宽": "10",
+            "槽宽": "9"
+          }
+        },
+        {
+          "kind": "columns",
+          "alignment": "max",
+          "edits": {
+            "列数": "10",
+            "列宽": "9",
+            "网格偏移": "10",
+            "槽宽": "10"
+          }
+        }
+      ]
+    },
+    {
+      "theme": "dark",
+      "id": "home",
+      "control": "新建设计",
+      "result": {
+        "fg": "#ffffff",
+        "bg": "#4057db",
+        "ratio": 5.83
+      }
+    },
+    {
+      "theme": "dark",
+      "id": "frame",
+      "control": "裁剪内容勾选",
+      "result": {
+        "fg": "#ffffff",
+        "bg": "#4057db",
+        "ratio": 5.83
+      }
+    },
+    {
+      "theme": "dark",
+      "id": "frame",
+      "control": "自由定位",
+      "result": {
+        "fg": "#b8ceff",
+        "bg": "#292a30",
+        "ratio": 9.07
+      }
+    },
+    {
+      "theme": "dark",
+      "id": "frame",
+      "control": "选区标题",
+      "result": {
+        "fg": "#f4f5f9",
+        "bg": "#292a30",
+        "ratio": 13.13
+      }
+    },
+    {
+      "theme": "dark",
+      "id": "frame",
+      "control": "删除所选图层",
+      "result": {
+        "fg": "#ffa9a5",
+        "bg": "#3f3236",
+        "ratio": 6.67
+      }
+    },
+    {
+      "theme": "dark",
+      "id": "text",
+      "control": "字重输入",
+      "result": {
+        "fg": "#f4f5f9",
+        "bg": "#363840",
+        "ratio": 10.73
+      }
+    },
+    {
+      "theme": "dark",
+      "id": "text",
+      "control": "填入示例",
+      "result": {
+        "fg": "#b8ceff",
+        "bg": "#363840",
+        "ratio": 7.41
+      }
+    },
+    {
+      "theme": "dark",
+      "id": "vector",
+      "control": "编辑锚点时回车展开模糊，删除与移动快捷键未改变路径",
+      "result": {
+        "icon": "PenTool",
+        "pathEditing": true,
+        "initial": [
+          [
+            "0",
+            "0",
+            "true"
+          ],
+          [
+            "40",
+            "10",
+            null
+          ],
+          [
+            "80",
+            "50",
+            null
+          ]
+        ]
+      }
+    },
+    {
+      "theme": "dark",
+      "id": "line",
+      "control": "编辑锚点时回车展开模糊，删除与移动快捷键未改变路径",
+      "result": {
+        "icon": "Slash",
+        "pathEditing": true,
+        "initial": [
+          [
+            "1",
+            "1",
+            "true"
+          ],
+          [
+            "121",
+            "36",
+            null
+          ]
+        ]
+      }
+    },
+    {
+      "theme": "dark",
+      "id": "star",
+      "control": "编辑锚点时回车展开模糊，删除与移动快捷键未改变路径",
+      "result": {
+        "icon": "Star",
+        "pathEditing": true,
+        "initial": [
+          [
+            "60",
+            "0",
+            "true"
+          ],
+          [
+            "76.68692",
+            "33.39633",
+            null
+          ],
+          [
+            "120",
+            "36.28677",
+            null
+          ],
+          [
+            "87",
+            "59.81728",
+            null
+          ],
+          [
+            "97.08204",
+            "95",
+            null
+          ],
+          [
+            "60",
+            "76.14633",
+            null
+          ],
+          [
+            "22.91796",
+            "95",
+            null
+          ],
+          [
+            "33",
+            "59.81728",
+            null
+          ],
+          [
+            "0",
+            "36.28677",
+            null
+          ],
+          [
+            "43.31308",
+            "33.39633",
+            null
+          ]
+        ]
+      }
+    },
+    {
+      "theme": "dark",
+      "id": "polygon",
+      "control": "编辑锚点时回车展开模糊，删除与移动快捷键未改变路径",
+      "result": {
+        "icon": "Pentagon",
+        "pathEditing": true,
+        "initial": [
+          [
+            "60",
+            "0",
+            "true"
+          ],
+          [
+            "120",
+            "95",
+            null
+          ],
+          [
+            "0",
+            "95",
+            null
+          ]
+        ]
+      }
+    },
+    {
+      "theme": "dark",
+      "id": "locked",
+      "control": "禁用六个约束点及父容器",
+      "result": {
+        "active": false,
+        "parent": "iPhone 16"
+      }
+    },
+    {
+      "theme": "dark",
+      "id": "nested-normal",
+      "control": "禁用六个约束点及父容器",
+      "result": {
+        "active": false,
+        "parent": "instance-normal"
+      }
+    },
+    {
+      "theme": "dark",
+      "id": "nested-hover",
+      "control": "禁用六个约束点及父容器",
+      "result": {
+        "active": false,
+        "parent": "instance-hover"
+      }
+    },
+    {
+      "theme": "dark",
+      "id": "guides",
+      "control": "参考网格 1 类型、对齐、尺寸、色值与焦点",
+      "result": [
+        {
+          "kind": "grid",
+          "alignment": "grid",
+          "edits": {
+            "网格大小": "9"
+          }
+        },
+        {
+          "kind": "rows",
+          "alignment": "stretch",
+          "edits": {
+            "行数": "9",
+            "网格边距": "9",
+            "槽宽": "9"
+          }
+        },
+        {
+          "kind": "rows",
+          "alignment": "min",
+          "edits": {
+            "行数": "10",
+            "行高": "10",
+            "网格偏移": "10",
+            "槽宽": "10"
+          }
+        },
+        {
+          "kind": "rows",
+          "alignment": "center",
+          "edits": {
+            "行数": "9",
+            "行高": "9",
+            "槽宽": "9"
+          }
+        },
+        {
+          "kind": "rows",
+          "alignment": "max",
+          "edits": {
+            "行数": "10",
+            "行高": "10",
+            "网格偏移": "9",
+            "槽宽": "10"
+          }
+        },
+        {
+          "kind": "columns",
+          "alignment": "stretch",
+          "edits": {
+            "列数": "9",
+            "网格边距": "10",
+            "槽宽": "9"
+          }
+        },
+        {
+          "kind": "columns",
+          "alignment": "min",
+          "edits": {
+            "列数": "10",
+            "列宽": "9",
+            "网格偏移": "9",
+            "槽宽": "10"
+          }
+        },
+        {
+          "kind": "columns",
+          "alignment": "center",
+          "edits": {
+            "列数": "9",
+            "列宽": "10",
+            "槽宽": "9"
+          }
+        },
+        {
+          "kind": "columns",
+          "alignment": "max",
+          "edits": {
+            "列数": "10",
+            "列宽": "9",
+            "网格偏移": "10",
+            "槽宽": "10"
+          }
+        }
+      ]
+    },
+    {
+      "theme": "dark",
+      "id": "guides",
+      "control": "参考网格 2 类型、对齐、尺寸、色值与焦点",
+      "result": [
+        {
+          "kind": "grid",
+          "alignment": "grid",
+          "edits": {
+            "网格大小": "9"
+          }
+        },
+        {
+          "kind": "rows",
+          "alignment": "stretch",
+          "edits": {
+            "行数": "9",
+            "网格边距": "9",
+            "槽宽": "9"
+          }
+        },
+        {
+          "kind": "rows",
+          "alignment": "min",
+          "edits": {
+            "行数": "10",
+            "行高": "10",
+            "网格偏移": "10",
+            "槽宽": "10"
+          }
+        },
+        {
+          "kind": "rows",
+          "alignment": "center",
+          "edits": {
+            "行数": "9",
+            "行高": "9",
+            "槽宽": "9"
+          }
+        },
+        {
+          "kind": "rows",
+          "alignment": "max",
+          "edits": {
+            "行数": "10",
+            "行高": "10",
+            "网格偏移": "9",
+            "槽宽": "10"
+          }
+        },
+        {
+          "kind": "columns",
+          "alignment": "stretch",
+          "edits": {
+            "列数": "9",
+            "网格边距": "10",
+            "槽宽": "9"
+          }
+        },
+        {
+          "kind": "columns",
+          "alignment": "min",
+          "edits": {
+            "列数": "10",
+            "列宽": "9",
+            "网格偏移": "9",
+            "槽宽": "10"
+          }
+        },
+        {
+          "kind": "columns",
+          "alignment": "center",
+          "edits": {
+            "列数": "9",
+            "列宽": "10",
+            "槽宽": "9"
+          }
+        },
+        {
+          "kind": "columns",
+          "alignment": "max",
+          "edits": {
+            "列数": "10",
+            "列宽": "9",
+            "网格偏移": "10",
+            "槽宽": "10"
+          }
+        }
+      ]
+    },
+    {
+      "theme": "dark",
+      "id": "guides",
+      "control": "参考网格 3 类型、对齐、尺寸、色值与焦点",
+      "result": [
+        {
+          "kind": "grid",
+          "alignment": "grid",
+          "edits": {
+            "网格大小": "9"
+          }
+        },
+        {
+          "kind": "rows",
+          "alignment": "stretch",
+          "edits": {
+            "行数": "9",
+            "网格边距": "9",
+            "槽宽": "9"
+          }
+        },
+        {
+          "kind": "rows",
+          "alignment": "min",
+          "edits": {
+            "行数": "10",
+            "行高": "10",
+            "网格偏移": "10",
+            "槽宽": "10"
+          }
+        },
+        {
+          "kind": "rows",
+          "alignment": "center",
+          "edits": {
+            "行数": "9",
+            "行高": "9",
+            "槽宽": "9"
+          }
+        },
+        {
+          "kind": "rows",
+          "alignment": "max",
+          "edits": {
+            "行数": "10",
+            "行高": "10",
+            "网格偏移": "9",
+            "槽宽": "10"
+          }
+        },
+        {
+          "kind": "columns",
+          "alignment": "stretch",
+          "edits": {
+            "列数": "9",
+            "网格边距": "10",
+            "槽宽": "9"
+          }
+        },
+        {
+          "kind": "columns",
+          "alignment": "min",
+          "edits": {
+            "列数": "10",
+            "列宽": "9",
+            "网格偏移": "9",
+            "槽宽": "10"
+          }
+        },
+        {
+          "kind": "columns",
+          "alignment": "center",
+          "edits": {
+            "列数": "9",
+            "列宽": "10",
+            "槽宽": "9"
+          }
+        },
+        {
+          "kind": "columns",
+          "alignment": "max",
+          "edits": {
+            "列数": "10",
+            "列宽": "9",
+            "网格偏移": "10",
+            "槽宽": "10"
+          }
+        }
+      ]
+    }
+  ]
+}

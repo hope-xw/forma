@@ -1,0 +1,156 @@
+[
+  {
+    "selection": "group",
+    "targets": [
+      "group"
+    ],
+    "group": "geometry",
+    "control": "宽度",
+    "action": "输入 177 后直接切至 rectangle，保存并解析设计文件",
+    "observed": "{\"before\":\"160\",\"layers\":[160],\"next\":\"160\",\"writtenOther\":160,\"expectedOther\":160}",
+    "status": "问题"
+  },
+  {
+    "selection": "mask",
+    "targets": [
+      "mask"
+    ],
+    "group": "geometry",
+    "control": "宽度",
+    "action": "输入 177 后直接切至 rectangle，保存并解析设计文件",
+    "observed": "{\"before\":\"160\",\"layers\":[160],\"next\":\"160\",\"writtenOther\":160,\"expectedOther\":160}",
+    "status": "问题"
+  },
+  {
+    "selection": "boolean",
+    "targets": [
+      "boolean"
+    ],
+    "group": "geometry",
+    "control": "宽度",
+    "action": "输入 177 后直接切至 rectangle，保存并解析设计文件",
+    "observed": "{\"before\":\"160\",\"layers\":[228],\"next\":\"160\",\"writtenOther\":160,\"expectedOther\":160}",
+    "status": "问题"
+  },
+  {
+    "selection": "component-set",
+    "targets": [
+      "component-set"
+    ],
+    "group": "geometry",
+    "control": "宽度",
+    "action": "输入 177 后直接切至 rectangle，保存并解析设计文件",
+    "observed": "{\"before\":\"680\",\"layers\":[620],\"next\":\"160\",\"writtenOther\":160,\"expectedOther\":160}",
+    "status": "问题"
+  },
+  {
+    "selection": "frame",
+    "targets": [
+      "frame"
+    ],
+    "group": "layout",
+    "control": "断点草稿",
+    "action": "首个断点输入超限圆角后直接移除，检查原第二项",
+    "observed": "{\"bad\":\"true\",\"next\":\"1001\",\"nextMax\":\"480\",\"reason\":\"请输入 0–1000 的数字\"}",
+    "status": "问题"
+  },
+  {
+    "selection": "grid",
+    "targets": [
+      "grid"
+    ],
+    "group": "layout",
+    "control": "断点草稿",
+    "action": "首个断点输入超限圆角后直接移除，检查原第二项",
+    "observed": "{\"bad\":\"true\",\"next\":\"1001\",\"nextMax\":\"480\",\"reason\":\"请输入 0–1000 的数字\"}",
+    "status": "问题"
+  },
+  {
+    "selection": "text",
+    "targets": [
+      "text"
+    ],
+    "group": "typography",
+    "control": "字重轴",
+    "action": "拖动中按 Esc，松手保存",
+    "observed": "{\"original\":\"400\",\"draft\":\"843.282860824742\",\"result\":\"843.282860824742\",\"stored\":[\"\\\"wght\\\" 843.282860824742\"]}",
+    "status": "问题"
+  },
+  {
+    "selection": "nested-normal",
+    "targets": [
+      "nested-normal"
+    ],
+    "group": "typography",
+    "control": "字重轴",
+    "action": "拖动中按 Esc，松手保存",
+    "observed": "{\"original\":\"400\",\"draft\":\"843.282860824742\",\"result\":\"843.282860824742\",\"stored\":[\"\\\"wght\\\" 843.282860824742\"]}",
+    "status": "问题"
+  },
+  {
+    "selection": "control-slider",
+    "targets": [
+      "control-slider"
+    ],
+    "group": "controls",
+    "control": "初始值",
+    "action": "按方向上键，Enter 后保存，回读数值与步长",
+    "observed": "{\"draft\":\"6\",\"actual\":{\"kind\":\"slider\",\"label\":\"检查 slider\",\"value\":5,\"step\":5}}",
+    "status": "问题"
+  },
+  {
+    "selection": "control-stepper",
+    "targets": [
+      "control-stepper"
+    ],
+    "group": "controls",
+    "control": "初始值",
+    "action": "按方向上键，Enter 后保存，回读数值与步长",
+    "observed": "{\"draft\":\"6\",\"actual\":{\"kind\":\"stepper\",\"label\":\"检查 stepper\",\"value\":6,\"step\":5}}",
+    "status": "问题"
+  },
+  {
+    "selection": "effects",
+    "targets": [
+      "effects"
+    ],
+    "group": "exports",
+    "control": "导出尺寸",
+    "action": "实际文件像素与预览尺寸逐行比较",
+    "observed": "[{\"meta\":[\"effects.png\",\"PNG @1x · 160×80\"],\"asset\":{\"filename\":\"effects.png\",\"type\":\"png\",\"width\":172,\"height\":92,\"bytes\":22766}},{\"meta\":[\"effects-移动端.svg\",\"SVG @1.5x · 240×120\"],\"asset\":{\"filename\":\"effects-移动端.svg\",\"type\":\"svg\",\"width\":258,\"height\":138,\"bytes\":2458}}]",
+    "status": "问题"
+  },
+  {
+    "selection": "slice",
+    "targets": [
+      "slice"
+    ],
+    "group": "exports",
+    "control": "批量取消",
+    "action": "取消关闭，重开检查全选，再从半选切回全选",
+    "observed": "{\"reset\":false,\"restored\":true}",
+    "status": "问题"
+  },
+  {
+    "selection": "nested-normal",
+    "targets": [
+      "nested-normal"
+    ],
+    "group": "exports",
+    "control": "批量取消",
+    "action": "取消关闭，重开检查全选，再从半选切回全选",
+    "observed": "{\"reset\":false,\"restored\":true}",
+    "status": "问题"
+  },
+  {
+    "selection": "hidden",
+    "targets": [
+      "hidden"
+    ],
+    "group": "exports",
+    "control": "批量取消",
+    "action": "取消关闭，重开检查全选，再从半选切回全选",
+    "observed": "{\"reset\":false,\"restored\":true}",
+    "status": "问题"
+  }
+]

@@ -1,8 +1,8 @@
 # 编辑器功能入口、图标按钮与悬停提示规格
 
-- **最近更新**：2026-12-19
+- **最近更新日期**：2026-12-19
 - **状态**：已实施并验收
-- **核心实现**：[TooltipHost.tsx](../../src/editor/TooltipHost.tsx)、[ui3-theme.css](../../src/editor/ui3-theme.css)、[canvas-feel.css](../../src/editor/canvas-feel.css)、[agent-wave-a.css](../../src/editor/agent-wave-a.css)、[agent-wave-b.css](../../src/editor/agent-wave-b.css)、[Inspector.tsx](../../src/editor/Inspector.tsx)、[Canvas.tsx](../../src/editor/Canvas.tsx)及各编辑器区域组件
+- **关联源码**：[TooltipHost.tsx](../../src/editor/TooltipHost.tsx)、[ui3-theme.css](../../src/editor/ui3-theme.css)、[canvas-feel.css](../../src/editor/canvas-feel.css)、[agent-wave-a.css](../../src/editor/agent-wave-a.css)、[agent-wave-b.css](../../src/editor/agent-wave-b.css)、[Inspector.tsx](../../src/editor/Inspector.tsx)、[Canvas.tsx](../../src/editor/Canvas.tsx)及各编辑器区域组件
 - **图标源码** [icons.tsx](../../src/editor/icons.tsx) · [layer-icon.ts](../../src/editor/layer-icon.ts) · [图标用例](../../tests/ui-icons.test.ts)
 - **关联验收**：[编辑器验收记录](../EDITOR-ACCEPTANCE.md)
 
@@ -15,6 +15,24 @@
 **0.25.0 生效的多页行为**见[多页设计任务的执行与交付](AGENT-DESIGN-DELIVERY.md)。下文早期版本中的步数终止与连接描述仅用于历史对照。
 
 ---
+
+## Forma 标识与主题色
+
+[标识原件](../../brand/forma/mark.svg)用 #2A3FFA 和 #7E90F8。[暗色原件](../../brand/forma/mark-dark.svg)使用亮色前景。标识不随交互状态变色。[主题变量](../../src/editor/ui3-theme.css)供工作台、编辑器、面板、弹层和画布辅助图形共用。
+
+| 用途 | 变量 | 浅色 | 深色 |
+| --- | --- | --- | --- |
+| 当前操作、文字链接和图标 | `--forma-action` | #2A3FFA | #B8CEFF |
+| 实心主按钮和已勾选控件配白字 | `--forma-primary` | #2A3FFA | #4057DB |
+| 主按钮悬停 | `--forma-primary-hover` | #2134D5 | #344BC6 |
+| 选区边线、锚点、控制线 | `--forma-selection` | #2A3FFA | #798BF5 |
+| 选中底色 | `--forma-tint` | #2A3FFA 9% | #7E90F8 17% |
+| 成功文字 | `--forma-success` | #08693E | #77DDA9 |
+| 错误与危险文字 | `--figma-danger` | #B42332 | #FFA9A5 |
+
+常态工具优先用中性文字和图标。主色用于当前状态与可执行的重点操作，组件关系沿用紫色。深色预览舞台在两种主题下均采用亮色页码与步骤。隐藏层通过文字颜色与眼睛状态表达，避免整行降透明度。选中或悬停的变量行只在单元格叠加一层背景。标识、用户颜色、第三方内容、导出和原型内部画面不做全局替换。
+
+在明暗两种主题测量叠加后的前景和背景，正文目标至少 4.5∶1，关键图标、手柄与相邻底色至少 3∶1。记录覆盖[常用界面](../evidence/2026-12-19/selection-review/states/report.json)和[具体状态](../evidence/2026-12-19/selection-review/paints/theme.json)。不同画布内容下辅助线的实际对比度随底图变化。
 
 ## 产品图标的线面规则
 

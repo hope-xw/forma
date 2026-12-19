@@ -1,0 +1,152 @@
+{
+  "engine": "159.0.8154.110",
+  "records": [
+    {
+      "id": "控制目标/slider",
+      "action": "越界后按 Enter",
+      "observed": {
+        "value": "101",
+        "issue": "请输入 0 到 100 之间的值",
+        "disabled": true
+      },
+      "shot": "out-of-range.png"
+    },
+    {
+      "id": "控制目标/stepper",
+      "action": "越界后按 Enter",
+      "observed": {
+        "value": "-1",
+        "issue": "请输入 0 到 100 之间的值",
+        "disabled": true
+      }
+    },
+    {
+      "id": "控制目标/progress",
+      "action": "越界后按 Enter",
+      "observed": {
+        "value": "101",
+        "issue": "请输入 0 到 100 之间的值",
+        "disabled": true
+      }
+    },
+    {
+      "id": "控制目标/switch",
+      "action": "更换目标，改布尔选项",
+      "observed": "false"
+    },
+    {
+      "id": "控制目标/checkbox",
+      "action": "更换目标，改布尔选项",
+      "observed": "false"
+    },
+    {
+      "id": "控制目标/textfield",
+      "action": "改字符串",
+      "observed": "临时文字"
+    },
+    {
+      "id": "控制目标/segmented",
+      "action": "选择下午，下载副本读回",
+      "observed": {
+        "kind": "control",
+        "target": "control-segmented",
+        "value": "下午"
+      },
+      "shot": "segmented.png"
+    },
+    {
+      "id": "rectangle",
+      "action": "同初值控件间切目标后错误消失，12 → 撤销 → 重做",
+      "observed": "12"
+    },
+    {
+      "id": "rectangle",
+      "action": "切换赋值类型 number",
+      "observed": {
+        "dest": "qty",
+        "value": "23"
+      }
+    },
+    {
+      "id": "rectangle",
+      "action": "切换赋值类型 string",
+      "observed": {
+        "dest": "note",
+        "value": "确认文本"
+      }
+    },
+    {
+      "id": "rectangle",
+      "action": "切换赋值类型 boolean",
+      "observed": {
+        "dest": "ready",
+        "value": "false"
+      }
+    },
+    {
+      "id": "rectangle",
+      "action": "切换赋值类型 color",
+      "observed": {
+        "dest": "accent",
+        "value": "EEBB44"
+      }
+    },
+    {
+      "id": "rectangle",
+      "action": "草稿色板切换 HSL、Esc、取消",
+      "observed": "仅退色板，取消后仍仅一条原动作"
+    },
+    {
+      "id": "rectangle",
+      "action": "切换条件 accent",
+      "observed": [
+        "different",
+        "equals"
+      ]
+    },
+    {
+      "id": "rectangle",
+      "action": "切换条件 note",
+      "observed": [
+        "different",
+        "equals"
+      ]
+    },
+    {
+      "id": "rectangle",
+      "action": "切换条件 stock",
+      "observed": [
+        "different",
+        "equals"
+      ]
+    },
+    {
+      "id": "rectangle",
+      "action": "切换条件 qty",
+      "observed": [
+        "different",
+        "greater",
+        "less",
+        "equals"
+      ]
+    },
+    {
+      "id": "rectangle",
+      "action": "移除变量条件，移除联网，Esc，确认，撤销",
+      "observed": "离线分支恢复",
+      "shot": "offline.png"
+    },
+    {
+      "id": "button",
+      "action": "六种转场往返、跳转与浮层互换",
+      "observed": "column / 480 ms / bottom / linear，滚动重置与浮层位置分别保留",
+      "shot": "motion.png"
+    },
+    {
+      "id": "frame",
+      "action": "新建延迟交互，错误延迟、无效 URL、取消编辑",
+      "observed": "拦截空值、小数、负数、超限值与文件链接，回退到已保存 HTTPS 地址"
+    }
+  ],
+  "errors": []
+}

@@ -222,8 +222,9 @@ export const CanvasNode = memo(
       ...layout.apply(style),
       ...(isSlice
         ? {
-            background: "rgba(13, 153, 255, 0.04)",
-            border: "1.5px dashed #0d99ff",
+            background:
+              "color-mix(in srgb, var(--forma-selection) 4%, transparent)",
+            border: "1.5px dashed var(--forma-selection)",
             boxSizing: "border-box",
           }
         : {}),
@@ -238,7 +239,8 @@ export const CanvasNode = memo(
             background: "transparent",
             backgroundImage: "none",
             boxShadow: "none",
-            outline: "1px solid rgba(13, 153, 255, 0.6)",
+            outline:
+              "1px solid color-mix(in srgb, var(--forma-selection) 60%, transparent)",
             outlineOffset: -1,
           }
         : {}),
@@ -282,7 +284,7 @@ export const CanvasNode = memo(
               gap: 4,
               padding: "2px 6px",
               borderRadius: 4,
-              background: "#0d99ff",
+              background: "var(--forma-selection)",
               color: "#ffffff",
               fontSize: 10,
               fontWeight: 600,
@@ -335,7 +337,7 @@ export const CanvasNode = memo(
                 {...(outlineMode
                   ? {
                       fill: "none",
-                      stroke: "#0d99ff",
+                      stroke: "var(--forma-selection)",
                       strokeWidth: Math.max(1, path.strokeWidth || 1),
                     }
                   : {})}

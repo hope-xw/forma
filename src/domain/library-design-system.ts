@@ -2,7 +2,7 @@ import { paintVariables } from "./paint-bindings";
 import type { ComponentLibrary } from "./library-schema";
 import type { DesignNode, DesignDocument } from "./document";
 import { emptyDesignSystem, type DesignSystem } from "./design-system-schema";
-import { remapInteraction } from "./prototype";
+import { nodeInteractions, remapInteraction } from "./prototype";
 import { mergeDesignSystem, remapDesignBindings } from "./design-system";
 
 /** Collect only values and styles used by the published variants, including each mode's alias chain. */
@@ -32,10 +32,11 @@ export function libraryDesignSystem(
     paintVariables(node.style).forEach(({ id }) => variable(id));
     Object.values(node.variableBindings ?? {}).forEach(variable);
     Object.keys(node.variableModes ?? {}).forEach(collection);
-    const rule = node.interaction;
-    if (rule?.condition) variable(rule.condition.variable);
-    for (const action of [...(rule?.actions ?? []), ...(rule?.otherwise ?? [])])
-      if ("variable" in action) variable(action.variable);
+    for (const rule of nodeInteractions(node)) {
+      if (rule.condition) variable(rule.condition.variable);
+      for (const action of [...(rule.actions ?? []), ...(rule.otherwise ?? [])])
+        if ("variable" in action) variable(action.variable);
+    }
     for (const id of Object.values(node.styleBindings ?? {})) {
       if (!id || subset.styles[id]) continue;
       const style = system.styles[id];

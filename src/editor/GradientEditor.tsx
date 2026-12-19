@@ -105,6 +105,7 @@ type Edit = (value: Gradient, color: string) => Gradient;
 export function GradientControls({
   gradient,
   system,
+  property = "fill",
   disabled = false,
   placement = "inline",
   update,
@@ -115,6 +116,7 @@ export function GradientControls({
 }: {
   gradient: NodeStyle["gradient"];
   system?: DesignSystem;
+  property?: "fill" | "stroke";
   disabled?: boolean;
   placement?: "inline" | "header" | "body";
   update?(value: Gradient, preview?: boolean): void;
@@ -144,11 +146,12 @@ export function GradientControls({
         },
       preview,
     );
+  const typeLabel = property === "stroke" ? "描边类型" : "填充类型";
   const typeSelect = (
     <select
       className={placement === "header" ? "header-ghost-select" : undefined}
-      aria-label="填充类型"
-      title="填充类型"
+      aria-label={typeLabel}
+      title={typeLabel}
       disabled={disabled}
       value={kind ?? ""}
       onChange={(ev) =>
@@ -286,7 +289,7 @@ export function GradientControls({
                     .filter(
                       (v) =>
                         v.type === "color" &&
-                        (!v.scopes.length || v.scopes.includes("fill")),
+                        (!v.scopes.length || v.scopes.includes(property)),
                     )
                     .map((v) => (
                       <option key={v.id} value={v.id}>

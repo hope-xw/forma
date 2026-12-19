@@ -864,12 +864,6 @@
     padding: 4px;
     font-size: 11px;
   }
-  .variable-table tr.selected {
-    background: #f7f4ff;
-  }
-  .variable-table tr:hover {
-    background: #faf9fd;
-  }
   .variable-type {
     font-size: 13px;
     color: var(--ui-muted);
@@ -973,7 +967,7 @@
     height: 14px;
     padding: 0 3px;
     border-radius: 99px;
-    background: #0d99ff;
+    background: var(--forma-primary);
     color: #fff;
     font-size: 9px;
     line-height: 14px;

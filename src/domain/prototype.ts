@@ -188,6 +188,13 @@ export function linkedPrototypeScene(doc: DesignDocument): DesignDocument {
   return { ...page, nodes };
 }
 
+// Button activation emits true, irrespective of an imported control's stored value.
+export function prototypeInputType(node: DesignNode) {
+  return node.control && node.control.kind !== "button"
+    ? typeof node.control.value
+    : "boolean";
+}
+
 /** Keep incomplete links editable and surface them before preview or handoff. */
 export function prototypeIssues(
   doc: DesignDocument,
@@ -243,8 +250,10 @@ export function prototypeIssues(
           if (a.kind === "toggle" && token?.type !== "boolean")
             issue("切换需要布尔变量");
           if (a.kind === "input") {
-            const inputType = n.control ? typeof n.control.value : "boolean";
-            if (token && token.type !== inputType)
+            const legacyButton =
+              n.control?.kind === "button" &&
+              token?.type === typeof n.control.value;
+            if (token && token.type !== prototypeInputType(n) && !legacyButton)
               issue("控件与变量类型不匹配");
           }
         }
@@ -276,7 +285,7 @@ export function prototypeIssues(
   return issues;
 }
 
-function hiddenSceneFrame(
+export function hiddenSceneFrame(
   frame: DesignNode,
   byId: ReadonlyMap<string, DesignNode>,
 ) {
