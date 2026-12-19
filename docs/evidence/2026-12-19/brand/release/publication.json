@@ -1,0 +1,79 @@
+{
+  "verifiedAt": "2026-12-19T08:13:27.377418+00:00",
+  "publishedAt": "2026-12-19T05:07:04Z",
+  "release": "https://github.com/hope-xw/forma/releases/tag/v0.31.1",
+  "tag": "v0.31.1",
+  "tagCommit": "39cfd3813588ef4db67c8d02c4d3dee84c20bb4f",
+  "rangeCount": 122,
+  "files": [
+    {
+      "name": "Forma-0.31.1-arm64.dmg",
+      "bytes": 126298552,
+      "sha256": "c51e8d0b864be4ad8811406327585e14293015dca798ef1e7103a6a0dc398c79"
+    },
+    {
+      "name": "Forma-0.31.1-arm64.zip",
+      "bytes": 122016838,
+      "sha256": "3ace27d42a4b348a0221f7af10933e0b9c5ec3cca326fbe8a51356ce776444b1"
+    },
+    {
+      "name": "Forma-0.31.1-arm64.dmg.blockmap",
+      "bytes": 133360,
+      "sha256": "200ed4053fee3a074b7538c300dae7da6830304dd24d3a3a5a943b6980d2f7eb"
+    },
+    {
+      "name": "Forma-0.31.1-arm64.zip.blockmap",
+      "bytes": 129040,
+      "sha256": "904d825f3dfd5f02cdf96473f9a5b70eddb7868a41f61fcb93ab4b296be7a1e6"
+    }
+  ],
+  "publicDownload": "All bytes were read from public HTTPS URLs without credentials and verified against the local release receipt and GitHub SHA-256 digests.",
+  "localRetention": {
+    "latest": "v0.31.1",
+    "versions": [
+      "0.31.0",
+      "0.31.1"
+    ],
+    "verifiedAssets": 8,
+    "removed": [
+      "Forma-0.31.0-arm64.dmg",
+      "Forma-0.31.0-arm64.dmg.blockmap",
+      "Forma-0.31.0-arm64.zip",
+      "Forma-0.31.0-arm64.zip.blockmap"
+    ],
+    "removedBytes": 249161813,
+    "retained": [
+      "Forma-0.31.1-arm64.dmg",
+      "Forma-0.31.1-arm64.dmg.blockmap",
+      "Forma-0.31.1-arm64.zip",
+      "Forma-0.31.1-arm64.zip.blockmap"
+    ]
+  },
+  "independentSourceBuild": {
+    "source": "git archive v0.31.1",
+    "install": "npm ci --offline --ignore-scripts --no-audit --no-fund",
+    "verified": {
+      "dist": 63,
+      "electron": 4,
+      "out-electron": 2,
+      "package.json": 1
+    },
+    "iconSources": [
+      "build/icon.svg",
+      "build/icon.icns",
+      "build/icon.png",
+      "public/favicon.svg"
+    ]
+  },
+  "transfer": {
+    "run": "https://github.com/hope-xw/forma/actions/runs/50442546958",
+    "partsVerified": 62,
+    "temporaryDraftAndBranchRemoved": true
+  },
+  "sourceTransfer": {
+    "run": "https://github.com/hope-xw/forma/actions/runs/50441161313",
+    "bundleSha256": "da25f47290ae0fe318d46f3053b5eecadb20db98c91a61d474c0d0564aa12157",
+    "partsVerified": 35,
+    "temporaryDraftAndBranchRemoved": true
+  }
+}

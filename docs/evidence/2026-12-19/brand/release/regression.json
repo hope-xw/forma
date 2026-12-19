@@ -1,0 +1,274 @@
+{
+  "platform": "macOS 27.3 arm64",
+  "version": "0.31.1",
+  "releaseTests": {
+    "total": 1964,
+    "passed": 1962,
+    "skipped": 2,
+    "skippedCases": [
+      "installed Codex streaming",
+      "IndexedDB independent connections"
+    ],
+    "failed": 0,
+    "cancelled": 0
+  },
+  "arcColdScanMs": [
+    6.600875,
+    2.895209
+  ],
+  "webLogoCases": 240,
+  "desktopLogoCases": 8,
+  "scaledWidths": 5,
+  "workflowEngine": "Chrome 159.0.8154.110",
+  "workflowsPassed": [
+    "workspace-home",
+    "multi-tab",
+    "canvas-pro-feel",
+    "canvas-phase2",
+    "mcp-agent-runtime",
+    "local-codex",
+    "color-profile",
+    "professional-editor",
+    "container-rules",
+    "mixed-materials",
+    "mixed-instances",
+    "keyboard-authoring",
+    "designer-delivery",
+    "aura",
+    "editing-workflow",
+    "atlas",
+    "cross-page",
+    "responsive-player",
+    "shapes",
+    "smart-selection",
+    "wires",
+    "optional-gateway",
+    "library-tokens",
+    "token-apply",
+    "assets-libraries",
+    "library-subscription",
+    "library-publish",
+    "component-properties",
+    "variant-authoring",
+    "canvas-component-set",
+    "nested-instances",
+    "size-limits",
+    "strokes",
+    "stroke-paints",
+    "figma-capsule",
+    "files",
+    "storage",
+    "studio",
+    "editor-panels",
+    "inspector-controls",
+    "inspector-layout",
+    "inspector-ux",
+    "panel-dialogs",
+    "release-notes",
+    "panel-parity",
+    "panel-gestures",
+    "panel-data-safety",
+    "sizing",
+    "wrap",
+    "responsive",
+    "prototype",
+    "prototype-input",
+    "images",
+    "image-paint",
+    "group-tint",
+    "source-layout",
+    "vector",
+    "vector-network",
+    "booleans",
+    "rich-text",
+    "text-position",
+    "mask",
+    "guides",
+    "asset-import",
+    "figma-new-panels",
+    "agent-canvas-chat",
+    "dev-readonly",
+    "agent-scope",
+    "agent-wave-ab",
+    "agent-harness",
+    "agent-live-stream",
+    "agent-pair",
+    "agent-delivery",
+    "agent-reload"
+  ],
+  "exports": "Three offline npm run test:exports batches. Reconciled all 42 fresh ZIPs with the default set.",
+  "workflowRuns": [
+    67,
+    7
+  ],
+  "exportsPassed": [
+    {
+      "fixture": "agent-canvas-chat",
+      "archiveSHA256": "f8d556f6d971cd530f6ccf46a0bd3fe25a93ea58671abbe96a798c666bfb6ed7"
+    },
+    {
+      "fixture": "agent-delivery",
+      "archiveSHA256": "5a816e5e31a0f0a5ded571c7bac3e725a310224c2d3e1095ada327cde43522ff"
+    },
+    {
+      "fixture": "agent-harness",
+      "archiveSHA256": "f720c1c3f63d6ff02628d6aed3d51c199f6326f96cba1ee22c0458a7a5c6343b"
+    },
+    {
+      "fixture": "agent-wave-ab",
+      "archiveSHA256": "9428bc7df29e5a36f7c5b0bdfdc4085b3c686cac3755d19e3bd63f57d6840e40"
+    },
+    {
+      "fixture": "assets-libraries",
+      "archiveSHA256": "2e5b23ccbc45376ab2cb1a41cb849e99951df329c0a170673dc29f07002e5eff"
+    },
+    {
+      "fixture": "atlas",
+      "archiveSHA256": "0f742f5b809ec1558ae2de079f6f66dc6bc445d354edcac45fdead72d6780871"
+    },
+    {
+      "fixture": "aura",
+      "archiveSHA256": "62b7e7bf5886c741323e36971a98703f84793f62ff2d70767871af0e38ad4d15"
+    },
+    {
+      "fixture": "boolean",
+      "archiveSHA256": "4bbac7b219306971693e6f05b5db05ee02113d40b87f4edd84206ef761405636"
+    },
+    {
+      "fixture": "canvas-phase2",
+      "archiveSHA256": "262ed0003dce1453e6e22451d720ef8648e21f30bcd32cea52a1f46852e355be"
+    },
+    {
+      "fixture": "canvas-pro-feel",
+      "archiveSHA256": "811943af812523f80a6507e443bcff353ce89b9c92bab0802d8b4f79e57ecaf7"
+    },
+    {
+      "fixture": "color-profile",
+      "archiveSHA256": "cde3376b6fe41b1beaecb14087d7fd8937ea426d89f8565b4c3c69752b83ca15"
+    },
+    {
+      "fixture": "color-profile-srgb",
+      "archiveSHA256": "5766c619d9f86fa569e6bab5cd88328ef09e5c977c31302b1a5ff8edd0eee0fa"
+    },
+    {
+      "fixture": "component-properties",
+      "archiveSHA256": "4652050877853e318af33c5fc41503076bbd0167d14d8b6d93bafc80dc979c5d"
+    },
+    {
+      "fixture": "container-rules",
+      "archiveSHA256": "a57da286002e17d2eb017465931bd5d75ac114715f10ce5200792acaa1651f5d"
+    },
+    {
+      "fixture": "cross",
+      "archiveSHA256": "65479ec572f02b09a2ae7ccb4f3279da7c0505638c83e001cc707ead831ea378"
+    },
+    {
+      "fixture": "designer-delivery",
+      "archiveSHA256": "198091850aebcb8e8cb1b31457f7e1f472e73b2fc148f79826166d92090851fa"
+    },
+    {
+      "fixture": "file",
+      "archiveSHA256": "ce5f27e7b43ea00acfeef1a58c8765e5d2320a913b36d3a7e8d9ab36567682ef"
+    },
+    {
+      "fixture": "forwarded-instances",
+      "archiveSHA256": "14ed6b548ae34bdca39e6455a6d9488ff2973538d94a2bd60aa98a4e8e0e5397"
+    },
+    {
+      "fixture": "image",
+      "archiveSHA256": "fec93c9c4af00d3e9f168a4c9580d799c22084eebfc44dc2ee6faa37ac2bacb6"
+    },
+    {
+      "fixture": "image-paint",
+      "archiveSHA256": "07a1b137f9319efdcc9a3e9c2276e2d83885f8525922a94f8805b89549d6f49b"
+    },
+    {
+      "fixture": "limits",
+      "archiveSHA256": "598ccd37424f1e701b40c0cd5b64e201ccf86d61899382e5593b9b299eff5efa"
+    },
+    {
+      "fixture": "mask",
+      "archiveSHA256": "c40fe010fb7ebc1eb36ac823d2a8a543af624ec83a6e1c288b68d1b869715082"
+    },
+    {
+      "fixture": "nested-instances",
+      "archiveSHA256": "df822208840e82cd0505367956a8407df9ad6be89f8885cb8ffc4ded6b62645f"
+    },
+    {
+      "fixture": "professional-editor",
+      "archiveSHA256": "7de6d2868096bb0b74cdc3e4a57ab08dafa8f2b3cdb6286abe92b55cb823255b"
+    },
+    {
+      "fixture": "prototype",
+      "archiveSHA256": "d8a3bfbe2712a150e6a11fbe7a5693b956d15fa95b1de61dacf8022feb7610c8"
+    },
+    {
+      "fixture": "prototype-input",
+      "archiveSHA256": "6cb84f4f570750008fd88dd4505a750957a92a6d0d56ea2dbd13721917b7ec5c"
+    },
+    {
+      "fixture": "renamed-library",
+      "archiveSHA256": "bff147a978310238666ab0bd9ce67de1294d8e2873214868f6cc90c5488d76ea"
+    },
+    {
+      "fixture": "responsive",
+      "archiveSHA256": "4e95e21805c4dcd78f14984de3711b97a0d4495096654176d0c4556592b6c372"
+    },
+    {
+      "fixture": "responsive-player",
+      "archiveSHA256": "49f74a3b54b1aba6594af4e234c679f35ea208a0ab071b4c1f8f53a2ec158d37"
+    },
+    {
+      "fixture": "rich",
+      "archiveSHA256": "0162333c16082872191f68ae4742d401aeff6089a00f2dc7dfb13335aecfd714"
+    },
+    {
+      "fixture": "route-upgrade",
+      "archiveSHA256": "80ea03fed761478ca7325a468e8feae76c480a75ca874247f7c1c1db46532a7d"
+    },
+    {
+      "fixture": "shapes",
+      "archiveSHA256": "e43ff5b34dab3dd0be6d3864a5b87c552291045d057fc38b05b9cdce5ca6c43e"
+    },
+    {
+      "fixture": "sizing",
+      "archiveSHA256": "dd039a86241b663487b642378f977ed4498b59a9c1c006b075ee51372638451d"
+    },
+    {
+      "fixture": "span",
+      "archiveSHA256": "2d673a2c0ad89a59e40abaed8bde46154077732d879774a4d55f37f49cb07076"
+    },
+    {
+      "fixture": "stroke",
+      "archiveSHA256": "7c38f4e3ea17532f506b7247c849728a2077045c091c9a4801ed3419eed3c883"
+    },
+    {
+      "fixture": "stroke-paints",
+      "archiveSHA256": "77f9ddb60139783b71f7d10f0b9f43651050b149aa20f029508430f7d64b2f0e"
+    },
+    {
+      "fixture": "studio-file",
+      "archiveSHA256": "30684d035210a9a8d11c55605a9655ba31f8e837bd322ac119acf98cc9789708"
+    },
+    {
+      "fixture": "text-position",
+      "archiveSHA256": "23c492cb9b77202463e23167b1236cffcfee28cba06e744ef2596a83f607c75a"
+    },
+    {
+      "fixture": "variant-authoring",
+      "archiveSHA256": "0d624a2d6eec10eb283b68bfd980daa665f4658372329d8fc0a0075134ce46b1"
+    },
+    {
+      "fixture": "vector",
+      "archiveSHA256": "3749879887e34b08fd65ac51737b77d9283874af40c18e836f1025b3f28941bd"
+    },
+    {
+      "fixture": "vector-network",
+      "archiveSHA256": "089b0ba0528e8600479a15bcbc0189158ea3c70704771e949783d95553c735f5"
+    },
+    {
+      "fixture": "wrap",
+      "archiveSHA256": "bf5ff53a29e29dd117c63f9468ed206ce068d254ccad51db4b5ca4b1b5e7d0ec"
+    }
+  ]
+}

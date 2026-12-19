@@ -1,6 +1,6 @@
 # Forma 手动设计与交付验收
 
-**0.31.1 · 2026-12-19**　[标志实拍](evidence/2026-12-19/brand/release/product.png) · [产品入口与桌面验收](evidence/2026-12-19/brand/release/README.md) · [安装包记录](evidence/2026-12-19/desktop-0.31.1.json)。工作台、文件菜单、站标、Mac 应用和安装卷统一采用第一套蓝色几何标志。三种浏览器共检查 240 组，DMG 内应用检查 8 组。另复测了 200% 缩放下的 5 个宽度。
+**0.31.1 · 2026-12-19**　[正式发布](https://github.com/hope-xw/forma/releases/tag/v0.31.1) · [公开下载核验](evidence/2026-12-19/brand/release/publication.json) · [74 项浏览器回归及 42 份工程](evidence/2026-12-19/brand/release/regression.json) · [标志实拍](evidence/2026-12-19/brand/release/product.png) · [产品入口与桌面验收](evidence/2026-12-19/brand/release/README.md) · [安装包记录](evidence/2026-12-19/desktop-0.31.1.json)。工作台、文件菜单、站标、Mac 应用和安装卷统一采用第一套蓝色几何标志。三种浏览器共检查 240 组，DMG 内应用检查 8 组。另复测了 200% 缩放下的 5 个宽度。
 
 **0.31.0 · 2026-12-19**　[正式发布](https://github.com/hope-xw/forma/releases/tag/v0.31.0) · [下载核验](evidence/2026-12-19/inspector/publication.json) · [右侧设计与原型栏](evidence/2026-12-19/inspector/README.md) · [52 种选区实拍](evidence/2026-12-19/inspector/index.html) · [74 项浏览器回归和 42 份工程](evidence/2026-12-19/inspector/regression.json) · [macOS arm64 桌面验收](evidence/2026-12-19/desktop-0.31.0.json)。三套浏览器引擎共检查 624 个状态。iPhone 16 的键盘输入、等比缩放、原型分支撤销及保存重开也在只读挂载的 DMG 内通过。发布检查 1,962 项单测通过，跳过 2 项。桌面包为临时签名，未公证。
 
