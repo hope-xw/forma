@@ -7,6 +7,7 @@ import { useModalDialog } from "./useModalDialog";
 import { Variable, Unlink, Search, LayoutGrid, Plus } from "lucide-react";
 import type { EditorController } from "./useEditor";
 import {
+  propertyLabels,
   propertyType,
   type VariableProperty,
   type StyleKind,
@@ -76,6 +77,8 @@ export function TokenBinding({
               ? "混合变量绑定"
               : "应用变量"
         }
+        data-tip-desc={propertyLabels[property]}
+        data-tip-side="left"
         title={
           token
             ? `${token.name} · ${token.description || "绑定变量"}`

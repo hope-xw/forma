@@ -1,0 +1,325 @@
+{
+  "platform": "macOS 27.3 arm64",
+  "version": "0.31.0",
+  "build": "Production Vite output. Clean worktree with only inspector changes and release metadata.",
+  "releaseTests": {
+    "total": 1964,
+    "passed": 1962,
+    "failed": 0,
+    "cancelled": 0,
+    "skipped": 2,
+    "skippedCases": [
+      "installed Codex streaming",
+      "IndexedDB independent connections"
+    ]
+  },
+  "web": {
+    "chromium": {
+      "version": "159.0.8154.110",
+      "panels": 208,
+      "checkboxes": 152,
+      "inspector": {
+        "headings": 8,
+        "checkbox": 14,
+        "invalidCancelled": true,
+        "ratioUndo": true,
+        "tokenKeyboard": true,
+        "branchUndoAndReopen": true,
+        "textCancelAndUndo": true
+      }
+    },
+    "firefox": {
+      "version": "159.0",
+      "panels": 208,
+      "checkboxes": 152,
+      "inspector": {
+        "headings": 8,
+        "checkbox": 14,
+        "invalidCancelled": true,
+        "ratioUndo": true,
+        "tokenKeyboard": true,
+        "branchUndoAndReopen": true,
+        "textCancelAndUndo": true
+      }
+    },
+    "webkit": {
+      "version": "27.2",
+      "panels": 208,
+      "checkboxes": 152,
+      "inspector": {
+        "headings": 8,
+        "checkbox": 14,
+        "invalidCancelled": true,
+        "ratioUndo": true,
+        "tokenKeyboard": true,
+        "branchUndoAndReopen": true,
+        "textCancelAndUndo": true
+      }
+    }
+  },
+  "desktopReadOnlyDmg": {
+    "check": "inspector-controls",
+    "env": {
+      "version": "0.31.0",
+      "electron": "45.4.1",
+      "offscreen": true
+    },
+    "result": {
+      "headings": 8,
+      "checkbox": 14,
+      "invalidCancelled": true,
+      "ratioUndo": true,
+      "tokenKeyboard": true,
+      "branchUndoAndReopen": true,
+      "textCancelAndUndo": true
+    }
+  },
+  "workflowEngine": "Chrome 159.0.8154.110",
+  "workflowsPassed": [
+    "workspace-home",
+    "multi-tab",
+    "canvas-pro-feel",
+    "canvas-phase2",
+    "mcp-agent-runtime",
+    "local-codex",
+    "color-profile",
+    "professional-editor",
+    "container-rules",
+    "mixed-materials",
+    "mixed-instances",
+    "keyboard-authoring",
+    "designer-delivery",
+    "aura",
+    "editing-workflow",
+    "atlas",
+    "cross-page",
+    "responsive-player",
+    "shapes",
+    "smart-selection",
+    "wires",
+    "optional-gateway",
+    "library-tokens",
+    "token-apply",
+    "assets-libraries",
+    "library-subscription",
+    "library-publish",
+    "component-properties",
+    "variant-authoring",
+    "canvas-component-set",
+    "nested-instances",
+    "size-limits",
+    "strokes",
+    "stroke-paints",
+    "figma-capsule",
+    "files",
+    "storage",
+    "studio",
+    "editor-panels",
+    "inspector-controls",
+    "inspector-layout",
+    "inspector-ux",
+    "panel-dialogs",
+    "release-notes",
+    "panel-parity",
+    "panel-gestures",
+    "panel-data-safety",
+    "sizing",
+    "wrap",
+    "responsive",
+    "prototype",
+    "prototype-input",
+    "images",
+    "image-paint",
+    "group-tint",
+    "source-layout",
+    "vector",
+    "vector-network",
+    "booleans",
+    "rich-text",
+    "text-position",
+    "mask",
+    "guides",
+    "asset-import",
+    "figma-new-panels",
+    "agent-canvas-chat",
+    "dev-readonly",
+    "agent-scope",
+    "agent-wave-ab",
+    "agent-harness",
+    "agent-live-stream",
+    "agent-pair",
+    "agent-delivery",
+    "agent-reload"
+  ],
+  "exports": "UI-generated archives verified in batches with npm run test:exports, isolated offline installation, build and browser run. Names reconciled with the completed browser receipt and all default export checks.",
+  "exportsPassed": [
+    {
+      "fixture": "agent-canvas-chat",
+      "archiveSHA256": "7bb00440f4b4c6e44e2cac6e3abc49518d7a765de1bc8c85f6587c703832e82a"
+    },
+    {
+      "fixture": "agent-delivery",
+      "archiveSHA256": "e92f4bfcfa149718087bbeaf2bc04be52e67db5f03e909bf59e4f288f5aef55e"
+    },
+    {
+      "fixture": "agent-harness",
+      "archiveSHA256": "c0ae8397eb5a087eb4b5ee474eaf9421c322c4aa297e6d782df09187ada05411"
+    },
+    {
+      "fixture": "agent-wave-ab",
+      "archiveSHA256": "a4272d244fd937a5ccccc952943fed35e2d2696ca181c750fd8a1183471704cc"
+    },
+    {
+      "fixture": "assets-libraries",
+      "archiveSHA256": "aa5d3c533406eeb1abbf632a3a07d48e3a0e32c739ec60a0d6f7c3bdd0c3513a"
+    },
+    {
+      "fixture": "atlas",
+      "archiveSHA256": "4f820287c56615ca54a71a5d1898ccbea89156909c8099d60baedfc38fd2c961"
+    },
+    {
+      "fixture": "aura",
+      "archiveSHA256": "c10a79a87634f60301c219ec7b2f744c1b9764fb5a4843ab12c0e500126d89ec"
+    },
+    {
+      "fixture": "boolean",
+      "archiveSHA256": "a86c1a0c20565a59e9bd424bfb5fc8396caf88284416d84d79cff190ba4e232b"
+    },
+    {
+      "fixture": "canvas-phase2",
+      "archiveSHA256": "ae3a659c9117124448a07f671ed3af010b0624d96971f2a7414eddf011002643"
+    },
+    {
+      "fixture": "canvas-pro-feel",
+      "archiveSHA256": "1a4271ed5e79e5e93767d26b4511dbf4ab18c54b3411b44fdba9734e39db6c25"
+    },
+    {
+      "fixture": "color-profile",
+      "archiveSHA256": "49549e606a12ff82f6555a4c33e452fc1b358b76574fae560f32737923873d2f"
+    },
+    {
+      "fixture": "color-profile-srgb",
+      "archiveSHA256": "ad61836472d633882984c4378be04d1ad8caa0a01231b389e91d148eac85837b"
+    },
+    {
+      "fixture": "component-properties",
+      "archiveSHA256": "0e2cd97dd3c703ef13f32fd300a7febbdf8c21a30447b88b984023ed1b064b00"
+    },
+    {
+      "fixture": "container-rules",
+      "archiveSHA256": "9529b762ca7d151b110455dc2ccf7f264bcf006b5bee2b56c925c633fa45c124"
+    },
+    {
+      "fixture": "cross",
+      "archiveSHA256": "38fe35891f5fa99817ede746ce977c7b854082e392e88059c07dea88c739f129"
+    },
+    {
+      "fixture": "designer-delivery",
+      "archiveSHA256": "f2d9a157e6500492ef9d34b77af00d82be1746310b30396eac298cbd178d0011"
+    },
+    {
+      "fixture": "file",
+      "archiveSHA256": "e05705d5a7918a5941df0b69008037782a62215f0412504f6439b1db3e4e6660"
+    },
+    {
+      "fixture": "forwarded-instances",
+      "archiveSHA256": "0adc815074a8aaa8d70bf02fa0c9fe4de2574bbeed2bb74fe4871edda7e3c734"
+    },
+    {
+      "fixture": "image",
+      "archiveSHA256": "e78a12c366ea132ec4752e6d69205a260572a167478c62caa3222169fb36968f"
+    },
+    {
+      "fixture": "image-paint",
+      "archiveSHA256": "0b733fd63427afbf69d72dff10279a2b670e9ea8835233615e9aa228237364ee"
+    },
+    {
+      "fixture": "limits",
+      "archiveSHA256": "adc0544f4d4650c7ea957eca067a01ddf3798a6f661787eb8e991880127f1c70"
+    },
+    {
+      "fixture": "mask",
+      "archiveSHA256": "5feb991a0fb37c6cedc2b20b6001ee222842f1c8c2ecb7cca51019a77a64f3b1"
+    },
+    {
+      "fixture": "nested-instances",
+      "archiveSHA256": "cde8cc67ab2c2257da4042841cdfb616b40927fbac5da06da214b6e26eb7c683"
+    },
+    {
+      "fixture": "professional-editor",
+      "archiveSHA256": "109258ca73e8446fb230780960b30def9f1a4bb005b25f8b077496ec32c19158"
+    },
+    {
+      "fixture": "prototype",
+      "archiveSHA256": "68677eaf8f0910112ff346b081773edcb99de1b80dbedd05f00833d4ee380200"
+    },
+    {
+      "fixture": "prototype-input",
+      "archiveSHA256": "cde0c234b8d41c778b6f04dad978096fc36c305fbe486fad93a3bac4e8921108"
+    },
+    {
+      "fixture": "renamed-library",
+      "archiveSHA256": "88b7dc2209ba02f4adc84c7c151422fa5cad921cefc2c4dd6d2c82bebae25360"
+    },
+    {
+      "fixture": "responsive",
+      "archiveSHA256": "076d79fae8b062d6d0b090fa13454658a88e64beac30882be93bcd7a55c25265"
+    },
+    {
+      "fixture": "responsive-player",
+      "archiveSHA256": "4863834b9c553f63404be22d06dc8a8c80a9bb28d17358280df357ddc8973cad"
+    },
+    {
+      "fixture": "rich",
+      "archiveSHA256": "89b13bbc6abc5de817bfa09115337c03c3aad65fcac36f3c0e15a98f96041b85"
+    },
+    {
+      "fixture": "route-upgrade",
+      "archiveSHA256": "d474b765f18e2a4833816454409198df0be6beb43a9acf8157c3463c0ff4bd12"
+    },
+    {
+      "fixture": "shapes",
+      "archiveSHA256": "42283026a9ec8f2fdf35d5c9a73e36f0a73f98fa6228a80f0e77376f6c242e53"
+    },
+    {
+      "fixture": "sizing",
+      "archiveSHA256": "2d0373ac6cf4574f5f36da2d6480f8c1a86f685021e80defecf4720e361ffc66"
+    },
+    {
+      "fixture": "span",
+      "archiveSHA256": "50aca67f287684fce4b67d0e22729dba675d9dfaef378b3f5a3c3d1e661f81d2"
+    },
+    {
+      "fixture": "stroke",
+      "archiveSHA256": "b0e1df6cfbf5f269b7d1ceaa8c80aabac0525fc26a10d383d4f6937e859ca72a"
+    },
+    {
+      "fixture": "stroke-paints",
+      "archiveSHA256": "c572340ab44cd9dc795ce05260a63e02f466ff99de8b50b44fff045ce64a007e"
+    },
+    {
+      "fixture": "studio-file",
+      "archiveSHA256": "61595b8dd16c13481d2e15a6dbd5ed30f659443bbce367124f613572853337a1"
+    },
+    {
+      "fixture": "text-position",
+      "archiveSHA256": "3ac4aee648a2962e10bbebeefe56bff05842935ef677f845b659e4bf25467489"
+    },
+    {
+      "fixture": "variant-authoring",
+      "archiveSHA256": "0faebfddee6e26290deca9025e2bd08dc0ba280545ab3b299fe76f3b3a08f0ff"
+    },
+    {
+      "fixture": "vector",
+      "archiveSHA256": "b955f02675e392c944d66f14c75a5c5e661eb3476eb364574945e675fbd07d32"
+    },
+    {
+      "fixture": "vector-network",
+      "archiveSHA256": "9cc95da1eea7830d046d2022dc67342321c7fe42593bb1aabb2bceea4d4ed19c"
+    },
+    {
+      "fixture": "wrap",
+      "archiveSHA256": "74af9bd38fc06d725fd9a4954a6f1f7535864cb4227e0a209c58cc18059bb376"
+    }
+  ]
+}

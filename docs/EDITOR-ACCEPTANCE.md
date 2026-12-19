@@ -1,5 +1,7 @@
 # Forma 手动设计与交付验收
 
+**0.31.0 · 2026-12-19**　[右侧设计与原型栏](evidence/2026-12-19/inspector/README.md) · [52 种选区实拍](evidence/2026-12-19/inspector/index.html) · [74 项浏览器回归和 42 份工程](evidence/2026-12-19/inspector/regression.json) · [macOS arm64 桌面验收](evidence/2026-12-19/desktop-0.31.0.json)。三套浏览器引擎共检查 624 个状态。iPhone 16 的键盘输入、等比缩放、原型分支撤销及保存重开也在只读挂载的 DMG 内通过。发布检查 1,962 项单测通过，跳过 2 项。桌面包为临时签名，未公证。
+
 **0.30.0 · 2026-12-15**　[改版对照与保稿实测](evidence/2026-12-15/flow/README.md) · [复验样例包](evidence/2026-12-15/flow/teahouse-demo.zip) · [73 个浏览器场景和 42 份工程](evidence/2026-12-15/flow/regression.json) · [macOS arm64 桌面验收](evidence/2026-12-15/desktop-0.30.0.json)。发布检查 1,962 通过、2 跳过。桌面为临时签名，未公证。
 
 ## 2026-12-15 · 文件、授权与改版对照

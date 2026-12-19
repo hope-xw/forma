@@ -1,0 +1,123 @@
+@layer panels {
+  .prototype-panel {
+    --prototype-label: 44px;
+    --prototype-gap: 8px;
+    --prototype-indent: calc(var(--prototype-label) + var(--prototype-gap));
+  }
+
+  .prototype-panel .prototype-settings .section-title > .truncate {
+    min-width: 0;
+    flex-shrink: 1;
+  }
+  .prototype-panel .prototype-settings,
+  .prototype-panel .prototype-action {
+    display: grid;
+    gap: 6px;
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .prototype-panel .prototype-settings .section-title {
+    margin: 0;
+  }
+  .prototype-panel small {
+    flex-shrink: 0;
+    font-weight: 400;
+    color: var(--text-secondary);
+  }
+  .prototype-flows .local-style-row > svg {
+    color: var(--figma-blue);
+  }
+  .prototype-flows .local-style-row small {
+    max-width: 40%;
+  }
+  .prototype-panel .prototype-field {
+    display: grid;
+    grid-template-columns: var(--prototype-label) minmax(0, 1fr);
+    grid-auto-flow: column;
+    align-items: center;
+    gap: var(--prototype-gap);
+    color: var(--text-secondary);
+  }
+  .prototype-panel .prototype-field > * {
+    min-width: 0;
+  }
+  .prototype-panel .prototype-motion:has(> select + select) {
+    grid-template-columns: var(--prototype-label) minmax(0, 1fr) minmax(0, 1fr);
+  }
+  .prototype-panel .prototype-test {
+    display: grid;
+    grid-template-columns: 72px minmax(0, 1fr);
+    gap: var(--prototype-gap);
+    margin-left: var(--prototype-indent);
+  }
+  .prototype-panel .prototype-check {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+    min-height: 24px;
+    width: fit-content;
+    margin-left: var(--prototype-indent);
+    color: var(--text-secondary);
+    cursor: pointer;
+  }
+  .prototype-panel .prototype-check:has(:disabled) {
+    cursor: default;
+  }
+  .prototype-panel .prototype-duration {
+    width: 78px;
+  }
+  .prototype-panel .prototype-duration input[type="number"] {
+    padding: 0;
+    appearance: textfield;
+  }
+  .prototype-duration input::-webkit-inner-spin-button {
+    appearance: none;
+  }
+  .prototype-panel .prototype-sequence {
+    border-top: 1px solid var(--border-subtle);
+    margin-top: 8px;
+    padding-top: 8px;
+  }
+  .prototype-panel .prototype-sequence > .section-title {
+    margin-bottom: 0;
+  }
+  .prototype-panel .prototype-action {
+    padding: 6px 0 0;
+    border: none;
+  }
+  .prototype-panel .prototype-action + .prototype-action {
+    margin-top: 8px;
+    border-top: 1px solid var(--border-subtle);
+    padding-top: 8px;
+  }
+  .prototype-panel .prototype-action-type select {
+    flex: 1;
+  }
+  .prototype-panel .prototype-add {
+    display: flex;
+    width: 100%;
+    justify-content: center;
+    align-items: center;
+    gap: 4px;
+    height: 28px;
+    border: 1px solid var(--border-strong);
+  }
+  .prototype-panel .prototype-confirm {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    justify-content: flex-end;
+    color: var(--text-secondary);
+  }
+  .prototype-panel .prototype-confirm span {
+    flex-basis: 100%;
+  }
+  .prototype-panel .prototype-confirm .danger {
+    color: var(--figma-danger);
+  }
+  .prototype-empty,
+  .prototype-panel > p {
+    color: var(--text-secondary);
+    overflow-wrap: anywhere;
+    padding-inline: 12px;
+  }
+}

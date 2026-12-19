@@ -1,0 +1,7743 @@
+{
+  "engine": "chromium",
+  "version": "159.0.8154.110",
+  "errors": [],
+  "results": [
+    {
+      "theme": "light",
+      "id": "empty",
+      "tab": "design",
+      "width": 292,
+      "height": 832,
+      "scroll": 832,
+      "controls": 12,
+      "checks": [],
+      "issues": []
+    },
+    {
+      "theme": "light",
+      "id": "empty",
+      "tab": "prototype",
+      "width": 292,
+      "height": 832,
+      "scroll": 832,
+      "controls": 3,
+      "checks": [],
+      "issues": []
+    },
+    {
+      "theme": "light",
+      "id": "frame",
+      "tab": "design",
+      "width": 292,
+      "height": 832,
+      "scroll": 901,
+      "controls": 76,
+      "checks": [
+        [
+          "裁剪内容",
+          18,
+          18
+        ],
+        [
+          "跟随视口宽度",
+          18,
+          18
+        ]
+      ],
+      "issues": [
+        [
+          "checkbox",
+          "裁剪内容",
+          18,
+          18
+        ],
+        [
+          "checkbox",
+          "跟随视口宽度",
+          18,
+          18
+        ],
+        [
+          "arrow",
+          "混合模式"
+        ],
+        [
+          "arrow",
+          "填充类型"
+        ],
+        [
+          "arrow",
+          "导出倍率"
+        ],
+        [
+          "arrow",
+          "导出格式"
+        ]
+      ]
+    },
+    {
+      "theme": "light",
+      "id": "frame",
+      "tab": "prototype",
+      "width": 292,
+      "height": 832,
+      "scroll": 832,
+      "controls": 11,
+      "checks": [
+        [
+          "需要联网",
+          213,
+          18
+        ]
+      ],
+      "issues": [
+        [
+          "arrow",
+          "溢出滚动"
+        ],
+        [
+          "arrow",
+          "触发方式"
+        ],
+        [
+          "checkbox",
+          "需要联网",
+          213,
+          18
+        ],
+        [
+          "arrow",
+          "条件变量"
+        ]
+      ]
+    },
+    {
+      "theme": "light",
+      "id": "rectangle",
+      "tab": "design",
+      "width": 292,
+      "height": 832,
+      "scroll": 910,
+      "controls": 69,
+      "checks": [],
+      "issues": [
+        [
+          "arrow",
+          "水平约束"
+        ],
+        [
+          "arrow",
+          "垂直约束"
+        ],
+        [
+          "arrow",
+          "混合模式"
+        ],
+        [
+          "arrow",
+          "填充类型"
+        ],
+        [
+          "arrow",
+          "导出倍率"
+        ],
+        [
+          "arrow",
+          "导出格式"
+        ]
+      ]
+    },
+    {
+      "theme": "light",
+      "id": "rectangle",
+      "tab": "prototype",
+      "width": 292,
+      "height": 832,
+      "scroll": 832,
+      "controls": 8,
+      "checks": [
+        [
+          "需要联网",
+          213,
+          18
+        ]
+      ],
+      "issues": [
+        [
+          "arrow",
+          "触发方式"
+        ],
+        [
+          "checkbox",
+          "需要联网",
+          213,
+          18
+        ],
+        [
+          "arrow",
+          "条件变量"
+        ]
+      ]
+    },
+    {
+      "theme": "light",
+      "id": "button",
+      "tab": "design",
+      "width": 292,
+      "height": 832,
+      "scroll": 1288,
+      "controls": 101,
+      "checks": [],
+      "issues": [
+        [
+          "arrow",
+          "水平约束"
+        ],
+        [
+          "arrow",
+          "垂直约束"
+        ],
+        [
+          "arrow",
+          "混合模式"
+        ],
+        [
+          "arrow",
+          "文件字体"
+        ],
+        [
+          "arrow",
+          "填充类型"
+        ],
+        [
+          "arrow",
+          "导出倍率"
+        ],
+        [
+          "arrow",
+          "导出格式"
+        ]
+      ]
+    },
+    {
+      "theme": "light",
+      "id": "button",
+      "tab": "prototype",
+      "width": 292,
+      "height": 832,
+      "scroll": 832,
+      "controls": 20,
+      "checks": [
+        [
+          "需要联网",
+          213,
+          18
+        ],
+        [
+          "重置目标滚动位置",
+          18,
+          18
+        ]
+      ],
+      "issues": [
+        [
+          "arrow",
+          "触发方式"
+        ],
+        [
+          "checkbox",
+          "需要联网",
+          213,
+          18
+        ],
+        [
+          "arrow",
+          "条件变量"
+        ],
+        [
+          "arrow",
+          "动作类型"
+        ],
+        [
+          "arrow",
+          "动作目标"
+        ],
+        [
+          "arrow",
+          "转场动画"
+        ],
+        [
+          "arrow",
+          "转场方向"
+        ],
+        [
+          "arrow",
+          "缓动曲线"
+        ],
+        [
+          "checkbox",
+          "重置目标滚动位置",
+          18,
+          18
+        ]
+      ]
+    },
+    {
+      "theme": "light",
+      "id": "text",
+      "tab": "design",
+      "width": 292,
+      "height": 832,
+      "scroll": 1618,
+      "controls": 102,
+      "checks": [],
+      "issues": [
+        [
+          "arrow",
+          "宽度模式"
+        ],
+        [
+          "arrow",
+          "高度模式"
+        ],
+        [
+          "arrow",
+          "水平约束"
+        ],
+        [
+          "arrow",
+          "垂直约束"
+        ],
+        [
+          "arrow",
+          "混合模式"
+        ],
+        [
+          "arrow",
+          "文件字体"
+        ],
+        [
+          "arrow",
+          "导出倍率"
+        ],
+        [
+          "arrow",
+          "导出格式"
+        ],
+        [
+          "arrow",
+          "父容器"
+        ]
+      ]
+    },
+    {
+      "theme": "light",
+      "id": "text",
+      "tab": "prototype",
+      "width": 292,
+      "height": 832,
+      "scroll": 832,
+      "controls": 8,
+      "checks": [
+        [
+          "需要联网",
+          213,
+          18
+        ]
+      ],
+      "issues": [
+        [
+          "arrow",
+          "触发方式"
+        ],
+        [
+          "checkbox",
+          "需要联网",
+          213,
+          18
+        ],
+        [
+          "arrow",
+          "条件变量"
+        ]
+      ]
+    },
+    {
+      "theme": "light",
+      "id": "ellipse",
+      "tab": "design",
+      "width": 292,
+      "height": 832,
+      "scroll": 890,
+      "controls": 65,
+      "checks": [],
+      "issues": [
+        [
+          "arrow",
+          "水平约束"
+        ],
+        [
+          "arrow",
+          "垂直约束"
+        ],
+        [
+          "arrow",
+          "混合模式"
+        ],
+        [
+          "arrow",
+          "填充类型"
+        ],
+        [
+          "arrow",
+          "导出倍率"
+        ],
+        [
+          "arrow",
+          "导出格式"
+        ]
+      ]
+    },
+    {
+      "theme": "light",
+      "id": "ellipse",
+      "tab": "prototype",
+      "width": 292,
+      "height": 832,
+      "scroll": 832,
+      "controls": 8,
+      "checks": [
+        [
+          "需要联网",
+          213,
+          18
+        ]
+      ],
+      "issues": [
+        [
+          "arrow",
+          "触发方式"
+        ],
+        [
+          "checkbox",
+          "需要联网",
+          213,
+          18
+        ],
+        [
+          "arrow",
+          "条件变量"
+        ]
+      ]
+    },
+    {
+      "theme": "light",
+      "id": "vector",
+      "tab": "design",
+      "width": 292,
+      "height": 832,
+      "scroll": 1113,
+      "controls": 80,
+      "checks": [
+        [
+          "填充路径",
+          18,
+          18
+        ]
+      ],
+      "issues": [
+        [
+          "arrow",
+          "水平约束"
+        ],
+        [
+          "arrow",
+          "垂直约束"
+        ],
+        [
+          "arrow",
+          "混合模式"
+        ],
+        [
+          "checkbox",
+          "填充路径",
+          18,
+          18
+        ],
+        [
+          "arrow",
+          "填充规则"
+        ],
+        [
+          "arrow",
+          "导出倍率"
+        ],
+        [
+          "arrow",
+          "导出格式"
+        ]
+      ]
+    },
+    {
+      "theme": "light",
+      "id": "vector",
+      "tab": "prototype",
+      "width": 292,
+      "height": 832,
+      "scroll": 832,
+      "controls": 8,
+      "checks": [
+        [
+          "需要联网",
+          213,
+          18
+        ]
+      ],
+      "issues": [
+        [
+          "arrow",
+          "触发方式"
+        ],
+        [
+          "checkbox",
+          "需要联网",
+          213,
+          18
+        ],
+        [
+          "arrow",
+          "条件变量"
+        ]
+      ]
+    },
+    {
+      "theme": "light",
+      "id": "line",
+      "tab": "design",
+      "width": 292,
+      "height": 832,
+      "scroll": 1043,
+      "controls": 76,
+      "checks": [
+        [
+          "填充路径",
+          18,
+          18
+        ]
+      ],
+      "issues": [
+        [
+          "arrow",
+          "水平约束"
+        ],
+        [
+          "arrow",
+          "垂直约束"
+        ],
+        [
+          "arrow",
+          "混合模式"
+        ],
+        [
+          "checkbox",
+          "填充路径",
+          18,
+          18
+        ],
+        [
+          "arrow",
+          "导出倍率"
+        ],
+        [
+          "arrow",
+          "导出格式"
+        ]
+      ]
+    },
+    {
+      "theme": "light",
+      "id": "line",
+      "tab": "prototype",
+      "width": 292,
+      "height": 832,
+      "scroll": 832,
+      "controls": 8,
+      "checks": [
+        [
+          "需要联网",
+          213,
+          18
+        ]
+      ],
+      "issues": [
+        [
+          "arrow",
+          "触发方式"
+        ],
+        [
+          "checkbox",
+          "需要联网",
+          213,
+          18
+        ],
+        [
+          "arrow",
+          "条件变量"
+        ]
+      ]
+    },
+    {
+      "theme": "light",
+      "id": "star",
+      "tab": "design",
+      "width": 292,
+      "height": 832,
+      "scroll": 1119,
+      "controls": 73,
+      "checks": [
+        [
+          "填充路径",
+          18,
+          18
+        ]
+      ],
+      "issues": [
+        [
+          "arrow",
+          "水平约束"
+        ],
+        [
+          "arrow",
+          "垂直约束"
+        ],
+        [
+          "arrow",
+          "混合模式"
+        ],
+        [
+          "checkbox",
+          "填充路径",
+          18,
+          18
+        ],
+        [
+          "arrow",
+          "填充规则"
+        ],
+        [
+          "arrow",
+          "导出倍率"
+        ],
+        [
+          "arrow",
+          "导出格式"
+        ]
+      ]
+    },
+    {
+      "theme": "light",
+      "id": "star",
+      "tab": "prototype",
+      "width": 292,
+      "height": 832,
+      "scroll": 832,
+      "controls": 8,
+      "checks": [
+        [
+          "需要联网",
+          213,
+          18
+        ]
+      ],
+      "issues": [
+        [
+          "arrow",
+          "触发方式"
+        ],
+        [
+          "checkbox",
+          "需要联网",
+          213,
+          18
+        ],
+        [
+          "arrow",
+          "条件变量"
+        ]
+      ]
+    },
+    {
+      "theme": "light",
+      "id": "polygon",
+      "tab": "design",
+      "width": 292,
+      "height": 832,
+      "scroll": 1082,
+      "controls": 72,
+      "checks": [
+        [
+          "填充路径",
+          18,
+          18
+        ]
+      ],
+      "issues": [
+        [
+          "arrow",
+          "水平约束"
+        ],
+        [
+          "arrow",
+          "垂直约束"
+        ],
+        [
+          "arrow",
+          "混合模式"
+        ],
+        [
+          "checkbox",
+          "填充路径",
+          18,
+          18
+        ],
+        [
+          "arrow",
+          "填充规则"
+        ],
+        [
+          "arrow",
+          "导出倍率"
+        ],
+        [
+          "arrow",
+          "导出格式"
+        ]
+      ]
+    },
+    {
+      "theme": "light",
+      "id": "polygon",
+      "tab": "prototype",
+      "width": 292,
+      "height": 832,
+      "scroll": 832,
+      "controls": 8,
+      "checks": [
+        [
+          "需要联网",
+          213,
+          18
+        ]
+      ],
+      "issues": [
+        [
+          "arrow",
+          "触发方式"
+        ],
+        [
+          "checkbox",
+          "需要联网",
+          213,
+          18
+        ],
+        [
+          "arrow",
+          "条件变量"
+        ]
+      ]
+    },
+    {
+      "theme": "light",
+      "id": "group",
+      "tab": "design",
+      "width": 292,
+      "height": 832,
+      "scroll": 910,
+      "controls": 67,
+      "checks": [],
+      "issues": [
+        [
+          "arrow",
+          "水平约束"
+        ],
+        [
+          "arrow",
+          "垂直约束"
+        ],
+        [
+          "arrow",
+          "混合模式"
+        ],
+        [
+          "arrow",
+          "导出倍率"
+        ],
+        [
+          "arrow",
+          "导出格式"
+        ]
+      ]
+    },
+    {
+      "theme": "light",
+      "id": "group",
+      "tab": "prototype",
+      "width": 292,
+      "height": 832,
+      "scroll": 832,
+      "controls": 8,
+      "checks": [
+        [
+          "需要联网",
+          213,
+          18
+        ]
+      ],
+      "issues": [
+        [
+          "arrow",
+          "触发方式"
+        ],
+        [
+          "checkbox",
+          "需要联网",
+          213,
+          18
+        ],
+        [
+          "arrow",
+          "条件变量"
+        ]
+      ]
+    },
+    {
+      "theme": "light",
+      "id": "child",
+      "tab": "design",
+      "width": 292,
+      "height": 832,
+      "scroll": 910,
+      "controls": 69,
+      "checks": [],
+      "issues": [
+        [
+          "arrow",
+          "水平约束"
+        ],
+        [
+          "arrow",
+          "垂直约束"
+        ],
+        [
+          "arrow",
+          "混合模式"
+        ],
+        [
+          "arrow",
+          "填充类型"
+        ],
+        [
+          "arrow",
+          "导出倍率"
+        ],
+        [
+          "arrow",
+          "导出格式"
+        ]
+      ]
+    },
+    {
+      "theme": "light",
+      "id": "child",
+      "tab": "prototype",
+      "width": 292,
+      "height": 832,
+      "scroll": 832,
+      "controls": 8,
+      "checks": [
+        [
+          "需要联网",
+          213,
+          18
+        ]
+      ],
+      "issues": [
+        [
+          "arrow",
+          "触发方式"
+        ],
+        [
+          "checkbox",
+          "需要联网",
+          213,
+          18
+        ],
+        [
+          "arrow",
+          "条件变量"
+        ]
+      ]
+    },
+    {
+      "theme": "light",
+      "id": "section",
+      "tab": "design",
+      "width": 292,
+      "height": 832,
+      "scroll": 991,
+      "controls": 82,
+      "checks": [],
+      "issues": [
+        [
+          "arrow",
+          "混合模式"
+        ],
+        [
+          "arrow",
+          "填充类型"
+        ],
+        [
+          "arrow",
+          "描边线型"
+        ],
+        [
+          "arrow",
+          "导出倍率"
+        ],
+        [
+          "arrow",
+          "导出格式"
+        ]
+      ]
+    },
+    {
+      "theme": "light",
+      "id": "section",
+      "tab": "prototype",
+      "width": 292,
+      "height": 832,
+      "scroll": 832,
+      "controls": 8,
+      "checks": [
+        [
+          "需要联网",
+          213,
+          18
+        ]
+      ],
+      "issues": [
+        [
+          "arrow",
+          "触发方式"
+        ],
+        [
+          "checkbox",
+          "需要联网",
+          213,
+          18
+        ],
+        [
+          "arrow",
+          "条件变量"
+        ]
+      ]
+    },
+    {
+      "theme": "light",
+      "id": "slice",
+      "tab": "design",
+      "width": 292,
+      "height": 832,
+      "scroll": 832,
+      "controls": 21,
+      "checks": [],
+      "issues": [
+        [
+          "arrow",
+          "导出倍率"
+        ],
+        [
+          "arrow",
+          "导出格式"
+        ]
+      ]
+    },
+    {
+      "theme": "light",
+      "id": "slice",
+      "tab": "prototype",
+      "width": 292,
+      "height": 832,
+      "scroll": 832,
+      "controls": 8,
+      "checks": [
+        [
+          "需要联网",
+          213,
+          18
+        ]
+      ],
+      "issues": [
+        [
+          "arrow",
+          "触发方式"
+        ],
+        [
+          "checkbox",
+          "需要联网",
+          213,
+          18
+        ],
+        [
+          "arrow",
+          "条件变量"
+        ]
+      ]
+    },
+    {
+      "theme": "light",
+      "id": "row",
+      "tab": "design",
+      "width": 292,
+      "height": 832,
+      "scroll": 1054,
+      "controls": 95,
+      "checks": [
+        [
+          "裁剪内容",
+          18,
+          18
+        ],
+        [
+          "跟随视口宽度",
+          18,
+          18
+        ]
+      ],
+      "issues": [
+        [
+          "arrow",
+          "宽度模式"
+        ],
+        [
+          "arrow",
+          "高度模式"
+        ],
+        [
+          "checkbox",
+          "裁剪内容",
+          18,
+          18
+        ],
+        [
+          "checkbox",
+          "跟随视口宽度",
+          18,
+          18
+        ],
+        [
+          "arrow",
+          "混合模式"
+        ],
+        [
+          "arrow",
+          "填充类型"
+        ],
+        [
+          "arrow",
+          "导出倍率"
+        ],
+        [
+          "arrow",
+          "导出格式"
+        ]
+      ]
+    },
+    {
+      "theme": "light",
+      "id": "row",
+      "tab": "prototype",
+      "width": 292,
+      "height": 832,
+      "scroll": 832,
+      "controls": 10,
+      "checks": [
+        [
+          "需要联网",
+          213,
+          18
+        ]
+      ],
+      "issues": [
+        [
+          "arrow",
+          "溢出滚动"
+        ],
+        [
+          "arrow",
+          "触发方式"
+        ],
+        [
+          "checkbox",
+          "需要联网",
+          213,
+          18
+        ],
+        [
+          "arrow",
+          "条件变量"
+        ]
+      ]
+    },
+    {
+      "theme": "light",
+      "id": "column",
+      "tab": "design",
+      "width": 292,
+      "height": 832,
+      "scroll": 1054,
+      "controls": 94,
+      "checks": [
+        [
+          "裁剪内容",
+          18,
+          18
+        ],
+        [
+          "跟随视口宽度",
+          18,
+          18
+        ]
+      ],
+      "issues": [
+        [
+          "arrow",
+          "宽度模式"
+        ],
+        [
+          "arrow",
+          "高度模式"
+        ],
+        [
+          "checkbox",
+          "裁剪内容",
+          18,
+          18
+        ],
+        [
+          "checkbox",
+          "跟随视口宽度",
+          18,
+          18
+        ],
+        [
+          "arrow",
+          "混合模式"
+        ],
+        [
+          "arrow",
+          "填充类型"
+        ],
+        [
+          "arrow",
+          "导出倍率"
+        ],
+        [
+          "arrow",
+          "导出格式"
+        ]
+      ]
+    },
+    {
+      "theme": "light",
+      "id": "column",
+      "tab": "prototype",
+      "width": 292,
+      "height": 832,
+      "scroll": 832,
+      "controls": 10,
+      "checks": [
+        [
+          "需要联网",
+          213,
+          18
+        ]
+      ],
+      "issues": [
+        [
+          "arrow",
+          "溢出滚动"
+        ],
+        [
+          "arrow",
+          "触发方式"
+        ],
+        [
+          "checkbox",
+          "需要联网",
+          213,
+          18
+        ],
+        [
+          "arrow",
+          "条件变量"
+        ]
+      ]
+    },
+    {
+      "theme": "light",
+      "id": "grid",
+      "tab": "design",
+      "width": 292,
+      "height": 832,
+      "scroll": 1597,
+      "controls": 119,
+      "checks": [
+        [
+          "裁剪内容",
+          18,
+          18
+        ],
+        [
+          "跟随视口宽度",
+          18,
+          18
+        ]
+      ],
+      "issues": [
+        [
+          "arrow",
+          "宽度模式"
+        ],
+        [
+          "arrow",
+          "高度模式"
+        ],
+        [
+          "checkbox",
+          "裁剪内容",
+          18,
+          18
+        ],
+        [
+          "checkbox",
+          "跟随视口宽度",
+          18,
+          18
+        ],
+        [
+          "arrow",
+          "grid样式"
+        ],
+        [
+          "arrow",
+          "轨道方向"
+        ],
+        [
+          "arrow",
+          "第 1 列模式"
+        ],
+        [
+          "arrow",
+          "第 2 列模式"
+        ],
+        [
+          "arrow",
+          "网格行高模式"
+        ],
+        [
+          "arrow",
+          "混合模式"
+        ],
+        [
+          "arrow",
+          "填充类型"
+        ],
+        [
+          "arrow",
+          "导出倍率"
+        ],
+        [
+          "arrow",
+          "导出格式"
+        ]
+      ]
+    },
+    {
+      "theme": "light",
+      "id": "grid",
+      "tab": "prototype",
+      "width": 292,
+      "height": 832,
+      "scroll": 832,
+      "controls": 10,
+      "checks": [
+        [
+          "需要联网",
+          213,
+          18
+        ]
+      ],
+      "issues": [
+        [
+          "arrow",
+          "溢出滚动"
+        ],
+        [
+          "arrow",
+          "触发方式"
+        ],
+        [
+          "checkbox",
+          "需要联网",
+          213,
+          18
+        ],
+        [
+          "arrow",
+          "条件变量"
+        ]
+      ]
+    },
+    {
+      "theme": "light",
+      "id": "grid-cell",
+      "tab": "design",
+      "width": 292,
+      "height": 832,
+      "scroll": 975,
+      "controls": 74,
+      "checks": [],
+      "issues": [
+        [
+          "arrow",
+          "宽度模式"
+        ],
+        [
+          "arrow",
+          "高度模式"
+        ],
+        [
+          "arrow",
+          "单元格位置"
+        ],
+        [
+          "arrow",
+          "混合模式"
+        ],
+        [
+          "arrow",
+          "填充类型"
+        ],
+        [
+          "arrow",
+          "导出倍率"
+        ],
+        [
+          "arrow",
+          "导出格式"
+        ]
+      ]
+    },
+    {
+      "theme": "light",
+      "id": "grid-cell",
+      "tab": "prototype",
+      "width": 292,
+      "height": 832,
+      "scroll": 832,
+      "controls": 8,
+      "checks": [
+        [
+          "需要联网",
+          213,
+          18
+        ]
+      ],
+      "issues": [
+        [
+          "arrow",
+          "触发方式"
+        ],
+        [
+          "checkbox",
+          "需要联网",
+          213,
+          18
+        ],
+        [
+          "arrow",
+          "条件变量"
+        ]
+      ]
+    },
+    {
+      "theme": "light",
+      "id": "rich-text",
+      "tab": "design",
+      "width": 292,
+      "height": 832,
+      "scroll": 1150,
+      "controls": 91,
+      "checks": [],
+      "issues": [
+        [
+          "arrow",
+          "宽度模式"
+        ],
+        [
+          "arrow",
+          "高度模式"
+        ],
+        [
+          "arrow",
+          "混合模式"
+        ],
+        [
+          "arrow",
+          "文件字体"
+        ],
+        [
+          "arrow",
+          "导出倍率"
+        ],
+        [
+          "arrow",
+          "导出格式"
+        ]
+      ]
+    },
+    {
+      "theme": "light",
+      "id": "rich-text",
+      "tab": "prototype",
+      "width": 292,
+      "height": 832,
+      "scroll": 832,
+      "controls": 8,
+      "checks": [
+        [
+          "需要联网",
+          213,
+          18
+        ]
+      ],
+      "issues": [
+        [
+          "arrow",
+          "触发方式"
+        ],
+        [
+          "checkbox",
+          "需要联网",
+          213,
+          18
+        ],
+        [
+          "arrow",
+          "条件变量"
+        ]
+      ]
+    },
+    {
+      "theme": "light",
+      "id": "mask",
+      "tab": "design",
+      "width": 292,
+      "height": 832,
+      "scroll": 947,
+      "controls": 68,
+      "checks": [],
+      "issues": [
+        [
+          "arrow",
+          "水平约束"
+        ],
+        [
+          "arrow",
+          "垂直约束"
+        ],
+        [
+          "arrow",
+          "混合模式"
+        ],
+        [
+          "arrow",
+          "导出倍率"
+        ],
+        [
+          "arrow",
+          "导出格式"
+        ]
+      ]
+    },
+    {
+      "theme": "light",
+      "id": "mask",
+      "tab": "prototype",
+      "width": 292,
+      "height": 832,
+      "scroll": 832,
+      "controls": 8,
+      "checks": [
+        [
+          "需要联网",
+          213,
+          18
+        ]
+      ],
+      "issues": [
+        [
+          "arrow",
+          "触发方式"
+        ],
+        [
+          "checkbox",
+          "需要联网",
+          213,
+          18
+        ],
+        [
+          "arrow",
+          "条件变量"
+        ]
+      ]
+    },
+    {
+      "theme": "light",
+      "id": "mask-source",
+      "tab": "design",
+      "width": 292,
+      "height": 832,
+      "scroll": 890,
+      "controls": 65,
+      "checks": [],
+      "issues": [
+        [
+          "arrow",
+          "水平约束"
+        ],
+        [
+          "arrow",
+          "垂直约束"
+        ],
+        [
+          "arrow",
+          "混合模式"
+        ],
+        [
+          "arrow",
+          "填充类型"
+        ],
+        [
+          "arrow",
+          "导出倍率"
+        ],
+        [
+          "arrow",
+          "导出格式"
+        ]
+      ]
+    },
+    {
+      "theme": "light",
+      "id": "mask-source",
+      "tab": "prototype",
+      "width": 292,
+      "height": 832,
+      "scroll": 832,
+      "controls": 8,
+      "checks": [
+        [
+          "需要联网",
+          213,
+          18
+        ]
+      ],
+      "issues": [
+        [
+          "arrow",
+          "触发方式"
+        ],
+        [
+          "checkbox",
+          "需要联网",
+          213,
+          18
+        ],
+        [
+          "arrow",
+          "条件变量"
+        ]
+      ]
+    },
+    {
+      "theme": "light",
+      "id": "masked",
+      "tab": "design",
+      "width": 292,
+      "height": 832,
+      "scroll": 910,
+      "controls": 69,
+      "checks": [],
+      "issues": [
+        [
+          "arrow",
+          "水平约束"
+        ],
+        [
+          "arrow",
+          "垂直约束"
+        ],
+        [
+          "arrow",
+          "混合模式"
+        ],
+        [
+          "arrow",
+          "填充类型"
+        ],
+        [
+          "arrow",
+          "导出倍率"
+        ],
+        [
+          "arrow",
+          "导出格式"
+        ]
+      ]
+    },
+    {
+      "theme": "light",
+      "id": "masked",
+      "tab": "prototype",
+      "width": 292,
+      "height": 832,
+      "scroll": 832,
+      "controls": 8,
+      "checks": [
+        [
+          "需要联网",
+          213,
+          18
+        ]
+      ],
+      "issues": [
+        [
+          "arrow",
+          "触发方式"
+        ],
+        [
+          "checkbox",
+          "需要联网",
+          213,
+          18
+        ],
+        [
+          "arrow",
+          "条件变量"
+        ]
+      ]
+    },
+    {
+      "theme": "light",
+      "id": "boolean",
+      "tab": "design",
+      "width": 292,
+      "height": 832,
+      "scroll": 949,
+      "controls": 67,
+      "checks": [],
+      "issues": [
+        [
+          "arrow",
+          "布尔运算类型"
+        ],
+        [
+          "arrow",
+          "水平约束"
+        ],
+        [
+          "arrow",
+          "垂直约束"
+        ],
+        [
+          "arrow",
+          "混合模式"
+        ],
+        [
+          "arrow",
+          "导出倍率"
+        ],
+        [
+          "arrow",
+          "导出格式"
+        ]
+      ]
+    },
+    {
+      "theme": "light",
+      "id": "boolean",
+      "tab": "prototype",
+      "width": 292,
+      "height": 832,
+      "scroll": 832,
+      "controls": 8,
+      "checks": [
+        [
+          "需要联网",
+          213,
+          18
+        ]
+      ],
+      "issues": [
+        [
+          "arrow",
+          "触发方式"
+        ],
+        [
+          "checkbox",
+          "需要联网",
+          213,
+          18
+        ],
+        [
+          "arrow",
+          "条件变量"
+        ]
+      ]
+    },
+    {
+      "theme": "light",
+      "id": "operand",
+      "tab": "design",
+      "width": 292,
+      "height": 832,
+      "scroll": 910,
+      "controls": 69,
+      "checks": [],
+      "issues": [
+        [
+          "arrow",
+          "水平约束"
+        ],
+        [
+          "arrow",
+          "垂直约束"
+        ],
+        [
+          "arrow",
+          "混合模式"
+        ],
+        [
+          "arrow",
+          "填充类型"
+        ],
+        [
+          "arrow",
+          "导出倍率"
+        ],
+        [
+          "arrow",
+          "导出格式"
+        ]
+      ]
+    },
+    {
+      "theme": "light",
+      "id": "operand",
+      "tab": "prototype",
+      "width": 292,
+      "height": 832,
+      "scroll": 832,
+      "controls": 8,
+      "checks": [
+        [
+          "需要联网",
+          213,
+          18
+        ]
+      ],
+      "issues": [
+        [
+          "arrow",
+          "触发方式"
+        ],
+        [
+          "checkbox",
+          "需要联网",
+          213,
+          18
+        ],
+        [
+          "arrow",
+          "条件变量"
+        ]
+      ]
+    },
+    {
+      "theme": "light",
+      "id": "cut",
+      "tab": "design",
+      "width": 292,
+      "height": 832,
+      "scroll": 890,
+      "controls": 65,
+      "checks": [],
+      "issues": [
+        [
+          "arrow",
+          "水平约束"
+        ],
+        [
+          "arrow",
+          "垂直约束"
+        ],
+        [
+          "arrow",
+          "混合模式"
+        ],
+        [
+          "arrow",
+          "填充类型"
+        ],
+        [
+          "arrow",
+          "导出倍率"
+        ],
+        [
+          "arrow",
+          "导出格式"
+        ]
+      ]
+    },
+    {
+      "theme": "light",
+      "id": "cut",
+      "tab": "prototype",
+      "width": 292,
+      "height": 832,
+      "scroll": 832,
+      "controls": 8,
+      "checks": [
+        [
+          "需要联网",
+          213,
+          18
+        ]
+      ],
+      "issues": [
+        [
+          "arrow",
+          "触发方式"
+        ],
+        [
+          "checkbox",
+          "需要联网",
+          213,
+          18
+        ],
+        [
+          "arrow",
+          "条件变量"
+        ]
+      ]
+    },
+    {
+      "theme": "light",
+      "id": "locked",
+      "tab": "design",
+      "width": 292,
+      "height": 832,
+      "scroll": 910,
+      "controls": 69,
+      "checks": [],
+      "issues": [
+        [
+          "arrow",
+          "水平约束"
+        ],
+        [
+          "arrow",
+          "垂直约束"
+        ],
+        [
+          "arrow",
+          "混合模式"
+        ],
+        [
+          "arrow",
+          "填充类型"
+        ],
+        [
+          "arrow",
+          "导出倍率"
+        ],
+        [
+          "arrow",
+          "导出格式"
+        ]
+      ]
+    },
+    {
+      "theme": "light",
+      "id": "locked",
+      "tab": "prototype",
+      "width": 292,
+      "height": 832,
+      "scroll": 832,
+      "controls": 8,
+      "checks": [
+        [
+          "需要联网",
+          213,
+          18
+        ]
+      ],
+      "issues": [
+        [
+          "arrow",
+          "触发方式"
+        ],
+        [
+          "checkbox",
+          "需要联网",
+          213,
+          18
+        ],
+        [
+          "arrow",
+          "条件变量"
+        ]
+      ]
+    },
+    {
+      "theme": "light",
+      "id": "hidden",
+      "tab": "design",
+      "width": 292,
+      "height": 832,
+      "scroll": 910,
+      "controls": 69,
+      "checks": [],
+      "issues": [
+        [
+          "arrow",
+          "水平约束"
+        ],
+        [
+          "arrow",
+          "垂直约束"
+        ],
+        [
+          "arrow",
+          "混合模式"
+        ],
+        [
+          "arrow",
+          "填充类型"
+        ],
+        [
+          "arrow",
+          "导出倍率"
+        ],
+        [
+          "arrow",
+          "导出格式"
+        ]
+      ]
+    },
+    {
+      "theme": "light",
+      "id": "hidden",
+      "tab": "prototype",
+      "width": 292,
+      "height": 832,
+      "scroll": 832,
+      "controls": 8,
+      "checks": [
+        [
+          "需要联网",
+          213,
+          18
+        ]
+      ],
+      "issues": [
+        [
+          "arrow",
+          "触发方式"
+        ],
+        [
+          "checkbox",
+          "需要联网",
+          213,
+          18
+        ],
+        [
+          "arrow",
+          "条件变量"
+        ]
+      ]
+    },
+    {
+      "theme": "light",
+      "id": "image",
+      "tab": "design",
+      "width": 292,
+      "height": 832,
+      "scroll": 1649,
+      "controls": 100,
+      "checks": [],
+      "issues": [
+        [
+          "arrow",
+          "水平约束"
+        ],
+        [
+          "arrow",
+          "垂直约束"
+        ],
+        [
+          "arrow",
+          "混合模式"
+        ],
+        [
+          "arrow",
+          "填充类型"
+        ],
+        [
+          "arrow",
+          "图像适配"
+        ],
+        [
+          "input",
+          "AI 生图或换背景提示词",
+          -16
+        ],
+        [
+          "arrow",
+          "导出倍率"
+        ],
+        [
+          "arrow",
+          "导出格式"
+        ],
+        [
+          "arrow",
+          "父容器"
+        ]
+      ]
+    },
+    {
+      "theme": "light",
+      "id": "image",
+      "tab": "prototype",
+      "width": 292,
+      "height": 832,
+      "scroll": 832,
+      "controls": 8,
+      "checks": [
+        [
+          "需要联网",
+          213,
+          18
+        ]
+      ],
+      "issues": [
+        [
+          "arrow",
+          "触发方式"
+        ],
+        [
+          "checkbox",
+          "需要联网",
+          213,
+          18
+        ],
+        [
+          "arrow",
+          "条件变量"
+        ]
+      ]
+    },
+    {
+      "theme": "light",
+      "id": "effects",
+      "tab": "design",
+      "width": 292,
+      "height": 832,
+      "scroll": 1754,
+      "controls": 125,
+      "checks": [
+        [
+          "内阴影",
+          18,
+          18
+        ]
+      ],
+      "issues": [
+        [
+          "arrow",
+          "水平约束"
+        ],
+        [
+          "arrow",
+          "垂直约束"
+        ],
+        [
+          "arrow",
+          "混合模式"
+        ],
+        [
+          "arrow",
+          "填充类型"
+        ],
+        [
+          "arrow",
+          "色标 1 颜色变量"
+        ],
+        [
+          "arrow",
+          "色标 2 颜色变量"
+        ],
+        [
+          "arrow",
+          "描边线型"
+        ],
+        [
+          "checkbox",
+          "内阴影",
+          18,
+          18
+        ],
+        [
+          "arrow",
+          "导出倍率"
+        ],
+        [
+          "arrow",
+          "导出格式"
+        ]
+      ]
+    },
+    {
+      "theme": "light",
+      "id": "effects",
+      "tab": "prototype",
+      "width": 292,
+      "height": 832,
+      "scroll": 832,
+      "controls": 8,
+      "checks": [
+        [
+          "需要联网",
+          213,
+          18
+        ]
+      ],
+      "issues": [
+        [
+          "arrow",
+          "触发方式"
+        ],
+        [
+          "checkbox",
+          "需要联网",
+          213,
+          18
+        ],
+        [
+          "arrow",
+          "条件变量"
+        ]
+      ]
+    },
+    {
+      "theme": "light",
+      "id": "guides",
+      "tab": "design",
+      "width": 292,
+      "height": 832,
+      "scroll": 1484,
+      "controls": 106,
+      "checks": [
+        [
+          "裁剪内容",
+          18,
+          18
+        ],
+        [
+          "跟随视口宽度",
+          18,
+          18
+        ]
+      ],
+      "issues": [
+        [
+          "checkbox",
+          "裁剪内容",
+          18,
+          18
+        ],
+        [
+          "checkbox",
+          "跟随视口宽度",
+          18,
+          18
+        ],
+        [
+          "arrow",
+          "混合模式"
+        ],
+        [
+          "arrow",
+          "填充类型"
+        ],
+        [
+          "arrow",
+          "参考网格 1 类型"
+        ],
+        [
+          "arrow",
+          "参考网格对齐方式"
+        ],
+        [
+          "arrow",
+          "参考网格 2 类型"
+        ],
+        [
+          "arrow",
+          "参考网格 3 类型"
+        ],
+        [
+          "arrow",
+          "导出倍率"
+        ],
+        [
+          "arrow",
+          "导出格式"
+        ],
+        [
+          "arrow",
+          "父容器"
+        ]
+      ]
+    },
+    {
+      "theme": "light",
+      "id": "guides",
+      "tab": "prototype",
+      "width": 292,
+      "height": 832,
+      "scroll": 832,
+      "controls": 10,
+      "checks": [
+        [
+          "需要联网",
+          213,
+          18
+        ]
+      ],
+      "issues": [
+        [
+          "arrow",
+          "溢出滚动"
+        ],
+        [
+          "arrow",
+          "触发方式"
+        ],
+        [
+          "checkbox",
+          "需要联网",
+          213,
+          18
+        ],
+        [
+          "arrow",
+          "条件变量"
+        ]
+      ]
+    },
+    {
+      "theme": "light",
+      "id": "control-button",
+      "tab": "design",
+      "width": 292,
+      "height": 832,
+      "scroll": 861,
+      "controls": 70,
+      "checks": [],
+      "issues": [
+        [
+          "arrow",
+          "宽度模式"
+        ],
+        [
+          "arrow",
+          "高度模式"
+        ],
+        [
+          "arrow",
+          "混合模式"
+        ],
+        [
+          "arrow",
+          "填充类型"
+        ],
+        [
+          "arrow",
+          "导出倍率"
+        ],
+        [
+          "arrow",
+          "导出格式"
+        ]
+      ]
+    },
+    {
+      "theme": "light",
+      "id": "control-button",
+      "tab": "prototype",
+      "width": 292,
+      "height": 832,
+      "scroll": 832,
+      "controls": 8,
+      "checks": [
+        [
+          "需要联网",
+          213,
+          18
+        ]
+      ],
+      "issues": [
+        [
+          "arrow",
+          "触发方式"
+        ],
+        [
+          "checkbox",
+          "需要联网",
+          213,
+          18
+        ],
+        [
+          "arrow",
+          "条件变量"
+        ]
+      ]
+    },
+    {
+      "theme": "light",
+      "id": "control-switch",
+      "tab": "design",
+      "width": 292,
+      "height": 832,
+      "scroll": 1008,
+      "controls": 77,
+      "checks": [],
+      "issues": [
+        [
+          "arrow",
+          "宽度模式"
+        ],
+        [
+          "arrow",
+          "高度模式"
+        ],
+        [
+          "arrow",
+          "混合模式"
+        ],
+        [
+          "arrow",
+          "填充类型"
+        ],
+        [
+          "arrow",
+          "导出倍率"
+        ],
+        [
+          "arrow",
+          "导出格式"
+        ]
+      ]
+    },
+    {
+      "theme": "light",
+      "id": "control-switch",
+      "tab": "prototype",
+      "width": 292,
+      "height": 832,
+      "scroll": 832,
+      "controls": 7,
+      "checks": [
+        [
+          "需要联网",
+          213,
+          18
+        ]
+      ],
+      "issues": [
+        [
+          "checkbox",
+          "需要联网",
+          213,
+          18
+        ],
+        [
+          "arrow",
+          "条件变量"
+        ]
+      ]
+    },
+    {
+      "theme": "light",
+      "id": "control-checkbox",
+      "tab": "design",
+      "width": 292,
+      "height": 832,
+      "scroll": 861,
+      "controls": 70,
+      "checks": [],
+      "issues": [
+        [
+          "arrow",
+          "宽度模式"
+        ],
+        [
+          "arrow",
+          "高度模式"
+        ],
+        [
+          "arrow",
+          "混合模式"
+        ],
+        [
+          "arrow",
+          "填充类型"
+        ],
+        [
+          "arrow",
+          "导出倍率"
+        ],
+        [
+          "arrow",
+          "导出格式"
+        ]
+      ]
+    },
+    {
+      "theme": "light",
+      "id": "control-checkbox",
+      "tab": "prototype",
+      "width": 292,
+      "height": 832,
+      "scroll": 832,
+      "controls": 7,
+      "checks": [
+        [
+          "需要联网",
+          213,
+          18
+        ]
+      ],
+      "issues": [
+        [
+          "checkbox",
+          "需要联网",
+          213,
+          18
+        ],
+        [
+          "arrow",
+          "条件变量"
+        ]
+      ]
+    },
+    {
+      "theme": "light",
+      "id": "control-textfield",
+      "tab": "design",
+      "width": 292,
+      "height": 832,
+      "scroll": 861,
+      "controls": 70,
+      "checks": [],
+      "issues": [
+        [
+          "arrow",
+          "宽度模式"
+        ],
+        [
+          "arrow",
+          "高度模式"
+        ],
+        [
+          "arrow",
+          "混合模式"
+        ],
+        [
+          "arrow",
+          "填充类型"
+        ],
+        [
+          "arrow",
+          "导出倍率"
+        ],
+        [
+          "arrow",
+          "导出格式"
+        ]
+      ]
+    },
+    {
+      "theme": "light",
+      "id": "control-textfield",
+      "tab": "prototype",
+      "width": 292,
+      "height": 832,
+      "scroll": 832,
+      "controls": 7,
+      "checks": [
+        [
+          "需要联网",
+          213,
+          18
+        ]
+      ],
+      "issues": [
+        [
+          "checkbox",
+          "需要联网",
+          213,
+          18
+        ],
+        [
+          "arrow",
+          "条件变量"
+        ]
+      ]
+    },
+    {
+      "theme": "light",
+      "id": "control-slider",
+      "tab": "design",
+      "width": 292,
+      "height": 832,
+      "scroll": 861,
+      "controls": 70,
+      "checks": [],
+      "issues": [
+        [
+          "arrow",
+          "宽度模式"
+        ],
+        [
+          "arrow",
+          "高度模式"
+        ],
+        [
+          "arrow",
+          "混合模式"
+        ],
+        [
+          "arrow",
+          "填充类型"
+        ],
+        [
+          "arrow",
+          "导出倍率"
+        ],
+        [
+          "arrow",
+          "导出格式"
+        ]
+      ]
+    },
+    {
+      "theme": "light",
+      "id": "control-slider",
+      "tab": "prototype",
+      "width": 292,
+      "height": 832,
+      "scroll": 832,
+      "controls": 7,
+      "checks": [
+        [
+          "需要联网",
+          213,
+          18
+        ]
+      ],
+      "issues": [
+        [
+          "checkbox",
+          "需要联网",
+          213,
+          18
+        ],
+        [
+          "arrow",
+          "条件变量"
+        ]
+      ]
+    },
+    {
+      "theme": "light",
+      "id": "control-stepper",
+      "tab": "design",
+      "width": 292,
+      "height": 832,
+      "scroll": 861,
+      "controls": 70,
+      "checks": [],
+      "issues": [
+        [
+          "arrow",
+          "宽度模式"
+        ],
+        [
+          "arrow",
+          "高度模式"
+        ],
+        [
+          "arrow",
+          "混合模式"
+        ],
+        [
+          "arrow",
+          "填充类型"
+        ],
+        [
+          "arrow",
+          "导出倍率"
+        ],
+        [
+          "arrow",
+          "导出格式"
+        ]
+      ]
+    },
+    {
+      "theme": "light",
+      "id": "control-stepper",
+      "tab": "prototype",
+      "width": 292,
+      "height": 832,
+      "scroll": 832,
+      "controls": 7,
+      "checks": [
+        [
+          "需要联网",
+          213,
+          18
+        ]
+      ],
+      "issues": [
+        [
+          "checkbox",
+          "需要联网",
+          213,
+          18
+        ],
+        [
+          "arrow",
+          "条件变量"
+        ]
+      ]
+    },
+    {
+      "theme": "light",
+      "id": "control-segmented",
+      "tab": "design",
+      "width": 292,
+      "height": 832,
+      "scroll": 861,
+      "controls": 70,
+      "checks": [],
+      "issues": [
+        [
+          "arrow",
+          "宽度模式"
+        ],
+        [
+          "arrow",
+          "高度模式"
+        ],
+        [
+          "arrow",
+          "混合模式"
+        ],
+        [
+          "arrow",
+          "填充类型"
+        ],
+        [
+          "arrow",
+          "导出倍率"
+        ],
+        [
+          "arrow",
+          "导出格式"
+        ]
+      ]
+    },
+    {
+      "theme": "light",
+      "id": "control-segmented",
+      "tab": "prototype",
+      "width": 292,
+      "height": 832,
+      "scroll": 832,
+      "controls": 7,
+      "checks": [
+        [
+          "需要联网",
+          213,
+          18
+        ]
+      ],
+      "issues": [
+        [
+          "checkbox",
+          "需要联网",
+          213,
+          18
+        ],
+        [
+          "arrow",
+          "条件变量"
+        ]
+      ]
+    },
+    {
+      "theme": "light",
+      "id": "control-progress",
+      "tab": "design",
+      "width": 292,
+      "height": 832,
+      "scroll": 861,
+      "controls": 70,
+      "checks": [],
+      "issues": [
+        [
+          "arrow",
+          "宽度模式"
+        ],
+        [
+          "arrow",
+          "高度模式"
+        ],
+        [
+          "arrow",
+          "混合模式"
+        ],
+        [
+          "arrow",
+          "填充类型"
+        ],
+        [
+          "arrow",
+          "导出倍率"
+        ],
+        [
+          "arrow",
+          "导出格式"
+        ]
+      ]
+    },
+    {
+      "theme": "light",
+      "id": "control-progress",
+      "tab": "prototype",
+      "width": 292,
+      "height": 832,
+      "scroll": 832,
+      "controls": 7,
+      "checks": [
+        [
+          "需要联网",
+          213,
+          18
+        ]
+      ],
+      "issues": [
+        [
+          "checkbox",
+          "需要联网",
+          213,
+          18
+        ],
+        [
+          "arrow",
+          "条件变量"
+        ]
+      ]
+    },
+    {
+      "theme": "light",
+      "id": "bound",
+      "tab": "design",
+      "width": 292,
+      "height": 832,
+      "scroll": 910,
+      "controls": 70,
+      "checks": [],
+      "issues": [
+        [
+          "arrow",
+          "水平约束"
+        ],
+        [
+          "arrow",
+          "垂直约束"
+        ],
+        [
+          "arrow",
+          "混合模式"
+        ],
+        [
+          "arrow",
+          "填充类型"
+        ],
+        [
+          "arrow",
+          "导出倍率"
+        ],
+        [
+          "arrow",
+          "导出格式"
+        ]
+      ]
+    },
+    {
+      "theme": "light",
+      "id": "bound",
+      "tab": "prototype",
+      "width": 292,
+      "height": 832,
+      "scroll": 903,
+      "controls": 36,
+      "checks": [
+        [
+          "需要联网",
+          213,
+          18
+        ],
+        [
+          "需要联网",
+          189,
+          18
+        ]
+      ],
+      "issues": [
+        [
+          "arrow",
+          "触发方式"
+        ],
+        [
+          "checkbox",
+          "需要联网",
+          213,
+          18
+        ],
+        [
+          "arrow",
+          "条件变量"
+        ],
+        [
+          "arrow",
+          "比较方式"
+        ],
+        [
+          "arrow",
+          "值"
+        ],
+        [
+          "arrow",
+          "动作类型"
+        ],
+        [
+          "arrow",
+          "动作目标"
+        ],
+        [
+          "arrow",
+          "转场动画"
+        ],
+        [
+          "arrow",
+          "浮层位置"
+        ],
+        [
+          "arrow",
+          "动作类型"
+        ],
+        [
+          "arrow",
+          "赋值类型"
+        ],
+        [
+          "arrow",
+          "目标变量"
+        ],
+        [
+          "arrow",
+          "值"
+        ],
+        [
+          "arrow",
+          "交互 2 触发方式"
+        ],
+        [
+          "checkbox",
+          "需要联网",
+          189,
+          18
+        ],
+        [
+          "arrow",
+          "交互 2 条件变量"
+        ],
+        [
+          "arrow",
+          "交互 2 动作类型"
+        ]
+      ]
+    },
+    {
+      "theme": "light",
+      "id": "component-set",
+      "tab": "design",
+      "width": 292,
+      "height": 832,
+      "scroll": 975,
+      "controls": 69,
+      "checks": [],
+      "issues": [
+        [
+          "arrow",
+          "混合模式"
+        ],
+        [
+          "arrow",
+          "导出倍率"
+        ],
+        [
+          "arrow",
+          "导出格式"
+        ]
+      ]
+    },
+    {
+      "theme": "light",
+      "id": "component-set",
+      "tab": "prototype",
+      "width": 292,
+      "height": 832,
+      "scroll": 832,
+      "controls": 8,
+      "checks": [
+        [
+          "需要联网",
+          213,
+          18
+        ]
+      ],
+      "issues": [
+        [
+          "arrow",
+          "触发方式"
+        ],
+        [
+          "checkbox",
+          "需要联网",
+          213,
+          18
+        ],
+        [
+          "arrow",
+          "条件变量"
+        ]
+      ]
+    },
+    {
+      "theme": "light",
+      "id": "master-normal",
+      "tab": "design",
+      "width": 292,
+      "height": 832,
+      "scroll": 1739,
+      "controls": 104,
+      "checks": [
+        [
+          "裁剪内容",
+          18,
+          18
+        ]
+      ],
+      "issues": [
+        [
+          "arrow",
+          "选择变体属性"
+        ],
+        [
+          "arrow",
+          "组件属性类型"
+        ],
+        [
+          "arrow",
+          "属性目标图层"
+        ],
+        [
+          "checkbox",
+          "裁剪内容",
+          18,
+          18
+        ],
+        [
+          "arrow",
+          "水平约束"
+        ],
+        [
+          "arrow",
+          "垂直约束"
+        ],
+        [
+          "arrow",
+          "混合模式"
+        ],
+        [
+          "arrow",
+          "填充类型"
+        ],
+        [
+          "arrow",
+          "导出倍率"
+        ],
+        [
+          "arrow",
+          "导出格式"
+        ]
+      ]
+    },
+    {
+      "theme": "light",
+      "id": "master-normal",
+      "tab": "prototype",
+      "width": 292,
+      "height": 832,
+      "scroll": 832,
+      "controls": 9,
+      "checks": [
+        [
+          "需要联网",
+          213,
+          18
+        ]
+      ],
+      "issues": [
+        [
+          "arrow",
+          "溢出滚动"
+        ],
+        [
+          "arrow",
+          "触发方式"
+        ],
+        [
+          "checkbox",
+          "需要联网",
+          213,
+          18
+        ],
+        [
+          "arrow",
+          "条件变量"
+        ]
+      ]
+    },
+    {
+      "theme": "light",
+      "id": "title-normal",
+      "tab": "design",
+      "width": 292,
+      "height": 832,
+      "scroll": 1233,
+      "controls": 92,
+      "checks": [],
+      "issues": [
+        [
+          "arrow",
+          "宽度模式"
+        ],
+        [
+          "arrow",
+          "高度模式"
+        ],
+        [
+          "arrow",
+          "水平约束"
+        ],
+        [
+          "arrow",
+          "垂直约束"
+        ],
+        [
+          "arrow",
+          "混合模式"
+        ],
+        [
+          "arrow",
+          "文件字体"
+        ],
+        [
+          "arrow",
+          "导出倍率"
+        ],
+        [
+          "arrow",
+          "导出格式"
+        ]
+      ]
+    },
+    {
+      "theme": "light",
+      "id": "title-normal",
+      "tab": "prototype",
+      "width": 292,
+      "height": 832,
+      "scroll": 832,
+      "controls": 8,
+      "checks": [
+        [
+          "需要联网",
+          213,
+          18
+        ]
+      ],
+      "issues": [
+        [
+          "arrow",
+          "触发方式"
+        ],
+        [
+          "checkbox",
+          "需要联网",
+          213,
+          18
+        ],
+        [
+          "arrow",
+          "条件变量"
+        ]
+      ]
+    },
+    {
+      "theme": "light",
+      "id": "instance-normal",
+      "tab": "design",
+      "width": 292,
+      "height": 832,
+      "scroll": 1163,
+      "controls": 84,
+      "checks": [
+        [
+          "实例属性 显示标题",
+          18,
+          18
+        ],
+        [
+          "裁剪内容",
+          18,
+          18
+        ],
+        [
+          "跟随视口宽度",
+          18,
+          18
+        ]
+      ],
+      "issues": [
+        [
+          "arrow",
+          "替换实例组件"
+        ],
+        [
+          "checkbox",
+          "实例属性 显示标题",
+          18,
+          18
+        ],
+        [
+          "arrow",
+          "实例 状态"
+        ],
+        [
+          "checkbox",
+          "裁剪内容",
+          18,
+          18
+        ],
+        [
+          "checkbox",
+          "跟随视口宽度",
+          18,
+          18
+        ],
+        [
+          "arrow",
+          "混合模式"
+        ],
+        [
+          "arrow",
+          "填充类型"
+        ],
+        [
+          "arrow",
+          "导出倍率"
+        ],
+        [
+          "arrow",
+          "导出格式"
+        ]
+      ]
+    },
+    {
+      "theme": "light",
+      "id": "instance-normal",
+      "tab": "prototype",
+      "width": 292,
+      "height": 832,
+      "scroll": 832,
+      "controls": 10,
+      "checks": [
+        [
+          "需要联网",
+          213,
+          18
+        ]
+      ],
+      "issues": [
+        [
+          "arrow",
+          "溢出滚动"
+        ],
+        [
+          "arrow",
+          "触发方式"
+        ],
+        [
+          "checkbox",
+          "需要联网",
+          213,
+          18
+        ],
+        [
+          "arrow",
+          "条件变量"
+        ]
+      ]
+    },
+    {
+      "theme": "light",
+      "id": "nested-normal",
+      "tab": "design",
+      "width": 292,
+      "height": 832,
+      "scroll": 1341,
+      "controls": 93,
+      "checks": [],
+      "issues": [
+        [
+          "arrow",
+          "宽度模式"
+        ],
+        [
+          "arrow",
+          "高度模式"
+        ],
+        [
+          "arrow",
+          "水平约束"
+        ],
+        [
+          "arrow",
+          "垂直约束"
+        ],
+        [
+          "arrow",
+          "混合模式"
+        ],
+        [
+          "arrow",
+          "文件字体"
+        ],
+        [
+          "arrow",
+          "导出倍率"
+        ],
+        [
+          "arrow",
+          "导出格式"
+        ]
+      ]
+    },
+    {
+      "theme": "light",
+      "id": "nested-normal",
+      "tab": "prototype",
+      "width": 292,
+      "height": 832,
+      "scroll": 832,
+      "controls": 8,
+      "checks": [
+        [
+          "需要联网",
+          213,
+          18
+        ]
+      ],
+      "issues": [
+        [
+          "arrow",
+          "触发方式"
+        ],
+        [
+          "checkbox",
+          "需要联网",
+          213,
+          18
+        ],
+        [
+          "arrow",
+          "条件变量"
+        ]
+      ]
+    },
+    {
+      "theme": "light",
+      "id": "master-hover",
+      "tab": "design",
+      "width": 292,
+      "height": 832,
+      "scroll": 1090,
+      "controls": 95,
+      "checks": [
+        [
+          "裁剪内容",
+          18,
+          18
+        ]
+      ],
+      "issues": [
+        [
+          "arrow",
+          "选择变体属性"
+        ],
+        [
+          "arrow",
+          "组件属性类型"
+        ],
+        [
+          "arrow",
+          "属性目标图层"
+        ],
+        [
+          "checkbox",
+          "裁剪内容",
+          18,
+          18
+        ],
+        [
+          "arrow",
+          "水平约束"
+        ],
+        [
+          "arrow",
+          "垂直约束"
+        ],
+        [
+          "arrow",
+          "混合模式"
+        ],
+        [
+          "arrow",
+          "填充类型"
+        ],
+        [
+          "arrow",
+          "导出倍率"
+        ],
+        [
+          "arrow",
+          "导出格式"
+        ]
+      ]
+    },
+    {
+      "theme": "light",
+      "id": "master-hover",
+      "tab": "prototype",
+      "width": 292,
+      "height": 832,
+      "scroll": 832,
+      "controls": 9,
+      "checks": [
+        [
+          "需要联网",
+          213,
+          18
+        ]
+      ],
+      "issues": [
+        [
+          "arrow",
+          "溢出滚动"
+        ],
+        [
+          "arrow",
+          "触发方式"
+        ],
+        [
+          "checkbox",
+          "需要联网",
+          213,
+          18
+        ],
+        [
+          "arrow",
+          "条件变量"
+        ]
+      ]
+    },
+    {
+      "theme": "light",
+      "id": "title-hover",
+      "tab": "design",
+      "width": 292,
+      "height": 832,
+      "scroll": 1233,
+      "controls": 92,
+      "checks": [],
+      "issues": [
+        [
+          "arrow",
+          "宽度模式"
+        ],
+        [
+          "arrow",
+          "高度模式"
+        ],
+        [
+          "arrow",
+          "水平约束"
+        ],
+        [
+          "arrow",
+          "垂直约束"
+        ],
+        [
+          "arrow",
+          "混合模式"
+        ],
+        [
+          "arrow",
+          "文件字体"
+        ],
+        [
+          "arrow",
+          "导出倍率"
+        ],
+        [
+          "arrow",
+          "导出格式"
+        ]
+      ]
+    },
+    {
+      "theme": "light",
+      "id": "title-hover",
+      "tab": "prototype",
+      "width": 292,
+      "height": 832,
+      "scroll": 832,
+      "controls": 8,
+      "checks": [
+        [
+          "需要联网",
+          213,
+          18
+        ]
+      ],
+      "issues": [
+        [
+          "arrow",
+          "触发方式"
+        ],
+        [
+          "checkbox",
+          "需要联网",
+          213,
+          18
+        ],
+        [
+          "arrow",
+          "条件变量"
+        ]
+      ]
+    },
+    {
+      "theme": "light",
+      "id": "instance-hover",
+      "tab": "design",
+      "width": 292,
+      "height": 832,
+      "scroll": 1163,
+      "controls": 84,
+      "checks": [
+        [
+          "实例属性 显示标题",
+          18,
+          18
+        ],
+        [
+          "裁剪内容",
+          18,
+          18
+        ],
+        [
+          "跟随视口宽度",
+          18,
+          18
+        ]
+      ],
+      "issues": [
+        [
+          "arrow",
+          "替换实例组件"
+        ],
+        [
+          "checkbox",
+          "实例属性 显示标题",
+          18,
+          18
+        ],
+        [
+          "arrow",
+          "实例 状态"
+        ],
+        [
+          "checkbox",
+          "裁剪内容",
+          18,
+          18
+        ],
+        [
+          "checkbox",
+          "跟随视口宽度",
+          18,
+          18
+        ],
+        [
+          "arrow",
+          "混合模式"
+        ],
+        [
+          "arrow",
+          "填充类型"
+        ],
+        [
+          "arrow",
+          "导出倍率"
+        ],
+        [
+          "arrow",
+          "导出格式"
+        ]
+      ]
+    },
+    {
+      "theme": "light",
+      "id": "instance-hover",
+      "tab": "prototype",
+      "width": 292,
+      "height": 832,
+      "scroll": 832,
+      "controls": 10,
+      "checks": [
+        [
+          "需要联网",
+          213,
+          18
+        ]
+      ],
+      "issues": [
+        [
+          "arrow",
+          "溢出滚动"
+        ],
+        [
+          "arrow",
+          "触发方式"
+        ],
+        [
+          "checkbox",
+          "需要联网",
+          213,
+          18
+        ],
+        [
+          "arrow",
+          "条件变量"
+        ]
+      ]
+    },
+    {
+      "theme": "light",
+      "id": "nested-hover",
+      "tab": "design",
+      "width": 292,
+      "height": 832,
+      "scroll": 1341,
+      "controls": 93,
+      "checks": [],
+      "issues": [
+        [
+          "arrow",
+          "宽度模式"
+        ],
+        [
+          "arrow",
+          "高度模式"
+        ],
+        [
+          "arrow",
+          "水平约束"
+        ],
+        [
+          "arrow",
+          "垂直约束"
+        ],
+        [
+          "arrow",
+          "混合模式"
+        ],
+        [
+          "arrow",
+          "文件字体"
+        ],
+        [
+          "arrow",
+          "导出倍率"
+        ],
+        [
+          "arrow",
+          "导出格式"
+        ]
+      ]
+    },
+    {
+      "theme": "light",
+      "id": "nested-hover",
+      "tab": "prototype",
+      "width": 292,
+      "height": 832,
+      "scroll": 832,
+      "controls": 8,
+      "checks": [
+        [
+          "需要联网",
+          213,
+          18
+        ]
+      ],
+      "issues": [
+        [
+          "arrow",
+          "触发方式"
+        ],
+        [
+          "checkbox",
+          "需要联网",
+          213,
+          18
+        ],
+        [
+          "arrow",
+          "条件变量"
+        ]
+      ]
+    },
+    {
+      "theme": "light",
+      "id": "mixed",
+      "tab": "design",
+      "width": 292,
+      "height": 832,
+      "scroll": 856,
+      "controls": 55,
+      "checks": [],
+      "issues": [
+        [
+          "arrow",
+          "宽度模式"
+        ],
+        [
+          "arrow",
+          "高度模式"
+        ],
+        [
+          "arrow",
+          "水平约束"
+        ],
+        [
+          "arrow",
+          "垂直约束"
+        ],
+        [
+          "arrow",
+          "混合模式"
+        ]
+      ]
+    },
+    {
+      "theme": "light",
+      "id": "mixed",
+      "tab": "prototype",
+      "width": 292,
+      "height": 832,
+      "scroll": 832,
+      "controls": 2,
+      "checks": [],
+      "issues": []
+    },
+    {
+      "theme": "light",
+      "id": "multi-instance",
+      "tab": "design",
+      "width": 292,
+      "height": 832,
+      "scroll": 961,
+      "controls": 68,
+      "checks": [
+        [
+          "实例属性 显示标题",
+          18,
+          18
+        ],
+        [
+          "裁剪内容",
+          18,
+          18
+        ],
+        [
+          "跟随视口宽度",
+          18,
+          18
+        ]
+      ],
+      "issues": [
+        [
+          "arrow",
+          "替换实例组件"
+        ],
+        [
+          "checkbox",
+          "实例属性 显示标题",
+          18,
+          18
+        ],
+        [
+          "arrow",
+          "实例 状态"
+        ],
+        [
+          "checkbox",
+          "裁剪内容",
+          18,
+          18
+        ],
+        [
+          "checkbox",
+          "跟随视口宽度",
+          18,
+          18
+        ],
+        [
+          "arrow",
+          "混合模式"
+        ],
+        [
+          "arrow",
+          "填充类型"
+        ]
+      ]
+    },
+    {
+      "theme": "light",
+      "id": "multi-instance",
+      "tab": "prototype",
+      "width": 292,
+      "height": 832,
+      "scroll": 832,
+      "controls": 2,
+      "checks": [],
+      "issues": []
+    },
+    {
+      "theme": "light",
+      "id": "multi-master",
+      "tab": "design",
+      "width": 292,
+      "height": 832,
+      "scroll": 942,
+      "controls": 65,
+      "checks": [
+        [
+          "裁剪内容",
+          18,
+          18
+        ]
+      ],
+      "issues": [
+        [
+          "checkbox",
+          "裁剪内容",
+          18,
+          18
+        ],
+        [
+          "arrow",
+          "水平约束"
+        ],
+        [
+          "arrow",
+          "垂直约束"
+        ],
+        [
+          "arrow",
+          "混合模式"
+        ],
+        [
+          "arrow",
+          "填充类型"
+        ]
+      ]
+    },
+    {
+      "theme": "light",
+      "id": "multi-master",
+      "tab": "prototype",
+      "width": 292,
+      "height": 832,
+      "scroll": 832,
+      "controls": 2,
+      "checks": [],
+      "issues": []
+    },
+    {
+      "theme": "light",
+      "id": "multi-shape",
+      "tab": "design",
+      "width": 292,
+      "height": 832,
+      "scroll": 858,
+      "controls": 60,
+      "checks": [],
+      "issues": [
+        [
+          "arrow",
+          "水平约束"
+        ],
+        [
+          "arrow",
+          "垂直约束"
+        ],
+        [
+          "arrow",
+          "混合模式"
+        ]
+      ]
+    },
+    {
+      "theme": "light",
+      "id": "multi-shape",
+      "tab": "prototype",
+      "width": 292,
+      "height": 832,
+      "scroll": 832,
+      "controls": 2,
+      "checks": [],
+      "issues": []
+    },
+    {
+      "theme": "dark",
+      "id": "empty",
+      "tab": "design",
+      "width": 256,
+      "height": 540,
+      "scroll": 540,
+      "controls": 12,
+      "checks": [],
+      "issues": []
+    },
+    {
+      "theme": "dark",
+      "id": "empty",
+      "tab": "prototype",
+      "width": 256,
+      "height": 540,
+      "scroll": 540,
+      "controls": 3,
+      "checks": [],
+      "issues": []
+    },
+    {
+      "theme": "dark",
+      "id": "frame",
+      "tab": "design",
+      "width": 256,
+      "height": 540,
+      "scroll": 901,
+      "controls": 76,
+      "checks": [
+        [
+          "裁剪内容",
+          18,
+          18
+        ],
+        [
+          "跟随视口宽度",
+          18,
+          18
+        ]
+      ],
+      "issues": [
+        [
+          "checkbox",
+          "裁剪内容",
+          18,
+          18
+        ],
+        [
+          "checkbox",
+          "跟随视口宽度",
+          18,
+          18
+        ],
+        [
+          "arrow",
+          "混合模式"
+        ],
+        [
+          "arrow",
+          "填充类型"
+        ],
+        [
+          "arrow",
+          "导出倍率"
+        ],
+        [
+          "arrow",
+          "导出格式"
+        ]
+      ]
+    },
+    {
+      "theme": "dark",
+      "id": "frame",
+      "tab": "prototype",
+      "width": 256,
+      "height": 540,
+      "scroll": 540,
+      "controls": 11,
+      "checks": [
+        [
+          "需要联网",
+          177,
+          18
+        ]
+      ],
+      "issues": [
+        [
+          "arrow",
+          "溢出滚动"
+        ],
+        [
+          "arrow",
+          "触发方式"
+        ],
+        [
+          "checkbox",
+          "需要联网",
+          177,
+          18
+        ],
+        [
+          "arrow",
+          "条件变量"
+        ]
+      ]
+    },
+    {
+      "theme": "dark",
+      "id": "rectangle",
+      "tab": "design",
+      "width": 256,
+      "height": 540,
+      "scroll": 910,
+      "controls": 69,
+      "checks": [],
+      "issues": [
+        [
+          "arrow",
+          "水平约束"
+        ],
+        [
+          "arrow",
+          "垂直约束"
+        ],
+        [
+          "arrow",
+          "混合模式"
+        ],
+        [
+          "arrow",
+          "填充类型"
+        ],
+        [
+          "arrow",
+          "导出倍率"
+        ],
+        [
+          "arrow",
+          "导出格式"
+        ]
+      ]
+    },
+    {
+      "theme": "dark",
+      "id": "rectangle",
+      "tab": "prototype",
+      "width": 256,
+      "height": 540,
+      "scroll": 540,
+      "controls": 8,
+      "checks": [
+        [
+          "需要联网",
+          177,
+          18
+        ]
+      ],
+      "issues": [
+        [
+          "arrow",
+          "触发方式"
+        ],
+        [
+          "checkbox",
+          "需要联网",
+          177,
+          18
+        ],
+        [
+          "arrow",
+          "条件变量"
+        ]
+      ]
+    },
+    {
+      "theme": "dark",
+      "id": "button",
+      "tab": "design",
+      "width": 256,
+      "height": 540,
+      "scroll": 1288,
+      "controls": 101,
+      "checks": [],
+      "issues": [
+        [
+          "arrow",
+          "水平约束"
+        ],
+        [
+          "arrow",
+          "垂直约束"
+        ],
+        [
+          "arrow",
+          "混合模式"
+        ],
+        [
+          "arrow",
+          "文件字体"
+        ],
+        [
+          "arrow",
+          "填充类型"
+        ],
+        [
+          "arrow",
+          "导出倍率"
+        ],
+        [
+          "arrow",
+          "导出格式"
+        ]
+      ]
+    },
+    {
+      "theme": "dark",
+      "id": "button",
+      "tab": "prototype",
+      "width": 256,
+      "height": 540,
+      "scroll": 540,
+      "controls": 20,
+      "checks": [
+        [
+          "需要联网",
+          177,
+          18
+        ],
+        [
+          "重置目标滚动位置",
+          18,
+          18
+        ]
+      ],
+      "issues": [
+        [
+          "arrow",
+          "触发方式"
+        ],
+        [
+          "checkbox",
+          "需要联网",
+          177,
+          18
+        ],
+        [
+          "arrow",
+          "条件变量"
+        ],
+        [
+          "arrow",
+          "动作类型"
+        ],
+        [
+          "arrow",
+          "动作目标"
+        ],
+        [
+          "arrow",
+          "转场动画"
+        ],
+        [
+          "arrow",
+          "转场方向"
+        ],
+        [
+          "arrow",
+          "缓动曲线"
+        ],
+        [
+          "checkbox",
+          "重置目标滚动位置",
+          18,
+          18
+        ]
+      ]
+    },
+    {
+      "theme": "dark",
+      "id": "text",
+      "tab": "design",
+      "width": 256,
+      "height": 540,
+      "scroll": 1504,
+      "controls": 99,
+      "checks": [],
+      "issues": [
+        [
+          "arrow",
+          "宽度模式"
+        ],
+        [
+          "arrow",
+          "高度模式"
+        ],
+        [
+          "arrow",
+          "水平约束"
+        ],
+        [
+          "arrow",
+          "垂直约束"
+        ],
+        [
+          "arrow",
+          "混合模式"
+        ],
+        [
+          "arrow",
+          "文件字体"
+        ],
+        [
+          "arrow",
+          "导出倍率"
+        ],
+        [
+          "arrow",
+          "导出格式"
+        ]
+      ]
+    },
+    {
+      "theme": "dark",
+      "id": "text",
+      "tab": "prototype",
+      "width": 256,
+      "height": 540,
+      "scroll": 540,
+      "controls": 8,
+      "checks": [
+        [
+          "需要联网",
+          177,
+          18
+        ]
+      ],
+      "issues": [
+        [
+          "arrow",
+          "触发方式"
+        ],
+        [
+          "checkbox",
+          "需要联网",
+          177,
+          18
+        ],
+        [
+          "arrow",
+          "条件变量"
+        ]
+      ]
+    },
+    {
+      "theme": "dark",
+      "id": "ellipse",
+      "tab": "design",
+      "width": 256,
+      "height": 540,
+      "scroll": 890,
+      "controls": 65,
+      "checks": [],
+      "issues": [
+        [
+          "arrow",
+          "水平约束"
+        ],
+        [
+          "arrow",
+          "垂直约束"
+        ],
+        [
+          "arrow",
+          "混合模式"
+        ],
+        [
+          "arrow",
+          "填充类型"
+        ],
+        [
+          "arrow",
+          "导出倍率"
+        ],
+        [
+          "arrow",
+          "导出格式"
+        ]
+      ]
+    },
+    {
+      "theme": "dark",
+      "id": "ellipse",
+      "tab": "prototype",
+      "width": 256,
+      "height": 540,
+      "scroll": 540,
+      "controls": 8,
+      "checks": [
+        [
+          "需要联网",
+          177,
+          18
+        ]
+      ],
+      "issues": [
+        [
+          "arrow",
+          "触发方式"
+        ],
+        [
+          "checkbox",
+          "需要联网",
+          177,
+          18
+        ],
+        [
+          "arrow",
+          "条件变量"
+        ]
+      ]
+    },
+    {
+      "theme": "dark",
+      "id": "vector",
+      "tab": "design",
+      "width": 256,
+      "height": 540,
+      "scroll": 1113,
+      "controls": 80,
+      "checks": [
+        [
+          "填充路径",
+          18,
+          18
+        ]
+      ],
+      "issues": [
+        [
+          "arrow",
+          "水平约束"
+        ],
+        [
+          "arrow",
+          "垂直约束"
+        ],
+        [
+          "arrow",
+          "混合模式"
+        ],
+        [
+          "checkbox",
+          "填充路径",
+          18,
+          18
+        ],
+        [
+          "arrow",
+          "填充规则"
+        ],
+        [
+          "arrow",
+          "导出倍率"
+        ],
+        [
+          "arrow",
+          "导出格式"
+        ]
+      ]
+    },
+    {
+      "theme": "dark",
+      "id": "vector",
+      "tab": "prototype",
+      "width": 256,
+      "height": 540,
+      "scroll": 540,
+      "controls": 8,
+      "checks": [
+        [
+          "需要联网",
+          177,
+          18
+        ]
+      ],
+      "issues": [
+        [
+          "arrow",
+          "触发方式"
+        ],
+        [
+          "checkbox",
+          "需要联网",
+          177,
+          18
+        ],
+        [
+          "arrow",
+          "条件变量"
+        ]
+      ]
+    },
+    {
+      "theme": "dark",
+      "id": "line",
+      "tab": "design",
+      "width": 256,
+      "height": 540,
+      "scroll": 1043,
+      "controls": 76,
+      "checks": [
+        [
+          "填充路径",
+          18,
+          18
+        ]
+      ],
+      "issues": [
+        [
+          "arrow",
+          "水平约束"
+        ],
+        [
+          "arrow",
+          "垂直约束"
+        ],
+        [
+          "arrow",
+          "混合模式"
+        ],
+        [
+          "checkbox",
+          "填充路径",
+          18,
+          18
+        ],
+        [
+          "arrow",
+          "导出倍率"
+        ],
+        [
+          "arrow",
+          "导出格式"
+        ]
+      ]
+    },
+    {
+      "theme": "dark",
+      "id": "line",
+      "tab": "prototype",
+      "width": 256,
+      "height": 540,
+      "scroll": 540,
+      "controls": 8,
+      "checks": [
+        [
+          "需要联网",
+          177,
+          18
+        ]
+      ],
+      "issues": [
+        [
+          "arrow",
+          "触发方式"
+        ],
+        [
+          "checkbox",
+          "需要联网",
+          177,
+          18
+        ],
+        [
+          "arrow",
+          "条件变量"
+        ]
+      ]
+    },
+    {
+      "theme": "dark",
+      "id": "star",
+      "tab": "design",
+      "width": 256,
+      "height": 540,
+      "scroll": 1119,
+      "controls": 73,
+      "checks": [
+        [
+          "填充路径",
+          18,
+          18
+        ]
+      ],
+      "issues": [
+        [
+          "arrow",
+          "水平约束"
+        ],
+        [
+          "arrow",
+          "垂直约束"
+        ],
+        [
+          "arrow",
+          "混合模式"
+        ],
+        [
+          "checkbox",
+          "填充路径",
+          18,
+          18
+        ],
+        [
+          "arrow",
+          "填充规则"
+        ],
+        [
+          "arrow",
+          "导出倍率"
+        ],
+        [
+          "arrow",
+          "导出格式"
+        ]
+      ]
+    },
+    {
+      "theme": "dark",
+      "id": "star",
+      "tab": "prototype",
+      "width": 256,
+      "height": 540,
+      "scroll": 540,
+      "controls": 8,
+      "checks": [
+        [
+          "需要联网",
+          177,
+          18
+        ]
+      ],
+      "issues": [
+        [
+          "arrow",
+          "触发方式"
+        ],
+        [
+          "checkbox",
+          "需要联网",
+          177,
+          18
+        ],
+        [
+          "arrow",
+          "条件变量"
+        ]
+      ]
+    },
+    {
+      "theme": "dark",
+      "id": "polygon",
+      "tab": "design",
+      "width": 256,
+      "height": 540,
+      "scroll": 1082,
+      "controls": 72,
+      "checks": [
+        [
+          "填充路径",
+          18,
+          18
+        ]
+      ],
+      "issues": [
+        [
+          "arrow",
+          "水平约束"
+        ],
+        [
+          "arrow",
+          "垂直约束"
+        ],
+        [
+          "arrow",
+          "混合模式"
+        ],
+        [
+          "checkbox",
+          "填充路径",
+          18,
+          18
+        ],
+        [
+          "arrow",
+          "填充规则"
+        ],
+        [
+          "arrow",
+          "导出倍率"
+        ],
+        [
+          "arrow",
+          "导出格式"
+        ]
+      ]
+    },
+    {
+      "theme": "dark",
+      "id": "polygon",
+      "tab": "prototype",
+      "width": 256,
+      "height": 540,
+      "scroll": 540,
+      "controls": 8,
+      "checks": [
+        [
+          "需要联网",
+          177,
+          18
+        ]
+      ],
+      "issues": [
+        [
+          "arrow",
+          "触发方式"
+        ],
+        [
+          "checkbox",
+          "需要联网",
+          177,
+          18
+        ],
+        [
+          "arrow",
+          "条件变量"
+        ]
+      ]
+    },
+    {
+      "theme": "dark",
+      "id": "group",
+      "tab": "design",
+      "width": 256,
+      "height": 540,
+      "scroll": 910,
+      "controls": 67,
+      "checks": [],
+      "issues": [
+        [
+          "arrow",
+          "水平约束"
+        ],
+        [
+          "arrow",
+          "垂直约束"
+        ],
+        [
+          "arrow",
+          "混合模式"
+        ],
+        [
+          "arrow",
+          "导出倍率"
+        ],
+        [
+          "arrow",
+          "导出格式"
+        ]
+      ]
+    },
+    {
+      "theme": "dark",
+      "id": "group",
+      "tab": "prototype",
+      "width": 256,
+      "height": 540,
+      "scroll": 540,
+      "controls": 8,
+      "checks": [
+        [
+          "需要联网",
+          177,
+          18
+        ]
+      ],
+      "issues": [
+        [
+          "arrow",
+          "触发方式"
+        ],
+        [
+          "checkbox",
+          "需要联网",
+          177,
+          18
+        ],
+        [
+          "arrow",
+          "条件变量"
+        ]
+      ]
+    },
+    {
+      "theme": "dark",
+      "id": "child",
+      "tab": "design",
+      "width": 256,
+      "height": 540,
+      "scroll": 910,
+      "controls": 69,
+      "checks": [],
+      "issues": [
+        [
+          "arrow",
+          "水平约束"
+        ],
+        [
+          "arrow",
+          "垂直约束"
+        ],
+        [
+          "arrow",
+          "混合模式"
+        ],
+        [
+          "arrow",
+          "填充类型"
+        ],
+        [
+          "arrow",
+          "导出倍率"
+        ],
+        [
+          "arrow",
+          "导出格式"
+        ]
+      ]
+    },
+    {
+      "theme": "dark",
+      "id": "child",
+      "tab": "prototype",
+      "width": 256,
+      "height": 540,
+      "scroll": 540,
+      "controls": 8,
+      "checks": [
+        [
+          "需要联网",
+          177,
+          18
+        ]
+      ],
+      "issues": [
+        [
+          "arrow",
+          "触发方式"
+        ],
+        [
+          "checkbox",
+          "需要联网",
+          177,
+          18
+        ],
+        [
+          "arrow",
+          "条件变量"
+        ]
+      ]
+    },
+    {
+      "theme": "dark",
+      "id": "section",
+      "tab": "design",
+      "width": 256,
+      "height": 540,
+      "scroll": 991,
+      "controls": 82,
+      "checks": [],
+      "issues": [
+        [
+          "arrow",
+          "混合模式"
+        ],
+        [
+          "arrow",
+          "填充类型"
+        ],
+        [
+          "arrow",
+          "描边线型"
+        ],
+        [
+          "arrow",
+          "导出倍率"
+        ],
+        [
+          "arrow",
+          "导出格式"
+        ]
+      ]
+    },
+    {
+      "theme": "dark",
+      "id": "section",
+      "tab": "prototype",
+      "width": 256,
+      "height": 540,
+      "scroll": 540,
+      "controls": 8,
+      "checks": [
+        [
+          "需要联网",
+          177,
+          18
+        ]
+      ],
+      "issues": [
+        [
+          "arrow",
+          "触发方式"
+        ],
+        [
+          "checkbox",
+          "需要联网",
+          177,
+          18
+        ],
+        [
+          "arrow",
+          "条件变量"
+        ]
+      ]
+    },
+    {
+      "theme": "dark",
+      "id": "slice",
+      "tab": "design",
+      "width": 256,
+      "height": 540,
+      "scroll": 540,
+      "controls": 21,
+      "checks": [],
+      "issues": [
+        [
+          "arrow",
+          "导出倍率"
+        ],
+        [
+          "arrow",
+          "导出格式"
+        ]
+      ]
+    },
+    {
+      "theme": "dark",
+      "id": "slice",
+      "tab": "prototype",
+      "width": 256,
+      "height": 540,
+      "scroll": 540,
+      "controls": 8,
+      "checks": [
+        [
+          "需要联网",
+          177,
+          18
+        ]
+      ],
+      "issues": [
+        [
+          "arrow",
+          "触发方式"
+        ],
+        [
+          "checkbox",
+          "需要联网",
+          177,
+          18
+        ],
+        [
+          "arrow",
+          "条件变量"
+        ]
+      ]
+    },
+    {
+      "theme": "dark",
+      "id": "row",
+      "tab": "design",
+      "width": 256,
+      "height": 540,
+      "scroll": 1054,
+      "controls": 95,
+      "checks": [
+        [
+          "裁剪内容",
+          18,
+          18
+        ],
+        [
+          "跟随视口宽度",
+          18,
+          18
+        ]
+      ],
+      "issues": [
+        [
+          "arrow",
+          "宽度模式"
+        ],
+        [
+          "arrow",
+          "高度模式"
+        ],
+        [
+          "checkbox",
+          "裁剪内容",
+          18,
+          18
+        ],
+        [
+          "checkbox",
+          "跟随视口宽度",
+          18,
+          18
+        ],
+        [
+          "arrow",
+          "混合模式"
+        ],
+        [
+          "arrow",
+          "填充类型"
+        ],
+        [
+          "arrow",
+          "导出倍率"
+        ],
+        [
+          "arrow",
+          "导出格式"
+        ]
+      ]
+    },
+    {
+      "theme": "dark",
+      "id": "row",
+      "tab": "prototype",
+      "width": 256,
+      "height": 540,
+      "scroll": 540,
+      "controls": 10,
+      "checks": [
+        [
+          "需要联网",
+          177,
+          18
+        ]
+      ],
+      "issues": [
+        [
+          "arrow",
+          "溢出滚动"
+        ],
+        [
+          "arrow",
+          "触发方式"
+        ],
+        [
+          "checkbox",
+          "需要联网",
+          177,
+          18
+        ],
+        [
+          "arrow",
+          "条件变量"
+        ]
+      ]
+    },
+    {
+      "theme": "dark",
+      "id": "column",
+      "tab": "design",
+      "width": 256,
+      "height": 540,
+      "scroll": 1054,
+      "controls": 94,
+      "checks": [
+        [
+          "裁剪内容",
+          18,
+          18
+        ],
+        [
+          "跟随视口宽度",
+          18,
+          18
+        ]
+      ],
+      "issues": [
+        [
+          "arrow",
+          "宽度模式"
+        ],
+        [
+          "arrow",
+          "高度模式"
+        ],
+        [
+          "checkbox",
+          "裁剪内容",
+          18,
+          18
+        ],
+        [
+          "checkbox",
+          "跟随视口宽度",
+          18,
+          18
+        ],
+        [
+          "arrow",
+          "混合模式"
+        ],
+        [
+          "arrow",
+          "填充类型"
+        ],
+        [
+          "arrow",
+          "导出倍率"
+        ],
+        [
+          "arrow",
+          "导出格式"
+        ]
+      ]
+    },
+    {
+      "theme": "dark",
+      "id": "column",
+      "tab": "prototype",
+      "width": 256,
+      "height": 540,
+      "scroll": 540,
+      "controls": 10,
+      "checks": [
+        [
+          "需要联网",
+          177,
+          18
+        ]
+      ],
+      "issues": [
+        [
+          "arrow",
+          "溢出滚动"
+        ],
+        [
+          "arrow",
+          "触发方式"
+        ],
+        [
+          "checkbox",
+          "需要联网",
+          177,
+          18
+        ],
+        [
+          "arrow",
+          "条件变量"
+        ]
+      ]
+    },
+    {
+      "theme": "dark",
+      "id": "grid",
+      "tab": "design",
+      "width": 256,
+      "height": 540,
+      "scroll": 1597,
+      "controls": 119,
+      "checks": [
+        [
+          "裁剪内容",
+          18,
+          18
+        ],
+        [
+          "跟随视口宽度",
+          18,
+          18
+        ]
+      ],
+      "issues": [
+        [
+          "arrow",
+          "宽度模式"
+        ],
+        [
+          "arrow",
+          "高度模式"
+        ],
+        [
+          "checkbox",
+          "裁剪内容",
+          18,
+          18
+        ],
+        [
+          "checkbox",
+          "跟随视口宽度",
+          18,
+          18
+        ],
+        [
+          "arrow",
+          "grid样式"
+        ],
+        [
+          "arrow",
+          "轨道方向"
+        ],
+        [
+          "arrow",
+          "第 1 列模式"
+        ],
+        [
+          "arrow",
+          "第 2 列模式"
+        ],
+        [
+          "arrow",
+          "网格行高模式"
+        ],
+        [
+          "arrow",
+          "混合模式"
+        ],
+        [
+          "arrow",
+          "填充类型"
+        ],
+        [
+          "arrow",
+          "导出倍率"
+        ],
+        [
+          "arrow",
+          "导出格式"
+        ]
+      ]
+    },
+    {
+      "theme": "dark",
+      "id": "grid",
+      "tab": "prototype",
+      "width": 256,
+      "height": 540,
+      "scroll": 540,
+      "controls": 10,
+      "checks": [
+        [
+          "需要联网",
+          177,
+          18
+        ]
+      ],
+      "issues": [
+        [
+          "arrow",
+          "溢出滚动"
+        ],
+        [
+          "arrow",
+          "触发方式"
+        ],
+        [
+          "checkbox",
+          "需要联网",
+          177,
+          18
+        ],
+        [
+          "arrow",
+          "条件变量"
+        ]
+      ]
+    },
+    {
+      "theme": "dark",
+      "id": "grid-cell",
+      "tab": "design",
+      "width": 256,
+      "height": 540,
+      "scroll": 975,
+      "controls": 74,
+      "checks": [],
+      "issues": [
+        [
+          "arrow",
+          "宽度模式"
+        ],
+        [
+          "arrow",
+          "高度模式"
+        ],
+        [
+          "arrow",
+          "单元格位置"
+        ],
+        [
+          "arrow",
+          "混合模式"
+        ],
+        [
+          "arrow",
+          "填充类型"
+        ],
+        [
+          "arrow",
+          "导出倍率"
+        ],
+        [
+          "arrow",
+          "导出格式"
+        ]
+      ]
+    },
+    {
+      "theme": "dark",
+      "id": "grid-cell",
+      "tab": "prototype",
+      "width": 256,
+      "height": 540,
+      "scroll": 540,
+      "controls": 8,
+      "checks": [
+        [
+          "需要联网",
+          177,
+          18
+        ]
+      ],
+      "issues": [
+        [
+          "arrow",
+          "触发方式"
+        ],
+        [
+          "checkbox",
+          "需要联网",
+          177,
+          18
+        ],
+        [
+          "arrow",
+          "条件变量"
+        ]
+      ]
+    },
+    {
+      "theme": "dark",
+      "id": "rich-text",
+      "tab": "design",
+      "width": 256,
+      "height": 540,
+      "scroll": 1150,
+      "controls": 91,
+      "checks": [],
+      "issues": [
+        [
+          "arrow",
+          "宽度模式"
+        ],
+        [
+          "arrow",
+          "高度模式"
+        ],
+        [
+          "arrow",
+          "混合模式"
+        ],
+        [
+          "arrow",
+          "文件字体"
+        ],
+        [
+          "arrow",
+          "导出倍率"
+        ],
+        [
+          "arrow",
+          "导出格式"
+        ]
+      ]
+    },
+    {
+      "theme": "dark",
+      "id": "rich-text",
+      "tab": "prototype",
+      "width": 256,
+      "height": 540,
+      "scroll": 540,
+      "controls": 8,
+      "checks": [
+        [
+          "需要联网",
+          177,
+          18
+        ]
+      ],
+      "issues": [
+        [
+          "arrow",
+          "触发方式"
+        ],
+        [
+          "checkbox",
+          "需要联网",
+          177,
+          18
+        ],
+        [
+          "arrow",
+          "条件变量"
+        ]
+      ]
+    },
+    {
+      "theme": "dark",
+      "id": "mask",
+      "tab": "design",
+      "width": 256,
+      "height": 540,
+      "scroll": 947,
+      "controls": 68,
+      "checks": [],
+      "issues": [
+        [
+          "arrow",
+          "水平约束"
+        ],
+        [
+          "arrow",
+          "垂直约束"
+        ],
+        [
+          "arrow",
+          "混合模式"
+        ],
+        [
+          "arrow",
+          "导出倍率"
+        ],
+        [
+          "arrow",
+          "导出格式"
+        ]
+      ]
+    },
+    {
+      "theme": "dark",
+      "id": "mask",
+      "tab": "prototype",
+      "width": 256,
+      "height": 540,
+      "scroll": 540,
+      "controls": 8,
+      "checks": [
+        [
+          "需要联网",
+          177,
+          18
+        ]
+      ],
+      "issues": [
+        [
+          "arrow",
+          "触发方式"
+        ],
+        [
+          "checkbox",
+          "需要联网",
+          177,
+          18
+        ],
+        [
+          "arrow",
+          "条件变量"
+        ]
+      ]
+    },
+    {
+      "theme": "dark",
+      "id": "mask-source",
+      "tab": "design",
+      "width": 256,
+      "height": 540,
+      "scroll": 890,
+      "controls": 65,
+      "checks": [],
+      "issues": [
+        [
+          "arrow",
+          "水平约束"
+        ],
+        [
+          "arrow",
+          "垂直约束"
+        ],
+        [
+          "arrow",
+          "混合模式"
+        ],
+        [
+          "arrow",
+          "填充类型"
+        ],
+        [
+          "arrow",
+          "导出倍率"
+        ],
+        [
+          "arrow",
+          "导出格式"
+        ]
+      ]
+    },
+    {
+      "theme": "dark",
+      "id": "mask-source",
+      "tab": "prototype",
+      "width": 256,
+      "height": 540,
+      "scroll": 540,
+      "controls": 8,
+      "checks": [
+        [
+          "需要联网",
+          177,
+          18
+        ]
+      ],
+      "issues": [
+        [
+          "arrow",
+          "触发方式"
+        ],
+        [
+          "checkbox",
+          "需要联网",
+          177,
+          18
+        ],
+        [
+          "arrow",
+          "条件变量"
+        ]
+      ]
+    },
+    {
+      "theme": "dark",
+      "id": "masked",
+      "tab": "design",
+      "width": 256,
+      "height": 540,
+      "scroll": 910,
+      "controls": 69,
+      "checks": [],
+      "issues": [
+        [
+          "arrow",
+          "水平约束"
+        ],
+        [
+          "arrow",
+          "垂直约束"
+        ],
+        [
+          "arrow",
+          "混合模式"
+        ],
+        [
+          "arrow",
+          "填充类型"
+        ],
+        [
+          "arrow",
+          "导出倍率"
+        ],
+        [
+          "arrow",
+          "导出格式"
+        ]
+      ]
+    },
+    {
+      "theme": "dark",
+      "id": "masked",
+      "tab": "prototype",
+      "width": 256,
+      "height": 540,
+      "scroll": 540,
+      "controls": 8,
+      "checks": [
+        [
+          "需要联网",
+          177,
+          18
+        ]
+      ],
+      "issues": [
+        [
+          "arrow",
+          "触发方式"
+        ],
+        [
+          "checkbox",
+          "需要联网",
+          177,
+          18
+        ],
+        [
+          "arrow",
+          "条件变量"
+        ]
+      ]
+    },
+    {
+      "theme": "dark",
+      "id": "boolean",
+      "tab": "design",
+      "width": 256,
+      "height": 540,
+      "scroll": 949,
+      "controls": 67,
+      "checks": [],
+      "issues": [
+        [
+          "arrow",
+          "布尔运算类型"
+        ],
+        [
+          "arrow",
+          "水平约束"
+        ],
+        [
+          "arrow",
+          "垂直约束"
+        ],
+        [
+          "arrow",
+          "混合模式"
+        ],
+        [
+          "arrow",
+          "导出倍率"
+        ],
+        [
+          "arrow",
+          "导出格式"
+        ]
+      ]
+    },
+    {
+      "theme": "dark",
+      "id": "boolean",
+      "tab": "prototype",
+      "width": 256,
+      "height": 540,
+      "scroll": 540,
+      "controls": 8,
+      "checks": [
+        [
+          "需要联网",
+          177,
+          18
+        ]
+      ],
+      "issues": [
+        [
+          "arrow",
+          "触发方式"
+        ],
+        [
+          "checkbox",
+          "需要联网",
+          177,
+          18
+        ],
+        [
+          "arrow",
+          "条件变量"
+        ]
+      ]
+    },
+    {
+      "theme": "dark",
+      "id": "operand",
+      "tab": "design",
+      "width": 256,
+      "height": 540,
+      "scroll": 910,
+      "controls": 69,
+      "checks": [],
+      "issues": [
+        [
+          "arrow",
+          "水平约束"
+        ],
+        [
+          "arrow",
+          "垂直约束"
+        ],
+        [
+          "arrow",
+          "混合模式"
+        ],
+        [
+          "arrow",
+          "填充类型"
+        ],
+        [
+          "arrow",
+          "导出倍率"
+        ],
+        [
+          "arrow",
+          "导出格式"
+        ]
+      ]
+    },
+    {
+      "theme": "dark",
+      "id": "operand",
+      "tab": "prototype",
+      "width": 256,
+      "height": 540,
+      "scroll": 540,
+      "controls": 8,
+      "checks": [
+        [
+          "需要联网",
+          177,
+          18
+        ]
+      ],
+      "issues": [
+        [
+          "arrow",
+          "触发方式"
+        ],
+        [
+          "checkbox",
+          "需要联网",
+          177,
+          18
+        ],
+        [
+          "arrow",
+          "条件变量"
+        ]
+      ]
+    },
+    {
+      "theme": "dark",
+      "id": "cut",
+      "tab": "design",
+      "width": 256,
+      "height": 540,
+      "scroll": 890,
+      "controls": 65,
+      "checks": [],
+      "issues": [
+        [
+          "arrow",
+          "水平约束"
+        ],
+        [
+          "arrow",
+          "垂直约束"
+        ],
+        [
+          "arrow",
+          "混合模式"
+        ],
+        [
+          "arrow",
+          "填充类型"
+        ],
+        [
+          "arrow",
+          "导出倍率"
+        ],
+        [
+          "arrow",
+          "导出格式"
+        ]
+      ]
+    },
+    {
+      "theme": "dark",
+      "id": "cut",
+      "tab": "prototype",
+      "width": 256,
+      "height": 540,
+      "scroll": 540,
+      "controls": 8,
+      "checks": [
+        [
+          "需要联网",
+          177,
+          18
+        ]
+      ],
+      "issues": [
+        [
+          "arrow",
+          "触发方式"
+        ],
+        [
+          "checkbox",
+          "需要联网",
+          177,
+          18
+        ],
+        [
+          "arrow",
+          "条件变量"
+        ]
+      ]
+    },
+    {
+      "theme": "dark",
+      "id": "locked",
+      "tab": "design",
+      "width": 256,
+      "height": 540,
+      "scroll": 910,
+      "controls": 69,
+      "checks": [],
+      "issues": [
+        [
+          "arrow",
+          "水平约束"
+        ],
+        [
+          "arrow",
+          "垂直约束"
+        ],
+        [
+          "arrow",
+          "混合模式"
+        ],
+        [
+          "arrow",
+          "填充类型"
+        ],
+        [
+          "arrow",
+          "导出倍率"
+        ],
+        [
+          "arrow",
+          "导出格式"
+        ]
+      ]
+    },
+    {
+      "theme": "dark",
+      "id": "locked",
+      "tab": "prototype",
+      "width": 256,
+      "height": 540,
+      "scroll": 540,
+      "controls": 8,
+      "checks": [
+        [
+          "需要联网",
+          177,
+          18
+        ]
+      ],
+      "issues": [
+        [
+          "arrow",
+          "触发方式"
+        ],
+        [
+          "checkbox",
+          "需要联网",
+          177,
+          18
+        ],
+        [
+          "arrow",
+          "条件变量"
+        ]
+      ]
+    },
+    {
+      "theme": "dark",
+      "id": "hidden",
+      "tab": "design",
+      "width": 256,
+      "height": 540,
+      "scroll": 910,
+      "controls": 69,
+      "checks": [],
+      "issues": [
+        [
+          "arrow",
+          "水平约束"
+        ],
+        [
+          "arrow",
+          "垂直约束"
+        ],
+        [
+          "arrow",
+          "混合模式"
+        ],
+        [
+          "arrow",
+          "填充类型"
+        ],
+        [
+          "arrow",
+          "导出倍率"
+        ],
+        [
+          "arrow",
+          "导出格式"
+        ]
+      ]
+    },
+    {
+      "theme": "dark",
+      "id": "hidden",
+      "tab": "prototype",
+      "width": 256,
+      "height": 540,
+      "scroll": 540,
+      "controls": 8,
+      "checks": [
+        [
+          "需要联网",
+          177,
+          18
+        ]
+      ],
+      "issues": [
+        [
+          "arrow",
+          "触发方式"
+        ],
+        [
+          "checkbox",
+          "需要联网",
+          177,
+          18
+        ],
+        [
+          "arrow",
+          "条件变量"
+        ]
+      ]
+    },
+    {
+      "theme": "dark",
+      "id": "image",
+      "tab": "design",
+      "width": 256,
+      "height": 540,
+      "scroll": 1549,
+      "controls": 97,
+      "checks": [],
+      "issues": [
+        [
+          "arrow",
+          "水平约束"
+        ],
+        [
+          "arrow",
+          "垂直约束"
+        ],
+        [
+          "arrow",
+          "混合模式"
+        ],
+        [
+          "arrow",
+          "填充类型"
+        ],
+        [
+          "arrow",
+          "图像适配"
+        ],
+        [
+          "input",
+          "AI 生图或换背景提示词",
+          -16
+        ],
+        [
+          "arrow",
+          "导出倍率"
+        ],
+        [
+          "arrow",
+          "导出格式"
+        ]
+      ]
+    },
+    {
+      "theme": "dark",
+      "id": "image",
+      "tab": "prototype",
+      "width": 256,
+      "height": 540,
+      "scroll": 540,
+      "controls": 8,
+      "checks": [
+        [
+          "需要联网",
+          177,
+          18
+        ]
+      ],
+      "issues": [
+        [
+          "arrow",
+          "触发方式"
+        ],
+        [
+          "checkbox",
+          "需要联网",
+          177,
+          18
+        ],
+        [
+          "arrow",
+          "条件变量"
+        ]
+      ]
+    },
+    {
+      "theme": "dark",
+      "id": "effects",
+      "tab": "design",
+      "width": 256,
+      "height": 540,
+      "scroll": 1754,
+      "controls": 125,
+      "checks": [
+        [
+          "内阴影",
+          18,
+          18
+        ]
+      ],
+      "issues": [
+        [
+          "arrow",
+          "水平约束"
+        ],
+        [
+          "arrow",
+          "垂直约束"
+        ],
+        [
+          "arrow",
+          "混合模式"
+        ],
+        [
+          "arrow",
+          "填充类型"
+        ],
+        [
+          "arrow",
+          "色标 1 颜色变量"
+        ],
+        [
+          "arrow",
+          "色标 2 颜色变量"
+        ],
+        [
+          "arrow",
+          "描边线型"
+        ],
+        [
+          "checkbox",
+          "内阴影",
+          18,
+          18
+        ],
+        [
+          "arrow",
+          "导出倍率"
+        ],
+        [
+          "arrow",
+          "导出格式"
+        ]
+      ]
+    },
+    {
+      "theme": "dark",
+      "id": "effects",
+      "tab": "prototype",
+      "width": 256,
+      "height": 540,
+      "scroll": 540,
+      "controls": 8,
+      "checks": [
+        [
+          "需要联网",
+          177,
+          18
+        ]
+      ],
+      "issues": [
+        [
+          "arrow",
+          "触发方式"
+        ],
+        [
+          "checkbox",
+          "需要联网",
+          177,
+          18
+        ],
+        [
+          "arrow",
+          "条件变量"
+        ]
+      ]
+    },
+    {
+      "theme": "dark",
+      "id": "guides",
+      "tab": "design",
+      "width": 256,
+      "height": 540,
+      "scroll": 1484,
+      "controls": 106,
+      "checks": [
+        [
+          "裁剪内容",
+          18,
+          18
+        ],
+        [
+          "跟随视口宽度",
+          18,
+          18
+        ]
+      ],
+      "issues": [
+        [
+          "checkbox",
+          "裁剪内容",
+          18,
+          18
+        ],
+        [
+          "checkbox",
+          "跟随视口宽度",
+          18,
+          18
+        ],
+        [
+          "arrow",
+          "混合模式"
+        ],
+        [
+          "arrow",
+          "填充类型"
+        ],
+        [
+          "arrow",
+          "参考网格 1 类型"
+        ],
+        [
+          "arrow",
+          "参考网格对齐方式"
+        ],
+        [
+          "arrow",
+          "参考网格 2 类型"
+        ],
+        [
+          "arrow",
+          "参考网格 3 类型"
+        ],
+        [
+          "arrow",
+          "导出倍率"
+        ],
+        [
+          "arrow",
+          "导出格式"
+        ],
+        [
+          "arrow",
+          "父容器"
+        ]
+      ]
+    },
+    {
+      "theme": "dark",
+      "id": "guides",
+      "tab": "prototype",
+      "width": 256,
+      "height": 540,
+      "scroll": 540,
+      "controls": 10,
+      "checks": [
+        [
+          "需要联网",
+          177,
+          18
+        ]
+      ],
+      "issues": [
+        [
+          "arrow",
+          "溢出滚动"
+        ],
+        [
+          "arrow",
+          "触发方式"
+        ],
+        [
+          "checkbox",
+          "需要联网",
+          177,
+          18
+        ],
+        [
+          "arrow",
+          "条件变量"
+        ]
+      ]
+    },
+    {
+      "theme": "dark",
+      "id": "control-button",
+      "tab": "design",
+      "width": 256,
+      "height": 540,
+      "scroll": 861,
+      "controls": 70,
+      "checks": [],
+      "issues": [
+        [
+          "arrow",
+          "宽度模式"
+        ],
+        [
+          "arrow",
+          "高度模式"
+        ],
+        [
+          "arrow",
+          "混合模式"
+        ],
+        [
+          "arrow",
+          "填充类型"
+        ],
+        [
+          "arrow",
+          "导出倍率"
+        ],
+        [
+          "arrow",
+          "导出格式"
+        ]
+      ]
+    },
+    {
+      "theme": "dark",
+      "id": "control-button",
+      "tab": "prototype",
+      "width": 256,
+      "height": 540,
+      "scroll": 540,
+      "controls": 8,
+      "checks": [
+        [
+          "需要联网",
+          177,
+          18
+        ]
+      ],
+      "issues": [
+        [
+          "arrow",
+          "触发方式"
+        ],
+        [
+          "checkbox",
+          "需要联网",
+          177,
+          18
+        ],
+        [
+          "arrow",
+          "条件变量"
+        ]
+      ]
+    },
+    {
+      "theme": "dark",
+      "id": "control-switch",
+      "tab": "design",
+      "width": 256,
+      "height": 540,
+      "scroll": 1008,
+      "controls": 77,
+      "checks": [],
+      "issues": [
+        [
+          "arrow",
+          "宽度模式"
+        ],
+        [
+          "arrow",
+          "高度模式"
+        ],
+        [
+          "arrow",
+          "混合模式"
+        ],
+        [
+          "arrow",
+          "填充类型"
+        ],
+        [
+          "arrow",
+          "导出倍率"
+        ],
+        [
+          "arrow",
+          "导出格式"
+        ]
+      ]
+    },
+    {
+      "theme": "dark",
+      "id": "control-switch",
+      "tab": "prototype",
+      "width": 256,
+      "height": 540,
+      "scroll": 540,
+      "controls": 7,
+      "checks": [
+        [
+          "需要联网",
+          177,
+          18
+        ]
+      ],
+      "issues": [
+        [
+          "checkbox",
+          "需要联网",
+          177,
+          18
+        ],
+        [
+          "arrow",
+          "条件变量"
+        ]
+      ]
+    },
+    {
+      "theme": "dark",
+      "id": "control-checkbox",
+      "tab": "design",
+      "width": 256,
+      "height": 540,
+      "scroll": 861,
+      "controls": 70,
+      "checks": [],
+      "issues": [
+        [
+          "arrow",
+          "宽度模式"
+        ],
+        [
+          "arrow",
+          "高度模式"
+        ],
+        [
+          "arrow",
+          "混合模式"
+        ],
+        [
+          "arrow",
+          "填充类型"
+        ],
+        [
+          "arrow",
+          "导出倍率"
+        ],
+        [
+          "arrow",
+          "导出格式"
+        ]
+      ]
+    },
+    {
+      "theme": "dark",
+      "id": "control-checkbox",
+      "tab": "prototype",
+      "width": 256,
+      "height": 540,
+      "scroll": 540,
+      "controls": 7,
+      "checks": [
+        [
+          "需要联网",
+          177,
+          18
+        ]
+      ],
+      "issues": [
+        [
+          "checkbox",
+          "需要联网",
+          177,
+          18
+        ],
+        [
+          "arrow",
+          "条件变量"
+        ]
+      ]
+    },
+    {
+      "theme": "dark",
+      "id": "control-textfield",
+      "tab": "design",
+      "width": 256,
+      "height": 540,
+      "scroll": 861,
+      "controls": 70,
+      "checks": [],
+      "issues": [
+        [
+          "arrow",
+          "宽度模式"
+        ],
+        [
+          "arrow",
+          "高度模式"
+        ],
+        [
+          "arrow",
+          "混合模式"
+        ],
+        [
+          "arrow",
+          "填充类型"
+        ],
+        [
+          "arrow",
+          "导出倍率"
+        ],
+        [
+          "arrow",
+          "导出格式"
+        ]
+      ]
+    },
+    {
+      "theme": "dark",
+      "id": "control-textfield",
+      "tab": "prototype",
+      "width": 256,
+      "height": 540,
+      "scroll": 540,
+      "controls": 7,
+      "checks": [
+        [
+          "需要联网",
+          177,
+          18
+        ]
+      ],
+      "issues": [
+        [
+          "checkbox",
+          "需要联网",
+          177,
+          18
+        ],
+        [
+          "arrow",
+          "条件变量"
+        ]
+      ]
+    },
+    {
+      "theme": "dark",
+      "id": "control-slider",
+      "tab": "design",
+      "width": 256,
+      "height": 540,
+      "scroll": 861,
+      "controls": 70,
+      "checks": [],
+      "issues": [
+        [
+          "arrow",
+          "宽度模式"
+        ],
+        [
+          "arrow",
+          "高度模式"
+        ],
+        [
+          "arrow",
+          "混合模式"
+        ],
+        [
+          "arrow",
+          "填充类型"
+        ],
+        [
+          "arrow",
+          "导出倍率"
+        ],
+        [
+          "arrow",
+          "导出格式"
+        ]
+      ]
+    },
+    {
+      "theme": "dark",
+      "id": "control-slider",
+      "tab": "prototype",
+      "width": 256,
+      "height": 540,
+      "scroll": 540,
+      "controls": 7,
+      "checks": [
+        [
+          "需要联网",
+          177,
+          18
+        ]
+      ],
+      "issues": [
+        [
+          "checkbox",
+          "需要联网",
+          177,
+          18
+        ],
+        [
+          "arrow",
+          "条件变量"
+        ]
+      ]
+    },
+    {
+      "theme": "dark",
+      "id": "control-stepper",
+      "tab": "design",
+      "width": 256,
+      "height": 540,
+      "scroll": 861,
+      "controls": 70,
+      "checks": [],
+      "issues": [
+        [
+          "arrow",
+          "宽度模式"
+        ],
+        [
+          "arrow",
+          "高度模式"
+        ],
+        [
+          "arrow",
+          "混合模式"
+        ],
+        [
+          "arrow",
+          "填充类型"
+        ],
+        [
+          "arrow",
+          "导出倍率"
+        ],
+        [
+          "arrow",
+          "导出格式"
+        ]
+      ]
+    },
+    {
+      "theme": "dark",
+      "id": "control-stepper",
+      "tab": "prototype",
+      "width": 256,
+      "height": 540,
+      "scroll": 540,
+      "controls": 7,
+      "checks": [
+        [
+          "需要联网",
+          177,
+          18
+        ]
+      ],
+      "issues": [
+        [
+          "checkbox",
+          "需要联网",
+          177,
+          18
+        ],
+        [
+          "arrow",
+          "条件变量"
+        ]
+      ]
+    },
+    {
+      "theme": "dark",
+      "id": "control-segmented",
+      "tab": "design",
+      "width": 256,
+      "height": 540,
+      "scroll": 861,
+      "controls": 70,
+      "checks": [],
+      "issues": [
+        [
+          "arrow",
+          "宽度模式"
+        ],
+        [
+          "arrow",
+          "高度模式"
+        ],
+        [
+          "arrow",
+          "混合模式"
+        ],
+        [
+          "arrow",
+          "填充类型"
+        ],
+        [
+          "arrow",
+          "导出倍率"
+        ],
+        [
+          "arrow",
+          "导出格式"
+        ]
+      ]
+    },
+    {
+      "theme": "dark",
+      "id": "control-segmented",
+      "tab": "prototype",
+      "width": 256,
+      "height": 540,
+      "scroll": 540,
+      "controls": 7,
+      "checks": [
+        [
+          "需要联网",
+          177,
+          18
+        ]
+      ],
+      "issues": [
+        [
+          "checkbox",
+          "需要联网",
+          177,
+          18
+        ],
+        [
+          "arrow",
+          "条件变量"
+        ]
+      ]
+    },
+    {
+      "theme": "dark",
+      "id": "control-progress",
+      "tab": "design",
+      "width": 256,
+      "height": 540,
+      "scroll": 861,
+      "controls": 70,
+      "checks": [],
+      "issues": [
+        [
+          "arrow",
+          "宽度模式"
+        ],
+        [
+          "arrow",
+          "高度模式"
+        ],
+        [
+          "arrow",
+          "混合模式"
+        ],
+        [
+          "arrow",
+          "填充类型"
+        ],
+        [
+          "arrow",
+          "导出倍率"
+        ],
+        [
+          "arrow",
+          "导出格式"
+        ]
+      ]
+    },
+    {
+      "theme": "dark",
+      "id": "control-progress",
+      "tab": "prototype",
+      "width": 256,
+      "height": 540,
+      "scroll": 540,
+      "controls": 7,
+      "checks": [
+        [
+          "需要联网",
+          177,
+          18
+        ]
+      ],
+      "issues": [
+        [
+          "checkbox",
+          "需要联网",
+          177,
+          18
+        ],
+        [
+          "arrow",
+          "条件变量"
+        ]
+      ]
+    },
+    {
+      "theme": "dark",
+      "id": "bound",
+      "tab": "design",
+      "width": 256,
+      "height": 540,
+      "scroll": 910,
+      "controls": 70,
+      "checks": [],
+      "issues": [
+        [
+          "arrow",
+          "水平约束"
+        ],
+        [
+          "arrow",
+          "垂直约束"
+        ],
+        [
+          "arrow",
+          "混合模式"
+        ],
+        [
+          "arrow",
+          "填充类型"
+        ],
+        [
+          "arrow",
+          "导出倍率"
+        ],
+        [
+          "arrow",
+          "导出格式"
+        ]
+      ]
+    },
+    {
+      "theme": "dark",
+      "id": "bound",
+      "tab": "prototype",
+      "width": 256,
+      "height": 540,
+      "scroll": 903,
+      "controls": 36,
+      "checks": [
+        [
+          "需要联网",
+          177,
+          18
+        ],
+        [
+          "需要联网",
+          153,
+          18
+        ]
+      ],
+      "issues": [
+        [
+          "arrow",
+          "触发方式"
+        ],
+        [
+          "checkbox",
+          "需要联网",
+          177,
+          18
+        ],
+        [
+          "arrow",
+          "条件变量"
+        ],
+        [
+          "arrow",
+          "比较方式"
+        ],
+        [
+          "arrow",
+          "值"
+        ],
+        [
+          "arrow",
+          "动作类型"
+        ],
+        [
+          "arrow",
+          "动作目标"
+        ],
+        [
+          "arrow",
+          "转场动画"
+        ],
+        [
+          "arrow",
+          "浮层位置"
+        ],
+        [
+          "arrow",
+          "动作类型"
+        ],
+        [
+          "arrow",
+          "赋值类型"
+        ],
+        [
+          "arrow",
+          "目标变量"
+        ],
+        [
+          "arrow",
+          "值"
+        ],
+        [
+          "arrow",
+          "交互 2 触发方式"
+        ],
+        [
+          "checkbox",
+          "需要联网",
+          153,
+          18
+        ],
+        [
+          "arrow",
+          "交互 2 条件变量"
+        ],
+        [
+          "arrow",
+          "交互 2 动作类型"
+        ]
+      ]
+    },
+    {
+      "theme": "dark",
+      "id": "component-set",
+      "tab": "design",
+      "width": 256,
+      "height": 540,
+      "scroll": 975,
+      "controls": 69,
+      "checks": [],
+      "issues": [
+        [
+          "arrow",
+          "混合模式"
+        ],
+        [
+          "arrow",
+          "导出倍率"
+        ],
+        [
+          "arrow",
+          "导出格式"
+        ]
+      ]
+    },
+    {
+      "theme": "dark",
+      "id": "component-set",
+      "tab": "prototype",
+      "width": 256,
+      "height": 540,
+      "scroll": 540,
+      "controls": 8,
+      "checks": [
+        [
+          "需要联网",
+          177,
+          18
+        ]
+      ],
+      "issues": [
+        [
+          "arrow",
+          "触发方式"
+        ],
+        [
+          "checkbox",
+          "需要联网",
+          177,
+          18
+        ],
+        [
+          "arrow",
+          "条件变量"
+        ]
+      ]
+    },
+    {
+      "theme": "dark",
+      "id": "master-normal",
+      "tab": "design",
+      "width": 256,
+      "height": 540,
+      "scroll": 1853,
+      "controls": 107,
+      "checks": [
+        [
+          "裁剪内容",
+          18,
+          18
+        ]
+      ],
+      "issues": [
+        [
+          "arrow",
+          "选择变体属性"
+        ],
+        [
+          "arrow",
+          "组件属性类型"
+        ],
+        [
+          "arrow",
+          "属性目标图层"
+        ],
+        [
+          "checkbox",
+          "裁剪内容",
+          18,
+          18
+        ],
+        [
+          "arrow",
+          "水平约束"
+        ],
+        [
+          "arrow",
+          "垂直约束"
+        ],
+        [
+          "arrow",
+          "混合模式"
+        ],
+        [
+          "arrow",
+          "填充类型"
+        ],
+        [
+          "arrow",
+          "导出倍率"
+        ],
+        [
+          "arrow",
+          "导出格式"
+        ],
+        [
+          "arrow",
+          "父容器"
+        ]
+      ]
+    },
+    {
+      "theme": "dark",
+      "id": "master-normal",
+      "tab": "prototype",
+      "width": 256,
+      "height": 540,
+      "scroll": 540,
+      "controls": 9,
+      "checks": [
+        [
+          "需要联网",
+          177,
+          18
+        ]
+      ],
+      "issues": [
+        [
+          "arrow",
+          "溢出滚动"
+        ],
+        [
+          "arrow",
+          "触发方式"
+        ],
+        [
+          "checkbox",
+          "需要联网",
+          177,
+          18
+        ],
+        [
+          "arrow",
+          "条件变量"
+        ]
+      ]
+    },
+    {
+      "theme": "dark",
+      "id": "title-normal",
+      "tab": "design",
+      "width": 256,
+      "height": 540,
+      "scroll": 1233,
+      "controls": 92,
+      "checks": [],
+      "issues": [
+        [
+          "arrow",
+          "宽度模式"
+        ],
+        [
+          "arrow",
+          "高度模式"
+        ],
+        [
+          "arrow",
+          "水平约束"
+        ],
+        [
+          "arrow",
+          "垂直约束"
+        ],
+        [
+          "arrow",
+          "混合模式"
+        ],
+        [
+          "arrow",
+          "文件字体"
+        ],
+        [
+          "arrow",
+          "导出倍率"
+        ],
+        [
+          "arrow",
+          "导出格式"
+        ]
+      ]
+    },
+    {
+      "theme": "dark",
+      "id": "title-normal",
+      "tab": "prototype",
+      "width": 256,
+      "height": 540,
+      "scroll": 540,
+      "controls": 8,
+      "checks": [
+        [
+          "需要联网",
+          177,
+          18
+        ]
+      ],
+      "issues": [
+        [
+          "arrow",
+          "触发方式"
+        ],
+        [
+          "checkbox",
+          "需要联网",
+          177,
+          18
+        ],
+        [
+          "arrow",
+          "条件变量"
+        ]
+      ]
+    },
+    {
+      "theme": "dark",
+      "id": "instance-normal",
+      "tab": "design",
+      "width": 256,
+      "height": 540,
+      "scroll": 1163,
+      "controls": 84,
+      "checks": [
+        [
+          "实例属性 显示标题",
+          18,
+          18
+        ],
+        [
+          "裁剪内容",
+          18,
+          18
+        ],
+        [
+          "跟随视口宽度",
+          18,
+          18
+        ]
+      ],
+      "issues": [
+        [
+          "arrow",
+          "替换实例组件"
+        ],
+        [
+          "checkbox",
+          "实例属性 显示标题",
+          18,
+          18
+        ],
+        [
+          "arrow",
+          "实例 状态"
+        ],
+        [
+          "checkbox",
+          "裁剪内容",
+          18,
+          18
+        ],
+        [
+          "checkbox",
+          "跟随视口宽度",
+          18,
+          18
+        ],
+        [
+          "arrow",
+          "混合模式"
+        ],
+        [
+          "arrow",
+          "填充类型"
+        ],
+        [
+          "arrow",
+          "导出倍率"
+        ],
+        [
+          "arrow",
+          "导出格式"
+        ]
+      ]
+    },
+    {
+      "theme": "dark",
+      "id": "instance-normal",
+      "tab": "prototype",
+      "width": 256,
+      "height": 540,
+      "scroll": 540,
+      "controls": 10,
+      "checks": [
+        [
+          "需要联网",
+          177,
+          18
+        ]
+      ],
+      "issues": [
+        [
+          "arrow",
+          "溢出滚动"
+        ],
+        [
+          "arrow",
+          "触发方式"
+        ],
+        [
+          "checkbox",
+          "需要联网",
+          177,
+          18
+        ],
+        [
+          "arrow",
+          "条件变量"
+        ]
+      ]
+    },
+    {
+      "theme": "dark",
+      "id": "nested-normal",
+      "tab": "design",
+      "width": 256,
+      "height": 540,
+      "scroll": 1341,
+      "controls": 93,
+      "checks": [],
+      "issues": [
+        [
+          "arrow",
+          "宽度模式"
+        ],
+        [
+          "arrow",
+          "高度模式"
+        ],
+        [
+          "arrow",
+          "水平约束"
+        ],
+        [
+          "arrow",
+          "垂直约束"
+        ],
+        [
+          "arrow",
+          "混合模式"
+        ],
+        [
+          "arrow",
+          "文件字体"
+        ],
+        [
+          "arrow",
+          "导出倍率"
+        ],
+        [
+          "arrow",
+          "导出格式"
+        ]
+      ]
+    },
+    {
+      "theme": "dark",
+      "id": "nested-normal",
+      "tab": "prototype",
+      "width": 256,
+      "height": 540,
+      "scroll": 540,
+      "controls": 8,
+      "checks": [
+        [
+          "需要联网",
+          177,
+          18
+        ]
+      ],
+      "issues": [
+        [
+          "arrow",
+          "触发方式"
+        ],
+        [
+          "checkbox",
+          "需要联网",
+          177,
+          18
+        ],
+        [
+          "arrow",
+          "条件变量"
+        ]
+      ]
+    },
+    {
+      "theme": "dark",
+      "id": "master-hover",
+      "tab": "design",
+      "width": 256,
+      "height": 540,
+      "scroll": 1090,
+      "controls": 95,
+      "checks": [
+        [
+          "裁剪内容",
+          18,
+          18
+        ]
+      ],
+      "issues": [
+        [
+          "arrow",
+          "选择变体属性"
+        ],
+        [
+          "arrow",
+          "组件属性类型"
+        ],
+        [
+          "arrow",
+          "属性目标图层"
+        ],
+        [
+          "checkbox",
+          "裁剪内容",
+          18,
+          18
+        ],
+        [
+          "arrow",
+          "水平约束"
+        ],
+        [
+          "arrow",
+          "垂直约束"
+        ],
+        [
+          "arrow",
+          "混合模式"
+        ],
+        [
+          "arrow",
+          "填充类型"
+        ],
+        [
+          "arrow",
+          "导出倍率"
+        ],
+        [
+          "arrow",
+          "导出格式"
+        ]
+      ]
+    },
+    {
+      "theme": "dark",
+      "id": "master-hover",
+      "tab": "prototype",
+      "width": 256,
+      "height": 540,
+      "scroll": 540,
+      "controls": 9,
+      "checks": [
+        [
+          "需要联网",
+          177,
+          18
+        ]
+      ],
+      "issues": [
+        [
+          "arrow",
+          "溢出滚动"
+        ],
+        [
+          "arrow",
+          "触发方式"
+        ],
+        [
+          "checkbox",
+          "需要联网",
+          177,
+          18
+        ],
+        [
+          "arrow",
+          "条件变量"
+        ]
+      ]
+    },
+    {
+      "theme": "dark",
+      "id": "title-hover",
+      "tab": "design",
+      "width": 256,
+      "height": 540,
+      "scroll": 1233,
+      "controls": 92,
+      "checks": [],
+      "issues": [
+        [
+          "arrow",
+          "宽度模式"
+        ],
+        [
+          "arrow",
+          "高度模式"
+        ],
+        [
+          "arrow",
+          "水平约束"
+        ],
+        [
+          "arrow",
+          "垂直约束"
+        ],
+        [
+          "arrow",
+          "混合模式"
+        ],
+        [
+          "arrow",
+          "文件字体"
+        ],
+        [
+          "arrow",
+          "导出倍率"
+        ],
+        [
+          "arrow",
+          "导出格式"
+        ]
+      ]
+    },
+    {
+      "theme": "dark",
+      "id": "title-hover",
+      "tab": "prototype",
+      "width": 256,
+      "height": 540,
+      "scroll": 540,
+      "controls": 8,
+      "checks": [
+        [
+          "需要联网",
+          177,
+          18
+        ]
+      ],
+      "issues": [
+        [
+          "arrow",
+          "触发方式"
+        ],
+        [
+          "checkbox",
+          "需要联网",
+          177,
+          18
+        ],
+        [
+          "arrow",
+          "条件变量"
+        ]
+      ]
+    },
+    {
+      "theme": "dark",
+      "id": "instance-hover",
+      "tab": "design",
+      "width": 256,
+      "height": 540,
+      "scroll": 1163,
+      "controls": 84,
+      "checks": [
+        [
+          "实例属性 显示标题",
+          18,
+          18
+        ],
+        [
+          "裁剪内容",
+          18,
+          18
+        ],
+        [
+          "跟随视口宽度",
+          18,
+          18
+        ]
+      ],
+      "issues": [
+        [
+          "arrow",
+          "替换实例组件"
+        ],
+        [
+          "checkbox",
+          "实例属性 显示标题",
+          18,
+          18
+        ],
+        [
+          "arrow",
+          "实例 状态"
+        ],
+        [
+          "checkbox",
+          "裁剪内容",
+          18,
+          18
+        ],
+        [
+          "checkbox",
+          "跟随视口宽度",
+          18,
+          18
+        ],
+        [
+          "arrow",
+          "混合模式"
+        ],
+        [
+          "arrow",
+          "填充类型"
+        ],
+        [
+          "arrow",
+          "导出倍率"
+        ],
+        [
+          "arrow",
+          "导出格式"
+        ]
+      ]
+    },
+    {
+      "theme": "dark",
+      "id": "instance-hover",
+      "tab": "prototype",
+      "width": 256,
+      "height": 540,
+      "scroll": 540,
+      "controls": 10,
+      "checks": [
+        [
+          "需要联网",
+          177,
+          18
+        ]
+      ],
+      "issues": [
+        [
+          "arrow",
+          "溢出滚动"
+        ],
+        [
+          "arrow",
+          "触发方式"
+        ],
+        [
+          "checkbox",
+          "需要联网",
+          177,
+          18
+        ],
+        [
+          "arrow",
+          "条件变量"
+        ]
+      ]
+    },
+    {
+      "theme": "dark",
+      "id": "nested-hover",
+      "tab": "design",
+      "width": 256,
+      "height": 540,
+      "scroll": 1341,
+      "controls": 93,
+      "checks": [],
+      "issues": [
+        [
+          "arrow",
+          "宽度模式"
+        ],
+        [
+          "arrow",
+          "高度模式"
+        ],
+        [
+          "arrow",
+          "水平约束"
+        ],
+        [
+          "arrow",
+          "垂直约束"
+        ],
+        [
+          "arrow",
+          "混合模式"
+        ],
+        [
+          "arrow",
+          "文件字体"
+        ],
+        [
+          "arrow",
+          "导出倍率"
+        ],
+        [
+          "arrow",
+          "导出格式"
+        ]
+      ]
+    },
+    {
+      "theme": "dark",
+      "id": "nested-hover",
+      "tab": "prototype",
+      "width": 256,
+      "height": 540,
+      "scroll": 540,
+      "controls": 8,
+      "checks": [
+        [
+          "需要联网",
+          177,
+          18
+        ]
+      ],
+      "issues": [
+        [
+          "arrow",
+          "触发方式"
+        ],
+        [
+          "checkbox",
+          "需要联网",
+          177,
+          18
+        ],
+        [
+          "arrow",
+          "条件变量"
+        ]
+      ]
+    },
+    {
+      "theme": "dark",
+      "id": "mixed",
+      "tab": "design",
+      "width": 256,
+      "height": 540,
+      "scroll": 856,
+      "controls": 55,
+      "checks": [],
+      "issues": [
+        [
+          "arrow",
+          "宽度模式"
+        ],
+        [
+          "arrow",
+          "高度模式"
+        ],
+        [
+          "arrow",
+          "水平约束"
+        ],
+        [
+          "arrow",
+          "垂直约束"
+        ],
+        [
+          "arrow",
+          "混合模式"
+        ]
+      ]
+    },
+    {
+      "theme": "dark",
+      "id": "mixed",
+      "tab": "prototype",
+      "width": 256,
+      "height": 540,
+      "scroll": 540,
+      "controls": 2,
+      "checks": [],
+      "issues": []
+    },
+    {
+      "theme": "dark",
+      "id": "multi-instance",
+      "tab": "design",
+      "width": 256,
+      "height": 540,
+      "scroll": 961,
+      "controls": 68,
+      "checks": [
+        [
+          "实例属性 显示标题",
+          18,
+          18
+        ],
+        [
+          "裁剪内容",
+          18,
+          18
+        ],
+        [
+          "跟随视口宽度",
+          18,
+          18
+        ]
+      ],
+      "issues": [
+        [
+          "arrow",
+          "替换实例组件"
+        ],
+        [
+          "checkbox",
+          "实例属性 显示标题",
+          18,
+          18
+        ],
+        [
+          "arrow",
+          "实例 状态"
+        ],
+        [
+          "checkbox",
+          "裁剪内容",
+          18,
+          18
+        ],
+        [
+          "checkbox",
+          "跟随视口宽度",
+          18,
+          18
+        ],
+        [
+          "arrow",
+          "混合模式"
+        ],
+        [
+          "arrow",
+          "填充类型"
+        ]
+      ]
+    },
+    {
+      "theme": "dark",
+      "id": "multi-instance",
+      "tab": "prototype",
+      "width": 256,
+      "height": 540,
+      "scroll": 540,
+      "controls": 2,
+      "checks": [],
+      "issues": []
+    },
+    {
+      "theme": "dark",
+      "id": "multi-master",
+      "tab": "design",
+      "width": 256,
+      "height": 540,
+      "scroll": 942,
+      "controls": 65,
+      "checks": [
+        [
+          "裁剪内容",
+          18,
+          18
+        ]
+      ],
+      "issues": [
+        [
+          "checkbox",
+          "裁剪内容",
+          18,
+          18
+        ],
+        [
+          "arrow",
+          "水平约束"
+        ],
+        [
+          "arrow",
+          "垂直约束"
+        ],
+        [
+          "arrow",
+          "混合模式"
+        ],
+        [
+          "arrow",
+          "填充类型"
+        ]
+      ]
+    },
+    {
+      "theme": "dark",
+      "id": "multi-master",
+      "tab": "prototype",
+      "width": 256,
+      "height": 540,
+      "scroll": 540,
+      "controls": 2,
+      "checks": [],
+      "issues": []
+    },
+    {
+      "theme": "dark",
+      "id": "multi-shape",
+      "tab": "design",
+      "width": 256,
+      "height": 540,
+      "scroll": 858,
+      "controls": 60,
+      "checks": [],
+      "issues": [
+        [
+          "arrow",
+          "水平约束"
+        ],
+        [
+          "arrow",
+          "垂直约束"
+        ],
+        [
+          "arrow",
+          "混合模式"
+        ]
+      ]
+    },
+    {
+      "theme": "dark",
+      "id": "multi-shape",
+      "tab": "prototype",
+      "width": 256,
+      "height": 540,
+      "scroll": 540,
+      "controls": 2,
+      "checks": [],
+      "issues": []
+    }
+  ]
+}

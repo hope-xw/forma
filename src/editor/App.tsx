@@ -1,3 +1,4 @@
+import "./inspector-controls.css";
 import { useFlowComparison } from "./useFlowComparison";
 import { compareProtectedFlow } from "../domain/protected-flow";
 import type { DraftSession } from "./useTabGuard";
@@ -983,6 +984,17 @@ export function App(options: AppProps) {
   const [profileOpen, setProfileOpen] = useState(false);
   const [filesOpen, setFilesOpen] = useState(false);
   const { doc, getLifetimeToken, getDocumentEpoch, setError } = editor;
+  // A new kind of selection has different sections. Keep the reading
+  // position when editing peers, but never land halfway down another sheet.
+  const inspectorKind =
+    editor.selected.length > 1
+      ? "multiple"
+      : editor.selected[0]?.instance
+        ? "instance"
+        : editor.selected[0]?.type;
+  useLayoutEffect(() => {
+    if (rightPanelRef.current) rightPanelRef.current.scrollTop = 0;
+  }, [doc.id, doc.activePage, inspectorKind, inspectorTab, devMode]);
   const currentDocumentEpoch = editor.getCurrentDocumentEpoch();
   const currentFileKey = options.fileKey ?? "forma.document.v1";
   const comparison = useFlowComparison(

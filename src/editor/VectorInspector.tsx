@@ -59,13 +59,20 @@ export function VectorInspector({
           <button
             className="icon-btn icon-btn-sm"
             aria-label="编辑锚点"
-            title="编辑锚点 Enter"
-            data-tip="编辑矢量锚点"
-            data-tip-kbd="Enter"
-            data-tip-desc="进入路径节点与贝塞尔手柄编辑模式"
+            aria-pressed={e.editing === node.id}
+            data-tip={e.editing === node.id ? "完成路径" : "编辑矢量锚点"}
+            data-tip-kbd={e.editing === node.id ? undefined : "Enter"}
+            data-tip-desc={
+              e.editing === node.id
+                ? undefined
+                : "进入路径节点与贝塞尔手柄编辑模式"
+            }
             data-tip-side="left"
             disabled={disabled}
-            onClick={() => e.setEditing(node.id)}
+            onClick={() => {
+              e.setTool("select");
+              e.setEditing(e.editing === node.id ? null : node.id);
+            }}
           >
             <PenTool size={14} />
           </button>
@@ -133,7 +140,7 @@ export function VectorInspector({
             ))}
           </select>
         )}
-        <label>
+        <label className="vector-fill-toggle">
           <input
             type="checkbox"
             checked={path.fill}
@@ -151,6 +158,21 @@ export function VectorInspector({
               change({ fillColor, fillOpacity })
             }
           />
+        )}
+        {path.fill && (
+          <label>
+            填充规则
+            <select
+              aria-label="填充规则"
+              value={path.fillRule ?? "nonzero"}
+              onChange={(ev) =>
+                change({ fillRule: ev.target.value as typeof path.fillRule })
+              }
+            >
+              <option value="nonzero">非零</option>
+              <option value="evenodd">奇偶</option>
+            </select>
+          </label>
         )}
         <label>
           描边宽度
@@ -174,21 +196,6 @@ export function VectorInspector({
               change({ strokeColor, strokeOpacity })
             }
           />
-        )}
-        {path.fill && (
-          <label>
-            填充规则
-            <select
-              aria-label="填充规则"
-              value={path.fillRule ?? "nonzero"}
-              onChange={(ev) =>
-                change({ fillRule: ev.target.value as typeof path.fillRule })
-              }
-            >
-              <option value="nonzero">非零</option>
-              <option value="evenodd">奇偶</option>
-            </select>
-          </label>
         )}
         {!!path.strokeWidth && (
           <div className="path-ends">

@@ -1,0 +1,419 @@
+<!doctype html>
+<html lang="zh-CN">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  />
+  <title>Forma 0.31 · 属性栏实拍</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      background: #f5f5f7;
+      color: #19191c;
+      font:
+        14px/1.6 system-ui,
+        "PingFang SC",
+        sans-serif;
+    }
+    header,
+    main {
+      width: min(1160px, 94vw);
+      margin: auto;
+    }
+    header {
+      padding: 25px 0 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    small,
+    figcaption {
+      color: #565761;
+      font-size: 12px;
+    }
+    h1 {
+      font-size: 23px;
+      margin: 2px 0;
+      letter-spacing: -0.6px;
+    }
+    a {
+      color: #4244a9;
+      text-underline-offset: 3px;
+    }
+    main {
+      display: grid;
+      grid-template-columns: 220px minmax(0, 1fr);
+      gap: 26px;
+      align-items: start;
+    }
+    nav {
+      position: sticky;
+      top: 14px;
+      background: white;
+      border: 1px solid #e4e4e9;
+      border-radius: 14px;
+      padding: 10px;
+    }
+    input,
+    button,
+    select {
+      font: inherit;
+      color: inherit;
+      border: 0;
+      background: none;
+      padding: 7px 10px;
+      border-radius: 7px;
+      cursor: pointer;
+    }
+    input {
+      width: 100%;
+      background: #f1f2f6;
+      cursor: text;
+    }
+    #list {
+      max-height: calc(100vh - 220px);
+      overflow: auto;
+      margin-top: 10px;
+    }
+    #list button {
+      display: flex;
+      justify-content: space-between;
+      width: 100%;
+      text-align: left;
+      font-size: 13px;
+    }
+    button:hover {
+      background: #f1f2f5;
+    }
+    button[aria-current="true"] {
+      background: #ecebff;
+      color: #4140a9;
+      font-weight: 600;
+    }
+    button:focus-visible,
+    input:focus-visible,
+    select:focus-visible {
+      outline: 2px solid #6865d7;
+      outline-offset: -2px;
+    }
+    h2 {
+      font-size: 19px;
+      margin: 0;
+    }
+    #tools {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    select {
+      border: 1px solid #dcdde4;
+      background: white;
+      font-size: 13px;
+    }
+    #tools h2 {
+      margin-right: auto;
+    }
+    p {
+      font-size: 13px;
+      color: #505363;
+      line-height: 1.7;
+    }
+    #shots {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+      align-items: start;
+      justify-content: flex-start;
+      padding-bottom: 24px;
+    }
+    figure {
+      margin: 0;
+      max-width: 100%;
+    }
+    img {
+      display: block;
+      max-width: 100%;
+      height: auto;
+      border-radius: 8px;
+      box-shadow: 0 1px 5px #161c301b;
+    }
+    figcaption {
+      padding: 4px 0 8px;
+      font-variant-numeric: tabular-nums;
+    }
+    #foot {
+      padding-top: 10px;
+      border-top: 1px solid #dcdde4;
+      margin-bottom: 32px;
+    }
+    #foot a {
+      margin-right: 12px;
+    }
+    @media (max-width: 720px) {
+      main {
+        grid-template-columns: 1fr;
+        gap: 12px;
+      }
+      nav {
+        position: static;
+      }
+      #list {
+        max-height: 100px;
+      }
+      header {
+        padding: 12px 0;
+      }
+      #shots {
+        gap: 12px;
+      }
+    }
+  </style>
+  <header>
+    <div>
+      <small>Forma　/　0.31.0　　2026.12.19</small>
+      <h1>右侧属性栏实拍</h1>
+    </div>
+    <small>52 种选区　·　设计与原型　·　浅色与深色</small>
+  </header>
+  <main>
+    <nav>
+      <input
+        id="search"
+        type="search"
+        placeholder="查找图层或控件"
+        aria-label="查找图层或控件"
+      />
+      <div id="list"></div>
+    </nav>
+    <section>
+      <div id="tools">
+        <h2 id="name"></h2>
+        <select id="tab" aria-label="页签">
+          <option value="design">设计</option>
+          <option value="prototype">原型</option></select
+        ><select id="theme" aria-label="外观与宽度">
+          <option value="light">浅色 · 292 px</option>
+          <option value="dark">深色 · 256 px</option></select
+        ><label id="full-choice"
+          ><input
+            type="checkbox"
+            id="full"
+            style="width: auto; vertical-align: middle"
+          />
+          查看设计长图</label
+        >
+      </div>
+      <p id="note" aria-live="polite"></p>
+      <div id="shots"></div>
+      <p id="foot">
+        截图取自 Chrome
+        159，部分面板滚动至展开项。点击图片可查看原图，浅色和深色各保留 9
+        个选区的修改前截图。每个引擎检查 208
+        个面板状态，覆盖布局和选区。具体编辑动作见验收记录。<br />
+        <a href="README.md">验收记录</a
+        ><a href="inspector.forma.json" download>下载练习稿</a
+        ><a href="chromium.json">Chrome</a><a href="firefox.json">Firefox</a
+        ><a href="webkit.json">WebKit</a>
+      </p>
+    </section>
+  </main>
+  <script>
+    const rows = [
+        ["empty", "页面"],
+        ["frame", "画板"],
+        ["rectangle", "矩形"],
+        ["button", "按钮"],
+        ["text", "文字"],
+        ["ellipse", "椭圆"],
+        ["vector", "矢量路径"],
+        ["line", "直线"],
+        ["star", "星形"],
+        ["polygon", "多边形"],
+        ["group", "编组"],
+        ["child", "组内图层"],
+        ["section", "分区"],
+        ["slice", "切片"],
+        ["row", "水平布局"],
+        ["column", "垂直布局"],
+        ["grid", "网格布局"],
+        ["grid-cell", "网格子项"],
+        ["rich-text", "富文本"],
+        ["mask", "蒙版组"],
+        ["mask-source", "蒙版源"],
+        ["masked", "被遮罩图层"],
+        ["boolean", "布尔组合"],
+        ["operand", "运算图层"],
+        ["cut", "减去的图层"],
+        ["locked", "锁定图层"],
+        ["hidden", "隐藏图层"],
+        ["image", "图片"],
+        ["effects", "渐变与效果"],
+        ["guides", "参考网格"],
+        ["control-button", "按钮控件"],
+        ["control-switch", "开关"],
+        ["control-checkbox", "复选框"],
+        ["control-textfield", "输入框"],
+        ["control-slider", "滑块"],
+        ["control-stepper", "步进器"],
+        ["control-segmented", "分段选择"],
+        ["control-progress", "进度条"],
+        ["bound", "变量绑定"],
+        ["component-set", "组件集"],
+        ["master-normal", "主组件"],
+        ["title-normal", "主组件文字"],
+        ["instance-normal", "实例"],
+        ["nested-normal", "实例文字"],
+        ["master-hover", "悬停主组件"],
+        ["title-hover", "悬停主组件文字"],
+        ["instance-hover", "悬停实例"],
+        ["nested-hover", "悬停实例文字"],
+        ["mixed", "混合多选"],
+        ["multi-instance", "实例多选"],
+        ["multi-master", "主组件多选"],
+        ["multi-shape", "形状多选"],
+      ],
+      old = new Set([
+        "dark-effects-design",
+        "dark-frame-prototype",
+        "light-guides-design",
+        "light-button-prototype",
+        "dark-instance-normal-prototype",
+        "light-component-set-design",
+        "light-image-prototype",
+        "dark-grid-cell-design",
+        "light-instance-normal-prototype",
+        "dark-bound-design",
+        "dark-frame-design",
+        "light-grid-cell-prototype",
+        "light-button-design",
+        "dark-image-design",
+        "dark-guides-prototype",
+        "dark-bound-prototype",
+        "dark-instance-normal-design",
+        "light-bound-design",
+        "dark-component-set-design",
+        "dark-button-prototype",
+        "dark-guides-design",
+        "light-bound-prototype",
+        "light-grid-cell-design",
+        "light-effects-design",
+        "dark-component-set-prototype",
+        "dark-grid-cell-prototype",
+        "light-effects-prototype",
+        "light-guides-prototype",
+        "light-frame-prototype",
+        "dark-effects-prototype",
+        "light-component-set-prototype",
+        "light-frame-design",
+        "dark-button-design",
+        "light-instance-normal-design",
+        "light-image-design",
+        "dark-image-prototype",
+      ]),
+      find = (id) => document.getElementById(id),
+      notes = {
+        frame: [
+          "旋转和翻转同高，宽高比改用链条图标。移入数值框或用 Tab 聚焦可找到变量入口。",
+          "勾选「需要联网」后，分别添加联网时和离线时的动作。取消条件会先检查是否有备用动作。",
+        ],
+        "grid-cell": [
+          "跨列和跨行并排，单元格模式单独一行。指定行列后可以填写起点。",
+        ],
+        button: [null, "转场类型和时长同排，时长标注毫秒。动效单独一行。"],
+        image: [
+          "图片缩放模式、角度和调色参数分别显示。未配置云端服务时保留离线去背。",
+        ],
+        effects: [
+          "虚线参数与描边位置留出间距。展开阴影可以独立修改偏移、模糊、颜色和扩散。",
+        ],
+        guides: ["参考网格类型使用短标签，参数与颜色可在窄栏单独修改。"],
+        "instance-normal": [
+          "组件显示简称，完整库名保留在选项分组。切换组件、重置和分离的操作单独排列。",
+        ],
+        text: [
+          "展开高级字体设置和文本内容。Esc 取消草稿，⌘ 或 Ctrl 加回车提交。",
+        ],
+        bound: ["已绑定的变量始终显示。悬停可查看变量名称和对应属性。"],
+        mixed: [
+          "不同属性值保留 Mixed，输入新值前不会覆盖各层已有值。",
+          "多选时提示先选单个图层。",
+        ],
+      };
+    let id = "frame";
+    function show() {
+      const t = find("tab").value,
+        theme = find("theme").value,
+        key = theme + "-" + id + "-" + t,
+        name = rows.find((r) => r[0] === id)[1];
+      find("name").textContent = name;
+      find("note").textContent =
+        notes[id]?.[t === "design" ? 0 : 1] ||
+        "通过图层树选中对应样例，检查" +
+          (t === "design"
+            ? "设计属性及可编辑状态。"
+            : "适用的触发方式和动作设置。");
+      const shots = find("shots");
+      shots.replaceChildren();
+      find("full-choice").hidden = t !== "design";
+      const pair =
+        t === "design" && find("full").checked
+          ? [["full", "0.31.0　加高窗口 · 全部可见区块"]]
+          : old.has(key)
+            ? [
+                ["before", "0.30.0　修改前"],
+                ["after", "0.31.0　修改后"],
+              ]
+            : [["after", "0.31.0　" + find("tab").selectedOptions[0].text]];
+      for (const [dir, label] of pair) {
+        const f = document.createElement("figure"),
+          a = document.createElement("a"),
+          img = document.createElement("img"),
+          cap = document.createElement("figcaption");
+        img.src = a.href = dir + "/" + key + ".png";
+        a.target = "_blank";
+        a.rel = "noopener";
+        img.alt = name + " " + label;
+        cap.textContent = label;
+        a.append(img);
+        f.append(cap, a);
+        shots.append(f);
+      }
+      for (const b of find("list").children)
+        b.setAttribute("aria-current", String(b.value === id));
+      history.replaceState(null, "", "#" + [id, t, theme].join("/"));
+    }
+    for (const [key, name] of rows) {
+      const b = document.createElement("button");
+      b.value = key;
+      b.textContent = name;
+      b.onclick = () => {
+        id = key;
+        show();
+      };
+      find("list").append(b);
+    }
+    find("search").oninput = (e) => {
+      for (const b of find("list").children)
+        b.style.display = (b.textContent + b.value)
+          .toLowerCase()
+          .includes(e.target.value.trim().toLowerCase())
+          ? ""
+          : "none";
+    };
+    find("full").onchange =
+      find("tab").onchange =
+      find("theme").onchange =
+        show;
+    const [i, t, h] = location.hash.slice(1).split("/");
+    if (rows.some((r) => r[0] === i)) id = i;
+    if (t === "prototype") find("tab").value = t;
+    if (h === "dark") find("theme").value = h;
+    show();
+  </script>
+</html>

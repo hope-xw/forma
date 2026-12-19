@@ -472,6 +472,17 @@ export const releaseUpdates: ReleaseUpdate[] = [
       "助手的联网参考只对本次发送有效，跨页返回后继续保护手改文字。",
     ],
   },
+  {
+    version: "0.31.0",
+    date: "2026-12-19",
+    title: "更清晰的设计和原型属性栏",
+    summary:
+      "属性栏里的选项和输入框更容易区分。窄窗口里也能看清图片角度、矢量选项和网格参数。",
+    highlights: [
+      "数值支持带百分号或角度输入，算式有误可以直接改。文本内容按 Esc 取消，按 ⌘ 或 Ctrl 加回车提交。",
+      "原型按条件显示联网和离线动作。取消条件前会提醒你哪些备用动作将被删除。",
+    ],
+  },
 ];
 
 export function publishedReleaseNotes(updates: readonly ReleaseUpdate[]) {

@@ -180,7 +180,7 @@ export function ImageFillTrigger({
         title={hasImage ? "更换图像填充" : "添加图像填充"}
         aria-label="选择图像"
         data-tip={hasImage ? "更换图像填充" : "添加图像填充"}
-        data-tip-desc="上传 PNG / JPG / WebP 作为图层图像填充"
+        data-tip-desc="上传 PNG / JPG / WebP / GIF 作为图层图像填充"
         data-tip-side="left"
         onClick={() => input.current?.click()}
       >
@@ -449,7 +449,13 @@ export function ImageInspector({
         <>
           <div className="image-meta">
             <img src={asset.data} alt="" />
-            <span title={asset.width + " × " + asset.height}>{asset.name}</span>
+            <span
+              data-tip={asset.name}
+              data-tip-desc={asset.width + " × " + asset.height + " px"}
+              data-tip-side="left"
+            >
+              {asset.name}
+            </span>
             <select
               disabled={disabled}
               aria-label="图像适配"
@@ -468,10 +474,10 @@ export function ImageInspector({
             <button
               type="button"
               className="icon-btn icon-btn-sm"
-              title="顺时针旋转 90°"
+              title="图像顺时针旋转 90°"
               disabled={disabled}
-              aria-label="顺时针旋转 90°"
-              data-tip="顺时针旋转 90°"
+              aria-label="图像顺时针旋转 90°"
+              data-tip="图像顺时针旋转 90°"
               data-tip-desc="将图像填充顺时针旋转 90°"
               data-tip-side="left"
               onClick={() => {
@@ -485,19 +491,9 @@ export function ImageInspector({
                   },
                 });
               }}
-              style={{
-                width: "auto",
-                padding: "0 5px",
-                gap: 3,
-                fontSize: 10,
-                fontVariantNumeric: "tabular-nums",
-                flexShrink: 0,
-              }}
             >
               <RotateCw size={12} />
-              <span>
-                {((Math.round(fill.rotation ?? 0) % 360) + 360) % 360}°
-              </span>
+              {((Math.round(fill.rotation ?? 0) % 360) + 360) % 360}°
             </button>
           </div>
           <div className="image-crop">
@@ -509,6 +505,7 @@ export function ImageInspector({
                 <ImageNumber
                   disabled={disabled}
                   key={k}
+                  suffix={scale ? undefined : "%"}
                   label={
                     [
                       "水平焦点",
@@ -570,6 +567,16 @@ export function ImageInspector({
                   />
                 ),
               )}
+            </div>
+            <div className="image-adjustment-actions">
+              <button
+                type="button"
+                aria-expanded={advancedOpen}
+                onClick={() => setAdvancedOpen((v) => !v)}
+              >
+                <ChevronRight size={12} />
+                <span>高级调色</span>
+              </button>
               <button
                 className="icon-btn icon-btn-sm"
                 title="重置图像调色"
@@ -610,134 +617,83 @@ export function ImageInspector({
                 <RotateCcw size={13} />
               </button>
             </div>
-            <div className="advanced-properties" style={{ marginTop: 6 }}>
-              <button
-                type="button"
-                aria-expanded={advancedOpen}
-                style={{
-                  display: "inline-flex",
-                  alignItems: "center",
-                  gap: 4,
-                  padding: "2px 0",
-                  fontSize: 11,
-                  color: "var(--text-secondary)",
-                  background: "transparent",
-                }}
-                onClick={() => setAdvancedOpen((v) => !v)}
-              >
-                <ChevronRight
-                  size={12}
-                  style={{
-                    transform: advancedOpen ? "rotate(90deg)" : "none",
-                    transition: "transform 120ms ease",
-                  }}
-                />
-                <span>高级调色</span>
-              </button>
-              {advancedOpen && (
-                <div
-                  style={{
-                    display: "flex",
-                    flexDirection: "column",
-                    gap: 6,
-                    marginTop: 6,
-                  }}
-                >
-                  {(
-                    [
-                      ["exposure", "曝光"],
-                      ["temperature", "色温"],
-                      ["tint", "色调"],
-                      ["highlights", "高光"],
-                      ["shadows", "阴影"],
-                    ] as const
-                  ).map(([key, label]) => {
-                    const pct = Math.round((fill[key] ?? 0) * 100);
-                    return (
-                      <label
-                        key={key}
-                        style={{
-                          display: "grid",
-                          gridTemplateColumns: "36px 1fr 38px",
-                          alignItems: "center",
-                          gap: 6,
-                          fontSize: 11,
+            {advancedOpen && (
+              <div className="image-adjustment-sliders">
+                {(
+                  [
+                    ["exposure", "曝光"],
+                    ["temperature", "色温"],
+                    ["tint", "色调"],
+                    ["highlights", "高光"],
+                    ["shadows", "阴影"],
+                  ] as const
+                ).map(([key, label]) => {
+                  const pct = Math.round((fill[key] ?? 0) * 100);
+                  return (
+                    <label key={key}>
+                      <span>{label}</span>
+                      <input
+                        disabled={disabled}
+                        type="range"
+                        aria-label={label}
+                        min={-100}
+                        max={100}
+                        step={1}
+                        value={pct}
+                        onPointerDown={(ev) =>
+                          ev.currentTarget.setPointerCapture(ev.pointerId)
+                        }
+                        onPointerUp={finishAdjustment}
+                        onPointerCancel={cancelAdjustment}
+                        onLostPointerCapture={cancelAdjustment}
+                        onBlur={finishAdjustment}
+                        onKeyUp={(ev) => {
+                          if (
+                            [
+                              "ArrowLeft",
+                              "ArrowRight",
+                              "ArrowDown",
+                              "ArrowUp",
+                              "Home",
+                              "End",
+                              "PageUp",
+                              "PageDown",
+                            ].includes(ev.key)
+                          )
+                            finishAdjustment();
                         }}
-                      >
-                        <span style={{ color: "var(--text-secondary)" }}>
-                          {label}
-                        </span>
-                        <input
-                          disabled={disabled}
-                          type="range"
-                          aria-label={label}
-                          min={-100}
-                          max={100}
-                          step={1}
-                          value={pct}
-                          onPointerDown={(ev) =>
-                            ev.currentTarget.setPointerCapture(ev.pointerId)
+                        onKeyDown={(ev) => {
+                          if (ev.key === "Escape") {
+                            ev.preventDefault();
+                            ev.stopPropagation();
+                            cancelAdjustment();
                           }
-                          onPointerUp={finishAdjustment}
-                          onPointerCancel={cancelAdjustment}
-                          onLostPointerCapture={cancelAdjustment}
-                          onBlur={finishAdjustment}
-                          onKeyUp={(ev) => {
-                            if (
-                              [
-                                "ArrowLeft",
-                                "ArrowRight",
-                                "ArrowDown",
-                                "ArrowUp",
-                                "Home",
-                                "End",
-                                "PageUp",
-                                "PageDown",
-                              ].includes(ev.key)
-                            )
-                              finishAdjustment();
-                          }}
-                          onKeyDown={(ev) => {
-                            if (ev.key === "Escape") {
-                              ev.preventDefault();
-                              ev.stopPropagation();
-                              cancelAdjustment();
-                            }
-                          }}
-                          onChange={(ev) => {
-                            if (locked || preview.blocked) return;
-                            const v = ev.currentTarget.valueAsNumber;
-                            const operation: Operation = {
-                              type: "update",
-                              id: node.id,
-                              patch: {
-                                image: {
-                                  ...fill,
-                                  [key]: v === 0 ? undefined : v / 100,
-                                },
+                        }}
+                        onChange={(ev) => {
+                          if (locked || preview.blocked) return;
+                          const v = ev.currentTarget.valueAsNumber;
+                          const operation: Operation = {
+                            type: "update",
+                            id: node.id,
+                            patch: {
+                              image: {
+                                ...fill,
+                                [key]: v === 0 ? undefined : v / 100,
                               },
-                            };
-                            e.attempt(() => {
-                              preview.apply([operation], true);
-                              if (preview.owns()) pending.current = operation;
-                            });
-                          }}
-                        />
-                        <span
-                          style={{
-                            textAlign: "right",
-                            fontVariantNumeric: "tabular-nums",
-                            color: "var(--text-muted)",
-                          }}
-                        >
-                          {pct > 0 ? `+${pct}%` : `${pct}%`}
-                        </span>
-                      </label>
-                    );
-                  })}
-                </div>
-              )}
-            </div>
+                            },
+                          };
+                          e.attempt(() => {
+                            preview.apply([operation], true);
+                            if (preview.owns()) pending.current = operation;
+                          });
+                        }}
+                      />
+                      <span>{pct > 0 ? `+${pct}%` : `${pct}%`}</span>
+                    </label>
+                  );
+                })}
+              </div>
+            )}
           </details>
         </>
       )}
@@ -845,11 +801,14 @@ function ImageNumber({
         }}
         onKeyDown={(ev) => {
           if (ev.nativeEvent.isComposing) return;
+          if (ev.key === "Enter" || ev.key === "Escape") {
+            ev.preventDefault();
+            ev.stopPropagation();
+          }
           if (ev.key === "Enter") ev.currentTarget.blur();
           if (ev.key === "Escape") {
             ev.currentTarget.value = String(value);
             ev.currentTarget.blur();
-            ev.stopPropagation();
           }
         }}
       />

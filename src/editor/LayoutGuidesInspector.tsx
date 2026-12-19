@@ -12,6 +12,7 @@ import {
 } from "lucide-react";
 import type { DesignNode, LayoutGuide } from "../domain/node";
 import "./figma-panels.css";
+import "./inspector-details.css";
 
 export interface LayoutGuidesInspectorProps {
   node: DesignNode;
@@ -23,23 +24,23 @@ export interface LayoutGuidesInspectorProps {
 const MAX_GUIDES = 16;
 
 const KIND_LABELS: Record<LayoutGuide["kind"], string> = {
-  grid: "网格 (Grid)",
-  columns: "列 (Columns)",
-  rows: "行 (Rows)",
+  grid: "网格",
+  columns: "列",
+  rows: "行",
 };
 
 const COLUMN_ALIGN_LABELS: Record<LayoutGuide["alignment"], string> = {
-  stretch: "拉伸 (Stretch)",
-  min: "左对齐 (Left)",
-  center: "居中 (Center)",
-  max: "右对齐 (Right)",
+  stretch: "拉伸",
+  min: "左对齐",
+  center: "居中",
+  max: "右对齐",
 };
 
 const ROW_ALIGN_LABELS: Record<LayoutGuide["alignment"], string> = {
-  stretch: "拉伸 (Stretch)",
-  min: "顶对齐 (Top)",
-  center: "居中 (Center)",
-  max: "底对齐 (Bottom)",
+  stretch: "拉伸",
+  min: "顶对齐",
+  center: "居中",
+  max: "底对齐",
 };
 
 function createDefaultGuide(): LayoutGuide {
@@ -187,6 +188,7 @@ function GuideHexInput({
       onBlur={commit}
       onKeyDown={(ev) => {
         if (ev.nativeEvent.isComposing) return;
+        if (ev.key === "Enter" || ev.key === "Escape") ev.stopPropagation();
         if (ev.key === "Enter") {
           ev.preventDefault();
           ev.currentTarget.blur();
@@ -251,11 +253,13 @@ export function LayoutGuidesInspector({
           title="添加布局参考网格"
           data-tip="添加布局参考网格"
           data-tip-desc={
-            locked
-              ? "当前图层已锁定，解锁后可编辑参考网格"
-              : guides.length >= MAX_GUIDES
-                ? `最多可添加 ${MAX_GUIDES} 组参考网格`
-                : "添加 12 列参考网格（#F24822 · 12%）"
+            previewBlocked
+              ? "结束预览后可编辑参考网格"
+              : layerLocked
+                ? "当前图层已锁定，解锁后可编辑参考网格"
+                : guides.length >= MAX_GUIDES
+                  ? `最多可添加 ${MAX_GUIDES} 组参考网格`
+                  : "添加 12 列参考网格（#F24822 · 12%）"
           }
           data-tip-side="left"
           onClick={addGuide}
@@ -374,7 +378,7 @@ export function LayoutGuidesInspector({
                           className="fp-swatch-chip"
                           style={{
                             backgroundColor: guide.color,
-                            opacity: Math.max(0.25, guide.opacity),
+                            opacity: guide.opacity,
                           }}
                         />
                         <input
@@ -396,7 +400,7 @@ export function LayoutGuidesInspector({
                         onCommit={(color) => updateGuide(guide.id, { color })}
                       />
                       <label className="fp-inline-field fp-opacity-field">
-                        <span>不透明</span>
+                        <span>不透明度</span>
                         <GuideNumberInput
                           min={0}
                           max={100}

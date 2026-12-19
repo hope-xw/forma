@@ -48,6 +48,7 @@ const names = chosen.length
       "storage",
       "studio",
       "editor-panels",
+      "inspector-controls",
       "inspector-layout",
       "inspector-ux",
       "panel-dialogs",

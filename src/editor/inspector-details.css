@@ -1,0 +1,257 @@
+@layer panels {
+  /* Image name may shrink. Fit mode, rotation and percentages must stay legible. */
+  .image-inspector .image-meta {
+    grid-template-columns: 26px minmax(0, 1fr) 64px 52px;
+    gap: 6px;
+  }
+
+  .image-meta button.icon-btn {
+    width: 100%;
+    height: var(--inspector-field-height);
+    padding: 0 4px;
+    gap: 3px;
+    background: var(--bg-input);
+    font-size: 11px;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+
+  .image-meta button.icon-btn:hover:not(:disabled) {
+    background: var(--bg-input-hover);
+  }
+
+  .image-inspector :is(.image-crop, .image-adjustment-fields) {
+    gap: 6px;
+  }
+
+  .image-inspector .property-field > span {
+    color: var(--text-secondary);
+    white-space: nowrap;
+  }
+
+  .image-inspector .image-adjustment-fields .property-field > span {
+    min-width: 40px;
+  }
+
+  .image-adjustment-actions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 6px;
+  }
+
+  .image-adjustment-actions > button[aria-expanded] {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    height: 24px;
+    padding: 0;
+    font-size: 11px;
+    color: var(--text-secondary);
+  }
+
+  .image-adjustment-actions > button[aria-expanded="true"] svg {
+    transform: rotate(90deg);
+  }
+
+  .image-adjustment-sliders label {
+    display: grid;
+    grid-template-columns: 36px minmax(0, 1fr) 42px;
+    align-items: center;
+    gap: 6px;
+    min-height: 26px;
+    color: var(--text-secondary);
+    font-size: 11px;
+  }
+
+  .image-adjustment-sliders span:last-child {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .image-inspector .wave-image-studio-banner {
+    padding: 0;
+    background: transparent;
+    border: 0;
+  }
+
+  .image-inspector .wave-image-studio-prompt-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 64px;
+  }
+
+  .image-inspector .wave-image-studio-prompt {
+    width: 100%;
+    text-overflow: ellipsis;
+  }
+
+  .image-inspector .wave-image-studio-actions {
+    grid-template-columns: 1fr 1fr 1.15fr;
+  }
+
+  .image-inspector .wave-image-studio-actions button {
+    padding-inline: 3px;
+    gap: 3px;
+    white-space: nowrap;
+  }
+
+  /* Preserve both the stroke and path-fill groups at the 256px minimum. */
+  .vector-properties > label:not(.vector-fill-toggle) {
+    display: grid;
+    grid-template-columns: 64px minmax(0, 1fr);
+    gap: 8px;
+  }
+
+  .vector-properties .vector-fill-toggle {
+    min-height: 24px;
+    justify-self: start;
+  }
+
+  .vector-properties > label > input[type="number"] {
+    width: 100%;
+    min-width: 0;
+    height: var(--inspector-field-height);
+  }
+
+  .vector-properties .path-ends {
+    gap: 8px;
+    padding: 0;
+    background: transparent;
+  }
+
+  .vector-properties .path-ends > div {
+    flex: 1;
+    background: var(--bg-input);
+  }
+
+  .vector-properties .path-ends button {
+    flex: 1;
+  }
+
+  /* Master and instance fields follow the same label and value columns. */
+  .right-panel .instance-inspector {
+    padding: 8px 12px;
+  }
+
+  .instance-inspector > .section-title {
+    justify-content: flex-start;
+    align-items: center;
+    white-space: nowrap;
+  }
+
+  .instance-inspector > .section-title > span,
+  .instance-inspector .instance-library {
+    margin-left: auto;
+    font-size: 11px;
+    color: var(--text-secondary);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .instance-inspector > .section-title > .protection-status {
+    color: var(--figma-purple-soft);
+  }
+
+  .instance-inspector .instance-library {
+    max-width: 48%;
+  }
+
+  .instance-inspector .set-member-chip {
+    display: block;
+    max-width: 100%;
+    min-height: 24px;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+
+  .right-panel :is(.instance-inspector, .exposed-fields) .instance-property {
+    display: grid;
+    grid-template-columns: 64px minmax(0, 1fr);
+    gap: 8px;
+    min-height: var(--inspector-field-height);
+    margin: 0;
+  }
+
+  .right-panel .instance-inspector .instance-property {
+    margin-block: 6px;
+  }
+
+  .right-panel .exposed-fields .track-toolbar {
+    margin: 0;
+  }
+
+  .right-panel .exposed-fields .track-toolbar input {
+    height: var(--inspector-field-height);
+  }
+
+  .right-panel
+    :is(.instance-inspector, .exposed-fields)
+    .instance-property
+    > :is(select, input:not([type="checkbox"]), button) {
+    width: 100%;
+    min-width: 0;
+    height: var(--inspector-field-height);
+  }
+
+  .instance-inspector .instance-property > input[type="checkbox"] {
+    justify-self: end;
+  }
+
+  .instance-inspector .instance-actions {
+    gap: 5px;
+    margin-top: 8px;
+  }
+
+  .instance-inspector .instance-actions button {
+    height: var(--inspector-field-height);
+    padding: 0 3px;
+    gap: 3px;
+    white-space: nowrap;
+  }
+
+  /* Eye-off changes visibility on the canvas. The guide remains editable. */
+  .fp-guides-list .fp-guide-card.is-hidden {
+    opacity: 1;
+  }
+
+  .fp-guides-list .fp-guide-card.is-hidden .fp-guide-kind-badge {
+    opacity: 0.5;
+  }
+
+  .fp-guides-list .fp-guide-details {
+    padding: 6px;
+  }
+
+  .fp-guides-list .fp-inline-field {
+    height: var(--inspector-field-height);
+    gap: 4px;
+    padding-inline: 6px;
+  }
+
+  .fp-guides-list .fp-inline-field > :is(span, em),
+  .fp-guides-list .fp-guide-meta {
+    color: var(--text-secondary);
+  }
+
+  .fp-guides-list .fp-select-field {
+    padding-right: 0;
+  }
+
+  .fp-guides-list .fp-inline-field > :is(input, select) {
+    min-height: 0;
+    height: 100%;
+    padding: 0;
+  }
+
+  .fp-guides-list .fp-inline-field > select {
+    padding-right: 18px;
+    background: var(--select-chevron) right 3px center / 12px 12px no-repeat;
+  }
+
+  .fp-guides-list .fp-swatch-picker:focus-within {
+    outline: 2px solid var(--figma-blue);
+    outline-offset: 1px;
+  }
+}

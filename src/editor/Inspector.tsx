@@ -58,6 +58,8 @@ import {
   Crosshair,
   Eye,
   EyeOff,
+  Link2,
+  Unlink2,
   Lock,
   Unlock,
   Plus,
@@ -132,7 +134,7 @@ import { LayoutGuidesInspector } from "./LayoutGuidesInspector";
 import { ExportPanel } from "./ExportPanel";
 function evalMath(raw: string): number | null {
   const s = raw.trim();
-  if (!s) return null;
+  if (!s || s.length > 256) return null;
   const simple = Number(s);
   if (Number.isFinite(simple)) return simple;
   if (!/^[\d.\s+\-*/()]+$/.test(s)) return null;
@@ -207,6 +209,7 @@ function Field({
   disabled = false,
   percent = false,
   numeric: isNumeric = false,
+  disabledHint,
   list,
   children,
 }: {
@@ -220,6 +223,7 @@ function Field({
   disabled?: boolean;
   percent?: boolean;
   numeric?: boolean;
+  disabledHint?: string;
   list?: string;
   children?: React.ReactNode;
 }) {
@@ -228,14 +232,26 @@ function Field({
       ? ""
       : String(
           percent && typeof value === "number"
-            ? Math.round(value * 100)
+            ? Math.round(value * 10000) / 100
             : typeof value === "number"
               ? Math.round(value * 100) / 100
               : value,
         );
   const [draft, setDraft] = useState(displayValue);
   const cancelledRef = useRef(false);
-  useLayoutEffect(() => setDraft(displayValue), [displayValue]);
+  const [invalid, setInvalid] = useState(false);
+  useLayoutEffect(() => {
+    setDraft(displayValue);
+    setInvalid(false);
+  }, [displayValue, disabled]);
+  const parseDraft = (raw: string) => {
+    const unit = percent ? "%" : suffix;
+    const text = raw.trim();
+    return evalMath(
+      unit && text.endsWith(unit) ? text.slice(0, -unit.length) : text,
+    );
+  };
+  const canScrub = isNumeric && !disabled && typeof value === "number";
   const stopScrub = useRef<(() => void) | null>(null);
   useLayoutEffect(() => () => stopScrub.current?.(), [disabled]);
   const scrub = (ev: React.PointerEvent) => {
@@ -249,7 +265,7 @@ function Field({
       return;
     ev.preventDefault();
     const startX = ev.clientX;
-    const base = percent ? Math.round(value * 100) : value;
+    const base = percent ? Math.round(value * 10000) / 100 : value;
     const target = ev.currentTarget as HTMLElement;
     target.setPointerCapture(ev.pointerId);
     let last = base;
@@ -300,14 +316,22 @@ function Field({
       title={label}
       data-tip={label}
       data-tip-desc={
-        isNumeric && !disabled
-          ? "左右拖动图标可调值，↑/↓ 键微调，支持四则运算"
-          : undefined
+        invalid
+          ? "请输入数字或四则运算，按 Esc 恢复"
+          : disabled
+            ? disabledHint
+            : isNumeric
+              ? (value === undefined
+                  ? "所选图层的值不同，输入后统一修改。"
+                  : canScrub
+                    ? "左右拖动图标，"
+                    : "") + "↑↓ 调整，Shift ×10，⌥ ×0.1，支持四则运算"
+              : undefined
       }
       data-tip-side="top"
     >
       <span
-        className={`field-prefix ${isNumeric && !disabled ? "scrubbable" : ""}`}
+        className={`field-prefix ${canScrub ? "scrubbable" : ""}`}
         onPointerDown={scrub}
       >
         {prefixText ? (
@@ -320,20 +344,32 @@ function Field({
         aria-label={label}
         disabled={disabled}
         list={list}
+        aria-invalid={invalid || undefined}
+        aria-description={
+          invalid
+            ? "请输入数字或四则运算，按 Esc 恢复"
+            : disabled
+              ? disabledHint
+              : undefined
+        }
         value={draft}
         placeholder={value === undefined ? "Mixed" : ""}
         onFocus={(e) => {
           cancelledRef.current = false;
           e.currentTarget.select();
         }}
-        onChange={(e) => setDraft(e.target.value)}
+        onChange={(e) => {
+          setInvalid(false);
+          setDraft(e.target.value);
+        }}
         onBlur={(event) => {
+          setInvalid(false);
           const input = event.currentTarget.value;
           setDraft(displayValue);
           if (disabled || cancelledRef.current) return;
           if ((input !== "" || !isNumeric) && input !== displayValue) {
             if (isNumeric) {
-              const computed = evalMath(input);
+              const computed = parseDraft(input);
               if (computed === null) return;
               const clamped = percent
                 ? Math.max(0, Math.min(100, computed))
@@ -350,10 +386,11 @@ function Field({
           if (isNumeric && (e.key === "ArrowUp" || e.key === "ArrowDown")) {
             e.preventDefault();
             if (draft.trim() === "") return;
-            const cur = evalMath(draft);
+            const cur = parseDraft(draft);
             if (cur === null || !Number.isFinite(cur)) return;
             const delta =
-              (e.key === "ArrowUp" ? 1 : -1) * (e.shiftKey ? 10 : 1);
+              (e.key === "ArrowUp" ? 1 : -1) *
+              (e.shiftKey ? 10 : e.altKey ? 0.1 : 1);
             const next = Math.round((cur + delta) * 100) / 100;
             const clamped = percent ? Math.max(0, Math.min(100, next)) : next;
             setDraft(String(clamped));
@@ -362,6 +399,11 @@ function Field({
           }
           if (e.key === "Enter") {
             e.preventDefault();
+            if (isNumeric && draft.trim() && parseDraft(draft) === null) {
+              setInvalid(true);
+              e.currentTarget.select();
+              return;
+            }
             e.currentTarget.blur();
           }
           if (e.key === "Escape") {
@@ -592,7 +634,7 @@ function InspectorPanel({
   useLayoutEffect(() => {
     setRatio(false);
     setTypeDetailsOpen(false);
-  }, [e.selection]);
+  }, [scope]);
   const typeOpen = typeDetailsOpen && tabActive && !anyLocked;
   const closeTypeDetails = () => setTypeDetailsOpen(false);
   const typePopoverRef = useRef<HTMLDivElement>(null);
@@ -696,12 +738,12 @@ function InspectorPanel({
         <option value="" hidden>
           Mixed
         </option>
-        <option value="fixed">Fixed · 固定</option>
+        <option value="fixed">固定</option>
         <option value="hug" disabled={!canHug}>
-          Hug · 适应内容
+          适应内容
         </option>
         <option value="fill" disabled={!canFill}>
-          Fill · 填满容器
+          填满容器
         </option>
       </select>
     );
@@ -725,6 +767,10 @@ function InspectorPanel({
     (n) =>
       n.style.layout === "grid" || (n.style.layout === "row" && n.style.wrap),
   );
+  const gridParents = nodes.map(parentOf);
+  const inGrid = gridParents.every((p) => p?.style.layout === "grid");
+  const fixedGrid =
+    inGrid && gridParents.every((p) => !p?.style.minColumnWidth);
   const hasAutoLayoutParent = nodes.every((n) => {
     const p = parentOf(n);
     return (
@@ -855,30 +901,41 @@ function InspectorPanel({
         value={common((n) =>
           key === "width" || key === "height"
             ? Math.round(bounds.get(n.id)![key] * 100) / 100
-            : typeof n.style[key] === "number"
-              ? Math.round((n.style[key] as number) * 100) / 100
-              : (
-                  {
-                    opacity: 1,
-                    fillOpacity: 1,
-                    strokeWidth: 0,
-                    blur: 0,
-                    backdropBlur: 0,
-                    fontWeight: 400,
-                    lineHeight: Math.round(n.style.fontSize * 1.4 * 100) / 100,
-                    rowGap: n.style.gap,
-                    columns: 2,
-                    columnSpan: 1,
-                    rowSpan: 1,
-                    narrowColumns: 1,
-                    narrowGap: n.style.gap,
-                    rotation: 0,
-                    minColumnWidth: 0,
-                    letterSpacing: 0,
-                  } as Partial<Record<keyof NodeStyle, number>>
-                )[key],
+            : key === "opacity"
+              ? (n.style.opacity ?? 1)
+              : typeof n.style[key] === "number"
+                ? Math.round((n.style[key] as number) * 100) / 100
+                : (
+                    {
+                      fillOpacity: 1,
+                      strokeWidth: 0,
+                      blur: 0,
+                      backdropBlur: 0,
+                      fontWeight: 400,
+                      lineHeight:
+                        Math.round(n.style.fontSize * 1.4 * 100) / 100,
+                      rowGap: n.style.gap,
+                      columns: 2,
+                      columnSpan: 1,
+                      rowSpan: 1,
+                      narrowColumns: 1,
+                      narrowGap: n.style.gap,
+                      rotation: 0,
+                      minColumnWidth: 0,
+                      letterSpacing: 0,
+                    } as Partial<Record<keyof NodeStyle, number>>
+                  )[key],
         )}
         disabled={protectedGeometry(key)}
+        disabledHint={
+          previewBlocked
+            ? "预览期间无法修改"
+            : anyLocked
+              ? "请先解锁所选图层或其父层"
+              : inFlow && (key === "x" || key === "y")
+                ? "位置由父容器的自动布局决定"
+                : "此属性由主组件控制"
+        }
         percent={key === "opacity"}
         onPreview={(v) => {
           if (!v) gesture.cancel(key);
@@ -1248,7 +1305,7 @@ function InspectorPanel({
             <div className="object-actions-bar" aria-label="对象布尔与蒙版操作">
               {allowed("mask") && (
                 <button
-                  className="icon-btn icon-btn-sm"
+                  className="mask-action"
                   aria-label={maskImageSource ? "用作位图蒙版" : "用作矢量蒙版"}
                   title="用底层图层作蒙版"
                   data-tip={maskImageSource ? "用作位图蒙版" : "用作矢量蒙版"}
@@ -1257,7 +1314,8 @@ function InspectorPanel({
                   data-tip-side="top"
                   onClick={() => e.perform("mask")}
                 >
-                  <Blend size={15} />
+                  <Blend size={14} />
+                  {maskImageSource ? "用作位图蒙版" : "用作矢量蒙版"}
                 </button>
               )}
               {node.maskSourceId &&
@@ -1284,7 +1342,7 @@ function InspectorPanel({
                 )}
               {nodes.length === 1 && node.maskSourceId && (
                 <button
-                  className="icon-btn icon-btn-sm"
+                  className="mask-action"
                   aria-label="解除蒙版"
                   title="解除蒙版"
                   data-tip="解除蒙版"
@@ -1293,7 +1351,8 @@ function InspectorPanel({
                   disabled={!allowed("releaseMask")}
                   onClick={() => e.perform("releaseMask")}
                 >
-                  <Blend size={15} />
+                  <Blend size={14} />
+                  解除蒙版
                 </button>
               )}
               {allowed("union") && (
@@ -1586,6 +1645,7 @@ function InspectorPanel({
               布局
               <button
                 className="icon-btn icon-btn-sm"
+                disabled={sizingDisabled}
                 title="锁定宽高比"
                 aria-label="锁定宽高比"
                 data-tip={ratio ? "已锁定宽高比" : "锁定宽高比"}
@@ -1594,7 +1654,7 @@ function InspectorPanel({
                 aria-pressed={ratio}
                 onClick={() => setRatio(!ratio)}
               >
-                {ratio ? <Lock size={14} /> : <Unlock size={14} />}
+                {ratio ? <Link2 size={15} /> : <Unlink2 size={15} />}
               </button>
             </div>
             {nodes.every((n) => n.type === "frame") && (
@@ -1674,20 +1734,11 @@ function InspectorPanel({
               {numeric("height", "高度")}
               {showSizing && sizing("width")}
               {showSizing && sizing("height")}
-              {nodes.every((n) => {
-                const parent = parentOf(n);
-                return (
-                  parent?.style.layout === "grid" &&
-                  !parent.style.minColumnWidth
-                );
-              }) && numeric("columnSpan", "跨列数", false)}
-              {nodes.every(
-                (n) =>
-                  parentOf(n)?.style.layout === "grid" &&
-                  !parentOf(n)?.style.minColumnWidth,
-              ) && (
+              {fixedGrid && (
                 <>
-                  <label>
+                  {numeric("columnSpan", "跨列数", false)}
+                  {numeric("rowSpan", "跨行数", false)}
+                  <label className="grid-row-mode grid-cell-mode">
                     单元格
                     <select
                       aria-label="单元格位置"
@@ -1745,8 +1796,7 @@ function InspectorPanel({
                     ))}
                 </>
               )}
-              {nodes.every((n) => parentOf(n)?.style.layout === "grid") &&
-                numeric("rowSpan", "跨行数", false)}
+              {inGrid && !fixedGrid && numeric("rowSpan", "跨行数", false)}
             </div>
             {nodes.every((n) => n.type === "frame") && (
               <div className="layout-check-row">
@@ -1780,6 +1830,12 @@ function InspectorPanel({
                       disabled={anyLocked}
                       aria-label="跟随视口宽度"
                       checked={nodes.every((n) => n.style.viewportWidth)}
+                      ref={(el) => {
+                        if (el)
+                          el.indeterminate =
+                            common((n) => !!n.style.viewportWidth) ===
+                            undefined;
+                      }}
                       onChange={(ev) =>
                         e.update({}, { viewportWidth: ev.target.checked })
                       }
@@ -2203,7 +2259,7 @@ function InspectorPanel({
                         )}
                         {!nodes.some(
                           (n) => n.style.gridTracks && !n.style.minColumnWidth,
-                        ) && numeric("columns", "列数", false)}
+                        ) && numeric("columns", "列数", false, "列数")}
                         {nodes.length === 1 && !node.style.minColumnWidth && (
                           <GridTracks
                             previewBlocked={previewBlocked}
@@ -2212,7 +2268,7 @@ function InspectorPanel({
                             commit={(s) => e.update({}, s)}
                           />
                         )}
-                        <label>
+                        <label className="grid-row-mode">
                           网格行高
                           <select
                             aria-label="网格行高模式"
@@ -2244,7 +2300,12 @@ function InspectorPanel({
                         {nodes.every(
                           (n) => n.style.gridRowHeight !== undefined,
                         ) && numeric("gridRowHeight", "每行高度", false)}
-                        {numeric("minColumnWidth", "自适应最小列宽", false)}
+                        {numeric(
+                          "minColumnWidth",
+                          "自适应最小列宽",
+                          false,
+                          "最小列宽",
+                        )}
                       </div>
                     )}
                   </div>
@@ -2951,7 +3012,13 @@ function InspectorPanel({
               />
             ) : (
               <div className="section-title">
-                <span>填充</span>
+                <span>
+                  {nodes.every(
+                    (n) => n.type === "vector" && !n.vector?.fillFromStyle,
+                  )
+                    ? "路径默认颜色"
+                    : "填充"}
+                </span>
                 <div className="section-actions">
                   {colorProperty === "fill" && (
                     <GradientEditor editor={e} placement="header" />
@@ -3264,7 +3331,7 @@ function InspectorPanel({
                   )}
                   {(nodes.some((n) => n.style.strokeStyle === "dashed") ||
                     nodes.some((n) => !!n.style.strokeDash)) && (
-                    <div style={{ marginTop: 6 }}>
+                    <div style={{ marginBlock: 6 }}>
                       <Field
                         label="虚线样式"
                         prefixText="虚线"
@@ -3721,7 +3788,11 @@ function InspectorPanel({
                   <button
                     className="danger wide"
                     disabled={!allowed("delete")}
-                    title="组件内部图层需先分离实例"
+                    title={
+                      nodes.some((n) => instanceAncestor(e.doc, n.id))
+                        ? "组件内部图层需先分离实例"
+                        : undefined
+                    }
                     onClick={() => e.perform("delete")}
                   >
                     删除所选图层
@@ -3756,6 +3827,20 @@ function TextContent({
       aria-label="文本内容"
       value={draft}
       placeholder={value === undefined ? "Mixed" : ""}
+      onKeyDown={(event) => {
+        if (event.nativeEvent.isComposing || event.nativeEvent.keyCode === 229)
+          return;
+        if (event.key === "Escape") {
+          dirty.current = false;
+          setDraft(value ?? "");
+        } else if (!(event.key === "Enter" && (event.metaKey || event.ctrlKey)))
+          return;
+        event.preventDefault();
+        event.stopPropagation();
+        event.currentTarget.blur();
+      }}
+      data-tip="文本内容"
+      data-tip-desc="回车换行，⌘ / Ctrl + 回车提交，Esc 取消"
       onChange={(e) => {
         dirty.current = true;
         setDraft(e.target.value);

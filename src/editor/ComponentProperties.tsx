@@ -114,9 +114,13 @@ export function MasterProperties({
                     );
                 }}
                 onKeyDown={(ev) => {
+                  if (ev.nativeEvent.isComposing) return;
                   if (ev.key === "Escape") ev.currentTarget.value = p.name;
-                  if (ev.key === "Enter" || ev.key === "Escape")
+                  if (ev.key === "Enter" || ev.key === "Escape") {
+                    ev.preventDefault();
+                    ev.stopPropagation();
                     ev.currentTarget.blur();
+                  }
                 }}
               />
               <small>
@@ -132,31 +136,43 @@ export function MasterProperties({
               </button>
             </div>
           ))}
-          <select
-            aria-label="组件属性类型"
-            value={kind}
-            onChange={(ev) => setKind(ev.target.value as typeof kind)}
-          >
-            <option value="text">文本</option>
-            <option value="inherited" disabled={!inherited.length}>
-              来自嵌套实例
-            </option>
-            <option value="visible">显示 / 隐藏</option>
-            <option value="swap" disabled={!template.some((n) => n.nestedSlot)}>
-              嵌套实例替换
-            </option>
-          </select>
-          <select
-            aria-label="属性目标图层"
-            value={selected?.id ?? ""}
-            onChange={(ev) => setTarget(ev.target.value)}
-          >
-            {available.map((n) => (
-              <option key={n.id} value={n.id}>
-                {n.label}
+          <label className="instance-property">
+            类型
+            <select
+              aria-label="组件属性类型"
+              value={kind}
+              onChange={(ev) => setKind(ev.target.value as typeof kind)}
+            >
+              <option value="text">文本</option>
+              <option value="inherited" disabled={!inherited.length}>
+                来自嵌套实例
               </option>
-            ))}
-          </select>
+              <option value="visible">显示 / 隐藏</option>
+              <option
+                value="swap"
+                disabled={!template.some((n) => n.nestedSlot)}
+              >
+                嵌套实例替换
+              </option>
+            </select>
+          </label>
+          <label className="instance-property">
+            目标图层
+            <select
+              aria-label="属性目标图层"
+              value={selected?.id ?? ""}
+              disabled={!selected}
+              title={selected?.label}
+              onChange={(ev) => setTarget(ev.target.value)}
+            >
+              {!selected && <option value="">无可用图层</option>}
+              {available.map((n) => (
+                <option key={n.id} value={n.id}>
+                  {n.label}
+                </option>
+              ))}
+            </select>
+          </label>
           <div className="track-toolbar">
             <input
               aria-label="组件属性名称"
@@ -376,23 +392,25 @@ export function InstanceProperties({
       componentKey(source.library.id, source.component.id),
     ),
   );
-  const choices = libs.flatMap((library) =>
-    library.components
-      .filter((component) => {
-        const key = componentKey(library.id, component.id);
-        if (
-          component.category === "Figma 插槽内容" &&
-          !selectedComponentKeys.has(key)
-        )
-          return false;
-        const template = component.variants[0].nodes.find((n) => !n.parentId);
-        return selection.every(
-          ({ root }) =>
-            template?.type === root.type &&
-            template.templateKey === root.templateKey,
-        );
-      })
-      .map((component) => ({ library, component })),
+  const groups = libs.map((library) => ({
+    library,
+    components: library.components.filter((component) => {
+      const key = componentKey(library.id, component.id);
+      if (
+        component.category === "Figma 插槽内容" &&
+        !selectedComponentKeys.has(key)
+      )
+        return false;
+      const template = component.variants[0].nodes.find((n) => !n.parentId);
+      return selection.every(
+        ({ root }) =>
+          template?.type === root.type &&
+          template.templateKey === root.templateKey,
+      );
+    }),
+  }));
+  const choices = groups.flatMap(({ library, components }) =>
+    components.map((component) => ({ library, component })),
   );
   const componentValue = sameValue(
     selection.map(({ source }) =>
@@ -433,6 +451,17 @@ export function InstanceProperties({
   });
   return (
     <>
+      {choices.length === 0 && selection.length === 1 && (
+        <div className="instance-property">
+          组件
+          <strong
+            className="truncate"
+            title={selection[0].source.component.name}
+          >
+            {selection[0].source.component.name}
+          </strong>
+        </div>
+      )}
       {choices.length > 0 && (
         <label className="instance-property">
           组件
@@ -453,6 +482,13 @@ export function InstanceProperties({
             <select
               aria-label="替换实例组件"
               disabled={locked}
+              title={
+                componentValue === undefined
+                  ? undefined
+                  : selection[0].source.library.name +
+                    " / " +
+                    selection[0].source.component.name
+              }
               value={componentValue ?? "mixed"}
               onChange={(ev) => swapComponent(ev.target.value)}
             >
@@ -461,14 +497,21 @@ export function InstanceProperties({
                   Mixed
                 </option>
               )}
-              {choices.map(({ library, component }) => {
-                const key = componentKey(library.id, component.id);
-                return (
-                  <option key={key} value={key}>
-                    {library.name} / {component.name}
-                  </option>
-                );
-              })}
+              {groups.map(
+                ({ library, components }) =>
+                  components.length > 0 && (
+                    <optgroup key={library.id} label={library.name}>
+                      {components.map((component) => (
+                        <option
+                          key={component.id}
+                          value={componentKey(library.id, component.id)}
+                        >
+                          {component.name}
+                        </option>
+                      ))}
+                    </optgroup>
+                  ),
+              )}
             </select>
           )}
         </label>
@@ -652,15 +695,25 @@ export function InstanceProperties({
                 );
               }}
               onKeyDown={(ev) => {
-                if (ev.key === "Enter" && !ev.nativeEvent.isComposing)
+                if (ev.nativeEvent.isComposing) return;
+                if (ev.key === "Escape") {
+                  delete ev.currentTarget.dataset.edited;
+                  ev.currentTarget.value = value ?? "";
+                }
+                if (ev.key === "Escape" || ev.key === "Enter") {
+                  ev.preventDefault();
+                  ev.stopPropagation();
                   ev.currentTarget.blur();
+                }
               }}
             />
           );
         }
         return (
           <label className="instance-property" key={p.id}>
-            {p.name}
+            <span className="truncate" title={p.name}>
+              {p.name}
+            </span>
             {field}
           </label>
         );
@@ -730,9 +783,12 @@ function VariantProperties({
         while (values.includes(mixed)) mixed += "_";
         return (
           <label className="instance-property" key={axis}>
-            <span>{variantLabels[axis] ?? axis}</span>
+            <span className="truncate" title={variantLabels[axis] ?? axis}>
+              {variantLabels[axis] ?? axis}
+            </span>
             <select
               aria-label={`实例 ${axis}`}
+              title={value}
               disabled={locked}
               value={value ?? mixed}
               onChange={(ev) => {

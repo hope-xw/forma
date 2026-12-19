@@ -97,7 +97,11 @@ export function ImageStudioSection({
         </span>
         <button
           type="button"
-          className="icon-btn icon-btn-sm"
+          className={
+            configured
+              ? "icon-btn icon-btn-sm"
+              : "wave-btn-secondary wave-btn-sm"
+          }
           disabled={disabled}
           aria-label="配置生图服务"
           title="生图插件设置"
@@ -107,27 +111,13 @@ export function ImageStudioSection({
           onClick={onOpenConfig}
         >
           <Settings2 size={12} />
+          {!configured && "配置生图服务"}
         </button>
       </div>
 
       {!configured && (
         <div className="wave-image-studio-banner" role="status">
-          <span>
-            未配置云端生图插件；「去背抠图」支持本机离线前景抠图，生图与换背景请先配置服务。
-          </span>
-          <button
-            type="button"
-            className="wave-btn-primary wave-btn-sm"
-            disabled={disabled}
-            aria-label="前往配置生图服务"
-            title="配置生图服务"
-            data-tip="配置生图服务"
-            data-tip-desc="连接 BYOK 云端生图密钥或本机 ComfyUI 地址"
-            data-tip-side="left"
-            onClick={onOpenConfig}
-          >
-            配置生图服务
-          </button>
+          去背可离线使用，生图和换背景需先配置。
         </div>
       )}
 
@@ -144,7 +134,7 @@ export function ImageStudioSection({
           placeholder={
             configured
               ? "输入生图内容或目标背景，如：极简柔光大理石展台"
-              : "配置生图服务后可输入生图 / 换背景提示词"
+              : "描述图像或新背景"
           }
           value={prompt}
           onChange={(e) => {

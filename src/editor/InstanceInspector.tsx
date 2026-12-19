@@ -43,7 +43,7 @@ export function InstanceInspector({ editor: e }: { editor: EditorController }) {
               组件变体<span>{e.selected.length} 个已选</span>
             </div>
             <div className="instance-title-row">
-              <strong>{ref.component.name}</strong>
+              <strong title={ref.component.name}>{ref.component.name}</strong>
               <span className="protection-status">
                 {ref.component.variants.length} 变体
               </span>
@@ -81,8 +81,10 @@ export function InstanceInspector({ editor: e }: { editor: EditorController }) {
             组件集<span>{comp.variants.length} 个变体</span>
           </div>
           <div className="instance-title-row">
-            <strong>{comp.name}</strong>
-            <span className="protection-status">{lib.name}</span>
+            <strong title={comp.name}>{comp.name}</strong>
+            <span className="instance-library" title={lib.name}>
+              {lib.name}
+            </span>
           </div>
           <div className="component-set-members">
             {members.map((m) => (
@@ -90,6 +92,7 @@ export function InstanceInspector({ editor: e }: { editor: EditorController }) {
                 key={m.id}
                 type="button"
                 className="set-member-chip"
+                title={m.name}
                 onClick={() => e.setSelection([m.id])}
               >
                 {m.name}
@@ -150,8 +153,14 @@ export function InstanceInspector({ editor: e }: { editor: EditorController }) {
           组件内部图层
         </div>
 
-        <button className="wide" onClick={() => e.setSelection([node.id])}>
-          选择所属组件 · {source.component.name}
+        <button
+          className="wide"
+          title={source.component.name}
+          onClick={() => e.setSelection([node.id])}
+        >
+          <span className="truncate">
+            选择所属组件 · {source.component.name}
+          </span>
         </button>
       </section>
     );
@@ -159,13 +168,12 @@ export function InstanceInspector({ editor: e }: { editor: EditorController }) {
     <section className="instance-inspector">
       <div className="section-title">
         <Component size={14} />
-        组件实例<span>{source.library.name}</span>
-      </div>
-      <div className="instance-title-row">
-        <strong>{source.component.name}</strong>
+        组件实例
         <span
           className="protection-status"
-          title="内部文字与外观可覆盖；修改结构须先分离组件，可撤销。"
+          data-tip={source.library.name}
+          data-tip-desc="可改文字和外观。调整内部结构前请先分离组件。"
+          data-tip-side="left"
         >
           <ShieldCheck size={12} />
           已保护

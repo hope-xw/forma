@@ -8,6 +8,7 @@
 
 | 文档 | 状态 | 最近更新 | 覆盖范围 | 核心实现路径 |
 | --- | --- | --- | --- | --- |
+| [设计与原型属性栏](INSPECTOR-CONTROLS.md) | 已实施并验收 | 2026-12-19 | 层级、尺寸、数字、分支、选区切换与窄栏 | Inspector、PrototypeInspector、inspector-controls.css |
 | [UI 验收复审对照](../evidence/2026-12-15/product-review/ledger/index.html) | 草案（校正建议） | 2026-12-15 | 保留原 604 条的当日结论，5 项调整、新增 08.06-R04 单列。[证据](../evidence/2026-12-15/product-review/README.md) · [优化排期](../initiatives/2026-12-15-forma-product/TASKS.md) | `src/editor/`、`src/application/`、`scripts/check-forma-review-index.py` |
 | [UI 模块、需求与验收状态](ui/README.md) | 草案（逐条列示实测） | 2026-12-14 | 8 组、123 个模块、604 条需求。551 通过、43 未满足、10 待验。[第二轮 238 条](../evidence/2026-12-14/ui-audit/recheck/README.md)。[离线实拍与问题](../evidence/2026-12-14/ui-audit/index.html) | `src/editor/`、`src/runtime/`、`src/compiler/`、`electron/` |
 | [检查、局部改稿与工程交付的一致性](DELIVERY-RELIABILITY.md) | 已实施并验收（指定样本） | 2026-12-14 | 开发模式只读、选区保护、颜色绑定、回写、移动原型滚动与输入、外部 React 源码 | `src/runtime/`、`src/editor/`、`src/agent/`、`src/infrastructure/`、`server/` |

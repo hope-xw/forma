@@ -130,7 +130,9 @@ function ExportSuffix({
     <input
       type="text"
       aria-label={label}
-      placeholder="后缀 (如 @2x)"
+      placeholder="后缀"
+      data-tip="文件名后缀"
+      data-tip-desc="例如 @2x。留空时按导出倍率自动补齐"
       disabled={disabled}
       maxLength={64}
       value={draft ?? suffix}

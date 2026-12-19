@@ -1,0 +1,278 @@
+@layer panels {
+  /* The tabs stay pinned while tabbing through a long property sheet. */
+  .right-panel {
+    --inspector-field-height: 26px;
+    scroll-padding-block: 44px 8px;
+  }
+
+  .right-panel .inspector-tabs > button:not(.inspector-tabs-ai),
+  .right-panel .object-heading input,
+  .right-panel .section-title {
+    font-size: 12px;
+  }
+
+  .right-panel .section-title {
+    min-height: 24px;
+    line-height: 16px;
+  }
+
+  .right-panel .section-title > span:first-child {
+    color: inherit;
+    font: inherit;
+    min-width: 0;
+  }
+
+  .right-panel .section-actions {
+    min-width: 0;
+  }
+
+  .right-panel .section-actions > button,
+  .right-panel .section-title > button {
+    flex-shrink: 0;
+  }
+
+  .right-panel .property-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px 8px;
+    margin: 6px 0;
+  }
+
+  .right-panel .property-grid:last-child {
+    margin-bottom: 2px;
+  }
+
+  .right-panel .flip-group {
+    min-height: var(--inspector-field-height);
+  }
+
+  .right-panel .property-field > .field-prefix,
+  .right-panel .property-field > small,
+  .right-panel .size-limits .property-field > span {
+    color: var(--text-secondary);
+    font-weight: 500;
+  }
+
+  .right-panel .field-prefix.scrubbable {
+    min-width: 14px;
+    height: 100%;
+    justify-content: center;
+    touch-action: none;
+  }
+
+  .right-panel .field-prefix.scrubbable:hover {
+    color: var(--figma-blue);
+  }
+
+  .right-panel .property-field > input,
+  .right-panel .paint-field > input {
+    font-size: 12px;
+    line-height: 16px;
+    padding-block: 0;
+  }
+
+  .right-panel .property-field:has(> input:disabled) {
+    background: var(--bg-subtle);
+    color: var(--text-secondary);
+    cursor: default;
+  }
+
+  .right-panel .property-field > input:disabled {
+    color: var(--text-secondary);
+    -webkit-text-fill-color: currentColor;
+    opacity: 1;
+  }
+
+  .right-panel .property-field:has(> input[aria-invalid="true"]) {
+    border-color: var(--figma-danger);
+  }
+
+  /* Keep space for variable actions, including keyboard and touch input. */
+  .right-panel .token-binding > button {
+    flex: none;
+    height: 22px;
+    min-width: 22px;
+    padding: 0 4px;
+    color: var(--text-secondary);
+  }
+  .right-panel .token-binding.bound > button {
+    color: var(--figma-purple-soft);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .right-panel
+      :is(.property-field, .paint-row, summary):not(:hover, :focus-within)
+      > .token-binding:not(.bound, :has([aria-expanded="true"])) {
+      opacity: 0;
+    }
+  }
+
+  /* Preserve the select indicator in all states, including header pickers. */
+  .right-panel select {
+    min-width: 0;
+    max-width: 100%;
+    text-overflow: ellipsis;
+    background-image: var(--select-chevron);
+    background-repeat: no-repeat;
+    background-position: right 6px center;
+    background-size: 12px 12px;
+  }
+
+  .right-panel select.header-ghost-select {
+    width: auto;
+    max-width: 96px;
+    height: 24px;
+    color: var(--text-secondary);
+    font-weight: 500;
+    font-size: 11px;
+    field-sizing: content;
+    padding-right: 20px;
+    background-position: right 4px center;
+  }
+
+  .right-panel .fp-export-row select {
+    padding-inline: 6px 18px;
+    background-position: right 4px center;
+  }
+
+  .right-panel
+    :is(
+      select,
+      textarea,
+      input:not([type="checkbox"], [type="range"])
+    ):focus-visible {
+    border-color: var(--figma-blue);
+  }
+
+  .right-panel
+    :is(
+      button,
+      summary,
+      input[type="checkbox"],
+      input[type="range"]
+    ):focus-visible {
+    outline: 2px solid var(--figma-blue);
+    outline-offset: 1px;
+  }
+
+  .right-panel input[type="checkbox"] {
+    box-sizing: border-box;
+    flex: 0 0 14px;
+    width: 14px;
+    height: 14px;
+    padding: 0;
+    border-radius: 4px;
+    border-color: var(--text-muted);
+  }
+
+  .right-panel input[type="checkbox"]:is(:checked, :indeterminate) {
+    border-color: transparent;
+  }
+
+  .right-panel input[type="checkbox"]:indeterminate::after {
+    border: 0;
+    transform: none;
+  }
+
+  .right-panel label:has(> input[type="checkbox"]:enabled) {
+    cursor: pointer;
+  }
+
+  .right-panel .compact-check {
+    display: inline-flex;
+    align-items: center;
+    min-height: 24px;
+    gap: 6px;
+  }
+
+  .right-panel .advanced-properties {
+    margin-top: 4px;
+  }
+  .right-panel .advanced-properties:only-child {
+    margin: 0;
+  }
+
+  .right-panel .advanced-properties > summary {
+    color: var(--text-secondary);
+    font-size: 11px;
+    min-height: 24px;
+    gap: 6px;
+  }
+
+  .right-panel .layout-advanced-pair > details > summary {
+    white-space: nowrap;
+  }
+
+  .right-panel .advanced-properties > summary::before {
+    content: "";
+    flex: 0 0 12px;
+    height: 12px;
+    background: var(--select-chevron) center / contain no-repeat;
+    transform: rotate(-90deg);
+  }
+
+  .right-panel .advanced-properties[open] > summary::before {
+    transform: none;
+  }
+
+  .right-panel .advanced-properties[open] > summary,
+  .right-panel .advanced-properties > summary:hover {
+    color: var(--text-primary);
+  }
+
+  .right-panel .advanced-properties > .property-field {
+    margin-top: 6px;
+  }
+
+  .right-panel .flow-grid-options > .style-binding {
+    margin: 0;
+  }
+  .right-panel .grid-row-mode {
+    display: grid;
+    align-items: center;
+    grid-template-columns: 64px minmax(0, 1fr);
+    gap: 8px;
+    color: var(--text-secondary);
+  }
+
+  .right-panel .grid-cell-mode {
+    grid-column: 1 / -1;
+  }
+
+  .right-panel input[type="range"] {
+    width: 100%;
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    height: 20px;
+    min-height: 0;
+    border: 0;
+    box-shadow: none;
+    background: linear-gradient(var(--border-strong), var(--border-strong))
+      center / 100% 4px no-repeat;
+  }
+
+  .right-panel .advanced-properties > .property-field > .field-prefix {
+    max-width: none;
+  }
+
+  .right-panel .object-actions-bar .mask-action {
+    flex: 0 0 auto;
+    height: 26px;
+    padding: 0 8px;
+    gap: 6px;
+    background: var(--bg-input);
+    white-space: nowrap;
+  }
+
+  .right-panel .object-actions-bar .mask-action:hover:enabled {
+    background: var(--bg-input-hover);
+  }
+
+  .right-panel .mask-action:only-child {
+    flex: 1;
+  }
+
+  .right-panel .object-actions-bar .boolean-tools {
+    margin-left: auto;
+  }
+}
