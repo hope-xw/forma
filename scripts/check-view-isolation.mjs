@@ -15,7 +15,72 @@ const { outputFiles, metafile } = await build({
     import {PrototypePlayer} from "./src/runtime/PrototypePlayer";
     import {RuntimeHostContext,useRuntimeRoute} from "./src/runtime/runtime-host";
     import {useCanvasScopeReady} from "./src/editor/agent/useCanvasScopeReady";
+    import {ExternalAgentSession} from "./src/editor/ExternalAgentSession";
+    import {EditorPortsContext} from "./src/editor/useEditorPort";
+    import {CommandPalette} from "./src/editor/ActionMenu";
     globalThis.IS_REACT_ACT_ENVIRONMENT=true;
+    async function exerciseCommandFocus(){
+      const mounts=[document.createElement("div"),document.createElement("div")];
+      document.body.append(...mounts);
+      const roots=mounts.map(node=>createRoot(node));
+      const options={get:()=>null};
+      const editor={actionEligibility:{doc:{id:"one",tokens:{},nodes:[]},selection:[]}};
+      for(const [i,root] of roots.entries()){
+        await act(async()=>root.render(<EditorPortsContext.Provider value={{preferences:options}}>
+          <CommandPalette editor={editor} close={()=>{}}/>
+        </EditorPortsContext.Provider>));
+        const list=mounts[i].querySelector('[role="listbox"]');
+        list.style.cssText="overflow:auto;height:50px;width:280px";
+        for(const item of list.querySelectorAll('[role="option"]'))item.style.display="block";
+        if(i===0)mounts[i].hidden=true;
+      }
+      const input=mounts[1].querySelector("input");
+      await act(async()=>input.dispatchEvent(new KeyboardEvent("keydown",{key:"ArrowUp",bubbles:true,cancelable:true})));
+      const list=mounts[1].querySelector('[role="listbox"]');
+      const selected=list.querySelector('[aria-selected="true"]');
+      const result={
+        scrolled:list.scrollTop>0,
+        selected:input.getAttribute("aria-activedescendant")===selected.id,
+        visible:selected.getBoundingClientRect().bottom<=list.getBoundingClientRect().bottom+1,
+      };
+      await act(async()=>{for(const root of roots)root.unmount()});
+      return result;
+    }
+    async function exerciseHosts(){
+      const mounts=[document.createElement("div"),document.createElement("div")];
+      document.body.append(...mounts);
+      const [left,right]=mounts.map(node=>createRoot(node));
+      const calls=[];
+      let finish;
+      const ports=name=>({bridge:{
+        connect({document}){
+          calls.push([name,"connect",document.id]);
+          if(name==="left")return new Promise(resolve=>{finish=resolve});
+          throw Error("Right unavailable");
+        },
+        async close(session){calls.push([name,"close",session.key])}
+      }});
+      const panel=(host,id)=><StrictMode>
+        <EditorPortsContext.Provider value={host}>
+          <ExternalAgentSession document={{id,revision:1,tokens:{},nodes:[]}}
+            selection={null} receive={()=>{throw Error("Unexpected proposal")}}/>
+        </EditorPortsContext.Provider>
+      </StrictMode>;
+      await act(async()=>{
+        left.render(panel(ports("left"),"a"));
+        right.render(panel(ports("right"),"b"));
+      });
+      const button=node=>node.querySelector('[aria-label="连接外部 Agent"]');
+      await act(async()=>button(mounts[0]).click());
+      await act(async()=>button(mounts[1]).click());
+      const pending=mounts.map(node=>button(node).disabled);
+      const errors=mounts.map(node=>node.querySelector('[role=alert]')?.textContent??null);
+      await act(async()=>left.unmount());
+      await act(async()=>finish({key:"left-session",editor:"offline"}));
+      const otherAvailable=!button(mounts[1]).disabled;
+      await act(async()=>right.unmount());
+      return {calls,pending,errors,otherAvailable};
+    }
     const screen={
       type:"frame",id:"board",name:"Board",text:"",style:{width:390,height:844},
       children:[{type:"rectangle",id:"cta",name:"CTA",text:"",style:{width:40,height:40},children:[]}]
@@ -78,7 +143,7 @@ const { outputFiles, metafile } = await build({
       const late=notifyA;
       await act(async()=>{first.unmount();second.unmount()});
       late();notifyB();
-      return {screens,routes,opens,notifications,during,after:live.size};
+      return {screens,routes,opens,notifications,during,after:live.size,hosts:await exerciseHosts(),commands:await exerciseCommandFocus()};
     };`,
   },
   jsx: "automatic",
@@ -117,6 +182,17 @@ try {
     notifications: ["A-one", "B-one", "A-replacement"],
     during: 1,
     after: 0,
+    commands: { scrolled: true, selected: true, visible: true },
+    hosts: {
+      calls: [
+        ["left", "connect", "a"],
+        ["right", "connect", "b"],
+        ["left", "close", "left-session"],
+      ],
+      pending: [true, false],
+      errors: [null, "Right unavailable"],
+      otherAvailable: true,
+    },
   });
   console.log(
     JSON.stringify({

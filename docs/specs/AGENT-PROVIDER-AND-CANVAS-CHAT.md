@@ -11,7 +11,7 @@
 - **相关规格**：[Forma Agent 原生工具调用与第三方 Skill 生态规格](AGENT-TOOLS-AND-SKILLS.md) · [Agent 事务协议](../AGENT-PROTOCOL.md)
 - **验收脚本**：[tests/agent-providers.test.ts](../../tests/agent-providers.test.ts)、[tests/agent-blueprint.test.ts](../../tests/agent-blueprint.test.ts)、[tests/agent-tools.test.ts](../../tests/agent-tools.test.ts)、[tests/agent-skills.test.ts](../../tests/agent-skills.test.ts)、[scripts/check-agent-canvas-chat.browser.js](../../scripts/check-agent-canvas-chat.browser.js)
 
-## 0.35.0 画布助手的文件边界
+## 0.36.0 画布助手的文件边界
 
 [画布助手](../../src/editor/useCanvasAgentBar.ts)仅监听当前文件的[选区位置](../../src/editor/selection-anchor.ts)。文件切换、重开和卸载均释放订阅。画布在选区、窗口高度或稳定缩放改变后更新位置。助手高度随输入和进度变化后独立重测。优先在选区下方留出助手高度加 8 px，底部另保留 72 px。上方另保留 44 px。下方不足、上方充足时停靠顶部。两侧均不足时，选区高度达到画布一半则停靠底部保留标题入口，其他情况取剩余空间较大一侧。接近全屏的选区仍可能与助手部分重叠。
 

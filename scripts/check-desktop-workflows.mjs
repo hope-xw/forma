@@ -50,7 +50,13 @@ async function launch(profile) {
     executablePath,
     args: [
       "--user-data-dir=" + path.join(work, profile),
-      ...(offscreen ? ["--forma-offscreen-qa"] : []),
+      ...(offscreen
+        ? [
+            profile === "open-tabs"
+              ? "--forma-offscreen-qa=tabs"
+              : "--forma-offscreen-qa",
+          ]
+        : []),
     ],
     timeout: 30000,
   });
@@ -120,7 +126,12 @@ async function editorFlow(name) {
       importModuleDynamically: constants.USE_MAIN_CONTEXT_DEFAULT_LOADER,
     });
     page.setDefaultTimeout(12000);
-    if (await page.locator(".workspace-home").count()) {
+    // The tab workflow verifies the default home tab and creates both files
+    // itself. Entering the editor first would add an unrelated initial tab.
+    if (
+      name !== "multi-tab" &&
+      (await page.locator(".workspace-home").count())
+    ) {
       await page.goto("forma://app/?editor=1");
       await page.locator(".editor-canvas").waitFor();
     }
@@ -136,7 +147,15 @@ async function editorFlow(name) {
       observeDownloads(app, other);
       return other;
     };
-    const result = await run(page, { newWindow });
+    // The desktop toolbar saves a bound native file. Take snapshots with
+    // the copy command so a test can never overwrite that file.
+    const downloadDesignCopy = async () => {
+      await page.getByLabel("文件菜单", { exact: true }).click();
+      await page
+        .getByRole("button", { name: "保存本地副本 (.forma)", exact: true })
+        .click();
+    };
+    const result = await run(page, { newWindow, downloadDesignCopy });
     await page
       .getByTitle("已保存到本机", { exact: true })
       .waitFor({ state: "attached" });
@@ -221,8 +240,9 @@ async function systemPinyin() {
     await closeProfile(app);
   }
 }
-async function openFiles() {
-  const { app, page } = await launch("open-files");
+async function openFiles(inTabs = false) {
+  const check = inTabs ? "open-tabs" : "open-files";
+  const { app, page } = await launch(check);
   try {
     const files = ["aura-showcase", "mobile-studio"].map((n) =>
       path.join(project, "public/examples/" + n + ".forma.json"),
@@ -230,38 +250,84 @@ async function openFiles() {
     const docs = await Promise.all(
       files.map(async (p) => JSON.parse(await readFile(p, "utf8")).name),
     );
-    const ready = Promise.all(
-      docs.map(async (target) => {
-        const win = await app.waitForEvent("window", async (win) => {
-          try {
-            await win
-              .getByRole("textbox", { name: "文件名", exact: true })
-              .waitFor();
-            await win.waitForFunction(
-              (name) =>
-                document.querySelector('[aria-label="文件名"]')?.value === name,
-              target,
-              { timeout: 8000 },
-            );
-            return true;
-          } catch {
-            return false;
-          }
-        });
-        return win.getByLabel("文件名", { exact: true }).inputValue();
-      }),
-    );
+    const home = page.getByRole("tab", { name: "返回工作台", exact: true });
+    assert.equal(await home.getAttribute("aria-selected"), "true");
+    const tabs = page.locator('.workspace-tabbar [role="tab"]');
+    assert.equal(await tabs.count(), 1);
+    const ready = inTabs
+      ? null
+      : Promise.all(
+          docs.map(async (target) => {
+            const win = await app.waitForEvent("window", async (win) => {
+              try {
+                await win
+                  .getByRole("textbox", { name: "文件名", exact: true })
+                  .waitFor();
+                await win.waitForFunction(
+                  (name) =>
+                    document.querySelector('[aria-label="文件名"]')?.value ===
+                    name,
+                  target,
+                  { timeout: 8000 },
+                );
+                return true;
+              } catch {
+                return false;
+              }
+            });
+            return win.getByLabel("文件名", { exact: true }).inputValue();
+          }),
+        );
     await app.evaluate(({ app }, files) => {
       for (const file of files)
         app.emit("open-file", { preventDefault() {} }, file);
     }, files);
-    assert.deepEqual(await ready, docs);
-    assert.equal(
-      await page.getByLabel("文件名", { exact: true }).inputValue(),
-      "未命名设计文件",
-    );
+    if (ready) {
+      assert.deepEqual(await ready, docs);
+      assert.equal(app.windows().length, 3);
+      assert.equal(await tabs.count(), 1);
+    } else {
+      // Match the regular live desktop queue, including delivery order and
+      // focus, without launching Finder or creating a visible native window.
+      await page.getByRole("tab", { name: docs[1], exact: true }).waitFor();
+      assert.equal(app.windows().length, 1);
+      assert.deepEqual(
+        await tabs.evaluateAll((nodes) =>
+          nodes.map((n) => n.getAttribute("aria-label")),
+        ),
+        ["返回工作台", ...docs],
+      );
+      assert.equal(await tabs.last().getAttribute("aria-selected"), "true");
+      async function expectActiveDocument(expected) {
+        await page.waitForFunction(
+          (title) =>
+            document.querySelector(".app:not([inert]) [aria-label='文件名']")
+              ?.value === title,
+          expected,
+        );
+        const name = page
+          .locator(".app:visible")
+          .getByLabel("文件名", { exact: true });
+        assert.equal(await name.inputValue(), expected);
+      }
+      await expectActiveDocument(docs[1]);
+      await tabs.nth(1).click();
+      await expectActiveDocument(docs[0]);
+      await home.click();
+    }
+    await page.locator(".workspace-home").waitFor();
+    assert.equal(await home.getAttribute("aria-selected"), "true");
     console.log(
-      JSON.stringify({ check: "open-files", result: { version, docs } }),
+      JSON.stringify({
+        check,
+        result: {
+          version,
+          docs,
+          windows: app.windows().length,
+          tabs: await tabs.count(),
+          homeRestored: true,
+        },
+      }),
     );
   } finally {
     await closeProfile(app);
@@ -359,7 +425,8 @@ try {
         "publish-reopen",
       ]) {
     if (check === "system-pinyin") await systemPinyin();
-    else if (check === "open-files") await openFiles();
+    else if (check === "open-files" || check === "open-tabs")
+      await openFiles(check === "open-tabs");
     else if (check === "publish-reopen") await publishAndReopen();
     else {
       assert.match(check, /^[a-z-]+$/);

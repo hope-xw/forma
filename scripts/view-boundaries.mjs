@@ -279,6 +279,18 @@ export function checkViewBoundaries({
   function member(node, base, key) {
     if (!key) return;
     checkService(node, rootOf(base), key);
+    if (
+      isolated &&
+      rootOf(base) === "document" &&
+      /^(?:querySelector(?:All)?|getElementById|getElementsBy(?:ClassName|Name|TagName))$/.test(
+        key,
+      )
+    )
+      flag(
+        node,
+        "dom-owner",
+        "use the current surface or dialog ref instead of a document-wide lookup",
+      );
     if (eventMethods.has(key) && isolated && !eventHost)
       flag(node, "event-owner", "use a scoped event adapter for " + key);
     if (

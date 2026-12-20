@@ -80,6 +80,7 @@ export type Tool =
   | "pencil"
   | "comment";
 export interface CanvasApi {
+  focus(): void;
   fit(ids?: string[]): void;
   followDrawing(): (ids: string[]) => boolean;
   zoom(factor: number): void;
@@ -1066,19 +1067,11 @@ export function useEditor(options?: import("./useDocument").EditorFileOptions) {
         s: "section",
         p: "pencil",
       };
-      if (e.shiftKey && !e.altKey && shiftTools[k]) {
+      const tool = !e.altKey && (e.shiftKey ? shiftTools : tools)[k];
+      if (tool) {
         if (hasActiveModal(window.document)) return;
-        window.document
-          .querySelector<HTMLElement>(".editor-canvas")
-          ?.focus({ preventScroll: true });
-        setTool(shiftTools[k]);
-        e.preventDefault();
-      } else if (!e.shiftKey && !e.altKey && tools[k]) {
-        if (hasActiveModal(window.document)) return;
-        window.document
-          .querySelector<HTMLElement>(".editor-canvas")
-          ?.focus({ preventScroll: true });
-        setTool(tools[k]);
+        api.current?.focus();
+        setTool(tool);
         e.preventDefault();
       }
       if (e.key === "?") {

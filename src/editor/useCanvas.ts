@@ -829,7 +829,9 @@ export function useCanvas({
       setView(fitViewport(rect, surface.current.getBoundingClientRect()));
   }
   useLayoutEffect(() => {
-    e.api.current = {
+    const api = e.api;
+    api.current = {
+      focus: () => surface.current?.focus({ preventScroll: true }),
       fit,
       followDrawing() {
         // Each camera command replaces the viewport. Stop following this turn
@@ -886,6 +888,9 @@ export function useCanvas({
             : undefined,
         );
     }
+    return () => {
+      api.current = null;
+    };
   });
   const handleInput = useEffectEvent((input: CanvasInput) => {
     switch (input.kind) {

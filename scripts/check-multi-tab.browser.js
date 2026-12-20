@@ -168,6 +168,20 @@ async (page) => {
     false,
   );
   await page.keyboard.up("Space");
+  for (const key of ["r", "Shift+s"]) {
+    await tabB.focus();
+    await page.keyboard.press(key);
+    assert.equal(
+      await active.evaluate((el) => el.ownerDocument.activeElement === el),
+      true,
+      key + " should move focus from the tab bar to its own visible canvas",
+    );
+    assert.equal(
+      await active.evaluate((el) => el.classList.contains("drawing-tool")),
+      true,
+    );
+    await page.keyboard.press("Escape");
+  }
   for (const label of ["形状工具", "画板与分区工具"]) {
     await page.getByRole("button", { name: label, exact: true }).click();
     await page
@@ -211,6 +225,7 @@ async (page) => {
     reopenClosedTabVerified: true,
     mcpKeepaliveAcrossTabs: true,
     backgroundInputReleased: true,
+    activeShortcutFocus: ["r", "Shift+s"],
     activeToolFocus: ["shape", "frame"],
     startupAgentRequests: 0,
   };

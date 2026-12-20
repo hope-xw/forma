@@ -454,6 +454,31 @@ test("renderer capability checks include aliases, computed members, subscription
   assert.deepEqual(lines("src/editor/events.ts"), [2]);
 });
 
+test("document lookups cannot select another mounted editor or player", (t) => {
+  const root = fixture(t, {
+    "src/editor/shortcuts.ts": [
+      'window.document.querySelector(".editor-canvas")?.focus()',
+      "const root = globalThis.document;",
+      'root["getElementById"]("cmd-" + id)?.scrollIntoView();',
+      "surface.current?.focus();",
+      'panel.current?.querySelector("#cmd-" + id)?.scrollIntoView();',
+    ].join("\n"),
+    "src/runtime/controls.ts": [
+      'document.querySelectorAll("[role=button]");',
+      'wrapper.current.querySelectorAll("[role=button]");',
+    ].join("\n"),
+  });
+  const violations = checkArchitecture(root).violations;
+  assert.deepEqual(
+    violations.map((v) => [v.file, v.line, v.rule]),
+    [
+      ["src/editor/shortcuts.ts", 1, "dom-owner"],
+      ["src/editor/shortcuts.ts", 3, "dom-owner"],
+      ["src/runtime/controls.ts", 1, "dom-owner"],
+    ],
+  );
+});
+
 test("presentation bindings, DOM measurement, type-only DTOs and injected actions remain valid", (t) => {
   const root = fixture(t, {
     "src/editor/View.tsx": [
@@ -490,6 +515,38 @@ test("all editor, compiler and standalone runtime entries bundle without host im
     assert.ok(bundles[layer].inputs >= bundles[layer].entries);
     assert.deepEqual(bundles[layer].forbidden, [], layer);
   }
+});
+
+test("renderer bundles include every source extension, exclude declarations and follow indirect host imports", async (t) => {
+  const { checkRendererBundles } = await import(
+    new URL("../scripts/check-renderer-isolation.mjs", import.meta.url).href
+  );
+  const root = fixture(t, {
+    "src/editor/plain.ts": "export const a = 1;",
+    "src/editor/view.tsx": "export const b = 2;",
+    "src/editor/plain-js.js": "export const c = 3;",
+    "src/editor/view-js.jsx": "export const d = 4;",
+    "src/editor/esm.mts": "export const e = 5;",
+    "src/editor/common.cts": "module.exports = 6;",
+    "src/editor/common-js.cjs": "module.exports = 7;",
+    "src/editor/lazy.mjs":
+      'export const load = () => import("../application/index.mjs");',
+    "src/editor/props.d.mts": "export declare const key: string;",
+    "src/editor/config.d.cts": "export declare const enabled: boolean;",
+    "src/editor/options.d.ts": "export declare const width: number;",
+    "src/application/index.mjs":
+      'export * from "../infrastructure/adapter.mjs";',
+    "src/infrastructure/adapter.mjs": "export const read = () => 1;",
+    "src/runtime/model.mts": "export const value = 1;",
+    "src/compiler/render.cts": "module.exports = 2;",
+  });
+  const isolated = await checkRendererBundles(root);
+  assert.equal(isolated.editor.entries, 8);
+  assert.deepEqual(isolated.editor.forbidden, [
+    "src/infrastructure/adapter.mjs",
+  ]);
+  assert.equal(isolated.runtime.entries, 1);
+  assert.equal(isolated.compiler.entries, 1);
 });
 
 test("view access follows a renamed editor, computed actions and a port passed as ordinary props", (t) => {

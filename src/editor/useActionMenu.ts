@@ -111,8 +111,8 @@ export function useCommandPalette({ editor: e, close }: CommandPaletteProps) {
         : (curPos + delta + enabledIndices.length) % enabledIndices.length;
     const next = enabledIndices[nextPos];
     setActiveIndex(next);
-    document
-      .getElementById("cmd-" + items[next].id)
+    ref.current
+      ?.querySelector("#cmd-" + items[next].id)
       ?.scrollIntoView({ block: "nearest" });
   };
   const handlePaletteKeys = (event: React.KeyboardEvent<HTMLDivElement>) => {

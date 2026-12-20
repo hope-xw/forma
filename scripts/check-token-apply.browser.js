@@ -105,7 +105,8 @@ async (page) => {
   assert.ok(await group.evaluate((el) => el.scrollWidth <= el.clientWidth));
   const accent = page
     .locator(".foundation-token-row")
-    .filter({ hasText: /accent/i });
+    .filter({ has: page.getByText("accent", { exact: true }) });
+  assert.equal(await accent.count(), 1, "expected exactly the accent token");
   await accent.click();
   assert.equal(await fill(), "rgb(36, 107, 253)");
   const bound = await save();

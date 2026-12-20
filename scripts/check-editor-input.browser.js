@@ -1,4 +1,4 @@
-async (page) => {
+async (page, { downloadDesignCopy, selectionModifier } = {}) => {
   const { strict: assert } = await import("node:assert");
   const { readFile } = await import("node:fs/promises");
   const { strFromU8, unzipSync } = await import("fflate");
@@ -70,7 +70,7 @@ async (page) => {
   const snapshot = async () => {
     const [file] = await Promise.all([
       page.waitForEvent("download"),
-      button("设计文件").click(),
+      downloadDesignCopy ? downloadDesignCopy() : button("设计文件").click(),
     ]);
     const data = unzipSync(await readFile(await file.path()));
     return JSON.parse(strFromU8(data["document.json"]));
@@ -78,7 +78,7 @@ async (page) => {
   const multiSelect = async () => {
     if (!(await row("B").count())) await button("展开 A").click();
     await row("B").click();
-    await row("C").click({ modifiers: [command] });
+    await row("C").click({ modifiers: [selectionModifier ?? command] });
     await stage.focus();
   };
   const original = await snapshot();

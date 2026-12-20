@@ -147,7 +147,9 @@ export async function readExample(
     (import.meta.env?.BASE_URL ?? "/") + "examples/" + filename,
   );
   if (!response.ok) throw Error("未能加载设计样例");
-  return native ? readNativeDocument(await response.blob()) : parseDocument(await response.json());
+  return native
+    ? readNativeDocument(await response.blob())
+    : parseDocument(await response.json());
 }
 
 export function exportRecoveryBackup(document: DesignDocument) {

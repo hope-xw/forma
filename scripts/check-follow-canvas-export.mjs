@@ -1,15 +1,20 @@
 import { build } from "esbuild";
-import { mkdir, writeFile } from "node:fs/promises";
+import { mkdir, mkdtemp, writeFile } from "node:fs/promises";
 import { resolve, dirname } from "node:path";
 import { createHash } from "node:crypto";
+import { runtimeModules } from "../src/compiler/runtime-sources.ts";
 // The exported React files run in a separate tab with this checkout's React installation, without a registry install.
 async function play(t, id) {
   const { p, zip, note } = t;
   const entries = await zip();
-  const dir = resolve("tmp/ui-238/canvas/export-" + id);
+  const dir = await mkdtemp(resolve("tmp/ui-238/canvas/export-" + id + "-"));
+  for (const name of runtimeModules) {
+    if (!entries[name]?.length) throw Error("Missing runtime module " + name);
+  }
   for (const [name, body] of Object.entries(entries)) {
     if (
-      !/^src\/[a-zA-Z0-9.\-_/]+\.(ts|tsx|css|json)$/.test(name) ||
+      (!/^src\/[a-zA-Z0-9.\-_/]+\.(ts|tsx|css|json)$/.test(name) &&
+        !runtimeModules.includes(name)) ||
       name.includes("..")
     )
       continue;
@@ -331,9 +336,9 @@ export default (test) => {
         await row.locator("summary").click();
       if (i === 2) await row.getByLabel("内阴影").check();
       for (const [k, v] of [
-        ["y", i + 4],
-        ["blur", i + 9],
-        ["spread", i + 1],
+        ["Y", i + 4],
+        ["模糊", i + 9],
+        ["扩散", i + 1],
         ["HEX", i === 1 ? "223344" : "557788"],
       ])
         await input("阴影 " + i + " " + k, v);
@@ -416,15 +421,35 @@ export default (test) => {
     check(first[2] === second[2] && first[2] !== "none", true);
     check(second[1].includes("0.45"), true);
     check((await css(layer("B"), "opacity"))[0], "1");
-    await label("圆角平滑").press("End");
+    await click("自定义圆角");
+    const slider = label("圆角平滑");
+    // A separate face clips only the background. The outer layer still
+    // owns opacity and overflow, including shadows and protruding children.
+    const surface = (el) =>
+      el.evaluate((root) => {
+        const face = root.querySelector(":scope > [data-corner-face]") || root;
+        const css = getComputedStyle(face);
+        return {
+          clip: css.clipPath,
+          color: css.backgroundColor,
+          radius: css.borderRadius,
+        };
+      });
+    await slider.press("Home");
+    check(await slider.inputValue(), "0");
+    const zero = await surface(layer("A"));
+    await slider.press("End");
+    check(await slider.inputValue(), "100");
     const after = await read(layer("A"));
+    const fullySmooth = await surface(layer("A"));
     note("smooth", after);
-    const react = await read(
-      (await play(t, "smooth")).locator("[data-design-id=A]"),
-    );
+    const exported = (await play(t, "smooth")).locator("[data-design-id=A]");
+    const react = await read(exported);
     note("React", react);
     check(react, after);
-    check(after.slice(3).join() !== second.slice(3).join(), true);
+    check(await surface(exported), fullySmooth);
+    check(fullySmooth.color, second[1]);
+    check(fullySmooth.clip !== "none" && fullySmooth.clip !== zero.clip, true);
     await finish(
       "图层透明度 70% 作用于父层（含阴影和子层），填充 45% 只改背景。平滑由 0 到 100 后轮廓发生变化，React 实际渲染与画布一致。",
     );

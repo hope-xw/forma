@@ -6,10 +6,10 @@
 - **图标源码** [icons.tsx](../../src/editor/icons.tsx) · [layer-icon.tsx](../../src/editor/layer-icon.tsx) · [图标用例](../../tests/ui-icons.test.ts)
 - **关联验收**：[编辑器验收记录](../EDITOR-ACCEPTANCE.md)
 
-## 0.35.0 多文件输入与焦点
+## 0.36.0 多文件输入与焦点
 
 - [按键规则](../../src/application/editor-shortcuts.ts)和[编辑动作](../../src/editor/useEditor.ts)各自只处理未被消费的输入。Mac 上，选中两个可编组图层按 ⌃G 只开关布局参考网格，图层与选区不变。⌘G 编组，⌘Z 一次恢复。使用 Ctrl 作为平台修饰键时保留 Ctrl+G 编组。文字输入、输入法组合与模态弹窗不得触发画布编组。
-- 工作台保留后台文件的任务或 MCP 连接时，按空格平移、滚轮缩放、剪贴板和绘图工具菜单只归活动文件。由形状、画板与分区等菜单选工具后，焦点回到所属画布。[模态层](../../src/editor/modal-stack.ts)忽略位于 `hidden` 或 `inert` 之内的窗口。Ctrl+Tab 允许退出颜色与绑定浮层，切回时不复开。其余模态窗口保留 Tab 焦点循环。
+- 工作台保留后台文件的任务或 MCP 连接时，按空格平移、滚轮缩放、剪贴板和绘图工具菜单只归活动文件。由形状、画板与分区等菜单选工具，或在当前文件标签上按 R、Shift+S 后，焦点由该文件的 `CanvasApi.focus()` 返回所属画布。[命令面板](../../src/editor/useActionMenu.ts)用自身对话框引用定位选项。两个面板共存且第一个隐藏时，第二个按 ↑ 从首项循环到末项，选中项滚进可见区域。[模态层](../../src/editor/modal-stack.ts)忽略位于 `hidden` 或 `inert` 之内的窗口。Ctrl+Tab 允许退出颜色与绑定浮层，切回时不复开。其余模态窗口保留 Tab 焦点循环。
 - [输入绑定](../../src/editor/react-events.ts)区分遮罩与内容区域，子控件间移动焦点不关闭祖先。文件选择完成后清空原生输入值，允许再次选择同一文件。按下后取消、失焦或卸载时释放[指针会话](../../src/editor/usePointerSession.ts)。键盘、滚轮、工具与焦点的生产入口为 `npm run test:browser -- editor-input multi-tab editor-panels inspector-ux`。
 
 **2026-12-19**　[属性栏规格](INSPECTOR-CONTROLS.md)规定设计和原型页签的标题、复选框、数值输入、取消、分支与选区切换。

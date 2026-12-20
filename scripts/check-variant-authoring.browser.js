@@ -1,4 +1,4 @@
-async (page) => {
+async (page, { downloadDesignCopy } = {}) => {
   const b = (name) => page.getByRole("button", { name, exact: true }),
     f = (name) => page.getByLabel(name, { exact: true });
   const style = {
@@ -186,7 +186,8 @@ async (page) => {
   await b("导出 React 项目").click();
   await (await file).saveAs("output/playwright/variant-authoring-check.zip");
   const native = page.waitForEvent("download");
-  await b("设计文件").click();
+  if (downloadDesignCopy) await downloadDesignCopy();
+  else await b("设计文件").click();
   await (await native).saveAs("output/playwright/variant-authoring.forma.json");
   await b("资源").click();
   await f("搜索组件").fill("通知徽标");

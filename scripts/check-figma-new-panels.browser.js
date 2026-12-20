@@ -208,7 +208,8 @@ async (page) => {
   await button("规范").click();
   const accent = page
     .locator(".foundation-token-row")
-    .filter({ hasText: /accent/i });
+    .filter({ has: page.getByText("accent", { exact: true }) });
+  assert.equal(await accent.count(), 1, "expected exactly the accent token");
   await accent.click();
   await button("仅应用色值").click();
   await accent.click();

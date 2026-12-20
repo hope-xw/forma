@@ -1,6 +1,7 @@
 // Bundling every entry independently of src/main.tsx also follows lazy imports
 // and re-exports. Keep this check separate from the type-only source graph.
 import path from "node:path";
+import { sourceExtensions } from "./check-architecture.mjs";
 import { isStandaloneRendererFile } from "./view-boundaries.mjs";
 import { pathToFileURL } from "node:url";
 import { build } from "esbuild";
@@ -10,10 +11,10 @@ export async function checkRendererBundles(root = process.cwd()) {
   const summaries = {};
   for (const layer of ["editor", "runtime", "compiler"]) {
     const entryPoints = ts.sys
-      .readDirectory(root, [".ts", ".tsx", ".js", ".jsx"], undefined, [
+      .readDirectory(root, sourceExtensions, undefined, [
         "src/" + layer + "/**/*",
       ])
-      .filter((file) => !file.endsWith(".d.ts"))
+      .filter((file) => !/\.d\.[mc]?ts$/.test(file))
       .sort();
     if (!entryPoints.length) throw Error("No entries in " + layer);
     const { metafile } = await build({

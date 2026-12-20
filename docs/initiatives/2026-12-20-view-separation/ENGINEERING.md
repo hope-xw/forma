@@ -35,7 +35,10 @@
 - 模型请求、草稿撤销、HTML 沙箱、测量、流式绘制、重载标记分别在 `src/infrastructure/{agent-client,html-forma-sandbox,html-draft-layout,stream-paint,preferences}.ts`。类型在 `src/application/ports/`。交付文件处理在 `src/application/delivery-files.ts`。工程记忆函数在 `src/editor/agent/useEpisodeArchive.ts`，调用时显式提供所需能力。画板预设在 `src/editor/FramePresets.tsx`。录制与回放在 `src/editor/usePreviewFlow.ts`。
 - 视图通过 `onClick={...}` 等属性绑定动作，允许把值、当前行或指针事件传给动作。事件传播与焦点在 `react-events.ts` 和对应控制器，订阅在 `events.ts`。按键输入由 `canvas-input.ts` 和 `application/editor-shortcuts.ts` 解释。拖动由 `usePointerSession.ts` 与编辑会话共同控制。
 - `src/editor/selection-anchor.ts` 每份文档持有独立的垂直选区位置，使用画布 CSS 像素。滚动或缩放稳定、改变选区以及改变窗口尺寸时更新。助手测量自己的内容，不读相邻画布或其样式。底部预留 72 px，顶部预留 44 px，额外间距 8 px。两侧均不足且选区高度达到画布一半时放在底部，保留标题区域。其他情况取空间较大的一侧。高于可用区域的稿件仍可能与浮层部分重叠。
-- 预览与独立 React 包共享 `src/compiler/runtime-sources.ts` 文件清单。普通运行时包含 5 个源文件，含原型时为 8 个。支持既有自包含渲染器字符串。与上版带原型工程相比补入模型、控件、宿主、测量和播放控制器 5 个新文件，开发者同名文件按冲突处理。
+- 预览与独立 React 包共享 `src/compiler/runtime-sources.ts` 文件清单。普通运行时包含 13 个源文件，含原型时为 16 个。保留自包含渲染器字符串与 0.35.0 的 6 文件输入。对比 0.35.0 的原型工程增加 8 个文件，对比 0.34.0 增加 13 个文件。开发者同名文件按冲突处理。
+- 玻璃组件将法线和光照计算交给 `glass-lens.ts`，指针、偏好和尺寸变化由 `useLiquidGlass.ts` 处理。独立运行时只与领域层共用 `smooth-corners.ts`、`stroke-geometry.ts` 两个无服务依赖的几何模块。
+- 快捷键经 `CanvasApi.focus()` 操作同一编辑会话的画布引用，卸载时释放接口。命令面板只在自己挂载的对话框里找选项。全局 `document.querySelector`、`querySelectorAll`、`getElementById` 等查询由 `dom-owner` 规则拦截，局部引用、模态堆栈和门户测量保留。双根、后台标签和两个命令面板的测试验证实际焦点和滚动。
+- 组件库检查的取消由 `src/application/library-checks.ts` 统一管理。每次挂载和文档切换都创建独立的检查队列。再次检查同一个库、修改或撤销订阅、视图卸载都会使旧响应失效。
 
 ## 执行边界
 
