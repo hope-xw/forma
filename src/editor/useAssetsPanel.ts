@@ -537,6 +537,17 @@ export function useAssetsPanel({
       setAppearance,
       setLayoutMode,
       setView,
+      openDetail(
+        library: ComponentLibrary,
+        component: LibraryComponent,
+        variant: ComponentVariant,
+      ) {
+        setDetail({
+          libraryId: library.id,
+          componentId: component.id,
+          variantId: variant.id,
+        });
+      },
       setDetail,
       setUpgrade,
       importLibrary,

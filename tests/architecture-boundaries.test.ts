@@ -531,6 +531,11 @@ test("JSX delegates propagation, pointer capture, focus and multi-step handlers 
     "const id = crypto.randomUUID();",
     "const add = <div onClick={() => { clear(); submit(); }} />;",
     "const key = <input onKeyDown={function(event) { save(); }} />;",
+    "const wrap = <button onClick={guard(() => { clear(); submit(); })} />;",
+    "const late = <input onChange={ready && ((v)=>{ sync(v); change(v); })} />;",
+    "const signal = <button onClick={()=>check(life.current.signal)} />;",
+    "const alias = <button onClick={()=>isActive(ref['current'])} />;",
+    "const pair = <button onClick={()=>(first(),second())} />;",
   ];
   const valid = [
     "const select = <button onClick={onBackdrop(close)} />;",

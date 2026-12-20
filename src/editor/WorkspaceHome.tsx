@@ -603,13 +603,7 @@ export function WorkspaceHome(props: WorkspaceHomeProps) {
         <WorkspaceImportDialog
           file={state.externalImport.file}
           targetProjectId={state.externalImport.projectId}
-          onImported={
-            actions.onOpenFileTab &&
-            ((target) => {
-              actions.setExternalImport(null);
-              actions.onOpenFileTab?.(target);
-            })
-          }
+          onImported={actions.openImportedFile}
           close={() => actions.setExternalImport(null)}
         />
       )}

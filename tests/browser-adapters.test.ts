@@ -1,3 +1,4 @@
+import { createLibraryChecks } from "../src/application/library-checks";
 import assert from "node:assert/strict";
 import test, { type TestContext } from "node:test";
 import { getEventListeners } from "node:events";
@@ -320,4 +321,58 @@ test("unmounted runtime ignores pending font readiness and route changes", async
   assert.equal(changes, 2);
   assert.equal(getEventListeners(fonts, "loadingdone").length, 0);
   assert.equal(getEventListeners(win, "hashchange").length, 0);
+});
+
+test("checking twice, removing a subscription or changing documents rejects late library results", async () => {
+  const link = {
+    id: mobileLibrary.id,
+    name: mobileLibrary.name,
+    url: "https://example.invalid/library",
+  };
+  const pending: Array<{
+    signal: AbortSignal;
+    resolve: (result: typeof mobileLibrary) => void;
+    reject: (reason: Error) => void;
+  }> = [];
+  const seen: Array<string | number> = [];
+  const checks = createLibraryChecks(
+    (_, signal) =>
+      new Promise((resolve, reject) =>
+        pending.push({ signal, resolve, reject }),
+      ),
+    (id, result) => {
+      assert.equal(id, link.id);
+      seen.push(result.library?.revision ?? result.message);
+    },
+  );
+  const first = checks.check(link);
+  const second = checks.check(link);
+  assert.equal(pending[0].signal.aborted, true);
+  assert.equal(pending[1].signal.aborted, false);
+  pending[1].resolve({ ...mobileLibrary, revision: 3 });
+  await second;
+  pending[0].resolve({ ...mobileLibrary, revision: 2 });
+  await first;
+  assert.deepEqual(seen, ["检查中…", "检查中…", 3]);
+
+  const removed = checks.check(link);
+  checks.cancel(link.id);
+  assert.equal(pending[2].signal.aborted, true);
+  pending[2].reject(new Error("late failure"));
+  await removed;
+  assert.deepEqual(seen.slice(3), ["检查中…"]);
+  const wrong = checks.check(link);
+  pending[3].resolve({ ...mobileLibrary, id: "another-library" });
+  await wrong;
+  assert.equal(seen.at(-1), "检查失败 · 此地址已改为另一组件库");
+  const closed = checks.check(link);
+  checks.dispose();
+  checks.dispose();
+  assert.equal(pending[4].signal.aborted, true);
+  assert.equal(checks.signal.aborted, true);
+  pending[4].resolve({ ...mobileLibrary, revision: 5 });
+  await closed;
+  await checks.check(link);
+  assert.equal(pending.length, 5);
+  assert.deepEqual(seen.slice(6), ["检查中…"]);
 });

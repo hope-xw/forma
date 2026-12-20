@@ -18,7 +18,6 @@ export function LibrarySubscriptions(props: LibrarySubscriptionsProps) {
     open,
     setOpen,
     modal,
-    life,
     check,
     subscribeLibrary,
     pending,
@@ -148,7 +147,7 @@ export function LibrarySubscriptions(props: LibrarySubscriptionsProps) {
                     <div style={{ display: "flex", gap: 6, flexWrap: "wrap" }}>
                       <button
                         disabled={result?.message === "检查中…"}
-                        onClick={() => void check(link, life.current.signal)}
+                        onClick={() => void check(link)}
                       >
                         检查更新
                       </button>

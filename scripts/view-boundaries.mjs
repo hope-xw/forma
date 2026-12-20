@@ -455,16 +455,28 @@ export function checkViewBoundaries({
         node.initializer &&
         ts.isJsxExpression(node.initializer)
       ) {
-        const callback = unbox(node.initializer.expression);
-        if (
-          callback &&
-          (ts.isFunctionExpression(callback) ||
-            (ts.isArrowFunction(callback) && ts.isBlock(callback.body)))
-        )
+        // An input wrapper, conditional, or HOC must not hide an inline
+        // controller. Reading the event's currentTarget is a normal binding.
+        const inspectBinding = (value) => {
+          if (
+            ts.isFunctionExpression(value) ||
+            (ts.isArrowFunction(value) && ts.isBlock(value.body)) ||
+            ts.isCommaListExpression(value) ||
+            (ts.isBinaryExpression(value) &&
+              value.operatorToken.kind === ts.SyntaxKind.CommaToken) ||
+            ((ts.isPropertyAccessExpression(value) ||
+              ts.isElementAccessExpression(value)) &&
+              elementKey(value) === "current")
+          )
+            return true;
+          return ts.forEachChild(value, inspectBinding);
+        };
+        const callback = node.initializer.expression;
+        if (callback && inspectBinding(callback))
           flag(
             callback,
             "view-handler",
-            "bind one intent and keep the handler in its controller",
+            "bind one intent and keep gesture state and lifetime refs in its controller",
           );
       }
       const write =

@@ -3,6 +3,7 @@ import { FileColorContext, type PaintChannel } from "./color-context";
 import { convertColor } from "../domain/color-profile";
 
 import {
+  type ChangeEvent,
   type FocusEvent,
   type KeyboardEvent,
   type PointerEvent,
@@ -533,21 +534,53 @@ export function useColorField({
       setInline,
       setBadHex,
       setAlphaDraft,
-      setHsv,
-      setModel,
-      setInput,
-      setInvalid,
+      hueEvents: {
+        ...sliderEndEvents,
+        onPointerDown: inPicker((ev: PointerEvent<HTMLInputElement>) =>
+          beginSlider(ev, "color"),
+        ),
+        onChange: inPicker((ev: ChangeEvent<HTMLInputElement>) =>
+          fromHsv(
+            { ...hsv, h: Number(ev.target.value) },
+            sliderDragging.current?.target !== ev.currentTarget,
+          ),
+        ),
+      },
+      alphaEvents: {
+        ...sliderEndEvents,
+        onPointerDown: inPicker((ev: PointerEvent<HTMLInputElement>) =>
+          beginSlider(ev, "alpha"),
+        ),
+        onChange: inPicker((ev: ChangeEvent<HTMLInputElement>) =>
+          change(
+            draft,
+            Number(ev.target.value) / 100,
+            sliderDragging.current?.target !== ev.currentTarget,
+            "alpha",
+          ),
+        ),
+      },
+      selectModel: inPicker((ev: ChangeEvent<HTMLSelectElement>) => {
+        setModel(ev.target.value as typeof model);
+        setInvalid(false);
+      }),
+      editInput: inPicker((ev: ChangeEvent<HTMLInputElement>) => {
+        setInvalid(false);
+        setInput(ev.target.value);
+      }),
+      chooseSwatch: (hex: string) =>
+        inPicker(() => {
+          setHsv(hexToHsv(hex));
+          change(hex);
+        }),
       closePicker,
       inPicker,
       onDragPointerDown,
-      change,
-      beginSlider,
       commitOpacity,
       opacityKeyDown,
-      fromHsv,
       commitInput,
       sample,
     },
-    refs: { modal, button, sliderDragging },
+    refs: { modal, button },
   };
 }

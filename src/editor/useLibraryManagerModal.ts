@@ -1,3 +1,4 @@
+import { useLibraryChecks } from "./useLibraryChecks";
 import {
   buildLibraryManifest,
   generateLibraryPlaybook,
@@ -596,60 +597,40 @@ export function useOnlineLibraries({
   onImportLibrary,
   onSubscriptionsChange,
 }: OnlineLibrariesProps) {
-  const { subscriptions, fetchLibrary, saveSubscription } =
-    useEditorPort("libraries");
+  const { fetchLibrary } = useEditorPort("libraries");
   const { loadFonts } = useEditorPort("assets");
 
   const docId = e.doc.id;
-  const [links, setLinks] = useState(() => subscriptions(docId));
+  const {
+    links,
+    results,
+    check,
+    signal: currentSignal,
+    remember,
+    forget,
+  } = useLibraryChecks(docId);
   const [address, setAddress] = useState("");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
-  const [results, setResults] = useState<
-    Record<string, { library?: ComponentLibrary; message?: string }>
-  >({});
-  const life = useRef(new AbortController());
-  async function check(link: Subscription, signal: AbortSignal) {
-    setResults((old) => ({ ...old, [link.id]: { message: "检查中…" } }));
-    try {
-      const library = await fetchLibrary(link.url, signal);
-      if (library.id !== link.id) throw Error("此地址已改为另一组件库");
-      if (!signal.aborted)
-        setResults((old) => ({ ...old, [link.id]: { library } }));
-    } catch (err) {
-      if (!signal.aborted)
-        setResults((old) => ({
-          ...old,
-          [link.id]: { message: "检查失败 · " + errorText(err) },
-        }));
-    }
-  }
   useEffect(() => {
-    const controller = new AbortController();
-    life.current = controller;
-    for (const link of subscriptions(docId))
-      void check(link, controller.signal);
-    return () => controller.abort();
+    setBusy(false);
+    setAddress("");
+    setError("");
   }, [docId]);
   async function subscribeLibrary() {
-    const signal = life.current.signal;
+    const signal = currentSignal();
+    if (!signal || signal.aborted) return;
     setBusy(true);
     setError("");
     try {
       const url = new URL(address.trim()).href;
       const library = await fetchLibrary(url, signal);
+      if (signal.aborted) return;
       await loadFonts(library.fonts);
       if (signal.aborted || e.historyRef.current.present.id !== docId) return;
       if (!e.historyRef.current.present.libraries?.[library.id])
         onImportLibrary(library);
-      setLinks(
-        saveSubscription(docId, library.id, {
-          id: library.id,
-          name: library.name,
-          url,
-        }),
-      );
-      setResults((old) => ({ ...old, [library.id]: { library } }));
+      remember(library, url);
       setAddress("");
       onSubscriptionsChange();
     } catch (err) {
@@ -659,16 +640,19 @@ export function useOnlineLibraries({
     }
   }
   const installOnlineLibrary = async (lib: ComponentLibrary) => {
+    const signal = currentSignal();
+    if (!signal || signal.aborted) return;
     try {
       await loadFonts(lib.fonts);
-      if (!life.current.signal.aborted) onReviewLibrary(lib);
+      if (!signal.aborted && e.historyRef.current.present.id === docId)
+        onReviewLibrary(lib);
     } catch (err) {
-      if (!life.current.signal.aborted) setError(errorText(err));
+      if (!signal.aborted) setError(errorText(err));
     }
   };
   const removeSubscription = (link: Subscription) => {
     try {
-      setLinks(saveSubscription(docId, link.id));
+      forget(link);
       onSubscriptionsChange();
     } catch (err) {
       setError(errorText(err));
@@ -682,7 +666,6 @@ export function useOnlineLibraries({
     busy,
     error,
     results,
-    life,
     check,
     subscribeLibrary,
     installOnlineLibrary,

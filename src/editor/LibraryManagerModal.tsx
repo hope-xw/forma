@@ -612,7 +612,6 @@ function OnlineLibraries(props: OnlineLibrariesProps) {
     busy,
     error,
     results,
-    life,
     check,
     subscribeLibrary,
     installOnlineLibrary,
@@ -669,7 +668,7 @@ function OnlineLibraries(props: OnlineLibrariesProps) {
             <div className="manager-actions">
               <button
                 disabled={result?.message === "检查中…"}
-                onClick={() => void check(link, life.current.signal)}
+                onClick={() => void check(link)}
               >
                 检查更新
               </button>

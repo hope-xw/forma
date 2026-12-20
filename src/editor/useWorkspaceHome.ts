@@ -472,6 +472,12 @@ export function useWorkspaceHome(
       onOpenIntegrations,
       onOpenReleaseNotes,
       onOpenFileTab,
+      openImportedFile: onOpenFileTab
+        ? (target: Parameters<OpenFileTab>[0]) => {
+            setExternalImport(null);
+            onOpenFileTab(target);
+          }
+        : undefined,
       onOpenExampleTab,
       setTrash,
       setTheme,

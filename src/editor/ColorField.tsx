@@ -3,7 +3,7 @@ import { useColorField, type Props } from "./useColorField";
 import { convertColor, displayColor } from "../domain/color-profile";
 import { createPortal } from "react-dom";
 import { Check, Pipette, X } from "./icons";
-import { hexToHsv, hsvToHex, hexToRgb } from "../domain/color";
+import { hsvToHex, hexToRgb } from "../domain/color";
 import { contrastRatio, wcagGrade } from "../domain/design-lint";
 export { type PaintChannel } from "./color-context";
 
@@ -159,16 +159,7 @@ export function ColorField(props: Props) {
                     min="0"
                     max="359"
                     value={state.hsv.h}
-                    onPointerDown={actions.inPicker((ev) =>
-                      actions.beginSlider(ev, "color"),
-                    )}
-                    {...state.sliderEndEvents}
-                    onChange={actions.inPicker((e) =>
-                      actions.fromHsv(
-                        { ...state.hsv, h: Number(e.target.value) },
-                        refs.sliderDragging.current?.target !== e.currentTarget,
-                      ),
-                    )}
+                    {...actions.hueEvents}
                   />
                   <input
                     hidden={!state.allowAlpha}
@@ -182,18 +173,7 @@ export function ColorField(props: Props) {
                     min="0"
                     max="100"
                     value={Math.round(state.opacity * 100)}
-                    onPointerDown={actions.inPicker((ev) =>
-                      actions.beginSlider(ev, "alpha"),
-                    )}
-                    {...state.sliderEndEvents}
-                    onChange={actions.inPicker((e) =>
-                      actions.change(
-                        state.draft,
-                        Number(e.target.value) / 100,
-                        refs.sliderDragging.current?.target !== e.currentTarget,
-                        "alpha",
-                      ),
-                    )}
+                    {...actions.alphaEvents}
                   />
                 </div>
               </div>
@@ -201,10 +181,7 @@ export function ColorField(props: Props) {
                 <select
                   aria-label="颜色模型"
                   value={state.model}
-                  onChange={actions.inPicker((e) => {
-                    actions.setModel(e.target.value as typeof state.model);
-                    actions.setInvalid(false);
-                  })}
+                  onChange={actions.selectModel}
                 >
                   {["HEX", "RGB", "HSL", "HSB", "CSS"].map((m) => (
                     <option key={m}>{m}</option>
@@ -216,10 +193,7 @@ export function ColorField(props: Props) {
                   aria-invalid={state.invalid}
                   aria-description={state.colorHint}
                   value={state.input}
-                  onChange={actions.inPicker((e) => {
-                    actions.setInvalid(false);
-                    actions.setInput(e.target.value);
-                  })}
+                  onChange={actions.editInput}
                   onBlur={actions.inPicker(actions.commitInput)}
                   onKeyDown={actions.inPicker(actions.handlePickerFieldKey)}
                 />
@@ -414,10 +388,7 @@ export function ColorField(props: Props) {
                         title={hex}
                         data-tip={hex}
                         style={{ background: displayColor(hex, state.profile) }}
-                        onClick={actions.inPicker(() => {
-                          actions.setHsv(hexToHsv(hex));
-                          actions.change(hex);
-                        })}
+                        onClick={actions.chooseSwatch(hex)}
                       />
                     ))}
                 </div>

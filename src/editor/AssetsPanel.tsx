@@ -386,11 +386,7 @@ export function AssetsPanel(props: AssetsPanelProps) {
                         actions.beginAssetDrag(library, component, variant, ev)
                       }
                       onClick={() =>
-                        actions.setDetail({
-                          libraryId: library.id,
-                          componentId: component.id,
-                          variantId: variant.id,
-                        })
+                        actions.openDetail(library, component, variant)
                       }
                       aria-label={`查看 ${component.name}`}
                       title={`点击查看变体，或直接拖到画布插入 ${component.name}`}
