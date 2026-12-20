@@ -1,0 +1,232 @@
+{
+  "fileCount": 772,
+  "layers": {
+    "electron": 4,
+    "scripts": 193,
+    "server": 29,
+    "agent": 48,
+    "application": 32,
+    "compiler": 22,
+    "design-system": 34,
+    "domain": 70,
+    "editor": 254,
+    "infrastructure": 68,
+    "src": 2,
+    "runtime": 15,
+    "vite.config.ts": 1
+  },
+  "imports": {
+    "electron -> electron": {
+      "static": 1
+    },
+    "scripts -> scripts": {
+      "static": 73,
+      "dynamic": 2
+    },
+    "scripts -> domain": {
+      "static": 30,
+      "type": 5,
+      "dynamic": 4
+    },
+    "scripts -> editor": {
+      "static": 3
+    },
+    "scripts -> server": {
+      "static": 4,
+      "dynamic": 1
+    },
+    "scripts -> design-system": {
+      "static": 14
+    },
+    "scripts -> infrastructure": {
+      "static": 29,
+      "type": 1
+    },
+    "scripts -> agent": {
+      "static": 11,
+      "type": 2,
+      "dynamic": 6
+    },
+    "scripts -> compiler": {
+      "static": 9
+    },
+    "scripts -> application": {
+      "static": 2
+    },
+    "scripts -> runtime": {
+      "static": 2
+    },
+    "server -> server": {
+      "static": 41,
+      "type": 5
+    },
+    "server -> domain": {
+      "static": 30,
+      "type": 2
+    },
+    "server -> agent": {
+      "type": 8,
+      "static": 33
+    },
+    "server -> compiler": {
+      "static": 7
+    },
+    "agent -> agent": {
+      "type": 61,
+      "static": 87
+    },
+    "agent -> domain": {
+      "type": 30,
+      "static": 79
+    },
+    "agent -> design-system": {
+      "static": 2
+    },
+    "agent -> compiler": {
+      "static": 1
+    },
+    "application -> domain": {
+      "type": 31,
+      "static": 42
+    },
+    "application -> agent": {
+      "type": 34,
+      "static": 2
+    },
+    "application -> application": {
+      "static": 3,
+      "type": 15
+    },
+    "compiler -> domain": {
+      "static": 94,
+      "type": 24
+    },
+    "compiler -> runtime": {
+      "type": 10,
+      "static": 3
+    },
+    "compiler -> compiler": {
+      "static": 49,
+      "type": 1
+    },
+    "design-system -> agent": {
+      "static": 2
+    },
+    "design-system -> domain": {
+      "type": 26,
+      "static": 28
+    },
+    "design-system -> design-system": {
+      "static": 70,
+      "type": 15
+    },
+    "domain -> domain": {
+      "type": 76,
+      "static": 208
+    },
+    "editor -> editor": {
+      "static": 649,
+      "type": 143,
+      "dynamic": 22
+    },
+    "editor -> application": {
+      "static": 68,
+      "type": 54
+    },
+    "editor -> domain": {
+      "static": 259,
+      "type": 140
+    },
+    "editor -> design-system": {
+      "static": 9,
+      "dynamic": 2,
+      "type": 2
+    },
+    "editor -> compiler": {
+      "static": 26,
+      "type": 1
+    },
+    "editor -> runtime": {
+      "static": 7
+    },
+    "editor -> agent": {
+      "static": 23,
+      "type": 24,
+      "dynamic": 2
+    },
+    "infrastructure -> application": {
+      "static": 19,
+      "type": 24
+    },
+    "infrastructure -> domain": {
+      "type": 38,
+      "static": 102,
+      "raw": 2
+    },
+    "infrastructure -> agent": {
+      "static": 7,
+      "type": 9
+    },
+    "infrastructure -> infrastructure": {
+      "static": 127,
+      "dynamic": 17,
+      "type": 6
+    },
+    "infrastructure -> compiler": {
+      "static": 11
+    },
+    "infrastructure -> runtime": {
+      "raw": 15
+    },
+    "infrastructure -> electron": {
+      "static": 1
+    },
+    "src -> infrastructure": {
+      "static": 2,
+      "dynamic": 1
+    },
+    "src -> editor": {
+      "static": 2,
+      "dynamic": 1
+    },
+    "src -> domain": {
+      "static": 1
+    },
+    "runtime -> runtime": {
+      "type": 11,
+      "static": 29
+    },
+    "runtime -> domain": {
+      "static": 2
+    },
+    "src -> application": {
+      "type": 4
+    },
+    "vite.config.ts -> electron": {
+      "static": 1
+    },
+    "vite.config.ts -> server": {
+      "static": 2
+    }
+  },
+  "cycles": [
+    [
+      "src/infrastructure/project-memory-store.ts",
+      "src/infrastructure/storage.ts"
+    ]
+  ],
+  "unresolved": [
+    {
+      "file": "electron/main.mjs",
+      "specifier": "../out-electron/agent-service.mjs"
+    },
+    {
+      "file": "electron/main.mjs",
+      "specifier": "../out-electron/library-service.mjs"
+    },
+    {
+      "file": "src/infrastructure/export-project.ts",
+      "specifier": "./flow-check.mjs.txt?raw"
+    }
+  ]
+}

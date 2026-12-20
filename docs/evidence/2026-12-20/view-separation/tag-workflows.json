@@ -1,0 +1,502 @@
+{
+  "tag": "v0.36.0",
+  "commit": "fcdca03c52954e19e4aa92a94efb2323318db0b3",
+  "asarSha256": "523b584223285a3532abc1208d95f1d101021e5b5ff21338437f4b5c3428aec3",
+  "environment": "macOS 27.3 arm64, Chrome 159.0.8154.110, npm run test:browser + offline npm run test:exports in fresh git archive. All Vite production files identical to packaged application before and after testing.",
+  "chromiumDefault": [
+    "workspace-home",
+    "multi-tab",
+    "editor-input",
+    "canvas-pro-feel",
+    "canvas-phase2",
+    "mcp-agent-runtime",
+    "local-codex",
+    "color-profile",
+    "professional-editor",
+    "container-rules",
+    "mixed-materials",
+    "mixed-instances",
+    "keyboard-authoring",
+    "designer-delivery",
+    "aura",
+    "editing-workflow",
+    "atlas",
+    "cross-page",
+    "responsive-player",
+    "shapes",
+    "smart-selection",
+    "wires",
+    "optional-gateway",
+    "library-tokens",
+    "token-apply",
+    "assets-libraries",
+    "mobile-pages",
+    "mobile-glass",
+    "mobile-reference",
+    "corner-styles",
+    "mobile-ink",
+    "mobile-sample",
+    "library-subscription",
+    "library-publish",
+    "component-properties",
+    "variant-authoring",
+    "canvas-component-set",
+    "nested-instances",
+    "size-limits",
+    "strokes",
+    "stroke-paints",
+    "figma-capsule",
+    "files",
+    "storage",
+    "studio",
+    "editor-panels",
+    "inspector-controls",
+    "inspector-layout",
+    "inspector-ux",
+    "panel-dialogs",
+    "release-notes",
+    "panel-parity",
+    "panel-gestures",
+    "panel-data-safety",
+    "sizing",
+    "wrap",
+    "responsive",
+    "prototype",
+    "prototype-input",
+    "images",
+    "image-paint",
+    "group-tint",
+    "source-layout",
+    "vector",
+    "vector-network",
+    "booleans",
+    "rich-text",
+    "text-position",
+    "mask",
+    "guides",
+    "asset-import",
+    "figma-new-panels",
+    "agent-workspace",
+    "agent-selection",
+    "agent-messages",
+    "agent-canvas-chat",
+    "dev-readonly",
+    "agent-scope",
+    "agent-wave-ab",
+    "agent-harness",
+    "agent-live-stream",
+    "agent-incomplete",
+    "agent-pair",
+    "agent-delivery",
+    "agent-reload"
+  ],
+  "exportedReactProjects": [
+    {
+      "name": "agent-canvas-chat",
+      "sha256": "b7c896bddfb7ae5fb8415c8b767d28802846b3f7c8a2cc798ee26ae0cf1d4203",
+      "bytes": 119829
+    },
+    {
+      "name": "agent-delivery",
+      "sha256": "142e05ba3d2a8f6bd60402b78ae26bb153eb68e332ed5771d10b0a11f5e8c683",
+      "bytes": 73438
+    },
+    {
+      "name": "agent-harness",
+      "sha256": "2168fdd62bb209178be9240f126eb6c1976be98a9862071a059e54df589308f2",
+      "bytes": 67150
+    },
+    {
+      "name": "agent-wave-ab",
+      "sha256": "80ac78273a2ba1311446b09233fd2616cc4eb77b942fad856e07ee77cf0ad736",
+      "bytes": 93714
+    },
+    {
+      "name": "assets-libraries",
+      "sha256": "593e09a0842a92725cd1389dae959ed8a4ad226e6c4f80e5df742c4345fa0750",
+      "bytes": 237685
+    },
+    {
+      "name": "atlas",
+      "sha256": "c242b1d194b701fe0ce7f2f6a9953d5b96670ed9c196916b966180fe249efc0f",
+      "bytes": 242908
+    },
+    {
+      "name": "aura",
+      "sha256": "ad15a4191e87ab565713481c2c1d710be9772e279f835c7dbae8269db5ced4ba",
+      "bytes": 100838
+    },
+    {
+      "name": "boolean",
+      "sha256": "70d40a92249795198bf845498edf9443033fb057b2f2cf1aa4f4dcf455495680",
+      "bytes": 55367
+    },
+    {
+      "name": "canvas-phase2",
+      "sha256": "b434cf811b1b23fc45e073cea222104d98fa1c7d5a02036864bd98eab2830c0a",
+      "bytes": 60276
+    },
+    {
+      "name": "canvas-pro-feel",
+      "sha256": "99fabdb105350a3af0fb5d78d0d9d36a5d0e99da1a0b4398934fdb721ed6befc",
+      "bytes": 55031
+    },
+    {
+      "name": "color-profile",
+      "sha256": "bb1cc980c695870fedc9a2ac5aba50cf87a8296a30b2cdcb1af7997967af0df1",
+      "bytes": 58294
+    },
+    {
+      "name": "color-profile-srgb",
+      "sha256": "da9cfd7b3855aaecccef00bcf8395f28c22bc3e0068a6f333633b0a036cc51d2",
+      "bytes": 58238
+    },
+    {
+      "name": "component-properties",
+      "sha256": "86ff91db0ac3b65e436253ce2548ba39bd279c535a97fa1f0449b71837ca6e22",
+      "bytes": 59906
+    },
+    {
+      "name": "container-rules",
+      "sha256": "61bad919e712c5f9218cb1db7dfce0b0f3955018a2db96578ca58ecd4e426e59",
+      "bytes": 69222
+    },
+    {
+      "name": "corner-styles",
+      "sha256": "1667bb82c5b37369072433f42b91ed04cee6c6ae170796f8f3723a156e5645f0",
+      "bytes": 81195
+    },
+    {
+      "name": "cross",
+      "sha256": "53dd35eec1ff6defe75de5ab68e4a0b26759582bfaba620ad90ba46af822db0a",
+      "bytes": 68599
+    },
+    {
+      "name": "designer-delivery",
+      "sha256": "48c305344f6d6581aad5f552ffdb3bb8c9e778a431134bc044761d085a451325",
+      "bytes": 75370
+    },
+    {
+      "name": "file",
+      "sha256": "e710b10f1b89c233aed8dd0c821c059cec404597f9531d87b190013c6430c645",
+      "bytes": 73682
+    },
+    {
+      "name": "forwarded-instances",
+      "sha256": "faee2c729bb869122d5a548bb5297236cf2e7fd7a5cc0f2da9f143c414ce9f46",
+      "bytes": 63319
+    },
+    {
+      "name": "image",
+      "sha256": "90950b194d56a05ee05d038526398dd3092511571b6ac26b45ef7666b76eb38e",
+      "bytes": 59597
+    },
+    {
+      "name": "image-paint",
+      "sha256": "96c4df7b84f60c8aa8739ebe41c181274018bd2ad732adbee4db019ec20e57f4",
+      "bytes": 57591
+    },
+    {
+      "name": "limits",
+      "sha256": "41978af471a30a09765c9d8e0ef4b17bac08ae9d1c1959ea14a2301e66551b39",
+      "bytes": 55086
+    },
+    {
+      "name": "mask",
+      "sha256": "3813035b8c93c32590b41e5a4028632c8beee4a51a45695a8e3f9fc4f5f88d6b",
+      "bytes": 55339
+    },
+    {
+      "name": "mobile-gallery",
+      "sha256": "7b7a9690f4a936bb5ea7c6ed49c54262bfc69b8734a03f2da15eea229cb5eb6e",
+      "bytes": 2623720
+    },
+    {
+      "name": "mobile-glass",
+      "sha256": "099fbcbb65e78a604952c4c4a9d32cb3e630b6a7d591f5c4751e057406a4d603",
+      "bytes": 141941
+    },
+    {
+      "name": "mobile-pages",
+      "sha256": "6f673c8c8a63a021c2d7af8345edc6a0b067727e944e6cfbc84f6223af923977",
+      "bytes": 136829
+    },
+    {
+      "name": "mobile-phone",
+      "sha256": "8257165adc6bd3de16a0801adca75ee4d72ebf8eeb20b2ec12958cd28c9456d6",
+      "bytes": 127511
+    },
+    {
+      "name": "mobile-reference",
+      "sha256": "fcb434640103b799eb03909df7f4a532f389a9f5eb9ed8d52fe023130a9ec59b",
+      "bytes": 410767
+    },
+    {
+      "name": "mobile-sample",
+      "sha256": "cf49117af1af42837a6c59b7f165a7edf64673b5789d25dccce187248ec2a36f",
+      "bytes": 591612
+    },
+    {
+      "name": "nested-instances",
+      "sha256": "bbb540c0ee6d8875f6ac242538ad6907bba529a3d73533bde0503defb5585b3c",
+      "bytes": 60531
+    },
+    {
+      "name": "professional-editor",
+      "sha256": "2980a3b8720d4d1feb0e18d1557b06ebf295e31daa6b26000083c6cd329cbf28",
+      "bytes": 275253
+    },
+    {
+      "name": "prototype",
+      "sha256": "3eba7d5afcb6a09f6cbbe80e0ec674fc8d358571e6551bcd470173365d77da6e",
+      "bytes": 69665
+    },
+    {
+      "name": "prototype-input",
+      "sha256": "281d7ce41cf99a4aa08aac342a395b5b650b7fc89b7ca411b6aaad88d71f734a",
+      "bytes": 69338
+    },
+    {
+      "name": "renamed-library",
+      "sha256": "8f2b643e77306df5020c15017ec256d770d9bcdd3b8a2fe304d7a5e74d87e31b",
+      "bytes": 71817
+    },
+    {
+      "name": "responsive",
+      "sha256": "e5e54160f6e401f50e5667cb5e482a27b400082164a101448ca3de45fb0ea269",
+      "bytes": 55625
+    },
+    {
+      "name": "responsive-player",
+      "sha256": "7eb3d5c36dc35314892e3148289928519db149e1164bb07db6914569a2cfdb27",
+      "bytes": 68277
+    },
+    {
+      "name": "rich",
+      "sha256": "11c9c62e6f1ecb621425fac435e61faa12d58a7b374bcdf4dba9e36b97c91aed",
+      "bytes": 55190
+    },
+    {
+      "name": "route-upgrade",
+      "sha256": "edb018e5721e934e14564476505084b3de8f07078ea5a14e04493bc1a63330e7",
+      "bytes": 73944
+    },
+    {
+      "name": "shapes",
+      "sha256": "49966d8c0d4d63af7700aa6c4ab93d2d47d9c34c2048cf3b3c2dc5b604abf5e5",
+      "bytes": 55988
+    },
+    {
+      "name": "sizing",
+      "sha256": "4d01bca7a669774892228888c51916ebd5e8a497f07bf128a303184fa9df9557",
+      "bytes": 55398
+    },
+    {
+      "name": "span",
+      "sha256": "aee1e147e5af71212cdfd9e47eef4f0e1c8dcf8574284046b815f93b57b32324",
+      "bytes": 55324
+    },
+    {
+      "name": "stroke",
+      "sha256": "8633a6df4041e6a167a85d801bf8fa8d663a5d177dedefa5b7c270a3f0209f86",
+      "bytes": 55018
+    },
+    {
+      "name": "stroke-paints",
+      "sha256": "5487a3cb15bba92bd707b6d620f3b5d6e3e2f44722536134598a9a86400291f8",
+      "bytes": 55509
+    },
+    {
+      "name": "studio-file",
+      "sha256": "527fe94659d8fbb39875d39405d955ac8757862901f9fefc3fa3ad75c9a06650",
+      "bytes": 554591
+    },
+    {
+      "name": "text-position",
+      "sha256": "b80274d5bc5bf43a77d8a145aa4b792d5d600e10787f041051be505e9210296a",
+      "bytes": 56664
+    },
+    {
+      "name": "variant-authoring",
+      "sha256": "1f031dd3824554e74ca34fd233bbc405474fd7ad04d7cdc06c7eae032caf4298",
+      "bytes": 61415
+    },
+    {
+      "name": "vector",
+      "sha256": "24c9ec7b65c8e8197ee8ff30af6d45e64ef39222a1cde4d2ad57cd12a8767130",
+      "bytes": 55505
+    },
+    {
+      "name": "vector-network",
+      "sha256": "509ba25d31414a446118eeb98f65266f71a5ed29bbe9a126c53e5ff517023f32",
+      "bytes": 55535
+    },
+    {
+      "name": "wrap",
+      "sha256": "770de8d24cff725e0c9fe5f72e9921f414d170457627f592c541cf2a24cc083a",
+      "bytes": 55441
+    }
+  ],
+  "runtimeSourceVerified": true,
+  "runtimeRecord": "export-runtime.json",
+  "selectedDetails": {
+    "editor-input": {
+      "apple": true,
+      "guideKeptSelection": "passed",
+      "groupAndUndo": true,
+      "previousCanvas": "unmounted",
+      "backgroundWheelReleased": true,
+      "activeWheelHandled": true
+    },
+    "multi-tab": {
+      "tabCountAfterReload": 4,
+      "recentSubmenuDeduped": true,
+      "shortcutsVerified": true,
+      "reopenClosedTabVerified": true,
+      "mcpKeepaliveAcrossTabs": true,
+      "backgroundInputReleased": true,
+      "activeShortcutFocus": [
+        "r",
+        "Shift+s"
+      ],
+      "activeToolFocus": [
+        "shape",
+        "frame"
+      ],
+      "startupAgentRequests": 0
+    },
+    "storage": {
+      "reopened": true,
+      "recovered": true,
+      "staleTab": "preserved winning revision"
+    },
+    "files": {
+      "originalCount": 12,
+      "switchedTwice": true,
+      "separateContents": true
+    },
+    "optional-gateway": {
+      "modelRequests": 0,
+      "manualEditor": true
+    },
+    "inspector-ux": {
+      "popupCases": 40,
+      "toastCases": 2,
+      "outlinedAndUndone": true,
+      "mixedControlsPreserved": true
+    },
+    "panel-dialogs": {
+      "shortcutHelp": true,
+      "preset": "iPhone 16 393×852",
+      "codeDownload": true,
+      "designSystemRoundTrip": true,
+      "layerBlur": 6,
+      "escapeReturnedFocus": true,
+      "variableDetails": "主按钮使用",
+      "selectionColor": "#2174ab",
+      "deleteUndo": true
+    },
+    "release-notes": {
+      "versions": 43,
+      "themes": [
+        "dark",
+        "light"
+      ],
+      "selection": "ws-modal-h"
+    },
+    "library-subscription": {
+      "networkRequests": 4,
+      "selectiveUpdate": true,
+      "conflict": "kept local size 22",
+      "offline": true,
+      "unsubscribed": true
+    },
+    "prototype-input": {
+      "touch": true,
+      "mouseHover": true,
+      "nestedKeyboard": true,
+      "restored": "件数 增加"
+    },
+    "guides": {
+      "coordinate": 57,
+      "pageIsolation": true,
+      "restored": true,
+      "removedByDrag": true
+    },
+    "variant-authoring": {
+      "variants": 3,
+      "axes": [
+        "State",
+        "尺寸"
+      ],
+      "override": "待发送",
+      "width": 232,
+      "uniqueCombinations": true,
+      "reopened": true,
+      "crossFile": true,
+      "combinedExistingDrawings": true
+    },
+    "component-properties": {
+      "text": "设计师覆盖",
+      "iconHidden": true,
+      "swapped": true,
+      "mixedInstances": 2,
+      "undo": true
+    },
+    "asset-import": {
+      "paths": [
+        {
+          "d": "M20 4H68A16 16 0 0 1 84 20V68A16 16 0 0 1 68 84H20A16 16 0 0 1 4 68V20A16 16 0 0 1 20 4Z",
+          "fill": "#1166ff",
+          "opacity": "1",
+          "width": "0",
+          "join": "miter"
+        },
+        {
+          "d": "M16 56L48 16 40 56Z",
+          "fill": "#ffaa11",
+          "opacity": "0.65",
+          "width": "6",
+          "join": "bevel"
+        }
+      ],
+      "unsupportedRejected": true,
+      "clipboard": true,
+      "rasterDropUndo": true
+    },
+    "agent-canvas-chat": {
+      "officialGuideAndAnnotationsPreserved": true,
+      "compiledCampaignArtboards": 2,
+      "editedInstanceTextAndVariant": true,
+      "reopenedExportedDesign": true,
+      "libraryPlaybookEdited": true,
+      "assetAnnotationsUndoable": true,
+      "scopeConfirmOneShot": true,
+      "hybridMultiArtboardVerified": true,
+      "hybridTokenBindings": 2,
+      "startupAgentRequests": 0,
+      "explicitProvider": true,
+      "prefixConflict": true,
+      "refreshPreservedOverrides": true,
+      "importedSkill": true,
+      "appliedNodes": 5,
+      "singleStepUndo": true,
+      "htmlFirstCompiled": true,
+      "htmlFirstLayers": 5,
+      "automaticCritiqueRequests": 0,
+      "staleConfirmationStopped": true
+    },
+    "agent-selection": {
+      "before": false,
+      "draftTransfer": true,
+      "routeTransfer": true,
+      "localContextBlocked": true,
+      "conflictRetained": true,
+      "readOnly": true,
+      "keyboardAndClipboardIsolation": true,
+      "focusRestored": true,
+      "reducedMotion": true,
+      "completion": true
+    }
+  }
+}

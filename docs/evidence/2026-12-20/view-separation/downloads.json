@@ -1,0 +1,42 @@
+{
+  "tag": "v0.36.0",
+  "tagCommit": "fcdca03c52954e19e4aa92a94efb2323318db0b3",
+  "release": "https://github.com/hope-xw/forma/releases/tag/v0.36.0",
+  "publishedAt": "2026-12-20T18:22:00Z",
+  "latest": "v0.36.0",
+  "publication": "python3 scripts/release/deliver-github.py --publish",
+  "verifiedFullDownloads": true,
+  "verification": "anonymous HTTPS downloads, full bytes and SHA-256 vs tag, GitHub metadata and local files",
+  "files": [
+    {
+      "filename": "Forma-0.36.0-arm64.dmg",
+      "bytes": 127307583,
+      "sha256": "cdc10aa33e62859bdacdd71c00b5417f032c8cb7d3f6fe91ef9eb13f3fa2a054",
+      "url": "https://github.com/hope-xw/forma/releases/download/v0.36.0/Forma-0.36.0-arm64.dmg"
+    },
+    {
+      "filename": "Forma-0.36.0-arm64.zip",
+      "bytes": 122983900,
+      "sha256": "6db2ca43c38ab95d59e92d2759bf116d045e8edf033e7e401aa5797c4b955660",
+      "url": "https://github.com/hope-xw/forma/releases/download/v0.36.0/Forma-0.36.0-arm64.zip"
+    },
+    {
+      "filename": "Forma-0.36.0-arm64.dmg.blockmap",
+      "bytes": 135067,
+      "sha256": "921727ce627f3d4131de5fca74e5a87ecaa277cba1facb2571003a6cd0c78291",
+      "url": "https://github.com/hope-xw/forma/releases/download/v0.36.0/Forma-0.36.0-arm64.dmg.blockmap"
+    },
+    {
+      "filename": "Forma-0.36.0-arm64.zip.blockmap",
+      "bytes": 130001,
+      "sha256": "4478fdc691b12b55b7acc937a8dd3cfcf77eac605300e77dcdcc5ba76082d730",
+      "url": "https://github.com/hope-xw/forma/releases/download/v0.36.0/Forma-0.36.0-arm64.zip.blockmap"
+    }
+  ],
+  "retained": [
+    "Forma-0.36.0-arm64.dmg",
+    "Forma-0.36.0-arm64.dmg.blockmap",
+    "Forma-0.36.0-arm64.zip",
+    "Forma-0.36.0-arm64.zip.blockmap"
+  ]
+}

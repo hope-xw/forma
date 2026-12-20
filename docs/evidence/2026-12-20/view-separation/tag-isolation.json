@@ -1,0 +1,457 @@
+{
+  "tag": "v0.36.0",
+  "commit": "fcdca03c52954e19e4aa92a94efb2323318db0b3",
+  "architectureViolations": 0,
+  "buildInputs": {
+    "editor": {
+      "entries": 254,
+      "inputs": 456,
+      "forbidden": []
+    },
+    "runtime": {
+      "entries": 15,
+      "inputs": 17,
+      "forbidden": []
+    },
+    "compiler": {
+      "entries": 22,
+      "inputs": 70,
+      "forbidden": []
+    }
+  },
+  "offlineHosts": [
+    {
+      "engine": "chromium",
+      "version": "159.0.8154.110",
+      "forbidden": [],
+      "errors": [],
+      "screens": [
+        null,
+        "board",
+        null,
+        "board"
+      ],
+      "routes": [
+        "screen=first",
+        "screen=second"
+      ],
+      "opens": [
+        "https://example.invalid/offline",
+        "https://example.invalid/allowed"
+      ],
+      "notifications": [
+        "A-one",
+        "B-one",
+        "A-replacement"
+      ],
+      "during": 1,
+      "after": 0,
+      "hosts": {
+        "calls": [
+          [
+            "left",
+            "connect",
+            "a"
+          ],
+          [
+            "right",
+            "connect",
+            "b"
+          ],
+          [
+            "left",
+            "close",
+            "left-session"
+          ]
+        ],
+        "pending": [
+          true,
+          false
+        ],
+        "errors": [
+          null,
+          "Right unavailable"
+        ],
+        "otherAvailable": true
+      },
+      "commands": {
+        "scrolled": true,
+        "selected": true,
+        "visible": true
+      }
+    },
+    {
+      "engine": "webkit",
+      "version": "27.2",
+      "forbidden": [],
+      "errors": [],
+      "screens": [
+        null,
+        "board",
+        null,
+        "board"
+      ],
+      "routes": [
+        "screen=first",
+        "screen=second"
+      ],
+      "opens": [
+        "https://example.invalid/offline",
+        "https://example.invalid/allowed"
+      ],
+      "notifications": [
+        "A-one",
+        "B-one",
+        "A-replacement"
+      ],
+      "during": 1,
+      "after": 0,
+      "hosts": {
+        "calls": [
+          [
+            "left",
+            "connect",
+            "a"
+          ],
+          [
+            "right",
+            "connect",
+            "b"
+          ],
+          [
+            "left",
+            "close",
+            "left-session"
+          ]
+        ],
+        "pending": [
+          true,
+          false
+        ],
+        "errors": [
+          null,
+          "Right unavailable"
+        ],
+        "otherAvailable": true
+      },
+      "commands": {
+        "scrolled": true,
+        "selected": true,
+        "visible": true
+      }
+    },
+    {
+      "engine": "firefox",
+      "version": "159.0",
+      "forbidden": [],
+      "errors": [],
+      "screens": [
+        null,
+        "board",
+        null,
+        "board"
+      ],
+      "routes": [
+        "screen=first",
+        "screen=second"
+      ],
+      "opens": [
+        "https://example.invalid/offline",
+        "https://example.invalid/allowed"
+      ],
+      "notifications": [
+        "A-one",
+        "B-one",
+        "A-replacement"
+      ],
+      "during": 1,
+      "after": 0,
+      "hosts": {
+        "calls": [
+          [
+            "left",
+            "connect",
+            "a"
+          ],
+          [
+            "right",
+            "connect",
+            "b"
+          ],
+          [
+            "left",
+            "close",
+            "left-session"
+          ]
+        ],
+        "pending": [
+          true,
+          false
+        ],
+        "errors": [
+          null,
+          "Right unavailable"
+        ],
+        "otherAvailable": true
+      },
+      "commands": {
+        "scrolled": true,
+        "selected": true,
+        "visible": true
+      }
+    }
+  ],
+  "indexedDB": [
+    {
+      "engine": "chromium",
+      "version": "159.0.8154.110",
+      "test": "IndexedDB transactions coordinate independent connections, ignore corrupt records and persist after reopen",
+      "assertions": 14,
+      "errors": []
+    },
+    {
+      "engine": "webkit",
+      "version": "27.2",
+      "test": "IndexedDB transactions coordinate independent connections, ignore corrupt records and persist after reopen",
+      "assertions": 14,
+      "errors": []
+    },
+    {
+      "engine": "firefox",
+      "version": "159.0",
+      "test": "IndexedDB transactions coordinate independent connections, ignore corrupt records and persist after reopen",
+      "assertions": 14,
+      "errors": []
+    }
+  ],
+  "emulatedPlatforms": [
+    {
+      "engine": "chromium",
+      "version": "159.0.8154.110",
+      "emulatedNavigatorPlatform": "Win32",
+      "result": {
+        "apple": false,
+        "guideKeptSelection": "not-applicable",
+        "groupAndUndo": true,
+        "previousCanvas": "unmounted",
+        "backgroundWheelReleased": true,
+        "activeWheelHandled": true
+      }
+    },
+    {
+      "engine": "chromium",
+      "version": "159.0.8154.110",
+      "emulatedNavigatorPlatform": "Linux x86_64",
+      "result": {
+        "apple": false,
+        "guideKeptSelection": "not-applicable",
+        "groupAndUndo": true,
+        "previousCanvas": "unmounted",
+        "backgroundWheelReleased": true,
+        "activeWheelHandled": true
+      }
+    },
+    {
+      "engine": "webkit",
+      "version": "27.2",
+      "emulatedNavigatorPlatform": "Win32",
+      "result": {
+        "apple": false,
+        "guideKeptSelection": "not-applicable",
+        "groupAndUndo": true,
+        "previousCanvas": "unmounted",
+        "backgroundWheelReleased": true,
+        "activeWheelHandled": true
+      }
+    },
+    {
+      "engine": "webkit",
+      "version": "27.2",
+      "emulatedNavigatorPlatform": "Linux x86_64",
+      "result": {
+        "apple": false,
+        "guideKeptSelection": "not-applicable",
+        "groupAndUndo": true,
+        "previousCanvas": "unmounted",
+        "backgroundWheelReleased": true,
+        "activeWheelHandled": true
+      }
+    },
+    {
+      "engine": "firefox",
+      "version": "159.0",
+      "emulatedNavigatorPlatform": "Win32",
+      "result": {
+        "apple": false,
+        "guideKeptSelection": "not-applicable",
+        "groupAndUndo": true,
+        "previousCanvas": "unmounted",
+        "backgroundWheelReleased": true,
+        "activeWheelHandled": true
+      }
+    },
+    {
+      "engine": "firefox",
+      "version": "159.0",
+      "emulatedNavigatorPlatform": "Linux x86_64",
+      "result": {
+        "apple": false,
+        "guideKeptSelection": "not-applicable",
+        "groupAndUndo": true,
+        "previousCanvas": "unmounted",
+        "backgroundWheelReleased": true,
+        "activeWheelHandled": true
+      }
+    }
+  ],
+  "crossBrowser": {
+    "webkit": {
+      "editor-input": {
+        "apple": true,
+        "guideKeptSelection": "passed",
+        "groupAndUndo": true,
+        "previousCanvas": "unmounted",
+        "backgroundWheelReleased": true,
+        "activeWheelHandled": true
+      },
+      "multi-tab": {
+        "tabCountAfterReload": 4,
+        "recentSubmenuDeduped": true,
+        "shortcutsVerified": true,
+        "reopenClosedTabVerified": true,
+        "mcpKeepaliveAcrossTabs": true,
+        "backgroundInputReleased": true,
+        "activeShortcutFocus": [
+          "r",
+          "Shift+s"
+        ],
+        "activeToolFocus": [
+          "shape",
+          "frame"
+        ],
+        "startupAgentRequests": 0
+      },
+      "inspector-controls": {
+        "headings": 8,
+        "checkbox": 14,
+        "invalidCancelled": true,
+        "ratioUndo": true,
+        "tokenKeyboard": true,
+        "branchUndoAndReopen": true,
+        "textCancelAndUndo": true
+      },
+      "prototype-input": {
+        "touch": true,
+        "mouseHover": true,
+        "nestedKeyboard": true,
+        "restored": "件数 增加"
+      },
+      "library-subscription": {
+        "networkRequests": 4,
+        "selectiveUpdate": true,
+        "conflict": "kept local size 22",
+        "offline": true,
+        "unsubscribed": true
+      },
+      "variant-authoring": {
+        "variants": 3,
+        "axes": [
+          "State",
+          "尺寸"
+        ],
+        "override": "待发送",
+        "width": 232,
+        "uniqueCombinations": true,
+        "reopened": true,
+        "crossFile": true,
+        "combinedExistingDrawings": true
+      }
+    },
+    "firefox": {
+      "editor-input": {
+        "apple": true,
+        "guideKeptSelection": "passed",
+        "groupAndUndo": true,
+        "previousCanvas": "unmounted",
+        "backgroundWheelReleased": true,
+        "activeWheelHandled": true
+      },
+      "multi-tab": {
+        "tabCountAfterReload": 4,
+        "recentSubmenuDeduped": true,
+        "shortcutsVerified": true,
+        "reopenClosedTabVerified": true,
+        "mcpKeepaliveAcrossTabs": true,
+        "backgroundInputReleased": true,
+        "activeShortcutFocus": [
+          "r",
+          "Shift+s"
+        ],
+        "activeToolFocus": [
+          "shape",
+          "frame"
+        ],
+        "startupAgentRequests": 0
+      },
+      "inspector-controls": {
+        "headings": 8,
+        "checkbox": 14,
+        "invalidCancelled": true,
+        "ratioUndo": true,
+        "tokenKeyboard": true,
+        "branchUndoAndReopen": true,
+        "textCancelAndUndo": true
+      },
+      "prototype-input": {
+        "touch": true,
+        "mouseHover": true,
+        "nestedKeyboard": true,
+        "restored": "件数 增加"
+      },
+      "library-subscription": {
+        "networkRequests": 4,
+        "selectiveUpdate": true,
+        "conflict": "kept local size 22",
+        "offline": true,
+        "unsubscribed": true
+      },
+      "variant-authoring": {
+        "variants": 3,
+        "axes": [
+          "State",
+          "尺寸"
+        ],
+        "override": "待发送",
+        "width": 232,
+        "uniqueCombinations": true,
+        "reopened": true,
+        "crossFile": true,
+        "combinedExistingDrawings": true
+      }
+    }
+  },
+  "checks": {
+    "unitTests": {
+      "tests": 2103,
+      "pass": 2101,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 2
+    },
+    "skipped": [
+      "installed Codex emits native answer deltas and uses the scoped Forma server",
+      "IndexedDB transactions coordinate independent connections, ignore corrupt records and persist after reopen"
+    ],
+    "format": true,
+    "lint:arch": true,
+    "productionBuild": true,
+    "desktopPackageCurrent": true,
+    "staleRuntimeFiles": 0,
+    "additionalQaOnlyBump": "none",
+    "graphFileCount": 772,
+    "changedEdgesSinceCandidate": [
+      "scripts -> scripts",
+      "scripts -> server"
+    ]
+  }
+}

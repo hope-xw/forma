@@ -1,0 +1,112 @@
+{
+  "version": "0.36.0",
+  "platform": "macOS 27.3 arm64",
+  "electron": "45.4.1",
+  "readOnlyImage": true,
+  "asarSha256": "523b584223285a3532abc1208d95f1d101021e5b5ff21338437f4b5c3428aec3",
+  "source": "Disposable background-only copy of the mounted app. LSBackgroundOnly and ad-hoc signature changed on that copy only. Separate clean profiles. The release pipeline verifies the original mounted application.",
+  "checks": [
+    "editor-input",
+    "multi-tab",
+    "inspector-controls",
+    "prototype-input",
+    "keyboard-authoring",
+    "mixed-materials",
+    "professional-editor",
+    "variant-authoring",
+    "publish-reopen",
+    "open-files",
+    "open-tabs"
+  ],
+  "details": {
+    "editor-input": {
+      "apple": true,
+      "guideKeptSelection": "passed",
+      "groupAndUndo": true,
+      "previousCanvas": "unmounted",
+      "backgroundWheelReleased": true,
+      "activeWheelHandled": true
+    },
+    "multi-tab": {
+      "tabCountAfterReload": 4,
+      "recentSubmenuDeduped": true,
+      "shortcutsVerified": true,
+      "reopenClosedTabVerified": true,
+      "mcpKeepaliveAcrossTabs": true,
+      "backgroundInputReleased": true,
+      "activeShortcutFocus": [
+        "r",
+        "Shift+s"
+      ],
+      "activeToolFocus": [
+        "shape",
+        "frame"
+      ],
+      "startupAgentRequests": 0
+    },
+    "inspector-controls": {
+      "headings": 8,
+      "checkbox": 14,
+      "invalidCancelled": true,
+      "ratioUndo": true,
+      "tokenKeyboard": true,
+      "branchUndoAndReopen": true,
+      "textCancelAndUndo": true
+    },
+    "prototype-input": {
+      "touch": false,
+      "mouseHover": true,
+      "nestedKeyboard": true,
+      "restored": "件数 增加"
+    },
+    "keyboard-authoring": {
+      "input": "keyboard only",
+      "layers": 2,
+      "undoRedo": true,
+      "reopened": true
+    },
+    "variant-authoring": {
+      "variants": 3,
+      "axes": [
+        "State",
+        "尺寸"
+      ],
+      "override": "待发送",
+      "width": 232,
+      "uniqueCombinations": true,
+      "reopened": true,
+      "crossFile": true,
+      "combinedExistingDrawings": true
+    },
+    "publish-reopen": {
+      "version": "0.36.0",
+      "revision": 1,
+      "persistedAcrossRestart": true,
+      "subscriberInserted": true
+    },
+    "open-tabs": {
+      "version": "0.36.0",
+      "docs": [
+        "Aura Studio · SaaS 产品与营销界面",
+        "Forma Mobile · 界面研究室"
+      ],
+      "windows": 1,
+      "tabs": 3,
+      "homeRestored": true
+    },
+    "open-files": {
+      "version": "0.36.0",
+      "docs": [
+        "Aura Studio · SaaS 产品与营销界面",
+        "Forma Mobile · 界面研究室"
+      ],
+      "windows": 3,
+      "tabs": 1,
+      "homeRestored": true
+    }
+  },
+  "standaloneExports": [
+    "professional-editor",
+    "variant-authoring"
+  ]
+}

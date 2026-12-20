@@ -1,0 +1,93 @@
+{
+  "tag": "v0.36.0",
+  "commit": "fcdca03c52954e19e4aa92a94efb2323318db0b3",
+  "zip": "Forma-0.36.0-arm64.zip",
+  "zipSha256": "6db2ca43c38ab95d59e92d2759bf116d045e8edf033e7e401aa5797c4b955660",
+  "asarSha256": "523b584223285a3532abc1208d95f1d101021e5b5ff21338437f4b5c3428aec3",
+  "matchingStaticWebFiles": 79,
+  "browser": "Chrome 159.0.8154.110",
+  "os": "macOS 27.3 arm64",
+  "mode": "Web assets extracted from the anonymously downloaded desktop ZIP. Python http.server, no application backend, no Vite.",
+  "cases": [
+    "optional-gateway",
+    "editor-input",
+    "storage",
+    "inspector-controls",
+    "prototype-input",
+    "professional-editor",
+    "variant-authoring"
+  ],
+  "selectedResults": {
+    "optional-gateway": {
+      "modelRequests": 0,
+      "manualEditor": true
+    },
+    "editor-input": {
+      "apple": true,
+      "guideKeptSelection": "passed",
+      "groupAndUndo": true,
+      "previousCanvas": "unmounted",
+      "backgroundWheelReleased": true,
+      "activeWheelHandled": true
+    },
+    "storage": {
+      "reopened": true,
+      "recovered": true,
+      "staleTab": "preserved winning revision"
+    },
+    "prototype-input": {
+      "touch": true,
+      "mouseHover": true,
+      "nestedKeyboard": true,
+      "restored": "件数 增加"
+    },
+    "variant-authoring": {
+      "variants": 3,
+      "axes": [
+        "State",
+        "尺寸"
+      ],
+      "override": "待发送",
+      "width": 232,
+      "uniqueCombinations": true,
+      "reopened": true,
+      "crossFile": true,
+      "combinedExistingDrawings": true
+    }
+  },
+  "reinstalledExports": [
+    {
+      "name": "prototype-input",
+      "sha256": "ff8d446dd427bac331377b0fd54f4d40bb5f94cf42952168098fa0fca84d6f33"
+    },
+    {
+      "name": "professional-editor",
+      "sha256": "c54f1a1a2d58d9f2d84d1c550ad47138b28d35e287bf13ae0dc8ab7a0218debb"
+    },
+    {
+      "name": "variant-authoring",
+      "sha256": "8d41c79a5da9608c10e140398e59ffefca1faf540f4af2a327647cd746f59319"
+    }
+  ],
+  "supplemental": "Three extra agent-delivery runs against the same static UI and a separate QA service with a mock provider. Only timing logs were added to the test. Limits 2, 3 and 4 kept their original peak assertions. Times are relative to each test process.",
+  "cancellationSamples": [
+    {
+      "previousCloseMs": 7750.024,
+      "replacementStartMs": 7752.781,
+      "delayAfterCloseMs": 2.757
+    },
+    {
+      "previousCloseMs": 7795.922,
+      "replacementStartMs": 7798.627,
+      "delayAfterCloseMs": 2.705
+    },
+    {
+      "previousCloseMs": 7888.823,
+      "replacementStartMs": 7891.306,
+      "delayAfterCloseMs": 2.483
+    }
+  ],
+  "allStaticHostRequests": 807,
+  "staticHostWriteRequests": 0,
+  "staticHostAgentRequests": 0
+}

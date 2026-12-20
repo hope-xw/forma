@@ -1,0 +1,25 @@
+{
+  "tag": "v0.36.0",
+  "commit": "fcdca03c52954e19e4aa92a94efb2323318db0b3",
+  "gitTree": "227a78923f1aaf4c77563f146ed72e278f85d0ee",
+  "api": "https://api.github.com/repos/hope-xw/forma/git/trees/227a78923f1aaf4c77563f146ed72e278f85d0ee?recursive=1",
+  "truncated": false,
+  "allBlobEntriesMatch": 4248,
+  "totalBytes": 275563109,
+  "verifiedFields": [
+    "path",
+    "mode",
+    "blobId",
+    "size"
+  ],
+  "sampledRawFilesSha256": {
+    "src/main.tsx": "0d2e6ba9086daa942646a6b55b96bd7a916b34a78532157c2931472f492c3198",
+    "src/application/ports/editor.ts": "81732c2e6693aa951ade6d54826ad5dfdb90888f1714f8d2d14245f4f1ea9294",
+    "src/editor/events.ts": "6cad53e1e95511c9612fdd38cfd06ecf4e482e04854e594f3f27bdf2260c25e0",
+    "src/editor/react-events.ts": "e51d4ab987bc3786dbf24ee6d31065c603b751e142e59ff3656dc2a58de7d1b0",
+    "src/runtime/PrototypePlayer.tsx": "a030e0afd89ab84a9826f00a4f420f3ef5ffbc016eb00a2a0589124e6e96b237",
+    "scripts/check-architecture.mjs": "f4f8556837bbce7b4da98c83470f8bd075ef898c1ebbc47c1fbd7ae2fce8a634",
+    "scripts/qa-agent-host.ts": "1f99c0a466b5ee0efe2bd1f48b464481df8d9dbacae53c02c7cade3700cd8264",
+    "docs/evidence/2026-12-21/desktop-0.36.0.json": "176792055b86021019c634c77d69558f86aa761a1e47ae164b93989585b8e8f1"
+  }
+}

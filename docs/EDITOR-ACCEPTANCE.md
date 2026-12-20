@@ -2,6 +2,10 @@
 
 ## 2026-12-21 · 0.36.0 视图、事件与服务
 
+在 Apple Silicon Mac 上，[0.36.0 正式版](https://github.com/hope-xw/forma/releases/tag/v0.36.0)通过[只读 DMG 验收](evidence/2026-12-21/desktop-0.36.0.json)。Electron 45.4.1 的[临时后台副本](evidence/2026-12-20/view-separation/packaged.json)通过 11 条桌面流程与 2 份独立导出工程。标签 `fcdca03c5295` 的应用代码和资源与安装包逐文件一致。最终 Node 单测通过 2,101 项，跳过 2 项，失败 0 项。
+
+从标签解包后[独立复测](evidence/2026-12-20/view-separation/tag-workflows.json)。Chrome 159 默认 85 条流程和界面导出的 49 份工程全部通过，和升版前的同名流程分别统计。[正式版三引擎复查](evidence/2026-12-20/view-separation/tag-isolation.json)与升版前一致。[四份附件匿名下载校验](evidence/2026-12-20/view-separation/downloads.json) · [公开源码核对](evidence/2026-12-20/view-separation/source-tree.json) · [公开 ZIP 静态运行](evidence/2026-12-20/view-separation/public-static.json)。
+
 在 macOS 27.3 arm64 对 v0.35.0 复现 Mac ⌃G 误编组、后台画布消费滚轮、原型恢复时报 Hook 顺序错误。修复后增加从活动标签按 R 和 Shift+S、双面板内滚动、两套独立宿主、过期订阅和助手迟到回调测试。120 个编辑器与运行时 TSX 均纳入规则，跨层路径引用 94 → 0，全局控件查找 18 → 0。入口仍需绑定 React、DOM 与共享模型。存储内部互引单列。
 
 66b4b72 的 Chrome 159 生产预览通过 85 条默认流程，独立安装、构建并运行全部 49 份 UI 导出工程。WebKit 27.2 和 Firefox 159 各通过 6 条。Chrome 与 WebKit 各切换 764 个移动变体并插入、重开 112 类实例。移动工程是浏览器模拟。Node 2,099 项通过、2 项跳过，IndexedDB 已在三种引擎各补测 14 个断言，真实 Codex 模型未调用。
