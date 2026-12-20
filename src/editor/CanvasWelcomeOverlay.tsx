@@ -1,3 +1,4 @@
+import { stopPropagation } from "./react-events";
 import {
   ArrowUpRight,
   X,
@@ -57,10 +58,7 @@ export function CanvasWelcomeOverlay({
       role="region"
       aria-label="快速开始"
     >
-      <div
-        className="canvas-welcome-card"
-        onPointerDown={(event) => event.stopPropagation()}
-      >
+      <div className="canvas-welcome-card" onPointerDown={stopPropagation}>
         <header className="canvas-welcome-head">
           <Sparkles size={18} aria-hidden="true" />
           <div>

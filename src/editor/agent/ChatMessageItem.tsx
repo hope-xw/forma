@@ -1,6 +1,12 @@
-import { memo, useEffect, useLayoutEffect, useRef, useState } from "react";
+import {
+  type CommittedReplyProps,
+  useCommittedReply,
+  type CopyMessageProps,
+  useCopyMessage,
+  type FinalTail,
+} from "./useChatMessageItem";
+import { memo } from "react";
 import { AssistantReply } from "./AssistantReply";
-import { MAX_CATCHUP_MS, RevealCursor } from "./live-text";
 import { DeliveryFilesCard } from "./DeliveryFilesCard";
 import { incompleteTurnSummary } from "./incomplete-turn";
 import {
@@ -14,112 +20,46 @@ import {
   History,
   Sparkles,
 } from "../icons";
-import { clipboardRequest } from "../../infrastructure/clipboard";
+
 import "../agent-messages.css";
 import type { DesignDocument } from "../../domain/document";
-import type { AgentChatResult, ScopeProposal } from "../agent-client";
+import type {
+  AgentChatResult,
+  ScopeProposal,
+} from "../../application/ports/agent";
 import { MentionKindIcon, type PendingAgentProposal } from "../CanvasAgentBar";
 import {
   formatOperationType,
   formatToolName,
   mentionIdentity,
   SCREEN_ROLE_LABELS,
-  type ChatMessage,
+  type SessionMessage,
 } from "./agent-copy";
 
-import type { PersistedAgentTurn } from "../../agent/harness/types";
 import { AgentTimeline, visibleSteps } from "./AgentTimeline";
-
-interface FinalTail {
-  at: number;
-  unseen: number;
-}
 
 // A result can share a network packet with the last delta. Commit the entire
 // formatted answer immediately for copy, accessibility and undo. Advance only
 // a paint range across its remaining text, without mutating React's DOM.
-const CommittedReply = memo(function CommittedReply({
-  text,
-  tail,
-}: {
-  text: string;
-  tail?: FinalTail;
-}) {
-  const ref = useRef<HTMLSpanElement>(null);
-  useLayoutEffect(() => {
-    const element = ref.current;
-    if (!tail || !element || !window.CSS?.highlights || !window.Highlight)
-      return;
-    const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const value = element.textContent ?? "";
-    const cursor = new RevealCursor();
-    cursor.offset = Math.max(0, value.length - tail.unseen);
-    const walker = document.createTreeWalker(element, NodeFilter.SHOW_TEXT);
-    let node = walker.nextNode() as Text | null;
-    let start = 0;
-    const rest = document.createRange();
-    rest.selectNodeContents(element);
-    const name = "forma-agent-tail";
-    const highlight = CSS.highlights.get(name) ?? new Highlight();
-    let frame = 0;
-    function finish() {
-      cancelAnimationFrame(frame);
-      highlight.delete(rest);
-      if (!highlight.size && CSS.highlights.get(name) === highlight)
-        CSS.highlights.delete(name);
-      motion.removeEventListener("change", finish);
-      document.removeEventListener("visibilitychange", finish);
-    }
-    const deadline = tail.at + MAX_CATCHUP_MS;
-    function paint() {
-      const now = performance.now();
-      if (
-        motion.matches ||
-        document.hidden ||
-        now >= deadline ||
-        !cursor.next(value, now)
-      ) {
-        finish();
-        return;
-      }
-      while (node && start + node.length <= cursor.offset) {
-        start += node.length;
-        node = walker.nextNode() as Text | null;
-      }
-      if (!node) return finish();
-      rest.setStart(node, cursor.offset - start);
-      frame = requestAnimationFrame(paint);
-    }
-    highlight.add(rest);
-    CSS.highlights.set(name, highlight);
-    motion.addEventListener("change", finish);
-    document.addEventListener("visibilitychange", finish);
-    paint();
-    return finish;
-  }, [tail, text]);
+const CommittedReply = memo(function CommittedReply(
+  props: CommittedReplyProps,
+) {
+  const { text, tail, ref } = useCommittedReply(props);
+
   const answer = <AssistantReply text={text} />;
   return tail ? <span ref={ref}>{answer}</span> : answer;
 });
 
-export type SessionMessage = ChatMessage & Partial<PersistedAgentTurn>;
+export { type SessionMessage } from "./agent-copy";
 
-function CopyMessage({ msg }: { msg: SessionMessage }) {
-  const [result, setResult] = useState<"ready" | "done" | "failed">("ready");
-  useEffect(() => {
-    if (result === "ready") return;
-    const timer = setTimeout(() => setResult("ready"), 2200);
-    return () => clearTimeout(timer);
-  }, [result]);
-  if (!msg.text) return null;
-  const label = msg.role === "user" ? "复制需求" : "复制回复";
-  const status =
-    result === "done"
-      ? "已复制"
-      : result === "failed"
-        ? "复制失败，请手动选择文字"
-        : "";
+function CopyMessage(props: CopyMessageProps) {
+  const model = useCopyMessage(props);
+  if (!model) return null;
+  const { msg, result, label, status, copyReply } = model;
+
   const Icon =
     result === "done" ? CopyCheck : result === "failed" ? AlertTriangle : Copy;
+
   return (
     <div className="agent-message-copy" data-result={result}>
       <button
@@ -133,14 +73,7 @@ function CopyMessage({ msg }: { msg: SessionMessage }) {
             ? "本轮未请求联网"
             : undefined
         }
-        onClick={async () => {
-          try {
-            await clipboardRequest(navigator.clipboard.writeText(msg.text));
-            setResult("done");
-          } catch {
-            setResult("failed");
-          }
-        }}
+        onClick={copyReply}
       >
         <Icon size={13} aria-hidden="true" />
       </button>

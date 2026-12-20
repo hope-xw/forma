@@ -1,4 +1,12 @@
-import { useEffect, useRef, useState, type ComponentType } from "react";
+import { whenFocusLeaves } from "./react-events";
+import {
+  type ShapeToolsProps,
+  useShapeTools,
+  type ToolGroupPickerProps,
+  useToolGroupPicker,
+  type ExtendedTool,
+  type ToolGroupItem,
+} from "./useShapeTools";
 import {
   Square,
   Circle,
@@ -17,10 +25,8 @@ import {
   Hand,
 } from "./icons";
 import type { ShapeTool } from "../domain/shape-tools";
-import type { Tool } from "./useEditor";
+export { type ExtendedTool } from "./useShapeTools";
 
-export type ExtendedTool =
-  Tool | "section" | "slice" | "scale" | "pencil" | "comment";
 const shapes = {
   rectangle: {
     label: "矩形",
@@ -53,52 +59,26 @@ const shapes = {
     icon: Star,
   },
 };
-export function ShapeTools({
-  tool,
-  choose,
-}: {
-  tool: ExtendedTool;
-  choose: (id: ShapeTool) => void;
-}) {
-  const [last, setLast] = useState<ShapeTool>("rectangle");
-  const [open, setOpen] = useState(false);
-  const group = useRef<HTMLDivElement>(null),
-    toggle = useRef<HTMLButtonElement>(null);
-  const active = Object.hasOwn(shapes, tool);
-  const current = active ? (tool as ShapeTool) : last;
-  useEffect(() => {
-    if (active) setLast(tool as ShapeTool);
-  }, [active, tool]);
-  useEffect(() => {
-    if (!open) return;
-    const outside = (ev: PointerEvent) => {
-      if (!group.current?.contains(ev.target as Node)) setOpen(false);
-    };
-    document.addEventListener("pointerdown", outside);
-    group.current
-      ?.querySelector<HTMLButtonElement>(
-        '[role="menuitemradio"][aria-checked="true"]',
-      )
-      ?.focus();
-    return () => document.removeEventListener("pointerdown", outside);
-  }, [open]);
-  const select = (id: ShapeTool) => {
-    setOpen(false);
-    setLast(id);
-    choose(id);
-    const canvas = document.querySelector<HTMLElement>(".editor-canvas");
-    if (canvas) canvas.focus();
-    else toggle.current?.focus();
-  };
+export function ShapeTools(props: ShapeToolsProps) {
+  const {
+    handleShapeToggle,
+    handleShapeKeys,
+    active,
+    choose,
+    open,
+    setOpen,
+    group,
+    toggle,
+    current,
+    select,
+  } = useShapeTools(props, shapes);
+
   const { icon: Icon, label, key, desc } = shapes[current];
   return (
     <div
       className="shape-tools"
       ref={group}
-      onBlur={(e) => {
-        if (e.relatedTarget && !e.currentTarget.contains(e.relatedTarget))
-          setOpen(false);
-      }}
+      onBlur={whenFocusLeaves(() => setOpen(false))}
     >
       <button
         aria-label={("绘制" + label + " " + key).trim()}
@@ -124,12 +104,7 @@ export function ShapeTools({
         aria-haspopup="menu"
         aria-expanded={open}
         onClick={() => setOpen((v) => !v)}
-        onKeyDown={(e) => {
-          if (e.key === "ArrowUp" || e.key === "ArrowDown") {
-            e.preventDefault();
-            setOpen(true);
-          }
-        }}
+        onKeyDown={handleShapeToggle}
       >
         <ChevronUp size={11} />
       </button>
@@ -138,31 +113,7 @@ export function ShapeTools({
           className="shape-menu"
           role="menu"
           aria-label="形状工具"
-          onKeyDown={(e) => {
-            e.stopPropagation();
-            if (e.key === "Escape") {
-              setOpen(false);
-              toggle.current?.focus();
-              return;
-            }
-            const items = Array.from(
-              e.currentTarget.querySelectorAll<HTMLButtonElement>("button"),
-            );
-            const i = items.indexOf(
-              document.activeElement as HTMLButtonElement,
-            );
-            if (["ArrowUp", "ArrowDown", "Home", "End"].includes(e.key)) {
-              e.preventDefault();
-              items[
-                e.key === "Home"
-                  ? 0
-                  : e.key === "End"
-                    ? items.length - 1
-                    : (i + (e.key === "ArrowUp" ? -1 : 1) + items.length) %
-                      items.length
-              ].focus();
-            }
-          }}
+          onKeyDown={handleShapeKeys}
         >
           {(Object.keys(shapes) as ShapeTool[]).map((id) => {
             const { icon: Glyph, label, key } = shapes[id];
@@ -191,78 +142,32 @@ export function ShapeTools({
   );
 }
 
-interface ToolGroupItem<T extends ExtendedTool> {
-  id: T;
-  label: string;
-  ariaLabel: string;
-  tip: string;
-  key: string;
-  desc: string;
-  icon: ComponentType<{ size?: number }>;
-}
-
-function ToolGroupPicker<T extends ExtendedTool>({
-  tool,
-  choose,
-  items,
-  defaultTool,
-  menuLabel,
-  disclosureTip,
-  disclosureDesc,
-}: {
-  tool: ExtendedTool;
-  choose: (id: T) => void;
-  items: readonly ToolGroupItem<T>[];
-  defaultTool: T;
-  menuLabel: string;
-  disclosureTip: string;
-  disclosureDesc: string;
-}) {
-  const [last, setLast] = useState<T>(defaultTool);
-  const [open, setOpen] = useState(false);
-  const group = useRef<HTMLDivElement>(null);
-  const toggle = useRef<HTMLButtonElement>(null);
-  const activeItem = items.find((item) => item.id === tool);
-  const active = Boolean(activeItem);
-  const current =
-    activeItem ?? items.find((item) => item.id === last) ?? items[0];
-
-  useEffect(() => {
-    if (activeItem) setLast(activeItem.id);
-  }, [activeItem]);
-
-  useEffect(() => {
-    if (!open) return;
-    const outside = (ev: PointerEvent) => {
-      if (!group.current?.contains(ev.target as Node)) setOpen(false);
-    };
-    document.addEventListener("pointerdown", outside);
-    group.current
-      ?.querySelector<HTMLButtonElement>(
-        '[role="menuitemradio"][aria-checked="true"]',
-      )
-      ?.focus();
-    return () => document.removeEventListener("pointerdown", outside);
-  }, [open]);
-
-  const select = (id: T) => {
-    setOpen(false);
-    setLast(id);
-    choose(id);
-    const canvas = document.querySelector<HTMLElement>(".editor-canvas");
-    if (canvas) canvas.focus();
-    else toggle.current?.focus();
-  };
+function ToolGroupPicker<T extends ExtendedTool>(
+  props: ToolGroupPickerProps<T>,
+) {
+  const {
+    handleToolToggle,
+    handleToolKeys,
+    choose,
+    items,
+    menuLabel,
+    disclosureTip,
+    disclosureDesc,
+    open,
+    setOpen,
+    group,
+    toggle,
+    active,
+    current,
+    select,
+  } = useToolGroupPicker(props);
 
   const Icon = current.icon;
   return (
     <div
       className="shape-tools"
       ref={group}
-      onBlur={(e) => {
-        if (e.relatedTarget && !e.currentTarget.contains(e.relatedTarget))
-          setOpen(false);
-      }}
+      onBlur={whenFocusLeaves(() => setOpen(false))}
     >
       <button
         aria-label={current.ariaLabel}
@@ -288,12 +193,7 @@ function ToolGroupPicker<T extends ExtendedTool>({
         aria-haspopup="menu"
         aria-expanded={open}
         onClick={() => setOpen((v) => !v)}
-        onKeyDown={(e) => {
-          if (e.key === "ArrowUp" || e.key === "ArrowDown") {
-            e.preventDefault();
-            setOpen(true);
-          }
-        }}
+        onKeyDown={handleToolToggle}
       >
         <ChevronUp size={11} />
       </button>
@@ -302,29 +202,7 @@ function ToolGroupPicker<T extends ExtendedTool>({
           className="shape-menu"
           role="menu"
           aria-label={menuLabel}
-          onKeyDown={(e) => {
-            e.stopPropagation();
-            if (e.key === "Escape") {
-              setOpen(false);
-              toggle.current?.focus();
-              return;
-            }
-            const btns = Array.from(
-              e.currentTarget.querySelectorAll<HTMLButtonElement>("button"),
-            );
-            const i = btns.indexOf(document.activeElement as HTMLButtonElement);
-            if (["ArrowUp", "ArrowDown", "Home", "End"].includes(e.key)) {
-              e.preventDefault();
-              btns[
-                e.key === "Home"
-                  ? 0
-                  : e.key === "End"
-                    ? btns.length - 1
-                    : (i + (e.key === "ArrowUp" ? -1 : 1) + btns.length) %
-                      btns.length
-              ]?.focus();
-            }
-          }}
+          onKeyDown={handleToolKeys}
         >
           {items.map((item) => {
             const Glyph = item.icon;

@@ -83,16 +83,32 @@ Figma 玻璃层在 `style.figmaGlass` 保存原始光学参数。源码场景仍
 
 ## 架构依赖方向
 
-编辑器与 Agent 适配器 → 应用服务 → 领域模型 / 命令 / 校验。
+### 编辑器、事件与宿主（2026-12-21）
+
+[主入口](../src/main.tsx)把 [11 组服务接口](../src/application/ports/editor.ts)的[浏览器实现](../src/infrastructure/browser-ports.ts)注入当前 React 根。缺少提供者时明确报错。独立渲染、测试和嵌入环境可注入自己的实现。运行时、协议、文件格式与 React 工程的对外入口保持兼容。
+
+| 调用者 | 允许依赖 | 由谁处理副作用 |
+| --- | --- | --- |
+| `src/editor/**/*.tsx` | 视图、样式、受控输入、只读派生、控制器返回的动作和引用 | React 负责元素绑定。传播、默认行为、焦点、手势与表单校验交给[事件绑定](../src/editor/react-events.ts)和对应的 `use*.ts` |
+| 编辑控制器 | 应用规则、领域、纯转换、按需获取的服务接口 | [原生监听](../src/editor/events.ts)成对释放，拖动松手提交。文件、导入、网络、剪贴板、桌面 IPC 由适配器执行 |
+| 服务和应用 | 文档、结构化参数、带类型的回调、取消信号 | 不反向依赖编辑器。存储提交原子性和错误类型由已有实现维持 |
+| 独立渲染 | 仅 `src/runtime/` 内部模块和外部库 | [宿主接口](../src/runtime/runtime-host.ts)负责导航、链接、字体和动态效果偏好。[尺寸与矢量测量](../src/runtime/runtime-layout.ts)使用 `data-forma-viewport`，兼容旧版内联缩放。编译器仅引用数据模型和文件清单 |
+
+跨文件消息由具体的文档会话持有。[画布助手](../src/editor/selection-anchor.ts)只订阅该文件的选区位置与可用高度，后打开也能获得最新值。原生指针事件的取消、指针丢失、失焦和卸载均须释放。用户可见的选区、画布和弹窗焦点以当前文档及活动标签为准。
+
+执行 `npm run lint:arch` 核查路径、类型来源、动作及事件所有权，执行 `node scripts/check-renderer-isolation.mjs` 分别打包编辑器、预览运行时和编译器。二者均通过才满足源码边界。静态规则不能证明异步时序正确，仍需[实际操作验证](initiatives/2026-12-20-view-separation/ENGINEERING.md)。本约定允许 React 绑定、DOM 测量、显示状态和共享数据模型。存储与项目记忆之间的内部事务互引单独记录。
+
+### 数据依赖
+
 持久化适配器实现 Repository 接口。代码编译器读取有效文档，不能改变文档。 大型原生文件按记录流式读写，IndexedDB 以事务保留两代图层分片和它们共同引用的媒体。详见[大型设计文件的资源、保存与恢复](specs/LARGE-DESIGN-STORAGE.md)。
 UI 选择、缩放、拖动预览等会话状态不进入设计文件；组件、变量、交互关系必须进入设计文件。
 
 | 层 | 当前路径 | 职责和限制 |
 | --- | --- | --- |
 | 领域 | src/domain | 原生节点、层级不变量、版本、事务；不引用 React、DOM、HTTP 或存储 |
-| 应用 | src/application | 文档修改与历史，未来承载协作、任务与权限 |
-| 基础设施 | src/infrastructure | 浏览器存储、文件下载；未来增加服务端 Repository |
-| 编辑器 | src/editor | 画布、图层、属性面板、资源、Agent 反馈；调用命令 |
+| 应用 | src/application | 文档修改与历史、输入规则、服务契约及无界面操作 |
+| 基础设施 | src/infrastructure | 持久化、文件、HTTP、Worker、剪贴板、桌面宿主和服务实现 |
+| 编辑器 | src/editor | 视图渲染与输入绑定，控制器处理事件、命令和生命周期 |
 | 编译 | src/compiler | 文档到 React/TypeScript、布局、变量、资源与声明式交互；全量生产验收进行中 |
 
 采用 TypeScript 严格类型。运行时输入通过 Zod 校验，不能用类型断言替代外部输入校验。依赖版本以 package-lock.json 为准。当前采用 React 编辑器与 DOM 布局渲染；矢量使用 SVG，布尔曲线由 Paper.js 计算。是否引入 Canvas/WebGL 必须依据文件规模基准，不能以技术名称代替性能证据。

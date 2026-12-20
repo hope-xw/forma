@@ -1,5 +1,5 @@
 import { fillUsesTextColor } from "../domain/node";
-import type { RuntimeNode } from "../runtime/FormaRuntime";
+import type { RuntimeNode } from "../runtime/runtime-model";
 import { flowItemCss } from "./flow-gap";
 import { findLayer } from "../domain/scene-index";
 import { tintCss } from "./group-tint";
@@ -8,12 +8,16 @@ import {
   nestedCssProperties,
   type NestedProperty,
 } from "../domain/design-properties";
-import { styleForSlot } from "../domain/design-system";
+import {
+  effectiveModes,
+  resolveVariable,
+  styleForSlot,
+} from "../domain/design-system";
 import { strokeCss } from "../domain/stroke";
 import { paintVariables } from "../domain/paint-bindings";
 import { stackPaints, gradientCss, symbolicPaintColor } from "./paints";
 import type { DesignDocument } from "../domain/document";
-import { effectiveModes, resolveVariable } from "../domain/design-system";
+
 import type { DesignSystem } from "../domain/design-system-schema";
 /** User-facing code names are metadata. Only validated custom-property identifiers enter CSS. */
 export function cssVariableName(system: DesignSystem, id: string): string {

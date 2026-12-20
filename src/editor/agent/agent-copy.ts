@@ -1,6 +1,7 @@
+import type { PersistedAgentTurn } from "../../agent/harness/types";
 import type { AgentProgressStage } from "../../agent/design-engine";
 import type { DesignDocument } from "../../domain/document";
-import type { PendingAgentProposal } from "../CanvasAgentBar";
+import type { PendingAgentProposal } from "./models";
 import type {
   AgentAttachment,
   AgentChatResult,
@@ -9,7 +10,7 @@ import type {
   RecalledEpisodePayload,
   RoutingPreference,
   ScopeProposal,
-} from "../agent-client";
+} from "../../application/ports/agent";
 
 export type ComposerMention = AgentMention & { identityKey?: string };
 
@@ -255,3 +256,5 @@ export function compactModelLabel(modelId: string, label?: string): string {
   const tail = raw.includes("/") ? raw.slice(raw.lastIndexOf("/") + 1) : raw;
   return tail.length > 22 ? `${tail.slice(0, 21)}…` : tail;
 }
+
+export type SessionMessage = ChatMessage & Partial<PersistedAgentTurn>;

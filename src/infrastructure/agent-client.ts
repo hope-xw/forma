@@ -1,35 +1,19 @@
+import { createSignal } from "../application/signal";
 import type { DesignDocument } from "../domain/document";
-import type { DesignDirectionSpec } from "../domain/design-direction";
 import type {
   ComponentLibrary,
   LibraryAiGuide,
 } from "../domain/library-schema";
-import type {
-  DesignMemoryScope,
-  EpisodeDecisionRecord,
-  PinContextItem,
-  PinContextPayload,
-  RecalledEpisodePayload,
-  ScopeProposal,
-} from "../agent/context-builder";
 import {
   scanReactCodebaseToLibrary,
-  type CodeConnectScanReport,
   type ScannedSourceFile,
 } from "../agent/code-connect-scanner";
-import type { DesignEpisode } from "../agent/project-memory";
 import type { GeneratedLibraryPlaybook } from "../agent/library-intelligence";
-import type { Transaction } from "../agent/provider";
-import type { RouteTier, RoutingPreference } from "../agent/model-routing";
 import type { PartialDesignSnapshot } from "../agent/streaming-parser";
 import type {
-  HarnessEngineMode,
-  ManagedCliId,
   HarnessBridgeSubmission,
   HarnessChatResult,
-  HarnessNodeLedgerEntry,
   HarnessStreamEvent,
-  ManualEditSummary,
 } from "../agent/harness/types";
 import {
   IMAGE_PROVIDER_PRESETS as IMAGE_BACKEND_PRESETS,
@@ -38,121 +22,39 @@ import {
   type ImagePipelineResult,
   type ImageProviderId,
 } from "../agent/image-providers";
-
 import {
-  detectProviderFromKey,
   listPublicProviderPresets,
   type ProviderPresetPublic,
-  type KeyDetectionResult,
 } from "../agent/provider-registry";
-import type {
-  CapabilitySource,
-  DiscoveredModel,
-  ModelCapabilities,
-  ModelCapabilityOverrides,
-} from "../agent/capabilities";
-import type {
-  SkillCompatibilityReport,
-  SkillSummary as AgentSkillSummary,
-  SkillSettings,
-  SkillsListResponse as AgentSkillsListResponse,
-} from "../agent/skills";
-import type {
-  AgentToolTraceItem,
-  HtmlDesignDraftProposal,
-} from "../agent/forma-tools";
+import type { SkillSettings } from "../agent/skills";
+import type { HtmlDesignDraftProposal } from "../agent/forma-tools";
 import type { VisualCritiqueResult } from "../agent/design-engine";
-import type { CompileDiagnostic } from "../agent/blueprint-compiler";
-
-export type {
-  DesignMemoryScope,
-  EpisodeScreenSummary,
-  EpisodeComponentRef,
-  EpisodeDecisionRecord,
-  RecalledEpisodePayload,
-  ScopeDecisionOption,
-  ScopeProposal,
-  ScopeScreenPlan,
-} from "../agent/context-builder";
-export type { GeneratedLibraryPlaybook } from "../agent/library-intelligence";
-
-export type {
-  ProviderPresetPublic,
-  CapabilitySource,
-  DiscoveredModel,
-  ModelCapabilities,
-  ModelCapabilityOverrides,
-  SkillCompatibilityReport,
-  SkillSettings,
-  AgentToolTraceItem,
-  HtmlDesignDraftProposal,
-  VisualCritiqueResult,
-  CompileDiagnostic,
-};
-export type {
-  DesignDirectionSpec,
-  PartialDesignSnapshot,
-  RouteTier,
-  RoutingPreference,
-  ImageProviderId,
-  ImageGenerationInput,
-  ImageEditInput,
-  ImagePipelineResult,
-  PinContextItem,
-  PinContextPayload,
-  CodeConnectScanReport,
-  ScannedSourceFile,
-};
-export type { ProviderRegion } from "../agent/provider-registry";
-export type { StructuredOutputMode } from "../agent/capabilities";
-export type { SkillCompatibilityLevel } from "../agent/skills";
-export type AgentProtocol = ModelCapabilities["protocol"];
-export type GenerationMode = "auto" | "html" | "blueprint";
-export type ProviderProtocol = ProviderPresetPublic["protocol"];
-export interface SkillSummary extends Omit<AgentSkillSummary, "compatibility"> {
-  compatibility?: SkillCompatibilityReport;
-}
-export interface SkillsListResponse extends Omit<
-  AgentSkillsListResponse,
-  "skills"
-> {
-  skills: SkillSummary[];
-}
-export type SkillDetail = SkillSummary & { instructions: string };
-export type ImportSkillPayload =
-  | {
-      skillMd: string;
-      slug?: string;
-      resources?: { path: string; content: string }[];
-    }
-  | { localDirPath: string };
-
-export interface MaskedProviderProfile {
-  id: string;
-  providerId: string;
-  providerName: string;
-  label: string;
-  maskedKey: string;
-  baseUrl: string;
-  protocol: AgentProtocol;
-  selectedModel: string;
-  models: DiscoveredModel[];
-  capabilities: ModelCapabilities;
-  modelOverrides?: Record<string, ModelCapabilityOverrides>;
-  activeModelOverrides?: ModelCapabilityOverrides;
-  routingPreference?: RoutingPreference;
-  fastModel?: string;
-  flagshipModel?: string;
-  source: "saved" | "env";
-  updatedAt: string;
-}
-
-export interface AgentStatusResponse {
-  configured: boolean;
-  activeProfileId: string | null;
-  activeProfile: MaskedProviderProfile | null;
-  profiles: MaskedProviderProfile[];
-}
+import type {
+  SkillSummary,
+  SkillsListResponse,
+  SkillDetail,
+  ImportSkillPayload,
+  MaskedProviderProfile,
+  AgentStatusResponse,
+  DetectProviderRequest,
+  DetectProviderResponse,
+  SaveProviderProfileRequest,
+  UpdateProviderProfileRequest,
+  AgentAttachment,
+  AgentChatRequest,
+  AgentChatProgress,
+  AgentChatResult,
+  MaskedImageProviderProfileView,
+  DetectedManagedCliPublic,
+  SearchProviderId,
+  SearchProvidersStatusResponse,
+  SearchProviderPatch,
+  ImageProvidersStatusResponse,
+  SaveImageProviderPayload,
+  CodeConnectScanResult,
+  HarnessChatCallbacks,
+} from "../application/ports/agent";
+export type * from "../application/ports/agent";
 
 export const IMAGE_CONFIGURED_HINT_KEY = "forma.image.configured-hint";
 
@@ -173,22 +75,13 @@ export function syncConfiguredImageHint(configured: boolean): void {
       if (configured) localStorage.setItem(IMAGE_CONFIGURED_HINT_KEY, "1");
       else localStorage.removeItem(IMAGE_CONFIGURED_HINT_KEY);
     }
-    if (typeof window !== "undefined") {
-      window.dispatchEvent(
-        new CustomEvent("forma:image-config-changed", {
-          detail: { configured },
-        }),
-      );
-    }
   } catch {
-    // Storage can be unavailable in private or restricted contexts.
+    // A blocked preference write must not hide a successful configuration.
   }
+  imageConfiguration.emit(configured);
 }
-
-export function openImageConfigModal(): void {
-  if (typeof window === "undefined") return;
-  window.dispatchEvent(new CustomEvent("forma:open-image-config"));
-}
+const imageConfiguration = createSignal<boolean>();
+export const onImageConfiguration = imageConfiguration.subscribe;
 
 export const AGENT_CONFIGURED_HINT_KEY = "forma.agent.configured-hint";
 
@@ -217,330 +110,6 @@ export function syncConfiguredAgentHint(configured: boolean): void {
   } catch {
     // Storage can be unavailable in private or restricted contexts.
   }
-}
-
-export interface DetectProviderRequest {
-  providerId: string;
-  apiKey?: string;
-  baseUrl?: string;
-  preferredModel?: string;
-}
-
-export interface DetectProviderResponse {
-  ok: true;
-  providerId: string;
-  providerName: string;
-  baseUrl: string;
-  protocol: AgentProtocol;
-  detectedBy: string;
-  selectedModel: string;
-  models: DiscoveredModel[];
-  capabilities: ModelCapabilities;
-  probeNote?: string;
-}
-
-export interface SaveProviderProfileRequest {
-  capabilityOverrides?: ModelCapabilityOverrides;
-  providerId: string;
-  apiKey?: string;
-  baseUrl?: string;
-  selectedModel?: string;
-  label?: string;
-}
-
-export interface UpdateProviderProfileRequest {
-  capabilityOverrides?: ModelCapabilityOverrides | null;
-  activate?: boolean;
-  selectedModel?: string;
-  label?: string;
-  baseUrl?: string;
-  apiKey?: string;
-  routingPreference?: RoutingPreference;
-  fastModel?: string | null;
-  flagshipModel?: string | null;
-}
-
-export interface AgentMention {
-  kind: "component" | "variable" | "style" | "node" | "episode";
-  id: string;
-  label: string;
-}
-
-export interface AgentAttachment {
-  name: string;
-  mimeType: string;
-  dataUrl: string;
-}
-
-export interface AgentHistoryTurn {
-  role: "user" | "assistant";
-  text: string;
-}
-
-export interface AgentChatRequest {
-  harnessMode?: boolean;
-  engineMode?: HarnessEngineMode;
-  managedCli?: ManagedCliId;
-  webSearchEnabled?: boolean;
-  allowNetworkMedia?: boolean;
-  criticModel?: string;
-  bridgeRunId?: string;
-  supportsClientBridge?: boolean;
-  sessionId?: string;
-  sessionSummary?: string;
-  parallelPages?: boolean;
-  parallelPageLimit?: 2 | 3 | 4;
-  maxModelRequests?: number;
-  resumeDesignPlan?: HarnessChatResult["designPlan"];
-  nodeLedger?: HarnessNodeLedgerEntry[];
-  manualEditDiff?: ManualEditSummary[];
-  pinnedSkillIds?: string[];
-  excludedSkillIds?: string[];
-  forceCompact?: boolean;
-  executor?: "local-codex";
-  targetLibraryId?: string | null;
-  confirmedScope?: ScopeProposal;
-  memoryScope?: DesignMemoryScope;
-  recalledEpisodes?: RecalledEpisodePayload[];
-  generationMode?: GenerationMode;
-  activeSkills?: string[];
-  prompt: string;
-  document: DesignDocument;
-  selection: string | null;
-  selectionCount?: number;
-  selectionIds?: string[];
-  protectedEdits?: import("../agent/edit-scope").ProtectedEdit[];
-  profileId?: string;
-  model?: string;
-  history?: AgentHistoryTurn[];
-  mentions?: AgentMention[];
-  attachments?: AgentAttachment[];
-  viewportCenter?: { x: number; y: number };
-  routingPreference?: RoutingPreference;
-  explorationCount?: number;
-  designDirection?: DesignDirectionSpec;
-  pinContext?: PinContextPayload;
-}
-
-export interface AgentChatProgress {
-  stage: string;
-  message: string;
-  detail?: string;
-}
-
-export interface AgentChatStats {
-  created: number;
-  updated: number;
-  removed: number;
-  componentsInserted: number;
-  tokensBound: number;
-}
-
-export interface AgentChatResult {
-  recalledEpisodeIds?: string[];
-  htmlDraft?: HtmlDesignDraftProposal;
-  critiqueNotes?: string[];
-  toolTrace?: AgentToolTraceItem[];
-  activatedSkills?: string[];
-  diagnostics?: CompileDiagnostic[];
-  mode: "generate" | "edit" | "answer" | "clarify";
-  scopeProposal?: ScopeProposal;
-  targetLibraryId?: string;
-  reply: string;
-  summary: string;
-  transaction?: Transaction;
-  createdRootIds: string[];
-  stats: AgentChatStats;
-  modelUsed: string;
-  providerId: string;
-  providerName: string;
-  routeInfo?: {
-    tier: RouteTier;
-    modelUsed: string;
-    reason: string;
-    fastPath: boolean;
-  };
-  capabilities?: ModelCapabilities;
-}
-
-export interface ProposalEpisodeMeta {
-  prompt: string;
-  summary?: string;
-  mode: "generate" | "edit";
-  targetLibraryId?: string;
-  decisions?: EpisodeDecisionRecord[];
-  customModules?: string[];
-  screenRoles?: Record<string, "primary" | "overlay" | "exception" | "detail">;
-  recalledEpisodeIds?: string[];
-}
-
-export interface PendingAgentProposal {
-  codexSelection?: string | null;
-  transaction: Transaction;
-  summary: string;
-  reply: string;
-  createdRootIds: string[];
-  stats?: AgentChatResult["stats"];
-  source: "chat" | "external" | "manual";
-  episodeMeta?: ProposalEpisodeMeta;
-}
-
-export interface KeyProviderGuess extends KeyDetectionResult {
-  label?: string;
-}
-
-export const FALLBACK_PROVIDERS = listPublicProviderPresets();
-
-const PROVIDER_META: Record<string, { monogram: string; accent: string }> = {
-  openai: { monogram: "OA", accent: "#10a37f" },
-  anthropic: { monogram: "CL", accent: "#d97757" },
-  gemini: { monogram: "GM", accent: "#4285f4" },
-  openrouter: { monogram: "OR", accent: "#6366f1" },
-  kimi: { monogram: "KM", accent: "#0d99ff" },
-  deepseek: { monogram: "DS", accent: "#4d6bfe" },
-  qwen: { monogram: "QW", accent: "#6f42c1" },
-  zhipu: { monogram: "ZP", accent: "#2563eb" },
-  minimax: { monogram: "MM", accent: "#ec4899" },
-  doubao: { monogram: "DB", accent: "#14b8a6" },
-  siliconflow: { monogram: "SF", accent: "#8b5cf6" },
-  ollama: { monogram: "OL", accent: "#64748b" },
-  custom: { monogram: "GW", accent: "#f59e0b" },
-};
-
-export function providerBadgeStyle(providerId: string): {
-  monogram: string;
-  accent: string;
-} {
-  return (
-    PROVIDER_META[providerId] ?? {
-      monogram: providerId.slice(0, 2).toUpperCase() || "AI",
-      accent: "#0d99ff",
-    }
-  );
-}
-
-export function guessProviderFromKey(rawKey: string): KeyProviderGuess {
-  const guess = detectProviderFromKey(rawKey);
-  if (!guess.providerId) return guess;
-  return {
-    ...guess,
-    label: FALLBACK_PROVIDERS.find((p) => p.id === guess.providerId)?.name,
-  };
-}
-
-export function formatCapabilitySourceLabel(source?: CapabilitySource): string {
-  return {
-    "provider-api": "接口实时声明",
-    "builtin-catalog": "模型目录",
-    "user-override": "手动覆写",
-    heuristic: "启发式估算",
-  }[source ?? "heuristic"];
-}
-
-export function formatContextWindow(tokens: number): string {
-  if (!Number.isFinite(tokens) || tokens <= 0) return "标准上下文";
-  if (tokens >= 1_000_000) {
-    const m = tokens / 1_000_000;
-    return `${Number.isInteger(m) ? m : m.toFixed(1)}M`;
-  }
-  if (tokens >= 1000) {
-    return `${Math.round(tokens / 1000)}K`;
-  }
-  return String(tokens);
-}
-
-export function formatProtocolLabel(protocol: ProviderProtocol): string {
-  switch (protocol) {
-    case "openai-chat":
-      return "OpenAI 协议";
-    case "anthropic-messages":
-      return "Anthropic 协议";
-    case "gemini-native":
-      return "Gemini 原生";
-    case "auto":
-      return "自动适配协议";
-  }
-}
-
-export function formatStructuredOutputLabel(
-  mode: ModelCapabilities["structuredOutput"],
-): string {
-  switch (mode) {
-    case "json_schema":
-      return "JSON Schema";
-    case "json_object":
-      return "JSON 模式";
-    case "tool_call":
-      return "Tool Call";
-    case "prompt_json":
-      return "Prompt JSON";
-  }
-}
-
-export function collectDocumentMentions(
-  doc: DesignDocument,
-  episodes: readonly DesignEpisode[] = [],
-): AgentMention[] {
-  const items: AgentMention[] = [];
-  const seen = new Set<string>();
-  const push = (item: AgentMention) => {
-    const key = `${item.kind}:${item.id}`;
-    if (seen.has(key)) return;
-    seen.add(key);
-    items.push(item);
-  };
-
-  for (const library of Object.values(doc.libraries ?? {})) {
-    for (const component of library.components) {
-      push({
-        kind: "component",
-        id: `${library.id}/${component.id}`,
-        label: component.name,
-      });
-    }
-  }
-
-  for (const variable of Object.values(doc.designSystem?.variables ?? {})) {
-    push({
-      kind: "variable",
-      id: variable.id,
-      label: variable.name,
-    });
-  }
-  for (const [tokenId, token] of Object.entries(doc.tokens ?? {})) {
-    push({
-      kind: "variable",
-      id: tokenId,
-      label: token.name,
-    });
-  }
-
-  for (const style of Object.values(doc.designSystem?.styles ?? {})) {
-    push({
-      kind: "style",
-      id: style.id,
-      label: style.name,
-    });
-  }
-
-  for (const node of doc.nodes) {
-    if (
-      node.parentId === null ||
-      node.type === "frame" ||
-      node.type === "section"
-    ) {
-      push({
-        kind: "node",
-        id: node.id,
-        label: node.name,
-      });
-    }
-  }
-
-  for (const ep of episodes) {
-    push({ kind: "episode", id: ep.id, label: ep.title });
-  }
-  return items;
 }
 
 export function readImageFileAsAttachment(
@@ -629,7 +198,7 @@ export async function fetchProviders(
   };
   return Array.isArray(data.providers) && data.providers.length > 0
     ? data.providers
-    : FALLBACK_PROVIDERS;
+    : listPublicProviderPresets();
 }
 
 export async function fetchAgentStatus(
@@ -882,33 +451,6 @@ export function deleteSkill(id: string, signal?: AbortSignal) {
     signal,
   );
 }
-
-export interface MaskedImageProviderProfileView {
-  id: string;
-  providerId: ImageProviderId | string;
-  providerName: string;
-  label?: string;
-  maskedKey: string;
-  baseUrl: string;
-  model: string;
-  cutoutUrl?: string;
-  updatedAt?: string;
-}
-
-export type DetectedManagedCliPublic = Omit<
-  import("../../server/managed-harness").DetectedManagedCli,
-  "executablePath"
->;
-export type SearchProviderId =
-  import("../../server/search-providers").SearchProviderId;
-export type SearchProvidersStatusResponse = ReturnType<
-  import("../../server/search-providers").SearchConfigStore["getStatus"]
->;
-export interface SearchProviderPatch {
-  enabled?: boolean;
-  activeProvider?: SearchProviderId;
-  provider?: { id: SearchProviderId; apiKey?: string; baseUrl?: string };
-}
 export function fetchManagedCliStatus(signal?: AbortSignal) {
   return requestAgentJson<{ clis: DetectedManagedCliPublic[] }>(
     "cli/status",
@@ -923,13 +465,10 @@ export function fetchSearchProviders(signal?: AbortSignal) {
     signal,
   );
 }
-const searchProviderChanges = new EventTarget();
-export function onSearchProvidersChanged(listener: () => void) {
-  searchProviderChanges.addEventListener("change", listener);
-  return () => searchProviderChanges.removeEventListener("change", listener);
-}
+const searchProviderChanges = createSignal<void>();
+export const onSearchProvidersChanged = searchProviderChanges.subscribe;
 function notifySearchProviderChange(status: SearchProvidersStatusResponse) {
-  searchProviderChanges.dispatchEvent(new Event("change"));
+  searchProviderChanges.emit();
   return status;
 }
 export function updateSearchProviders(
@@ -952,24 +491,6 @@ export function deleteSearchProvider(
     "DELETE",
     signal,
   ).then(notifySearchProviderChange);
-}
-
-export interface ImageProvidersStatusResponse {
-  autoReuseChatKey: boolean;
-  reusableChatImageProviders: ImageProviderId[];
-  configured: boolean;
-  activeProfileId: string | null;
-  activeProfile: MaskedImageProviderProfileView | null;
-  profiles: MaskedImageProviderProfileView[];
-}
-
-export interface SaveImageProviderPayload {
-  providerId: ImageProviderId;
-  label?: string;
-  baseUrl: string;
-  apiKey?: string;
-  model: string;
-  cutoutUrl?: string;
 }
 
 interface RawImageProfile {
@@ -1007,7 +528,6 @@ function normalizeImageProfile(
     ...(raw.updatedAt ? { updatedAt: raw.updatedAt } : {}),
   };
 }
-
 interface RawImageStatus {
   autoReuseChatKey?: boolean;
   reusableChatImageProviders?: ImageProviderId[];
@@ -1136,11 +656,6 @@ export function editImageStudio(input: ImageEditInput, signal?: AbortSignal) {
   );
 }
 
-export interface CodeConnectScanResult {
-  library: ComponentLibrary;
-  report: CodeConnectScanReport;
-}
-
 export function scanCodeConnectRepo(
   input: {
     repoPath: string;
@@ -1227,12 +742,6 @@ export async function submitHarnessBridgeResult(
   });
   if (!response.ok)
     throw new Error(await parseErrorResponse(response, "画布工具结果回传失败"));
-}
-
-interface HarnessChatCallbacks {
-  onEvent?: (event: HarnessStreamEvent) => void;
-  onProgress?: (progress: AgentChatProgress) => void;
-  onPartial?: (snapshot: PartialDesignSnapshot) => void;
 }
 
 const harnessEvents = {
@@ -1381,4 +890,24 @@ async function readChatStream<
     throw new Error("模型连接提前中断，未收到完整生成结果");
   }
   return finalResult;
+}
+export async function cancelDraftRequest(
+  runId: string,
+  token: string,
+  taskId: string,
+  signal: AbortSignal,
+) {
+  const response = await fetch("/api/agent/harness/cancel-page-draft", {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      "X-Forma-Bridge-Token": token,
+    },
+    body: JSON.stringify({ runId, taskId }),
+    signal,
+  });
+  if (!response.ok)
+    throw Error(
+      response.status === 409 ? "此页起稿已结束" : "未能停止此页起稿",
+    );
 }

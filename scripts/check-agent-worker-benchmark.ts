@@ -83,7 +83,7 @@ console.log(out);
 const samples = path.join(out, "samples");
 await mkdir(samples);
 const bundle = await build({
-  entryPoints: ["src/editor/html-forma-sandbox.ts"],
+  entryPoints: ["src/infrastructure/html-forma-sandbox.ts"],
   bundle: true,
   platform: "browser",
   format: "iife",
@@ -293,7 +293,7 @@ async function run(
             ({ payload, baseDocument }) => {
               const bench = (
                 window as unknown as {
-                  FormaBench: typeof import("../src/editor/html-forma-sandbox");
+                  FormaBench: typeof import("../src/infrastructure/html-forma-sandbox");
                 }
               ).FormaBench;
               return bench.compileHtmlSectionInBrowser(payload, {

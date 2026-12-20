@@ -1,31 +1,20 @@
-import { FileColorContext } from "./ColorProfileDialog";
+import { FileColorContext } from "./color-context";
 import {
   useContext,
   useMemo,
-  useRef,
   useState,
   type ReactNode,
   type CSSProperties,
 } from "react";
-import { liquidGlassFor, supportsLiquidGlass } from "../domain/liquid-glass";
+import { liquidGlassFor } from "../domain/liquid-glass";
 import { variantPreview } from "../domain/library";
 import type {
   ComponentLibrary,
   ComponentVariant,
 } from "../domain/library-schema";
 import { CanvasNode } from "./CanvasNode";
-export function hasGlass(variant: ComponentVariant) {
-  // Component snapshots from the earlier mobile library only carry the blur.
-  const legacy = variant.nodes.some(
-    (n) => n.id === "root" && n.variableModes?.["mobile-appearance"],
-  );
-  return variant.nodes.some(
-    (n) =>
-      (n.style.liquidGlass?.visible ?? (legacy && n.style.backdropBlur)) &&
-      supportsLiquidGlass(n),
-  );
-}
-
+import { hasGlass, useGlassStage } from "./useAssetPreview";
+export { hasGlass } from "./useAssetPreview";
 export function AssetPreview({
   variant,
   images,
@@ -84,6 +73,7 @@ export function AssetPreview({
       }}
     >
       <div
+        data-forma-viewport=""
         style={{
           position: "relative",
           width: root.style.width,
@@ -130,12 +120,14 @@ function GlassStage({
   comparing: boolean;
   compare: (active: boolean) => void;
 }) {
-  const [pattern, setPattern] = useState("surf");
-  const [offset, setOffset] = useState(0);
-  const anchor = useRef({ clientX: 0, offset: 0 });
-  const move = (x: number) =>
-    setOffset(Math.max(-100, Math.min(100, Math.round(x))));
-  const draggable = pattern !== "plain";
+  const {
+    pattern,
+    offset,
+    draggable,
+    backgroundEvents,
+    compareEvents,
+    selectPattern,
+  } = useGlassStage(compare);
   return (
     <div className="glass-demo">
       <div
@@ -149,34 +141,7 @@ function GlassStage({
         aria-valuemin={draggable ? -100 : undefined}
         aria-valuemax={draggable ? 100 : undefined}
         aria-valuenow={draggable ? offset : undefined}
-        onPointerDown={(e) => {
-          if (!draggable || e.button !== 0 || !e.isPrimary) return;
-          e.currentTarget.setPointerCapture(e.pointerId);
-          anchor.current = { clientX: e.clientX, offset };
-        }}
-        onPointerMove={(e) => {
-          if (!e.currentTarget.hasPointerCapture(e.pointerId)) return;
-          const start = anchor.current;
-          move(
-            start.offset +
-              ((e.clientX - start.clientX) * 400) / e.currentTarget.clientWidth,
-          );
-        }}
-        onDoubleClick={() => move(0)}
-        onKeyDown={(e) => {
-          const steps: Record<string, number> = {
-            ArrowLeft: offset - 10,
-            ArrowDown: offset - 10,
-            ArrowUp: offset + 10,
-            ArrowRight: offset + 10,
-            Home: -100,
-            End: 100,
-          };
-          if (!Object.hasOwn(steps, e.key)) return;
-          e.preventDefault();
-          e.stopPropagation();
-          move(steps[e.key]);
-        }}
+        {...backgroundEvents}
       >
         <span aria-hidden="true" className="glass-artwork" />
         {children}
@@ -194,10 +159,7 @@ function GlassStage({
             type="button"
             key={id}
             aria-pressed={pattern === id}
-            onClick={() => {
-              setPattern(id);
-              move(0);
-            }}
+            onClick={() => selectPattern(id)}
           >
             {label}
           </button>
@@ -209,24 +171,7 @@ function GlassStage({
           data-tip="按住对比"
           data-tip-kbd="Space"
           data-tip-desc="暂时隐藏玻璃效果，松开恢复。插入的组件保留玻璃材质。"
-          onPointerDown={(e) => {
-            if (!e.isPrimary || e.button !== 0) return;
-            e.currentTarget.setPointerCapture(e.pointerId);
-            compare(true);
-          }}
-          onPointerUp={() => compare(false)}
-          onLostPointerCapture={() => compare(false)}
-          onPointerCancel={() => compare(false)}
-          onKeyDown={(e) => {
-            if (e.key !== " " && e.key !== "Enter") return;
-            e.preventDefault();
-            e.stopPropagation();
-            compare(true);
-          }}
-          onKeyUp={(e) => {
-            if (e.key === " " || e.key === "Enter") compare(false);
-          }}
-          onBlur={() => compare(false)}
+          {...compareEvents}
         >
           按住对比
         </button>

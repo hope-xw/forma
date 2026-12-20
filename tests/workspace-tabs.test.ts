@@ -3,7 +3,7 @@ import { registerHooks } from "node:module";
 import test, { type TestContext } from "node:test";
 import { DOMParser } from "@xmldom/xmldom";
 import { act, createElement } from "react";
-import { renderToStaticMarkup } from "react-dom/server";
+import { renderToStaticMarkup } from "./support/editor-server";
 import {
   HOME_TAB_ID,
   LEGACY_DEFAULT_FILE_KEY,
@@ -645,7 +645,7 @@ async function mountBar(t: TestContext, props: WorkspaceTabBarProps) {
   };
   const before = Object.getOwnPropertyDescriptors(globalThis);
   Object.assign(globalThis, globals);
-  const { createRoot } = await import("react-dom/client");
+  const { createRoot } = await import("./support/editor-client");
   const root = createRoot(host);
   t.after(async () => {
     await act(() => root.unmount());

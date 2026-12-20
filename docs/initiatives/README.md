@@ -35,6 +35,7 @@ docs/initiatives/<YYYY-MM-DD>-<slug>/
 
 | 课题目录 | 状态 | 启动日期 | 核心目标 | 关联长期规格 |
 | --- | --- | --- | --- | --- |
+| [2026-12-20-view-separation](2026-12-20-view-separation/PRD.md) | 施工中 | 2026-12-20 | 视图、事件、文档事务与服务解耦 | [任务](2026-12-20-view-separation/TASKS.md) |
 | [2026-12-20-ios-corner-styles](2026-12-20-ios-corner-styles/PRD.md) | 已实施并验收（Web 实测范围） | 2026-12-20 | 在属性面板切换常规、iOS 连续、超椭圆与自定义圆角，统一移动库、玻璃和导出轮廓 | [工程设计](2026-12-20-ios-corner-styles/ENGINEERING.md) · [任务](2026-12-20-ios-corner-styles/TASKS.md) |
 | [2026-12-20-ios-glass-reference](2026-12-20-ios-glass-reference/PRD.md) | 已实施并验收（Web 实测范围） | 2026-12-20 | 用手机月历和主屏校准移动玻璃与可编辑样例 | [工程设计](2026-12-20-ios-glass-reference/ENGINEERING.md) · [任务](2026-12-20-ios-glass-reference/TASKS.md) |
 | [2026-12-20-safari-glass](2026-12-20-safari-glass/PRD.md) | 已实施并验收（Web 实测范围） | 2026-12-20 | Safari 玻璃的背景位移、明暗与局部反光 | [工程设计](2026-12-20-safari-glass/ENGINEERING.md) · [任务](2026-12-20-safari-glass/TASKS.md) |

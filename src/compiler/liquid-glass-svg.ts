@@ -1,7 +1,7 @@
 import { encodeBase64 } from "../domain/asset-bytes";
 import { encodePng } from "../domain/png";
 import type { DesignNode } from "../domain/document";
-import { lensFor } from "../runtime/FormaRuntime";
+import { lensFor } from "../runtime/glass-lens";
 import { glassCorner, type liquidGlassSettings } from "./liquid-glass";
 
 type Material = NonNullable<ReturnType<typeof liquidGlassSettings>>;

@@ -256,7 +256,7 @@ async function mountDom(t: TestContext) {
       writable: true,
     });
   }
-  const { createRoot } = await import("react-dom/client");
+  const { createRoot } = await import("./support/editor-client");
   const root = createRoot(host);
   t.after(async () => {
     try {
@@ -2353,6 +2353,34 @@ for (const mode of [
     assert.equal(ui.e.error, "");
   });
 }
+
+test("dialogs in hidden and inert files never take the active modal position", async (t) => {
+  const ui = await mountDom(t);
+  const { hasActiveModal, topActiveModal } =
+    await import("../src/editor/modal-stack");
+  const root = ui.document.createElement("div");
+  const popup = ui.document.createElement("div");
+  popup.setAttribute("aria-modal", "true");
+  popup.setAttribute("class", "color-popover");
+  ui.body.appendChild(popup);
+  const dialog = ui.document.createElement("div");
+  dialog.setAttribute("aria-modal", "true");
+  root.appendChild(dialog);
+  ui.body.appendChild(root);
+  assert.equal(topActiveModal(document), dialog);
+  assert.equal(hasActiveModal(document, true), true);
+  for (const mode of ["hidden", "inert"]) {
+    root.setAttribute(mode, "");
+    assert.equal(topActiveModal(document), popup);
+    assert.equal(hasActiveModal(document), true);
+    assert.equal(hasActiveModal(document, true), false);
+    root.removeAttribute(mode);
+  }
+  ui.body.removeChild(popup);
+  ui.body.removeChild(root);
+  assert.equal(topActiveModal(document), undefined);
+  assert.equal(hasActiveModal(document), false);
+});
 
 test("P0-1: Ctrl+Tab closes an inspector portal while its busy editor stays mounted", async (t) => {
   const ui = await mountDom(t);

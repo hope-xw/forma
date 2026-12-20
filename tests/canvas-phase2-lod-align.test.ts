@@ -3,7 +3,7 @@ import { registerHooks } from "node:module";
 import test, { type TestContext } from "node:test";
 import { DOMParser } from "@xmldom/xmldom";
 import { act, createElement } from "react";
-import { renderToStaticMarkup } from "react-dom/server";
+import { renderToStaticMarkup } from "./support/editor-server";
 import {
   boardBranchSignature,
   branchHasLayoutGuides,
@@ -1076,7 +1076,7 @@ test("the mounted tile preserves its display until replacement, retains old keys
   const { host, flushFrames, draws, clears } = rasterHarness(t);
   boardTileCache.clear();
   t.after(() => boardTileCache.clear());
-  const { createRoot } = await import("react-dom/client");
+  const { createRoot } = await import("./support/editor-client");
   const root = createRoot(host);
   const { doc } = fixture();
   function show(d: DesignDocument, zoom = 0.2) {
@@ -1855,7 +1855,7 @@ test("switching a mounted sRGB board to Display P3 requests a P3 context on a ne
   const { host, flushFrames, contexts, draws } = rasterHarness(t);
   boardTileCache.clear();
   t.after(() => boardTileCache.clear());
-  const { createRoot } = await import("react-dom/client");
+  const { createRoot } = await import("./support/editor-client");
   const mounted = createRoot(host);
   const { doc, root } = fixture();
   async function render(colorProfile: DesignDocument["colorProfile"]) {

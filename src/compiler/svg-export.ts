@@ -10,7 +10,7 @@ import { subtractiveFill, strokePaintBlend } from "./layer-blend";
 import { createNode } from "../domain/document";
 import { childrenOf } from "../domain/scene-index";
 import { resolveNode } from "../domain/design-system";
-import type { RuntimeNode } from "../runtime/FormaRuntime";
+import type { RuntimeNode } from "../runtime/runtime-model";
 import { subtractBlend } from "./subtract-blend";
 import { solidBlendPaint } from "./material-composite";
 import { symbolPaintForView } from "../domain/symbol-background";

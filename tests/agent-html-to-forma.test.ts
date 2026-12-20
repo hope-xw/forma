@@ -18,7 +18,7 @@ import {
   type DesignDocument,
 } from "../src/domain/document";
 import { layoutBounds } from "../src/domain/geometry";
-import { compileHtmlDraftInBrowser } from "../src/editor/html-forma-sandbox";
+import { compileHtmlDraftInBrowser } from "../src/infrastructure/html-forma-sandbox";
 
 const base: DesignDocument = {
   id: "coffee",

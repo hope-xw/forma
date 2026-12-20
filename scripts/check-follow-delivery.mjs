@@ -1,3 +1,7 @@
+import {
+  runtimeModules,
+  playerModules,
+} from "../src/compiler/runtime-sources.ts";
 // Use an isolated local preview. No agent provider is needed.
 // 1. node scripts/check-follow-delivery-agents.mjs
 // 2. FORMA_URL=http://127.0.0.1:5203/ node --import tsx scripts/check-follow-delivery.mjs [06.01-R01 ...]
@@ -933,10 +937,9 @@ tests["07.02-R03"] = async () => {
   assert.match(str(files["src/tokens.css"]), /--spacing/);
   for (const name of [
     "src/tokens.ts",
-    "src/FormaRuntime.tsx",
-    "src/PrototypePlayer.tsx",
+    ...runtimeModules,
+    ...playerModules,
     "src/FileRouter.tsx",
-    "src/prototype-machine.ts",
   ])
     assert.ok(files[name]?.length);
   const asset = Object.keys(files).find((x) => x.startsWith("src/assets/"));

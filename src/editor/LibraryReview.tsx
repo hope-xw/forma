@@ -1,19 +1,8 @@
+import { onBackdrop } from "./react-events";
+import { type LibraryReviewProps, useLibraryReview } from "./useLibraryReview";
 import { RevisionPreview, DefinitionDiff } from "./LibraryDiff";
-import { referencedComponents } from "../domain/component-slots";
-import { useMemo, useState } from "react";
 import { X } from "./icons";
-import type { ComponentLibrary } from "../domain/library-schema";
-import type { DesignDocument } from "../domain/document";
-import { installLibrary } from "../domain/library";
-import { transact, type Operation } from "../domain/commands";
-import {
-  changedComponents,
-  definitionConflicts,
-  sameDefinition,
-  type ReviewOptions,
-} from "../domain/library-review";
-import { useModalDialog } from "./useModalDialog";
-import type { EditorController } from "./useEditor";
+import { sameDefinition } from "../domain/library-review";
 
 const KIND_BADGE: Record<string, { label: string; cls: string }> = {
   added: { label: "新增", cls: "added" },
@@ -22,78 +11,29 @@ const KIND_BADGE: Record<string, { label: string; cls: string }> = {
   removed: { label: "已移除", cls: "removed" },
 };
 
-export function LibraryReview({
-  editor: e,
-  base,
-  incoming,
-  close,
-}: {
-  editor: EditorController;
-  base: DesignDocument;
-  incoming: ComponentLibrary;
-  close: () => void;
-}) {
-  const ref = useModalDialog(true, close);
-  const old = base.libraries![incoming.id];
-  const changes = useMemo(
-    () => changedComponents(old, incoming),
-    [old, incoming],
-  );
-  const conflicts = useMemo(
-    () => definitionConflicts(base, old, incoming),
-    [base, old, incoming],
-  );
-  const [selected, setSelected] = useState(() => changes.map((c) => c.id));
-  const [decisions, setDecisions] = useState<
-    NonNullable<ReviewOptions["decisions"]>
-  >({});
-  const operation = useMemo(
-    () =>
-      ({
-        type: "updateLibrary",
-        library: incoming,
-        expectedRevision: old.revision,
-        componentIds: selected,
-        decisions,
-      }) satisfies Operation,
-    [incoming, old.revision, selected, decisions],
-  );
-  const issue = useMemo(() => {
-    try {
-      transact(base, { baseRevision: base.revision, operations: [operation] });
-      return "";
-    } catch (err) {
-      return err instanceof Error ? err.message : String(err);
-    }
-  }, [base, operation]);
-  const activePageId = base.activePage ?? base.pages?.[0]?.id ?? "first";
-  const affected = [
-    ...base.nodes.map((node) => ({ node, pageId: activePageId })),
-    ...(base.pages ?? []).flatMap((p) =>
-      (p.nodes ?? []).map((node) => ({ node, pageId: p.id })),
-    ),
-  ].filter(
-    ({ node: n }) =>
-      n.instance &&
-      referencedComponents(n.instance).some(
-        (ref) =>
-          ref.libraryId === old.id &&
-          (selected.includes(ref.componentId) ||
-            !sameDefinition(old.designSystem, incoming.designSystem)),
-      ),
-  );
-  function resolveAllConflicts(choice: "local" | "incoming") {
-    const next: NonNullable<ReviewOptions["decisions"]> = { ...decisions };
-    for (const c of conflicts) next[c.key] = choice;
-    setDecisions(next);
-  }
+export function LibraryReview(props: LibraryReviewProps) {
+  const {
+    base,
+    incoming,
+    close,
+    ref,
+    old,
+    changes,
+    conflicts,
+    selected,
+    selectChange,
+    decisions,
+    chooseResolution,
+    issue,
+    affected,
+    resolveAllConflicts,
+    locateInstance,
+    replaceLibrary,
+    acceptChanges,
+  } = useLibraryReview(props);
+
   return (
-    <div
-      className="modal-backdrop"
-      onMouseDown={(ev) => {
-        if (ev.target === ev.currentTarget) close();
-      }}
-    >
+    <div className="modal-backdrop" onMouseDown={onBackdrop(close)}>
       <div
         ref={ref}
         className="library-update-dialog review-wide"
@@ -140,13 +80,7 @@ export function LibraryReview({
                     type="checkbox"
                     aria-label={"更新 " + c.name}
                     checked={selected.includes(c.id)}
-                    onChange={(ev) =>
-                      setSelected(
-                        ev.target.checked
-                          ? [...selected, c.id]
-                          : selected.filter((id) => id !== c.id),
-                      )
-                    }
+                    onChange={(ev) => selectChange(c.id, ev.target.checked)}
                   />
                   <span>{c.name}</span>
                   <span className={`review-badge ${badge.cls}`}>
@@ -209,12 +143,7 @@ export function LibraryReview({
                 <select
                   aria-label={"处理冲突 " + c.name}
                   value={decisions[c.key] ?? ""}
-                  onChange={(ev) =>
-                    setDecisions({
-                      ...decisions,
-                      [c.key]: ev.target.value as "local" | "incoming",
-                    })
-                  }
+                  onChange={(ev) => chooseResolution(c.key, ev.target.value)}
                 >
                   <option value="" disabled>
                     选择保留的版本
@@ -241,12 +170,7 @@ export function LibraryReview({
                     <button
                       type="button"
                       style={{ padding: "2px 6px", borderRadius: 4 }}
-                      onClick={() => {
-                        if (pageId !== activePageId) e.switchPage(pageId);
-                        e.setSelection([n.id]);
-                        requestAnimationFrame(() => e.api.current?.fit([n.id]));
-                        close();
-                      }}
+                      onClick={() => locateInstance(pageId, n)}
                     >
                       {n.name}
                     </button>
@@ -259,33 +183,11 @@ export function LibraryReview({
         </div>
         <footer className="review-sticky-footer">
           <button onClick={close}>取消</button>
-          <button
-            onClick={() =>
-              e.attempt(() => {
-                e.apply(
-                  [
-                    {
-                      type: "putLibrary",
-                      library: installLibrary(base, incoming),
-                    },
-                  ],
-                  base.revision,
-                );
-                close();
-              })
-            }
-          >
-            导入独立副本
-          </button>
+          <button onClick={replaceLibrary}>导入独立副本</button>
           <button
             className="primary"
             disabled={!!issue}
-            onClick={() =>
-              e.attempt(() => {
-                e.apply([operation], base.revision);
-                close();
-              })
-            }
+            onClick={acceptChanges}
           >
             应用组件库更新
           </button>

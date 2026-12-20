@@ -1,3 +1,10 @@
+import {
+  selectInput,
+  stopAndRun,
+  stopPropagation,
+  whenDragLeaves,
+} from "./react-events";
+import { type PagesPanelProps, usePagesPanel } from "./usePagesPanel";
 import { SourceName } from "./SourceName";
 import {
   Plus,
@@ -9,117 +16,40 @@ import {
   ChevronDown,
   ChevronRight,
 } from "./icons";
-import { memo, useEffect, useState } from "react";
-import type { EditorController } from "./useEditor";
-import {
-  addPage,
-  openPage,
-  pageList,
-  removePage,
-  duplicatePage,
-  reorderPage,
-} from "../domain/pages";
+import { memo } from "react";
 export const PagesPanel = memo(
-  function PagesPanelView({ editor }: { editor: EditorController }) {
-    const doc = editor.committed,
-      pages = pageList(doc),
-      active = doc.activePage ?? pages[0].id;
-    const [renaming, rename] = useState<string | null>(null);
-    const [hovered, setHovered] = useState<string | null>(null);
-    const [loading, load] = useState(false);
-    const [collapsed, setCollapsed] = useState(false);
-    const [listHeight, setListHeight] = useState<number | null>(null);
-    const [dropTarget, setDropTarget] = useState<{
-      id: string;
-      pos: "before" | "after";
-    } | null>(null);
-    const [pageMenu, setPageMenu] = useState<{
-      id: string;
-      x: number;
-      y: number;
-    } | null>(null);
-
-    useEffect(() => {
-      if (!pageMenu) return;
-      const close = () => setPageMenu(null);
-      const key = (ev: KeyboardEvent) => {
-        if (ev.key === "Escape") setPageMenu(null);
-      };
-      window.addEventListener("pointerdown", close);
-      window.addEventListener("keydown", key);
-      return () => {
-        window.removeEventListener("pointerdown", close);
-        window.removeEventListener("keydown", key);
-      };
-    }, [pageMenu]);
-
-    async function openExamples() {
-      const revision = doc.revision;
-      load(true);
-      try {
-        const response = await fetch(
-          import.meta.env.BASE_URL + "examples/mobile-studio.forma.json",
-        );
-        if (!response.ok) throw new Error("样例读取失败");
-        const example = await response.json();
-        if (editor.historyRef.current.present.revision !== revision)
-          throw new Error("文件已变化，请重新打开样例");
-        editor.importDocument(example, { replacedDocument: true });
-        editor.setSelection([]);
-      } catch (error) {
-        editor.setError(String(error));
-      } finally {
-        load(false);
-      }
-    }
-
-    function duplicateTargetPage(pageId: string) {
-      editor.attempt(() => {
-        const base = pageId === active ? doc : openPage(doc, pageId);
-        editor.importDocument(duplicatePage(base));
-        editor.setSelection([]);
-      });
-    }
-
-    function deleteTargetPage(pageId: string) {
-      if (pages.length <= 1) return;
-      editor.attempt(() => {
-        if (pageId === active) {
-          editor.importDocument(removePage(doc));
-          editor.setSelection([]);
-        } else {
-          editor.importDocument({
-            ...doc,
-            activePage: active,
-            pages: pages.filter((p) => p.id !== pageId),
-          });
-        }
-      });
-    }
-
-    function startResize(ev: React.PointerEvent<HTMLDivElement>) {
-      ev.preventDefault();
-      const section = ev.currentTarget
-        .previousElementSibling as HTMLElement | null;
-      const startH =
-        listHeight ?? section?.getBoundingClientRect().height ?? 120;
-      const startY = ev.clientY;
-      const onMove = (moveEv: PointerEvent) => {
-        const next = Math.max(
-          56,
-          Math.min(360, startH + moveEv.clientY - startY),
-        );
-        setListHeight(next);
-      };
-      const onUp = () => {
-        window.removeEventListener("pointermove", onMove);
-        window.removeEventListener("pointerup", onUp);
-      };
-      window.addEventListener("pointermove", onMove);
-      window.addEventListener("pointerup", onUp);
-    }
-
-    const activePageName = pages.find((p) => p.id === active)?.name ?? "页面 1";
+  function PagesPanelView(props: PagesPanelProps) {
+    const {
+      startRename,
+      choosePageCommand,
+      beginPageDrag,
+      dragOverPage,
+      openPageMenu,
+      handlePageRenameKeys,
+      editor,
+      pages,
+      active,
+      renaming,
+      rename,
+      hovered,
+      setHovered,
+      loading,
+      collapsed,
+      setCollapsed,
+      listHeight,
+      dropTarget,
+      setDropTarget,
+      pageMenu,
+      openExamples,
+      duplicateTargetPage,
+      deleteTargetPage,
+      startResize,
+      activePageName,
+      createPage,
+      movePage,
+      renamePage,
+      activatePage,
+    } = usePagesPanel(props);
 
     return (
       <section className="file-pages" aria-label="页面列表">
@@ -161,14 +91,7 @@ export const PagesPanel = memo(
               data-tip="新建页面"
               data-tip-desc="在当前文档中新增一个空白页面"
               data-tip-side="bottom"
-              onClick={() => {
-                setCollapsed(false);
-                editor.attempt(() =>
-                  editor.importDocument(
-                    addPage(doc, "页面 " + (pages.length + 1)),
-                  ),
-                );
-              }}
+              onClick={createPage}
             >
               <Plus size={14} />
             </button>
@@ -183,10 +106,7 @@ export const PagesPanel = memo(
                   ? { maxHeight: listHeight, height: listHeight }
                   : undefined
               }
-              onDragLeave={(ev) => {
-                if (!ev.currentTarget.contains(ev.relatedTarget as Node | null))
-                  setDropTarget(null);
-              }}
+              onDragLeave={whenDragLeaves(() => setDropTarget(null))}
             >
               {pages.map((page) => {
                 const isCurrent = active === page.id;
@@ -202,60 +122,11 @@ export const PagesPanel = memo(
                     onMouseLeave={() =>
                       setHovered((cur) => (cur === page.id ? null : cur))
                     }
-                    onDragStart={(event) => {
-                      event.dataTransfer.setData(
-                        "application/x-forma-page",
-                        page.id,
-                      );
-                      event.dataTransfer.effectAllowed = "move";
-                    }}
-                    onDragOver={(event) => {
-                      if (
-                        !event.dataTransfer.types.includes(
-                          "application/x-forma-page",
-                        )
-                      )
-                        return;
-                      event.preventDefault();
-                      const rect = event.currentTarget.getBoundingClientRect();
-                      const pos =
-                        event.clientY - rect.top < rect.height / 2
-                          ? "before"
-                          : "after";
-                      setDropTarget({ id: page.id, pos });
-                    }}
+                    onDragStart={(event) => beginPageDrag(page, event)}
+                    onDragOver={(event) => dragOverPage(page, event)}
                     onDragEnd={() => setDropTarget(null)}
-                    onDrop={(event) => {
-                      const source = event.dataTransfer.getData(
-                        "application/x-forma-page",
-                      );
-                      setDropTarget(null);
-                      if (source && source !== page.id)
-                        editor.attempt(() =>
-                          editor.importDocument(
-                            reorderPage(
-                              doc,
-                              source,
-                              page.id,
-                              event.clientY <
-                                event.currentTarget.getBoundingClientRect()
-                                  .top +
-                                  event.currentTarget.offsetHeight / 2
-                                ? "before"
-                                : "after",
-                            ),
-                          ),
-                        );
-                    }}
-                    onContextMenu={(event) => {
-                      event.preventDefault();
-                      if (editor.devMode) return;
-                      setPageMenu({
-                        id: page.id,
-                        x: Math.min(event.clientX, window.innerWidth - 180),
-                        y: Math.min(event.clientY, window.innerHeight - 120),
-                      });
-                    }}
+                    onDrop={(event) => movePage(page, event)}
+                    onContextMenu={(event) => openPageMenu(page, event)}
                     className={`file-page ${isCurrent ? "current active" : ""} ${dropCls}`}
                   >
                     <File size={13} />
@@ -269,45 +140,16 @@ export const PagesPanel = memo(
                         }}
                         defaultValue={page.name}
                         maxLength={120}
-                        onFocus={(event) => event.target.select()}
-                        onBlur={(event) => {
-                          const name = event.currentTarget.value.trim();
-                          rename(null);
-                          if (name && name !== page.name)
-                            editor.attempt(() =>
-                              editor.importDocument({
-                                ...doc,
-                                activePage: active,
-                                pages: pages.map((item) =>
-                                  item.id === page.id
-                                    ? { ...item, name }
-                                    : item,
-                                ),
-                              }),
-                            );
-                        }}
-                        onKeyDown={(event) => {
-                          event.stopPropagation();
-                          if (event.key === "Enter") event.currentTarget.blur();
-                          if (event.key === "Escape") {
-                            event.currentTarget.value = page.name;
-                            event.currentTarget.blur();
-                          }
-                        }}
+                        onFocus={selectInput}
+                        onBlur={(event) => renamePage(page, event)}
+                        onKeyDown={(event) => handlePageRenameKeys(page, event)}
                       />
                     ) : (
                       <button
                         className="page-name"
                         aria-current={isCurrent ? "page" : undefined}
-                        onDoubleClick={() => {
-                          if (!editor.devMode) rename(page.id);
-                        }}
-                        onClick={() => {
-                          if (!isCurrent) {
-                            editor.setSelection([]);
-                            editor.switchPage(page.id);
-                          }
-                        }}
+                        onDoubleClick={() => startRename(page.id)}
+                        onClick={() => activatePage(isCurrent, page)}
                       >
                         <SourceName name={page.name} />
                       </button>
@@ -331,10 +173,9 @@ export const PagesPanel = memo(
                             data-tip="复制页面"
                             data-tip-desc="独立复制此页全部图层、辅助线与内部原型连线"
                             data-tip-side="top"
-                            onClick={(ev) => {
-                              ev.stopPropagation();
-                              duplicateTargetPage(page.id);
-                            }}
+                            onClick={stopAndRun(() =>
+                              duplicateTargetPage(page.id),
+                            )}
                           >
                             <Copy size={12} />
                           </button>
@@ -345,10 +186,7 @@ export const PagesPanel = memo(
                             data-tip="重命名页面"
                             data-tip-desc="编辑页名（也可直接双击页面名称）"
                             data-tip-side="top"
-                            onClick={(ev) => {
-                              ev.stopPropagation();
-                              rename(page.id);
-                            }}
+                            onClick={stopAndRun(() => rename(page.id))}
                           >
                             <Pencil size={12} />
                           </button>
@@ -360,10 +198,9 @@ export const PagesPanel = memo(
                               data-tip="删除页面"
                               data-tip-desc="移除此页面，支持撤销恢复"
                               data-tip-side="top"
-                              onClick={(ev) => {
-                                ev.stopPropagation();
-                                deleteTargetPage(page.id);
-                              }}
+                              onClick={stopAndRun(() =>
+                                deleteTargetPage(page.id),
+                              )}
                             >
                               <Trash2 size={12} />
                             </button>
@@ -395,25 +232,14 @@ export const PagesPanel = memo(
               width: 168,
               zIndex: 85,
             }}
-            onPointerDown={(ev) => ev.stopPropagation()}
+            onPointerDown={stopPropagation}
           >
-            <button
-              role="menuitem"
-              onClick={() => {
-                const id = pageMenu.id;
-                setPageMenu(null);
-                rename(id);
-              }}
-            >
+            <button role="menuitem" onClick={() => choosePageCommand(rename)}>
               <span>重命名页面</span>
             </button>
             <button
               role="menuitem"
-              onClick={() => {
-                const id = pageMenu.id;
-                setPageMenu(null);
-                duplicateTargetPage(id);
-              }}
+              onClick={() => choosePageCommand(duplicateTargetPage)}
             >
               <span>复制页面</span>
             </button>
@@ -421,11 +247,7 @@ export const PagesPanel = memo(
             <button
               role="menuitem"
               disabled={pages.length <= 1}
-              onClick={() => {
-                const id = pageMenu.id;
-                setPageMenu(null);
-                deleteTargetPage(id);
-              }}
+              onClick={() => choosePageCommand(deleteTargetPage)}
             >
               <span>删除此页</span>
             </button>

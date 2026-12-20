@@ -1,6 +1,6 @@
 import type { FlowDifference } from "../domain/protected-flow";
 import { useModalDialog } from "./useModalDialog";
-import type { WritebackReview } from "../infrastructure/project-writeback";
+import type { WritebackReview } from "../application/ports/delivery";
 
 export default function ProjectWritebackDialog({
   review,

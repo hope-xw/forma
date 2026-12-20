@@ -1,55 +1,39 @@
-import { createContext, useState } from "react";
-import { X } from "./icons";
+import { onBackdrop } from "./react-events";
 import {
-  changeProfile,
-  profileLabel,
-  type ColorProfile,
-} from "../domain/color-profile";
-import type { DesignDocument } from "../domain/document";
-import { useModalDialog } from "./useModalDialog";
+  type ColorProfileDialogProps,
+  useColorProfileDialog,
+} from "./useColorProfileDialog";
+import { X } from "./icons";
+import { profileLabel, type ColorProfile } from "../domain/color-profile";
 
-export const FileColorContext = createContext<ColorProfile>("srgb");
-const preferenceKey = "forma.preferred-color-profile";
-export function preferredProfile(): ColorProfile {
-  return localStorage.getItem(preferenceKey) === "display-p3"
-    ? "display-p3"
-    : "srgb";
-}
-export function ColorProfileDialog({
-  doc,
-  save,
-  close,
-}: {
-  doc: DesignDocument;
-  save: (doc: DesignDocument) => void;
-  close: () => void;
-}) {
-  const current = doc.colorProfile ?? "srgb";
-  const [target, setTarget] = useState(current);
-  const [mode, setMode] = useState<"assign" | "convert">("assign");
-  const [output, setOutput] = useState(doc.exportColorProfile ?? "file");
-  const [preferred, setPreferred] = useState(preferredProfile);
-  const ref = useModalDialog(true, close);
-  const supportsP3 =
-    typeof window !== "undefined" &&
-    window.matchMedia?.("(color-gamut: p3)").matches;
-  const dirty =
-    current !== target ||
-    output !== (doc.exportColorProfile ?? "file") ||
-    preferred !== preferredProfile();
+export { FileColorContext } from "./color-context";
+export function ColorProfileDialog(props: ColorProfileDialogProps) {
+  const {
+    close,
+    current,
+    target,
+    setTarget,
+    mode,
+    setMode,
+    output,
+    setOutput,
+    preferred,
+    setPreferred,
+    ref,
+    supportsP3,
+    dirty,
+    applyColorProfile,
+  } = useColorProfileDialog(props);
+
   const options = (
     <>
       <option value="srgb">sRGB</option>
       <option value="display-p3">Display P3</option>
     </>
   );
+
   return (
-    <div
-      className="modal-backdrop"
-      onPointerDown={(ev) => {
-        if (ev.target === ev.currentTarget) close();
-      }}
-    >
+    <div className="modal-backdrop" onPointerDown={onBackdrop(close)}>
       <div
         className="file-browser profile-dialog"
         role="dialog"
@@ -71,23 +55,7 @@ export function ColorProfileDialog({
             <X size={15} />
           </button>
         </div>
-        <form
-          onSubmit={(ev) => {
-            ev.preventDefault();
-            if (
-              current !== target ||
-              output !== (doc.exportColorProfile ?? "file")
-            )
-              save({
-                ...changeProfile(doc, target, mode),
-                exportColorProfile:
-                  output === "file" ? undefined : (output as ColorProfile),
-              });
-            if (preferred !== preferredProfile())
-              localStorage.setItem(preferenceKey, preferred);
-            close();
-          }}
-        >
+        <form onSubmit={applyColorProfile}>
           <p
             style={{
               margin: 0,

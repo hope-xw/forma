@@ -1,88 +1,41 @@
-import { useState } from "react";
-import { Cable, Download, X } from "./icons";
-import { validateProposal, type Transaction } from "../agent/provider";
-import { extractCreatedRootIds } from "../application/agent-session";
-import type { BridgeTabSummary } from "../application/external-bridge";
-import type { DesignDocument } from "../domain/document";
-import { download } from "../infrastructure/storage";
-import type { PendingAgentProposal } from "./CanvasAgentBar";
+import { onBackdrop } from "./react-events";
 import {
-  ExternalAgentSession,
-  type ExternalBridgeSnapshot,
-  type ExternalProposalMeta,
-} from "./ExternalAgentSession";
-import { useModalDialog } from "./useModalDialog";
+  useIntegrationsModal,
+  type ManualImportProps,
+  useManualImport,
+  type IntegrationsModalProps,
+} from "./useIntegrationsModal";
+import { Cable, Download, X } from "./icons";
+
+import { ExternalAgentSession } from "./ExternalAgentSession";
 import "./agent-ui.css";
 import "./external-bridge.css";
+export { type PendingIntegrationProposal } from "./useIntegrationsModal";
 
-export type PendingIntegrationProposal = PendingAgentProposal & {
-  proposalId?: string;
-  taskId?: string;
-  bridgeSource?: ExternalProposalMeta["source"];
-};
+export { type IntegrationsModalProps } from "./useIntegrationsModal";
 
-export interface IntegrationsModalProps {
-  open: boolean;
-  onClose(): void;
-  document: DesignDocument;
-  selection: string | null;
-  scopeProjectId: string;
-  fileKey?: string;
-  onPendingProposalChange(proposal: PendingIntegrationProposal): void;
-  onSessionActiveChange?(active: boolean): void;
-  tabs?: BridgeTabSummary[];
-  activeTabId?: string | null;
-  onAutoApplyTransaction?: (
-    tx: Transaction,
-    meta: { proposalId?: string; taskId?: string; summary?: string },
-  ) => Promise<void> | void;
-  onBridgeSnapshotChange?: (snapshot: ExternalBridgeSnapshot) => void;
-}
-
-export function IntegrationsModal({
-  open,
-  onClose,
-  document,
-  selection,
-  scopeProjectId,
-  fileKey,
-  onPendingProposalChange,
-  onSessionActiveChange,
-  tabs,
-  activeTabId,
-  onAutoApplyTransaction,
-  onBridgeSnapshotChange,
-}: IntegrationsModalProps) {
-  const dialog = useModalDialog(open, onClose);
-
-  function preview(
-    transaction: Transaction,
-    source: "external" | "manual",
-    meta?: ExternalProposalMeta,
-  ) {
-    const label =
-      source === "external" ? "来自外部工具的设计方案" : "导入的设计方案";
-    onPendingProposalChange({
-      transaction,
-      source,
-      scopeProjectId,
-      reply: "",
-      summary:
-        meta?.summary ?? `${label}（${transaction.operations.length} 项改动）`,
-      createdRootIds: extractCreatedRootIds(transaction),
-      proposalId: meta?.proposalId,
-      taskId: meta?.taskId,
-      bridgeSource: meta?.source,
-    });
-  }
+export function IntegrationsModal(props: IntegrationsModalProps) {
+  const {
+    receiveProposal,
+    importProposal,
+    open,
+    onClose,
+    document,
+    selection,
+    scopeProjectId,
+    fileKey,
+    onSessionActiveChange,
+    tabs,
+    activeTabId,
+    onBridgeSnapshotChange,
+    dialog,
+  } = useIntegrationsModal(props);
 
   return (
     <div
       className="agent-config-backdrop agent-integrations-backdrop"
       hidden={!open}
-      onMouseDown={(event) => {
-        if (event.target === event.currentTarget) onClose();
-      }}
+      onMouseDown={onBackdrop(onClose)}
     >
       <div
         className="agent-config-modal agent-integrations-modal bridge-modal"
@@ -117,11 +70,7 @@ export function IntegrationsModal({
             selection={selection}
             tabs={tabs}
             activeTabId={activeTabId}
-            receive={(tx, meta) => {
-              if (meta?.autoApply && onAutoApplyTransaction)
-                return onAutoApplyTransaction(tx, meta);
-              preview(tx, "external", meta);
-            }}
+            receive={receiveProposal}
             onSessionActiveChange={onSessionActiveChange}
             onBridgeSnapshotChange={onBridgeSnapshotChange}
           />
@@ -134,10 +83,7 @@ export function IntegrationsModal({
             ])}
             document={document}
             selection={selection}
-            onImport={(tx) => {
-              preview(tx, "manual");
-              onClose();
-            }}
+            onImport={importProposal}
           />
         </div>
       </div>
@@ -145,31 +91,15 @@ export function IntegrationsModal({
   );
 }
 
-function ManualImport({
-  document,
-  selection,
-  onImport,
-}: {
-  document: DesignDocument;
-  selection: string | null;
-  onImport: (transaction: Transaction) => void;
-}) {
-  const [manualInput, setManualInput] = useState("");
-  const [error, setError] = useState("");
-
-  function importTransaction() {
-    try {
-      const tx = validateProposal(
-        { prompt: "", document, selection },
-        JSON.parse(manualInput),
-      );
-      onImport(tx);
-      setManualInput("");
-      setError("");
-    } catch (err) {
-      setError(err instanceof Error ? err.message : String(err));
-    }
-  }
+function ManualImport(props: ManualImportProps) {
+  const {
+    editProposal,
+    document,
+    manualInput,
+    error,
+    importTransaction,
+    downloadContext,
+  } = useManualImport(props);
 
   return (
     <details className="agent-external-details">
@@ -180,12 +110,7 @@ function ManualImport({
           className="agent-btn-secondary"
           aria-label="导出画布上下文 JSON"
           data-tip="导出画布上下文 JSON"
-          onClick={() =>
-            download(
-              "agent-context.json",
-              JSON.stringify({ document, selection }, null, 2),
-            )
-          }
+          onClick={downloadContext}
         >
           <Download size={13} />
           导出画布上下文 JSON
@@ -195,10 +120,7 @@ function ManualImport({
           <textarea
             aria-label="Agent 事务 JSON"
             value={manualInput}
-            onChange={(event) => {
-              setManualInput(event.target.value);
-              setError("");
-            }}
+            onChange={(event) => editProposal(event.target.value)}
             placeholder={`粘贴设计变更 JSON（当前修订 ${document.revision}）`}
           />
         </label>

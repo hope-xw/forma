@@ -23,8 +23,8 @@ import { commitEditorOperations } from "../application/geometry-preview";
 import { layoutBounds } from "../domain/geometry";
 import { subtreeIds } from "../domain/tree";
 import { maxLayerDimension } from "../domain/document-limits";
-import { paintArrival } from "./agent/stream-paint";
-import { exportNodeAsRaster } from "../infrastructure/static-export";
+import { paintArrival } from "./stream-paint";
+import { exportNodeAsRaster } from "./static-export";
 
 const spacing = [
   0, 0.5, 1, 1.5, 2, 2.5, 3, 3.5, 4, 5, 6, 7, 8, 9, 10, 12, 14, 16, 20, 24, 32,

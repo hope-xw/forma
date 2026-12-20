@@ -17,7 +17,7 @@ import { createRequire } from "node:module";
 import test, { type TestContext } from "node:test";
 import { DOMParser } from "@xmldom/xmldom";
 import { act, createElement, useEffect, useState } from "react";
-import { createRoot } from "react-dom/client";
+import { createRoot } from "./support/editor-client";
 import { FontAssets } from "../src/editor/FontAssets";
 import {
   PopoverDocumentSessionContext,

@@ -1,8 +1,5 @@
-export interface CodexSourceProps {
-  localCodex?: boolean;
-  onLocalCodexChange?(active: boolean): void;
-}
-
+import type { CodexSourceProps } from "./agent/models";
+export type { CodexSourceProps } from "./agent/models";
 export function CodexSourcePicker({
   localCodex,
   onLocalCodexChange,

@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { createElement } from "react";
-import { renderToStaticMarkup } from "react-dom/server";
+import { renderToStaticMarkup } from "./support/editor-server";
 import type { DesignPlanScreen } from "../src/agent/harness/types";
 import { DesignPlanBar } from "../src/editor/agent/DesignPlanBar";
 import { DeliveryFilesCard } from "../src/editor/agent/DeliveryFilesCard";

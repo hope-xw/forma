@@ -4,7 +4,7 @@ import { readFile } from "node:fs/promises";
 import { registerHooks } from "node:module";
 import { DOMParser } from "@xmldom/xmldom";
 import { act, createElement, type ComponentProps } from "react";
-import { renderToStaticMarkup } from "react-dom/server";
+import { renderToStaticMarkup } from "./support/editor-server";
 import { commit, travel, type History } from "../src/application/history";
 import { commitEditorOperations } from "../src/application/geometry-preview";
 import { createNode } from "../src/domain/document";
@@ -319,7 +319,7 @@ async function mountEditor(
       else Reflect.deleteProperty(globalThis, key);
     });
   }
-  const { createRoot } = await import("react-dom/client");
+  const { createRoot } = await import("./support/editor-client");
   const root = createRoot(host);
   const apply = t.mock.fn(props.editor.apply);
   const close = t.mock.fn();

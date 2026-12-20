@@ -1,11 +1,14 @@
 import {
-  useEffect,
-  useRef,
-  useState,
-  type ClipboardEvent as ReactClipboardEvent,
-  type DragEvent as ReactDragEvent,
-  type KeyboardEvent as ReactKeyboardEvent,
-} from "react";
+  cancelAndRun,
+  onBackdrop,
+  openPicker,
+  stopPropagation,
+  takeFile,
+} from "./react-events";
+import {
+  useSketchReconstructModalInner,
+  type SketchReconstructModalProps,
+} from "./useSketchReconstructModal";
 import {
   AlertTriangle,
   ImagePlus,
@@ -16,42 +19,13 @@ import {
   Upload,
   X,
 } from "./icons";
-import type {
-  ReconstructComponentStrictness,
-  ReconstructSourceKind,
-} from "../agent/vision-reconstruct";
-import type { ComponentLibrary } from "../domain/library-schema";
-import { useModalDialog } from "./useModalDialog";
 import "./agent-wave-b.css";
 
-const MAX_IMAGE_BYTES = 8 * 1024 * 1024;
-const ALLOWED_MIME_TYPES = new Set(["image/png", "image/jpeg", "image/webp"]);
+export { type SketchReconstructAttachment } from "./useSketchReconstructModal";
 
-export interface SketchReconstructAttachment {
-  name: string;
-  mimeType: string;
-  dataUrl: string;
-}
+export { type SketchReconstructSubmitPayload } from "./useSketchReconstructModal";
 
-export interface SketchReconstructSubmitPayload {
-  attachment: SketchReconstructAttachment;
-  sourceKind: ReconstructSourceKind;
-  targetLibraryId?: string;
-  strictness: ReconstructComponentStrictness;
-  notes: string;
-}
-
-export interface SketchReconstructModalProps {
-  open: boolean;
-  libraries: ComponentLibrary[];
-  activeLibraryId?: string | null;
-  supportsVision: boolean;
-  initialAttachment?: SketchReconstructAttachment | null;
-  busy?: boolean;
-  onClose(): void;
-  onOpenModelConfig(): void;
-  onSubmit(payload: SketchReconstructSubmitPayload): void;
-}
+export { type SketchReconstructModalProps } from "./useSketchReconstructModal";
 
 export function SketchReconstructModal({
   open,
@@ -79,106 +53,42 @@ export function SketchReconstructModal({
   );
 }
 
-function SketchReconstructModalInner({
-  libraries,
-  activeLibraryId,
-  supportsVision,
-  initialAttachment = null,
-  busy = false,
-  onClose,
-  onOpenModelConfig,
-  onSubmit,
-}: Omit<SketchReconstructModalProps, "open">) {
-  const dialog = useModalDialog(true, onClose);
-  const fileInputRef = useRef<HTMLInputElement>(null);
-
-  const initialLibraryId =
-    activeLibraryId && libraries.some((lib) => lib.id === activeLibraryId)
-      ? activeLibraryId
-      : (libraries[0]?.id ?? "");
-
-  const [sourceKind, setSourceKind] =
-    useState<ReconstructSourceKind>("screenshot");
-  const [targetLibraryId, setTargetLibraryId] = useState(initialLibraryId);
-  const [strictness, setStrictness] =
-    useState<ReconstructComponentStrictness>("hybrid-native");
-  const [notes, setNotes] = useState("");
-  const [attachment, setAttachment] =
-    useState<SketchReconstructAttachment | null>(initialAttachment);
-  const [dragOver, setDragOver] = useState(false);
-  const [localError, setLocalError] = useState("");
-
-  useEffect(() => {
-    setAttachment(initialAttachment ?? null);
-    setLocalError("");
-  }, [initialAttachment]);
-
-  const stopHotkeyPropagation = (ev: ReactKeyboardEvent<HTMLElement>) => {
-    if (ev.key !== "Escape") {
-      ev.stopPropagation();
-    }
-  };
-
-  const loadImageFile = (file: File) => {
-    setLocalError("");
-    if (!ALLOWED_MIME_TYPES.has(file.type)) {
-      setLocalError("仅支持 PNG、JPG、WebP 格式的参考截图或草图。");
-      return;
-    }
-    if (file.size > MAX_IMAGE_BYTES) {
-      setLocalError("参考图片体积不能超过 8 MB，请压缩后重试。");
-      return;
-    }
-    const reader = new FileReader();
-    reader.onload = () => {
-      if (typeof reader.result === "string") {
-        setAttachment({
-          name: file.name || "reference-image.png",
-          mimeType: file.type,
-          dataUrl: reader.result,
-        });
-      } else {
-        setLocalError("图片读取失败，请重新选择文件。");
-      }
-    };
-    reader.onerror = () => {
-      setLocalError("图片读取失败，请检查文件权限。");
-    };
-    reader.readAsDataURL(file);
-  };
-
-  const handleDrop = (ev: ReactDragEvent<HTMLDivElement>) => {
-    ev.preventDefault();
-    ev.stopPropagation();
-    setDragOver(false);
-    const file = ev.dataTransfer?.files?.[0];
-    if (file) loadImageFile(file);
-  };
-
-  const handlePaste = (ev: ReactClipboardEvent<HTMLElement>) => {
-    const items = ev.clipboardData?.items;
-    if (!items) return;
-    for (let i = 0; i < items.length; i++) {
-      const item = items[i];
-      if (item.kind === "file" && ALLOWED_MIME_TYPES.has(item.type)) {
-        const file = item.getAsFile();
-        if (file) {
-          ev.preventDefault();
-          loadImageFile(file);
-          break;
-        }
-      }
-    }
-  };
-
-  const canSubmit = Boolean(attachment) && supportsVision && !busy;
+function SketchReconstructModalInner(
+  props: Omit<SketchReconstructModalProps, "open">,
+) {
+  const {
+    submitReconstruction,
+    libraries,
+    supportsVision,
+    busy,
+    onClose,
+    onOpenModelConfig,
+    dialog,
+    fileInputRef,
+    sourceKind,
+    setSourceKind,
+    targetLibraryId,
+    setTargetLibraryId,
+    strictness,
+    setStrictness,
+    notes,
+    setNotes,
+    attachment,
+    setAttachment,
+    dragOver,
+    setDragOver,
+    localError,
+    stopHotkeyPropagation,
+    loadImageFile,
+    handleDrop,
+    handlePaste,
+    canSubmit,
+  } = useSketchReconstructModalInner(props);
 
   return (
     <div
       className="modal-backdrop wave-modal-backdrop"
-      onMouseDown={(ev) => {
-        if (ev.target === ev.currentTarget && !busy) onClose();
-      }}
+      onMouseDown={onBackdrop(onClose, busy)}
     >
       <div
         ref={dialog}
@@ -299,11 +209,7 @@ function SketchReconstructModalInner({
               type="file"
               hidden
               accept="image/png,image/jpeg,image/webp"
-              onChange={(ev) => {
-                const file = ev.target.files?.[0];
-                if (file) loadImageFile(file);
-                ev.target.value = "";
-              }}
+              onChange={takeFile(loadImageFile)}
             />
 
             {attachment ? (
@@ -330,7 +236,7 @@ function SketchReconstructModalInner({
                   data-tip="更换图片"
                   data-tip-desc="重新从本地选择截图或手绘草图"
                   data-tip-side="top"
-                  onClick={() => fileInputRef.current?.click()}
+                  onClick={openPicker(fileInputRef)}
                 >
                   更换
                 </button>
@@ -351,10 +257,7 @@ function SketchReconstructModalInner({
             ) : (
               <div
                 className={`wave-dropzone${dragOver ? " is-drag-over" : ""}`}
-                onDragOver={(ev) => {
-                  ev.preventDefault();
-                  setDragOver(true);
-                }}
+                onDragOver={cancelAndRun(() => setDragOver(true))}
                 onDragLeave={() => setDragOver(false)}
                 onDrop={handleDrop}
               >
@@ -372,7 +275,7 @@ function SketchReconstructModalInner({
                     data-tip="选择图片"
                     data-tip-desc="从本地选取 PNG / JPG / WebP 截图或草图（不超过 8 MB）"
                     data-tip-side="bottom"
-                    onClick={() => fileInputRef.current?.click()}
+                    onClick={openPicker(fileInputRef)}
                   >
                     <ImagePlus size={13} aria-hidden="true" />
                     选择截图 / 草图
@@ -473,7 +376,7 @@ function SketchReconstructModalInner({
               data-tip-side="top"
               onChange={(ev) => setNotes(ev.target.value)}
               onKeyDown={stopHotkeyPropagation}
-              onKeyUp={(ev) => ev.stopPropagation()}
+              onKeyUp={stopPropagation}
             />
           </div>
         </div>
@@ -505,16 +408,7 @@ function SketchReconstructModalInner({
               data-tip="开始重构到画布"
               data-tip-desc="发送图片与目标组件库约束，生成可预览采纳的原生重构提案"
               data-tip-side="top"
-              onClick={() => {
-                if (!attachment) return;
-                onSubmit({
-                  attachment,
-                  sourceKind,
-                  ...(targetLibraryId ? { targetLibraryId } : {}),
-                  strictness,
-                  notes: notes.trim(),
-                });
-              }}
+              onClick={submitReconstruction}
             >
               <Sparkles size={13} aria-hidden="true" />
               {busy ? "正在重构..." : "开始重构到画布"}

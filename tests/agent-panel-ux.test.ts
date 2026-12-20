@@ -15,7 +15,7 @@ import {
   updateProviderProfile,
   type AgentStatusResponse,
   type MaskedProviderProfile,
-} from "../src/editor/agent-client";
+} from "../src/infrastructure/agent-client";
 import {
   compactModelLabel,
   FIXED_PROGRESS_LABELS,
@@ -154,7 +154,7 @@ test("unconnected AgentPanel and CanvasAgentBar avoid duplicate nags and raw tec
   const { AgentPanel } = await import("../src/editor/AgentPanel");
   const { CanvasAgentBar } = await import("../src/editor/CanvasAgentBar");
   const { Fragment } = await import("react");
-  const { createRoot } = await import("react-dom/client");
+  const { createRoot } = await import("./support/editor-client");
   const doc = createStarter();
   const library = createLibraryFromSelection(
     doc,
@@ -286,7 +286,7 @@ for (const hint of ["localStorage", "desktop startup", "desktop preflight"]) {
     async (t) => {
       const { host } = domTestHost(t);
       const { AgentPanel } = await import("../src/editor/AgentPanel");
-      const { createRoot } = await import("react-dom/client");
+      const { createRoot } = await import("./support/editor-client");
       if (hint === "localStorage")
         localStorage.setItem(AGENT_CONFIGURED_HINT_KEY, "1");
       else
@@ -357,7 +357,7 @@ for (const hint of ["localStorage", "desktop startup", "desktop preflight"]) {
 test("a mounted file rehydrates when its controlled status resets, and ignores a superseded read", async (t) => {
   const { host } = domTestHost(t);
   const { AgentPanel } = await import("../src/editor/AgentPanel");
-  const { createRoot } = await import("react-dom/client");
+  const { createRoot } = await import("./support/editor-client");
   localStorage.setItem(AGENT_CONFIGURED_HINT_KEY, "1");
   const doc = createStarter();
   const onStatusChange = t.mock.fn();
@@ -407,7 +407,7 @@ test("a mounted file rehydrates when its controlled status resets, and ignores a
 test("fresh desktop, rejected preflight and cleared stale hint stay offline", async (t) => {
   const { host } = domTestHost(t);
   const { AgentPanel } = await import("../src/editor/AgentPanel");
-  const { createRoot } = await import("react-dom/client");
+  const { createRoot } = await import("./support/editor-client");
   const requests = t.mock.method(globalThis, "fetch", async () =>
     Response.json(emptyStatus),
   );
@@ -483,7 +483,7 @@ test("profile mutation and status responses maintain the non-sensitive configure
 test("MCP pairing survives closing the integrations dialog and delivers a scoped preview to the canvas", async (t) => {
   const { host, click } = domTestHost(t);
   const { IntegrationsModal } = await import("../src/editor/IntegrationsModal");
-  const { createRoot } = await import("react-dom/client");
+  const { createRoot } = await import("./support/editor-client");
   const doc = createStarter();
   const transaction = {
     baseRevision: doc.revision,

@@ -1,3 +1,5 @@
+import { listenRuntime } from "./runtime-host";
+
 // Positions are expressed in the coordinate system of the parent paint,
 // not the viewport. A zoomed preview and its stage need different scales.
 function projection(source: HTMLElement, origin: HTMLElement) {
@@ -295,13 +297,13 @@ export function watchGlassArtwork(
         )
       : undefined;
   viewport?.observe(owner);
-  root.addEventListener("scroll", schedule, true);
+  const releaseScroll = listenRuntime(root, "scroll", schedule, true);
   if (visible) paint();
   return () => {
     observer.disconnect();
     size.disconnect();
     viewport?.disconnect();
-    root.removeEventListener("scroll", schedule, true);
+    releaseScroll();
     cancelAnimationFrame(frame);
     plane.replaceChildren();
   };

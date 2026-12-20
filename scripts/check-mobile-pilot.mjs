@@ -1,3 +1,8 @@
+import {
+  runtimeModules,
+  playerModules,
+  sourcePath,
+} from "../src/compiler/runtime-sources.ts";
 // Run after npm run build. Generate all five ZIPs from the editor in this run.
 // See the 3B pilot report for physical-device exclusions and simulator steps.
 import assert from "node:assert/strict";
@@ -195,12 +200,12 @@ async function build(name, source) {
   try {
     const archive = unzipSync(bytes);
     for (const module of [
-      "FormaRuntime.tsx",
-      ...(name === "form" ? [] : ["PrototypePlayer.tsx"]),
+      ...runtimeModules,
+      ...(name === "form" ? [] : playerModules),
     ])
       assert.equal(
-        strFromU8(archive["src/" + module]),
-        await readFile("src/runtime/" + module, "utf8"),
+        strFromU8(archive[module]),
+        await readFile(sourcePath(module), "utf8"),
         "stale runtime in " + source,
       );
     for (const [file, data] of Object.entries(archive)) {

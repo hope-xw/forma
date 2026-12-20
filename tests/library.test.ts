@@ -1,4 +1,4 @@
-import { runtimeSources } from "./runtime-sources";
+import { reactSources } from "../server/react-sources";
 import test from "node:test";
 import assert from "node:assert/strict";
 import ts from "typescript";
@@ -241,7 +241,7 @@ test("material and typography styles are shared by canvas and exported React", (
 });
 test("generated interactive project compiles syntactically and carries independent runtime source", () => {
   const { doc } = insert(blank(), "toggle", "Light-On-Default");
-  const files = reactProjectFiles(doc, runtimeSources);
+  const files = reactProjectFiles(doc, reactSources().runtime);
   for (const [name, source] of Object.entries(files).filter(([name]) =>
     name.endsWith("tsx"),
   )) {

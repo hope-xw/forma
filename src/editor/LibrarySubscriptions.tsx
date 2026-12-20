@@ -1,92 +1,31 @@
-import { loadFonts } from "../infrastructure/font-import";
-import { useEffect, useRef, useState } from "react";
-import { Rss, X } from "./icons";
-import type { ComponentLibrary } from "../domain/library-schema";
+import { cancelAndRun, onBackdrop } from "./react-events";
 import {
-  fetchLibrary,
-  saveSubscription,
-  subscriptions,
-  type Subscription,
-} from "../infrastructure/subscribed-libraries";
-import { useModalDialog } from "./useModalDialog";
-import type { EditorController } from "./useEditor";
-type Status = { message: string; library?: ComponentLibrary };
+  type LibrarySubscriptionsProps,
+  useLibrarySubscriptions,
+} from "./useLibrarySubscriptions";
 
-export function LibrarySubscriptions({
-  editor: e,
-  review,
-}: {
-  editor: EditorController;
-  review: (lib: ComponentLibrary) => void;
-}) {
-  const doc = e.doc.id;
-  const [links, setLinks] = useState(() => subscriptions(doc));
-  const [status, setStatus] = useState<Record<string, Status>>({});
-  const [message, setMessage] = useState(""),
-    [address, setAddress] = useState(""),
-    [busy, setBusy] = useState(false),
-    [open, setOpen] = useState(false);
-  const modal = useModalDialog(open, () => setOpen(false));
-  const life = useRef(new AbortController());
-  const current = e.historyRef;
-  async function check(link: Subscription, signal: AbortSignal) {
-    try {
-      setStatus((s) => ({ ...s, [link.id]: { message: "检查中…" } }));
-      const library = await fetchLibrary(link.url, signal);
-      if (library.id !== link.id) throw Error("此地址已改为另一组件库");
-      if (!signal.aborted)
-        setStatus((s) => ({ ...s, [link.id]: { message: "", library } }));
-    } catch (err) {
-      if (!signal.aborted)
-        setStatus((s) => ({
-          ...s,
-          [link.id]: {
-            message:
-              "检查失败 · " +
-              (err instanceof Error ? err.message : String(err)),
-          },
-        }));
-    }
-  }
-  useEffect(() => {
-    const controller = new AbortController();
-    life.current = controller;
-    const saved = subscriptions(doc);
-    setLinks(saved);
-    setStatus({});
-    setMessage("");
-    setBusy(false);
-    setOpen(false);
-    for (const link of saved) void check(link, controller.signal);
-    return () => controller.abort();
-  }, [doc]);
-  async function subscribe() {
-    setBusy(true);
-    setMessage("");
-    const signal = life.current.signal;
-    try {
-      const url = new URL(address.trim()).href;
-      const lib = await fetchLibrary(url, signal);
-      await loadFonts(lib.fonts);
-      if (signal.aborted || current.current.present.id !== doc) return;
-      const old = current.current.present.libraries?.[lib.id];
-      if (!old) e.apply([{ type: "putLibrary", library: lib }]);
-      const link = { id: lib.id, url, name: lib.name };
-      setLinks(saveSubscription(doc, lib.id, link));
-      setStatus((s) => ({ ...s, [lib.id]: { library: lib, message: "" } }));
-      setAddress("");
-    } catch (err) {
-      if (!signal.aborted)
-        setMessage(err instanceof Error ? err.message : String(err));
-    } finally {
-      if (!signal.aborted) setBusy(false);
-    }
-  }
-  const pending = links.filter(
-    (l) =>
-      (status[l.id]?.library?.revision ?? -1) >
-      (e.doc.libraries?.[l.id]?.revision ?? -1),
-  );
+import { Rss, X } from "./icons";
+
+export function LibrarySubscriptions(props: LibrarySubscriptionsProps) {
+  const {
+    e,
+    links,
+    status,
+    message,
+    address,
+    setAddress,
+    busy,
+    open,
+    setOpen,
+    modal,
+    life,
+    check,
+    subscribeLibrary,
+    pending,
+    installSubscription,
+    unsubscribe,
+  } = useLibrarySubscriptions(props);
+
   return (
     <>
       <button
@@ -103,9 +42,7 @@ export function LibrarySubscriptions({
       {open && (
         <div
           className="modal-backdrop"
-          onMouseDown={(ev) => {
-            if (ev.target === ev.currentTarget) setOpen(false);
-          }}
+          onMouseDown={onBackdrop(() => setOpen(false))}
         >
           <div
             ref={modal}
@@ -131,10 +68,7 @@ export function LibrarySubscriptions({
             </div>
             <div className="review-scroll-body">
               <form
-                onSubmit={(ev) => {
-                  ev.preventDefault();
-                  void subscribe();
-                }}
+                onSubmit={cancelAndRun(subscribeLibrary)}
                 style={{
                   display: "flex",
                   gap: 6,
@@ -222,33 +156,12 @@ export function LibrarySubscriptions({
                         (!installed || lib.revision > installed.revision) && (
                           <button
                             className="primary"
-                            onClick={async () => {
-                              try {
-                                await loadFonts(lib.fonts);
-                                if (
-                                  life.current.signal.aborted ||
-                                  current.current.present.id !== doc
-                                )
-                                  return;
-                                setOpen(false);
-                                review(lib);
-                              } catch (err) {
-                                setMessage(
-                                  err instanceof Error
-                                    ? err.message
-                                    : String(err),
-                                );
-                              }
-                            }}
+                            onClick={() => installSubscription(lib)}
                           >
                             {installed ? "查看更新" : "重新安装"}
                           </button>
                         )}
-                      <button
-                        onClick={() => {
-                          setLinks(saveSubscription(doc, link.id));
-                        }}
-                      >
+                      <button onClick={() => unsubscribe(link)}>
                         取消订阅
                       </button>
                     </div>

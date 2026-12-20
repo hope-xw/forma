@@ -12,7 +12,7 @@ import {
 import {
   compileHtmlDraftInBrowser,
   hydrateComponentPlaceholdersInDom,
-} from "../src/editor/html-forma-sandbox";
+} from "../src/infrastructure/html-forma-sandbox";
 import { addPage, currentPageOnly } from "../src/domain/pages";
 import { commit, travel } from "../src/application/history";
 import { transact } from "../src/domain/commands";

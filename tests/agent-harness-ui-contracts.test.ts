@@ -1,10 +1,11 @@
+import type { EditorPorts } from "../src/application/ports/editor";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { registerHooks } from "node:module";
 import test, { type TestContext } from "node:test";
 import { DOMParser } from "@xmldom/xmldom";
 import { act, createElement } from "react";
-import { renderToStaticMarkup } from "react-dom/server";
+import { renderToStaticMarkup } from "./support/editor-server";
 import { createNode } from "../src/domain/document";
 import { createStarter } from "../src/domain/seed";
 import { layoutBounds } from "../src/domain/geometry";
@@ -183,7 +184,7 @@ test("harness styles including reduced motion and animation are scoped to the pa
 });
 
 // A real React root drives hook lifecycles while the stream stays under test control.
-async function mountSession(t: TestContext) {
+async function mountSession(t: TestContext, ports?: Partial<EditorPorts>) {
   const dom = new DOMParser().parseFromString("<html/>", "text/html");
   const makeElement = dom.createElement.bind(dom);
   t.mock.method(dom, "createElement", (tag: string) =>
@@ -202,8 +203,8 @@ async function mountSession(t: TestContext) {
   };
   const previous = Object.getOwnPropertyDescriptors(globalThis);
   Object.assign(globalThis, globals);
-  const { createRoot } = await import("react-dom/client");
-  const root = createRoot(host);
+  const { createRoot } = await import("./support/editor-client");
+  const root = createRoot(host, undefined, ports);
   let session!: ReturnType<typeof useAgentSession>;
   function Panel(props: Parameters<typeof useAgentSession>[0]) {
     session = useAgentSession(props);
@@ -465,7 +466,8 @@ test("restored sessions compact locally, send manual edits, acknowledge failed b
   assert.equal(compacted.turns.length, 6);
   assert.equal(compacted.turns[5].timeline?.[0].kind, "compaction");
 
-  let chat: import("../src/editor/agent-client").AgentChatRequest | undefined;
+  let chat:
+    import("../src/infrastructure/agent-client").AgentChatRequest | undefined;
   let submission: Record<string, unknown> | undefined;
   let stream!: ReadableStreamDefaultController<Uint8Array>;
   const emit = (type: string, data: unknown) =>
@@ -603,33 +605,57 @@ test("restored sessions compact locally, send manual edits, acknowledge failed b
 
 test("bridge compiles against the current canvas, applies before acknowledging, then captures the new section without replaying the final transaction", async (t) => {
   // Substitute deterministic browser measurements; the client, SSE reader and document writes are real.
-  const sandbox = `
-    export async function compileHtmlSectionInBrowser(payload,{baseDocument,iconResolver}) {
-      const board=baseDocument.nodes.find(n=>n.id===payload.artboardId);
-      if (!board || typeof iconResolver !== "function") throw Error("missing live board or resolver");
-      const node={...board,id:"measured-section",parentId:board.id,name:payload.sectionName};
-      return {sectionNodeId:node.id,createdNodeIds:[node.id],nodeCount:1,measuredWidth:120,measuredHeight:48,artboardWidth:120,artboardHeight:240,usedHeight:48,remainingHeight:192,componentsInserted:0,tokensBound:0,layoutWarnings:[],appliedOperations:[{type:"create",node}]};
-    }
-    export async function captureFormaArtboardPng(document,id,scale) {
-      if (!document.nodes.some(n=>n.id==="measured-section" && n.parentId===id) || scale!==2) throw Error("stale screenshot");
-      return "data:image/png;base64,dGVzdA==";
-    }
-  `;
-  const override = registerHooks({
-    resolve(specifier, context, next) {
-      if (
-        specifier === "../html-forma-sandbox" &&
-        context.parentURL?.includes("/agent/useAgentSession")
-      )
-        return {
-          url: "data:text/javascript," + encodeURIComponent(sandbox),
-          shortCircuit: true,
+  const ui = await mountSession(t, {
+    sandbox: async () => ({
+      async compileHtmlDraftInBrowser() {
+        throw Error("Unexpected draft");
+      },
+      createSectionPreviewRenderer() {
+        throw Error("Unexpected preview");
+      },
+      async compileHtmlSectionInBrowser(
+        payload,
+        { baseDocument, iconResolver },
+      ) {
+        const board = baseDocument.nodes.find(
+          (n) => n.id === payload.artboardId,
+        );
+        if (!board || typeof iconResolver !== "function")
+          throw Error("missing live board or resolver");
+        const node = {
+          ...board,
+          id: "measured-section",
+          parentId: board.id,
+          name: payload.sectionName,
         };
-      return next(specifier, context);
-    },
+        return {
+          sectionNodeId: node.id,
+          createdNodeIds: [node.id],
+          nodeCount: 1,
+          measuredWidth: 120,
+          measuredHeight: 48,
+          artboardWidth: 120,
+          artboardHeight: 240,
+          usedHeight: 48,
+          remainingHeight: 192,
+          componentsInserted: 0,
+          tokensBound: 0,
+          layoutWarnings: [],
+          appliedOperations: [{ type: "create", node }],
+        };
+      },
+      async captureFormaArtboardPng(document, id, scale) {
+        if (
+          !document.nodes.some(
+            (n) => n.id === "measured-section" && n.parentId === id,
+          ) ||
+          scale !== 2
+        )
+          throw Error("stale screenshot");
+        return "data:image/png;base64,dGVzdA==";
+      },
+    }),
   });
-  t.after(() => override.deregister());
-  const ui = await mountSession(t);
   const fileKey = crypto.randomUUID();
   const board = createNode("frame");
   let live = createStarter();

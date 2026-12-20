@@ -1,41 +1,19 @@
-import { useMemo, useSyncExternalStore } from "react";
-import { SectionPreviewStore } from "./agent/section-preview-store";
+import { stopAndRun, stopPropagation } from "./react-events";
+import {
+  useCanvasWorkingHud,
+  type CanvasWorkingHudProps,
+} from "./useCanvasWorkingHud";
 import { pageTaskPhase } from "./agent/page-task-copy";
 import { Square } from "./icons";
-import type { CanvasWorkingState } from "../agent/harness/types";
-import type { DesignDocument } from "../domain/document";
-import { layoutBounds } from "../domain/geometry";
 import "./agent-harness.css";
 
-const inactive = new SectionPreviewStore();
+export { type CanvasWorkingHudProps } from "./useCanvasWorkingHud";
 
-export interface CanvasWorkingHudProps {
-  sectionPreviews?: SectionPreviewStore;
-  workingState: CanvasWorkingState | null;
-  document: DesignDocument;
-  viewport: { x: number; y: number; zoom: number };
-  onStop?(): void;
-}
+export function CanvasWorkingHud(props: CanvasWorkingHudProps) {
+  const model = useCanvasWorkingHud(props);
+  if (!model) return null;
+  const { workingState, viewport, onStop, streamed, bounds, used } = model;
 
-export function CanvasWorkingHud({
-  sectionPreviews = inactive,
-  workingState,
-  document,
-  viewport,
-  onStop,
-}: CanvasWorkingHudProps) {
-  const streamed = useSyncExternalStore(
-    sectionPreviews.subscribe,
-    sectionPreviews.snapshot,
-    sectionPreviews.snapshot,
-  );
-  const active = Boolean(workingState?.activeArtboardIds.length);
-  const bounds = useMemo(
-    () => (active ? layoutBounds(document) : null),
-    [active, document],
-  );
-  if (!workingState || !bounds) return null;
-  const used = workingState.activeArtboardUsedHeight;
   return (
     <div className="canvas-working-hud" data-testid="canvas-working-hud">
       {workingState.activeArtboardIds.map((id) => {
@@ -77,11 +55,8 @@ export function CanvasWorkingHud({
                   aria-label="停止当前绘制"
                   data-tip="停止本次任务的全部绘制"
                   data-tip-side="top"
-                  onPointerDown={(e) => e.stopPropagation()}
-                  onClick={(e) => {
-                    e.stopPropagation();
-                    onStop();
-                  }}
+                  onPointerDown={stopPropagation}
+                  onClick={stopAndRun(onStop)}
                 >
                   <Square size={10} />
                 </button>

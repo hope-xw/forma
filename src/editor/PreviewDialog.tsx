@@ -1,212 +1,18 @@
-import { useModalDialog } from "./useModalDialog";
-import { usePreviewFlow, type PreviewFlowControl } from "./PreviewFlow";
-import { layoutBounds } from "../domain/geometry";
 import { resolveNode } from "../domain/design-system";
 import { cornerBacking } from "../domain/stroke";
-import {
-  useEffect,
-  useLayoutEffect,
-  useMemo,
-  useState,
-  useRef,
-  useCallback,
-} from "react";
+import { onBackdrop } from "./react-events";
+import { type PreviewDialogProps, usePreviewDialog } from "./usePreviewDialog";
+import { previewFlowViews } from "./PreviewFlow";
 import { X, RotateCcw, ChevronLeft, ChevronRight } from "./icons";
-import {
-  runtimeNodes,
-  documentRuntimeStyle,
-  prototypeProgram,
-} from "../compiler/runtime";
+import { documentRuntimeStyle } from "../compiler/runtime";
 import { PrototypePlayer } from "../runtime/PrototypePlayer";
 import { DesignNodeView, ImageResources } from "../runtime/FormaRuntime";
-import type { DesignDocument } from "../domain/document";
-import { isSceneFrame, linkedPrototypeScene } from "../domain/prototype";
-import { ancestors } from "../domain/tree";
 
-export function PreviewDialog({
-  document: activePage,
-  selection,
-  flowControl,
-  close,
-}: {
-  document: DesignDocument;
-  selection: string[];
-  flowControl?: PreviewFlowControl;
-  close(): void;
-}) {
-  const document = useMemo(
-    () => linkedPrototypeScene(activePage),
-    [activePage],
-  );
-  const modal = useModalDialog(true, close);
-  const [previewWidth, setPreviewWidth] = useState<number>();
-  const [zoomMode, setZoomMode] = useState<"fit" | "100" | "fill">("fit");
-  const [bezel, setBezel] = useState<
-    "none" | "iphone16" | "ipad-pro" | "browser"
-  >("none");
-  const stage = useRef<HTMLDivElement>(null);
-  const device = useRef<HTMLDivElement>(null);
-  const display = useRef<HTMLDivElement>(null);
-  const [area, setArea] = useState({ width: 1, height: 1 });
-  const [trim, setTrim] = useState({ width: 0, height: 0 });
-  const [revision, setRevision] = useState(0);
-  const [lastAction, setLastAction] = useState("");
-  useLayoutEffect(() => {
-    const element = stage.current!;
-    element.focus({ preventScroll: true });
-    const css = getComputedStyle(element);
-    setArea({
-      width: Math.max(
-        1,
-        element.clientWidth -
-          parseFloat(css.paddingLeft) -
-          parseFloat(css.paddingRight),
-      ),
-      height: Math.max(
-        1,
-        element.clientHeight -
-          parseFloat(css.paddingTop) -
-          parseFloat(css.paddingBottom),
-      ),
-    });
-    const observer = new ResizeObserver(([entry]) => {
-      const { width, height } = entry.contentRect;
-      setArea({ width: Math.max(1, width), height: Math.max(1, height) });
-    });
-    observer.observe(stage.current!);
-    return () => observer.disconnect();
-  }, []);
-  // Measure only the frame around the player. The design itself may change
-  // size on every navigation and must never feed back into the fit calculation.
-  useLayoutEffect(() => {
-    const shell = device.current!;
-    const content = display.current!;
-    setTrim({
-      width: shell.offsetWidth - content.offsetWidth,
-      height: shell.offsetHeight - content.offsetHeight,
-    });
-  }, [bezel]);
+export function PreviewDialog(props: PreviewDialogProps) {
+  const { nodes, actions, state, refs } = usePreviewDialog(props);
 
-  const selected = document.nodes.find((n) => n.id === selection[0]);
-  const program = useMemo(() => prototypeProgram(document), [document]);
-  const rootBoards = useMemo(() => {
-    const index = new Map(document.nodes.map((n) => [n.id, n]));
-    const nestedBoards = document.nodes.filter(
-      (n) =>
-        n.parentId &&
-        !n.hidden &&
-        isSceneFrame(n, index) &&
-        !ancestors(document, n.id).some((p) => p.hidden),
-    );
-    const sections = new Set(
-      nestedBoards.flatMap((n) => ancestors(document, n.id).map((p) => p.id)),
-    );
-    return [
-      ...document.nodes.filter(
-        (n) => !n.parentId && !n.hidden && !sections.has(n.id),
-      ),
-      ...nestedBoards,
-    ];
-  }, [document]);
-  const root = useMemo(() => {
-    if (!selected)
-      return (
-        document.nodes.find((n) => n.id === program?.flows[0]?.id) ??
-        rootBoards[0]
-      );
-    const parents = ancestors(document, selected.id);
-    const candidates = new Set(rootBoards.map((n) => n.id));
-    return (
-      [selected, ...parents].find((n) => candidates.has(n.id)) ??
-      parents.at(-1) ??
-      selected
-    );
-  }, [document, selected, program, rootBoards]);
-  const [start, setStart] = useState(root?.id ?? "");
-  const activeBoard =
-    document.nodes.find((n) => n.id === start) ?? root ?? rootBoards[0];
-
-  const [screen, setScreen] = useState(start);
-  const boards = useMemo(
-    () =>
-      [...rootBoards].sort(
-        (a, b) => a.style.x - b.style.x || a.style.y - b.style.y,
-      ),
-    [rootBoards],
-  );
-  const currentIdx = boards.findIndex((board) => board.id === screen);
-  const show = useCallback((id: string) => {
-    setStart(id);
-    setScreen(id);
-    setRevision((n) => n + 1);
-    setLastAction("");
-  }, []);
-  const flow = usePreviewFlow(flowControl, activePage, screen, show, !!program);
-  const step = useCallback(
-    (delta: number) => {
-      if (boards.length > 1)
-        show(
-          boards[
-            (Math.max(0, currentIdx) + delta + boards.length) % boards.length
-          ].id,
-        );
-    },
-    [currentIdx, boards, show],
-  );
-  useEffect(() => {
-    const onKey = (ev: KeyboardEvent) => {
-      if (
-        flow.locked ||
-        ev.defaultPrevented ||
-        ev.isComposing ||
-        (ev.target as Element)?.closest?.(
-          "input,textarea,select,[contenteditable=true]",
-        ) ||
-        ev.ctrlKey ||
-        ev.altKey ||
-        ev.metaKey
-      )
-        return;
-      if (ev.key.toLowerCase() === "r") show(start);
-      else if (ev.key === "ArrowLeft" || ev.key === "ArrowRight")
-        step(ev.key === "ArrowLeft" ? -1 : 1);
-      else return;
-      ev.preventDefault();
-    };
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, [start, step, show, flow.locked]);
-
-  const nodes = useMemo(
-    () =>
-      runtimeNodes(
-        document,
-        !program && activeBoard ? [activeBoard.id] : undefined,
-        !!program,
-      ),
-    [document, activeBoard, program],
-  );
-  const bounds = useMemo(() => layoutBounds(document), [document]),
-    size = activeBoard ? bounds.get(activeBoard.id) : undefined;
-  const responsiveWidth =
-    previewWidth ??
-    (activeBoard?.style.viewportContainer
-      ? Math.min(size?.width ?? 390, window.innerWidth)
-      : undefined);
-  const width =
-      (activeBoard?.style.viewportWidth && responsiveWidth) ||
-      size?.width ||
-      390,
-    height = size?.height ?? 844;
-  const stageW = Math.max(1, area.width - trim.width);
-  const stageH = Math.max(1, area.height - trim.height);
-  const scale =
-    zoomMode === "100"
-      ? 1
-      : zoomMode === "fill"
-        ? stageW / width
-        : Math.min(1, stageW / width, stageH / height);
-
+  const flowViews = previewFlowViews(state.flow);
+  const { boards, currentIdx, document, width, height, scale } = state;
   const shown =
     boards[currentIdx] && resolveNode(document, boards[currentIdx]).style;
   // Match the white backing plate to clipped artboards at the preview zoom.
@@ -217,45 +23,37 @@ export function PreviewDialog({
   // A clip on the theater itself would cut off its shadow and prevent a
   // prototype overlay from reaching beyond a corner. Clip only the paper.
   const paper = plainFrame?.clipPath;
-
   return (
-    <div
-      className="modal-backdrop"
-      onMouseDown={(ev) => {
-        if (ev.target === ev.currentTarget) close();
-      }}
-    >
+    <div className="modal-backdrop" onMouseDown={onBackdrop(actions.close)}>
       <div
         className="preview-dialog theater-dialog"
-        ref={modal}
+        ref={refs.modal}
         aria-modal="true"
         tabIndex={-1}
         role="dialog"
         aria-label="交互预览"
       >
         <div className="panel-heading preview-header">
-          {program ? (
+          {state.program ? (
             <select
               aria-label="预览流程"
-              disabled={flow.locked}
-              value={start}
-              onChange={(e) => {
-                show(e.target.value);
-              }}
+              disabled={state.flow.locked}
+              value={state.start}
+              onChange={(event) => actions.show(event.target.value)}
             >
-              {!program.flows.some((f) => f.id === start) && (
-                <option value={start}>{activeBoard?.name}</option>
+              {!state.program.flows.some((f) => f.id === state.start) && (
+                <option value={state.start}>{state.activeBoard?.name}</option>
               )}
-              {program.flows.map((f) => (
+              {state.program.flows.map((f) => (
                 <option key={f.id} value={f.id}>
                   {f.name}
                 </option>
               ))}
             </select>
           ) : (
-            <strong>{activeBoard?.name ?? "设计"} · 交互预览</strong>
+            <strong>{state.activeBoard?.name ?? "设计"} · 交互预览</strong>
           )}
-          {boards.length > 1 && (
+          {state.boards.length > 1 && (
             <div
               style={{ display: "inline-flex", alignItems: "center", gap: 4 }}
             >
@@ -263,10 +61,10 @@ export function PreviewDialog({
                 type="button"
                 className="icon-btn icon-btn-sm"
                 aria-label="上一画面"
-                disabled={flow.locked}
+                disabled={state.flow.locked}
                 data-tip="上一画面"
                 data-tip-kbd="←"
-                onClick={() => step(-1)}
+                onClick={() => actions.step(-1)}
               >
                 <ChevronLeft size={14} />
               </button>
@@ -275,22 +73,23 @@ export function PreviewDialog({
                   fontVariantNumeric: "tabular-nums",
                 }}
               >
-                {(currentIdx < 0 ? 0 : currentIdx) + 1} / {boards.length}
+                {(state.currentIdx < 0 ? 0 : state.currentIdx) + 1} /{" "}
+                {state.boards.length}
               </small>
               <button
                 type="button"
                 className="icon-btn icon-btn-sm"
                 aria-label="下一画面"
-                disabled={flow.locked}
+                disabled={state.flow.locked}
                 data-tip="下一画面"
                 data-tip-kbd="→"
-                onClick={() => step(1)}
+                onClick={() => actions.step(1)}
               >
                 <ChevronRight size={14} />
               </button>
             </div>
           )}
-          {flow.toolbar}
+          {flowViews.toolbar}
           <div
             style={{
               marginLeft: "auto",
@@ -302,9 +101,9 @@ export function PreviewDialog({
             <select
               aria-label="设备外框"
               title="设备外框"
-              value={bezel}
+              value={state.bezel}
               onChange={(ev) =>
-                setBezel(
+                actions.setBezel(
                   ev.target.value as
                     "none" | "iphone16" | "ipad-pro" | "browser",
                 )
@@ -318,9 +117,9 @@ export function PreviewDialog({
             <select
               aria-label="缩放模式"
               title="缩放模式"
-              value={zoomMode}
+              value={state.zoomMode}
               onChange={(ev) =>
-                setZoomMode(ev.target.value as "fit" | "100" | "fill")
+                actions.setZoomMode(ev.target.value as "fit" | "100" | "fill")
               }
             >
               <option value="fit">适应屏幕 (Fit)</option>
@@ -331,13 +130,13 @@ export function PreviewDialog({
               <select
                 aria-label="预览视口宽度"
                 title="预览视口宽度"
-                value={previewWidth ?? ""}
+                value={state.previewWidth ?? ""}
                 onChange={(ev) =>
-                  setPreviewWidth(Number(ev.target.value) || undefined)
+                  actions.setPreviewWidth(Number(ev.target.value) || undefined)
                 }
               >
                 <option value="">
-                  {activeBoard?.style.viewportContainer
+                  {state.activeBoard?.style.viewportContainer
                     ? "跟随窗口"
                     : "设计宽度"}
                 </option>
@@ -352,14 +151,12 @@ export function PreviewDialog({
               className="icon-btn icon-btn-sm"
               title="重置预览"
               aria-label="重置预览"
-              disabled={flow.locked}
+              disabled={state.flow.locked}
               data-tip="重置原型状态"
               data-tip-kbd="R"
               data-tip-desc="恢复初始页面、变量与交互控件状态"
               data-tip-side="bottom"
-              onClick={() => {
-                show(start);
-              }}
+              onClick={() => actions.show(state.start)}
             >
               <RotateCcw size={15} />
             </button>
@@ -369,21 +166,21 @@ export function PreviewDialog({
               data-tip="关闭预览"
               data-tip-kbd="Esc"
               data-tip-side="bottom"
-              onClick={close}
+              onClick={actions.close}
             >
               <X size={18} />
             </button>
           </div>
         </div>
-        {flow.status}
-        <ImageResources.Provider value={document.images ?? {}}>
-          <div ref={stage} tabIndex={-1} className="runtime-stage">
+        {flowViews.status}
+        <ImageResources.Provider value={state.document.images ?? {}}>
+          <div ref={refs.stage} tabIndex={-1} className="runtime-stage">
             <div
-              ref={device}
+              ref={refs.device}
               className="theater-frame-wrap"
-              data-device-bezel={bezel}
+              data-device-bezel={state.bezel}
               style={
-                bezel === "iphone16"
+                state.bezel === "iphone16"
                   ? {
                       padding: "16px 12px 14px",
                       borderRadius: 46,
@@ -396,7 +193,7 @@ export function PreviewDialog({
                       flexDirection: "column",
                       alignItems: "center",
                     }
-                  : bezel === "ipad-pro"
+                  : state.bezel === "ipad-pro"
                     ? {
                         padding: "18px 18px",
                         borderRadius: 28,
@@ -409,7 +206,7 @@ export function PreviewDialog({
                         flexDirection: "column",
                         alignItems: "center",
                       }
-                    : bezel === "browser"
+                    : state.bezel === "browser"
                       ? {
                           borderRadius: 12,
                           background: "#1f2026",
@@ -435,7 +232,7 @@ export function PreviewDialog({
                         : plainFrame
               }
             >
-              {bezel === "none" && paper && (
+              {state.bezel === "none" && paper && (
                 <span
                   data-frame-backing=""
                   aria-hidden="true"
@@ -449,7 +246,7 @@ export function PreviewDialog({
                   }}
                 />
               )}
-              {bezel === "iphone16" && (
+              {state.bezel === "iphone16" && (
                 <div
                   aria-hidden="true"
                   style={{
@@ -462,7 +259,7 @@ export function PreviewDialog({
                   }}
                 />
               )}
-              {bezel === "ipad-pro" && (
+              {state.bezel === "ipad-pro" && (
                 <div
                   aria-hidden="true"
                   style={{
@@ -475,7 +272,7 @@ export function PreviewDialog({
                   }}
                 />
               )}
-              {bezel === "browser" && (
+              {state.bezel === "browser" && (
                 <div
                   aria-hidden="true"
                   style={{
@@ -530,48 +327,54 @@ export function PreviewDialog({
                       whiteSpace: "nowrap",
                     }}
                   >
-                    https://forma.preview/{activeBoard?.name ?? "screen"}
+                    https://forma.preview/{state.activeBoard?.name ?? "screen"}
                   </span>
                 </div>
               )}
               <div
-                ref={display}
+                ref={refs.display}
                 style={
-                  bezel === "iphone16"
+                  state.bezel === "iphone16"
                     ? { borderRadius: 34, overflow: "hidden" }
-                    : bezel === "ipad-pro"
+                    : state.bezel === "ipad-pro"
                       ? { borderRadius: 16, overflow: "hidden" }
                       : undefined
                 }
               >
-                {program ? (
+                {state.program ? (
                   <PrototypePlayer
-                    key={start + ":" + revision}
-                    onScreenChange={setScreen}
-                    onNavigation={flow.observe}
+                    key={state.start + ":" + state.revision}
+                    onScreenChange={actions.setScreen}
+                    onNavigation={state.flow.observe}
                     nodes={nodes}
-                    program={program}
-                    start={start}
-                    previewWidth={responsiveWidth}
-                    onAction={(summary) => {
-                      if (!flow.locked) flow.clearNotice?.();
-                      setLastAction(summary);
+                    program={state.program}
+                    start={state.start}
+                    previewWidth={state.responsiveWidth}
+                    onAction={actions.recordAction}
+                    fit={{
+                      width: state.stageW,
+                      height: state.stageH,
+                      mode: state.zoomMode,
                     }}
-                    fit={{ width: stageW, height: stageH, mode: zoomMode }}
-                    style={documentRuntimeStyle(document, true)}
+                    style={documentRuntimeStyle(state.document, true)}
                   />
                 ) : (
-                  <div style={{ width: width * scale, height: height * scale }}>
+                  <div
+                    style={{
+                      width: state.width * state.scale,
+                      height: state.height * state.scale,
+                    }}
+                  >
                     <div
-                      key={revision}
+                      key={state.revision}
                       style={{
-                        ...documentRuntimeStyle(document),
-                        minWidth: width,
-                        minHeight: height,
-                        width,
-                        height,
-                        transform: `scale(${scale})`,
-                        willChange: scale === 1 ? "transform" : undefined,
+                        ...documentRuntimeStyle(state.document),
+                        minWidth: state.width,
+                        minHeight: state.height,
+                        width: state.width,
+                        height: state.height,
+                        transform: `scale(${state.scale})`,
+                        willChange: state.scale === 1 ? "transform" : undefined,
                         transformOrigin: "top left",
                         position: "relative",
                       }}
@@ -584,8 +387,8 @@ export function PreviewDialog({
                             style: { ...node.style, left: 0, top: 0 },
                           }}
                           onAction={(id, value) =>
-                            setLastAction(
-                              `${document.nodes.find((n) => n.id === id)?.name ?? id} → ${String(value)}`,
+                            actions.setLastAction(
+                              `${state.document.nodes.find((n) => n.id === id)?.name ?? id} → ${String(value)}`,
                             )
                           }
                         />
@@ -594,7 +397,7 @@ export function PreviewDialog({
                   </div>
                 )}
               </div>
-              {bezel === "iphone16" && (
+              {state.bezel === "iphone16" && (
                 <div
                   aria-hidden="true"
                   style={{
@@ -610,9 +413,9 @@ export function PreviewDialog({
           </div>
         </ImageResources.Provider>
         <footer aria-live="polite" className="theater-status">
-          {flow.locked ? "" : flow.notice || lastAction}
+          {state.flow.locked ? "" : state.flow.notice || state.lastAction}
         </footer>
-        {flow.review}
+        {flowViews.review}
       </div>
     </div>
   );

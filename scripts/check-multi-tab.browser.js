@@ -145,6 +145,43 @@ async (page) => {
   // Switch to Tab B and back to Tab A -> MCP session must remain alive with identical key!
   await tabB.click();
   await page.locator(".editor-canvas:visible").waitFor();
+  const background = page.locator(".app[inert] .editor-canvas");
+  await background.waitFor({ state: "attached" });
+  const active = page.locator(".editor-canvas:visible");
+  const wheelAccepted = (el) =>
+    el.dispatchEvent(
+      new WheelEvent("wheel", { deltaY: 24, bubbles: true, cancelable: true }),
+    );
+  assert.equal(
+    await background.evaluate(wheelAccepted),
+    true,
+    "A background surface cannot consume wheel input",
+  );
+  await active.focus();
+  await page.keyboard.down("Space");
+  assert.equal(
+    await active.evaluate((el) => el.classList.contains("panning-tool")),
+    true,
+  );
+  assert.equal(
+    await background.evaluate((el) => el.classList.contains("panning-tool")),
+    false,
+  );
+  await page.keyboard.up("Space");
+  for (const label of ["形状工具", "画板与分区工具"]) {
+    await page.getByRole("button", { name: label, exact: true }).click();
+    await page
+      .getByRole("menu", { name: label, exact: true })
+      .getByRole("menuitemradio")
+      .first()
+      .click();
+    assert.equal(
+      await active.evaluate((el) => el.ownerDocument.activeElement === el),
+      true,
+      label + " should return focus to its own visible canvas",
+    );
+    await page.keyboard.press("Escape");
+  }
   await tabA.click();
   await page.getByLabel("文件菜单", { exact: true }).click();
   await page
@@ -173,6 +210,8 @@ async (page) => {
     shortcutsVerified: true,
     reopenClosedTabVerified: true,
     mcpKeepaliveAcrossTabs: true,
+    backgroundInputReleased: true,
+    activeToolFocus: ["shape", "frame"],
     startupAgentRequests: 0,
   };
 };

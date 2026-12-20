@@ -1,3 +1,4 @@
+import { listen, listenAll } from "./events";
 import {
   createContext,
   useCallback,
@@ -8,6 +9,8 @@ import {
   type RefObject,
 } from "react";
 
+export const PopoverOwnerContext =
+  createContext<RefObject<HTMLElement | null> | null>(null);
 export const PopoverSurfaceContext = createContext<boolean>(true);
 export const PopoverDocumentSessionContext = createContext<number>(0);
 // A modal trap can share the same portal. Only the anchor returns its focus.
@@ -236,8 +239,10 @@ export function useAnchoredPopover({
       childList: true,
       characterData: true,
     });
-    window.addEventListener("resize", measure);
-    window.addEventListener("scroll", measure, true);
+    const stopWindowEvents = listenAll((on) => {
+      on(window, "resize", measure);
+      on(window, "scroll", measure, true);
+    });
     const outside = (event: PointerEvent) => {
       if (
         event.target instanceof Node &&
@@ -253,14 +258,14 @@ export function useAnchoredPopover({
         close.current();
       }
     };
-    document.addEventListener("pointerdown", outside, true);
+    const stopOutsideClick = listen(document, "pointerdown", outside, true);
 
     // React may detach the portal (and clear activeElement) before layout cleanup.
     let focusInside = popup.contains(document.activeElement);
     const trackFocus = (event: FocusEvent) => {
       if (popup.isConnected) focusInside = popup.contains(event.target as Node);
     };
-    document.addEventListener("focusin", trackFocus, true);
+    const stopTrackingFocus = listen(document, "focusin", trackFocus, true);
 
     if (draggable)
       beginDrag.current = (event) => {
@@ -296,18 +301,17 @@ export function useAnchoredPopover({
           if (next.pointerId === id) endDrag?.();
         };
         endDrag = () => {
-          handle.removeEventListener("pointermove", move);
-          handle.removeEventListener("pointerup", finish);
-          handle.removeEventListener("pointercancel", finish);
-          handle.removeEventListener("lostpointercapture", finish);
+          stopHandleEvents();
           if (handle.hasPointerCapture(id)) handle.releasePointerCapture(id);
           endDrag = undefined;
         };
         handle.setPointerCapture(id);
-        handle.addEventListener("pointermove", move);
-        handle.addEventListener("pointerup", finish);
-        handle.addEventListener("pointercancel", finish);
-        handle.addEventListener("lostpointercapture", finish);
+        const stopHandleEvents = listenAll((on) => {
+          on(handle, "pointermove", move);
+          on(handle, "pointerup", finish);
+          on(handle, "pointercancel", finish);
+          on(handle, "lostpointercapture", finish);
+        });
       };
 
     return () => {
@@ -316,10 +320,9 @@ export function useAnchoredPopover({
       beginDrag.current = undefined;
       observer.disconnect();
       content.disconnect();
-      window.removeEventListener("resize", measure);
-      window.removeEventListener("scroll", measure, true);
-      document.removeEventListener("pointerdown", outside, true);
-      document.removeEventListener("focusin", trackFocus, true);
+      stopWindowEvents();
+      stopOutsideClick();
+      stopTrackingFocus();
       restoreFocus.current =
         surfaceActiveRef.current && focusInside && !anchorLost;
     };

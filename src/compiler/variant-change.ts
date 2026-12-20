@@ -6,7 +6,7 @@ import type {
   RuntimeNode,
   VariantAppearance,
   VariantState,
-} from "../runtime/FormaRuntime";
+} from "../runtime/runtime-model";
 
 const position = new Set([
   "position",

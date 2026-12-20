@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import test, { type TestContext } from "node:test";
 import { DOMParser } from "@xmldom/xmldom";
 import { act, createElement as h } from "react";
-import { renderToStaticMarkup } from "react-dom/server";
+import { renderToStaticMarkup } from "./support/editor-server";
 import {
   computeAnchoredPopoverLayout as layout,
   PopoverDocumentSessionContext,
@@ -382,7 +382,7 @@ async function mount(t: TestContext) {
   };
   const previous = Object.getOwnPropertyDescriptors(globalThis);
   Object.assign(globalThis, globals);
-  const { createRoot } = await import("react-dom/client");
+  const { createRoot } = await import("./support/editor-client");
   const root = createRoot(host);
   t.after(async () => {
     try {

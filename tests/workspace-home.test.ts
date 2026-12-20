@@ -3,7 +3,7 @@ import { registerHooks } from "node:module";
 import test, { type TestContext } from "node:test";
 import { DOMParser } from "@xmldom/xmldom";
 import { act, createElement } from "react";
-import { renderToStaticMarkup } from "react-dom/server";
+import { renderToStaticMarkup } from "./support/editor-server";
 import type { ProjectSpace } from "../src/agent/project-memory";
 import type { DesignDocument } from "../src/domain/document";
 import {
@@ -17,7 +17,7 @@ import {
   homeUrl,
   newBlankFile,
   newDesignFile,
-} from "../src/editor/file-actions";
+} from "../src/infrastructure/file-actions";
 import type { WorkspaceHomeProps } from "../src/editor/WorkspaceHome";
 import { FileBrowser } from "../src/editor/FileBrowser";
 import { createStarter } from "../src/domain/seed";
@@ -83,7 +83,7 @@ async function mount(t: TestContext, props: WorkspaceHomeProps = {}) {
     __FORMA_VERSION__: "test",
     IS_REACT_ACT_ENVIRONMENT: true,
   });
-  const { createRoot } = await import("react-dom/client");
+  const { createRoot } = await import("./support/editor-client");
   const root = createRoot(host);
   await act(() => root.render(createElement(WorkspaceHome, props)));
   // Unmount before restoring the simulated DOM globals.

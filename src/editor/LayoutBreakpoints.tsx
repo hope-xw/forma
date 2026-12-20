@@ -1,8 +1,11 @@
+import {
+  useLayoutBreakpoints,
+  type LayoutBreakpointsProps,
+} from "./useLayoutBreakpoints";
+import { onDetailsToggle } from "./react-events";
 import { DraftNumberInput } from "./GridTracks";
 import { ColorField } from "./ColorField";
 import { Plus, Minus, RotateCcw } from "./icons";
-import { useState } from "react";
-import type { LayoutRule } from "../domain/layout-breakpoints";
 
 const fields = [
   ["maxWidth", "最大宽度", 1, 10000],
@@ -14,47 +17,27 @@ const fields = [
   ["opacity", "不透明度", 0, 100],
 ] as const;
 
-export function LayoutBreakpoints({
-  rules = [],
-  activeMaxWidth,
-  grid,
-  appearanceOnly = false,
-  baseFill = "#ffffff",
-  disabled: locked = false,
-  previewBlocked = false,
-  commit: write,
-}: {
-  rules?: LayoutRule[];
-  activeMaxWidth?: number;
-  grid: boolean;
-  appearanceOnly?: boolean;
-  baseFill?: string;
-  disabled?: boolean;
-  previewBlocked?: boolean;
-  commit: (rules: LayoutRule[] | undefined) => void;
-}) {
-  const disabled = locked || previewBlocked;
-  const commit = (next: LayoutRule[] | undefined) => {
-    if (!disabled) write(next);
-  };
-  const [open, setOpen] = useState(false);
-  const used = new Set(rules.map((r) => r.maxWidth));
-  const add = () => {
-    let max =
-      [768, 480, 1024, 1280, 1440, 640, 360, 1920].find((n) => !used.has(n)) ??
-      1;
-    while (used.has(max)) max++;
-    commit([
-      ...rules,
-      { maxWidth: max, ...(grid && !appearanceOnly ? { columns: 1 } : {}) },
-    ]);
-    setOpen(true);
-  };
+export function LayoutBreakpoints(props: LayoutBreakpointsProps) {
+  const {
+    rules,
+    activeMaxWidth,
+    grid,
+    appearanceOnly,
+    baseFill,
+    disabled,
+    open,
+    setOpen,
+    add,
+    remove,
+    validate,
+    setField,
+    setFill,
+  } = useLayoutBreakpoints(props);
   return (
     <details
       className="advanced-properties breakpoint-editor"
       open={open}
-      onToggle={(ev) => setOpen(ev.currentTarget.open)}
+      onToggle={onDetailsToggle(setOpen)}
     >
       <summary>
         容器断点{rules.length ? " · " + rules.length : ""}
@@ -71,13 +54,7 @@ export function LayoutBreakpoints({
               disabled={disabled}
               aria-label={"移除断点 " + (i + 1)}
               data-tip={"移除断点 " + (i + 1)}
-              onClick={() =>
-                commit(
-                  rules.length > 1
-                    ? rules.filter((_, j) => j !== i)
-                    : undefined,
-                )
-              }
+              onClick={() => remove(i)}
             >
               <Minus size={14} />
             </button>
@@ -94,12 +71,7 @@ export function LayoutBreakpoints({
                 <DraftNumberInput
                   key={String(r[key])}
                   feedback="inline"
-                  validate={(n) =>
-                    key === "maxWidth" &&
-                    rules.some((b, j) => j !== i && b.maxWidth === n)
-                      ? `已存在 ${n} px 断点`
-                      : undefined
-                  }
+                  validate={(n) => validate(i, key, n)}
                   aria-label={"断点 " + (i + 1) + " " + name}
                   min={min}
                   max={max}
@@ -114,21 +86,9 @@ export function LayoutBreakpoints({
                   onClear={
                     key === "maxWidth" || r[key] === undefined
                       ? undefined
-                      : () =>
-                          commit(
-                            rules.map((b, j) =>
-                              j === i ? { ...b, [key]: undefined } : b,
-                            ),
-                          )
+                      : () => setField(i, key)
                   }
-                  onCommit={(n) => {
-                    const value = key === "opacity" ? n / 100 : n;
-                    commit(
-                      rules.map((b, j) =>
-                        j === i ? { ...b, [key]: value } : b,
-                      ),
-                    );
-                  }}
+                  onCommit={(n) => setField(i, key, n)}
                 />
               </label>
             ))}
@@ -145,9 +105,7 @@ export function LayoutBreakpoints({
               }
               allowAlpha={false}
               disabled={disabled}
-              onChange={(fill) =>
-                commit(rules.map((b, j) => (i === j ? { ...b, fill } : b)))
-              }
+              onChange={(fill) => setFill(i, fill)}
             />
             <button
               type="button"
@@ -155,13 +113,7 @@ export function LayoutBreakpoints({
               aria-label={"断点 " + (i + 1) + " 恢复继承填充"}
               data-tip="恢复继承填充"
               disabled={disabled || r.fill === undefined}
-              onClick={() =>
-                commit(
-                  rules.map((b, j) =>
-                    i === j ? { ...b, fill: undefined } : b,
-                  ),
-                )
-              }
+              onClick={() => setFill(i)}
             >
               <RotateCcw size={13} />
             </button>

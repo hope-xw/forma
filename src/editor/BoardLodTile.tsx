@@ -1,26 +1,13 @@
-import { memo, useLayoutEffect, useRef } from "react";
+import { cornerBacking } from "../domain/stroke";
+import { useTileDisplay, type Props } from "./useBoardLodTile";
+import { memo } from "react";
 import {
   branchHasLayoutGuides,
-  computeTileResolution,
   isBoardLodRenderable,
 } from "../application/board-lod";
 import { resolveNode } from "../domain/design-system";
-import { cornerBacking } from "../domain/stroke";
-import type { DesignDocument, DesignNode } from "../domain/document";
-import type { Rect } from "../domain/geometry";
-import { symbolPaintForView } from "../domain/symbol-background";
 import { CanvasNode } from "./CanvasNode";
-import { boardTileCache, summaryFill } from "./board-tile-cache";
 
-interface Props {
-  document: DesignDocument;
-  node: DesignNode;
-  rect: Rect;
-  bounds: Map<string, Rect>;
-  zoom: number;
-  dpr?: number;
-  showLayoutGuides?: boolean;
-}
 const inactiveSelection: string[] = [];
 export const BoardLodTile = memo(function BoardLodTile(props: Props) {
   const { document: doc, node, bounds, showLayoutGuides = true } = props;
@@ -42,60 +29,8 @@ export const BoardLodTile = memo(function BoardLodTile(props: Props) {
   return <TileDisplay {...props} />;
 });
 
-function TileDisplay({
-  document: doc,
-  node,
-  rect,
-  bounds,
-  zoom,
-  dpr = globalThis.devicePixelRatio || 1,
-}: Props) {
-  const canvasRef = useRef<HTMLCanvasElement>(null);
-  const colorSpace = doc.colorProfile ?? "srgb";
-  const displayedKey = useRef<string>(undefined);
-  const resolved = symbolPaintForView(resolveNode(doc, node), "canvas");
-  const s = resolved.style;
-  const placeholder = useRef(summaryFill(doc, resolved));
-  const { width, height } = computeTileResolution(
-    rect.width,
-    rect.height,
-    zoom,
-    dpr,
-  );
-
-  useLayoutEffect(() => {
-    const canvas = canvasRef.current;
-    return () => {
-      if (canvas) {
-        canvas.width = 0;
-        canvas.height = 0;
-      }
-    };
-  }, [colorSpace]);
-  useLayoutEffect(() => {
-    const canvas = canvasRef.current;
-    const host = canvas?.parentElement;
-    if (!canvas || !host) return;
-    return boardTileCache.request(
-      doc,
-      node.id,
-      bounds,
-      width,
-      height,
-      (tile, key) => {
-        if (displayedKey.current === key && canvas.width) return;
-        const ctx = canvas.getContext("2d", {
-          colorSpace,
-        });
-        if (!ctx) return;
-        canvas.width = tile.width;
-        canvas.height = tile.height;
-        ctx.drawImage(tile.canvas, 0, 0);
-        displayedKey.current = key;
-        host.style.background = "transparent";
-      },
-    );
-  }, [doc, node.id, bounds, width, height, colorSpace]);
+function TileDisplay(props: Props) {
+  const { doc, node, rect, canvasRef, s, placeholder } = useTileDisplay(props);
 
   return (
     <div

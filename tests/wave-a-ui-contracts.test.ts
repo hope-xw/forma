@@ -5,7 +5,7 @@ import path from "node:path";
 import test, { type TestContext } from "node:test";
 import { DOMParser } from "@xmldom/xmldom";
 import { act, createElement, createRef, type ReactElement } from "react";
-import { renderToStaticMarkup } from "react-dom/server";
+import { renderToStaticMarkup } from "./support/editor-server";
 import { commitEditorOperations } from "../src/application/geometry-preview";
 import {
   createNode,
@@ -558,7 +558,7 @@ async function mountDom(t: TestContext) {
     },
     IS_REACT_ACT_ENVIRONMENT: true,
   });
-  const { createRoot } = await import("react-dom/client");
+  const { createRoot } = await import("./support/editor-client");
   const root = createRoot(body);
   const all = (tag: string) =>
     Array.from(body.getElementsByTagName(tag)) as HTMLElement[];

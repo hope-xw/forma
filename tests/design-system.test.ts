@@ -1,4 +1,4 @@
-import { runtimeSources } from "./runtime-sources";
+import { reactSources } from "../server/react-sources";
 import test from "node:test";
 import assert from "node:assert/strict";
 import ts from "typescript";
@@ -567,7 +567,7 @@ test("exported project contains typed tokens, aliases, modes, composite styles a
       patch: { variableModes: { semantic: "dark" } },
     },
   ]);
-  const files = reactProjectFiles(pageForExport(bound), runtimeSources);
+  const files = reactProjectFiles(pageForExport(bound), reactSources().runtime);
   assert.ok(files["design-system.json"].includes("alias"));
   assert.ok(
     files["src/tokens.css"].includes(

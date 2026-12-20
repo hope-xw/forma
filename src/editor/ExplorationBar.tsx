@@ -1,23 +1,11 @@
 import { Check, Layers, X } from "./icons";
 import "./agent-wave-a.css";
 
-export interface ExplorationDirectionItem {
-  rootId: string;
-  title: string;
-  rationale: string;
-  presetId?: string;
-}
-
-export interface ExplorationBarProps {
-  directions: readonly ExplorationDirectionItem[];
-  activeRootId: string;
-  busy?: boolean;
-  onFocusDirection(rootId: string): void;
-  onAdopt(activeRootId: string): void;
-  onKeepAll(): void;
-  onDiscard(): void;
-}
-
+import type { ExplorationBarProps } from "./exploration";
+export type {
+  ExplorationBarProps,
+  ExplorationDirectionItem,
+} from "./exploration";
 const DIRECTION_SLOT_LABELS = ["方案 A", "方案 B", "方案 C"] as const;
 
 /** Floating canvas HUD bar for switching and adopting 3-direction AI design explorations. */

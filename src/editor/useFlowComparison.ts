@@ -1,14 +1,12 @@
+import { useEditorPort } from "./useEditorPort";
 import { useEffect, useMemo, useRef, useState } from "react";
 import {
   compareProtectedFlow,
   restoreFlowStep,
   type ProtectedFlow,
 } from "../domain/protected-flow";
-import {
-  loadProtectedFlow,
-  saveProtectedFlow,
-} from "../infrastructure/protected-flow-store";
-import type { FlowExport } from "../infrastructure/flow-check";
+
+import type { FlowExport } from "../application/ports/delivery";
 import type { DesignDocument } from "../domain/document";
 import type { useEditor } from "./useEditor";
 
@@ -20,6 +18,15 @@ export function useFlowComparison(
   fileKey: string,
   active: boolean,
 ) {
+  const {
+    loadProtectedFlow,
+    onProtectedFlowChanged,
+    saveProtectedFlow,
+    downloadReactProject,
+    parseFlowReceipt,
+  } = useEditorPort("delivery");
+  const host = useEditorPort("host");
+
   const doc = editor.committed;
   const [version, refresh] = useState(0);
   const [opened, open] = useState<DesignDocument | null>(null);
@@ -45,17 +52,10 @@ export function useFlowComparison(
     }
   }, [key, doc.id, doc.activePage, epoch, version]);
   useEffect(() => {
-    function reload(event: StorageEvent) {
-      if (
-        event.storageArea === localStorage &&
-        (!event.key || event.key.startsWith("forma.protected-flow."))
-      ) {
-        open(null);
-        refresh((x) => x + 1);
-      }
-    }
-    window.addEventListener("storage", reload);
-    return () => window.removeEventListener("storage", reload);
+    return onProtectedFlowChanged(() => {
+      open(null);
+      refresh((x) => x + 1);
+    });
   }, []);
   useEffect(() => {
     if (!active) open(null);
@@ -139,8 +139,6 @@ export function useFlowComparison(
       if (!flow) return;
       const seq = ++request.current;
       setDelivery(undefined);
-      const { downloadReactProject } =
-        await import("../infrastructure/export-project");
       const expected = await downloadReactProject(
         doc,
         [flow.steps[0].sourceId],
@@ -158,8 +156,10 @@ export function useFlowComparison(
       setDelivery(run({ expected }));
       if (file.size > 256 * 1024)
         throw Error("回执过大，请选择本次运行生成的 JSON。");
-      const { parseFlowReceipt } = await import("../infrastructure/flow-check");
-      const result = parseFlowReceipt(await file.text(), expected);
+      const result = await parseFlowReceipt(
+        await host.readText(file),
+        expected,
+      );
       requireCurrent();
       if (seq === request.current) setDelivery(run({ expected, result }));
     },

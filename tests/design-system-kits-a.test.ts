@@ -1,5 +1,6 @@
+import { reactSources } from "../server/react-sources";
 import assert from "node:assert/strict";
-import { readRuntime, runtimeSources } from "./runtime-sources";
+import { readRuntime } from "./runtime-sources";
 import path from "node:path";
 import test from "node:test";
 import ts from "typescript";
@@ -564,11 +565,8 @@ for (const kit of kits) {
           const files = reactFileProject(
             reopened,
             [board.id],
-            runtimeSources,
-            {
-              "src/PrototypePlayer.tsx": readRuntime("PrototypePlayer.tsx"),
-              "src/prototype-machine.ts": readRuntime("prototype-machine.ts"),
-            },
+            reactSources().runtime,
+            reactSources().player,
             readRuntime("FileRouter.tsx"),
           );
           assert.equal(

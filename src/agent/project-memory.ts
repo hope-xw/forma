@@ -19,7 +19,7 @@ import {
   isPublished,
   childrenOf,
 } from "../domain/scene-index";
-import { exportNodeToSvg } from "../infrastructure/static-export";
+import { exportNodeToSvg } from "../compiler/svg-export";
 import { classifyComponentTier } from "./library-intelligence";
 
 export const DEFAULT_MEMORY_USER_ID = "local-default";

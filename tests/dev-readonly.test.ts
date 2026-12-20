@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import { DOMParser } from "@xmldom/xmldom";
 import { act, createElement } from "react";
-import { createRoot } from "react-dom/client";
+import { createRoot } from "./support/editor-client";
 import { createNode, type DesignDocument } from "../src/domain/document";
 import { useEditor, type EditorController } from "../src/editor/useEditor";
 import { editActions, isEditActionEnabled } from "../src/editor/actions";

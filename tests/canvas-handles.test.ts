@@ -1,10 +1,10 @@
-import { runtimeSources } from "./runtime-sources";
+import { reactSources } from "../server/react-sources";
 import assert from "node:assert/strict";
 import test, { type TestContext } from "node:test";
 import { registerHooks } from "node:module";
 import { DOMParser } from "@xmldom/xmldom";
 import { act, createElement } from "react";
-import { createRoot } from "react-dom/client";
+import { createRoot } from "./support/editor-client";
 import {
   canEditAutoLayoutHandles,
   canEditCornerRadius,
@@ -473,7 +473,7 @@ test("native radius and spacing variables survive partial edits, mode changes an
         left: 11,
       });
       const css = symbolicNodeCss(changed, raw, nodeCss(raw, changed));
-      const files = reactProjectFiles(changed, runtimeSources);
+      const files = reactProjectFiles(changed, reactSources().runtime);
       const react = files["src/DesignPage.tsx"];
       for (const key of [
         "borderTopLeftRadius",

@@ -1,3 +1,5 @@
+import { type RuntimeSources, runtimeFiles } from "./runtime-sources";
+export type { RuntimeSources } from "./runtime-sources";
 import { liquidGlassPaint } from "./liquid-glass";
 import { cornerPaint } from "./corner-paint";
 import { strokePaintLayers } from "./stroke-paints";
@@ -48,7 +50,7 @@ import { sizeScene } from "../domain/sizing";
 import { currentPageOnly } from "../domain/pages";
 import type { CSSProperties } from "react";
 import type { DesignDocument, DesignNode } from "../domain/document";
-import type { RuntimeNode } from "../runtime/FormaRuntime";
+import type { RuntimeNode } from "../runtime/runtime-model";
 import { nodeCss } from "./react";
 import { textParts } from "../domain/rich-text";
 import { booleanVector } from "../domain/boolean-shapes";
@@ -646,18 +648,6 @@ export function exportInteractiveReact(
     "",
   ].join("\n");
 }
-// A caller can supply a single, self-contained custom runtime or the
-// separate modules used by Forma's canvas and exported React projects.
-export type RuntimeSources =
-  | string
-  | {
-      "src/FormaRuntime.tsx": string;
-      "src/LiquidGlass.tsx": string;
-      "src/CornerSurface.tsx": string;
-      "domain/smooth-corners.ts": string;
-      "domain/stroke-geometry.ts": string;
-      "src/glass-artwork.ts": string;
-    };
 export function reactProjectFiles(
   doc: DesignDocument,
   runtimeSource: RuntimeSources,
@@ -759,9 +749,7 @@ export function reactProjectBase(
       2,
     ),
     ...projectEntryFiles,
-    ...(typeof runtimeSource === "string"
-      ? { "src/FormaRuntime.tsx": runtimeSource }
-      : runtimeSource),
+    ...runtimeFiles(runtimeSource),
     ...(Object.keys(doc.images ?? {}).length
       ? {
           "src/design-images.ts":

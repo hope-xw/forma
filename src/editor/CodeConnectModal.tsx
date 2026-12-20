@@ -1,9 +1,13 @@
 import {
-  useRef,
-  useState,
-  type DragEvent as ReactDragEvent,
-  type KeyboardEvent as ReactKeyboardEvent,
-} from "react";
+  cancelAndRun,
+  onBackdrop,
+  openPicker,
+  takeFiles,
+} from "./react-events";
+import {
+  useCodeConnectModalInner,
+  type CodeConnectModalProps,
+} from "./useCodeConnectModal";
 import {
   Code2,
   FolderOpen,
@@ -12,77 +16,12 @@ import {
   Upload,
   X,
 } from "./icons";
-import type { ComponentLibrary } from "../domain/library-schema";
-import { useModalDialog } from "./useModalDialog";
 import "./agent-wave-b.css";
+export { type CodeConnectComponentMappingView } from "./useCodeConnectModal";
 
-export interface CodeConnectComponentMappingView {
-  componentId: string;
-  name: string;
-  sourcePath: string;
-  importPath: string;
-  exportName: string;
-  variantCount: number;
-}
+export { type CodeConnectScanResultView } from "./useCodeConnectModal";
 
-export interface CodeConnectScanResultView {
-  library: ComponentLibrary;
-  report: {
-    scannedFiles: number;
-    componentsExtracted: number;
-    variantsExtracted: number;
-    tokensExtracted: number;
-    storiesMatched: number;
-    warnings: string[];
-    componentMappings: CodeConnectComponentMappingView[];
-  };
-}
-
-export interface CodeConnectModalProps {
-  open: boolean;
-  existingLibraries: ComponentLibrary[];
-  busy?: boolean;
-  error?: string;
-  result: CodeConnectScanResultView | null;
-  onScanRepoPath(input: {
-    repoPath: string;
-    importPrefix?: string;
-    libraryName?: string;
-    existingLibraryId?: string;
-  }): void | Promise<void>;
-  onScanFiles(input: {
-    files: Array<{ path: string; content: string }>;
-    importPrefix?: string;
-    libraryName?: string;
-    existingLibraryId?: string;
-  }): void | Promise<void>;
-  onInstallLibrary(library: ComponentLibrary): void;
-  onClose(): void;
-}
-
-const ALLOWED_SOURCE_EXTENSIONS = [".tsx", ".jsx", ".ts", ".css", ".json"];
-const MAX_BROWSER_SCAN_FILES = 300;
-const MAX_BYTES_PER_FILE = 512 * 1024;
-const MAX_TOTAL_BYTES = 12 * 1024 * 1024;
-const FILE_READ_BATCH_SIZE = 16;
-
-function isAllowedSourcePath(relPath: string): boolean {
-  const normalized = relPath.replaceAll("\\", "/").toLowerCase();
-  if (
-    normalized.includes("/node_modules/") ||
-    normalized.startsWith("node_modules/") ||
-    normalized.includes("/.git/") ||
-    normalized.startsWith(".git/")
-  ) {
-    return false;
-  }
-  return ALLOWED_SOURCE_EXTENSIONS.some((ext) => normalized.endsWith(ext));
-}
-
-function getRelativeFilePath(file: File): string {
-  const withRel = file as File & { webkitRelativePath?: string };
-  return (withRel.webkitRelativePath || file.name || "unknown.tsx").trim();
-}
+export { type CodeConnectModalProps } from "./useCodeConnectModal";
 
 export function CodeConnectModal({
   open,
@@ -110,138 +49,17 @@ export function CodeConnectModal({
   );
 }
 
-function CodeConnectModalInner({
-  existingLibraries,
-  busy = false,
-  error,
-  result,
-  onScanRepoPath,
-  onScanFiles,
-  onInstallLibrary,
-  onClose,
-}: Omit<CodeConnectModalProps, "open">) {
-  const dialog = useModalDialog(true, onClose);
-  const fileInputRef = useRef<HTMLInputElement>(null);
-
-  const [mode, setMode] = useState<"repo" | "files">("repo");
-  const [repoPath, setRepoPath] = useState("");
-  const [importPrefix, setImportPrefix] = useState("");
-  const [libraryName, setLibraryName] = useState("");
-  const [existingLibraryId, setExistingLibraryId] = useState("");
-  const [selectedFiles, setSelectedFiles] = useState<
-    Array<{ path: string; content: string }>
-  >([]);
-  const [fileStatsNote, setFileStatsNote] = useState("");
-  const [localError, setLocalError] = useState("");
-  const [dragOver, setDragOver] = useState(false);
-
-  const stopHotkeyPropagation = (ev: ReactKeyboardEvent<HTMLElement>) => {
-    if (ev.key !== "Escape") {
-      ev.stopPropagation();
-    }
-  };
-
-  const sharedScanOptions = () => ({
-    ...(importPrefix.trim() ? { importPrefix: importPrefix.trim() } : {}),
-    ...(libraryName.trim() ? { libraryName: libraryName.trim() } : {}),
-    ...(existingLibraryId ? { existingLibraryId } : {}),
-  });
-
-  const handleLoadBrowserFiles = async (fileList: FileList | null) => {
-    if (!fileList || fileList.length === 0) return;
-    setLocalError("");
-    const candidates: File[] = [];
-    let totalBytes = 0;
-    let skippedUnsupported = 0;
-    let skippedTooLarge = 0;
-    let skippedBudget = 0;
-    let budgetReached = false;
-
-    for (let i = 0; i < fileList.length; i++) {
-      const file = fileList[i];
-      const rel = getRelativeFilePath(file);
-      if (!isAllowedSourcePath(rel)) {
-        skippedUnsupported++;
-        continue;
-      }
-      const size = typeof file.size === "number" ? file.size : 0;
-      if (size > MAX_BYTES_PER_FILE) {
-        skippedTooLarge++;
-        continue;
-      }
-      if (
-        budgetReached ||
-        candidates.length >= MAX_BROWSER_SCAN_FILES ||
-        totalBytes + size > MAX_TOTAL_BYTES
-      ) {
-        budgetReached = true;
-        skippedBudget++;
-        continue;
-      }
-      candidates.push(file);
-      totalBytes += size;
-    }
-
-    if (candidates.length === 0) {
-      setLocalError(
-        skippedTooLarge > 0 || skippedBudget > 0
-          ? "所选文件均超出大小或数量限制（单文件上限 512 KiB，总计上限 12 MiB）。"
-          : "未检测到有效的 .tsx / .jsx / .ts / .css / .json 前端源码文件。",
-      );
-      return;
-    }
-
-    try {
-      const loaded: Array<{ path: string; content: string }> = [];
-      for (let i = 0; i < candidates.length; i += FILE_READ_BATCH_SIZE) {
-        const chunk = candidates.slice(i, i + FILE_READ_BATCH_SIZE);
-        const chunkLoaded = await Promise.all(
-          chunk.map(async (file) => ({
-            path: getRelativeFilePath(file),
-            content: await file.text(),
-          })),
-        );
-        loaded.push(...chunkLoaded);
-      }
-      setSelectedFiles(loaded);
-      const skipReasons: string[] = [];
-      if (skippedUnsupported > 0)
-        skipReasons.push(`${skippedUnsupported} 个非源码`);
-      if (skippedTooLarge > 0)
-        skipReasons.push(`${skippedTooLarge} 个超过 512 KiB`);
-      if (skippedBudget > 0)
-        skipReasons.push(`${skippedBudget} 个超出 300 文件 / 12 MiB 上限`);
-      setFileStatsNote(
-        `已载入 ${loaded.length} 个源码文件${skipReasons.length > 0 ? `（已跳过 ${skipReasons.join("、")}）` : ""}`,
-      );
-    } catch {
-      setLocalError("读取所选源码文件失败，请重试。");
-    }
-  };
-
-  const handleDrop = (ev: ReactDragEvent<HTMLDivElement>) => {
-    ev.preventDefault();
-    ev.stopPropagation();
-    setDragOver(false);
-    void handleLoadBrowserFiles(ev.dataTransfer?.files ?? null);
-  };
-
-  const displayError = error || localError;
-  const aiGuideText = result?.library.aiGuide?.playbookMarkdown
-    ? result.library.aiGuide.playbookMarkdown
-    : result?.library.aiGuide?.summary ||
-      result?.library.aiGuide?.visualPrinciples?.join("\n") ||
-      "";
+function CodeConnectModalInner(props: Omit<CodeConnectModalProps, "open">) {
+  const { state, actions, refs } = useCodeConnectModalInner(props);
+  const { result } = state;
 
   return (
     <div
       className="modal-backdrop wave-modal-backdrop"
-      onMouseDown={(ev) => {
-        if (ev.target === ev.currentTarget && !busy) onClose();
-      }}
+      onMouseDown={onBackdrop(actions.onClose, state.busy)}
     >
       <div
-        ref={dialog}
+        ref={refs.dialog}
         role="dialog"
         aria-modal="true"
         aria-labelledby="code-connect-modal-title"
@@ -266,13 +84,13 @@ function CodeConnectModalInner({
           <button
             type="button"
             className="wave-icon-btn"
-            disabled={busy}
+            disabled={state.busy}
             aria-label="关闭 Code Connect 同步对话框"
             title="关闭"
             data-tip="关闭"
             data-tip-desc="关闭 Code Connect 代码扫描同步面板（Esc）"
             data-tip-side="left"
-            onClick={onClose}
+            onClick={actions.onClose}
           >
             <X size={15} aria-hidden="true" />
           </button>
@@ -288,14 +106,14 @@ function CodeConnectModalInner({
             <button
               type="button"
               role="tab"
-              aria-selected={mode === "repo"}
+              aria-selected={state.mode === "repo"}
               aria-label="本地仓库路径扫描"
               title="本地仓库路径扫描"
               data-tip="本地仓库路径扫描"
               data-tip-desc="通过本机服务直接扫描指定前端设计系统仓库目录"
               data-tip-side="bottom"
-              className={`wave-segmented-btn${mode === "repo" ? " is-active" : ""}`}
-              onClick={() => setMode("repo")}
+              className={`wave-segmented-btn${state.mode === "repo" ? " is-active" : ""}`}
+              onClick={() => actions.setMode("repo")}
             >
               <FolderSearch size={13} aria-hidden="true" />
               本地仓库路径扫描
@@ -303,14 +121,14 @@ function CodeConnectModalInner({
             <button
               type="button"
               role="tab"
-              aria-selected={mode === "files"}
+              aria-selected={state.mode === "files"}
               aria-label="浏览器选择前端源码目录或文件"
               title="浏览器选择前端源码目录 / 文件"
               data-tip="选择前端源码文件"
               data-tip-desc="在浏览器端读取 .tsx / .jsx / .ts / .css / .json 源码并执行同步扫描"
               data-tip-side="bottom"
-              className={`wave-segmented-btn${mode === "files" ? " is-active" : ""}`}
-              onClick={() => setMode("files")}
+              className={`wave-segmented-btn${state.mode === "files" ? " is-active" : ""}`}
+              onClick={() => actions.setMode("files")}
             >
               <FolderOpen size={13} aria-hidden="true" />
               浏览器选择前端源码目录 / 文件
@@ -330,16 +148,16 @@ function CodeConnectModalInner({
                 id="wave-cc-import-prefix"
                 type="text"
                 className="wave-text-input"
-                value={importPrefix}
-                disabled={busy}
+                value={state.importPrefix}
+                disabled={state.busy}
                 placeholder="例如 @acme/ui"
                 aria-label="包导入前缀"
                 title="包导入前缀"
                 data-tip="包导入前缀"
                 data-tip-desc="导出代码或 Code Connect 映射时使用的包路径前缀（如 @acme/ui）"
                 data-tip-side="bottom"
-                onChange={(ev) => setImportPrefix(ev.target.value)}
-                onKeyDown={stopHotkeyPropagation}
+                onChange={(ev) => actions.setImportPrefix(ev.target.value)}
+                onKeyDown={actions.stopHotkeyPropagation}
               />
             </div>
 
@@ -354,16 +172,16 @@ function CodeConnectModalInner({
                 id="wave-cc-library-name"
                 type="text"
                 className="wave-text-input"
-                value={libraryName}
-                disabled={busy}
+                value={state.libraryName}
+                disabled={state.busy}
                 placeholder="例如 Acme Design System"
                 aria-label="目标组件库名称"
                 title="目标组件库名称"
                 data-tip="目标组件库名称"
                 data-tip-desc="自定义生成或更新后的 Forma 组件库显示名称"
                 data-tip-side="bottom"
-                onChange={(ev) => setLibraryName(ev.target.value)}
-                onKeyDown={stopHotkeyPropagation}
+                onChange={(ev) => actions.setLibraryName(ev.target.value)}
+                onKeyDown={actions.stopHotkeyPropagation}
               />
             </div>
 
@@ -377,18 +195,18 @@ function CodeConnectModalInner({
               <select
                 id="wave-cc-existing-library"
                 className="wave-select-input"
-                value={existingLibraryId}
-                disabled={busy}
+                value={state.existingLibraryId}
+                disabled={state.busy}
                 aria-label="选择要增量同步的已有组件库"
                 title="增量同步目标库"
                 data-tip="增量同步目标库"
                 data-tip-desc="保留既有组件库 ID 与版本序列并合并最新代码组件映射"
                 data-tip-side="bottom"
-                onChange={(ev) => setExistingLibraryId(ev.target.value)}
-                onKeyDown={stopHotkeyPropagation}
+                onChange={(ev) => actions.setExistingLibraryId(ev.target.value)}
+                onKeyDown={actions.stopHotkeyPropagation}
               >
                 <option value="">新建独立组件库</option>
-                {existingLibraries.map((lib) => (
+                {state.existingLibraries.map((lib) => (
                   <option key={lib.id} value={lib.id}>
                     {lib.name} (rev {lib.revision})
                   </option>
@@ -398,7 +216,7 @@ function CodeConnectModalInner({
           </div>
 
           {/* Mode-Specific Input */}
-          {mode === "repo" ? (
+          {state.mode === "repo" ? (
             <div className="wave-field-group">
               <label htmlFor="wave-cc-repo-path" className="wave-field-label">
                 本地设计系统仓库路径
@@ -408,76 +226,64 @@ function CodeConnectModalInner({
                   id="wave-cc-repo-path"
                   type="text"
                   className="wave-text-input"
-                  value={repoPath}
-                  disabled={busy}
+                  value={state.repoPath}
+                  disabled={state.busy}
                   placeholder="/Users/dev/design-system"
                   aria-label="本地设计系统仓库路径"
                   title="本地仓库路径"
                   data-tip="本地仓库路径"
                   data-tip-desc="输入包含 src/components、tokens 或 stories 的本地前端仓库绝对路径"
                   data-tip-side="bottom"
-                  onChange={(ev) => setRepoPath(ev.target.value)}
-                  onKeyDown={stopHotkeyPropagation}
+                  onChange={(ev) => actions.setRepoPath(ev.target.value)}
+                  onKeyDown={actions.stopHotkeyPropagation}
                 />
                 <button
                   type="button"
                   className="wave-b-btn-primary"
-                  disabled={busy || !repoPath.trim()}
+                  disabled={state.busy || !state.repoPath.trim()}
                   aria-label="开始扫描本地仓库"
                   title="扫描仓库"
                   data-tip="扫描本地仓库"
                   data-tip-desc="分析本地组件 Props、变体、Storybook 示例与 CSS/JSON Token"
                   data-tip-side="bottom"
-                  onClick={() => {
-                    setLocalError("");
-                    void onScanRepoPath({
-                      repoPath: repoPath.trim(),
-                      ...sharedScanOptions(),
-                    });
-                  }}
+                  onClick={actions.scanLocalProject}
                 >
                   <FolderSearch size={13} aria-hidden="true" />
-                  {busy ? "扫描中..." : "扫描仓库"}
+                  {state.busy ? "扫描中..." : "扫描仓库"}
                 </button>
               </div>
             </div>
           ) : (
             <div className="wave-field-group">
               <input
-                ref={fileInputRef}
+                ref={refs.fileInputRef}
                 type="file"
                 hidden
                 multiple
-                onChange={(ev) => {
-                  void handleLoadBrowserFiles(ev.target.files);
-                  ev.target.value = "";
-                }}
+                onChange={takeFiles(actions.handleLoadBrowserFiles)}
               />
               <div
-                className={`wave-dropzone${dragOver ? " is-drag-over" : ""}`}
-                onDragOver={(ev) => {
-                  ev.preventDefault();
-                  setDragOver(true);
-                }}
-                onDragLeave={() => setDragOver(false)}
-                onDrop={handleDrop}
+                className={`wave-dropzone${state.dragOver ? " is-drag-over" : ""}`}
+                onDragOver={cancelAndRun(() => actions.setDragOver(true))}
+                onDragLeave={() => actions.setDragOver(false)}
+                onDrop={actions.handleDrop}
               >
                 <Upload size={18} aria-hidden="true" />
                 <div className="wave-field-hint">
-                  {fileStatsNote ||
+                  {state.fileStatsNote ||
                     "拖拽或选择前端源码（自动过滤 node_modules / .git，支持 .tsx .jsx .ts .css .json，最多 300 个文件、单文件 ≤ 512 KiB、总计 ≤ 12 MiB）"}
                 </div>
                 <div className="wave-dropzone-actions">
                   <button
                     type="button"
                     className="wave-b-btn-secondary wave-b-btn-sm"
-                    disabled={busy}
+                    disabled={state.busy}
                     aria-label="选择前端源码文件"
                     title="选择源码文件"
                     data-tip="选择源码文件"
                     data-tip-desc="选择多个组件源码、Token 或 Story 文件用于浏览器端解析"
                     data-tip-side="bottom"
-                    onClick={() => fileInputRef.current?.click()}
+                    onClick={openPicker(refs.fileInputRef)}
                   >
                     <FolderOpen size={13} aria-hidden="true" />
                     选择源码文件
@@ -485,31 +291,24 @@ function CodeConnectModalInner({
                   <button
                     type="button"
                     className="wave-b-btn-primary wave-b-btn-sm"
-                    disabled={busy || selectedFiles.length === 0}
+                    disabled={state.busy || state.selectedFiles.length === 0}
                     aria-label="开始扫描已选源码文件"
                     title="开始扫描已选文件"
                     data-tip="开始扫描已选文件"
                     data-tip-desc="解析已读取的前端文件并生成组件库与 Code Connect 映射"
                     data-tip-side="bottom"
-                    onClick={() => {
-                      if (selectedFiles.length === 0) return;
-                      setLocalError("");
-                      void onScanFiles({
-                        files: selectedFiles,
-                        ...sharedScanOptions(),
-                      });
-                    }}
+                    onClick={actions.startFileScan}
                   >
-                    {busy ? "扫描中..." : "开始扫描已选文件"}
+                    {state.busy ? "扫描中..." : "开始扫描已选文件"}
                   </button>
                 </div>
               </div>
             </div>
           )}
 
-          {displayError && (
+          {state.displayError && (
             <div className="wave-alert-banner is-error" role="alert">
-              <span>{displayError}</span>
+              <span>{state.displayError}</span>
             </div>
           )}
 
@@ -597,12 +396,12 @@ function CodeConnectModalInner({
                 </ul>
               )}
 
-              {aiGuideText && (
+              {state.aiGuideText && (
                 <details className="wave-cc-guide-preview">
                   <summary>
                     AI 组件使用指南预览（aiGuide · {result.library.name}）
                   </summary>
-                  <div className="wave-cc-guide-body">{aiGuideText}</div>
+                  <div className="wave-cc-guide-body">{state.aiGuideText}</div>
                 </details>
               )}
             </>
@@ -619,13 +418,13 @@ function CodeConnectModalInner({
             <button
               type="button"
               className="wave-b-btn-secondary"
-              disabled={busy}
+              disabled={state.busy}
               aria-label="取消 Code Connect 同步"
               title="关闭"
               data-tip="关闭"
               data-tip-desc="关闭 Code Connect 同步对话框"
               data-tip-side="top"
-              onClick={onClose}
+              onClick={actions.onClose}
             >
               关闭
             </button>
@@ -633,13 +432,13 @@ function CodeConnectModalInner({
               <button
                 type="button"
                 className="wave-b-btn-primary"
-                disabled={busy}
+                disabled={state.busy}
                 aria-label="一键安装或同步到当前文件组件库"
                 title="一键安装 / 同步到当前文件组件库"
                 data-tip="安装 / 同步组件库"
                 data-tip-desc="将扫描提取的组件、变体和 Design Token 写入当前文件组件库"
                 data-tip-side="top"
-                onClick={() => onInstallLibrary(result.library)}
+                onClick={() => actions.onInstallLibrary(result.library)}
               >
                 <PackageCheck size={13} aria-hidden="true" />
                 一键安装 / 同步到当前文件组件库

@@ -1,11 +1,11 @@
-import { useRangeGesture } from "./useRangeGesture";
+import { openPicker } from "./react-events";
+import { fieldKey, commitImageNumber } from "./field-events";
 import {
-  type ChangeEvent,
-  useEffect,
-  useLayoutEffect,
-  useRef,
-  useState,
-} from "react";
+  type ImageFillTriggerProps,
+  useImageFillTrigger,
+  type ImageInspectorProps,
+  useImageInspector,
+} from "./useImageInspector";
 import {
   ChevronRight,
   Crop,
@@ -14,164 +14,12 @@ import {
   TurnClockwise,
   Trash2,
 } from "./icons";
-import type { EditorController } from "./useEditor";
-import type { DesignNode } from "../domain/document";
-import { instanceAncestor, isLocked } from "../domain/tree";
-import { readImage } from "../infrastructure/image-import";
-import { useInspectorPreview } from "./GradientEditor";
-import type { Operation } from "../domain/commands";
-import {
-  ImageStudioSection,
-  type ImageStudioAction,
-} from "./ImageStudioSection";
-import {
-  editImageStudio,
-  generateImageStudio,
-  hasConfiguredImageHint,
-  openImageConfigModal,
-  type ImageGenerationInput,
-  type ImagePipelineResult,
-} from "./agent-client";
 
-const VALID_ASPECT_RATIOS = new Set<string>([
-  "1:1",
-  "16:9",
-  "9:16",
-  "4:3",
-  "3:4",
-]);
+import { ImageStudioSection } from "./ImageStudioSection";
 
-function normalizeAspectRatio(
-  raw: string,
-): ImageGenerationInput["aspectRatio"] | undefined {
-  return VALID_ASPECT_RATIOS.has(raw)
-    ? (raw as NonNullable<ImageGenerationInput["aspectRatio"]>)
-    : undefined;
-}
+export function ImageFillTrigger(props: ImageFillTriggerProps) {
+  const { chooseImage, input, locked, hasImage } = useImageFillTrigger(props);
 
-async function ensurePngDataUrl(dataUrl: string): Promise<string> {
-  const isPng = /^data:image\/png;base64,/i.test(dataUrl);
-  if (typeof document === "undefined" || typeof Image === "undefined") {
-    if (isPng) return dataUrl;
-    throw new Error("当前环境不支持转换非 PNG 图像，请先转换为 PNG 后重试");
-  }
-  const canvas = document.createElement("canvas");
-  const probeCtx =
-    typeof canvas.getContext === "function" ? canvas.getContext("2d") : null;
-  if (!probeCtx) {
-    if (isPng) return dataUrl;
-    throw new Error("无法创建 2D 画布上下文以转换 PNG");
-  }
-  const img = await new Promise<HTMLImageElement>((resolve, reject) => {
-    const el = new Image();
-    el.onload = () => resolve(el);
-    el.onerror = () => reject(new Error("无法解码当前图像以执行抠图"));
-    el.src = dataUrl;
-  });
-  const width = img.naturalWidth || img.width;
-  const height = img.naturalHeight || img.height;
-  if (!width || !height) {
-    throw new Error("当前图像尺寸无效，无法执行抠图");
-  }
-  canvas.width = width;
-  canvas.height = height;
-  const ctx = canvas.getContext("2d") ?? probeCtx;
-  ctx.drawImage(img, 0, 0, width, height);
-  return canvas.toDataURL("image/png");
-}
-
-const pendingImports = new WeakMap<
-  EditorController["historyRef"],
-  Map<string, object>
->();
-
-function claimLayerImageOp(
-  historyRef: EditorController["historyRef"],
-  nodeId: string,
-): { token: object; requests: Map<string, object> } {
-  const requests = pendingImports.get(historyRef) ?? new Map<string, object>();
-  pendingImports.set(historyRef, requests);
-  const token = {};
-  requests.set(nodeId, token);
-  return { token, requests };
-}
-
-function useImageImport(e: EditorController, nodeId: string) {
-  const requestGenRef = useRef(0);
-  useLayoutEffect(
-    () => () => {
-      requestGenRef.current++;
-    },
-    [e.doc.id, nodeId],
-  );
-  return async (ev: ChangeEvent<HTMLInputElement>) => {
-    const file = ev.currentTarget.files?.[0];
-    ev.currentTarget.value = "";
-    if (
-      !file ||
-      e.previewRef?.current ||
-      isLocked(e.doc, nodeId) ||
-      instanceAncestor(e.doc, nodeId)
-    )
-      return;
-    const generation = ++requestGenRef.current;
-    // Header, body pickers, and AI Studio edits share the latest per-layer request token.
-    const { token, requests } = claimLayerImageOp(e.historyRef, nodeId);
-    const docId = e.committed.id;
-    const lifetime = e.getCurrentLifetimeToken?.();
-    const epoch = e.getCurrentDocumentEpoch?.();
-    function isCurrent() {
-      const doc = e.historyRef.current.present;
-      return (
-        requestGenRef.current === generation &&
-        requests.get(nodeId) === token &&
-        doc.id === docId &&
-        e.getCurrentLifetimeToken?.() === lifetime &&
-        e.getCurrentDocumentEpoch?.() === epoch &&
-        !e.previewRef?.current &&
-        doc.nodes.some((n) => n.id === nodeId) &&
-        !isLocked(doc, nodeId) &&
-        !instanceAncestor(doc, nodeId)
-      );
-    }
-    try {
-      const { id, image } = await readImage(file);
-      if (!isCurrent()) return;
-      e.apply([
-        { type: "putImage", id, image },
-        {
-          type: "update",
-          id: nodeId,
-          patch: {
-            image: { assetId: id, fit: "cover", zoom: 1, x: 50, y: 50 },
-          },
-        },
-      ]);
-    } catch (error) {
-      if (isCurrent())
-        e.setError(error instanceof Error ? error.message : String(error));
-    } finally {
-      if (requests.get(nodeId) === token) requests.delete(nodeId);
-    }
-  };
-}
-export function ImageFillTrigger({
-  editor: e,
-  node,
-}: {
-  editor: EditorController;
-  node: DesignNode;
-}) {
-  const chooseImage = useImageImport(e, node.id);
-  const input = useRef<HTMLInputElement>(null);
-  const previewBlocked = Boolean(
-    e.previewRef?.current && e.doc !== e.committed,
-  );
-  const locked =
-    previewBlocked ||
-    isLocked(e.doc, node.id) ||
-    Boolean(instanceAncestor(e.doc, node.id));
-  const hasImage = Boolean(node.image && e.doc.images?.[node.image.assetId]);
   return (
     <>
       <button
@@ -183,7 +31,7 @@ export function ImageFillTrigger({
         data-tip={hasImage ? "更换图像填充" : "添加图像填充"}
         data-tip-desc="上传 PNG / JPG / WebP / GIF 作为图层图像填充"
         data-tip-side="left"
-        onClick={() => input.current?.click()}
+        onClick={openPicker(input)}
       >
         <ImagePlus size={13} />
       </button>
@@ -199,208 +47,38 @@ export function ImageFillTrigger({
   );
 }
 
-export function ImageInspector({
-  editor: e,
-  node,
-  hideWhenEmpty = false,
-  forceShowStudio = false,
-}: {
-  editor: EditorController;
-  node: DesignNode;
-  hideWhenEmpty?: boolean;
-  forceShowStudio?: boolean;
-}) {
-  const chooseImage = useImageImport(e, node.id);
-  const input = useRef<HTMLInputElement>(null);
-  const [advancedOpen, setAdvancedOpen] = useState(false);
-  const [configured, setConfigured] = useState<boolean>(() =>
-    hasConfiguredImageHint(),
-  );
-  const [studioBusy, setStudioBusy] = useState(false);
-  const [activeAction, setActiveAction] = useState<ImageStudioAction | null>(
-    null,
-  );
-  const [studioFeedback, setStudioFeedback] = useState<{
-    assetId: string | undefined;
-    note?: string;
-    error?: string;
-  }>();
-  const studioGenRef = useRef(0);
-  const studioAbortRef = useRef<AbortController | null>(null);
-
-  useEffect(() => {
-    setConfigured(hasConfiguredImageHint());
-    if (typeof window === "undefined") return;
-    const onConfigChanged = (ev: Event) => {
-      const detail = (ev as CustomEvent<{ configured?: boolean }>).detail;
-      if (typeof detail?.configured === "boolean") {
-        setConfigured(detail.configured);
-      } else {
-        setConfigured(hasConfiguredImageHint());
-      }
-    };
-    window.addEventListener("forma:image-config-changed", onConfigChanged);
-    return () => {
-      window.removeEventListener("forma:image-config-changed", onConfigChanged);
-    };
-  }, []);
-
-  useLayoutEffect(() => {
-    studioGenRef.current++;
-    studioAbortRef.current?.abort();
-    studioAbortRef.current = null;
-    setStudioBusy(false);
-    setActiveAction(null);
-    setStudioFeedback(undefined);
-    return () => {
-      studioGenRef.current++;
-      studioAbortRef.current?.abort();
-      studioAbortRef.current = null;
-    };
-  }, [e.doc.id, node.id]);
-
-  const fill = node.image,
-    asset = fill && e.doc.images?.[fill.assetId];
-  const hasImage = Boolean(fill && asset);
-  // A replacement or undo can keep this inspector mounted on the same layer.
-  useLayoutEffect(() => {
-    setStudioFeedback((current) =>
-      current?.assetId === fill?.assetId ? current : undefined,
-    );
-  }, [fill?.assetId]);
-  const preview = useInspectorPreview(
+export function ImageInspector(props: ImageInspectorProps) {
+  const model = useImageInspector(props);
+  if (!model) return null;
+  const {
+    beginCropMode,
+    rotateImage,
+    resetImageAdjustments,
     e,
-    JSON.stringify([e.doc.id, node.id, fill?.assetId, advancedOpen]),
-  );
-  const locked =
-    isLocked(e.doc, node.id) || Boolean(instanceAncestor(e.doc, node.id));
-  const pending = useRef<Operation | null>(null);
-  const cancelAdjustment = () => {
-    pending.current = null;
-    preview.cancel();
-  };
-  const finishAdjustment = () => {
-    const operation = pending.current;
-    pending.current = null;
-    if (operation && !locked && preview.owns())
-      e.attempt(() => preview.apply([operation]));
-  };
-  const adjustmentGesture = useRangeGesture(finishAdjustment, cancelAdjustment);
-  const disabled = locked || preview.blocked;
-  function update(patch: Partial<DesignNode>) {
-    if (!disabled && !e.previewRef?.current) e.update(patch);
-  }
+    node,
+    hideWhenEmpty,
+    configureImages,
+    chooseImage,
+    input,
+    advancedOpen,
+    setAdvancedOpen,
+    configured,
+    studioBusy,
+    activeAction,
+    studioFeedback,
+    fill,
+    asset,
+    hasImage,
+    adjustmentGesture,
+    disabled,
+    update,
+    showStudio,
+    adjustImage,
+    generateImage,
+    replaceBackground,
+    removeBackground,
+  } = model;
 
-  async function runStudioAction(
-    action: ImageStudioAction,
-    task: (signal: AbortSignal) => Promise<ImagePipelineResult>,
-    sourceAssetId?: string,
-  ) {
-    if (
-      studioBusy ||
-      disabled ||
-      e.previewRef?.current ||
-      isLocked(e.doc, node.id) ||
-      instanceAncestor(e.doc, node.id)
-    ) {
-      return;
-    }
-    const generation = ++studioGenRef.current;
-    studioAbortRef.current?.abort();
-    const controller = new AbortController();
-    studioAbortRef.current = controller;
-    const docId = e.committed.id;
-    const targetNodeId = node.id;
-    const { token, requests } = claimLayerImageOp(e.historyRef, targetNodeId);
-    const lifetime = e.getCurrentLifetimeToken?.();
-    const epoch = e.getCurrentDocumentEpoch?.();
-    const isCurrent = () => {
-      const doc = e.historyRef.current.present;
-      const liveNode = doc.nodes.find((n) => n.id === targetNodeId);
-      if (!liveNode) return false;
-      if (
-        sourceAssetId !== undefined &&
-        liveNode.image?.assetId !== sourceAssetId
-      ) {
-        return false;
-      }
-      return (
-        !controller.signal.aborted &&
-        studioGenRef.current === generation &&
-        requests.get(targetNodeId) === token &&
-        doc.id === docId &&
-        e.getCurrentLifetimeToken?.() === lifetime &&
-        e.getCurrentDocumentEpoch?.() === epoch &&
-        !e.previewRef?.current &&
-        !isLocked(doc, targetNodeId) &&
-        !instanceAncestor(doc, targetNodeId)
-      );
-    };
-    setStudioBusy(true);
-    setActiveAction(action);
-    setStudioFeedback(undefined);
-    try {
-      const res = await task(controller.signal);
-      if (!isCurrent()) return;
-      const liveNode = e.historyRef.current.present.nodes.find(
-        (n) => n.id === targetNodeId,
-      );
-      const liveFill = liveNode?.image;
-      if (
-        !liveNode ||
-        (sourceAssetId !== undefined && liveFill?.assetId !== sourceAssetId)
-      ) {
-        return;
-      }
-      e.apply([
-        { type: "putImage", id: res.assetId, image: res.asset },
-        {
-          type: "update",
-          id: targetNodeId,
-          patch: {
-            image: {
-              ...(liveFill ?? { fit: "cover", zoom: 1, x: 50, y: 50 }),
-              assetId: res.assetId,
-            },
-          },
-        },
-      ]);
-      const defaultNote =
-        res.engine === "local-alpha-matting"
-          ? "已使用本机离线前景抠图"
-          : action === "generate"
-            ? "AI 图像已生成并填充到当前图层"
-            : action === "replace_bg"
-              ? "已替换当前图像背景"
-              : "已完成去背抠图";
-      setStudioFeedback({
-        assetId: res.assetId,
-        note: res.note || defaultNote,
-      });
-    } catch (error) {
-      if (isCurrent()) {
-        setStudioFeedback({
-          assetId: fill?.assetId,
-          error:
-            error instanceof Error ? error.message : "图像处理失败，请重试",
-        });
-      }
-    } finally {
-      if (requests.get(targetNodeId) === token) {
-        requests.delete(targetNodeId);
-      }
-      if (studioAbortRef.current === controller) {
-        studioAbortRef.current = null;
-      }
-      if (studioGenRef.current === generation) {
-        setStudioBusy(false);
-        setActiveAction(null);
-      }
-    }
-  }
-
-  const showStudio = hasImage || forceShowStudio || !hideWhenEmpty;
-  if (hideWhenEmpty && !hasImage && !forceShowStudio) return null;
   return (
     <fieldset className="image-inspector">
       <div className="section-title">
@@ -412,7 +90,7 @@ export function ImageInspector({
               title="选择图像"
               aria-label="选择图像"
               data-tip="选择图像"
-              onClick={() => input.current?.click()}
+              onClick={openPicker(input)}
             >
               <ImagePlus size={14} />
             </button>
@@ -426,12 +104,7 @@ export function ImageInspector({
               data-tip="在画布裁切"
               data-tip-desc="拖动图像调整焦点，拖手柄缩放，按住 ⌥ 从中心缩放，Enter 完成"
               aria-pressed={e.cropping === node.id}
-              onClick={() => {
-                if (disabled || e.previewRef?.current) return;
-                e.setTool("select");
-                e.setEditing(null);
-                e.setCropping(e.cropping === node.id ? null : node.id);
-              }}
+              onClick={beginCropMode}
             >
               <Crop size={14} />
             </button>
@@ -494,17 +167,7 @@ export function ImageInspector({
               data-tip="图像顺时针旋转 90°"
               data-tip-desc="将图像填充顺时针旋转 90°"
               data-tip-side="left"
-              onClick={() => {
-                const cur =
-                  ((Math.round(fill.rotation ?? 0) % 360) + 360) % 360;
-                const next = (cur + 90) % 360;
-                update({
-                  image: {
-                    ...fill,
-                    rotation: next === 0 ? undefined : next,
-                  },
-                });
-              }}
+              onClick={rotateImage}
             >
               <TurnClockwise size={12} />
               {((Math.round(fill.rotation ?? 0) % 360) + 360) % 360}°
@@ -610,21 +273,7 @@ export function ImageInspector({
                       fill.shadows,
                     ].every((v) => !v))
                 }
-                onClick={() =>
-                  update({
-                    image: {
-                      ...fill,
-                      brightness: undefined,
-                      contrast: undefined,
-                      saturation: undefined,
-                      exposure: undefined,
-                      temperature: undefined,
-                      tint: undefined,
-                      highlights: undefined,
-                      shadows: undefined,
-                    },
-                  })
-                }
+                onClick={resetImageAdjustments}
               >
                 <RotateCcw size={13} />
               </button>
@@ -653,29 +302,7 @@ export function ImageInspector({
                         step={1}
                         value={pct}
                         {...adjustmentGesture.events}
-                        onChange={(ev) => {
-                          if (
-                            locked ||
-                            preview.blocked ||
-                            adjustmentGesture.cancelled()
-                          )
-                            return;
-                          const v = ev.currentTarget.valueAsNumber;
-                          const operation: Operation = {
-                            type: "update",
-                            id: node.id,
-                            patch: {
-                              image: {
-                                ...fill,
-                                [key]: v === 0 ? undefined : v / 100,
-                              },
-                            },
-                          };
-                          e.attempt(() => {
-                            preview.apply([operation], true);
-                            if (preview.owns()) pending.current = operation;
-                          });
-                        }}
+                        onChange={(ev) => adjustImage(key, ev)}
                       />
                       <span>{pct > 0 ? `+${pct}%` : `${pct}%`}</span>
                     </label>
@@ -696,53 +323,10 @@ export function ImageInspector({
           activeAction={activeAction}
           error={studioFeedback?.error}
           lastNote={studioFeedback?.note}
-          onGenerate={(prompt, aspectRatio) => {
-            void runStudioAction("generate", (signal) =>
-              generateImageStudio(
-                {
-                  prompt,
-                  aspectRatio: normalizeAspectRatio(aspectRatio),
-                },
-                signal,
-              ),
-            );
-          }}
-          onReplaceBg={(prompt) => {
-            if (!fill || !asset) return;
-            const sourceAssetId = fill.assetId;
-            void runStudioAction(
-              "replace_bg",
-              (signal) =>
-                editImageStudio(
-                  {
-                    mode: "replace_bg",
-                    prompt,
-                    imageDataUrl: asset.data,
-                  },
-                  signal,
-                ),
-              sourceAssetId,
-            );
-          }}
-          onRemoveBg={() => {
-            if (!fill || !asset) return;
-            const sourceAssetId = fill.assetId;
-            void runStudioAction(
-              "remove_bg",
-              async (signal) => {
-                const imageDataUrl = await ensurePngDataUrl(asset.data);
-                return editImageStudio(
-                  {
-                    mode: "remove_bg",
-                    imageDataUrl,
-                  },
-                  signal,
-                );
-              },
-              sourceAssetId,
-            );
-          }}
-          onOpenConfig={openImageConfigModal}
+          onGenerate={generateImage}
+          onReplaceBg={replaceBackground}
+          onRemoveBg={removeBackground}
+          onOpenConfig={configureImages}
         />
       )}
     </fieldset>
@@ -782,25 +366,8 @@ function ImageNumber({
         min={min}
         max={max}
         step={step}
-        onBlur={(ev) => {
-          const el = ev.currentTarget,
-            next = el.valueAsNumber;
-          if (!el.validity.valid || !Number.isFinite(next))
-            el.value = String(value);
-          else if (next !== value) commit(next);
-        }}
-        onKeyDown={(ev) => {
-          if (ev.nativeEvent.isComposing) return;
-          if (ev.key === "Enter" || ev.key === "Escape") {
-            ev.preventDefault();
-            ev.stopPropagation();
-          }
-          if (ev.key === "Enter") ev.currentTarget.blur();
-          if (ev.key === "Escape") {
-            ev.currentTarget.value = String(value);
-            ev.currentTarget.blur();
-          }
-        }}
+        onBlur={commitImageNumber(value, commit)}
+        onKeyDown={fieldKey(value)}
       />
       {suffix && <small>{suffix}</small>}
     </label>

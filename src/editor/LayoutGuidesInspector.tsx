@@ -1,6 +1,12 @@
+import {
+  type GuideNumberInputProps,
+  useGuideNumberInput,
+  useLayoutGuidesInspector,
+  type LayoutGuidesInspectorProps,
+  MAX_GUIDES,
+} from "./useLayoutGuidesInspector";
 import { ColorField } from "./ColorField";
 import { FileColorContext } from "./ColorProfileDialog";
-import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import {
   ChevronDown,
   ChevronRight,
@@ -12,18 +18,10 @@ import {
   Plus,
   Rows3,
 } from "./icons";
-import type { DesignNode, LayoutGuide } from "../domain/node";
+import type { LayoutGuide } from "../domain/node";
 import "./figma-panels.css";
 import "./inspector-details.css";
-
-export interface LayoutGuidesInspectorProps {
-  node: DesignNode;
-  locked: boolean;
-  previewBlocked?: boolean;
-  onChange(guides: NonNullable<DesignNode["style"]["layoutGuides"]>): void;
-}
-
-const MAX_GUIDES = 16;
+export { type LayoutGuidesInspectorProps } from "./useLayoutGuidesInspector";
 
 const KIND_LABELS: Record<LayoutGuide["kind"], string> = {
   grid: "网格",
@@ -45,43 +43,20 @@ const ROW_ALIGN_LABELS: Record<LayoutGuide["alignment"], string> = {
   max: "底对齐",
 };
 
-function createDefaultGuide(): LayoutGuide {
-  return {
-    id: crypto.randomUUID(),
-    kind: "columns",
-    visible: true,
-    color: "#F24822",
-    opacity: 0.12,
-    size: 8,
-    count: 12,
-    gutter: 16,
-    offset: 16,
-    alignment: "stretch",
-  };
-}
+function GuideNumberInput(inputProps: GuideNumberInputProps) {
+  const {
+    handleGuideKey,
+    finishGuide,
+    value,
+    min,
+    max,
+    step,
+    disabled,
+    props,
+    draft,
+    setDraft,
+  } = useGuideNumberInput(inputProps);
 
-function GuideNumberInput({
-  value,
-  min,
-  max,
-  step = 0.01,
-  disabled,
-  onCommit,
-  ...props
-}: {
-  value: number;
-  min: number;
-  max: number;
-  step?: number;
-  disabled: boolean;
-  onCommit(value: number): void;
-  "aria-label": string;
-}) {
-  const [draft, setDraft] = useState<string | null>(null);
-  const cancelled = useRef(false);
-  useEffect(() => {
-    if (disabled) setDraft(null);
-  }, [disabled]);
   return (
     <input
       {...props}
@@ -92,32 +67,8 @@ function GuideNumberInput({
       disabled={disabled}
       value={draft ?? value}
       onChange={(ev) => setDraft(ev.currentTarget.value)}
-      onBlur={() => {
-        const raw = draft?.trim();
-        setDraft(null);
-        if (cancelled.current || disabled || !raw) {
-          cancelled.current = false;
-          return;
-        }
-        const parsed = Number(raw);
-        if (!Number.isFinite(parsed)) return;
-        const rounded =
-          step === 1 ? Math.round(parsed) : Math.round(parsed * 100) / 100;
-        const next = Math.min(max, Math.max(min, rounded));
-        if (next !== value) onCommit(next);
-      }}
-      onKeyDown={(ev) => {
-        if (
-          ev.nativeEvent.isComposing ||
-          (ev.key !== "Enter" && ev.key !== "Escape")
-        )
-          return;
-        ev.preventDefault();
-        ev.stopPropagation();
-        cancelled.current = ev.key === "Escape";
-        if (cancelled.current) setDraft(null);
-        ev.currentTarget.blur();
-      }}
+      onBlur={finishGuide}
+      onKeyDown={handleGuideKey}
     />
   );
 }
@@ -133,48 +84,22 @@ function GuideKindIcon({ kind }: { kind: LayoutGuide["kind"] }) {
   return <Columns3 size={13} aria-hidden="true" />;
 }
 
-export function LayoutGuidesInspector({
-  node,
-  locked: layerLocked,
-  previewBlocked = false,
-  onChange,
-}: LayoutGuidesInspectorProps) {
-  const locked = layerLocked || previewBlocked;
-  const guides = node.style.layoutGuides ?? [];
-  const [expandedId, setExpandedId] = useState<string | null>(null);
-
-  const newGuideId = useRef<string | null>(null);
-  const expandedCard = useRef<HTMLDivElement>(null);
-  useLayoutEffect(() => {
-    if (!expandedId || newGuideId.current !== expandedId) return;
-    newGuideId.current = null;
-    const card = expandedCard.current;
-    const count = card?.querySelector<HTMLInputElement>(".fp-guide-grid input");
-    count?.focus({ preventScroll: true });
-    count?.select();
-    card?.scrollIntoView?.({ block: "nearest" });
-  }, [expandedId]);
-
-  const canAdd = !locked && guides.length < MAX_GUIDES;
-
-  const updateGuide = (id: string, patch: Partial<LayoutGuide>) => {
-    if (locked) return;
-    onChange(guides.map((g) => (g.id === id ? { ...g, ...patch } : g)));
-  };
-
-  const addGuide = () => {
-    if (!canAdd) return;
-    const next = createDefaultGuide();
-    onChange([...guides, next]);
-    newGuideId.current = next.id;
-    setExpandedId(next.id);
-  };
-
-  const removeGuide = (id: string) => {
-    if (locked) return;
-    onChange(guides.filter((g) => g.id !== id));
-    if (expandedId === id) setExpandedId(null);
-  };
+export function LayoutGuidesInspector(props: LayoutGuidesInspectorProps) {
+  const {
+    changeKind,
+    changePaint,
+    layerLocked,
+    previewBlocked,
+    locked,
+    guides,
+    expandedId,
+    setExpandedId,
+    expandedCard,
+    canAdd,
+    updateGuide,
+    addGuide,
+    removeGuide,
+  } = useLayoutGuidesInspector(props);
 
   return (
     <section
@@ -260,11 +185,12 @@ export function LayoutGuidesInspector({
                     aria-label={`参考网格 ${idx + 1} 类型`}
                     disabled={locked}
                     value={guide.kind}
-                    onChange={(ev) => {
-                      const nextKind = ev.target.value as LayoutGuide["kind"];
-                      // A 1–11 px cell remains valid on either axis.
-                      updateGuide(guide.id, { kind: nextKind });
-                    }}
+                    onChange={(event) =>
+                      changeKind(
+                        guide.id,
+                        event.target.value as LayoutGuide["kind"],
+                      )
+                    }
                   >
                     <option value="columns">{KIND_LABELS.columns}</option>
                     <option value="rows">{KIND_LABELS.rows}</option>
@@ -317,13 +243,9 @@ export function LayoutGuidesInspector({
                         color={guide.color}
                         alpha={guide.opacity}
                         disabled={locked}
-                        onChange={(hex, opacity, channel) => {
-                          const color = hex.toUpperCase();
-                          updateGuide(guide.id, {
-                            ...(channel === "alpha" ? {} : { color }),
-                            ...(channel === "color" ? {} : { opacity }),
-                          });
-                        }}
+                        onChange={(hex, opacity, channel) =>
+                          changePaint(guide.id, hex, opacity, channel)
+                        }
                       />
                     </FileColorContext.Provider>
 

@@ -1,3 +1,16 @@
+import {
+  type ProjectInput,
+  type ProjectPatch,
+  type EpisodePatch,
+  ProjectMemoryUnavailableError,
+  FileLifetimeMismatchError,
+  type GetFileProjectOptions,
+  type EpisodeMutationGuard,
+  type EpisodeSaveReceipt,
+  type AssignmentOptions,
+  isProjectMemoryUnavailableError,
+  isFileLifetimeMismatchError,
+} from "../application/ports/memory";
 import { z } from "zod";
 import {
   beginWorkspaceScopeFence,
@@ -38,62 +51,17 @@ import {
   type FileProjectAssignment,
   type ProjectSpace,
 } from "../agent/project-memory";
+export {
+  ProjectMemoryUnavailableError,
+  FileLifetimeMismatchError,
+  type GetFileProjectOptions,
+  type EpisodeMutationGuard,
+  type EpisodeSaveReceipt,
+  type AssignmentOptions,
+  isProjectMemoryUnavailableError,
+  isFileLifetimeMismatchError,
+} from "../application/ports/memory";
 
-type ProjectInput = Pick<
-  ProjectSpace,
-  "name" | "description" | "defaultLibraryId"
->;
-type ProjectPatch = Partial<Pick<ProjectSpace, "name" | "description">> & {
-  defaultLibraryId?: string | null;
-};
-type EpisodePatch = Partial<
-  Pick<DesignEpisode, "title" | "pinned" | "summary">
->;
-export class ProjectMemoryUnavailableError extends Error {
-  readonly code = "PROJECT_MEMORY_UNAVAILABLE" as const;
-}
-export function isProjectMemoryUnavailableError(error: unknown): boolean {
-  return (
-    !!error &&
-    typeof error === "object" &&
-    "code" in error &&
-    error.code === "PROJECT_MEMORY_UNAVAILABLE"
-  );
-}
-export class FileLifetimeMismatchError extends Error {
-  readonly code = "FILE_LIFETIME_MISMATCH" as const;
-}
-export function isFileLifetimeMismatchError(error: unknown): boolean {
-  return (
-    !!error &&
-    typeof error === "object" &&
-    "code" in error &&
-    error.code === "FILE_LIFETIME_MISMATCH"
-  );
-}
-export type GetFileProjectOptions = {
-  expectedDocumentEpoch?: number;
-  requireBoundLifetime?: boolean;
-  requireDurable?: boolean;
-  expectedLifetimeToken?: string;
-  expectedDocId?: string;
-};
-export type EpisodeMutationGuard = {
-  expectedDocumentEpoch?: number;
-  expectedIdentityKey?: string;
-  expectedScopeId?: string;
-  sourceFileKey?: string;
-  expectedLifetimeToken?: string;
-  requireBoundLifetime?: boolean;
-  expectedDocId?: string;
-  expectedSnapshotKey?: string;
-};
-export type EpisodeSaveReceipt = { episode: DesignEpisode; durable: boolean };
-export type AssignmentOptions = {
-  expectedLifetimeToken?: string;
-  migrateDraftEpisodes?: boolean;
-  requireDurable?: boolean;
-};
 type DeletionOptions = { deletedDocId?: string; deletedLifetimeToken?: string };
 type ActiveFile = {
   activeDocEpoch?: number;

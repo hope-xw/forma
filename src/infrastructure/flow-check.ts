@@ -1,3 +1,4 @@
+import type { FlowExport } from "../application/ports/delivery";
 import { z } from "zod";
 import { assetHash } from "../domain/asset-bytes";
 import type { DesignDocument } from "../domain/document";
@@ -6,21 +7,7 @@ import {
   protectedFlowSchema,
   type ProtectedFlow,
 } from "../domain/protected-flow";
-
-type Hop = Pick<
-  ProtectedFlow["steps"][number],
-  "sourceId" | "nodeId" | "targetId"
->;
-export interface FlowExport {
-  flowId: string;
-  revision: number;
-  projectHash: string;
-  flowHash: string;
-  documentId: string;
-  pageId: string;
-  exportId: string;
-  steps: Hop[];
-}
+export { type FlowExport } from "../application/ports/delivery";
 
 const instructions = `# 验证保护流程
 

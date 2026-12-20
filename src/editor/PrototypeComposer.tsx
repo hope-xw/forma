@@ -1,46 +1,40 @@
-import { useLayoutEffect, useRef, useState } from "react";
-import type { DesignNode, DesignDocument } from "../domain/document";
+import { useValueField, type ValueFieldProps } from "./usePrototypeComposer";
+import { fieldKey } from "./field-events";
 import {
-  actionSchema,
-  prototypeInputType,
-  type PrototypeAction,
-  type Interaction,
-} from "../domain/prototype";
-import { resolveVariable } from "../domain/design-system";
+  type PrototypeComposerProps,
+  usePrototypeComposer,
+} from "./usePrototypeComposer";
+import {
+  labels,
+  triggerName,
+  type Kind,
+  type Trigger,
+  type Catalog,
+} from "./prototype-catalog";
+import { actionSchema } from "../domain/prototype";
 import { ColorField } from "./ColorField";
-import { rangeError } from "./ControlInspector";
-export const labels: Record<PrototypeAction["kind"], string> = {
-  navigate: "跳转至画板",
-  overlay: "打开浮层",
-  openLink: "打开外部链接",
-  close: "关闭浮层",
-  back: "返回",
-  reset: "重新开始",
-  scrollTo: "滚动到图层",
-  control: "设置控件状态",
-  set: "设置变量",
-  toggle: "切换布尔变量",
-  input: "写入触发值",
-};
-type Value = string | number | boolean;
-export function ValueField({
-  value,
-  colorLabel,
-  disabled = false,
-  control,
-  onInvalid,
-  onChange,
-  name = "值",
-}: {
-  value: Value;
-  colorLabel?: string;
-  disabled?: boolean;
-  control?: DesignNode["control"];
-  onInvalid?(invalid: boolean): void;
-  name?: string;
-  onChange: (v: Value) => void;
-}) {
-  const [issue, setIssue] = useState<string>();
+export {
+  labels,
+  triggerName,
+  type Catalog,
+  actionCatalog,
+} from "./prototype-catalog";
+
+export function ValueField(props: ValueFieldProps) {
+  const {
+    value,
+    colorLabel,
+    disabled,
+    control,
+    onChange,
+    name,
+    issue,
+    validate,
+    checkNumber,
+    commitNumber,
+    commitText,
+    selectOption,
+  } = useValueField(props);
   if (control?.kind === "segmented" && control.options?.length) {
     const named = typeof control.value === "string";
     const selected = named
@@ -55,10 +49,7 @@ export function ValueField({
         disabled={disabled}
         aria-label={name}
         value={missing ? "" : selected}
-        onChange={(ev) => {
-          const index = Number(ev.target.value);
-          onChange(named ? control.options![index] : index);
-        }}
+        onChange={(ev) => selectOption(ev.target.value)}
       >
         {missing && (
           <option value="" disabled>
@@ -89,16 +80,6 @@ export function ValueField({
     );
   }
   if (typeof value === "number") {
-    const validate = (input: HTMLInputElement) => {
-      const reason = !Number.isFinite(input.valueAsNumber)
-        ? "请输入有效数字"
-        : control && ["slider", "stepper", "progress"].includes(control.kind)
-          ? rangeError([control], "value", input.value)
-          : undefined;
-      setIssue(reason);
-      onInvalid?.(!!reason);
-      return !reason;
-    };
     return (
       <div className="prototype-number">
         <input
@@ -109,23 +90,9 @@ export function ValueField({
           aria-label={name}
           aria-invalid={!!issue}
           aria-description={issue}
-          onChange={(ev) => validate(ev.currentTarget)}
-          onBlur={(ev) => {
-            const el = ev.currentTarget;
-            if (validate(el) && el.valueAsNumber !== value)
-              onChange(el.valueAsNumber);
-          }}
-          onKeyDown={(ev) => {
-            if (
-              ev.nativeEvent.isComposing ||
-              !["Enter", "Escape"].includes(ev.key)
-            )
-              return;
-            ev.preventDefault();
-            ev.stopPropagation();
-            if (ev.key === "Escape") ev.currentTarget.value = String(value);
-            if (validate(ev.currentTarget)) ev.currentTarget.blur();
-          }}
+          onChange={checkNumber}
+          onBlur={commitNumber}
+          onKeyDown={fieldKey(value, validate)}
         />
         {issue && <small role="alert">{issue}</small>}
       </div>
@@ -149,153 +116,12 @@ export function ValueField({
       type="text"
       defaultValue={value}
       maxLength={10000}
-      onBlur={(e) => {
-        if (e.target.value !== value) onChange(e.target.value);
-      }}
-      onKeyDown={(e) => {
-        if (e.nativeEvent.isComposing || !["Enter", "Escape"].includes(e.key))
-          return;
-        e.preventDefault();
-        e.stopPropagation();
-        if (e.key === "Escape") e.currentTarget.value = String(value);
-        e.currentTarget.blur();
-      }}
+      onBlur={(e) => commitText(e.target.value)}
+      onKeyDown={fieldKey(value)}
     />
   );
 }
 
-type Kind = PrototypeAction["kind"];
-type Trigger = NonNullable<Interaction["trigger"]>;
-type BoardGroup = { id: string; name: string; nodes: DesignNode[] };
-const variableKinds = new Set<Kind>(["set", "toggle", "input"]);
-const targetKinds = new Set<Kind>([
-  "navigate",
-  "overlay",
-  "scrollTo",
-  "control",
-]);
-export function triggerName(node: DesignNode, trigger: Trigger) {
-  if (trigger === "hover") return "悬停时";
-  if (trigger === "delay") return "延迟后";
-  return !node.control || node.control.kind === "button"
-    ? "点击时"
-    : node.control.kind === "progress"
-      ? "不支持点击"
-      : "值变化时";
-}
-export function actionCatalog(
-  doc: DesignDocument,
-  node: DesignNode,
-  boardGroups: BoardGroup[],
-) {
-  const system = doc.designSystem;
-  const vars = Object.values(system?.variables ?? {});
-  const targets = boardGroups.flatMap((p) => p.nodes);
-  const controls = doc.nodes.filter((n) => n.control);
-  const byId = new Map(doc.nodes.map((n) => [n.id, n]));
-  const parentBoard = (n: DesignNode) => {
-    let parent = n;
-    while (parent.parentId) {
-      const next = byId.get(parent.parentId);
-      if (!next || next.type === "section") break;
-      parent = next;
-    }
-    return parent;
-  };
-  const source = parentBoard(node);
-  const boardName = (n: DesignNode, p: BoardGroup) =>
-    n.id === source.id
-      ? n.name + "（当前画板）"
-      : p.id === boardGroups[0].id
-        ? n.name
-        : p.name + " / " + n.name;
-  const layerName = (n: DesignNode) => {
-    const parent = parentBoard(n);
-    return (
-      (n === parent ? "" : parent.name + " / ") +
-      n.name +
-      (n.hidden ? "（已隐藏）" : n.id === node.id ? "（当前图层）" : "")
-    );
-  };
-  const multiCollection = Object.keys(system?.collections ?? {}).length > 1;
-  const variableName = (v: (typeof vars)[number]) =>
-    multiCollection
-      ? (system?.collections[v.collectionId]?.name ?? "") + " / " + v.name
-      : v.name;
-  const initial = (id: string) =>
-    resolveVariable(system!, id, system!.activeModes);
-  const inputType = prototypeInputType(node);
-  const toggles = vars.filter((v) => v.type === "boolean"),
-    inputs = vars.filter((v) => v.type === inputType);
-  const variablesFor = (kind: Kind) =>
-    kind === "toggle" ? toggles : kind === "input" ? inputs : vars;
-  const firstLayer = doc.nodes.find((n) => !n.hidden && n.id !== node.id);
-  const firstBoard = targets.find((n) => n.id !== source.id) ?? targets[0];
-  function make(kind: Kind, id?: string): PrototypeAction | undefined {
-    switch (kind) {
-      case "navigate":
-      case "overlay": {
-        const target = id ?? firstBoard?.id;
-        return target
-          ? kind === "navigate"
-            ? { kind, target }
-            : { kind, target, position: "center" }
-          : undefined;
-      }
-      case "scrollTo": {
-        const target = id ?? firstLayer?.id;
-        return target ? { kind, target } : undefined;
-      }
-      case "control": {
-        const c = id
-          ? byId.get(id)
-          : controls.find((n) => n.control?.kind !== "button");
-        return c?.control
-          ? { kind, target: c.id, value: c.control.value }
-          : undefined;
-      }
-      case "set":
-      case "toggle":
-      case "input": {
-        const v = id
-          ? variablesFor(kind).find((item) => item.id === id)
-          : variablesFor(kind)[0];
-        return v
-          ? kind === "set"
-            ? { kind, variable: v.id, value: initial(v.id) }
-            : { kind, variable: v.id }
-          : undefined;
-      }
-      case "openLink":
-        return { kind, url: "https://example.com" };
-      case "back":
-      case "close":
-      case "reset":
-        return { kind };
-    }
-  }
-  const available = (Object.keys(labels) as Kind[]).filter(
-    (kind) => !!make(kind),
-  );
-  return {
-    node,
-    boardGroups,
-    controls,
-    targets,
-    system,
-    vars,
-    variablesFor,
-    initial,
-    inputType,
-    make,
-    available,
-    layerName,
-    boardName,
-    variableName,
-    byId,
-  };
-}
-export type Catalog = ReturnType<typeof actionCatalog>;
 export function TargetOptions({
   catalog,
   kind,
@@ -335,74 +161,46 @@ export function TargetOptions({
 }
 
 // No editor writes until the user has picked a valid destination and confirms.
-export function PrototypeComposer({
-  catalog,
-  createRule = false,
-  submit,
-  cancel,
-}: {
-  catalog: Catalog;
-  createRule?: boolean;
-  submit(action: PrototypeAction, trigger?: Trigger, delayMs?: number): void;
-  cancel(): void;
-}) {
-  const [kind, setKind] = useState<Kind | "">("");
-  const [trigger, setTrigger] = useState<Trigger | "">("");
-  const [delay, setDelay] = useState("1000");
-  const [target, setTarget] = useState("");
-  const [value, setValue] = useState<Value>();
-  const [invalidValue, setInvalidValue] = useState(false);
-  const { node, make, system, available, variablesFor, variableName } = catalog;
-  const variable = kind && variableKinds.has(kind);
-  const destination = kind && targetKinds.has(kind);
-  const candidate =
-    kind && (!(variable || destination) || target)
-      ? make(kind, target || undefined)
-      : undefined;
-  const action =
-    candidate?.kind === "openLink"
-      ? { ...candidate, url: target.trim() }
-      : candidate && "value" in candidate
-        ? { ...candidate, value: value ?? candidate.value }
-        : candidate;
-  const validDelay =
-    trigger !== "delay" ||
-    (!!delay &&
-      Number.isInteger(Number(delay)) &&
-      Number(delay) >= 0 &&
-      Number(delay) <= 60000);
-  const ready =
-    action &&
-    !invalidValue &&
-    actionSchema.safeParse(action).success &&
-    (!createRule || (!!trigger && validDelay));
-  const duplicate =
-    createRule &&
-    trigger &&
-    [node.interaction, ...(node.interactions ?? [])].some(
-      (r) =>
-        r &&
-        (r.trigger ?? "click") === trigger &&
-        (r.actions?.length || r.otherwise?.length),
-    );
-  const title = createRule ? "新建交互" : "新建动作";
-  const editor = useRef<HTMLDivElement>(null);
-  useLayoutEffect(() => {
-    editor.current?.scrollIntoView?.({ block: "nearest" });
-  }, [trigger, kind, target, validDelay]);
+export function PrototypeComposer(props: PrototypeComposerProps) {
+  const {
+    selectKind,
+    selectTarget,
+    addInteraction,
+    handleComposerKey,
+    catalog,
+    createRule,
+    cancel,
+    kind,
+    trigger,
+    setTrigger,
+    delay,
+    setDelay,
+    target,
+    setTarget,
+    setValue,
+    setInvalidValue,
+    node,
+    system,
+    available,
+    variablesFor,
+    variableName,
+    variable,
+    destination,
+    action,
+    validDelay,
+    ready,
+    duplicate,
+    title,
+    editor,
+  } = usePrototypeComposer(props);
+
   return (
     <div
       ref={editor}
       className="prototype-composer"
       role="group"
       aria-label={title}
-      onKeyDown={(ev) => {
-        if (ev.key === "Escape" && !ev.nativeEvent.isComposing) {
-          ev.preventDefault();
-          ev.stopPropagation();
-          cancel();
-        }
-      }}
+      onKeyDown={handleComposerKey}
     >
       {createRule && (
         <>
@@ -458,12 +256,7 @@ export function PrototypeComposer({
             autoFocus={!createRule}
             aria-label="新动作类型"
             value={kind}
-            onChange={(ev) => {
-              setKind(ev.target.value as Kind);
-              setTarget("");
-              setValue(undefined);
-              setInvalidValue(false);
-            }}
+            onChange={(event) => selectKind(event.target.value)}
           >
             <option value="" disabled>
               选择动作
@@ -482,11 +275,7 @@ export function PrototypeComposer({
           <select
             aria-label="新动作目标"
             value={target}
-            onChange={(ev) => {
-              setTarget(ev.target.value);
-              setValue(undefined);
-              setInvalidValue(false);
-            }}
+            onChange={(event) => selectTarget(event.target.value)}
           >
             <option value="" disabled>
               {variable ? "选择变量" : "选择目标"}
@@ -556,14 +345,7 @@ export function PrototypeComposer({
           className="prototype-save"
           type="button"
           disabled={!ready}
-          onClick={() => {
-            if (ready && action)
-              submit(
-                action,
-                trigger || undefined,
-                trigger === "delay" ? Number(delay) : undefined,
-              );
-          }}
+          onClick={addInteraction}
         >
           确认添加
         </button>

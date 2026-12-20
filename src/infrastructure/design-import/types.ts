@@ -1,18 +1,21 @@
 import type { DesignDocument, ImportIssue } from "../../domain/document";
 import { inflateSync, strFromU8, unzipSync } from "fflate";
+import {
+  checkDesignFileSize,
+  maxNativeBytes,
+} from "../../application/design-files";
 export type { ImportIssue };
 export interface ExternalDesignImport {
   document: DesignDocument;
   issues: ImportIssue[];
   sourceNodes: number;
 }
-export const acceptedDesignFiles = ".forma,.json,.sketch,.fig";
-export const maxDesignBytes = 256 * 1024 * 1024;
-export const maxNativeBytes = 512 * 1024 * 1024;
-export function checkDesignFileSize(size: number, external = true) {
-  const limit = external ? maxDesignBytes : maxNativeBytes;
-  if (size > limit) throw Error(`设计文件超过 ${limit / 1024 / 1024} MiB`);
-}
+export {
+  acceptedDesignFiles,
+  maxDesignBytes,
+  maxNativeBytes,
+  checkDesignFileSize,
+} from "../../application/design-files";
 export function limitedText(
   value: string,
   max: number,

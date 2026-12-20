@@ -1,15 +1,16 @@
+import { hasActiveModal } from "./modal-stack";
+import { isLayoutGuidesKey } from "../application/editor-shortcuts";
+import { listenAll } from "./events";
+import { useEditorPort } from "./useEditorPort";
 import { isInspectorEditKey } from "./inspector-keys";
 import {
   outlineStrokeOperations,
   outlineTextFromShapeOperations,
 } from "../domain/vector-outline";
-import { outlineTextNode } from "../infrastructure/text-outline";
+
 import { createLibraryFromSelection, detachInstance } from "../domain/library";
 import { localMasters } from "../domain/component-masters";
-import { loadFonts } from "../infrastructure/font-import";
-import { readCanvasAsset } from "../infrastructure/asset-import";
-import { importSvg } from "../infrastructure/svg-import";
-import { clipboardRequest } from "../infrastructure/clipboard";
+
 import { combineShapes, maskSelection } from "../domain/boolean-shapes";
 import {
   useCallback,
@@ -91,6 +92,10 @@ const isInput = (target: EventTarget | null) =>
     'input,textarea,select,[contenteditable="true"],[role="dialog"],[role="menu"]',
   );
 export function useEditor(options?: import("./useDocument").EditorFileOptions) {
+  const { readCanvasAsset, loadFonts, importSvg, outlineTextNode } =
+    useEditorPort("assets");
+  const host = useEditorPort("host");
+
   const document = useDocument(options);
   const { doc, committed, apply, attempt, devMode } = document;
   const tabActive = options?.active !== false;
@@ -336,9 +341,7 @@ export function useEditor(options?: import("./useDocument").EditorFileOptions) {
     const payload = copySelection(committed, selection);
     clipboard.current = payload;
     try {
-      await clipboardRequest(
-        navigator.clipboard.writeText(JSON.stringify(payload)),
-      );
+      await host.writeClipboard(JSON.stringify(payload));
     } catch {
       if (cut)
         throw new Error("系统剪贴板不可写，剪切未执行。请使用 ⌘/Ctrl X。");
@@ -357,7 +360,7 @@ export function useEditor(options?: import("./useDocument").EditorFileOptions) {
   async function paste(inPlace = false) {
     let text = "";
     try {
-      text = await clipboardRequest(navigator.clipboard.readText());
+      text = await host.readClipboard();
     } catch {
       /* Browser clipboard can be denied; an explicit same-editor buffer remains available. */
     }
@@ -848,6 +851,9 @@ export function useEditor(options?: import("./useDocument").EditorFileOptions) {
         !e.target.closest('[role="tree"]')
       )
         return;
+      // On Apple keyboards ⌃G belongs to guides, ⌘G to grouping. Only one
+      // owner may consume a key, including when two or more layers are selected.
+      if (isLayoutGuidesKey(e) && host.usesAppleShortcuts()) return;
       const mod = e.metaKey || e.ctrlKey,
         k = e.key.toLowerCase();
       // The crop surface handles these keys itself. If focus has moved to
@@ -891,7 +897,7 @@ export function useEditor(options?: import("./useDocument").EditorFileOptions) {
           if (
             editingType === "text" ||
             editingType === "button" ||
-            globalThis.document.querySelector('[aria-modal="true"]')
+            hasActiveModal(globalThis.document)
           )
             return;
           const ctx = current.current.actionEligibility;
@@ -1061,14 +1067,14 @@ export function useEditor(options?: import("./useDocument").EditorFileOptions) {
         p: "pencil",
       };
       if (e.shiftKey && !e.altKey && shiftTools[k]) {
-        if (window.document.querySelector('[aria-modal="true"]')) return;
+        if (hasActiveModal(window.document)) return;
         window.document
           .querySelector<HTMLElement>(".editor-canvas")
           ?.focus({ preventScroll: true });
         setTool(shiftTools[k]);
         e.preventDefault();
       } else if (!e.shiftKey && !e.altKey && tools[k]) {
-        if (window.document.querySelector('[aria-modal="true"]')) return;
+        if (hasActiveModal(window.document)) return;
         window.document
           .querySelector<HTMLElement>(".editor-canvas")
           ?.focus({ preventScroll: true });
@@ -1123,17 +1129,13 @@ export function useEditor(options?: import("./useDocument").EditorFileOptions) {
       e.preventDefault();
       attempt(() => current.current.pasteText(text));
     };
-    window.addEventListener("keydown", key);
-    window.addEventListener("copy", onCopy);
-    window.addEventListener("cut", onCopy);
-    window.addEventListener("paste", onPaste);
-    return () => {
-      window.removeEventListener("keydown", key);
-      window.removeEventListener("copy", onCopy);
-      window.removeEventListener("cut", onCopy);
-      window.removeEventListener("paste", onPaste);
-    };
-  }, [attempt, historyRef, previewRef, tabActive]);
+    return listenAll((on) => {
+      on(window, "keydown", key);
+      on(window, "copy", onCopy);
+      on(window, "cut", onCopy);
+      on(window, "paste", onPaste);
+    });
+  }, [attempt, historyRef, previewRef, tabActive, host]);
   return {
     ...document,
     activationTokenRef,

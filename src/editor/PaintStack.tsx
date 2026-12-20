@@ -1,61 +1,30 @@
-import type { ReactNode } from "react";
+import { usePaintStack, type PaintStackProps } from "./usePaintStack";
 import { MoveUp, MoveDown, Eye, EyeOff, Minus, Plus } from "./icons";
-import type { DesignSystem } from "../domain/design-system-schema";
-import type { NodeStyle } from "../domain/document";
 import { BLEND_MODE_LABELS } from "./blend-modes";
 import { blendModes } from "../domain/node";
 import { ColorField } from "./ColorField";
 import { GradientControls } from "./GradientEditor";
-type Paint = NonNullable<NodeStyle["paints"]>[number];
-export function PaintStack({
-  layers = [],
-  kind = "fill",
-  hideHeader = false,
-  system,
-  disabled: locked = false,
-  previewBlocked = false,
-  palette,
-  update: write,
-  cancelPreview,
-  headerActions,
-}: {
-  layers?: Paint[];
-  kind?: "fill" | "stroke";
-  hideHeader?: boolean;
-  system?: DesignSystem;
-  disabled?: boolean;
-  previewBlocked?: boolean;
-  palette?: string[] | (() => string[]);
-  update(paints: Paint[], preview?: boolean): void;
-  cancelPreview?(): void;
-  headerActions?: ReactNode;
-}) {
-  const disabled = locked || previewBlocked;
-  const update = (paints: Paint[], preview = false) => {
-    if (!disabled) write(paints, preview);
-  };
-  const label = kind === "stroke" ? "描边" : "填充";
-  const change = (index: number, patch: Partial<Paint>, preview = false) =>
-    update(
-      layers.map((p, i) =>
-        i === index
-          ? {
-              ...p,
-              ...(patch.color !== undefined && { colorVariableId: undefined }),
-              ...(patch.opacity !== undefined && {
-                opacityVariableId: undefined,
-              }),
-              ...patch,
-            }
-          : p,
-      ),
-      preview,
-    );
-  const move = (index: number, direction: number) => {
-    const reordered = layers.slice();
-    reordered.splice(index + direction, 0, ...reordered.splice(index, 1));
-    update(reordered);
-  };
+export function PaintStack(props: PaintStackProps) {
+  const {
+    layers,
+    kind,
+    hideHeader,
+    system,
+    disabled,
+    palette,
+    cancelPreview,
+    headerActions,
+    label,
+    change,
+    move,
+    addLayer,
+    removeLayer,
+    toggleLayer,
+    chooseBlend,
+    bindLayer,
+    setLayerColor,
+    previewLayer,
+  } = usePaintStack(props);
   return (
     <div className="stack-editor">
       {!hideHeader && (
@@ -71,17 +40,7 @@ export function PaintStack({
               data-tip-desc={`添加纯色或渐变${label}（最多 16 层）`}
               data-tip-side="left"
               disabled={disabled || layers.length >= 16}
-              onClick={() =>
-                update([
-                  {
-                    id: crypto.randomUUID(),
-                    color: "#000000",
-                    opacity: 0.16,
-                    visible: true,
-                  },
-                  ...layers,
-                ])
-              }
+              onClick={addLayer}
             >
               <Plus size={14} />
             </button>
@@ -100,18 +59,11 @@ export function PaintStack({
             onPreview={
               cancelPreview
                 ? (color, opacity, channel) =>
-                    change(
-                      index,
-                      channel === "alpha" ? { opacity } : { color },
-                      true,
-                    )
+                    previewLayer(index, color, opacity, channel)
                 : undefined
             }
             onChange={(color, opacity, channel) =>
-              change(index, {
-                ...(channel !== "alpha" && { color }),
-                ...(channel !== "color" && { opacity }),
-              })
+              setLayerColor(index, color, opacity, channel)
             }
           />
           <div className="paint-layer-actions">
@@ -142,7 +94,7 @@ export function PaintStack({
               data-tip={`切换${label}可见性`}
               disabled={disabled}
               aria-pressed={paint.visible}
-              onClick={() => change(index, { visible: !paint.visible })}
+              onClick={() => toggleLayer(index)}
             >
               {paint.visible ? <Eye size={13} /> : <EyeOff size={13} />}
             </button>
@@ -152,7 +104,7 @@ export function PaintStack({
               aria-label={`删除${label}层`}
               data-tip={`删除${label}层`}
               disabled={disabled}
-              onClick={() => update(layers.filter((_, i) => index !== i))}
+              onClick={() => removeLayer(index)}
             >
               <Minus size={13} />
             </button>
@@ -172,14 +124,7 @@ export function PaintStack({
               aria-label={`${label}层 ${index + 1} 混合模式`}
               disabled={disabled}
               value={paint.blendMode ?? "normal"}
-              onChange={(ev) =>
-                change(index, {
-                  blendMode:
-                    ev.target.value === "normal"
-                      ? undefined
-                      : (ev.target.value as Paint["blendMode"]),
-                })
-              }
+              onChange={(ev) => chooseBlend(index, ev.target.value)}
             >
               {blendModes
                 .filter((m) => m !== "pass-through")
@@ -213,9 +158,7 @@ export function PaintStack({
                         aria-label={`${label}层 ${index + 1} ${title}`}
                         disabled={disabled}
                         value={paint[prop] ?? ""}
-                        onChange={(e) =>
-                          change(index, { [prop]: e.target.value || undefined })
-                        }
+                        onChange={(e) => bindLayer(index, prop, e.target.value)}
                       >
                         <option value="">未绑定</option>
                         {allowed.map((v) => (

@@ -1,3 +1,4 @@
+import { onDetailsToggle } from "./react-events";
 import { useState } from "react";
 import { AssetPreview } from "./AssetPreview";
 import { displayColor, type ColorProfile } from "../domain/color-profile";
@@ -159,7 +160,7 @@ export function RevisionPreview({
     <details
       className="review-visual"
       open={open}
-      onToggle={(e) => setOpen(e.currentTarget.open)}
+      onToggle={onDetailsToggle(setOpen)}
     >
       <summary aria-label={"比较组件 " + name}>
         比较外观{changed.length > 1 ? " · " + changed.length + " 个变体" : ""}

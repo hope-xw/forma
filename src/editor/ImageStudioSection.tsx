@@ -1,4 +1,3 @@
-import { useRef, useState } from "react";
 import {
   CheckCircle2,
   Eraser,
@@ -10,84 +9,43 @@ import {
 } from "./icons";
 import "./agent-wave-a.css";
 
-export type ImageStudioAction = "generate" | "replace_bg" | "remove_bg";
-export type ImageStudioAspectRatio = "1:1" | "16:9" | "9:16" | "4:3";
-
-export const IMAGE_STUDIO_ASPECT_RATIOS: readonly ImageStudioAspectRatio[] = [
-  "1:1",
-  "16:9",
-  "9:16",
-  "4:3",
-];
-
-export interface ImageStudioSectionProps {
-  hasImage: boolean;
-  disabled?: boolean;
-  configured: boolean;
-  busy: boolean;
-  activeAction?: ImageStudioAction | null;
-  error?: string;
-  lastNote?: string;
-  onGenerate(prompt: string, aspectRatio: string): void;
-  onReplaceBg(prompt: string): void;
-  onRemoveBg(): void;
-  onOpenConfig(): void;
-}
-
-/** Compact UI3 AI image generation, background replacement, and cutout controls. */
-export function ImageStudioSection({
-  hasImage,
-  disabled = false,
-  configured,
-  busy,
-  activeAction = null,
-  error,
-  lastNote,
-  onGenerate,
-  onReplaceBg,
-  onRemoveBg,
-  onOpenConfig,
-}: ImageStudioSectionProps) {
-  const [prompt, setPrompt] = useState("");
-  const [aspectRatio, setAspectRatio] = useState<ImageStudioAspectRatio>("1:1");
-  const [localHint, setLocalHint] = useState("");
-  const promptInputRef = useRef<HTMLInputElement | null>(null);
-
-  const controlsLocked = disabled || busy;
-  const generateDisabled = controlsLocked || !configured;
-  const replaceBgDisabled = controlsLocked || !hasImage || !configured;
-  const removeBgDisabled = controlsLocked || !hasImage;
-
-  const handleGenerate = () => {
-    if (generateDisabled) return;
-    const trimmed = prompt.trim();
-    if (!trimmed) {
-      setLocalHint("请先输入生图描述词，再点击「AI 生图」");
-      promptInputRef.current?.focus();
-      return;
-    }
-    setLocalHint("");
-    onGenerate(trimmed, aspectRatio);
-  };
-
-  const handleReplaceBg = () => {
-    if (replaceBgDisabled) return;
-    const trimmed = prompt.trim();
-    if (!trimmed) {
-      setLocalHint("请输入期望的新背景描述，再点击「换背景」");
-      promptInputRef.current?.focus();
-      return;
-    }
-    setLocalHint("");
-    onReplaceBg(trimmed);
-  };
-
-  const handleRemoveBg = () => {
-    if (removeBgDisabled) return;
-    setLocalHint("");
-    onRemoveBg();
-  };
-
+import {
+  useImageStudioSection,
+  IMAGE_STUDIO_ASPECT_RATIOS,
+  type ImageStudioSectionProps,
+  type ImageStudioAspectRatio,
+} from "./useImageStudioSection";
+export type { ImageStudioAction } from "./agent/models";
+export {
+  IMAGE_STUDIO_ASPECT_RATIOS,
+  type ImageStudioSectionProps,
+  type ImageStudioAspectRatio,
+} from "./useImageStudioSection";
+export function ImageStudioSection(props: ImageStudioSectionProps) {
+  const {
+    hasImage,
+    disabled,
+    configured,
+    busy,
+    activeAction,
+    error,
+    lastNote,
+    onOpenConfig,
+    prompt,
+    aspectRatio,
+    setAspectRatio,
+    localHint,
+    promptInputRef,
+    controlsLocked,
+    generateDisabled,
+    replaceBgDisabled,
+    removeBgDisabled,
+    handleGenerate,
+    handleReplaceBg,
+    handleRemoveBg,
+    handlePromptKey,
+    editPrompt,
+  } = useImageStudioSection(props);
   return (
     <section className="wave-image-studio" aria-label="AI 图像工作室">
       <div className="wave-image-studio-head">
@@ -137,16 +95,8 @@ export function ImageStudioSection({
               : "描述图像或新背景"
           }
           value={prompt}
-          onChange={(e) => {
-            setPrompt(e.target.value);
-            if (localHint) setLocalHint("");
-          }}
-          onKeyDown={(e) => {
-            if (e.key === "Enter" && !e.shiftKey) {
-              e.preventDefault();
-              handleGenerate();
-            }
-          }}
+          onChange={editPrompt}
+          onKeyDown={handlePromptKey}
         />
         <select
           className="wave-image-studio-ratio"

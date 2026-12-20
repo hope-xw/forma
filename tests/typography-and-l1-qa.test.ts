@@ -24,7 +24,7 @@ import {
   formaPackageBlob,
   readNativeDocument,
 } from "../src/infrastructure/native-document";
-import type { compileHtmlDraftInBrowser } from "../src/editor/html-forma-sandbox";
+import type { compileHtmlDraftInBrowser } from "../src/infrastructure/html-forma-sandbox";
 
 const empty: DesignDocument = {
   id: "shop",
@@ -52,7 +52,7 @@ test("Chinese storefront labels survive HTML measurement, transactions, save/reo
     );
     await page.goto("http://127.0.0.1/");
     const adapter = await build({
-      entryPoints: ["src/editor/html-forma-sandbox.ts"],
+      entryPoints: ["src/infrastructure/html-forma-sandbox.ts"],
       bundle: true,
       write: false,
       format: "iife",

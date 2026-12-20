@@ -91,9 +91,7 @@ export function DesignPlanBar({
                   .filter(Boolean)
                   .join(" · ")}
                 data-tip-side="bottom"
-                onClick={() => {
-                  if (id) onFocusNode?.(id);
-                }}
+                onClick={id && onFocusNode ? () => onFocusNode(id) : undefined}
               >
                 <StatusIcon size={13} aria-hidden="true" />
                 <span className="agent-plan-title">{screen.title}</span>

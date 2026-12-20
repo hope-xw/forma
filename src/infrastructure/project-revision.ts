@@ -1,5 +1,11 @@
+import { runtimeModules, playerModules } from "../compiler/runtime-sources";
+import type { ProjectRevisionPreview } from "../application/ports/delivery";
 import { strFromU8, strToU8, unzipSync } from "fflate";
 import { z } from "zod";
+export {
+  type ProjectConflict,
+  type ProjectRevisionPreview,
+} from "../application/ports/delivery";
 
 type Files = Record<string, Uint8Array>;
 export const maxProjectZipBytes = 512 * 1024 * 1024;
@@ -27,8 +33,14 @@ const developerFiles = new Set([
   "index.html",
   "tsconfig.json",
 ]);
+const runtimePaths = new Set([
+  ...runtimeModules,
+  ...playerModules,
+  "src/FileRouter.tsx",
+]);
 const generatedPath = (p: string) =>
-  /^(?:design(?:\.forma|-system)\.json|domain\/(?:smooth-corners|stroke-geometry)\.ts|src\/(?:code-connect\.json|tokens\.(?:css|ts)|design-images\.ts|prototype-machine\.ts|glass-artwork\.ts|pages\.ts|(?:Page[1-9]\d*|DesignPage)\.nodes\.json|(?:DesignPage|FormaRuntime|LiquidGlass|CornerSurface|FileRouter|PrototypePlayer|Page[1-9]\d*)\.tsx|components\/[a-z0-9-]+-[a-f0-9]{16}\.tsx|assets\/[^/]+))$/.test(
+  runtimePaths.has(p) ||
+  /^(?:design(?:\.forma|-system)\.json|src\/(?:code-connect\.json|tokens\.(?:css|ts)|design-images\.ts|pages\.ts|(?:Page[1-9]\d*|DesignPage)\.nodes\.json|(?:DesignPage|Page[1-9]\d*)\.tsx|components\/[a-z0-9-]+-[a-f0-9]{16}\.tsx|assets\/[^/]+))$/.test(
     p,
   );
 async function hash(bytes: Uint8Array) {
@@ -117,18 +129,6 @@ export function readSourceProject(bytes: Uint8Array) {
     throw Error("工程清单包含非生成文件");
   return { files, manifest };
 }
-export type ProjectConflict = {
-  path: string;
-  localContent: string;
-  incomingContent: string;
-};
-export type ProjectRevisionPreview = {
-  added: string[];
-  modified: string[];
-  removed: string[];
-  preserved: string[];
-  conflicts: ProjectConflict[];
-};
 type NextFiles = Record<string, string | Uint8Array>;
 type SourceProject = ReturnType<typeof readSourceProject>;
 function previewContent(data?: Uint8Array) {

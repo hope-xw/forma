@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { registerHooks } from "node:module";
 import { DOMParser } from "@xmldom/xmldom";
 import { act, createElement, Fragment } from "react";
-import { createRoot } from "react-dom/client";
+import { createRoot } from "./support/editor-client";
 import {
   buildManualEpisodeFromSelection,
   fileScopeId,
@@ -1713,23 +1713,12 @@ test("a retry after the final catalog transaction aborts uses its original commi
 });
 
 async function loadEditorViews() {
-  // Provide Vite's base URL and CSS handling when these views run under node:test.
+  // Provide CSS handling when these views run under node:test.
   const hooks = registerHooks({
     load(url, context, next) {
       if (url.endsWith(".css"))
         return { format: "module", source: "", shortCircuit: true };
-      const result = next(url, context);
-      if (new URL(url).pathname.endsWith("/PagesPanel.tsx")) {
-        const source =
-          typeof result.source === "string"
-            ? result.source
-            : Buffer.from(result.source as Uint8Array).toString();
-        return {
-          ...result,
-          source: 'import.meta.env = { BASE_URL: "/" };\n' + source,
-        };
-      }
-      return result;
+      return next(url, context);
     },
   });
   try {
@@ -1963,7 +1952,13 @@ test("reopening the mobile example from Pages invalidates a peer's mounted promo
     );
     assert.equal(receipt.durable, true);
     await assert.rejects(
-      readFileProjectEpisodes(fileKey, identity, () => true),
+      readFileProjectEpisodes(
+        await import("../src/infrastructure/project-memory-store"),
+        (await import("../src/infrastructure/browser-host")).browserHost,
+        fileKey,
+        identity,
+        () => true,
+      ),
       FileLifetimeMismatchError,
     );
     await assert.rejects(

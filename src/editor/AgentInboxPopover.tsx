@@ -1,55 +1,33 @@
-import { useEffect, useRef, useState } from "react";
+import {
+  useAgentInboxPopover,
+  useInboxTaskCard,
+  type AgentInboxPopoverProps,
+  type InboxTaskCardProps,
+} from "./useAgentInboxPopover";
+
 import { Inbox, LoaderCircle, Settings2, X } from "./icons";
 import {
   formatSkillLabel,
   formatTaskStateLabel,
   sortInboxTasks,
-  type BridgeInboxTask,
 } from "../application/external-bridge";
-import { useModalDialog } from "./useModalDialog";
 import "./external-bridge.css";
+export { type AgentInboxPopoverProps } from "./useAgentInboxPopover";
 
-export interface AgentInboxPopoverProps {
-  open: boolean;
-  onClose(): void;
-  connected: boolean;
-  tasks: BridgeInboxTask[];
-  onOpenIntegrations(): void;
-  onPreviewTaskProposal?: (task: BridgeInboxTask) => void;
-  onCompleteTask: (taskId: string) => Promise<void>;
-  onRejectTask: (taskId: string, reason?: string) => Promise<void>;
-}
+export function AgentInboxPopover(props: AgentInboxPopoverProps) {
+  const model = useAgentInboxPopover(props);
+  if (!model) return null;
+  const {
+    onClose,
+    connected,
+    tasks,
+    openIntegrations,
+    onPreviewTaskProposal,
+    onCompleteTask,
+    onRejectTask,
+    dialog,
+  } = model;
 
-export function AgentInboxPopover({
-  open,
-  onClose,
-  connected,
-  tasks,
-  onOpenIntegrations,
-  onPreviewTaskProposal,
-  onCompleteTask,
-  onRejectTask,
-}: AgentInboxPopoverProps) {
-  const dialog = useModalDialog(open, onClose, false);
-  const close = useRef(onClose);
-  close.current = onClose;
-  useEffect(() => {
-    if (!open) return;
-    const outside = (ev: PointerEvent) => {
-      if (
-        ev.target instanceof Node &&
-        !dialog.current?.contains(ev.target) &&
-        !(
-          ev.target instanceof Element &&
-          ev.target.closest('[aria-expanded="true"][aria-haspopup="dialog"]')
-        )
-      )
-        close.current();
-    };
-    document.addEventListener("pointerdown", outside);
-    return () => document.removeEventListener("pointerdown", outside);
-  }, [open, dialog]);
-  if (!open) return null;
   return (
     <div
       ref={dialog}
@@ -68,10 +46,7 @@ export function AgentInboxPopover({
           className="icon-btn icon-btn-sm"
           aria-label="连接设置"
           data-tip="连接设置"
-          onClick={() => {
-            onClose();
-            onOpenIntegrations();
-          }}
+          onClick={openIntegrations}
         >
           <Settings2 size={15} />
         </button>
@@ -120,37 +95,17 @@ const timeFormat = new Intl.DateTimeFormat("zh-CN", {
   minute: "2-digit",
 });
 
-function InboxTaskCard({
-  task,
-  connected,
-  onPreviewTaskProposal,
-  onCompleteTask,
-  onRejectTask,
-}: Pick<
-  AgentInboxPopoverProps,
-  "connected" | "onPreviewTaskProposal" | "onCompleteTask" | "onRejectTask"
-> & { task: BridgeInboxTask }) {
-  const [busy, setBusy] = useState<"complete" | "reject" | null>(null);
-  const [error, setError] = useState("");
-  const time = Date.parse(task.updatedAt);
-  const card = useRef<HTMLElement>(null);
-
-  async function respond(action: "complete" | "reject") {
-    if (busy || !connected) return;
-    // The action button disappears when the response is acknowledged. Keep
-    // keyboard focus in this popover so Escape still closes it.
-    card.current?.focus({ preventScroll: true });
-    setBusy(action);
-    setError("");
-    try {
-      if (action === "complete") await onCompleteTask(task.id);
-      else await onRejectTask(task.id);
-    } catch (err) {
-      setError(err instanceof Error ? err.message : String(err));
-    } finally {
-      setBusy(null);
-    }
-  }
+function InboxTaskCard(props: InboxTaskCardProps) {
+  const {
+    task,
+    connected,
+    onPreviewTaskProposal,
+    busy,
+    error,
+    time,
+    card,
+    respond,
+  } = useInboxTaskCard(props);
 
   return (
     <article

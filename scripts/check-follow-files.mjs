@@ -2251,7 +2251,7 @@ await run("toast", async () => {
 });
 await run("fault", async () => {
   await isolate(
-    `import {ErrorBoundary} from "./src/editor/ErrorBoundary.tsx";const Broken=({name})=>{if(window.broken===name)throw Error("故障 "+name);return <p>{name} 正常</p>};window.show=(name)=>{window.broken=name;root.render(<main>{["panel","modal","workspace"].map(k=><ErrorBoundary key={k} scope={k} getRecoveryDocument={k==="workspace"?()=>window.data:undefined} onReset={()=>{window.broken=""}}><Broken name={k}/></ErrorBoundary>)}</main>)};window.show("")`,
+    `import {ErrorBoundary} from "./src/editor/ErrorBoundary.tsx";import {recoveryAction} from "./src/application/recovery-action";import {exportRecoveryBackup} from "./src/infrastructure/file-actions";const Broken=({name})=>{if(window.broken===name)throw Error("故障 "+name);return <p>{name} 正常</p>};window.show=(name)=>{window.broken=name;root.render(<main>{["panel","modal","workspace"].map(k=><ErrorBoundary key={k} scope={k} onExportBackup={k==="workspace"?recoveryAction(()=>window.data,exportRecoveryBackup):undefined} onReset={()=>{window.broken=""}}><Broken name={k}/></ErrorBoundary>)}</main>)};window.show("")`,
   );
   const data = design([node("重新打开")], "异常恢复");
   await p.evaluate((d) => {

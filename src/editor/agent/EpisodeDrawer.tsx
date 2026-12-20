@@ -1,359 +1,36 @@
-import {
-  useCallback,
-  useEffect,
-  useLayoutEffect,
-  useMemo,
-  useRef,
-  useState,
-} from "react";
+import { useSvgPreview } from "../useSvgPreview";
+import { useEpisodeDrawer } from "./useEpisodeDrawer";
 import { FolderOpen, Pin, PinOff, Trash2, X } from "../icons";
-import type { DesignDocument } from "../../domain/document";
-import {
-  buildEpisodeFromAppliedProposal,
-  episodeIdentityKey,
-  resolveProjectMemoryScope,
-  type DesignEpisode,
-  type ProjectSpace,
-} from "../../agent/project-memory";
-import {
-  deleteDesignEpisode,
-  FileLifetimeMismatchError,
-  getFileProjectSpace,
-  isFileLifetimeMismatchError,
-  isProjectMemoryUnavailableError,
-  listScopeEpisodes,
-  saveDesignEpisodeWithReceipt,
-  updateDesignEpisode,
-  type EpisodeSaveReceipt,
-} from "../../infrastructure/project-memory-store";
-import {
-  episodeMentionLimitNote,
-  type PendingAgentProposal,
-} from "../CanvasAgentBar";
-import type { SessionIdentity } from "./agent-copy";
+import { episodeIdentityKey } from "../../agent/project-memory";
 
-export const lifetimeMismatchMessage =
-  "当前文件已在其他窗口删除或替换，请重新打开文件";
-export const sessionArchiveNote =
-  "本地持久存储暂不可用，本次记录仅暂存于当前会话";
-export const projectMemoryUnavailableNotice =
-  "本地设计记忆存储暂不可用，请在存储恢复后刷新。";
-
-export function projectMemoryReadErrorMessage(error: unknown): string {
-  if (
-    isProjectMemoryUnavailableError(error) ||
-    (error instanceof DOMException && error.name === "SecurityError")
-  )
-    return projectMemoryUnavailableNotice;
-  return `读取设计记忆失败：${error instanceof Error ? error.message : String(error)}`;
-}
-
-export async function archiveAppliedProposal(
-  proposal: PendingAgentProposal,
-  beforeDoc: DesignDocument,
-  afterDoc: DesignDocument,
-  fileKey: string,
-  sourceLifetimeToken?: string,
-  sourceDocumentEpoch?: number,
-  onReceipt?: (receipt: EpisodeSaveReceipt, lifetimeToken?: string) => void,
-): Promise<string> {
-  if (proposal.source !== "chat") return "";
-  const meta = proposal.episodeMeta;
-  try {
-    const episode = buildEpisodeFromAppliedProposal({
-      beforeDoc,
-      afterDoc,
-      createdRootIds: proposal.createdRootIds,
-      prompt: meta?.prompt || proposal.summary || "Forma AI 设计生成",
-      summary: proposal.summary,
-      mode: meta?.mode,
-      scopeProjectId: proposal.scopeProjectId,
-      sourceFileKey: fileKey,
-      sourceLifetimeToken,
-      sourceDocumentEpoch,
-      libraryId: meta?.targetLibraryId,
-      decisions: meta?.decisions,
-      customModules: meta?.customModules,
-      screenRoles: meta?.screenRoles,
-    });
-    const receipt = await saveDesignEpisodeWithReceipt(episode);
-    onReceipt?.(receipt, sourceLifetimeToken);
-    return receipt.durable
-      ? "已应用并存入设计记忆"
-      : `已应用，${sessionArchiveNote}`;
-  } catch (error) {
-    return `已应用，记录保存失败：${error instanceof Error ? error.message : String(error)}`;
-  }
-}
-
-const emptyEpisodes: DesignEpisode[] = [];
-
-// App owns this list across page changes. A standalone panel owns its own list.
-export function useEpisodeArchive(
-  fileKey: string,
-  documentId: string,
-  scopeId: string,
-  lifetimeInvalid: boolean,
-  onVerifiedRead?: () => void,
-  documentEpoch?: number,
-) {
-  const [fetchedEpisodes, setFetchedEpisodes] = useState(emptyEpisodes);
-  const [sessionArchivedEpisodes, setSessionArchivedEpisodes] = useState<
-    {
-      episode: DesignEpisode;
-      fileKey: string;
-      scopeId: string;
-      sequence: number;
-    }[]
-  >([]);
-  const session = useMemo(
-    () => ({ active: false, reads: 0, lastAppliedRead: 0, receipts: 0 }),
-    [fileKey, documentId, scopeId, lifetimeInvalid, documentEpoch],
-  );
-  useLayoutEffect(() => {
-    session.active = !lifetimeInvalid;
-    setSessionArchivedEpisodes([]);
-    return () => {
-      session.active = false;
-    };
-  }, [session, lifetimeInvalid]);
-  useLayoutEffect(() => {
-    setFetchedEpisodes(emptyEpisodes);
-  }, [fileKey, documentId, lifetimeInvalid, documentEpoch]);
-
-  const recordReceipt = useCallback(
-    (receipt: EpisodeSaveReceipt, lifetimeToken?: string) => {
-      const { episode } = receipt;
-      if (
-        receipt.durable ||
-        !session.active ||
-        episode.sourceFileKey !== fileKey ||
-        episode.sourceDocId !== documentId ||
-        episode.scopeProjectId !== scopeId ||
-        episode.sourceLifetimeToken !== lifetimeToken
-      )
-        return;
-      const row = {
-        episode,
-        fileKey,
-        scopeId,
-        sequence: ++session.receipts,
-      };
-      setSessionArchivedEpisodes((previous) => [
-        row,
-        ...previous.filter(
-          (other) =>
-            episodeIdentityKey(episode) !== episodeIdentityKey(other.episode),
-        ),
-      ]);
-    },
-    [session, fileKey, documentId, scopeId],
-  );
-
-  const beginRead = useCallback(() => {
-    const request = ++session.reads;
-    const acknowledgedBeforeRead = session.receipts;
-    return (rows: DesignEpisode[]) => {
-      if (!session.active || request < session.lastAppliedRead) return;
-      session.lastAppliedRead = request;
-      setFetchedEpisodes(rows);
-      // A slow refresh cannot discard a receipt acknowledged after it started.
-      setSessionArchivedEpisodes((previous) =>
-        previous.filter((row) => row.sequence > acknowledgedBeforeRead),
-      );
-      onVerifiedRead?.();
-    };
-  }, [session, onVerifiedRead]);
-
-  const episodes = useMemo(() => {
-    if (lifetimeInvalid) return emptyEpisodes;
-    const fetched = new Map<string, DesignEpisode | null>();
-    for (const ep of fetchedEpisodes) {
-      if (ep.scopeProjectId !== scopeId) continue;
-      const key = episodeIdentityKey(ep);
-      // Neither row is a safe drawer or picker target when its key is ambiguous.
-      fetched.set(key, fetched.has(key) ? null : ep);
-    }
-    const pending = sessionArchivedEpisodes
-      .filter(
-        (row) =>
-          row.fileKey === fileKey &&
-          row.scopeId === scopeId &&
-          row.episode.sourceDocId === documentId &&
-          !fetched.has(episodeIdentityKey(row.episode)),
-      )
-      .map((row) => row.episode);
-    return [
-      ...pending,
-      ...Array.from(fetched.values()).filter((ep) => ep !== null),
-    ];
-  }, [
-    fetchedEpisodes,
-    sessionArchivedEpisodes,
-    fileKey,
-    documentId,
-    scopeId,
-    lifetimeInvalid,
-  ]);
-
-  return useMemo(
-    () => ({
-      episodes,
-      pickerEpisodes: episodes.map((ep) => ({
-        ...ep,
-        id: episodeIdentityKey(ep),
-      })),
-      recordReceipt,
-      beginRead,
-    }),
-    [episodes, recordReceipt, beginRead],
-  );
-}
-
-export async function readFileProjectEpisodes(
-  fileKey: string,
-  identity: SessionIdentity & { expectedDocId: string },
-  isCurrent: () => boolean,
-) {
-  if (!isCurrent()) return;
-  const options = {
-    requireDurable: typeof indexedDB !== "undefined",
-    ...identity,
-    requireBoundLifetime: typeof indexedDB !== "undefined",
-  };
-  let project = await getFileProjectSpace(fileKey, options);
-  while (isCurrent()) {
-    const { scopeProjectId } = resolveProjectMemoryScope({ fileKey, project });
-    const episodes = await listScopeEpisodes(scopeProjectId, {
-      requireDurable: options.requireDurable,
-    });
-    if (!isCurrent()) return;
-    // Listing archives and reading the assignment use separate transactions.
-    const verified = await getFileProjectSpace(fileKey, options);
-    if (!isCurrent()) return;
-    if (verified?.id === project?.id)
-      return { project: verified, scopeProjectId, episodes };
-    project = verified;
-  }
-}
-
+import type { EpisodeDrawerProps } from "./useEpisodeArchive";
 function EpisodeThumbnail({ svg }: { svg: string }) {
-  const [url, setUrl] = useState("");
-  useEffect(() => {
-    const src = URL.createObjectURL(new Blob([svg], { type: "image/svg+xml" }));
-    setUrl(src);
-    return () => URL.revokeObjectURL(src);
-  }, [svg]);
+  const url = useSvgPreview(svg);
   return url ? <img className="agent-episode-thumb" src={url} alt="" /> : null;
 }
 
-export interface EpisodeDrawerProps {
-  episodes: DesignEpisode[];
-  activeProject?: ProjectSpace | null;
-  fileKey: string;
-  expectedDocId: string;
-  scopeProjectId: string;
-  resolveSessionIdentity(): Promise<SessionIdentity>;
-  fileLifetimeInvalid: boolean;
-  onMutationError(error: unknown): Promise<void>;
-  onArchive(): Promise<EpisodeSaveReceipt>;
-  onReference(ep: DesignEpisode): boolean;
-  onOpenFileBrowser?(): void;
-  onClose(): void;
-}
+export type { EpisodeDrawerProps } from "./useEpisodeArchive";
+export function EpisodeDrawer(props: EpisodeDrawerProps) {
+  const {
+    handleDrawerKeys,
+    episodes,
+    fileKey,
+    fileLifetimeInvalid,
+    referenceEpisode,
+    onOpenFileBrowser,
+    onClose,
+    query,
+    setQuery,
+    note,
 
-export function EpisodeDrawer({
-  episodes,
-  activeProject,
-  fileKey,
-  expectedDocId,
-  scopeProjectId,
-  resolveSessionIdentity,
-  fileLifetimeInvalid,
-  onMutationError,
-  onArchive,
-  onReference,
-  onOpenFileBrowser,
-  onClose,
-}: EpisodeDrawerProps) {
-  const [query, setQuery] = useState("");
-  const [note, setNote] = useState("");
-  const [saving, setSaving] = useState(false);
-  const searchRef = useRef<HTMLInputElement>(null);
-
-  async function mutationGuard(ep: DesignEpisode) {
-    if (fileLifetimeInvalid)
-      throw new FileLifetimeMismatchError(lifetimeMismatchMessage);
-    return {
-      expectedScopeId: scopeProjectId,
-      sourceFileKey: fileKey,
-      expectedDocId,
-      expectedSnapshotKey: ep.snapshotKey,
-      expectedIdentityKey: episodeIdentityKey(ep),
-      ...(await resolveSessionIdentity()),
-      requireBoundLifetime: typeof indexedDB !== "undefined",
-    };
-  }
-
-  useEffect(() => {
-    searchRef.current?.focus();
-  }, []);
-
-  const filtered = useMemo(() => {
-    const q = query.trim().toLowerCase();
-    if (!q) return episodes;
-    return episodes.filter((ep) =>
-      [
-        ep.title,
-        ep.summary,
-        ep.prompt,
-        ...ep.decisions.map((d) => d.question + " " + d.choice),
-        ep.sourceFileName,
-        ep.libraryName ?? "",
-        ...ep.tags,
-        ...ep.customModules,
-        ...ep.componentsUsed.map((c) => c.componentName),
-        ...ep.screens.map((s) => s.name),
-      ].some((value) => value.toLowerCase().includes(q)),
-    );
-  }, [episodes, query]);
-
-  async function refreshAfterError(error: unknown) {
-    const message = isFileLifetimeMismatchError(error)
-      ? lifetimeMismatchMessage
-      : error instanceof Error
-        ? error.message
-        : "无法更新历史设计记录";
-    setNote(message);
-    try {
-      await onMutationError(error);
-    } catch (refreshError) {
-      setNote(
-        `${message}；刷新列表失败：${refreshError instanceof Error ? refreshError.message : String(refreshError)}`,
-      );
-    }
-  }
-
-  async function archive() {
-    setSaving(true);
-    try {
-      const { episode: saved, durable } = await onArchive();
-      setNote(
-        durable ? `已归档「${saved.title}」到当前设计记忆` : sessionArchiveNote,
-      );
-    } catch (err) {
-      await refreshAfterError(err);
-    } finally {
-      setSaving(false);
-    }
-  }
-
-  const scopeTitle =
-    activeProject === undefined
-      ? "正在确认所属项目…"
-      : activeProject
-        ? `项目记忆 · ${activeProject.name}`
-        : "当前文件记忆";
+    saving,
+    searchRef,
+    filtered,
+    archive,
+    scopeTitle,
+    togglePinned,
+    deleteEpisode,
+  } = useEpisodeDrawer(props);
 
   return (
     <div
@@ -361,13 +38,7 @@ export function EpisodeDrawer({
       role="region"
       aria-label="项目历史需求档案"
       data-escape-local="true"
-      onKeyDown={(ev) => {
-        ev.stopPropagation();
-        if (ev.key === "Escape" && !ev.nativeEvent.isComposing) {
-          ev.preventDefault();
-          onClose();
-        }
-      }}
+      onKeyDown={handleDrawerKeys}
     >
       <div className="agent-memory-drawer-head">
         <span className="agent-memory-drawer-title" title={scopeTitle}>
@@ -500,13 +171,7 @@ export function EpisodeDrawer({
                 data-tip="@引用到对话"
                 data-tip-desc={ep.title}
                 data-tip-side="top"
-                onClick={() => {
-                  setNote(
-                    onReference(ep)
-                      ? `已引用「${ep.title}」`
-                      : episodeMentionLimitNote,
-                  );
-                }}
+                onClick={() => referenceEpisode(ep)}
               >
                 @引用
               </button>
@@ -517,21 +182,7 @@ export function EpisodeDrawer({
                 data-tip={ep.pinned ? "取消置顶" : "置顶保护"}
                 data-tip-side="top"
                 aria-pressed={!!ep.pinned}
-                onClick={async () => {
-                  try {
-                    if (
-                      !(await updateDesignEpisode(
-                        ep.id,
-                        { pinned: !ep.pinned },
-                        await mutationGuard(ep),
-                      ))
-                    )
-                      throw new Error("此记录已移除");
-                    setNote("");
-                  } catch (err) {
-                    await refreshAfterError(err);
-                  }
-                }}
+                onClick={() => togglePinned(ep)}
               >
                 {ep.pinned ? <PinOff size={13} /> : <Pin size={13} />}
               </button>
@@ -542,21 +193,7 @@ export function EpisodeDrawer({
                 data-tip="删除记录"
                 data-tip-side="top"
                 data-tip-desc={ep.title}
-                onClick={async () => {
-                  try {
-                    if (
-                      !(await deleteDesignEpisode(
-                        ep.id,
-                        await mutationGuard(ep),
-                      ))
-                    )
-                      throw new Error("此记录已移除");
-                    setNote(`已删除「${ep.title}」`);
-                    searchRef.current?.focus();
-                  } catch (err) {
-                    await refreshAfterError(err);
-                  }
-                }}
+                onClick={() => deleteEpisode(ep)}
               >
                 <Trash2 size={13} />
               </button>

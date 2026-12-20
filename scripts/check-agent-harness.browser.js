@@ -5,9 +5,9 @@ async (launcherPage) => {
   const path = await import("node:path");
   const { setTimeout: delay } = await import("node:timers/promises");
 
-  const repoRoot =
-    process.env.FORMA_REPO_ROOT ?? process.env.INIT_CWD ?? process.cwd();
-  const evidenceDir = path.join(repoRoot, "output/playwright/agent-harness");
+  // Keep downloads beside the receipt, including isolated runs and per-engine directories.
+  const outputRoot = process.cwd();
+  const evidenceDir = path.join(outputRoot, "output/playwright/agent-harness");
   await fs.mkdir(evidenceDir, { recursive: true });
 
   const retinaCtx = await launcherPage
@@ -647,7 +647,7 @@ async (launcherPage) => {
       button("导出 React 项目").click(),
     ]);
     const exportPath = path.join(
-      repoRoot,
+      outputRoot,
       "output/playwright/agent-harness-check.zip",
     );
     await fs.mkdir(path.dirname(exportPath), { recursive: true });

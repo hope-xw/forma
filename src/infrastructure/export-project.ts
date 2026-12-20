@@ -9,14 +9,23 @@ import {
   inspectSourceRevision,
 } from "./project-revision";
 import { Zip, ZipDeflate, ZipPassThrough, strToU8 } from "fflate";
-import viewSource from "../runtime/FormaRuntime.tsx?raw";
-import glassSource from "../runtime/LiquidGlass.tsx?raw";
-import cornerSource from "../runtime/CornerSurface.tsx?raw";
-import geometrySource from "../domain/smooth-corners.ts?raw";
+import { projectSources } from "../compiler/runtime-sources";
+import formaRuntimeSource from "../runtime/FormaRuntime.tsx?raw";
+import liquidGlassSource from "../runtime/LiquidGlass.tsx?raw";
+import cornerSurfaceSource from "../runtime/CornerSurface.tsx?raw";
+import smoothCornersSource from "../domain/smooth-corners.ts?raw";
 import strokeGeometrySource from "../domain/stroke-geometry.ts?raw";
-import artworkSource from "../runtime/glass-artwork.ts?raw";
-import playerSource from "../runtime/PrototypePlayer.tsx?raw";
-import machineSource from "../runtime/prototype-machine.ts?raw";
+import glassArtworkSource from "../runtime/glass-artwork.ts?raw";
+import runtimeModelSource from "../runtime/runtime-model.ts?raw";
+import runtimeControlsSource from "../runtime/runtime-controls.ts?raw";
+import runtimeHostSource from "../runtime/runtime-host.ts?raw";
+import runtimeLayoutSource from "../runtime/runtime-layout.ts?raw";
+import cornerModelSource from "../runtime/corner-surface.ts?raw";
+import glassLensSource from "../runtime/glass-lens.ts?raw";
+import useLiquidGlassSource from "../runtime/useLiquidGlass.ts?raw";
+import prototypePlayerSource from "../runtime/PrototypePlayer.tsx?raw";
+import usePrototypePlayerSource from "../runtime/usePrototypePlayer.ts?raw";
+import prototypeMachineSource from "../runtime/prototype-machine.ts?raw";
 import routerSource from "../runtime/FileRouter.tsx?raw";
 import {
   reactProjectFiles,
@@ -31,24 +40,32 @@ import type { ProtectedFlow } from "../domain/protected-flow";
 import { attachFlowCheck, type FlowExport } from "./flow-check";
 import checker from "./flow-check.mjs.txt?raw";
 
-const runtimeSource = {
-  "src/FormaRuntime.tsx": viewSource,
-  "src/LiquidGlass.tsx": glassSource,
-  "src/CornerSurface.tsx": cornerSource,
-  "domain/smooth-corners.ts": geometrySource,
-  "domain/stroke-geometry.ts": strokeGeometrySource,
-  "src/glass-artwork.ts": artworkSource,
-};
-
 async function projectArchive(
   document: DesignDocument,
   selection: string[] = [],
   scope: "selection" | "file" = "selection",
 ) {
-  const player = {
-    "src/PrototypePlayer.tsx": playerSource,
-    "src/prototype-machine.ts": machineSource,
+  const sources = {
+    "src/FormaRuntime.tsx": formaRuntimeSource,
+    "src/LiquidGlass.tsx": liquidGlassSource,
+    "src/CornerSurface.tsx": cornerSurfaceSource,
+    "domain/smooth-corners.ts": smoothCornersSource,
+    "domain/stroke-geometry.ts": strokeGeometrySource,
+    "src/glass-artwork.ts": glassArtworkSource,
+    "src/runtime-model.ts": runtimeModelSource,
+    "src/runtime-controls.ts": runtimeControlsSource,
+    "src/runtime-host.ts": runtimeHostSource,
+    "src/runtime-layout.ts": runtimeLayoutSource,
+    "src/corner-surface.ts": cornerModelSource,
+    "src/glass-lens.ts": glassLensSource,
+    "src/useLiquidGlass.ts": useLiquidGlassSource,
+    "src/PrototypePlayer.tsx": prototypePlayerSource,
+    "src/usePrototypePlayer.ts": usePrototypePlayerSource,
+    "src/prototype-machine.ts": prototypeMachineSource,
   };
+  const { runtime: runtimeSource, player } = projectSources(
+    (name) => sources[name],
+  );
   const original =
     scope === "file" ? document : pageForExport(document, selection);
   const doc = original.exportColorProfile

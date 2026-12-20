@@ -1,3 +1,4 @@
+import type { ReplacementBackup } from "../application/ports/files";
 import { parseDocument, type DesignDocument } from "../domain/document";
 import {
   nativeTextParts,
@@ -11,11 +12,7 @@ import {
   type StoredSnapshot,
 } from "./storage-parts";
 import { checkImageMetadata, verifyEncodedAsset } from "./verified-asset";
-
-export interface ReplacementBackup {
-  document: DesignDocument;
-  stillCurrent: () => boolean;
-}
+export { type ReplacementBackup } from "../application/ports/files";
 
 export function replacementCopy(original: DesignDocument, date = new Date()) {
   const stamp = date.toLocaleTimeString("zh-CN", { hour12: false });

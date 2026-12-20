@@ -1,10 +1,5 @@
-import {
-  lazy,
-  Suspense,
-  useMemo,
-  useSyncExternalStore,
-  type ComponentType,
-} from "react";
+import { useRuntimeRoute } from "./runtime-host";
+import { lazy, Suspense, useMemo, type ComponentType } from "react";
 import type { DesignAction } from "./FormaRuntime";
 
 export type ExportedPage = {
@@ -15,10 +10,6 @@ export type ExportedPage = {
     default: ComponentType<{ flow?: string; onAction?: DesignAction }>;
   }>;
 };
-function subscribe(onChange: () => void) {
-  window.addEventListener("hashchange", onChange);
-  return () => window.removeEventListener("hashchange", onChange);
-}
 export function FileRouter({
   pages,
   start,
@@ -30,11 +21,7 @@ export function FileRouter({
   screen?: string;
   onAction?: DesignAction;
 }) {
-  const hash = useSyncExternalStore(
-    subscribe,
-    () => location.hash.slice(1),
-    () => "",
-  );
+  const hash = useRuntimeRoute();
   const flow =
     screen ?? (hash ? new URLSearchParams(hash).get("screen") : start);
   const owner = pages.find((page) =>

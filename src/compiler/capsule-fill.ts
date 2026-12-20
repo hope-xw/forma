@@ -1,7 +1,7 @@
 import type { CSSProperties } from "react";
 import { roundedContour } from "../domain/stroke";
 import { cornerCurve } from "../domain/smooth-corners";
-import type { RuntimeNode } from "../runtime/FormaRuntime";
+import type { RuntimeNode } from "../runtime/runtime-model";
 import type { DesignNode } from "../domain/document";
 
 // Figma's saturated smooth corners reduce to circular arcs. The runtime uses

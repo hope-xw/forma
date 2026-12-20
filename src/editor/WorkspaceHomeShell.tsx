@@ -1,28 +1,17 @@
-import { lazy, Suspense, useEffect, useState } from "react";
+import { onBackdrop } from "./react-events";
+import {
+  type HomeIntegrationsGuideDialogProps,
+  useHomeIntegrationsGuideDialog,
+  useWorkspaceHomeShell,
+  type WorkspaceHomeShellProps,
+} from "./useWorkspaceHomeShell";
+import { lazy, Suspense } from "react";
 import { Cable, Plus, X } from "./icons";
-import { loadFonts } from "../infrastructure/font-import";
-import { readNativeDocument } from "../infrastructure/native-document";
-import {
-  fetchAgentStatus,
-  hasConfiguredAgentHint,
-  type AgentStatusResponse,
-} from "./agent-client";
-import { compactModelLabel } from "./agent/agent-copy";
-import { ErrorBoundary } from "./ErrorBoundary";
-import { createBrowserFile, newDesignFile } from "./file-actions";
-import {
-  createDesignTab,
-  createDocumentTab,
-  type OpenFileTab,
-} from "./FileBrowser";
-import { useModalDialog } from "./useModalDialog";
-import { WorkspaceHome, type WorkspaceHomeProps } from "./WorkspaceHome";
 
-export interface WorkspaceHomeShellProps {
-  onOpenFileTab?: OpenFileTab;
-  onOpenExampleTab?: WorkspaceHomeProps["onOpenExampleTab"];
-  openFileKeys?: ReadonlySet<string>;
-}
+import { ErrorBoundary } from "./ErrorBoundary";
+
+import { WorkspaceHome } from "./WorkspaceHome";
+export { type WorkspaceHomeShellProps } from "./useWorkspaceHomeShell";
 
 const ModelConfigModal = lazy(() =>
   import("./ModelConfigModal").then((m) => ({ default: m.ModelConfigModal })),
@@ -33,24 +22,15 @@ const ReleaseNotesDialog = lazy(() =>
   })),
 );
 
-function HomeIntegrationsGuideDialog({
-  open,
-  onClose,
-  onOpenFileTab,
-}: {
-  open: boolean;
-  onClose(): void;
-  onOpenFileTab?: OpenFileTab;
-}) {
-  const dialogRef = useModalDialog(open, onClose);
-  const [creating, setCreating] = useState(false);
-  if (!open) return null;
+function HomeIntegrationsGuideDialog(props: HomeIntegrationsGuideDialogProps) {
+  const model = useHomeIntegrationsGuideDialog(props);
+  if (!model) return null;
+  const { onClose, dialogRef, creating, createFromGuide } = model;
+
   return (
     <div
       className="agent-config-backdrop agent-integrations-backdrop"
-      onMouseDown={(event) => {
-        if (event.target === event.currentTarget) onClose();
-      }}
+      onMouseDown={onBackdrop(onClose)}
     >
       <div
         className="agent-config-modal agent-integrations-modal"
@@ -92,13 +72,7 @@ function HomeIntegrationsGuideDialog({
                 type="button"
                 className="primary"
                 disabled={creating}
-                onClick={() => {
-                  setCreating(true);
-                  const create = onOpenFileTab
-                    ? createDesignTab(onOpenFileTab, "blank").then(onClose)
-                    : newDesignFile({ preset: "blank" });
-                  void create.catch(() => setCreating(false));
-                }}
+                onClick={createFromGuide}
               >
                 <Plus size={14} />
                 新建设计并进入画布
@@ -114,49 +88,23 @@ function HomeIntegrationsGuideDialog({
   );
 }
 
-export function WorkspaceHomeShell({
-  onOpenFileTab,
-  onOpenExampleTab,
-  openFileKeys,
-}: WorkspaceHomeShellProps = {}) {
-  const [agentStatus, setAgentStatus] = useState<AgentStatusResponse | null>(
-    null,
-  );
-  const [modelConfigOpen, setModelConfigOpen] = useState(false);
-  const [integrationsOpen, setIntegrationsOpen] = useState(false);
-  const [releaseNotesOpen, setReleaseNotesOpen] = useState(false);
-  const appVersion = window.formaDesktop?.version || __FORMA_VERSION__;
-
-  useEffect(() => {
-    let active = true;
-    const controller = new AbortController();
-    void (async () => {
-      let shouldHydrate = hasConfiguredAgentHint();
-      if (!shouldHydrate && window.formaDesktop?.hasConfiguredAgent) {
-        try {
-          shouldHydrate = await window.formaDesktop.hasConfiguredAgent();
-        } catch {
-          shouldHydrate = false;
-        }
-      }
-      if (!shouldHydrate || !active) return;
-      try {
-        const status = await fetchAgentStatus(controller.signal);
-        if (active) setAgentStatus(status);
-      } catch {
-        /* Keep home usable when local agent service is offline. */
-      }
-    })();
-    return () => {
-      active = false;
-      controller.abort();
-    };
-  }, []);
-
-  const agentConnectedLabel =
-    agentStatus?.configured && agentStatus.activeProfile
-      ? compactModelLabel(agentStatus.activeProfile.selectedModel)
-      : null;
+export function WorkspaceHomeShell(props: WorkspaceHomeShellProps = {}) {
+  const {
+    onOpenFileTab,
+    onOpenExampleTab,
+    openFileKeys,
+    agentStatus,
+    setAgentStatus,
+    modelConfigOpen,
+    setModelConfigOpen,
+    integrationsOpen,
+    setIntegrationsOpen,
+    releaseNotesOpen,
+    setReleaseNotesOpen,
+    appVersion,
+    agentConnectedLabel,
+    openNativeFile,
+  } = useWorkspaceHomeShell(props);
 
   return (
     <>
@@ -168,13 +116,7 @@ export function WorkspaceHomeShell({
         onOpenModelConfig={() => setModelConfigOpen(true)}
         onOpenIntegrations={() => setIntegrationsOpen(true)}
         onOpenReleaseNotes={() => setReleaseNotesOpen(true)}
-        onOpenNativeFile={async (file, projectId) => {
-          const doc = await readNativeDocument(file);
-          await loadFonts(doc.fonts);
-          if (onOpenFileTab)
-            await createDocumentTab(onOpenFileTab, doc, projectId);
-          else location.assign(await createBrowserFile(doc, projectId));
-        }}
+        onOpenNativeFile={openNativeFile}
       />
       {modelConfigOpen && (
         <ErrorBoundary

@@ -1,5 +1,11 @@
 # Agent 事务协议、Design Agent Harness、零配置 MCP HTTP 与 A2A 运行时
 
+## 2026-12-21 · 文件内的画布对话与 React 运行时
+
+- [Agent 客户端](../src/infrastructure/agent-client.ts)和[外部会话](../src/infrastructure/external-session.ts)通过 [Agent](../src/application/ports/agent.ts) 与 [Bridge](../src/application/ports/bridge.ts) 接口接入。认证、ETag、旧版同步回退和中止处理留在适配器。请求与事务协议不变。
+- 规划完成时，[会话回调](../src/editor/agent/useCanvasScopeReady.ts)仅在同一文件、同一文档、当前活动标签、画布对话仍打开且文件仍有效时唤起完整对话。换文件、关闭和卸载后，旧通知不得影响新视图。宿主提供的图片配置入口继续由活动页接收。
+- MCP 与 A2A 的 `delivery.requiredFiles` 使用[共享清单](../src/compiler/runtime-sources.ts)。完整工程内含依赖，该数组为空。普通片段需要 `src/` 下的 `FormaRuntime.tsx`、`runtime-model.ts`、`runtime-controls.ts`、`runtime-host.ts`、`runtime-layout.ts`。带原型的片段还需要 `PrototypePlayer.tsx`、`usePrototypePlayer.ts`、`prototype-machine.ts`。旧工程升级沿用逐文件冲突处理，遇到同名开发文件须保留选择权。
+
 **2026-12-20 · 圆角（已实施并验收，Web 范围）**　[蓝图样式校验](../src/agent/blueprint-compiler.ts)接受 `cornerCurve` 四个枚举值 `circular`、`continuous`、`squircle`、`custom`。iOS 画板、矩形或按钮可设置 `{ "radius": 24, "cornerCurve": "continuous" }`。自定义平滑度 `cornerSmoothing` 为 0–1。未知类型不会进入补丁。[HTML 导入](../src/agent/html-to-forma.ts)优先读取有效的 `data-corner-curve`，也识别 `data-squircle`、CSS `squircle` 和 `superellipse(2)`。
 
 ## 2026-12-12 · 0.29.0 本机结构化输出与同时起稿

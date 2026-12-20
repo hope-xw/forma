@@ -1,3 +1,4 @@
+import { onBackdrop } from "./react-events";
 import { X } from "./icons";
 import { releaseNotes } from "./release-notes";
 import { useModalDialog } from "./useModalDialog";
@@ -11,12 +12,7 @@ export function ReleaseNotesDialog({
 }) {
   const ref = useModalDialog(true, close);
   return (
-    <div
-      className="modal-backdrop"
-      onPointerDown={(event) => {
-        if (event.target === event.currentTarget) close();
-      }}
-    >
+    <div className="modal-backdrop" onPointerDown={onBackdrop(close)}>
       <div
         ref={ref}
         className="file-browser release-notes-dialog"

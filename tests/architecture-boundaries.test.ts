@@ -188,8 +188,12 @@ test("runtime adapters stay separate from tools and host-only code", (t) => {
       ["server/generate.mts", 3],
       ["src/agent/nested/request.ts", 1],
       ["src/domain/barrel.ts", 1],
+      ["src/editor/client.ts", 1],
+      ["src/editor/client.ts", 2],
+      ["src/editor/client.ts", 3],
       ["src/editor/client.ts", 4],
       ["src/editor/client.ts", 5],
+      ["src/editor/legacy.cts", 1],
       ["src/infrastructure/store.ts", 1],
       ["src/main.tsx", 1],
     ],
@@ -345,4 +349,205 @@ test("SVG text wraps consistently without accessing the browser document", (t) =
     else Reflect.deleteProperty(globalThis, "document");
   });
   assert.equal(exportNodeToSvg(doc, label.id), svg);
+});
+
+test("editor imports cannot bypass the service port through types, aliases, workers or lazy paths", (t) => {
+  const root = fixture(t, {
+    "src/editor/nested/useFile.ts": [
+      'import type { File } from "../../infrastructure/storage";',
+      'export * from "/src/infrastructure/other";',
+      'import("@/infrastructure/client?raw");',
+      'const editor = require("../../infrastructure");',
+      'import("../../" + "infrastructure/split");',
+      'new URL("../../infrastructure/worker.ts", import.meta.url);',
+      "import(variableModule);",
+      'import type { Props } from "../File.js";',
+      'import("../nested-view");',
+      'import "../../main";',
+      'import type { FilePort } from "../../application/ports/files";',
+    ].join("\n"),
+    "src/editor/File.tsx": "export const File=()=> <div/>",
+    "src/editor/nested-view/index.tsx": "export const View=()=> <section/>",
+    "src/agent/session.ts": 'import "../infrastructure/storage";',
+    "src/runtime/playback.ts": 'import "../application/store";',
+    "src/compiler/render.ts":
+      'import type { Node } from "../runtime/Renderer";',
+    "src/runtime/Renderer.tsx": "export const Renderer=()=> <div/>",
+  });
+  const violations = checkArchitecture(root).violations;
+  const lines = (name: string) =>
+    violations
+      .filter((v) => v.file === name)
+      .map((v) => v.line)
+      .sort((a, b) => a - b);
+  assert.deepEqual(
+    lines("src/editor/nested/useFile.ts"),
+    [1, 2, 3, 4, 5, 6, 7, 8, 9, 10],
+  );
+  for (const name of [
+    "src/agent/session.ts",
+    "src/runtime/playback.ts",
+    "src/compiler/render.ts",
+  ])
+    assert.deepEqual(lines(name), [1]);
+});
+
+test("renderer capability checks include aliases, computed members, subscriptions and operation construction", (t) => {
+  const forbidden = [
+    'fetch("/api");',
+    'const load = globalThis["fet" + "ch"];',
+    'const host = window; host["localStorage"].setItem("x","1");',
+    "const { clipboard: copy } = navigator;",
+    'sessionStorage.removeItem("x");',
+    'new Worker("./file");',
+    "new FileReader();",
+    "URL.createObjectURL(blob);",
+    "window.formaDesktop?.closeCurrentWindow();",
+    'document.addEventListener("keydown", key);',
+    'signal?.["removeEventListener"]("change", fn);',
+    "window.dispatchEvent(event);",
+    "window.onkeydown=fn;",
+    "const off=source.subscribe(update);",
+    "makeSource().subscribe(update);",
+    "const { subscribe: start } = createSubscription();",
+    'useEditorPort("files");',
+    "new ResizeObserver(redraw);",
+    "editor.apply(operations);",
+    'e["attempt"](() => null);',
+    'const ops = [{type:"update" as const,id}];',
+    'const op = {"type":"setInstanceSlot",id};',
+    "const {mutate} = actions;",
+    "const button = <button onClick={async()=>await save()} />;",
+    "const { undo } = editor;",
+    "requestAnimationFrame(repaint);",
+    "window.setTimeout(commit, 10);",
+    "++pointer.current;",
+    "pending.current = next;",
+    "function View(){useEffect(fn);return null}",
+    "const request = new XMLHttpRequest();",
+    "const { indexedDB: db } = globalThis;",
+    'import { homeUrl } from "../application/ports/files";',
+    'import { transact as applyCommand } from "../domain/commands";',
+  ];
+  const root = fixture(t, {
+    "src/editor/View.tsx": forbidden.join("\n"),
+    "src/editor/controls.ts":
+      'window.addEventListener("click", fn);\nwindow.fetch("/tasks");',
+    "src/runtime/Player.tsx":
+      "window.open(address);\nconst online = navigator.onLine;\nnew ResizeObserver(draw);\nuseLayoutEffect(update);",
+    "src/application/tool.ts": 'sessionStorage.getItem("file");',
+    "src/editor/events.ts":
+      'window.addEventListener("click", fn);\nfetch("/api");',
+  });
+  const { violations } = checkArchitecture(root);
+  const lines = (file: string) =>
+    [
+      ...new Set(violations.filter((v) => v.file === file).map((v) => v.line)),
+    ].sort((a, b) => a - b);
+  assert.deepEqual(
+    lines("src/editor/View.tsx"),
+    forbidden.map((_, i) => i + 1),
+  );
+  assert.deepEqual(lines("src/editor/controls.ts"), [1, 2]);
+  assert.deepEqual(lines("src/runtime/Player.tsx"), [1, 2, 3, 4]);
+  assert.deepEqual(lines("src/application/tool.ts"), [1]);
+  assert.deepEqual(lines("src/editor/events.ts"), [2]);
+});
+
+test("presentation bindings, DOM measurement, type-only DTOs and injected actions remain valid", (t) => {
+  const root = fixture(t, {
+    "src/editor/View.tsx": [
+      'import type { FileSummary } from "../application/ports/files";',
+      'import {useView} from "./useView";',
+      'const label="window.fetch is not code";',
+      'const icon=new URL("./icon.svg",import.meta.url);',
+      "const {save,subscribe}=useView();",
+      "const rect=element.getBoundingClientRect();",
+      "const style=layout.apply(base);",
+      "const btn=<button onClick={()=>subscribe()} onKeyDown={save}>localStorage</button>;",
+    ].join("\n"),
+    "src/editor/useView.ts":
+      'import {useEditorPort} from "./useEditorPort";\nconst files=useEditorPort("files");\nconst save=()=>files.save(doc);',
+    "src/runtime/runtime-host.ts":
+      'window.addEventListener("hashchange", update);',
+    "src/infrastructure/browser-host.ts":
+      "async function save(){await fetch(url)}",
+    "src/main.tsx": 'import "./infrastructure/browser-host";',
+  });
+  assert.deepEqual(checkArchitecture(root).violations, []);
+});
+
+test("all editor, compiler and standalone runtime entries bundle without host implementations", async () => {
+  const { checkRendererBundles } = await import(
+    new URL("../scripts/check-renderer-isolation.mjs", import.meta.url).href
+  );
+  const bundles: Record<
+    string,
+    { entries: number; inputs: number; forbidden: string[] }
+  > = await checkRendererBundles();
+  for (const layer of ["editor", "runtime", "compiler"]) {
+    assert.ok(bundles[layer].entries > 0);
+    assert.ok(bundles[layer].inputs >= bundles[layer].entries);
+    assert.deepEqual(bundles[layer].forbidden, [], layer);
+  }
+});
+
+test("view access follows a renamed editor, computed actions and a port passed as ordinary props", (t) => {
+  const root = fixture(t, {
+    "src/editor/useEditor.ts":
+      'export function useEditor(){return {doc:"ok",align:()=>true}}',
+    "src/application/ports/files.ts":
+      "export interface FilePort{ save(key:string):void }",
+    "src/editor/View.tsx": [
+      'import type {useEditor} from "./useEditor";',
+      'import type {FilePort} from "../application/ports/files";',
+      "type Local = ReturnType<typeof useEditor>;",
+      "export function View(props:{source:Local,host:FilePort,open():void}) {",
+      "const renamed=props.source;",
+      "renamed.align();",
+      'const key="align"; const action=renamed[key];',
+      "const {align:wrapped}=renamed;",
+      "const {save:persist}=props.host;",
+      "props.host.save(renamed.doc);",
+      'function cancel(event:KeyboardEvent){if(event.key==="Escape")return true}',
+      "return <button onClick={props.open}>{renamed.doc}</button>;",
+      "}",
+    ].join("\n"),
+  });
+  assert.deepEqual(
+    checkArchitecture(root).violations.map((v) => [v.line, v.rule]),
+    [
+      ...[6, 7, 8, 9, 10].map((line) => [line, "view-access"]),
+      [11, "view-input"],
+    ],
+  );
+});
+
+test("JSX delegates propagation, pointer capture, focus and multi-step handlers in either renderer", (t) => {
+  const bad = [
+    "const stop = ev => ev.stopPropagation();",
+    "const hold = ev => ev.currentTarget.setPointerCapture(id);",
+    "const run = () => ref.current?.focus();",
+    "const id = crypto.randomUUID();",
+    "const add = <div onClick={() => { clear(); submit(); }} />;",
+    "const key = <input onKeyDown={function(event) { save(); }} />;",
+  ];
+  const valid = [
+    "const select = <button onClick={onBackdrop(close)} />;",
+    "const text = <input onChange={(e)=>setText(e.target.value)} />;",
+    "const hint = <button onClick={() => choose(item.id)} />;",
+  ];
+  const root = fixture(t, {
+    "src/editor/Field.tsx": [...bad, ...valid].join("\n"),
+    "src/runtime/Widget.tsx": [...bad, ...valid].join("\n"),
+    "src/editor/inputs.ts":
+      "const accept = e => {e.preventDefault();submit();};",
+  });
+  const { violations } = checkArchitecture(root);
+  for (const file of ["src/editor/Field.tsx", "src/runtime/Widget.tsx"])
+    assert.deepEqual(
+      violations.filter((v) => v.file === file).map((v) => [v.line, v.rule]),
+      bad.map((_, i) => [i + 1, "view-handler"]),
+    );
+  assert.equal(violations.length, bad.length * 2);
 });

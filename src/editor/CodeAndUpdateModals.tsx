@@ -1,13 +1,11 @@
-import { useMemo, useState } from "react";
+import { onBackdrop } from "./react-events";
+import {
+  type CodePreviewModalProps,
+  useCodePreviewModal,
+  type ProjectUpdateModalProps,
+  useProjectUpdateModal,
+} from "./useCodeAndUpdateModals";
 import { Check, Copy, Download, FileDiff, X } from "./icons";
-import type { DesignDocument } from "../domain/document";
-import { exportInteractiveReact, pageForExport } from "../compiler/runtime";
-import { exportTokenFiles } from "../compiler/design-tokens";
-import { exportReact } from "../compiler/react";
-import { download } from "../infrastructure/storage";
-import { applyReactProjectUpdate } from "../infrastructure/export-project";
-import type { ProjectRevisionPreview } from "../infrastructure/project-revision";
-import { useModalDialog } from "./useModalDialog";
 
 const KW_RE =
   /\b(import|export|from|default|function|return|const|let|var|type|interface|if|else|for|of|in|new|true|false|null|undefined|as|extends|switch|case|break)\b/g;
@@ -54,68 +52,23 @@ function highlightLine(line: string, isCss: boolean): React.ReactNode {
   return tokens.length ? tokens : " ";
 }
 
-export function CodePreviewModal({
-  doc,
-  selection,
-  close,
-}: {
-  doc: DesignDocument;
-  selection: string[];
-  close: () => void;
-}) {
-  const ref = useModalDialog(true, close);
-  const [activeTab, setActiveTab] = useState<"page" | "tokens" | "static">(
-    "page",
-  );
-  const [copyError, setCopyError] = useState("");
-  const [copied, setCopied] = useState(false);
-
-  const files = useMemo(() => {
-    const scoped = pageForExport(doc, selection);
-    const pageCode = exportInteractiveReact(scoped);
-    const tokenFiles = exportTokenFiles(scoped);
-    const tokensCss =
-      tokenFiles["src/tokens.css"] ??
-      Object.values(tokenFiles)[0] ??
-      "/* 当前文件暂无导出变量 Token */\n";
-    let staticCode = "";
-    try {
-      staticCode = exportReact(scoped);
-    } catch {
-      staticCode = "// 静态 JSX 预览不可用\n";
-    }
-    return {
-      page: { filename: "DesignPage.tsx", code: pageCode, isCss: false },
-      tokens: { filename: "tokens.css", code: tokensCss, isCss: true },
-      static: {
-        filename: "StaticComponent.tsx",
-        code: staticCode,
-        isCss: false,
-      },
-    };
-  }, [doc, selection]);
-
-  const current = files[activeTab];
-  const lines = useMemo(() => current.code.split("\n"), [current.code]);
-
-  async function copyCode() {
-    setCopyError("");
-    try {
-      await navigator.clipboard.writeText(current.code);
-      setCopied(true);
-      setTimeout(() => setCopied(false), 1600);
-    } catch {
-      setCopyError("浏览器未允许复制，可以下载当前源码文件。");
-    }
-  }
+export function CodePreviewModal(props: CodePreviewModalProps) {
+  const {
+    chooseTab,
+    handleCodeTabKey,
+    close,
+    ref,
+    activeTab,
+    copyError,
+    copied,
+    current,
+    lines,
+    copyCode,
+    saveCode,
+  } = useCodePreviewModal(props);
 
   return (
-    <div
-      className="modal-backdrop"
-      onMouseDown={(ev) => {
-        if (ev.target === ev.currentTarget) close();
-      }}
-    >
+    <div className="modal-backdrop" onMouseDown={onBackdrop(close)}>
       <div
         ref={ref}
         tabIndex={-1}
@@ -138,33 +91,10 @@ export function CodePreviewModal({
                 type="button"
                 role="tab"
                 tabIndex={activeTab === key ? 0 : -1}
-                onKeyDown={(ev) => {
-                  const tabs = Array.from(
-                    ev.currentTarget.parentElement!.querySelectorAll("button"),
-                  );
-                  const i = tabs.indexOf(ev.currentTarget);
-                  const next =
-                    ev.key === "Home"
-                      ? 0
-                      : ev.key === "End"
-                        ? tabs.length - 1
-                        : ev.key === "ArrowLeft"
-                          ? (i + tabs.length - 1) % tabs.length
-                          : ev.key === "ArrowRight"
-                            ? (i + 1) % tabs.length
-                            : -1;
-                  if (next < 0) return;
-                  ev.preventDefault();
-                  tabs[next].focus();
-                  tabs[next].click();
-                }}
+                onKeyDown={handleCodeTabKey}
                 aria-selected={activeTab === key}
                 className={activeTab === key ? "active" : ""}
-                onClick={() => {
-                  setCopyError("");
-                  setActiveTab(key);
-                  setCopied(false);
-                }}
+                onClick={() => chooseTab(key)}
               >
                 {label}
               </button>
@@ -204,13 +134,7 @@ export function CodePreviewModal({
           ))}
         </pre>
         <div style={{ display: "flex", gap: 8, justifyContent: "flex-end" }}>
-          <button
-            type="button"
-            className="primary"
-            onClick={() =>
-              download(current.filename, current.code, "text/plain")
-            }
-          >
+          <button type="button" className="primary" onClick={saveCode}>
             <Download size={13} /> 下载源码文件
           </button>
         </div>
@@ -219,52 +143,21 @@ export function CodePreviewModal({
   );
 }
 
-export function ProjectUpdateModal({
-  doc,
-  zipBytes,
-  preview,
-  close,
-  onError,
-}: {
-  doc: DesignDocument;
-  zipBytes: Uint8Array;
-  preview: ProjectRevisionPreview;
-  close: () => void;
-  onError: (message: string) => void;
-}) {
-  const ref = useModalDialog(true, close);
-  const [resolutions, setResolutions] = useState<
-    Record<string, "local" | "incoming">
-  >({});
-  const [busy, setBusy] = useState(false);
-
-  const unresolved = preview.conflicts.filter((c) => !resolutions[c.path]);
-
-  function resolveAll(choice: "local" | "incoming") {
-    const next: Record<string, "local" | "incoming"> = {};
-    for (const c of preview.conflicts) next[c.path] = choice;
-    setResolutions(next);
-  }
-
-  async function applyMerge() {
-    setBusy(true);
-    try {
-      await applyReactProjectUpdate(doc, zipBytes, resolutions);
-      close();
-    } catch (error) {
-      onError(String(error));
-    } finally {
-      setBusy(false);
-    }
-  }
+export function ProjectUpdateModal(props: ProjectUpdateModalProps) {
+  const {
+    preview,
+    close,
+    ref,
+    resolutions,
+    resolvePath,
+    busy,
+    unresolved,
+    resolveAll,
+    applyMerge,
+  } = useProjectUpdateModal(props);
 
   return (
-    <div
-      className="modal-backdrop"
-      onMouseDown={(ev) => {
-        if (ev.target === ev.currentTarget) close();
-      }}
-    >
+    <div className="modal-backdrop" onMouseDown={onBackdrop(close)}>
       <div
         ref={ref}
         tabIndex={-1}
@@ -339,12 +232,7 @@ export function ProjectUpdateModal({
                 <select
                   aria-label={`解决冲突 ${conflict.path}`}
                   value={resolutions[conflict.path] ?? ""}
-                  onChange={(ev) =>
-                    setResolutions({
-                      ...resolutions,
-                      [conflict.path]: ev.target.value as "local" | "incoming",
-                    })
-                  }
+                  onChange={(ev) => resolvePath(conflict.path, ev.target.value)}
                 >
                   <option value="" disabled>
                     选择处理方式

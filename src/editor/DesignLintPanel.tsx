@@ -1,4 +1,8 @@
-import { useMemo, useState } from "react";
+import {
+  useDesignLintPanel,
+  type DesignLintPanelProps,
+  type CategoryFilter,
+} from "./useDesignLintPanel";
 import {
   AlertCircle,
   AlertTriangle,
@@ -8,26 +12,9 @@ import {
   Wand2,
   X,
 } from "./icons";
-import type { DesignDocument } from "../domain/document";
-import type { Operation } from "../domain/commands";
-import {
-  checkDesigns,
-  type LintIssue,
-  type LintIssueKind,
-} from "../domain/design-lint";
-import { useModalDialog } from "./useModalDialog";
+import type { LintIssue } from "../domain/design-lint";
 import "./figma-panels.css";
-
-export interface DesignLintPanelProps {
-  open: boolean;
-  document: DesignDocument;
-  selectedIds: string[];
-  onClose(): void;
-  onFocusNode(id: string): void;
-  onApplyOperations(ops: Operation[]): void;
-}
-
-type CategoryFilter = "all" | LintIssueKind;
+export { type DesignLintPanelProps } from "./useDesignLintPanel";
 
 const CATEGORY_CHIPS: { key: CategoryFilter; label: string }[] = [
   { key: "all", label: "全部" },
@@ -59,60 +46,26 @@ function SeverityIcon({ severity }: { severity: LintIssue["severity"] }) {
   return <Info size={13} className="fp-lint-icon is-info" aria-hidden="true" />;
 }
 
-export function DesignLintPanel({
-  open,
-  document,
-  selectedIds,
-  onClose,
-  onFocusNode,
-  onApplyOperations,
-}: DesignLintPanelProps) {
-  const [scope, setScope] = useState<"page" | "selection">("page");
-  const [category, setCategory] = useState<CategoryFilter>("all");
-  const dialogRef = useModalDialog(open, onClose, false);
-
-  const effectiveScopeIds =
-    scope === "selection" && selectedIds.length > 0 ? selectedIds : undefined;
-
-  const allIssues = useMemo(
-    () => (open ? checkDesigns(document, effectiveScopeIds) : []),
-    [open, document, effectiveScopeIds],
-  );
-
-  const countsByKind = useMemo(() => {
-    const map: Record<CategoryFilter, number> = {
-      all: allIssues.length,
-      "unbound-color": 0,
-      "unbound-typography": 0,
-      "low-contrast": 0,
-      "generic-name": 0,
-    };
-    for (const issue of allIssues) map[issue.kind]++;
-    return map;
-  }, [allIssues]);
-
-  const visibleIssues = useMemo(
-    () =>
-      category === "all"
-        ? allIssues
-        : allIssues.filter((issue) => issue.kind === category),
-    [allIssues, category],
-  );
-
-  const fixableOps = useMemo(() => {
-    const ops: Operation[] = [];
-    for (const issue of visibleIssues) {
-      if (issue.fixOperations?.length) ops.push(...issue.fixOperations);
-    }
-    return ops;
-  }, [visibleIssues]);
-
-  const fixableCount = useMemo(
-    () => visibleIssues.filter((i) => Boolean(i.fixOperations?.length)).length,
-    [visibleIssues],
-  );
-
-  if (!open) return null;
+export function DesignLintPanel(props: DesignLintPanelProps) {
+  const model = useDesignLintPanel(props);
+  if (!model) return null;
+  const {
+    selectedIds,
+    onClose,
+    onFocusNode,
+    scope,
+    setScope,
+    category,
+    setCategory,
+    dialogRef,
+    allIssues,
+    countsByKind,
+    visibleIssues,
+    fixableOps,
+    fixableCount,
+    fixVisible,
+    fixIssue,
+  } = model;
 
   return (
     <div
@@ -142,9 +95,7 @@ export function DesignLintPanel({
                 : "当前列表暂无支持一键自动修复的问题"
             }
             data-tip-side="bottom"
-            onClick={() => {
-              if (fixableOps.length) onApplyOperations(fixableOps);
-            }}
+            onClick={fixVisible}
           >
             <Wand2 size={12} aria-hidden="true" />
             全部自动修复{fixableCount > 0 ? ` (${fixableCount})` : ""}
@@ -284,7 +235,7 @@ export function DesignLintPanel({
                   <button
                     type="button"
                     className="fp-lint-fix-btn"
-                    onClick={() => onApplyOperations(issue.fixOperations!)}
+                    onClick={() => fixIssue(issue)}
                   >
                     <Wand2 size={11} aria-hidden="true" />
                     一键修复

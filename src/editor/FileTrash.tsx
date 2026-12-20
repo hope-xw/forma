@@ -1,20 +1,12 @@
-import { useEffect, useRef, useState } from "react";
-import { createPortal } from "react-dom";
-import type { DeletedFile } from "../infrastructure/local-trash";
+import { onBackdrop } from "./react-events";
 import {
-  listDeletedFiles,
-  permanentlyDeleteFile,
-  restoreDeletedFile,
-} from "../infrastructure/storage";
-import { useModalDialog } from "./useModalDialog";
+  useDeleteConfirmation,
+  useFileTrash,
+  type DeleteConfirmationProps,
+  type FileTrashProps,
+} from "./useFileTrash";
 
-function problem(error: unknown) {
-  if (error instanceof DOMException && error.name === "QuotaExceededError")
-    return "本机空间不足，请释放空间后重试。";
-  return error instanceof Error
-    ? error.message
-    : "本机存储不可用，请稍后重试。";
-}
+import { createPortal } from "react-dom";
 
 function size(bytes: number) {
   if (bytes < 1024) return bytes + " B";
@@ -22,52 +14,24 @@ function size(bytes: number) {
   return (bytes / 1048576).toFixed(1) + " MB";
 }
 
-export function DeleteConfirmation({
-  name,
-  project,
-  permanent = false,
-  active = false,
-  close,
-  confirm,
-}: {
-  name: string;
-  project?: string;
-  permanent?: boolean;
-  active?: boolean;
-  close(): void;
-  confirm(): Promise<void>;
-}) {
-  const running = useRef(false);
-  const [busy, setBusy] = useState(false);
-  const [error, setError] = useState("");
-  const dismiss = () => {
-    if (!running.current) close();
-  };
-  const ref = useModalDialog(true, dismiss);
-  const action = permanent ? "永久删除" : "移至最近删除";
-  async function submit() {
-    if (running.current) return;
-    running.current = true;
-    setBusy(true);
-    setError("");
-    try {
-      await confirm();
-      close();
-    } catch (error) {
-      setError(
-        (permanent ? "未能永久删除。" : "原文件已保留。") + problem(error),
-      );
-    } finally {
-      running.current = false;
-      setBusy(false);
-    }
-  }
+export function DeleteConfirmation(props: DeleteConfirmationProps) {
+  const {
+    name,
+    project,
+    permanent,
+    active,
+    busy,
+    error,
+    dismiss,
+    ref,
+    action,
+    submit,
+  } = useDeleteConfirmation(props);
+
   return createPortal(
     <div
       className="modal-backdrop file-trash-overlay"
-      onPointerDown={(event) => {
-        if (event.target === event.currentTarget) dismiss();
-      }}
+      onPointerDown={onBackdrop(dismiss)}
     >
       <div
         className="file-trash-dialog"
@@ -108,72 +72,25 @@ export function DeleteConfirmation({
   );
 }
 
-export function FileTrash({
-  close,
-  refresh,
-}: {
-  close(): void;
-  refresh(): void;
-}) {
-  const [rows, setRows] = useState<DeletedFile[]>();
-  const [target, setTarget] = useState<DeletedFile>();
-  const [busy, setBusy] = useState(false);
-  const [message, setMessage] = useState("");
-  const [error, setError] = useState("");
-  const dismiss = () => {
-    if (!busy && !target) close();
-  };
-  const ref = useModalDialog(true, dismiss);
-  const closeButton = useRef<HTMLButtonElement>(null);
-  useEffect(() => {
-    let active = true;
-    listDeletedFiles().then(
-      (data) => {
-        if (active) setRows(data);
-      },
-      (err) => {
-        if (active) setError(problem(err));
-      },
-    );
-    return () => {
-      active = false;
-    };
-  }, []);
-  function removed(id: string) {
-    setRows((current) => current?.filter((row) => row.id !== id));
-    closeButton.current?.focus();
-  }
-  async function restore(row: DeletedFile) {
-    if (busy) return;
-    setBusy(true);
-    setMessage("");
-    setError("");
-    try {
-      const result = await restoreDeletedFile(row.id);
-      if (!result.retained) removed(row.id);
-      const place = result.project?.name ?? "未归类草稿";
-      setMessage(
-        (row.project && !result.project ? "原项目已移除。" : "") +
-          "已将「" +
-          result.name +
-          "」恢复到「" +
-          place +
-          "」。" +
-          (result.retained ? "原恢复记录未能清理，请核对后手动删除。" : ""),
-      );
-      refresh();
-    } catch (error) {
-      setError("恢复未完成。" + problem(error));
-    } finally {
-      setBusy(false);
-    }
-  }
+export function FileTrash(props: FileTrashProps) {
+  const {
+    rows,
+    target,
+    setTarget,
+    busy,
+    message,
+    error,
+    dismiss,
+    ref,
+    closeButton,
+    restore,
+    confirmDelete,
+  } = useFileTrash(props);
+
   return createPortal(
     <div
       className="modal-backdrop file-trash-overlay"
-      onPointerDown={(event) => {
-        if (event.target === event.currentTarget) dismiss();
-      }}
+      onPointerDown={onBackdrop(dismiss)}
     >
       <div
         className="file-trash-dialog file-trash-list"
@@ -241,12 +158,7 @@ export function FileTrash({
             project={target.project?.name}
             permanent
             close={() => setTarget(undefined)}
-            confirm={async () => {
-              await permanentlyDeleteFile(target.id);
-              removed(target.id);
-              setMessage("已永久删除「" + target.name + "」。");
-              setError("");
-            }}
+            confirm={confirmDelete}
           />
         )}
       </div>

@@ -23,7 +23,7 @@ import { createAgentHttpHandler } from "../server/agent-http";
 import { resolveMcpSession } from "../server/mcp";
 import { SkillRegistry } from "../server/skill-registry";
 import type { ExternalChatRequest } from "../src/editor/AgentPanel";
-import type { AgentChatRequest } from "../src/editor/agent-client";
+import type { AgentChatRequest } from "../src/infrastructure/agent-client";
 import type { AgentChatResult } from "../src/agent/design-engine";
 import type { RecalledEpisodePayload } from "../src/agent/context-builder";
 import {
@@ -2348,7 +2348,7 @@ test("panel and canvas send buttons both post the latest two-layer selection", a
   const { AgentPanel } = await loadAgentPanel(t);
   const { CanvasAgentBar } = await import("../src/editor/CanvasAgentBar");
   const { createElement, act, useState, Fragment } = await import("react");
-  const { createRoot } = await import("react-dom/client");
+  const { createRoot } = await import("./support/editor-client");
   const doc = createStarter();
   const api = fixture(t, async (url, init) => {
     if (String(url).endsWith("/models"))

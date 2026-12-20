@@ -1,15 +1,7 @@
 import { Network } from "../icons";
-import type { ManagedCliId } from "../../agent/harness/types";
 
-export interface CanvasEngineOptions {
-  managedCli?: ManagedCliId;
-  explorationCount: 1 | 3;
-  setExplorationCount(count: 1 | 3): void;
-  parallelPages: boolean;
-  parallelPageLimit: 2 | 3 | 4;
-  toggleParallelPages(): void;
-}
-
+import type { CanvasEngineOptions } from "./models";
+export { type CanvasEngineOptions } from "./models";
 export function ParallelPagesButton({
   options,
   busy,

@@ -1,5 +1,8 @@
-import type { PersistedAgentTurn } from "../../agent/harness/types";
-import { download } from "../../infrastructure/storage";
+import {
+  type DeliveryFilesCardProps,
+  useDeliveryFilesCard,
+} from "./useDeliveryFilesCard";
+
 import {
   AlertTriangle,
   Download,
@@ -9,16 +12,10 @@ import {
   LocateFixed,
 } from "../icons";
 
-export function DeliveryFilesCard({
-  delivery,
-  locate,
-  preview,
-}: {
-  delivery: NonNullable<PersistedAgentTurn["delivery"]>;
-  locate?(id: string): void;
-  preview?(id: string): void;
-}) {
-  const { startId, files } = delivery;
+export function DeliveryFilesCard(props: DeliveryFilesCardProps) {
+  const { locate, preview, startId, files, downloadAttachment } =
+    useDeliveryFilesCard(props);
+
   return (
     <div
       className="agent-scope-card agent-files"
@@ -42,7 +39,7 @@ export function DeliveryFilesCard({
             data-tip={project ? "下载 React 工程" : "下载可编辑设计稿"}
             data-tip-desc={filename}
             data-tip-side="top"
-            onClick={() => download(filename, blob)}
+            onClick={() => downloadAttachment(filename, blob)}
           >
             <Icon size={16} aria-hidden="true" />
             <span>

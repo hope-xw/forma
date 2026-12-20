@@ -1,29 +1,16 @@
+import { stopPropagation } from "./react-events";
+import {
+  useViewOptionsMenu,
+  type CanvasViewOptions,
+  type ViewOptionsMenuProps,
+} from "./useViewOptionsMenu";
 import { MIN_ZOOM, MAX_ZOOM } from "../domain/geometry";
 import { clampZoom } from "../application/canvas-camera";
-import { useEffect, useRef, useState, type KeyboardEvent } from "react";
 import { Check, ChevronDown, Eye, EyeOff } from "./icons";
 import "./figma-panels.css";
+export { type CanvasViewOptions } from "./useViewOptionsMenu";
 
-export interface CanvasViewOptions {
-  showMinimap?: boolean;
-  showRulers: boolean;
-  showPixelGrid: boolean;
-  showLayoutGuides: boolean;
-  outlineMode: boolean;
-  snapEnabled: boolean;
-  showComments: boolean;
-}
-
-export interface ViewOptionsMenuProps {
-  zoom: number;
-  options: CanvasViewOptions;
-  onZoomChange(z: number): void;
-  onFit(): void;
-  onFitSelection(): void;
-  onToggleOption(key: keyof CanvasViewOptions): void;
-  onToggleUI(): void;
-  uiHidden: boolean;
-}
+export { type ViewOptionsMenuProps } from "./useViewOptionsMenu";
 
 const ZOOM_PRESETS = [0.25, 0.5, 1, 2] as const;
 
@@ -41,75 +28,30 @@ const VIEW_TOGGLES: {
   { key: "showComments", label: "显示画布评论", kbd: "⇧C" },
 ];
 
-export function ViewOptionsMenu({
-  zoom,
-  options,
-  onZoomChange,
-  onFit,
-  onFitSelection,
-  onToggleOption,
-  onToggleUI,
-  uiHidden,
-}: ViewOptionsMenuProps) {
-  const [open, setOpen] = useState(false);
-  const rootRef = useRef<HTMLDivElement>(null);
-  const triggerRef = useRef<HTMLButtonElement>(null);
-  const menuRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    if (!open) return;
-    const onPointerDown = (event: PointerEvent) => {
-      if (!rootRef.current?.contains(event.target as Node)) {
-        setOpen(false);
-      }
-    };
-    const onKeyDown = (event: globalThis.KeyboardEvent) => {
-      if (event.isComposing || event.keyCode === 229) return;
-      if (event.key === "Escape") {
-        event.preventDefault();
-        event.stopPropagation();
-        setOpen(false);
-        triggerRef.current?.focus();
-      }
-    };
-    document.addEventListener("pointerdown", onPointerDown, true);
-    document.addEventListener("keydown", onKeyDown, true);
-    return () => {
-      document.removeEventListener("pointerdown", onPointerDown, true);
-      document.removeEventListener("keydown", onKeyDown, true);
-    };
-  }, [open]);
-
-  const handleMenuKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
-    const items = Array.from(
-      menuRef.current?.querySelectorAll<HTMLButtonElement>(
-        'button[role="menuitem"]:not(:disabled), button[role="menuitemcheckbox"]:not(:disabled)',
-      ) ?? [],
-    );
-    if (!items.length) return;
-    const current = items.indexOf(document.activeElement as HTMLButtonElement);
-    if (event.key === "ArrowDown") {
-      event.preventDefault();
-      items[(current + 1 + items.length) % items.length]?.focus();
-    } else if (event.key === "ArrowUp") {
-      event.preventDefault();
-      items[(current - 1 + items.length) % items.length]?.focus();
-    } else if (event.key === "Home") {
-      event.preventDefault();
-      items[0]?.focus();
-    } else if (event.key === "End") {
-      event.preventDefault();
-      items[items.length - 1]?.focus();
-    }
-  };
-
-  const pct = Math.round(zoom * 100);
+export function ViewOptionsMenu(props: ViewOptionsMenuProps) {
+  const {
+    chooseZoom,
+    fitPage,
+    fitSelection,
+    togglePanels,
+    zoom,
+    options,
+    onToggleOption,
+    uiHidden,
+    open,
+    setOpen,
+    rootRef,
+    triggerRef,
+    menuRef,
+    handleMenuKeyDown,
+    pct,
+  } = useViewOptionsMenu(props);
 
   return (
     <div
       ref={rootRef}
       className="fp-view-menu-wrap"
-      onPointerDown={(event) => event.stopPropagation()}
+      onPointerDown={stopPropagation}
     >
       <button
         ref={triggerRef}
@@ -146,10 +88,7 @@ export function ViewOptionsMenu({
                   role="menuitem"
                   className={`fp-view-preset-btn ${active ? "is-active" : ""}`}
                   aria-label={`缩放至 ${label}`}
-                  onClick={() => {
-                    onZoomChange(preset);
-                    setOpen(false);
-                  }}
+                  onClick={() => chooseZoom(preset)}
                 >
                   {label}
                 </button>
@@ -162,10 +101,7 @@ export function ViewOptionsMenu({
             role="menuitem"
             className="fp-menu-item"
             disabled={zoom >= MAX_ZOOM}
-            onClick={() => {
-              onZoomChange(clampZoom(zoom * 1.25));
-              setOpen(false);
-            }}
+            onClick={() => chooseZoom(clampZoom(zoom * 1.25))}
           >
             <span className="fp-menu-check" aria-hidden="true" />
             <span className="fp-menu-label">放大画布</span>
@@ -177,10 +113,7 @@ export function ViewOptionsMenu({
             role="menuitem"
             className="fp-menu-item"
             disabled={zoom <= MIN_ZOOM}
-            onClick={() => {
-              onZoomChange(clampZoom(zoom / 1.25));
-              setOpen(false);
-            }}
+            onClick={() => chooseZoom(clampZoom(zoom / 1.25))}
           >
             <span className="fp-menu-check" aria-hidden="true" />
             <span className="fp-menu-label">缩小画布</span>
@@ -191,10 +124,7 @@ export function ViewOptionsMenu({
             type="button"
             role="menuitem"
             className="fp-menu-item"
-            onClick={() => {
-              onZoomChange(1);
-              setOpen(false);
-            }}
+            onClick={() => chooseZoom(1)}
           >
             <span className="fp-menu-check" aria-hidden="true" />
             <span className="fp-menu-label">实际大小 (100%)</span>
@@ -205,10 +135,7 @@ export function ViewOptionsMenu({
             type="button"
             role="menuitem"
             className="fp-menu-item"
-            onClick={() => {
-              onFit();
-              setOpen(false);
-            }}
+            onClick={fitPage}
           >
             <span className="fp-menu-check" aria-hidden="true" />
             <span className="fp-menu-label">适应全部画板</span>
@@ -219,10 +146,7 @@ export function ViewOptionsMenu({
             type="button"
             role="menuitem"
             className="fp-menu-item"
-            onClick={() => {
-              onFitSelection();
-              setOpen(false);
-            }}
+            onClick={fitSelection}
           >
             <span className="fp-menu-check" aria-hidden="true" />
             <span className="fp-menu-label">适应选区</span>
@@ -263,10 +187,7 @@ export function ViewOptionsMenu({
             role="menuitemcheckbox"
             aria-checked={uiHidden}
             className={`fp-menu-item ${uiHidden ? "is-checked" : ""}`}
-            onClick={() => {
-              onToggleUI();
-              setOpen(false);
-            }}
+            onClick={togglePanels}
           >
             <span className="fp-menu-check" aria-hidden="true">
               {uiHidden ? <Eye size={12} /> : <EyeOff size={12} />}

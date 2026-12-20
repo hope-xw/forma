@@ -1,21 +1,19 @@
-import { useEffect, useRef, useState } from "react";
+import { onBackdrop, takeFiles } from "./react-events";
+import {
+  type SkillInstructionsProps,
+  useSkillInstructions,
+  type ImportSkillFormProps,
+  useImportSkillForm,
+  type SkillsModalProps,
+  useSkillsModal,
+} from "./useSkillsModal";
+import { useState } from "react";
 import { createPortal } from "react-dom";
 import { BookOpen, ChevronRight, RefreshCw, X } from "./icons";
-import {
-  deleteSkill,
-  fetchSkillDetail,
-  fetchSkills,
-  importSkill,
-  rescanSkills,
-  setSkillEnabled,
-  updateSkillSettings,
-  type ImportSkillPayload,
-  type SkillCompatibilityLevel,
-  type SkillDetail,
-  type SkillsListResponse,
-  type SkillSummary,
-} from "./agent-client";
-import { useModalDialog } from "./useModalDialog";
+import type {
+  SkillCompatibilityLevel,
+  SkillSummary,
+} from "../application/ports/agent";
 import "./agent-ui.css";
 
 const example = `---
@@ -62,7 +60,6 @@ const unassessedBadge = {
   color: "",
   description: "当前服务尚未提供此技能的兼容报告。",
 };
-type Resource = { path: string; content: string };
 
 function resourceSummary(skill: SkillSummary) {
   const counts = skill.compatibility?.resourceCounts;
@@ -77,20 +74,9 @@ function resourceSummary(skill: SkillSummary) {
     .join(" · ");
 }
 
-function SkillInstructions({ id }: { id: string }) {
-  const [detail, setDetail] = useState<SkillDetail | null>(null);
-  const [error, setError] = useState("");
-  useEffect(() => {
-    const controller = new AbortController();
-    void fetchSkillDetail(id, controller.signal)
-      .then((data) => {
-        if (!controller.signal.aborted) setDetail(data);
-      })
-      .catch((err) => {
-        if (!controller.signal.aborted) setError(err.message);
-      });
-    return () => controller.abort();
-  }, [id]);
+function SkillInstructions(props: SkillInstructionsProps) {
+  const { detail, error } = useSkillInstructions(props);
+
   if (error)
     return (
       <p className="agent-config-error" role="alert">
@@ -195,39 +181,24 @@ function SkillCard({
   );
 }
 
-function ImportSkillForm({
-  busy,
-  submit,
-}: {
-  busy: boolean;
-  submit(payload: ImportSkillPayload): void;
-}) {
-  const [mode, setMode] = useState<"text" | "path">("text");
-  const [markdown, setMarkdown] = useState("");
-  const [resources, setResources] = useState<Resource[]>([]);
-  const [directory, setDirectory] = useState("");
-  const [reading, setReading] = useState(false);
-  const [error, setError] = useState("");
-  async function readFiles(files: File[], manifest: boolean) {
-    if (!files.length) return;
-    setReading(true);
-    setError("");
-    try {
-      if (manifest) setMarkdown(await files[0].text());
-      else {
-        const existing = new Map(resources.map((r) => [r.path, r]));
-        for (const file of files) {
-          const path = "references/" + file.name;
-          existing.set(path, { path, content: await file.text() });
-        }
-        setResources(Array.from(existing.values()));
-      }
-    } catch {
-      setError("读取文件失败，请重新选择文件");
-    } finally {
-      setReading(false);
-    }
-  }
+function ImportSkillForm(props: ImportSkillFormProps) {
+  const {
+    loadExample,
+    busy,
+    submit,
+    mode,
+    setMode,
+    markdown,
+    setMarkdown,
+    resources,
+    setResources,
+    directory,
+    setDirectory,
+    reading,
+    error,
+    readFiles,
+  } = useImportSkillForm(props);
+
   return (
     <fieldset
       className="agent-step agent-skill-form"
@@ -260,10 +231,9 @@ function ImportSkillForm({
             <input
               type="file"
               accept=".md"
-              onChange={(e) => {
-                void readFiles(Array.from(e.target.files ?? []), true);
-                e.target.value = "";
-              }}
+              onChange={takeFiles((files) =>
+                readFiles(Array.from(files ?? []), true),
+              )}
             />
           </label>
           <label className="agent-field-label">
@@ -283,10 +253,9 @@ function ImportSkillForm({
               multiple
               accept=".md,.txt,.json,.csv,.tsv,.svg"
               aria-describedby="agent-skill-upload-help"
-              onChange={(e) => {
-                void readFiles(Array.from(e.target.files ?? []), false);
-                e.target.value = "";
-              }}
+              onChange={takeFiles((files) =>
+                readFiles(Array.from(files ?? []), false),
+              )}
             />
           </label>
           <p className="agent-skill-meta" id="agent-skill-upload-help">
@@ -361,10 +330,7 @@ function ImportSkillForm({
         <button
           type="button"
           className="agent-btn-secondary"
-          onClick={() => {
-            setMarkdown(example);
-            setMode("text");
-          }}
+          onClick={() => loadExample(example)}
         >
           一键填入示例
         </button>
@@ -373,66 +339,27 @@ function ImportSkillForm({
   );
 }
 
-export function SkillsModal({
-  onClose,
-  onListChange,
-}: {
-  onClose(): void;
-  onListChange(skills: SkillSummary[]): void;
-}) {
-  const dialog = useModalDialog(true, onClose);
-  const [tab, setTab] = useState<"list" | "import">("list");
-  const [data, setData] = useState<SkillsListResponse | null>(null);
-  const [busy, setBusy] = useState(true);
-  const [error, setError] = useState("");
-  const [notice, setNotice] = useState("");
-  const [revision, setRevision] = useState(0);
-  const request = useRef<AbortController | null>(null);
-  const notify = useRef(onListChange);
-  notify.current = onListChange;
-  async function load(
-    action: (signal: AbortSignal) => Promise<SkillsListResponse>,
-    success?: string,
-    optimistic?: (prev: SkillsListResponse) => SkillsListResponse,
-  ) {
-    request.current?.abort();
-    const controller = new AbortController();
-    request.current = controller;
-    const previous = data;
-    if (optimistic && previous) setData(optimistic(previous));
-    setBusy(true);
-    setError("");
-    setNotice("");
-    try {
-      const response = await action(controller.signal);
-      if (controller.signal.aborted) return;
-      setData(response);
-      notify.current(response.skills);
-      setRevision((prev) => prev + 1);
-      if (success) {
-        setNotice(success);
-        setTab("list");
-      }
-    } catch (err) {
-      if (!controller.signal.aborted) {
-        if (optimistic && previous) setData(previous);
-        setError(err instanceof Error ? err.message : "技能请求失败");
-      }
-    } finally {
-      if (!controller.signal.aborted) setBusy(false);
-    }
-  }
-  useEffect(() => {
-    void load(fetchSkills);
-    return () => request.current?.abort();
-  }, []);
+export function SkillsModal(props: SkillsModalProps) {
+  const {
+    showTab,
+    portal,
+    onClose,
+    dialog,
+    tab,
+    data,
+    busy,
+    error,
+    notice,
+    revision,
+    toggleExternalDirectories,
+    rescan,
+    toggleSkill,
+    removeSkill,
+    addSkill,
+  } = useSkillsModal(props);
+
   return createPortal(
-    <div
-      className="agent-config-backdrop"
-      onMouseDown={(e) => {
-        if (e.target === e.currentTarget) onClose();
-      }}
-    >
+    <div className="agent-config-backdrop" onMouseDown={onBackdrop(onClose)}>
       <div
         ref={dialog}
         className="agent-config-modal agent-skills-modal"
@@ -461,11 +388,7 @@ export function SkillsModal({
                 aria-selected={t === tab}
                 className={t === tab ? "active" : ""}
                 disabled={busy}
-                onClick={() => {
-                  setTab(t);
-                  setError("");
-                  setNotice("");
-                }}
+                onClick={() => showTab(t)}
               >
                 {t === "list" ? "已发现技能" : "导入第三方 Skill"}
               </button>
@@ -504,24 +427,7 @@ export function SkillsModal({
                     role="switch"
                     checked={data?.settings.scanExternalStandardDirs ?? false}
                     disabled={busy || !data}
-                    onChange={(e) => {
-                      const scanExternalStandardDirs = e.target.checked;
-                      void load(
-                        (signal) =>
-                          updateSkillSettings(
-                            { scanExternalStandardDirs },
-                            signal,
-                          ),
-                        undefined,
-                        (prev) => ({
-                          ...prev,
-                          settings: {
-                            ...prev.settings,
-                            scanExternalStandardDirs,
-                          },
-                        }),
-                      );
-                    }}
+                    onChange={toggleExternalDirectories}
                   />
                   扫描本机通用目录
                 </label>
@@ -529,7 +435,7 @@ export function SkillsModal({
                   type="button"
                   className="agent-btn-secondary"
                   disabled={busy}
-                  onClick={() => void load(rescanSkills, "扫描完成")}
+                  onClick={rescan}
                 >
                   <RefreshCw size={12} />
                   重新扫描
@@ -558,45 +464,17 @@ export function SkillsModal({
                   revision={revision}
                   skill={skill}
                   busy={busy}
-                  toggle={() => {
-                    const nextEnabled = !skill.enabled;
-                    void load(
-                      (signal) =>
-                        setSkillEnabled(skill.id, nextEnabled, signal),
-                      undefined,
-                      (prev) => ({
-                        ...prev,
-                        skills: prev.skills.map((item) =>
-                          item.id === skill.id
-                            ? { ...item, enabled: nextEnabled }
-                            : item,
-                        ),
-                      }),
-                    );
-                  }}
-                  remove={() =>
-                    void load(
-                      (signal) => deleteSkill(skill.id, signal),
-                      "已删除 " + skill.name,
-                    )
-                  }
+                  toggle={() => toggleSkill(skill)}
+                  remove={() => removeSkill(skill)}
                 />
               ))}
             </>
           ) : (
-            <ImportSkillForm
-              busy={busy}
-              submit={(payload) =>
-                void load(
-                  (signal) => importSkill(payload, signal),
-                  "技能已导入",
-                )
-              }
-            />
+            <ImportSkillForm busy={busy} submit={addSkill} />
           )}
         </div>
       </div>
     </div>,
-    document.querySelector(".app[data-theme]") ?? document.body,
+    portal,
   );
 }

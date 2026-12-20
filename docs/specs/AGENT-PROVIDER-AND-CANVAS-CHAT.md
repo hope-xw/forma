@@ -1,15 +1,21 @@
 # Forma 多模型配置、能力识别与画布对话设计规格
 
-- **最近更新日期**：2026-12-19
+- **最近更新日期**：2026-12-21
 - **状态**：已实施并验收（v2.4：Design Agent Harness 实时流式架构、Direct-to-Canvas 单步撤销、透明时间轴与施工 HUD、多会话持久化与自动压缩；单测 + HTTP/Bridge 集成测试 + 生产构建 + 真实浏览器端到端验收）
 - **关联源码**：
   - Design Agent Harness：[src/agent/harness/](../../src/agent/harness/index.ts)、[agent-bridge.ts](../../server/agent-bridge.ts)、[agent-turn-history.ts](../../src/application/agent-turn-history.ts)、[agent-session-store.ts](../../src/infrastructure/agent-session-store.ts)
   - 后端供应商与能力真相源：[provider-registry.ts](../../src/agent/provider-registry.ts)、[model-catalog.ts](../../src/agent/model-catalog.ts)、[capabilities.ts](../../src/agent/capabilities.ts)、[adapters.ts](../../src/agent/adapters.ts)
   - 工具调用与蓝图引擎：[forma-tools.ts](../../src/agent/forma-tools.ts)、[context-builder.ts](../../src/agent/context-builder.ts)、[blueprint-compiler.ts](../../src/agent/blueprint-compiler.ts)、[design-engine.ts](../../src/agent/design-engine.ts)
   - 第三方技能与本地安全存储：[skills.ts](../../src/agent/skills.ts)、[skill-registry.ts](../../server/skill-registry.ts)、[agent-config-store.ts](../../server/agent-config-store.ts)、[agent-http.ts](../../server/agent-http.ts)、[agent-service.ts](../../server/agent-service.ts)
-  - 编辑器界面：[ModelConfigModal.tsx](../../src/editor/ModelConfigModal.tsx)（`08.03`）、[SkillsModal.tsx](../../src/editor/SkillsModal.tsx)、[IntegrationsModal.tsx](../../src/editor/IntegrationsModal.tsx)、[CanvasAgentBar.tsx](../../src/editor/CanvasAgentBar.tsx)（`08.04`）、[AgentPanel.tsx](../../src/editor/AgentPanel.tsx)（`08.01`–`08.02`）及子模块 [src/editor/agent/](../../src/editor/agent/agent-copy.ts)、[agent-client.ts](../../src/editor/agent-client.ts)
+  - 编辑器界面：[ModelConfigModal.tsx](../../src/editor/ModelConfigModal.tsx)（`08.03`）、[SkillsModal.tsx](../../src/editor/SkillsModal.tsx)、[IntegrationsModal.tsx](../../src/editor/IntegrationsModal.tsx)、[CanvasAgentBar.tsx](../../src/editor/CanvasAgentBar.tsx)（`08.04`）、[AgentPanel.tsx](../../src/editor/AgentPanel.tsx)（`08.01`–`08.02`）及子模块 [src/editor/agent/](../../src/editor/agent/agent-copy.ts)、[agent-client.ts](../../src/infrastructure/agent-client.ts)
 - **相关规格**：[Forma Agent 原生工具调用与第三方 Skill 生态规格](AGENT-TOOLS-AND-SKILLS.md) · [Agent 事务协议](../AGENT-PROTOCOL.md)
 - **验收脚本**：[tests/agent-providers.test.ts](../../tests/agent-providers.test.ts)、[tests/agent-blueprint.test.ts](../../tests/agent-blueprint.test.ts)、[tests/agent-tools.test.ts](../../tests/agent-tools.test.ts)、[tests/agent-skills.test.ts](../../tests/agent-skills.test.ts)、[scripts/check-agent-canvas-chat.browser.js](../../scripts/check-agent-canvas-chat.browser.js)
+
+## 0.35.0 画布助手的文件边界
+
+[画布助手](../../src/editor/useCanvasAgentBar.ts)仅监听当前文件的[选区位置](../../src/editor/selection-anchor.ts)。文件切换、重开和卸载均释放订阅。画布在选区、窗口高度或稳定缩放改变后更新位置。助手高度随输入和进度变化后独立重测。优先在选区下方留出助手高度加 8 px，底部另保留 72 px。上方另保留 44 px。下方不足、上方充足时停靠顶部。两侧均不足时，选区高度达到画布一半则停靠底部保留标题入口，其他情况取剩余空间较大一侧。接近全屏的选区仍可能与助手部分重叠。
+
+[规划完成回调](../../src/editor/agent/useCanvasScopeReady.ts)仅在发起请求的文件、文档与活动画布对话仍然有效时打开完整对话。验收使用 `agent-selection`、`agent-canvas-chat` 和 `scripts/check-view-isolation.mjs`，核对小选区避让、大画板顶部文本可双击、切换文件后的迟到通知和卸载清理。使用模拟响应的结果只覆盖客户端交互。
 
 ## 托管 Codex CLI 与多页绘制（2026-12-12）
 

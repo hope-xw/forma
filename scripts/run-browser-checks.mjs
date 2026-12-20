@@ -12,6 +12,7 @@ const names = chosen.length
   : [
       "workspace-home",
       "multi-tab",
+      "editor-input",
       "canvas-pro-feel",
       "canvas-phase2",
       "mcp-agent-runtime",

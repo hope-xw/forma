@@ -1,6 +1,17 @@
-import { useEffect, useId, useLayoutEffect, useRef, useState } from "react";
+import { stopPropagation, takeFiles, whenFocusLeaves } from "./react-events";
+import {
+  useAgentPanel,
+  useComposer,
+  useConversation,
+  useEnginePicker,
+  type AgentPanelProps,
+  type AgentSession,
+  type ComposerProps,
+  type ConversationProps,
+  type EnginePickerProps,
+} from "./useAgentPanel";
+
 import { createPortal } from "react-dom";
-import { useAnchoredPopover } from "./useAnchoredPopover";
 import { DesignPlanBar } from "./agent/DesignPlanBar";
 import {
   AlertTriangle,
@@ -35,12 +46,12 @@ import { CodexSourcePicker } from "./CodexSourcePicker";
 import { DesignDirectionCard } from "./DesignDirectionCard";
 import { ModelConfigModal } from "./ModelConfigModal";
 import { SkillsModal } from "./SkillsModal";
-import type { RoutingPreference } from "./agent-client";
+import type { RoutingPreference } from "../application/ports/agent";
 import { compactModelLabel, mentionIdentity } from "./agent/agent-copy";
 import { EpisodeDrawer } from "./agent/EpisodeDrawer";
 import { ChatMessageItem, ProposalPreviewCard } from "./agent/ChatMessageItem";
 import { ParallelPagesButton } from "./agent/ParallelPagesButton";
-import { useAgentSession, type AgentPanelProps } from "./agent/useAgentSession";
+
 import { LiveText } from "./agent/LiveText";
 import { AgentTimeline } from "./agent/AgentTimeline";
 import { SessionSwitcher } from "./agent/SessionSwitcher";
@@ -51,7 +62,7 @@ import "./agent-harness.css";
 import { AgentActivity } from "./agent/AgentActivity";
 import "./agent-workspace.css";
 
-export type { AgentPanelProps } from "./agent/useAgentSession";
+export type { AgentPanelProps } from "./useAgentPanel";
 export type {
   AppliedProposalEvent,
   ExternalChatRequest,
@@ -62,7 +73,7 @@ export {
   projectMemoryUnavailableNotice,
   readFileProjectEpisodes,
   useEpisodeArchive,
-} from "./agent/EpisodeDrawer";
+} from "./agent/useEpisodeArchive";
 export {
   staleProposalMessage,
   scopeProblem,
@@ -70,8 +81,6 @@ export {
   composeConfirmedScope,
   capturePickerMention,
 } from "../application/agent-session";
-
-type AgentSession = ReturnType<typeof useAgentSession>;
 
 const ROUTE_TIER_LABELS = {
   fast: "极速",
@@ -86,6 +95,7 @@ const ROUTING_PREF_LABELS: Record<RoutingPreference, string> = {
 };
 
 export function AgentPanel(props: AgentPanelProps) {
+  const { session, handlePanelKeys } = useAgentPanel(props);
   const {
     header,
     direction,
@@ -94,30 +104,14 @@ export function AgentPanel(props: AgentPanelProps) {
     composer,
     skillsModal,
     modelConfig,
-  } = useAgentSession(props);
+  } = session;
   return (
     <div
       className="panel-body agent-panel-root"
-      onKeyDown={(event) => {
-        // The editor listens on window. Keep native typing, buttons and
-        // portaled menus local while preserving explicit workspace shortcuts.
-        if (event.key === "Escape") return;
-        if (
-          (event.metaKey || event.ctrlKey) &&
-          ["z", "s", "enter", "\\"].includes(event.key.toLowerCase())
-        )
-          return;
-        if (
-          (event.key === "Backspace" || event.key === "Delete") &&
-          event.target instanceof Element &&
-          event.target.closest("button")
-        )
-          event.preventDefault();
-        event.stopPropagation();
-      }}
-      onCopy={(event) => event.stopPropagation()}
-      onCut={(event) => event.stopPropagation()}
-      onPaste={(event) => event.stopPropagation()}
+      onKeyDown={handlePanelKeys}
+      onCopy={stopPropagation}
+      onCut={stopPropagation}
+      onPaste={stopPropagation}
     >
       <PanelHeader {...header} />
       <div className="agent-session-body">
@@ -345,70 +339,16 @@ function IncompleteBar({
   );
 }
 
-function Conversation(view: AgentSession["conversation"]) {
-  const scroll = useRef<HTMLDivElement>(null);
-  const follow = useRef(true);
-  const [showLatest, setShowLatest] = useState(false);
-  function jumpToLatest() {
-    follow.current = true;
-    setShowLatest(false);
-    if (scroll.current) scroll.current.scrollTop = scroll.current.scrollHeight;
-  }
-  const lastMessage = view.messages.at(-1);
-  useLayoutEffect(() => {
-    if (!lastMessage || lastMessage.role === "user") {
-      follow.current = true;
-      setShowLatest(false);
-    }
-  }, [lastMessage?.id, lastMessage?.role]);
-  useLayoutEffect(() => {
-    const el = scroll.current;
-    if (!el || !follow.current) return;
-    // Keep newly delivered files in view even in a short window. A reader
-    // already reviewing earlier messages keeps their scroll position.
-    const files =
-      !view.busy && lastMessage?.delivery
-        ? el.querySelectorAll<HTMLElement>(".agent-files")
-        : undefined;
-    const card = files?.item(files.length - 1);
-    el.scrollTop = card
-      ? el.scrollTop +
-        card.getBoundingClientRect().top -
-        el.getBoundingClientRect().top -
-        8
-      : el.scrollHeight;
-  }, [
-    view.replySource,
-    view.thoughtSource,
-    view.liveTimeline,
-    view.messages,
-    view.preview,
-    view.busy,
-  ]);
-  // The streamed text grows outside React. Follow real line wraps, without
-  // pulling a designer back down after they scroll up to review earlier turns.
-  useLayoutEffect(() => {
-    const el = scroll.current;
-    if (!view.busy || !el || typeof ResizeObserver === "undefined") return;
-    const thread = el.querySelector(".agent-chat-thread");
-    if (!thread) return;
-    const observer = new ResizeObserver(() => {
-      if (follow.current) el.scrollTop = el.scrollHeight;
-    });
-    observer.observe(thread);
-    observer.observe(el);
-    return () => observer.disconnect();
-  }, [view.busy, view.isEmptyConversation]);
+function Conversation(props: ConversationProps) {
+  const { trackScroll, view, scroll, showLatest, jumpToLatest, lastMessage } =
+    useConversation(props);
+
   return (
     <div className="agent-conversation">
       <div
         className="agent-workspace-scroll"
         ref={scroll}
-        onScroll={({ currentTarget: el }) => {
-          follow.current =
-            el.scrollHeight - el.scrollTop - el.clientHeight <= 32;
-          setShowLatest(!follow.current);
-        }}
+        onScroll={trackScroll}
       >
         {view.isEmptyConversation ? (
           <div className="agent-welcome">
@@ -667,22 +607,10 @@ function Conversation(view: AgentSession["conversation"]) {
   );
 }
 
-function EnginePicker({ view }: { view: AgentSession["composer"] }) {
-  const trigger = useRef<HTMLButtonElement>(null);
-  const popup = useRef<HTMLDivElement>(null);
-  const id = useId();
-  const close = () => view.setEngineOpen(false);
-  useAnchoredPopover({
-    open: view.engineOpen,
-    triggerRef: trigger,
-    popoverRef: popup,
-    preferredSide: "bottom",
-    onClose: close,
-  });
-  useEffect(() => {
-    if (view.engineOpen)
-      popup.current?.querySelector("button")?.focus({ preventScroll: true });
-  }, [view.engineOpen]);
+function EnginePicker(props: EnginePickerProps) {
+  const { handleEngineKeys, view, trigger, popup, id, close } =
+    useEnginePicker(props);
+
   return (
     <>
       <button
@@ -709,21 +637,8 @@ function EnginePicker({ view }: { view: AgentSession["composer"] }) {
             role="dialog"
             aria-label="设计引擎"
             ref={popup}
-            onBlur={(e) => {
-              if (
-                e.relatedTarget &&
-                !e.currentTarget.contains(e.relatedTarget) &&
-                e.relatedTarget !== trigger.current
-              )
-                close();
-            }}
-            onKeyDown={(e) => {
-              if (e.key === "Escape") {
-                e.stopPropagation();
-                close();
-                trigger.current?.focus();
-              }
-            }}
+            onBlur={whenFocusLeaves(close, { trigger })}
+            onKeyDown={handleEngineKeys}
           >
             <button
               type="button"
@@ -818,12 +733,12 @@ function EnginePicker({ view }: { view: AgentSession["composer"] }) {
 
 function ComposerTools({
   view,
-  closeTools,
+  tools,
   hasModel,
   managed,
 }: {
   view: AgentSession["composer"];
-  closeTools(): void;
+  tools: ReturnType<typeof useComposer>["tools"];
   hasModel: boolean;
   managed: boolean;
 }) {
@@ -855,10 +770,7 @@ function ComposerTools({
           !view.supportsVision ||
           view.attachments.length >= 3
         }
-        onClick={() => {
-          closeTools();
-          view.fileInputRef.current?.click();
-        }}
+        onClick={tools.addImages}
       >
         <ImagePlus size={15} />
         上传参考图
@@ -872,10 +784,7 @@ function ComposerTools({
         data-tip-desc="导入竞品截图或手绘草图，按目标组件库重构为可编辑原生图层"
         data-tip-side="top"
         disabled={view.busy}
-        onClick={() => {
-          closeTools();
-          view.onOpenSketchReconstruct?.();
-        }}
+        onClick={tools.reconstruct}
       >
         <ScanLine size={15} />
         截图或草图重构
@@ -890,10 +799,7 @@ function ComposerTools({
         data-tip-side="top"
         aria-pressed={view.webSearchEnabled}
         disabled={view.busy}
-        onClick={() => {
-          closeTools();
-          void view.toggleWebSearch();
-        }}
+        onClick={tools.toggleWebSearch}
       >
         <Globe size={12} />
         联网参考
@@ -992,64 +898,25 @@ function ComposerTools({
   );
 }
 
-function Composer(view: AgentSession["composer"]) {
-  const toolGroup = useRef<HTMLDivElement>(null);
-  const toolTrigger = useRef<HTMLButtonElement>(null);
-  const mentionGroup = useRef<HTMLDivElement>(null);
-  const mentionTrigger = useRef<HTMLButtonElement>(null);
-  const { mentionOpen, setMentionOpen } = view;
-  useEffect(() => {
-    if (!mentionOpen) return;
-    if (view.busy || view.localCodex) {
-      setMentionOpen(false);
-      return;
-    }
-    function dismiss(e: Event) {
-      if (
-        e.target instanceof Node &&
-        !mentionGroup.current?.contains(e.target) &&
-        !mentionTrigger.current?.contains(e.target)
-      )
-        setMentionOpen(false);
-    }
-    document.addEventListener("pointerdown", dismiss, true);
-    document.addEventListener("focusin", dismiss, true);
-    return () => {
-      document.removeEventListener("pointerdown", dismiss, true);
-      document.removeEventListener("focusin", dismiss, true);
-    };
-  }, [mentionOpen, setMentionOpen, view.busy, view.localCodex]);
-  const toolsId = useId();
-  const [toolsOpen, setToolsOpen] = useState(false);
-  const managed = !view.localCodex && view.engineMode === "managed-cli";
-  const hasModel =
-    !view.localCodex &&
-    !managed &&
-    view.connection === "ready" &&
-    !!view.activeProfile;
-  const libraryName = view.libraries.find(
-    (l) => l.id === view.selectedLibraryId,
-  )?.name;
-  function closeTools() {
-    setToolsOpen(false);
-    toolTrigger.current?.focus({ preventScroll: true });
-  }
-  useEffect(() => {
-    if (!toolsOpen) return;
-    if (view.busy || view.localCodex || view.mentionOpen) {
-      setToolsOpen(false);
-      return;
-    }
-    toolGroup.current
-      ?.querySelector<HTMLElement>(".agent-tools-menu button:enabled")
-      ?.focus({ preventScroll: true });
-    function outside(e: PointerEvent) {
-      if (e.target instanceof Node && !toolGroup.current?.contains(e.target))
-        setToolsOpen(false);
-    }
-    document.addEventListener("pointerdown", outside, true);
-    return () => document.removeEventListener("pointerdown", outside, true);
-  }, [toolsOpen, view.busy, view.localCodex, view.mentionOpen]);
+function Composer(props: ComposerProps) {
+  const {
+    handleToolsKeys,
+    handleMentionKeys,
+    view,
+    toolGroup,
+    toolTrigger,
+    mentionGroup,
+    mentionTrigger,
+    toggleTools,
+    toolsId,
+    toolsOpen,
+    setToolsOpen,
+    managed,
+    hasModel,
+    libraryName,
+    tools,
+  } = useComposer(props);
+
   return (
     <div className="agent-composer">
       {!view.localCodex && (
@@ -1298,20 +1165,8 @@ function Composer(view: AgentSession["composer"]) {
                 <div
                   ref={toolGroup}
                   className="agent-tool-group"
-                  onKeyDown={(e) => {
-                    if (toolsOpen && e.key === "Escape") {
-                      e.stopPropagation();
-                      e.preventDefault();
-                      closeTools();
-                    }
-                  }}
-                  onBlur={(e) => {
-                    if (
-                      e.relatedTarget &&
-                      !e.currentTarget.contains(e.relatedTarget)
-                    )
-                      setToolsOpen(false);
-                  }}
+                  onKeyDown={handleToolsKeys}
+                  onBlur={whenFocusLeaves(() => setToolsOpen(false))}
                 >
                   <button
                     ref={toolTrigger}
@@ -1325,10 +1180,7 @@ function Composer(view: AgentSession["composer"]) {
                     aria-controls={toolsId}
                     aria-expanded={toolsOpen}
                     disabled={view.busy}
-                    onClick={() => {
-                      setMentionOpen(false);
-                      setToolsOpen(!toolsOpen);
-                    }}
+                    onClick={toggleTools}
                   >
                     <Plus size={16} />
                   </button>
@@ -1341,7 +1193,7 @@ function Composer(view: AgentSession["composer"]) {
                   >
                     <ComposerTools
                       view={view}
-                      closeTools={closeTools}
+                      tools={tools}
                       hasModel={hasModel}
                       managed={managed}
                     />
@@ -1353,13 +1205,7 @@ function Composer(view: AgentSession["composer"]) {
                   aria-label="引用组件、变量、样式、画板或历史需求"
                   ref={mentionTrigger}
                   aria-expanded={view.mentionOpen}
-                  onKeyDown={(e) => {
-                    if (mentionOpen && e.key === "Escape") {
-                      e.stopPropagation();
-                      e.preventDefault();
-                      view.picker?.onClose();
-                    }
-                  }}
+                  onKeyDown={handleMentionKeys}
                   data-tip="引用设计元素"
                   data-tip-kbd="@"
                   data-tip-desc="引用画布中的组件、样式变量或历史设计"
@@ -1387,10 +1233,7 @@ function Composer(view: AgentSession["composer"]) {
             accept="image/jpeg,image/png,image/webp,image/gif"
             multiple
             hidden
-            onChange={(ev) => {
-              void view.handleAddImages(ev.currentTarget.files);
-              ev.currentTarget.value = "";
-            }}
+            onChange={takeFiles(view.handleAddImages)}
           />
           <div className="agent-composer-submit-group">
             {view.busy && (

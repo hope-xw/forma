@@ -1,4 +1,14 @@
-import { useEffect, useRef, useState } from "react";
+import { onBackdrop } from "./react-events";
+import {
+  type ConnectProviderProps,
+  useConnectProvider,
+  type ProfileCardProps,
+  useProfileCard,
+  type SearchConfigTabProps,
+  useSearchConfigTab,
+  useModelDialog,
+  type ModelConfigModalProps,
+} from "./useModelConfigModal";
 import {
   Check,
   ChevronRight,
@@ -10,61 +20,23 @@ import {
   RefreshCw,
   X,
 } from "./icons";
-import {
-  applyCapabilityOverrides,
-  inferModelCapabilities,
-} from "../agent/capabilities";
-import { useModalDialog } from "./useModalDialog";
+import { applyCapabilityOverrides } from "../agent/capabilities";
 import { ImageProviderConfigTab } from "./ImageProviderConfigTab";
 import {
-  FALLBACK_PROVIDERS,
-  activateImageProvider,
-  deleteImageProvider,
-  deleteProviderProfile,
-  detectProvider,
-  fetchAgentStatus,
-  fetchImageProviders,
-  fetchManagedCliStatus,
-  fetchSearchProviders,
-  updateSearchProviders,
-  deleteSearchProvider,
-  updateImageReuseSetting,
-  type SearchProvidersStatusResponse,
-  type SearchProviderId,
-  type DetectedManagedCliPublic,
-  fetchProviders,
   formatCapabilitySourceLabel,
   formatContextWindow,
   formatProtocolLabel,
   formatStructuredOutputLabel,
-  guessProviderFromKey,
   providerBadgeStyle,
-  refreshProviderProfile,
-  saveImageProvider,
-  saveProviderProfile,
-  syncConfiguredAgentHint,
-  syncConfiguredImageHint,
-  testImageProvider,
-  updateProviderProfile,
-  type AgentStatusResponse,
-  type DetectProviderResponse,
-  type DiscoveredModel,
-  type ImageProvidersStatusResponse,
-  type MaskedProviderProfile,
-  type ModelCapabilities,
-  type ModelCapabilityOverrides,
-  type ProviderPresetPublic,
-  type RoutingPreference,
-} from "./agent-client";
+} from "./agent/presentation";
+import type {
+  DiscoveredModel,
+  ModelCapabilities,
+  ModelCapabilityOverrides,
+  RoutingPreference,
+} from "../application/ports/agent";
 import "./agent-ui.css";
-
-export interface ModelConfigModalProps {
-  open: boolean;
-  onClose(): void;
-  status: AgentStatusResponse | null;
-  onStatusChange(status: AgentStatusResponse): void;
-  initialTab?: "connect" | "profiles" | "images" | "search";
-}
+export { type ModelConfigModalProps } from "./useModelConfigModal";
 
 function ProviderBadge({ id }: { id: string }) {
   const { accent, monogram } = providerBadgeStyle(id);
@@ -225,124 +197,21 @@ function ModelOptions({
   );
 }
 
-type RunAction = (action: (signal: AbortSignal) => Promise<void>) => void;
-
-function ConnectProvider({
-  providers,
-  selectedId,
-  select,
-  busy,
-  run,
-  saved,
-}: {
-  providers: ProviderPresetPublic[];
-  selectedId: string;
-  select(id: string): void;
-  busy: boolean;
-  run: RunAction;
-  saved(status: AgentStatusResponse): void;
-}) {
-  const [key, setKey] = useState("");
-  const [showKey, setShowKey] = useState(false);
-  const [baseUrl, setBaseUrl] = useState("");
-  const [label, setLabel] = useState("");
-  const [preferred, setPreferred] = useState("");
-  const [result, setResult] = useState<DetectProviderResponse | null>(null);
-  const [model, setModel] = useState("");
-  const [manual, setManual] = useState(false);
-  const [overrides, setOverrides] = useState<ModelCapabilityOverrides>({});
-  const resultRef = useRef<HTMLDivElement>(null);
-  useEffect(() => {
-    resultRef.current?.scrollIntoView({ block: "nearest" });
-  }, [result]);
-  const provider = providers.find((p) => p.id === selectedId);
-  const guess = guessProviderFromKey(key);
-  const conflict =
-    selectedId &&
-    selectedId !== "custom" &&
-    guess.providerId !== selectedId &&
-    providers.find((p) => p.id === guess.providerId);
-  const custom = selectedId === "custom";
-  const valid =
-    provider &&
-    (!provider.requiresKey || !!key.trim()) &&
-    (!custom || !!baseUrl.trim());
-  const caps =
-    result && model.trim()
-      ? (result.models.find((m) => m.id === model.trim())?.capabilities ??
-        (result.selectedModel === model.trim()
-          ? result.capabilities
-          : inferModelCapabilities(selectedId, result.protocol, model.trim())))
-      : null;
-
-  function choose(id: string, carryKey = false) {
-    if (id === selectedId) return;
-    select(id);
-    if (!carryKey) setKey("");
-    setShowKey(false);
-    setBaseUrl("");
-    setLabel("");
-    setPreferred("");
-    setResult(null);
-    setOverrides({});
-  }
-  function changeModel(value: string) {
-    setModel(value);
-    setOverrides({});
-  }
-  function detect() {
-    if (!valid) return;
-    run(async (signal) => {
-      setResult(null);
-      const next = await detectProvider(
-        {
-          providerId: selectedId,
-          apiKey: key.trim() || undefined,
-          baseUrl: baseUrl.trim() || undefined,
-          preferredModel: preferred.trim() || undefined,
-        },
-        signal,
-      );
-      if (signal.aborted) return;
-      changeModel(next.selectedModel);
-      setManual(false);
-      setResult(next);
-    });
-  }
-  function save() {
-    if (!result || !model.trim()) return;
-    run(async (signal) => {
-      const { status } = await saveProviderProfile(
-        {
-          providerId: selectedId,
-          apiKey: key.trim() || undefined,
-          baseUrl: result.baseUrl,
-          selectedModel: model.trim(),
-          label: label.trim() || undefined,
-          capabilityOverrides: Object.keys(overrides).length
-            ? overrides
-            : undefined,
-        },
-        signal,
-      );
-      if (!signal.aborted) saved(status);
-    });
-  }
+function ConnectProvider(props: ConnectProviderProps) {
+  const { state, actions, refs } = useConnectProvider(props);
+  const { conflict, result } = state;
 
   const urlField = (
     <label className="agent-field-label">
-      {custom ? "自定义 Base URL" : "自定义 Base URL（可选）"}
+      {state.custom ? "自定义 Base URL" : "自定义 Base URL（可选）"}
       <input
         aria-label="自定义 Base URL"
         type="url"
         placeholder={
-          provider?.defaultBaseUrl || "https://gateway.example.com/v1"
+          state.provider?.defaultBaseUrl || "https://gateway.example.com/v1"
         }
-        value={baseUrl}
-        onChange={(e) => {
-          setBaseUrl(e.target.value);
-          setResult(null);
-        }}
+        value={state.baseUrl}
+        onChange={(event) => actions.editAddress(event.target.value)}
       />
     </label>
   );
@@ -350,24 +219,24 @@ function ConnectProvider({
   return (
     <>
       <div className="agent-config-body">
-        <fieldset className="agent-step" disabled={busy}>
+        <fieldset className="agent-step" disabled={state.busy}>
           <legend>第一步 · 选择模型供应商</legend>
           <div className="agent-provider-grid">
-            {providers.map((p) => (
+            {state.providers.map((p) => (
               <button
                 type="button"
                 key={p.id}
                 aria-label={p.name}
-                aria-pressed={selectedId === p.id}
+                aria-pressed={state.selectedId === p.id}
                 title={p.description}
                 data-tip={p.name}
                 data-tip-desc={p.description}
                 data-tip-side="bottom"
                 className={
                   "agent-provider-card" +
-                  (selectedId === p.id ? " is-selected" : "")
+                  (state.selectedId === p.id ? " is-selected" : "")
                 }
-                onClick={() => choose(p.id)}
+                onClick={() => actions.choose(p.id)}
               >
                 <ProviderBadge id={p.id} />
                 <span className="agent-provider-card-name">{p.shortName}</span>
@@ -375,62 +244,59 @@ function ConnectProvider({
             ))}
           </div>
         </fieldset>
-        {provider ? (
+        {state.provider ? (
           <fieldset
-            key={selectedId}
+            key={state.selectedId}
             className="agent-step agent-credentials"
-            disabled={busy}
+            disabled={state.busy}
           >
             <legend>第二步 · 填写连接凭证</legend>
             <div className="agent-key-box">
               <div className="agent-section-label">
                 <span className="agent-provider-heading">
-                  <ProviderBadge id={selectedId} />
-                  {provider.name}
+                  <ProviderBadge id={state.selectedId} />
+                  {state.provider.name}
                 </span>
-                {provider.docsUrl && (
+                {state.provider.docsUrl && (
                   <a
                     className="agent-docs-link"
-                    href={provider.docsUrl}
+                    href={state.provider.docsUrl}
                     target="_blank"
                     rel="noreferrer"
                   >
-                    {selectedId === "ollama" ? "Ollama 官网" : "获取密钥"}
+                    {state.selectedId === "ollama" ? "Ollama 官网" : "获取密钥"}
                     <ExternalLink size={11} />
                   </a>
                 )}
               </div>
-              {selectedId === "ollama" ? (
+              {state.selectedId === "ollama" ? (
                 <span>Ollama 本地模型无需 API Key</span>
               ) : (
                 <>
                   <label className="agent-field-label" htmlFor="agent-api-key">
-                    API Key{custom && "（可选）"}
+                    API Key{state.custom && "（可选）"}
                   </label>
                   <div className="agent-key-input-wrap">
                     <input
                       id="agent-api-key"
                       aria-label="API Key"
-                      type={showKey ? "text" : "password"}
+                      type={state.showKey ? "text" : "password"}
                       autoComplete="off"
                       spellCheck={false}
-                      placeholder={provider.keyHint}
-                      value={key}
-                      onChange={(e) => {
-                        setKey(e.target.value);
-                        setResult(null);
-                      }}
+                      placeholder={state.provider.keyHint}
+                      value={state.key}
+                      onChange={(event) => actions.editKey(event.target.value)}
                     />
                     <button
                       type="button"
                       className="icon-btn icon-btn-sm agent-key-eye-btn"
-                      aria-label={showKey ? "隐藏密钥" : "显示密钥"}
-                      title={showKey ? "隐藏密钥" : "显示密钥"}
-                      data-tip={showKey ? "隐藏密钥" : "显示密钥"}
+                      aria-label={state.showKey ? "隐藏密钥" : "显示密钥"}
+                      title={state.showKey ? "隐藏密钥" : "显示密钥"}
+                      data-tip={state.showKey ? "隐藏密钥" : "显示密钥"}
                       data-tip-side="top"
-                      onClick={() => setShowKey(!showKey)}
+                      onClick={() => actions.setShowKey(!state.showKey)}
                     >
-                      {showKey ? <EyeOff size={13} /> : <Eye size={13} />}
+                      {state.showKey ? <EyeOff size={13} /> : <Eye size={13} />}
                     </button>
                   </div>
                   {conflict && (
@@ -438,7 +304,7 @@ function ConnectProvider({
                       <span>该密钥前缀通常用于 {conflict.name}</span>
                       <button
                         type="button"
-                        onClick={() => choose(conflict.id, true)}
+                        onClick={() => actions.choose(conflict.id, true)}
                       >
                         切换到 {conflict.shortName}
                       </button>
@@ -450,7 +316,7 @@ function ConnectProvider({
                   </span>
                 </>
               )}
-              {custom && urlField}
+              {state.custom && urlField}
             </div>
             <details className="agent-advanced-details">
               <summary>
@@ -458,17 +324,16 @@ function ConnectProvider({
                 高级选项
               </summary>
               <div className="agent-advanced-grid">
-                {!custom && urlField}
+                {!state.custom && urlField}
                 <label className="agent-field-label">
                   自定义模型 ID（可选）
                   <input
                     placeholder="模型名或接入点 ID"
                     maxLength={200}
-                    value={preferred}
-                    onChange={(e) => {
-                      setPreferred(e.target.value);
-                      setResult(null);
-                    }}
+                    value={state.preferred}
+                    onChange={(event) =>
+                      actions.editPreference(event.target.value)
+                    }
                   />
                 </label>
                 <label className="agent-field-label">
@@ -476,8 +341,8 @@ function ConnectProvider({
                   <input
                     aria-label="连接备注名称"
                     maxLength={120}
-                    value={label}
-                    onChange={(e) => setLabel(e.target.value)}
+                    value={state.label}
+                    onChange={(e) => actions.setLabel(e.target.value)}
                   />
                 </label>
               </div>
@@ -487,7 +352,7 @@ function ConnectProvider({
           <p className="agent-empty-hint">请先在上方选择你的模型供应商</p>
         )}
         {result && (
-          <div className="agent-detect-card" ref={resultRef}>
+          <div className="agent-detect-card" ref={refs.resultRef}>
             <div className="agent-detect-head">
               <strong>第三步 · 确认模型与能力</strong>
               <span className="agent-cap-pill is-green">
@@ -498,25 +363,24 @@ function ConnectProvider({
               <code>{result.baseUrl}</code>
               {result.probeNote}
             </div>
-            <fieldset className="agent-step" disabled={busy}>
+            <fieldset className="agent-step" disabled={state.busy}>
               <label className="agent-checkbox">
                 <input
                   type="checkbox"
-                  checked={manual}
-                  onChange={(e) => {
-                    setManual(e.target.checked);
-                    if (!e.target.checked) changeModel(result.selectedModel);
-                  }}
+                  checked={state.manual}
+                  onChange={(event) =>
+                    actions.changeManualModel(event.target.checked)
+                  }
                 />
                 手动输入模型 ID
               </label>
-              {manual ? (
+              {state.manual ? (
                 <label className="agent-field-label">
                   模型 ID
                   <input
-                    value={model}
+                    value={state.model}
                     maxLength={200}
-                    onChange={(e) => changeModel(e.target.value)}
+                    onChange={(e) => actions.changeModel(e.target.value)}
                   />
                 </label>
               ) : (
@@ -524,8 +388,8 @@ function ConnectProvider({
                   选用模型
                   <select
                     aria-label="选用模型"
-                    value={model}
-                    onChange={(e) => changeModel(e.target.value)}
+                    value={state.model}
+                    onChange={(e) => actions.changeModel(e.target.value)}
                   >
                     <ModelOptions
                       models={result.models}
@@ -534,10 +398,13 @@ function ConnectProvider({
                   </select>
                 </label>
               )}
-              {caps && (
+              {state.caps && (
                 <>
                   <CapabilityPills
-                    capabilities={applyCapabilityOverrides(caps, overrides)}
+                    capabilities={applyCapabilityOverrides(
+                      state.caps,
+                      state.overrides,
+                    )}
                   />
                   <details className="agent-advanced-details">
                     <summary>
@@ -545,12 +412,15 @@ function ConnectProvider({
                       微调模型能力（高级）
                     </summary>
                     <CapabilityFields
-                      capabilities={caps}
-                      overrides={overrides}
-                      onChange={setOverrides}
+                      capabilities={state.caps}
+                      overrides={state.overrides}
+                      onChange={actions.setOverrides}
                     />
-                    {Object.keys(overrides).length > 0 && (
-                      <button type="button" onClick={() => setOverrides({})}>
+                    {Object.keys(state.overrides).length > 0 && (
+                      <button
+                        type="button"
+                        onClick={() => actions.setOverrides({})}
+                      >
                         恢复自动检测
                       </button>
                     )}
@@ -566,8 +436,8 @@ function ConnectProvider({
           <button
             type="button"
             className="agent-btn-secondary"
-            disabled={busy}
-            onClick={detect}
+            disabled={state.busy}
+            onClick={actions.detect}
           >
             重新检测
           </button>
@@ -575,10 +445,12 @@ function ConnectProvider({
         <button
           type="button"
           className="agent-btn-primary"
-          disabled={busy || !valid || (!!result && !model.trim())}
-          onClick={result ? save : detect}
+          disabled={
+            state.busy || !state.valid || (!!result && !state.model.trim())
+          }
+          onClick={result ? actions.save : actions.detect}
         >
-          {busy
+          {state.busy
             ? result
               ? "正在保存…"
               : "正在连接…"
@@ -591,49 +463,21 @@ function ConnectProvider({
   );
 }
 
-function ProfileCard({
-  profile,
-  active,
-  busy,
-  run,
-  updated,
-}: {
-  profile: MaskedProviderProfile;
-  active: boolean;
-  busy: boolean;
-  run: RunAction;
-  updated(status: AgentStatusResponse, note?: string): void;
-}) {
-  const { id, providerId, selectedModel, capabilities } = profile;
-  const editable = profile.source === "saved";
-  const serverOverrides =
-    profile.activeModelOverrides ??
-    profile.modelOverrides?.[selectedModel] ??
-    {};
-  const [optimisticOverrides, setOptimisticOverrides] =
-    useState<ModelCapabilityOverrides | null>(null);
-  useEffect(() => {
-    setOptimisticOverrides(null);
-  }, [profile.updatedAt, selectedModel]);
-  const overrides = optimisticOverrides ?? serverOverrides;
-  function patch(
-    changes: Parameters<typeof updateProviderProfile>[1],
-    nextOptimistic?: ModelCapabilityOverrides | null,
-  ) {
-    if (nextOptimistic !== undefined) setOptimisticOverrides(nextOptimistic);
-    run(async (signal) => {
-      try {
-        const res = await updateProviderProfile(id, changes, signal);
-        if (!signal.aborted) {
-          setOptimisticOverrides(null);
-          updated(res.status);
-        }
-      } catch (err) {
-        if (!signal.aborted) setOptimisticOverrides(null);
-        throw err;
-      }
-    });
-  }
+function ProfileCard(props: ProfileCardProps) {
+  const {
+    profile,
+    active,
+    busy,
+    providerId,
+    selectedModel,
+    capabilities,
+    editable,
+    overrides,
+    patch,
+    refreshProfile,
+    removeProfile,
+  } = useProfileCard(props);
+
   return (
     <fieldset
       disabled={busy}
@@ -692,13 +536,7 @@ function ProfileCard({
               data-tip="刷新模型"
               data-tip-desc="重新获取模型列表，保留已保存的能力覆写"
               data-tip-side="top"
-              onClick={() =>
-                run(async (signal) => {
-                  const res = await refreshProviderProfile(id, signal);
-                  if (!signal.aborted)
-                    updated(res.status, res.probeNote || "模型列表已刷新");
-                })
-              }
+              onClick={refreshProfile}
             >
               <RefreshCw size={12} />
               刷新模型
@@ -707,12 +545,7 @@ function ProfileCard({
               type="button"
               className="agent-btn-danger"
               aria-label={"删除连接 " + (profile.label || profile.providerName)}
-              onClick={() =>
-                run(async (signal) => {
-                  const res = await deleteProviderProfile(id, signal);
-                  if (!signal.aborted) updated(res.status, "已删除连接");
-                })
-              }
+              onClick={removeProfile}
             >
               删除
             </button>
@@ -863,44 +696,22 @@ function ProfileCard({
   );
 }
 
-function SearchConfigTab({ busy, run }: { busy: boolean; run: RunAction }) {
-  const [status, setStatus] = useState<SearchProvidersStatusResponse | null>(
-    null,
-  );
-  const [clis, setClis] = useState<DetectedManagedCliPublic[] | null>(null);
-  const [id, setId] = useState<SearchProviderId>("tavily");
-  const [key, setKey] = useState("");
-  const [loadError, setLoadError] = useState("");
-  useEffect(() => {
-    const controller = new AbortController();
-    const { signal } = controller;
-    void fetchSearchProviders(signal)
-      .then((next) => {
-        if (signal.aborted) return;
-        setStatus(next);
-        setId(next.activeProvider ?? "tavily");
-      })
-      .catch((err: Error) => {
-        if (!signal.aborted) setLoadError(err.message);
-      });
-    void fetchManagedCliStatus(signal)
-      .then((next) => {
-        if (!signal.aborted) setClis(next.clis);
-      })
-      .catch((err: Error) => {
-        if (!signal.aborted) setLoadError(err.message);
-      });
-    return () => controller.abort();
-  }, []);
-  const current = status?.providers[id];
-  const change = (patch: Parameters<typeof updateSearchProviders>[0]) =>
-    run(async (signal) => {
-      const next = await updateSearchProviders(patch, signal);
-      if (!signal.aborted) {
-        setStatus(next);
-        setKey("");
-      }
-    });
+function SearchConfigTab(props: SearchConfigTabProps) {
+  const {
+    selectPreset,
+    busy,
+    status,
+    clis,
+    id,
+    key,
+    setKey,
+    loadError,
+    current,
+    change,
+    clearSearchProvider,
+    refreshManagedClients,
+  } = useSearchConfigTab(props);
+
   return (
     <div className="agent-config-body harness-config">
       {loadError && <p role="alert">{loadError}</p>}
@@ -923,15 +734,7 @@ function SearchConfigTab({ busy, run }: { busy: boolean; run: RunAction }) {
           <select
             aria-label="搜索供应商"
             value={id}
-            onChange={(e) => {
-              const selected = status?.presets.find(
-                (item) => item.id === e.target.value,
-              );
-              if (selected) {
-                setId(selected.id);
-                setKey("");
-              }
-            }}
+            onChange={(event) => selectPreset(event.target.value)}
           >
             {status?.presets.map((p) => (
               <option value={p.id} key={p.id}>
@@ -978,15 +781,7 @@ function SearchConfigTab({ busy, run }: { busy: boolean; run: RunAction }) {
             type="button"
             className="agent-btn-secondary"
             disabled={!current?.configured}
-            onClick={() =>
-              run(async (signal) => {
-                const next = await deleteSearchProvider(id, signal);
-                if (!signal.aborted) {
-                  setStatus(next);
-                  setKey("");
-                }
-              })
-            }
+            onClick={clearSearchProvider}
           >
             删除密钥
           </button>
@@ -1003,12 +798,7 @@ function SearchConfigTab({ busy, run }: { busy: boolean; run: RunAction }) {
             data-tip-desc="重新检查本机可执行文件"
             data-tip-side="left"
             disabled={busy}
-            onClick={() =>
-              run(async (signal) => {
-                const next = await fetchManagedCliStatus(signal);
-                if (!signal.aborted) setClis(next.clis);
-              })
-            }
+            onClick={refreshManagedClients}
           >
             <RefreshCw size={13} />
           </button>
@@ -1030,121 +820,36 @@ export function ModelConfigModal({ open, ...props }: ModelConfigModalProps) {
   return open ? <ModelDialog {...props} /> : null;
 }
 
-function ModelDialog({
-  status,
-  onClose,
-  onStatusChange,
-  initialTab,
-}: Omit<ModelConfigModalProps, "open">) {
-  const dialog = useModalDialog(true, onClose);
-  const [tab, setTab] = useState<"connect" | "profiles" | "images" | "search">(
-    initialTab ?? "connect",
-  );
-  const [providers, setProviders] = useState(FALLBACK_PROVIDERS);
-  const [selectedId, setSelectedId] = useState(
-    status?.activeProfile?.providerId ?? "",
-  );
-  const [imgStatus, setImgStatus] =
-    useState<ImageProvidersStatusResponse | null>(null);
-  const [busy, setBusy] = useState(false);
-  const [error, setError] = useState("");
-  const [notice, setNotice] = useState("");
-  const pending = useRef<AbortController | null>(null);
-  const initialRead = useRef<AbortController | null>(null);
-  const notify = useRef(onStatusChange);
-  notify.current = (next) => {
-    syncConfiguredAgentHint(Boolean(next.configured && next.activeProfile));
-    onStatusChange(next);
-  };
+function ModelDialog(props: Omit<ModelConfigModalProps, "open">) {
+  const {
+    showTab,
+    chooseProvider,
+    savedProvider,
+    updatedProvider,
+    status,
+    onClose,
+    dialog,
+    tab,
+    setTab,
+    providers,
+    selectedId,
+    imgStatus,
+    busy,
+    error,
+    notice,
+    run,
+    profiles,
+    refreshConfiguration,
+    changeReuse,
+    saveImageProfile,
+    activateImageProfile,
+    testImageProfile,
+    removeImageProfile,
+    refreshImageProfiles,
+  } = useModelDialog(props);
 
-  useEffect(() => {
-    if (initialTab) setTab(initialTab);
-  }, [initialTab]);
-
-  useEffect(() => {
-    const controller = new AbortController();
-    const { signal } = controller;
-    void fetchProviders(signal)
-      .then((list) => {
-        if (!signal.aborted) setProviders(list);
-      })
-      .catch(() => {});
-    const statusRequest = new AbortController();
-    initialRead.current = statusRequest;
-    void fetchAgentStatus(statusRequest.signal)
-      .then((next) => {
-        if (statusRequest.signal.aborted) return;
-        notify.current(next);
-        setSelectedId(
-          (current) => current || next.activeProfile?.providerId || "",
-        );
-      })
-      .catch((err) => {
-        if (!statusRequest.signal.aborted) setError(err.message);
-      });
-    return () => {
-      controller.abort();
-      statusRequest.abort();
-      pending.current?.abort();
-    };
-  }, []);
-
-  useEffect(() => {
-    if (tab !== "images") return;
-    setImgStatus(null);
-    const controller = new AbortController();
-    void fetchImageProviders(controller.signal)
-      .then((next) => {
-        if (controller.signal.aborted) return;
-        setImgStatus(next);
-        syncConfiguredImageHint(next.configured);
-      })
-      .catch((err) => {
-        if (!controller.signal.aborted) {
-          setError(
-            err instanceof Error ? err.message : "读取生图配置失败，请重试",
-          );
-        }
-      });
-    return () => {
-      controller.abort();
-    };
-  }, [tab]);
-
-  const run: RunAction = async (action) => {
-    if (pending.current) return;
-    initialRead.current?.abort();
-    const controller = new AbortController();
-    pending.current = controller;
-    setBusy(true);
-    setError("");
-    setNotice("");
-    try {
-      await action(controller.signal);
-    } catch (err) {
-      if (!controller.signal.aborted)
-        setError(err instanceof Error ? err.message : "请求失败，请重试");
-    } finally {
-      pending.current = null;
-      if (!controller.signal.aborted) setBusy(false);
-    }
-  };
-  const profiles = status?.profiles ?? [];
-  const applyImageStatus = (
-    next: ImageProvidersStatusResponse,
-    statusNotice: string,
-  ) => {
-    setImgStatus(next);
-    syncConfiguredImageHint(next.configured);
-    setNotice(statusNotice);
-  };
   return (
-    <div
-      className="agent-config-backdrop"
-      onMouseDown={(e) => {
-        if (e.target === e.currentTarget) onClose();
-      }}
-    >
+    <div className="agent-config-backdrop" onMouseDown={onBackdrop(onClose)}>
       <div
         ref={dialog}
         role="dialog"
@@ -1194,11 +899,7 @@ function ModelDialog({
                   data-tip-side="bottom"
                   disabled={busy}
                   className={tab === t ? "active" : ""}
-                  onClick={() => {
-                    setTab(t);
-                    setError("");
-                    setNotice("");
-                  }}
+                  onClick={() => showTab(t)}
                 >
                   {label}
                 </button>
@@ -1232,16 +933,10 @@ function ModelDialog({
           <ConnectProvider
             providers={providers}
             selectedId={selectedId}
-            select={(id) => {
-              setSelectedId(id);
-              setError("");
-            }}
+            select={chooseProvider}
             busy={busy}
             run={run}
-            saved={(next) => {
-              notify.current(next);
-              onClose();
-            }}
+            saved={savedProvider}
           />
         ) : tab === "profiles" ? (
           <div className="agent-config-body">
@@ -1255,12 +950,7 @@ function ModelDialog({
                 title="刷新模型连接状态"
                 data-tip="刷新连接列表"
                 data-tip-side="left"
-                onClick={() =>
-                  run(async (signal) => {
-                    const next = await fetchAgentStatus(signal);
-                    if (!signal.aborted) notify.current(next);
-                  })
-                }
+                onClick={refreshConfiguration}
               >
                 <RefreshCw size={13} />
               </button>
@@ -1284,10 +974,7 @@ function ModelDialog({
                 active={status?.activeProfileId === profile.id}
                 busy={busy}
                 run={run}
-                updated={(next, note) => {
-                  notify.current(next);
-                  setNotice(note ?? "");
-                }}
+                updated={updatedProvider}
               />
             ))}
           </div>
@@ -1300,62 +987,17 @@ function ModelDialog({
               reusableChatImageProviders={
                 imgStatus?.reusableChatImageProviders ?? []
               }
-              onReuseChange={(enabled) =>
-                run(async (signal) => {
-                  const next = await updateImageReuseSetting(enabled, signal);
-                  if (!signal.aborted)
-                    applyImageStatus(next, "已更新密钥复用设置");
-                })
-              }
+              onReuseChange={changeReuse}
               profiles={imgStatus?.profiles ?? []}
               activeProfileId={imgStatus?.activeProfileId ?? null}
               busy={busy}
               error={error || undefined}
               notice={notice || undefined}
-              onSave={(input) =>
-                run(async (signal) => {
-                  const next = await saveImageProvider(input, signal);
-                  if (!signal.aborted) {
-                    applyImageStatus(next, "生图服务配置已保存");
-                  }
-                })
-              }
-              onActivate={(profileId) =>
-                run(async (signal) => {
-                  const next = await activateImageProvider(profileId, signal);
-                  if (!signal.aborted) {
-                    applyImageStatus(next, "已切换当前生图服务");
-                  }
-                })
-              }
-              onTest={(profileId) =>
-                run(async (signal) => {
-                  const res = await testImageProvider(profileId, signal);
-                  if (!signal.aborted) {
-                    if (!res.ok) {
-                      setError(res.note || "生图连接测试未通过");
-                    } else {
-                      setNotice(res.note || "生图服务连接测试通过");
-                    }
-                  }
-                })
-              }
-              onDelete={(profileId) =>
-                run(async (signal) => {
-                  const next = await deleteImageProvider(profileId, signal);
-                  if (!signal.aborted) {
-                    applyImageStatus(next, "已删除生图连接");
-                  }
-                })
-              }
-              onRefresh={() =>
-                run(async (signal) => {
-                  const next = await fetchImageProviders(signal);
-                  if (!signal.aborted) {
-                    applyImageStatus(next, "生图连接列表已刷新");
-                  }
-                })
-              }
+              onSave={saveImageProfile}
+              onActivate={activateImageProfile}
+              onTest={testImageProfile}
+              onDelete={removeImageProfile}
+              onRefresh={refreshImageProfiles}
             />
           </div>
         )}

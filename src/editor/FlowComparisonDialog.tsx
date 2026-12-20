@@ -1,4 +1,10 @@
-import { useLayoutEffect, useMemo, useRef, useState } from "react";
+import { openPicker, takeFile } from "./react-events";
+import {
+  type BoardProps,
+  useBoard,
+  type FlowComparisonDialogProps,
+  useFlowComparisonDialog,
+} from "./useFlowComparisonDialog";
 import {
   ArrowRight,
   CheckCircle2,
@@ -7,62 +13,12 @@ import {
   RotateCcw,
   X,
 } from "./icons";
-import type { DesignDocument } from "../domain/document";
-import { layoutBounds } from "../domain/geometry";
-import { runtimeNodes, documentRuntimeStyle } from "../compiler/runtime";
 import { DesignNodeView, ImageResources } from "../runtime/FormaRuntime";
-import { useModalDialog } from "./useModalDialog";
-import type { FlowComparison } from "./useFlowComparison";
 import "./flow-comparison.css";
 
-function Board({
-  doc,
-  id,
-  highlight,
-}: {
-  doc: DesignDocument;
-  id?: string;
-  highlight?: string;
-}) {
-  const box = useRef<HTMLDivElement>(null);
-  const [scale, setScale] = useState(0);
-  const frame = useMemo(() => {
-    if (!id) return;
-    const size = layoutBounds(doc).get(id);
-    if (!size?.width || !size.height) return;
-    const [node] = runtimeNodes(doc, [id]);
-    if (node)
-      return {
-        node,
-        width: size.width,
-        height: size.height,
-        style: documentRuntimeStyle(doc, true),
-      };
-  }, [doc, id]);
-  useLayoutEffect(() => {
-    const el = box.current;
-    if (!el || !frame) return;
-    const observe = new ResizeObserver(([entry]) =>
-      setScale(
-        Math.min(
-          entry.contentRect.width / frame.width,
-          entry.contentRect.height / frame.height,
-          1,
-        ),
-      ),
-    );
-    observe.observe(el);
-    const target = highlight
-      ? el.querySelector<HTMLElement>(
-          '[data-design-id="' + CSS.escape(highlight) + '"]',
-        )
-      : null;
-    target?.setAttribute("data-fd-pin", "true");
-    return () => {
-      observe.disconnect();
-      target?.removeAttribute("data-fd-pin");
-    };
-  }, [frame, highlight]);
+function Board(props: BoardProps) {
+  const { doc, box, scale, frame } = useBoard(props);
+
   return (
     <div className="fd-board" ref={box} inert>
       {frame ? (
@@ -118,50 +74,31 @@ function verdict(
       : empty;
 }
 
-export default function FlowComparisonDialog({
-  comparison: c,
-  doc,
-  locate,
-  check,
-}: {
-  comparison: FlowComparison;
-  doc: DesignDocument;
-  locate: (id: string) => void;
-  check: () => void;
-}) {
-  const ref = useModalDialog(true, c.close);
-  const input = useRef<HTMLInputElement>(null);
-  const first = c.changes.findIndex(
-    (item) => item.changedTarget || item.blocked,
-  );
-  const [step, pick] = useState(
-    first < 0
-      ? Math.max(
-          0,
-          c.changes.findIndex((item) => item.changedText),
-        )
-      : first,
-  );
-  const [before, toggle] = useState(false);
-  const [side, choose] = useState("actual");
-  const [remove, confirm] = useState(false);
-  const [error, fail] = useState("");
-  const [busy, wait] = useState(false);
-  const work = async (fn: () => void | Promise<void>) => {
-    wait(true);
-    fail("");
-    try {
-      await fn();
-    } catch (e) {
-      fail(e instanceof Error ? e.message : String(e));
-    } finally {
-      wait(false);
-    }
-  };
-  const flow = c.flow;
-  const row = c.changes[step];
-  const stale = c.opened !== doc;
-  const msg = stale ? "设计稿已变化，请关闭后重新核对。" : error || c.problem;
+export default function FlowComparisonDialog(props: FlowComparisonDialogProps) {
+  const {
+    chooseStep,
+    nextStep,
+    c,
+    doc,
+    locate,
+    check,
+    ref,
+    input,
+    step,
+    before,
+    toggle,
+    side,
+    choose,
+    remove,
+    confirm,
+    busy,
+    work,
+    flow,
+    row,
+    stale,
+    msg,
+  } = useFlowComparisonDialog(props);
+
   const reset = (
     <button
       type="button"
@@ -240,11 +177,7 @@ export default function FlowComparisonDialog({
                   <button
                     key={i}
                     aria-pressed={step === i}
-                    onClick={() => {
-                      pick(i);
-                      toggle(false);
-                      fail("");
-                    }}
+                    onClick={() => chooseStep(i)}
                   >
                     <b>{i + 1}</b>
                     <span>
@@ -300,16 +233,9 @@ export default function FlowComparisonDialog({
                     type="file"
                     accept=".json"
                     aria-label="选择工程回执"
-                    onChange={(e) => {
-                      const file = e.target.files?.[0];
-                      e.target.value = "";
-                      if (file) void work(() => c.receive(file));
-                    }}
+                    onChange={takeFile((file) => work(() => c.receive(file)))}
                   />
-                  <button
-                    onClick={() => input.current?.click()}
-                    disabled={busy || stale}
-                  >
+                  <button onClick={openPicker(input)} disabled={busy || stale}>
                     导入工程回执
                   </button>
                 </>
@@ -387,13 +313,7 @@ export default function FlowComparisonDialog({
                   只恢复跳转
                 </button>
               ) : step + 1 < c.changes.length ? (
-                <button
-                  className="fd-primary"
-                  onClick={() => {
-                    pick(step + 1);
-                    toggle(false);
-                  }}
-                >
+                <button className="fd-primary" onClick={nextStep}>
                   下一步
                   <ArrowRight size={14} />
                 </button>

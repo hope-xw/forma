@@ -8,7 +8,7 @@ import { displayColor } from "../domain/color-profile";
 import { resolveNode } from "../domain/design-system";
 import { findLayer, childrenOf } from "../domain/scene-index";
 import { stableHash } from "../domain/stable-hash";
-import type { GlassSample } from "../runtime/FormaRuntime";
+import type { GlassSample } from "../runtime/runtime-model";
 
 const paintVar = (id: string) => "--forma-surface-" + stableHash(id);
 

@@ -1,8 +1,12 @@
+import { UNIFIED_FRAME_PRESET_GROUPS } from "../src/editor/FramePresets";
+import { isDesktopRuntime } from "../src/infrastructure/browser-host";
+import { recoveryAction } from "../src/application/recovery-action";
+import { exportRecoveryBackup } from "../src/infrastructure/file-actions";
 import assert from "node:assert/strict";
 import test, { type TestContext } from "node:test";
 import { DOMParser } from "@xmldom/xmldom";
 import { act, createElement, Fragment, type ReactNode } from "react";
-import { renderToStaticMarkup } from "react-dom/server";
+import { renderToStaticMarkup } from "./support/editor-server";
 import { createStarter } from "../src/domain/seed";
 import { readNativeDocument } from "../src/infrastructure/native-document";
 import {
@@ -11,12 +15,7 @@ import {
 } from "../src/editor/ErrorBoundary";
 import { CanvasWelcomeOverlay } from "../src/editor/CanvasWelcomeOverlay";
 import { FileBrowser } from "../src/editor/FileBrowser";
-import {
-  isDesktopRuntime,
-  saveStateCopy,
-  storageUnavailableCopy,
-  UNIFIED_FRAME_PRESET_GROUPS,
-} from "../src/editor/ux-copy";
+import { saveStateCopy, storageUnavailableCopy } from "../src/editor/ux-copy";
 
 async function domTestHost(t: TestContext) {
   const document = new DOMParser().parseFromString("<html/>", "text/html");
@@ -40,7 +39,7 @@ async function domTestHost(t: TestContext) {
   };
   const before = Object.getOwnPropertyDescriptors(globalThis);
   Object.assign(globalThis, globals);
-  const { createRoot } = await import("react-dom/client");
+  const { createRoot } = await import("./support/editor-client");
   const root = createRoot(host, { onCaughtError: () => {} });
   t.after(async () => {
     try {
@@ -211,7 +210,11 @@ test("导出设计备份 downloads the latest readable native document and repor
     return "blob:recovery";
   });
   t.mock.timers.enable({ apis: ["setTimeout"] });
-  await render(boundary({ getRecoveryDocument }));
+  await render(
+    boundary({
+      onExportBackup: recoveryAction(getRecoveryDocument, exportRecoveryBackup),
+    }),
+  );
   assert.equal(getRecoveryDocument.mock.callCount(), 0);
   for (const name of ["品牌 / 新稿", " / "]) {
     document.name = name;
@@ -232,14 +235,18 @@ test("导出设计备份 downloads the latest readable native document and repor
 test("missing documents and failed backups leave the recovery controls usable", async (t) => {
   t.mock.method(console, "error", () => {});
   const { host, render, click, button } = await domTestHost(t);
-  await render(boundary({ getRecoveryDocument: () => null }));
+  await render(
+    boundary({
+      onExportBackup: recoveryAction(() => null, exportRecoveryBackup),
+    }),
+  );
   await click("导出设计备份");
   assert.match(host.textContent ?? "", /暂时没有可导出的设计文件/);
   await render(
     boundary({
-      getRecoveryDocument: () => {
+      onExportBackup: recoveryAction(() => {
         throw new Error("读取失败");
-      },
+      }, exportRecoveryBackup),
     }),
   );
   await click("导出设计备份");
@@ -274,10 +281,16 @@ test("save copy preserves Web titles and reflects the desktop bridge", async (t)
   }
   assert.equal(isDesktopRuntime(), false);
   await domTestHost(t);
-  assert.deepEqual(saveStateCopy(true), saveStateCopy(true, false));
+  assert.deepEqual(
+    saveStateCopy(true, isDesktopRuntime()),
+    saveStateCopy(true, false),
+  );
   Object.assign(window, { formaDesktop: {} });
   assert.equal(isDesktopRuntime(), true);
-  assert.deepEqual(saveStateCopy(true), saveStateCopy(true, true));
+  assert.deepEqual(
+    saveStateCopy(true, isDesktopRuntime()),
+    saveStateCopy(true, true),
+  );
 });
 
 test("FileBrowser shows the platform empty state and preserves the file and project controls", async (t) => {

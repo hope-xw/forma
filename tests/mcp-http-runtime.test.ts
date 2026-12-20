@@ -286,6 +286,13 @@ test("React export compiles starter, scoped subtrees, component variants and tok
     "domain/smooth-corners.ts",
     "domain/stroke-geometry.ts",
     "src/glass-artwork.ts",
+    "src/runtime-model.ts",
+    "src/runtime-controls.ts",
+    "src/runtime-host.ts",
+    "src/runtime-layout.ts",
+    "src/corner-surface.ts",
+    "src/glass-lens.ts",
+    "src/useLiquidGlass.ts",
   ];
   for (const name of [
     "package.json",

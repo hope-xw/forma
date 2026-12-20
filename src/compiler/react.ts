@@ -1,7 +1,7 @@
 import type { CSSProperties } from "react";
 import { liquidGlassPaint } from "./liquid-glass";
 import { cornerPaint, shadowCss } from "./corner-paint";
-import { splitCornerSurface } from "../runtime/CornerSurface";
+import { splitCornerSurface } from "../runtime/corner-surface";
 import { layoutBounds } from "../domain/geometry";
 import { supportsCornerCurve } from "../domain/smooth-corners";
 import { strokePaintLayers } from "./stroke-paints";
@@ -32,7 +32,7 @@ import {
   vectorPathProps,
   vectorFillMask,
   vectorSurfaceStyle,
-} from "../runtime/FormaRuntime";
+} from "../runtime/runtime-model";
 import { displayNode, displayColor } from "../domain/color-profile";
 import { smoothCornerCss, strokeCss, strokeInset } from "../domain/stroke";
 import { booleanVector, maskCss } from "../domain/boolean-shapes";

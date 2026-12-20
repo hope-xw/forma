@@ -1,3 +1,4 @@
+import { listen } from "../events";
 import type { DesignDocument } from "../../domain/document";
 import { z } from "zod";
 import type { HarnessStreamEvent } from "../../agent/harness/types";
@@ -63,7 +64,7 @@ export class SectionPreviewStore {
     const retired = new Set<string>();
     const close = () => {
       if (this.active !== close) return;
-      signal.removeEventListener("abort", close);
+      stopAbort();
       this.active = undefined;
       if (signal.aborted) this.pending = undefined;
       previews.clear();
@@ -71,8 +72,8 @@ export class SectionPreviewStore {
       this.publish(empty);
     };
     this.active = close;
+    const stopAbort = listen(signal, "abort", close, { once: true });
     if (signal.aborted) close();
-    else signal.addEventListener("abort", close, { once: true });
     return {
       close,
       committed: (

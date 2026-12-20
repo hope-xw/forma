@@ -1,3 +1,4 @@
+import type { WritebackReview } from "../application/ports/delivery";
 import { strFromU8 } from "fflate";
 import { z } from "zod";
 import { readSourceProject } from "./project-revision";
@@ -30,6 +31,7 @@ import {
   designSystemSchema,
   variableValueSchema,
 } from "../domain/design-system-schema";
+export { type WritebackReview } from "../application/ports/delivery";
 
 type Row = Record<string, unknown>;
 const object = (o: unknown): Row =>
@@ -765,12 +767,6 @@ async function projectChanges(zip: Sources, base: DesignDocument) {
       warnings.add(file + " · 自定义源码");
   for (const name of changed) warnings.add(name + " · 生成文件存在其他修改");
   return { edits, warnings };
-}
-export interface WritebackReview {
-  changes: string[];
-  warnings: string[];
-  conflicts: string[];
-  next: DesignDocument;
 }
 export async function reviewProjectWriteback(
   current: DesignDocument,

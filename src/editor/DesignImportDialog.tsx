@@ -1,4 +1,8 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+import { onBackdrop } from "./react-events";
+import {
+  type DesignImportDialogProps,
+  useDesignImportDialog,
+} from "./useDesignImportDialog";
 import {
   AlertCircle,
   CheckCircle2,
@@ -10,22 +14,12 @@ import {
   X,
 } from "./icons";
 import {
-  classifyImportIssue,
   importIssueCategoryLabels,
-  importSummary,
-  issueWeight,
   type ImportIssueCategory,
-  type ImportSummary,
-} from "../infrastructure/design-import/summary";
-import type {
-  DesignDocument,
-  ImportIssue,
-  ImportReport,
-} from "../domain/document";
-import { assignFileToProject } from "../infrastructure/project-memory-store";
-import { download } from "../infrastructure/storage";
+} from "../application/import-summary";
+import type { ImportIssue } from "../domain/document";
+
 import { SourceName } from "./SourceName";
-import { useModalDialog } from "./useModalDialog";
 import "./design-import.css";
 
 function formatFileSize(bytes: number): string {
@@ -34,226 +28,37 @@ function formatFileSize(bytes: number): string {
   return `${bytes} B`;
 }
 
-function groupDetailKey(detail: string): string {
-  const paren = detail.indexOf("（共 ");
-  if (paren > 0) return detail.slice(0, paren);
-  const colon = detail.indexOf("：");
-  if (
-    colon > 0 &&
-    /覆盖路径|共享样式缺失|换件主件|颜色变量缺失|未映射覆盖/.test(detail)
-  )
-    return detail.slice(0, colon);
-  const guidAt = detail.indexOf(" fig-");
-  if (guidAt > 0) return detail.slice(0, guidAt);
-  return detail;
-}
-
-interface GroupedIssue {
-  key: string;
-  label: string;
-  category: ImportIssueCategory;
-  total: number;
-  items: ImportIssue[];
-}
-
-export function DesignImportDialog({
-  file,
-  targetProjectId,
-  existing,
-  close,
-  locate,
-  onImported,
-}: {
-  file?: File;
-  targetProjectId?: string | null;
-  existing?: DesignDocument;
-  close(): void;
-  locate?(pageId: string, nodeId: string): void;
-  onImported?(target: { fileKey: string; title: string }): void;
-}) {
-  const [preview, setPreview] = useState<{
-    report: ImportReport;
-    summary: ImportSummary;
-  }>();
-  const reader = useRef<Worker>(undefined);
-  const [error, setError] = useState("");
-  const [stage, setStage] = useState("正在读取设计文件");
-  const [saving, setSaving] = useState(false);
-  const [limit, setLimit] = useState(50);
-  const [query, setQuery] = useState("");
-  const [category, setCategory] = useState<ImportIssueCategory | "all">("all");
-  const [viewMode, setViewMode] = useState<"auto" | "grouped" | "flat">("auto");
-  const [expandedGroups, setExpandedGroups] = useState<Record<string, boolean>>(
-    {},
-  );
-  const savedFile = useRef<{ key: string; url: string } | null>(null);
-  async function openSavedFile(result: { key: string; url: string }) {
-    try {
-      if (targetProjectId) {
-        if (!result.key) throw new Error("缺少本机文件标识");
-        await assignFileToProject(result.key, targetProjectId, {
-          migrateDraftEpisodes: false,
-          requireDurable: true,
-        });
-      }
-      if (onImported && result.key) {
-        const title =
-          (preview?.report.filename || file?.name || "导入的设计").replace(
-            /\.(fig|sketch|forma(?:\.json)?)$/i,
-            "",
-          ) || "导入的设计";
-        close();
-        onImported({ fileKey: result.key, title });
-        return;
-      }
-      location.assign(result.url);
-    } catch (error) {
-      setError(
-        `设计已保存，归入项目失败，请重试：${error instanceof Error ? error.message : String(error)}`,
-      );
-      savingRef.current = false;
-      setSaving(false);
-    }
-  }
-  const savingRef = useRef(false);
-  const dismiss = () => {
-    if (!savingRef.current) close();
-  };
-  const modal = useModalDialog(true, dismiss);
-
-  useEffect(() => {
-    if (!file) return;
-    savedFile.current = null;
-    setPreview(undefined);
-    setError("");
-    setStage("正在读取设计文件");
-    setCategory("all");
-    setQuery("");
-    setLimit(50);
-    setViewMode("auto");
-    setExpandedGroups({});
-    let worker: Worker | undefined;
-    try {
-      worker = new Worker(
-        new URL("../infrastructure/design-import/worker.ts", import.meta.url),
-        { type: "module" },
-      );
-      reader.current = worker;
-      worker.onmessage = ({ data }) => {
-        if (data.stage) {
-          setStage(data.stage);
-          return;
-        }
-        if (data.error) {
-          setError(data.error);
-          savingRef.current = false;
-          setSaving(false);
-        } else if (data.url) {
-          worker?.terminate();
-          savedFile.current = { key: data.key, url: data.url };
-          void openSavedFile(savedFile.current);
-        } else {
-          setPreview(data);
-        }
-      };
-      worker.onerror = () => {
-        setError("设计读取器未能完成转换。");
-        savingRef.current = false;
-        setSaving(false);
-        setPreview(undefined);
-        worker?.terminate();
-      };
-      worker.postMessage(file);
-    } catch (e) {
-      setError(e instanceof Error ? e.message : String(e));
-    }
-    return () => worker?.terminate();
-  }, [file, targetProjectId]);
-
-  const report = existing?.importReport ?? preview?.report;
-  const summary = useMemo(
-    () => (existing ? importSummary(existing) : preview?.summary),
-    [existing, preview],
-  );
-
-  const resolveLabel = (nodeId: string) =>
-    summary?.positions.get(nodeId)?.name ??
-    summary?.labels?.get(nodeId) ??
-    nodeId;
-
-  const categoryCounts = useMemo(() => {
-    const counts: Record<ImportIssueCategory, number> = {
-      font: 0,
-      style: 0,
-      component: 0,
-      layout: 0,
-      other: 0,
-    };
-    for (const issue of report?.issues ?? []) {
-      counts[classifyImportIssue(issue.detail)]++;
-    }
-    return counts;
-  }, [report]);
-
-  const visibleIssues = useMemo(() => {
-    const needle = query.trim().toLocaleLowerCase();
-    const rows = report?.issues ?? [];
-    return rows.filter((issue) => {
-      if (
-        category !== "all" &&
-        classifyImportIssue(issue.detail) !== category
-      ) {
-        return false;
-      }
-      if (!needle) return true;
-      const pos = summary?.positions.get(issue.node);
-      const resolved = summary?.labels?.get(issue.node);
-      return [
-        issue.detail,
-        issue.node,
-        pos?.name,
-        pos?.pageName,
-        resolved,
-      ].some((value) => value?.toLocaleLowerCase().includes(needle));
-    });
-  }, [report, query, category, summary]);
-
-  const groupedIssues = useMemo<GroupedIssue[]>(() => {
-    const map = new Map<string, GroupedIssue>();
-    for (const issue of visibleIssues) {
-      const key = groupDetailKey(issue.detail);
-      const hit = map.get(key);
-      if (hit) {
-        hit.total += issueWeight(issue);
-        hit.items.push(issue);
-      } else {
-        map.set(key, {
-          key,
-          label: key,
-          category: classifyImportIssue(issue.detail),
-          total: issueWeight(issue),
-          items: [issue],
-        });
-      }
-    }
-    return [...map.values()].sort((a, b) => b.total - a.total);
-  }, [visibleIssues]);
-
-  const effectiveMode: "grouped" | "flat" =
-    viewMode !== "auto"
-      ? viewMode
-      : (report?.issues.length ?? 0) > 25 && !existing
-        ? "grouped"
-        : "flat";
-
-  function commit() {
-    if (!preview || savingRef.current || !reader.current) return;
-    savingRef.current = true;
-    setSaving(true);
-    setError("");
-    if (savedFile.current) void openSavedFile(savedFile.current);
-    else reader.current.postMessage("save");
-  }
+export function DesignImportDialog(props: DesignImportDialogProps) {
+  const {
+    changeMode,
+    filterCategory,
+    filterIssues,
+    file,
+    existing,
+    locate,
+    preview,
+    error,
+    stage,
+    saving,
+    limit,
+    setLimit,
+    query,
+    category,
+    expandedGroups,
+    setExpandedGroups,
+    dismiss,
+    modal,
+    report,
+    summary,
+    resolveLabel,
+    categoryCounts,
+    visibleIssues,
+    groupedIssues,
+    effectiveMode,
+    commit,
+    totalIssues,
+    saveReport,
+  } = useDesignImportDialog(props);
 
   function renderNodeTag(issue: ImportIssue) {
     const pos = summary?.positions.get(issue.node);
@@ -290,15 +95,8 @@ export function DesignImportDialog({
     );
   }
 
-  const totalIssues = report?.issues.length ?? 0;
-
   return (
-    <div
-      className="modal-backdrop"
-      onPointerDown={(ev) => {
-        if (ev.target === ev.currentTarget) dismiss();
-      }}
-    >
+    <div className="modal-backdrop" onPointerDown={onBackdrop(dismiss)}>
       <div
         className="file-browser design-import-dialog"
         ref={modal}
@@ -391,20 +189,14 @@ export function DesignImportDialog({
                         <button
                           type="button"
                           aria-pressed={effectiveMode === "grouped"}
-                          onClick={() => {
-                            setViewMode("grouped");
-                            setLimit(50);
-                          }}
+                          onClick={() => changeMode("grouped")}
                         >
                           归类 ({groupedIssues.length})
                         </button>
                         <button
                           type="button"
                           aria-pressed={effectiveMode === "flat"}
-                          onClick={() => {
-                            setViewMode("flat");
-                            setLimit(50);
-                          }}
+                          onClick={() => changeMode("flat")}
                         >
                           明细
                         </button>
@@ -420,10 +212,7 @@ export function DesignImportDialog({
                       <button
                         type="button"
                         className={category === "all" ? "active" : ""}
-                        onClick={() => {
-                          setCategory("all");
-                          setLimit(50);
-                        }}
+                        onClick={() => filterCategory("all")}
                       >
                         {importIssueCategoryLabels.all}
                         <span>{totalIssues.toLocaleString()}</span>
@@ -443,10 +232,7 @@ export function DesignImportDialog({
                             key={key}
                             type="button"
                             className={category === key ? "active" : ""}
-                            onClick={() => {
-                              setCategory(key);
-                              setLimit(50);
-                            }}
+                            onClick={() => filterCategory(key)}
                           >
                             {importIssueCategoryLabels[key]}
                             <span>{categoryCounts[key].toLocaleString()}</span>
@@ -462,10 +248,7 @@ export function DesignImportDialog({
                         aria-label="筛选导入问题"
                         placeholder="按图层、样式、变量或说明筛选…"
                         value={query}
-                        onChange={(event) => {
-                          setQuery(event.target.value);
-                          setLimit(50);
-                        }}
+                        onChange={(event) => filterIssues(event.target.value)}
                       />
                       {query && (
                         <button
@@ -473,10 +256,7 @@ export function DesignImportDialog({
                           className="icon-btn icon-btn-sm"
                           aria-label="清空问题筛选"
                           data-tip="清空筛选"
-                          onClick={() => {
-                            setQuery("");
-                            setLimit(50);
-                          }}
+                          onClick={() => filterIssues("")}
                         >
                           <X size={12} />
                         </button>
@@ -596,12 +376,7 @@ export function DesignImportDialog({
               data-tip="下载导入报告"
               data-tip-desc="保存完整兼容性诊断 JSON 以便核对"
               aria-label="下载导入报告"
-              onClick={() =>
-                download(
-                  report.filename + ".import.json",
-                  JSON.stringify(report, null, 2),
-                )
-              }
+              onClick={saveReport}
             >
               <Download size={15} />
             </button>

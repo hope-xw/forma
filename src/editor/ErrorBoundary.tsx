@@ -1,17 +1,9 @@
 import { Component, type ErrorInfo, type ReactNode } from "react";
-import type { DesignDocument } from "../domain/document";
-import {
-  formaFilename,
-  formaPackageBlob,
-  nativeDocumentBlob,
-} from "../infrastructure/native-document";
-import { download } from "../infrastructure/storage";
-
 export interface ErrorBoundaryProps {
   scope: "workspace" | "panel" | "modal";
   title?: string;
   resetKey?: string | number;
-  getRecoveryDocument?: () => DesignDocument | null;
+  onExportBackup?: () => string;
   onReset?: () => void;
   children: ReactNode;
 }
@@ -71,35 +63,8 @@ export class ErrorBoundary extends Component<
     this.props.onReset?.();
   };
 
-  private exportBackup = () => {
-    try {
-      const document = this.props.getRecoveryDocument?.();
-      if (!document) {
-        this.setState({ backupStatus: "暂时没有可导出的设计文件" });
-        return;
-      }
-      const slug = document.name
-        .trim()
-        .replace(/[^\p{L}\p{N}_-]+/gu, "-")
-        .replace(/^-|-$/g, "");
-      const backupBase = slug || "forma-recovery";
-      try {
-        download(
-          formaFilename(backupBase),
-          formaPackageBlob(document, { includePreview: false }),
-        );
-      } catch {
-        download(`${backupBase}.forma.json`, nativeDocumentBlob(document));
-      }
-      this.setState({ backupStatus: "已导出恢复备份文件" });
-    } catch (cause) {
-      const detail = cause instanceof Error ? cause.message : String(cause);
-      this.setState({ backupStatus: `无法导出设计备份：${detail}` });
-    }
-  };
-
   render() {
-    const { scope, title, getRecoveryDocument, children } = this.props;
+    const { scope, title, onExportBackup, children } = this.props;
     const { error, backupStatus } = this.state;
     if (!error) return children;
     const copy = fallbackCopy[scope];
@@ -111,8 +76,11 @@ export class ErrorBoundary extends Component<
           <button type="button" className="primary" onClick={this.retry}>
             重新加载
           </button>
-          {getRecoveryDocument && (
-            <button type="button" onClick={this.exportBackup}>
+          {onExportBackup && (
+            <button
+              type="button"
+              onClick={() => this.setState({ backupStatus: onExportBackup() })}
+            >
               导出设计备份
             </button>
           )}

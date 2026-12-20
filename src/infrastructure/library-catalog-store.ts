@@ -1,3 +1,11 @@
+import {
+  WorkspaceLibraryConflictError,
+  type WorkspaceAiGuideUpdateResult,
+  type WorkspaceLibraryRecord,
+  type WorkspaceLibrarySourceKind,
+  type WorkspaceScopeFence,
+} from "../application/ports/libraries";
+
 import { z } from "zod";
 import { query, transactionDone } from "./indexed-db";
 import {
@@ -6,6 +14,13 @@ import {
   parseLibrary,
   type ComponentLibrary,
 } from "../domain/library-schema";
+export { type WorkspaceAiGuideUpdateResult } from "../application/ports/libraries";
+export { type WorkspaceScopeFence } from "../application/ports/libraries";
+export {
+  type WorkspaceLibrarySourceKind,
+  type WorkspaceLibraryRecord,
+  WorkspaceLibraryConflictError,
+} from "../application/ports/libraries";
 
 const preferenceKey = (docId: string) => "forma-enabled-builtin-libs:" + docId;
 
@@ -51,25 +66,6 @@ export function setEnabledBuiltinLibraries(
 }
 
 const sourceKinds = z.enum(["json", "figma", "sketch", "packaged"]);
-export type WorkspaceLibrarySourceKind = z.infer<typeof sourceKinds>;
-export type WorkspaceLibraryRecord = {
-  id: string;
-  name: string;
-  revision: number;
-  savedAt: string;
-  sourceKind: WorkspaceLibrarySourceKind;
-  componentCount: number;
-  variantCount: number;
-  library: ComponentLibrary;
-};
-
-export class WorkspaceLibraryConflictError extends Error {
-  constructor(readonly current: WorkspaceLibraryRecord) {
-    super("工作区组件库已变更，请刷新后重试");
-    this.name = "WorkspaceLibraryConflictError";
-  }
-}
-
 const storedRecord = z.object({
   id: z.string(),
   name: z.string(),
@@ -90,15 +86,6 @@ const fenceStore = "fences";
 const sourceChanged = "所属项目空间或源文件状态已变更，请刷新后重试";
 const fenceChanged = "所属项目空间已变更，请重新确认目标组件库后再沉淀";
 type FenceScope = { fileKey?: string; projectId?: string | null };
-export type WorkspaceScopeFence = {
-  fileKey: string;
-  projectId: string | null;
-  fileEpoch: number;
-  projectEpoch: number;
-  expectedDocId?: string;
-  expectedDocumentEpoch?: number;
-  expectedLifetimeToken?: string;
-};
 type CatalogFileGuard = (
   fileKey: string,
   expectedDocId?: string,
@@ -1232,12 +1219,6 @@ export async function deleteWorkspaceLibrary(id: string): Promise<void> {
   }
   memory.delete(id);
 }
-
-export type WorkspaceAiGuideUpdateResult =
-  | { status: "updated"; record: WorkspaceLibraryRecord }
-  | { status: "not-found" }
-  | { status: "conflict"; currentRevision: number }
-  | { status: "error"; message: string };
 
 export async function updateWorkspaceLibraryAiGuide(
   id: string,

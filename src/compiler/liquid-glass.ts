@@ -8,7 +8,7 @@ import {
 import type { CSSProperties } from "react";
 import type { DesignDocument, DesignNode } from "../domain/document";
 import { liquidGlassFor, supportsLiquidGlass } from "../domain/liquid-glass";
-import type { LiquidPaint } from "../runtime/FormaRuntime";
+import type { LiquidPaint } from "../runtime/glass-lens";
 
 // Reuse the same cubic segments as the CSS clip and the SVG silhouette.
 export function glassCorner(node: DesignNode, width: number, height: number) {

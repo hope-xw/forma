@@ -1,6 +1,7 @@
+import type { Subscription } from "../application/ports/libraries";
 import { parseLibrary } from "../domain/library-schema";
+export { type Subscription } from "../application/ports/libraries";
 
-export type Subscription = { id: string; url: string; name: string };
 const key = (doc: string) => "forma-library-links:" + doc;
 
 export function subscriptions(doc: string): Subscription[] {

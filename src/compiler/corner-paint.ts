@@ -2,7 +2,7 @@ import type { CSSProperties } from "react";
 import type { DesignNode } from "../domain/document";
 import { cornerProfile, cornerRadii } from "../domain/smooth-corners";
 import { strokeEdges, strokeInset } from "../domain/stroke";
-import type { CornerPaint } from "../runtime/CornerSurface";
+import type { CornerPaint } from "../runtime/corner-surface";
 import { strokeMask } from "./stroke-paints";
 import { rgba } from "./paints";
 import type { ContourShadow } from "../domain/stroke-geometry";

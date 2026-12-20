@@ -1,7 +1,7 @@
 import { layerComponent } from "../domain/component-slots";
 import { stableHash } from "../domain/stable-hash";
 import type { DesignDocument } from "../domain/document";
-import type { RuntimeNode } from "../runtime/FormaRuntime";
+import type { RuntimeNode } from "../runtime/runtime-model";
 
 /** Keep imports stable across renames, page reorders and revision updates. */
 function componentModuleName(libraryId: string, componentId: string) {

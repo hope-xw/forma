@@ -1,101 +1,32 @@
 import { ChevronLeft, ChevronRight, Plus, X } from "./icons";
-import { useLayoutEffect, useMemo, useRef, useState } from "react";
-import {
-  createBuiltinTemplate,
-  type Appearance,
-} from "../design-system/catalog";
-import type { KitTemplateMeta } from "../design-system/kit-builder";
-import { transact } from "../domain/commands";
-import { createStarter } from "../domain/seed";
 import { AssetPreview } from "./AssetPreview";
-import { useModalDialog } from "./useModalDialog";
+import { onBackdrop } from "./react-events";
+import {
+  type TemplatePreviewDialogProps,
+  useTemplatePreviewDialog,
+} from "./useTemplatePreviewDialog";
+export { templatePreview } from "./useTemplatePreviewDialog";
 
-function renderTemplate(id: string, appearance: Appearance) {
-  const empty = { ...createStarter(), nodes: [] };
-  const { operations } = createBuiltinTemplate(empty, id, appearance, {
-    x: 0,
-    y: 0,
-  });
-  const { nodes, images, designSystem } = transact(empty, {
-    baseRevision: empty.revision,
-    operations,
-  });
-  return {
-    variant: { id, name: id, properties: {}, nodes },
-    designSystem,
-    images,
-  };
-}
-
-// Only retain preview layers. Never install this temporary document in the
-// user's file — insertion must resolve their local libraries and variables.
-const cache = new Map<string, ReturnType<typeof renderTemplate>>();
-export function templatePreview(id: string, appearance: Appearance) {
-  const key = appearance + "/" + id;
-  const cached = cache.get(key);
-  if (cached) return cached;
-  try {
-    const preview = renderTemplate(id, appearance);
-    if (cache.size >= 12) cache.delete(cache.keys().next().value!);
-    cache.set(key, preview);
-    return preview;
-  } catch {
-    return null;
-  }
-}
-
-export function TemplatePreviewDialog({
-  templates,
-  initialIndex,
-  initialAppearance,
-  close,
-  insert,
-}: {
-  templates: readonly KitTemplateMeta[];
-  initialIndex: number;
-  initialAppearance: Appearance;
-  close: () => void;
-  insert: (id: string, appearance: Appearance) => void;
-}) {
-  const [index, setIndex] = useState(initialIndex);
-  const [appearance, setAppearance] = useState(initialAppearance);
-  const [actual, setActual] = useState(false);
-  const [size, setSize] = useState({ width: 0, height: 0 });
-  const modal = useModalDialog(true, close);
-  const stage = useRef<HTMLDivElement>(null);
-  const t = templates[index];
-  const preview = useMemo(
-    () => templatePreview(t.id, appearance),
-    [t.id, appearance],
-  );
-  const step = (delta: number) =>
-    setIndex((i) => (i + templates.length + delta) % templates.length);
-  useLayoutEffect(() => {
-    const el = stage.current!;
-    const measure = () =>
-      setSize({ width: el.clientWidth, height: el.clientHeight });
-    measure();
-    const observer = new ResizeObserver(measure);
-    observer.observe(el);
-    return () => observer.disconnect();
-  }, []);
-  useLayoutEffect(() => {
-    stage.current!.scrollTo(0, 0);
-  }, [t.id, actual]);
-  const scale = actual
-    ? 1
-    : Math.min(
-        1,
-        Math.max(1, size.width - 40) / t.width,
-        Math.max(1, size.height - 40) / t.height,
-      );
+export function TemplatePreviewDialog(props: TemplatePreviewDialogProps) {
+  const { templates } = props;
+  const {
+    t,
+    close,
+    preview,
+    stage,
+    index,
+    modal,
+    appearance,
+    actual,
+    scale,
+    step,
+    setAppearance,
+    onKeyDown,
+    toggleScale,
+    insertPage,
+  } = useTemplatePreviewDialog(props);
   return (
-    <div
-      className="modal-backdrop"
-      onMouseDown={(ev) => {
-        if (ev.target === ev.currentTarget) close();
-      }}
-    >
+    <div className="modal-backdrop" onMouseDown={onBackdrop(close)}>
       <div
         className="template-dialog"
         ref={modal}
@@ -103,13 +34,7 @@ export function TemplatePreviewDialog({
         role="dialog"
         aria-modal="true"
         aria-label="页面预览"
-        onKeyDown={(ev) => {
-          if (ev.key === "ArrowLeft" || ev.key === "ArrowRight") {
-            ev.preventDefault();
-            ev.stopPropagation();
-            step(ev.key === "ArrowLeft" ? -1 : 1);
-          }
-        }}
+        onKeyDown={onKeyDown}
       >
         <div className="template-preview-bar">
           <div className="template-preview-title" aria-live="polite">
@@ -186,7 +111,7 @@ export function TemplatePreviewDialog({
           <button
             type="button"
             className="template-preview-zoom"
-            onClick={() => setActual((v) => !v)}
+            onClick={toggleScale}
           >
             {actual ? "适应窗口" : "原始尺寸"}
           </button>
@@ -194,7 +119,7 @@ export function TemplatePreviewDialog({
             type="button"
             className="primary"
             disabled={!preview}
-            onClick={() => insert(t.id, appearance)}
+            onClick={insertPage}
           >
             <Plus size={14} />
             插入页面

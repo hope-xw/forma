@@ -1,17 +1,14 @@
+import { useCanvasScopeReady } from "./useCanvasScopeReady";
+import { useEditorPort } from "../useEditorPort";
+
 import { useTurnSearch } from "./useTurnSearch";
 import { agentTargets, assertAgentWrite } from "../../agent/edit-scope";
 import {
   matchesConfirmedDraft,
   verifyCompiledDraft,
 } from "../../agent/harness/confirmed-draft";
-import {
-  initialReloadDelivery,
-  consumeReloadDelivery,
-  armReloadDelivery,
-  reloadPolicy,
-  matchesReloadDelivery,
-} from "./reload-delivery";
-import { cancelDraftRequest } from "./PageTaskControls";
+import { reloadPolicy, matchesReloadDelivery } from "./reload-delivery";
+
 import {
   useCallback,
   useEffect,
@@ -20,7 +17,6 @@ import {
   useMemo,
   useRef,
   useState,
-  type ComponentProps,
   type KeyboardEvent,
 } from "react";
 import type { DesignDocument } from "../../domain/document";
@@ -32,20 +28,29 @@ import {
 import { extractDesignDirectionFromDocument } from "../../domain/design-direction";
 import { linkedPrototypeScene, nodeInteractions } from "../../domain/prototype";
 import { prototypeProgram } from "../../compiler/runtime";
-import type { DesignDirectionDraft } from "../DesignDirectionCard";
-import type { CanvasEngineOptions } from "./ParallelPagesButton";
+import {
+  episodeLimitReached,
+  episodeMentionLimitNote,
+  MAX_EPISODE_MENTIONS,
+  type CanvasEngineOptions,
+  type DesignDirectionDraft,
+  type MentionPopoverProps,
+  type PendingAgentProposal,
+} from "./models";
+
 import { LiveTextSource } from "./live-text";
 import type { SectionPreviewStore } from "./section-preview-store";
 import type {
   CanvasWorkingState,
+  DeliveryFileKind,
   DesignTaskPlan,
-  HarnessEngineMode,
-  ManagedCliId,
   HarnessBridgeRequest,
   HarnessBridgeSubmission,
   HarnessChatResult,
+  HarnessEngineMode,
   HarnessStreamEvent,
   HarnessTimelineItem,
+  ManagedCliId,
   PersistedAgentSession,
 } from "../../agent/harness/types";
 import {
@@ -55,17 +60,23 @@ import {
   manualEditBaseline,
   protectManualEdits,
 } from "../../application/agent-turn-history";
-import {
-  createEmptyAgentSession,
-  listFileAgentSessions,
-  saveAgentSession,
-  deleteAgentSession,
-} from "../../infrastructure/agent-session-store";
+
 import { compactConversationIfNeeded } from "../../agent/harness/context-manager";
-import { prepareTurnDelivery, requestedDeliveryFiles } from "./delivery-files";
-import type { DeliveryFileKind } from "../../agent/harness/types";
+import { requestedDeliveryFiles } from "../../application/delivery-files";
+import type { EditorPorts } from "../../application/ports/editor";
+
 import { incompleteTurnSummary, buildResumePrompt } from "./incomplete-turn";
-import type { SessionMessage } from "./ChatMessageItem";
+import {
+  codexEditPrompts,
+  contextualStarters,
+  mentionIdentity,
+  type AppliedProposalEvent,
+  type ComposerInput,
+  type ComposerMention,
+  type ExternalChatRequest,
+  type SessionIdentity,
+  type SessionMessage,
+} from "./agent-copy";
 import {
   buildManualEpisodeFromSelection,
   episodeIdentityKey,
@@ -76,61 +87,32 @@ import {
 } from "../../agent/project-memory";
 import {
   FileLifetimeMismatchError,
-  getFileProjectSpace,
   isFileLifetimeMismatchError,
   isProjectMemoryUnavailableError,
-  listScopeEpisodes,
-  saveDesignEpisodeWithReceipt,
-  subscribeProjectMemory,
-} from "../../infrastructure/project-memory-store";
+} from "../../application/ports/memory";
 import {
   validateProposal,
   type GenerationContext,
   type Transaction,
 } from "../../agent/provider";
-import {
-  canvasScopeReady,
-  MAX_EPISODE_MENTIONS,
-  episodeLimitReached,
-  episodeMentionLimitNote,
-  type AgentMentionPopover,
-  type PendingAgentProposal,
-} from "../CanvasAgentBar";
-import {
-  fetchAgentStatus,
-  fetchManagedCliStatus,
-  type DetectedManagedCliPublic,
-  fetchSkills,
-  hasConfiguredAgentHint,
-  formatContextWindow,
-  type SkillSummary,
-  readImageFileAsAttachment,
-  streamHarnessChat,
-  submitHarnessBridgeResult,
-  streamAgentChat,
-  updateProviderProfile,
-  type AgentAttachment,
-  type AgentChatResult,
-  type CompileDiagnostic,
-  type AgentHistoryTurn,
-  type AgentMention,
-  type AgentStatusResponse,
-  type GenerationMode,
-  type PinContextPayload,
-  type RoutingPreference,
-  type ScopeProposal,
-  type HtmlDesignDraftProposal,
-} from "../agent-client";
-import {
-  codexEditPrompts,
-  mentionIdentity,
-  contextualStarters,
-  type AppliedProposalEvent,
-  type ComposerInput,
-  type ComposerMention,
-  type ExternalChatRequest,
-  type SessionIdentity,
-} from "./agent-copy";
+
+import type {
+  AgentAttachment,
+  AgentChatResult,
+  AgentHistoryTurn,
+  AgentMention,
+  AgentStatusResponse,
+  CompileDiagnostic,
+  DetectedManagedCliPublic,
+  GenerationMode,
+  HtmlDesignDraftProposal,
+  PinContextPayload,
+  RoutingPreference,
+  ScopeProposal,
+  SkillSummary,
+} from "../../application/ports/agent";
+import { formatContextWindow } from "../agent/presentation";
+
 import {
   archiveAppliedProposal,
   type EpisodeDrawerProps,
@@ -139,7 +121,7 @@ import {
   projectMemoryUnavailableNotice,
   readFileProjectEpisodes,
   useEpisodeArchive,
-} from "./EpisodeDrawer";
+} from "./useEpisodeArchive";
 
 import {
   applyScopeChoiceToMessages,
@@ -159,20 +141,6 @@ import {
   staleProposalMessage,
 } from "../../application/agent-session";
 
-function readPreference(key: string) {
-  try {
-    return localStorage.getItem("forma.agent." + key);
-  } catch {
-    return null;
-  }
-}
-function writePreference(key: string, value: string) {
-  try {
-    localStorage.setItem("forma.agent." + key, value);
-  } catch {
-    /* Session settings remain available in memory. */
-  }
-}
 interface StoredSession extends PersistedAgentSession {
   compactedThroughId?: string;
   scopeProjectId?: string;
@@ -265,6 +233,7 @@ export interface AgentPanelProps {
     receive: ((draft: ComposerInput) => boolean) | null,
   ): void;
   inlineAgentOpen?: boolean;
+  onCanvasScopeReady?(): void;
   onCanvasEngineChange?(options: CanvasEngineOptions): void;
   onBusyChange?(
     busy: boolean,
@@ -278,6 +247,7 @@ export interface AgentPanelProps {
 }
 
 async function compileDraftProposal(
+  loadSandbox: EditorPorts["sandbox"],
   draft: HtmlDesignDraftProposal,
   context: GenerationContext,
   viewportCenter: AgentPanelProps["viewportCenter"],
@@ -285,7 +255,7 @@ async function compileDraftProposal(
   targetLibraryId?: string,
 ): Promise<PendingAgentProposal & { diagnostics: CompileDiagnostic[] }> {
   const { iconToInlineSvg } = await import("../../agent/icon-library");
-  const { compileHtmlDraftInBrowser } = await import("../html-forma-sandbox");
+  const { compileHtmlDraftInBrowser } = await loadSandbox();
   const activeLibraryId = draft.targetLibraryId ?? targetLibraryId;
   const compiled = await compileHtmlDraftInBrowser(draft, {
     baseDocument: context.document,
@@ -321,15 +291,6 @@ async function compileDraftProposal(
 
 // App remounts the panel when switching pages. Keep explicit choices for the open session.
 const manualLibraryByFile = new Map<string, string>();
-
-function desktopAgentBridge() {
-  if (typeof window === "undefined") return;
-  return (
-    window as Window & {
-      formaDesktop?: { hasConfiguredAgent?(): Promise<boolean> };
-    }
-  ).formaDesktop;
-}
 
 export function useAgentSession({
   document,
@@ -385,10 +346,53 @@ export function useAgentSession({
   cancelToken,
   onBusyChange,
   registerCanvasDraftReceiver,
+  onCanvasScopeReady,
   inlineAgentOpen = false,
   onCanvasEngineChange,
   onUndoLastApply,
 }: AgentPanelProps) {
+  const {
+    hasConfiguredAgentHint,
+    fetchManagedCliStatus,
+    fetchSkills,
+    fetchAgentStatus,
+    updateProviderProfile,
+    submitHarnessBridgeResult,
+    cancelDraftRequest,
+    streamAgentChat,
+    streamHarnessChat,
+    readImageFileAsAttachment,
+  } = useEditorPort("agent");
+  const host = useEditorPort("host");
+  const {
+    readPreference,
+    writePreference,
+    armReloadDelivery,
+    readReloadDelivery,
+    consumeReloadDelivery,
+  } = useEditorPort("preferences");
+  const memory = useEditorPort("memory");
+  const {
+    getFileProjectSpace,
+    subscribeProjectMemory,
+    listScopeEpisodes,
+    saveDesignEpisodeWithReceipt,
+  } = memory;
+  const { prepareTurnDelivery } = useEditorPort("delivery");
+  const {
+    createEmptyAgentSession,
+    listFileAgentSessions,
+    saveAgentSession,
+    deleteAgentSession,
+  } = useEditorPort("sessions");
+  const loadSandbox = useEditorPort("sandbox");
+
+  const notifyCanvasScope = useCanvasScopeReady(
+    fileKey,
+    document.id,
+    tabActive && inlineAgentOpen && !fileLifetimeInvalid,
+    onCanvasScopeReady,
+  );
   const hasSelection = hasAgentSelection(selection, selectionCount);
   const [prompt, setPrompt] = useState("");
   const [mentions, setMentions] = useState<ComposerMention[]>([]);
@@ -401,8 +405,7 @@ export function useAgentSession({
   const [connectionState, setConnectionState] = useState<
     "idle" | "checking" | "unavailable"
   >(() =>
-    !status &&
-    (hasConfiguredAgentHint() || desktopAgentBridge()?.hasConfiguredAgent)
+    !status && (hasConfiguredAgentHint() || host.desktop()?.hasConfiguredAgent)
       ? "checking"
       : "idle",
   );
@@ -535,10 +538,10 @@ export function useAgentSession({
     if (lifetimeInvalid)
       throw new FileLifetimeMismatchError(lifetimeMismatchMessage);
     return getFileProjectSpace(effectiveFileKey, {
-      requireDurable: typeof indexedDB !== "undefined",
+      requireDurable: host.hasDatabase(),
       ...identity,
       expectedDocId: document.id,
-      requireBoundLifetime: typeof indexedDB !== "undefined",
+      requireBoundLifetime: host.hasDatabase(),
     });
   }
 
@@ -630,6 +633,8 @@ export function useAgentSession({
       const updateEpisodes = beginRead();
       try {
         const archive = await readFileProjectEpisodes(
+          memory,
+          host,
           effectiveFileKey,
           {
             ...(await resolveSessionIdentity()),
@@ -1100,7 +1105,7 @@ export function useAgentSession({
   });
   useEffect(() => {
     const hinted = hasConfiguredAgentHint();
-    const desktop = desktopAgentBridge();
+    const desktop = host.desktop();
     if (effectiveStatus || (!hinted && !desktop?.hasConfiguredAgent)) {
       setConnectionState("idle");
       return;
@@ -1537,7 +1542,7 @@ export function useAgentSession({
       liveEpisodes = effectiveLocalCodex
         ? []
         : await listScopeEpisodes(liveScopeId, {
-            requireDurable: typeof indexedDB !== "undefined",
+            requireDurable: host.hasDatabase(),
           });
       if (controller.signal.aborted) return;
       // Listing and scope verification use separate transactions.
@@ -1924,7 +1929,7 @@ export function useAgentSession({
       try {
         if (req.runId !== bridgeRunId || !bridgeToken)
           throw new Error("画布工具会话无效");
-        const sandbox = await import("../html-forma-sandbox");
+        const sandbox = await loadSandbox();
         if (!isCurrent()) return;
         const current = getLatestDocument?.() ?? liveDoc;
         if (req.kind === "compile_html_section") {
@@ -2464,6 +2469,7 @@ export function useAgentSession({
         };
       } else if (!harnessResult?.directApplied && result.htmlDraft) {
         const compiled = await compileDraftProposal(
+          loadSandbox,
           result.htmlDraft,
           context,
           center,
@@ -2642,7 +2648,7 @@ export function useAgentSession({
         (assistantMsg.scopeProposal ||
           (effectiveLocalCodex && !proposal && assistantMsg.mode === "clarify"))
       )
-        window.dispatchEvent(new Event(canvasScopeReady));
+        notifyCanvasScope();
 
       completed = true;
       if (harnessResult) {
@@ -2660,6 +2666,7 @@ export function useAgentSession({
           proposal,
           liveDoc.revision,
           archiveAppliedProposal(
+            memory,
             proposal,
             doc,
             liveDoc,
@@ -2705,7 +2712,7 @@ export function useAgentSession({
   const liveRecoveryPolicy = useRef(recoveryPolicy);
   liveRecoveryPolicy.current = recoveryPolicy;
   const onRestoredFile = useEffectEvent(async () => {
-    const marker = initialReloadDelivery,
+    const marker = readReloadDelivery(),
       session = activeSession.current,
       turn = latestTurn;
     if (
@@ -2958,6 +2965,7 @@ export function useAgentSession({
           activeProposal,
           afterDoc.revision,
           archiveAppliedProposal(
+            memory,
             activeProposal,
             document,
             afterDoc,
@@ -3140,6 +3148,8 @@ export function useAgentSession({
       const updateEpisodes = beginRead();
       try {
         const archive = await readFileProjectEpisodes(
+          memory,
+          host,
           effectiveFileKey,
           {
             ...(await resolveSessionIdentity()),
@@ -3167,7 +3177,7 @@ export function useAgentSession({
         expectedLifetimeToken: sourceLifetimeToken,
         expectedDocumentEpoch: sourceDocumentEpoch,
       } = identity;
-      if (sourceLifetimeToken === undefined && typeof indexedDB !== "undefined")
+      if (sourceLifetimeToken === undefined && host.hasDatabase())
         await getFileProjectSpace(effectiveFileKey, {
           ...identity,
           expectedDocId: document.id,
@@ -3207,7 +3217,7 @@ export function useAgentSession({
     changeTargetLibrary(id);
   }
 
-  const picker: ComponentProps<typeof AgentMentionPopover> | null = mentionOpen
+  const picker: MentionPopoverProps | null = mentionOpen
     ? {
         document,
         episodes: pickerEpisodes,

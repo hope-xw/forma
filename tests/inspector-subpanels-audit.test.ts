@@ -210,7 +210,7 @@ async function mount(t: TestContext) {
     },
     IS_REACT_ACT_ENVIRONMENT: true,
   });
-  const { createRoot } = await import("react-dom/client");
+  const { createRoot } = await import("./support/editor-client");
   const root = createRoot(body);
   const all = (tag: string) =>
     Array.from(body.getElementsByTagName(tag)) as HTMLElement[];

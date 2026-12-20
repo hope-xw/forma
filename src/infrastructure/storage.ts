@@ -1,4 +1,15 @@
+import type {
+  DocumentRepository,
+  FileSummary,
+  SaveOptions,
+} from "../application/ports/files";
+
 import { parseDocument, type DesignDocument } from "../domain/document";
+export {
+  type FileSummary,
+  type LocalFileSummary,
+} from "../application/ports/files";
+export { type DocumentRepository } from "../application/ports/files";
 
 import {
   beginWorkspaceScopeFence,
@@ -27,7 +38,6 @@ import {
   ensureReplacementCurrent,
   stageReplacementBackup,
   verifyReplacementAssets,
-  type ReplacementBackup,
 } from "./replacement-backup";
 import {
   assignFileToProject,
@@ -167,28 +177,8 @@ async function pruneDocumentParts(
   });
 }
 
-interface SaveOptions {
-  replacedDocument?: boolean;
-  backup?: ReplacementBackup;
-}
-export interface DocumentRepository {
-  load(): Promise<DesignDocument | null>;
-  save(document: DesignDocument, options?: SaveOptions): Promise<void>;
-  getLifetimeToken?(): string | undefined;
-  getDocumentEpoch?(): number | undefined;
-  recovery(): Promise<DesignDocument | null>;
-  backup(): Promise<unknown>;
-}
 const storeName = "documents";
 const catalogName = "files";
-export interface LocalFileSummary {
-  lifetimeToken?: string;
-  key: string;
-  name: string;
-  updatedAt: number;
-  pages: number;
-}
-export type FileSummary = LocalFileSummary;
 const summary = (
   key: string,
   doc: DesignDocument,

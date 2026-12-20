@@ -1,4 +1,9 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+import { cancelAndRun, stopAndRun, stopPropagation } from "./react-events";
+import {
+  useCommentsCanvasLayer,
+  type CommentsCanvasLayerProps,
+} from "./useCommentsOverlay";
+import { useMemo, useState } from "react";
 import {
   Check,
   CheckCircle2,
@@ -9,18 +14,10 @@ import {
   Trash2,
   X,
 } from "./icons";
-import type { CommentReply, DesignComment } from "../domain/document";
-import type { Viewport } from "../domain/geometry";
+import type { DesignComment } from "../domain/document";
 import { useModalDialog } from "./useModalDialog";
 import "./figma-panels.css";
-
-export interface CommentsCanvasLayerProps {
-  comments: DesignComment[];
-  viewport: Viewport;
-  activeCommentId: string | null;
-  onSelectComment(id: string | null): void;
-  onUpdateComments(comments: DesignComment[]): void;
-}
+export { type CommentsCanvasLayerProps } from "./useCommentsOverlay";
 
 export interface CommentsPanelProps {
   open: boolean;
@@ -50,93 +47,27 @@ function authorInitial(author: string): string {
   return trimmed ? [...trimmed][0]!.toUpperCase() : "设";
 }
 
-export function CommentsCanvasLayer({
-  comments,
-  viewport,
-  activeCommentId,
-  onSelectComment,
-  onUpdateComments,
-}: CommentsCanvasLayerProps) {
-  const [replyDraft, setReplyDraft] = useState("");
-  const popoverRef = useRef<HTMLDivElement>(null);
-  const replyInputRef = useRef<HTMLInputElement>(null);
-
-  const activeIndex = useMemo(
-    () => comments.findIndex((c) => c.id === activeCommentId),
-    [comments, activeCommentId],
-  );
-  const activeComment = activeIndex >= 0 ? comments[activeIndex] : null;
-
-  useEffect(() => {
-    setReplyDraft("");
-  }, [activeCommentId]);
-
-  useEffect(() => {
-    if (!activeComment) return;
-    const onKeyDown = (event: KeyboardEvent) => {
-      if (event.isComposing || event.keyCode === 229) return;
-      if (event.key === "Escape") {
-        event.preventDefault();
-        event.stopPropagation();
-        onSelectComment(null);
-      }
-    };
-    document.addEventListener("keydown", onKeyDown, true);
-    return () => document.removeEventListener("keydown", onKeyDown, true);
-  }, [activeComment, onSelectComment]);
-
-  const toggleResolve = (comment: DesignComment) => {
-    onUpdateComments(
-      comments.map((c) =>
-        c.id === comment.id ? { ...c, resolved: !c.resolved } : c,
-      ),
-    );
-  };
-
-  const deleteComment = (id: string) => {
-    onUpdateComments(comments.filter((c) => c.id !== id));
-    if (activeCommentId === id) onSelectComment(null);
-  };
-
-  const deleteReply = (commentId: string, replyId: string) => {
-    onUpdateComments(
-      comments.map((c) =>
-        c.id === commentId
-          ? { ...c, replies: c.replies.filter((r) => r.id !== replyId) }
-          : c,
-      ),
-    );
-  };
-
-  const submitReply = () => {
-    if (!activeComment) return;
-    const text = replyDraft.trim();
-    if (!text) return;
-    const reply: CommentReply = {
-      id: crypto.randomUUID(),
-      author: "设计师",
-      text,
-      createdAt: new Date().toISOString(),
-    };
-    onUpdateComments(
-      comments.map((c) =>
-        c.id === activeComment.id
-          ? { ...c, replies: [...c.replies, reply] }
-          : c,
-      ),
-    );
-    setReplyDraft("");
-    replyInputRef.current?.focus();
-  };
-
-  if (!comments.length) return null;
-
-  const activeScreenX = activeComment
-    ? activeComment.x * viewport.zoom + viewport.x
-    : 0;
-  const activeScreenY = activeComment
-    ? activeComment.y * viewport.zoom + viewport.y
-    : 0;
+export function CommentsCanvasLayer(props: CommentsCanvasLayerProps) {
+  const model = useCommentsCanvasLayer(props);
+  if (!model) return null;
+  const {
+    comments,
+    viewport,
+    activeCommentId,
+    onSelectComment,
+    replyDraft,
+    setReplyDraft,
+    popoverRef,
+    replyInputRef,
+    activeIndex,
+    activeComment,
+    toggleResolve,
+    deleteComment,
+    deleteReply,
+    submitReply,
+    activeScreenX,
+    activeScreenY,
+  } = model;
 
   return (
     <div className="fp-comments-layer" aria-label="画布评论图钉层">
@@ -160,11 +91,10 @@ export function CommentsCanvasLayer({
                 : comment.text
             }
             data-tip-side="top"
-            onPointerDown={(ev) => ev.stopPropagation()}
-            onClick={(ev) => {
-              ev.stopPropagation();
-              onSelectComment(isActive ? null : comment.id);
-            }}
+            onPointerDown={stopPropagation}
+            onClick={stopAndRun(() =>
+              onSelectComment(isActive ? null : comment.id),
+            )}
           >
             {comment.resolved ? <Check size={12} strokeWidth={2.5} /> : idx + 1}
           </button>
@@ -182,9 +112,9 @@ export function CommentsCanvasLayer({
             left: Math.max(12, activeScreenX + 20),
             top: Math.max(12, activeScreenY - 14),
           }}
-          onPointerDown={(ev) => ev.stopPropagation()}
-          onWheel={(ev) => ev.stopPropagation()}
-          onClick={(ev) => ev.stopPropagation()}
+          onPointerDown={stopPropagation}
+          onWheel={stopPropagation}
+          onClick={stopPropagation}
         >
           <div className="fp-comment-popover-head">
             <span className="fp-comment-index">#{activeIndex + 1}</span>
@@ -284,10 +214,7 @@ export function CommentsCanvasLayer({
 
           <form
             className="fp-comment-composer"
-            onSubmit={(ev) => {
-              ev.preventDefault();
-              submitReply();
-            }}
+            onSubmit={cancelAndRun(submitReply)}
           >
             <input
               ref={replyInputRef}

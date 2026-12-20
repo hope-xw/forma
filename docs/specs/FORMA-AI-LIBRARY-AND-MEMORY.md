@@ -1,12 +1,12 @@
 # Forma AI 组件库智能理解、混合装配与三维设计记忆规格
 
-- **最近更新日期**：2026-12-02
+- **最近更新日期**：2026-12-21
 - **状态**：已实施并验收（Stage 1 & Stage 2 + Wave B Code-to-Forma 开源 Code Connect；Stage 3 `用户×组件库`交叉偏好为规划项）
 - **关联源码**：
   - 资产分层与校验：[library-schema.ts](../../src/domain/library-schema.ts)、[library-packaging.ts](../../src/domain/library-packaging.ts)、[library-promotion.ts](../../src/domain/library-promotion.ts)
   - 离线组件库智能与项目记忆引擎：[library-intelligence.ts](../../src/agent/library-intelligence.ts)、[project-memory.ts](../../src/agent/project-memory.ts)
   - 持久化仓库与原子围栏：[project-memory-store.ts](../../src/infrastructure/project-memory-store.ts)、[library-catalog-store.ts](../../src/infrastructure/library-catalog-store.ts)、[storage.ts](../../src/infrastructure/storage.ts)、[storage-parts.ts](../../src/infrastructure/storage-parts.ts)
-  - 插槽化混合编译与模块派生：[html-to-forma.ts](../../src/agent/html-to-forma.ts)、[html-forma-sandbox.ts](../../src/editor/html-forma-sandbox.ts)、[blueprint-compiler.ts](../../src/agent/blueprint-compiler.ts)
+  - 插槽化混合编译与模块派生：[html-to-forma.ts](../../src/agent/html-to-forma.ts)、[html-forma-sandbox.ts](../../src/infrastructure/html-forma-sandbox.ts)、[blueprint-compiler.ts](../../src/agent/blueprint-compiler.ts)
   - 工具链、前置收口与 HTTP 路由：[forma-tools.ts](../../src/agent/forma-tools.ts)、[context-builder.ts](../../src/agent/context-builder.ts)、[design-engine.ts](../../src/agent/design-engine.ts)、[agent-http.ts](../../server/agent-http.ts)
   - 编辑器界面：[AgentPanel.tsx](../../src/editor/AgentPanel.tsx)、[CanvasAgentBar.tsx](../../src/editor/CanvasAgentBar.tsx)、[FileBrowser.tsx](../../src/editor/FileBrowser.tsx)、[PromoteModuleModal.tsx](../../src/editor/PromoteModuleModal.tsx)、[LibraryManagerModal.tsx](../../src/editor/LibraryManagerModal.tsx)、[AssetsPanel.tsx](../../src/editor/AssetsPanel.tsx)、[ContextMenu.tsx](../../src/editor/ContextMenu.tsx)、[PagesPanel.tsx](../../src/editor/PagesPanel.tsx)
 - **关联课题**：[2026-11-25-forma-ai-library-intelligence](../initiatives/2026-11-25-forma-ai-library-intelligence/PRD.md) · [2026-11-25-forma-ai-stage2-project-memory](../initiatives/2026-11-25-forma-ai-stage2-project-memory/PRD.md)

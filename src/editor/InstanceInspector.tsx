@@ -1,3 +1,7 @@
+import {
+  type InstanceInspectorProps,
+  useInstanceInspector,
+} from "./useInstanceInspector";
 import { CombineVariants } from "./MasterVariants";
 import { MasterProperties, InstanceProperties } from "./ComponentProperties";
 import { instanceOwner, isLocked } from "../domain/tree";
@@ -12,13 +16,17 @@ import {
   MainComponent,
   LayoutGrid,
 } from "./icons";
-import {
-  instanceSource,
-  switchInstance,
-  detachInstance,
-} from "../domain/library";
-import type { EditorController } from "./useEditor";
-export function InstanceInspector({ editor: e }: { editor: EditorController }) {
+import { instanceSource } from "../domain/library";
+export function InstanceInspector(props: InstanceInspectorProps) {
+  const {
+    e,
+    selectInstance,
+    goToMaster,
+    arrangeSet,
+    resetVariantOverrides,
+    detachSelectedInstance,
+  } = useInstanceInspector(props);
+
   if (e.selected.length > 1) {
     const selection = e.selected.flatMap((root) => {
       const source = instanceSource(e.doc, root);
@@ -95,7 +103,7 @@ export function InstanceInspector({ editor: e }: { editor: EditorController }) {
                 type="button"
                 className="set-member-chip"
                 title={m.name}
-                onClick={() => e.setSelection([m.id])}
+                onClick={() => selectInstance(m.id)}
               >
                 {m.name}
               </button>
@@ -105,11 +113,7 @@ export function InstanceInspector({ editor: e }: { editor: EditorController }) {
             <button
               className="wide"
               disabled={isLocked(e.doc, selected.id)}
-              onClick={() =>
-                e.attempt(() =>
-                  e.apply([{ type: "arrangeComponentSet", id: firstMasterId }]),
-                )
-              }
+              onClick={() => arrangeSet(firstMasterId)}
             >
               <LayoutGrid size={13} />
               重新排列变体网格
@@ -128,22 +132,6 @@ export function InstanceInspector({ editor: e }: { editor: EditorController }) {
     source.component.master?.documentId === e.committed.id
       ? (source.variant.masterNodeId ?? source.component.master.nodeId)
       : null;
-  const goToMaster = () => {
-    if (!masterRef) return;
-    if (e.committed.nodes.some((n) => n.id === masterRef)) {
-      e.setSelection([masterRef]);
-      requestAnimationFrame(() => e.api.current?.fit([masterRef]));
-      return;
-    }
-    const targetPage = e.committed.pages?.find((p) =>
-      p.nodes?.some((n) => n.id === masterRef),
-    );
-    if (targetPage) {
-      e.switchPage(targetPage.id);
-      e.setSelection([masterRef]);
-      requestAnimationFrame(() => e.api.current?.fit([masterRef]));
-    }
-  };
   if (selected.id !== node.id)
     return (
       <section className="instance-inspector">
@@ -158,7 +146,7 @@ export function InstanceInspector({ editor: e }: { editor: EditorController }) {
         <button
           className="wide"
           title={source.component.name}
-          onClick={() => e.setSelection([node.id])}
+          onClick={() => selectInstance(node.id)}
         >
           <span className="truncate">
             选择所属组件 · {source.component.name}
@@ -189,7 +177,7 @@ export function InstanceInspector({ editor: e }: { editor: EditorController }) {
             title="跳转到此组件的主组件"
             aria-label="定位主组件"
             data-tip="跳转到此组件的主组件"
-            onClick={goToMaster}
+            onClick={() => goToMaster(masterRef)}
           >
             <MainComponent size={13} />
             主组件
@@ -201,18 +189,7 @@ export function InstanceInspector({ editor: e }: { editor: EditorController }) {
           data-tip="清除实例覆盖"
           data-tip-desc="恢复当前变体默认样式与内容（可撤销）"
           title="清除实例覆盖，恢复当前变体；可撤销"
-          onClick={() =>
-            e.attempt(() =>
-              e.apply(
-                switchInstance(
-                  e.committed,
-                  node.id,
-                  node.instance!.variantId,
-                  true,
-                ),
-              ),
-            )
-          }
+          onClick={() => resetVariantOverrides(node)}
         >
           <RotateCcw size={13} />
           重置覆盖
@@ -224,9 +201,7 @@ export function InstanceInspector({ editor: e }: { editor: EditorController }) {
           data-tip-kbd="⌥⌘B"
           data-tip-desc="转为普通可编辑图层"
           title="转为普通可编辑图层"
-          onClick={() =>
-            e.attempt(() => e.apply(detachInstance(e.committed, node.id)))
-          }
+          onClick={() => detachSelectedInstance(node)}
         >
           <DetachInstance size={13} />
           分离组件

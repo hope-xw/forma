@@ -1,9 +1,14 @@
+import { runtimeModules, playerModules } from "../src/compiler/runtime-sources";
 import { reactSources } from "./react-sources";
 import { wireProjectActions } from "../src/compiler/file-project";
 import { layerComponent } from "../src/domain/component-slots";
 import { changeProfile } from "../src/domain/color-profile";
 import { effectiveModes, resolvedDocument } from "../src/domain/design-system";
-import { linkedPrototypeScene } from "../src/domain/prototype";
+import {
+  linkedPrototypeScene,
+  type Interaction,
+  type PrototypeAction,
+} from "../src/domain/prototype";
 import { z } from "zod";
 import { validateProposal, type Transaction } from "../src/agent/provider";
 import { componentProjectFiles } from "../src/compiler/component-project";
@@ -20,7 +25,7 @@ import type { DesignDocument, DesignNode } from "../src/domain/document";
 import { layoutBounds } from "../src/domain/geometry";
 import { nodeSchema } from "../src/domain/node";
 import { currentPageOnly } from "../src/domain/pages";
-import type { Interaction, PrototypeAction } from "../src/domain/prototype";
+
 import { findLayer } from "../src/domain/scene-index";
 import { subtreeIds } from "../src/domain/tree";
 
@@ -324,11 +329,9 @@ export function exportReactCode(
   }
   const dependencies = new Set<string>();
   if (!project) {
-    for (const name of Object.keys(reactSources().runtime))
-      dependencies.add(name);
+    for (const name of runtimeModules) dependencies.add(name);
     if (files["src/DesignPage.tsx"].includes('from "./PrototypePlayer"')) {
-      dependencies.add("src/PrototypePlayer.tsx");
-      dependencies.add("src/prototype-machine.ts");
+      for (const name of playerModules) dependencies.add(name);
     }
     if (Object.keys(unwrapped.images ?? {}).length)
       dependencies.add("src/design-images.ts");

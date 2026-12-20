@@ -1,3 +1,9 @@
+import { checkViewAccess } from "./view-access.mjs";
+import {
+  checkViewBoundaries,
+  operationNames,
+  viewImportViolation,
+} from "./view-boundaries.mjs";
 import { readFileSync } from "node:fs";
 import { isBuiltin } from "node:module";
 import path from "node:path";
@@ -21,10 +27,10 @@ const forbiddenLayers = new Map([
   ["application", adapterLayers],
   ["compiler", adapterLayers],
   ["runtime", adapterLayers],
-  ["agent", ["editor", "server", "electron"]],
+  ["agent", adapterLayers],
   ["design-system", adapterLayers],
   ["infrastructure", ["editor", "server"]],
-  ["editor", ["server", "electron"]],
+  ["editor", ["infrastructure", "server", "electron"]],
   ["src", ["server", "electron"]],
   ["server", ["editor", "infrastructure", "electron"]],
   ["electron", ["server"]],
@@ -101,12 +107,14 @@ export function sourceLayer(file) {
 
 export function localTarget(file, specifier) {
   const name = specifier.split(/[?#]/, 1)[0];
+  if (name.startsWith("@/")) return path.posix.join("src", name.slice(2));
+  if (name.startsWith("src/")) return path.posix.normalize(name);
   if (name.startsWith("."))
     return path.posix.join(path.posix.dirname(file), name);
   if (name.startsWith("/")) return path.posix.normalize(name).slice(1);
 }
 
-function forbiddenImport(file, layer, { specifier, kind }) {
+function forbiddenImport(file, layer, { specifier }) {
   if (/^react(?:-dom)?(?:\/|$)/.test(specifier))
     return layer === "domain" || layer === "application";
   if (isBuiltin(specifier) || specifier === "electron")
@@ -114,9 +122,6 @@ function forbiddenImport(file, layer, { specifier, kind }) {
   const target = localTarget(file, specifier);
   if (!target) return false;
   if (sourceLayer(target) === "scripts") return true;
-  // The editor shares type-only contracts with the local service.
-  if (layer === "editor" && kind === "type" && target.startsWith("server/"))
-    return false;
   if (layer === "electron" && target.startsWith("src/")) return true;
   return forbiddenLayers.get(layer).includes(sourceLayer(target));
 }
@@ -136,27 +141,57 @@ export function checkArchitecture(rootDir, { checkCss = true } = {}) {
       .sort();
   }
 
-  for (const file of files(sourceExtensions, [
-    "src/**/*",
-    "server/**/*",
-    "electron/**/*",
-  ])) {
+  const operations = operationNames(root);
+  const sourceFiles = new Set(
+    files(sourceExtensions, ["src/**/*", "server/**/*", "electron/**/*"]),
+  );
+  for (const file of sourceFiles) {
     const source = readFileSync(path.join(root, file), "utf8");
     const layer = sourceLayer(file);
-    const parsed = ts.createSourceFile(file, source, ts.ScriptTarget.Latest);
+    const parsed = ts.createSourceFile(
+      file,
+      source,
+      ts.ScriptTarget.Latest,
+      true,
+    );
     function report(position, rule, message) {
       const { line } = parsed.getLineAndCharacterOfPosition(position);
       violations.push({ file, line: line + 1, rule, message });
     }
     if (forbiddenLayers.has(layer)) {
-      for (const edge of sourceImports(parsed)) {
+      function checkPath(edge) {
         if (forbiddenImport(file, layer, edge))
           report(
             edge.position,
             "layer",
             `${layer} cannot import ${JSON.stringify(edge.specifier)}`,
           );
+        else {
+          const problem = viewImportViolation(
+            file,
+            layer,
+            localTarget(file, edge.specifier),
+            edge.kind,
+            sourceFiles,
+          );
+          if (problem)
+            report(
+              edge.position,
+              "view-import",
+              problem + " (" + edge.specifier + ")",
+            );
+        }
       }
+      for (const edge of sourceImports(parsed)) checkPath(edge);
+      checkViewBoundaries({
+        parsed,
+        file,
+        layer,
+        report,
+        operations,
+        importSpecifier,
+        checkPath,
+      });
     }
     for (const match of source.matchAll(
       /:\s*any\b|\bas\s+any\b|@ts-(?:ignore|expect-error)\b/g,
@@ -166,6 +201,7 @@ export function checkArchitecture(rootDir, { checkCss = true } = {}) {
     }
   }
 
+  violations.push(...checkViewAccess(root, sourceFiles));
   if (checkCss) {
     for (const file of files([".css"], ["src/editor/*.css"])) {
       const source = readFileSync(path.join(root, file), "utf8");

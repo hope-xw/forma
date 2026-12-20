@@ -1,54 +1,31 @@
-import { useEffect, useId, useRef, useState } from "react";
+import { whenFocusLeaves } from "../react-events";
+import {
+  useSessionSwitcher,
+  type SessionSwitcherProps,
+} from "./useSessionSwitcher";
 import { MessagesSquare, Minimize2, MessageSquarePlus, Trash2 } from "../icons";
-import type { PersistedAgentSession } from "../../agent/harness/types";
+export { type SessionSwitcherProps } from "./useSessionSwitcher";
 
-export interface SessionSwitcherProps {
-  sessions: PersistedAgentSession[];
-  activeSessionId: string;
-  busy: boolean;
-  canCompact: boolean;
-  compacting?: boolean;
-  onSelectSession(id: string): void;
-  onNewSession(): void;
-  onDeleteSession(id: string): void;
-  onCompactContext(): void;
-}
+export function SessionSwitcher(props: SessionSwitcherProps) {
+  const {
+    startSession,
+    chooseSession,
+    compactSession,
+    handleSwitchKeys,
+    view,
+    open,
+    setOpen,
+    group,
+    trigger,
+    id,
+  } = useSessionSwitcher(props);
 
-export function SessionSwitcher(view: SessionSwitcherProps) {
-  const [open, setOpen] = useState(false);
-  const group = useRef<HTMLDivElement>(null);
-  const trigger = useRef<HTMLButtonElement>(null);
-  const id = useId();
-  useEffect(() => {
-    if (!open) return;
-    group.current
-      ?.querySelector<HTMLElement>('[aria-current="true"]')
-      ?.focus({ preventScroll: true });
-    function outside(e: PointerEvent) {
-      if (e.target instanceof Node && !group.current?.contains(e.target))
-        setOpen(false);
-    }
-    document.addEventListener("pointerdown", outside);
-    return () => document.removeEventListener("pointerdown", outside);
-  }, [open]);
-  function close() {
-    setOpen(false);
-    trigger.current?.focus();
-  }
   return (
     <div
       className="harness-session-switcher"
       ref={group}
-      onBlur={(e) => {
-        if (e.relatedTarget && !e.currentTarget.contains(e.relatedTarget))
-          setOpen(false);
-      }}
-      onKeyDown={(e) => {
-        if (open && e.key === "Escape") {
-          e.stopPropagation();
-          close();
-        }
-      }}
+      onBlur={whenFocusLeaves(() => setOpen(false))}
+      onKeyDown={handleSwitchKeys}
     >
       <button
         ref={trigger}
@@ -71,10 +48,7 @@ export function SessionSwitcher(view: SessionSwitcherProps) {
         data-tip="新建对话"
         data-tip-side="bottom"
         disabled={view.busy}
-        onClick={() => {
-          setOpen(false);
-          view.onNewSession();
-        }}
+        onClick={startSession}
       >
         <MessageSquarePlus size={14} />
       </button>
@@ -92,10 +66,7 @@ export function SessionSwitcher(view: SessionSwitcherProps) {
                 type="button"
                 disabled={view.busy}
                 aria-current={view.activeSessionId === s.id}
-                onClick={() => {
-                  view.onSelectSession(s.id);
-                  close();
-                }}
+                onClick={() => chooseSession(s.id)}
               >
                 <strong>{s.title}</strong>
                 <small>
@@ -133,10 +104,7 @@ export function SessionSwitcher(view: SessionSwitcherProps) {
           }
           data-tip-side="bottom"
           disabled={!view.canCompact || view.busy || view.compacting}
-          onClick={() => {
-            close();
-            view.onCompactContext();
-          }}
+          onClick={compactSession}
         >
           <Minimize2 size={13} />
           整理上下文

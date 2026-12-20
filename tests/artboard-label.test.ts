@@ -5,7 +5,7 @@ import { registerHooks } from "node:module";
 import { DOMParser } from "@xmldom/xmldom";
 import { parse } from "postcss";
 import { act, createElement } from "react";
-import { renderToStaticMarkup } from "react-dom/server";
+import { renderToStaticMarkup } from "./support/editor-server";
 import { nativeDesignSystem } from "../src/design-system/tokens";
 import {
   createNode,
@@ -513,7 +513,7 @@ async function mount(t: TestContext) {
       else Reflect.deleteProperty(globalThis, key);
     });
   }
-  const { createRoot } = await import("react-dom/client");
+  const { createRoot } = await import("./support/editor-client");
   const root = createRoot(host);
   t.after(async () => {
     try {

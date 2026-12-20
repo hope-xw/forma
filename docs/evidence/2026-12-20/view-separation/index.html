@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Forma · 五次更新与视图分层复核</title>
+<style>
+:root{color-scheme:light dark;--page:light-dark(#fcfcfb,#141519);--text:light-dark(#171a21,#f6f6f6);--muted:light-dark(#565f6e,#abb2c2);--rule:light-dark(#dedfe5,#373942);--accent:light-dark(#293ed2,#a3afff);--tint:light-dark(#eff1ff,#242944);--green:light-dark(#106648,#90e2bb);--pale:light-dark(#f1f2f4,#212329)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--page);color:var(--text);font:15px/1.65 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;-webkit-font-smoothing:antialiased}
+main,header,footer{width:min(100% - 64px,1024px);margin:auto}
+a{color:var(--accent);text-decoration:underline;text-underline-offset:4px;text-decoration-color:color-mix(in srgb,currentColor 30%,transparent);overflow-wrap:anywhere}
+a:hover{text-decoration-color:currentColor}
+header,footer,.logo,.crumbs,.metric,.route,.meta{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+header,footer{justify-content:space-between;padding:22px 0;font-size:13px;color:var(--muted)}
+header{border-bottom:1px solid var(--rule)}
+.logo{gap:10px;color:var(--text);font-weight:600;font-size:17px}
+.logo svg{width:28px;height:28px}
+.crumbs{gap:20px}
+.crumbs a{text-decoration:none;color:var(--muted)}
+.crumbs a:hover{color:var(--accent)}
+main{padding:42px 0 12px}
+h1,h2,h3,p,ul{margin:0}
+h1{font-size:clamp(30px,4.3vw,48px);font-weight:650;letter-spacing:-.035em;line-height:1.2;margin:10px 0 16px}
+h2{font-size:clamp(23px,3.3vw,32px);letter-spacing:-.02em;font-weight:620;line-height:1.35}
+h3{font-size:16px;font-weight:600}
+.lead{font-size:16px;color:var(--muted);max-width:47em;text-wrap:pretty}
+.meta,small,footer,.num,.count{font-variant-numeric:tabular-nums}
+.meta,.eyebrow{font-size:13px;letter-spacing:.035em;color:var(--accent);font-weight:550}
+.eyebrow{display:block;margin-bottom:9px}
+section{margin:44px 0 0;scroll-margin:20px}
+summary{list-style:none;cursor:pointer}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"＋";font-size:19px;color:var(--muted);text-align:right;grid-area:toggle}
+details[open]>summary::after{content:"−";color:var(--accent)}
+details{border-top:1px solid var(--rule)}
+details:last-of-type{border-bottom:1px solid var(--rule)}
+.releases{margin-top:30px}
+.releases summary,.cols{display:grid;grid-template-columns:.9fr 2.15fr 3fr .84fr 26px;grid-template-areas:"id name area count toggle";gap:16px;align-items:center;padding:15px 5px}
+.cols{font-size:12px;color:var(--muted);padding:0 5px 7px}
+.num{grid-area:id;font:550 15px/1.5 ui-monospace,SFMono-Regular,monospace}
+.name{grid-area:name;font-weight:560}
+.area{grid-area:area;font-size:14px}
+.count{grid-area:count;text-align:right;color:var(--muted);font-size:14px}
+.affected .area{color:var(--accent)}
+details[open]>.release,details[open] .num{color:var(--accent)}
+.release:hover,.case:hover{background:var(--pale)}
+.reason{margin:0 4% 19px 14%;max-width:44em}
+small,.sub,.detail{font-size:13px;color:var(--muted)}
+.reason small{display:block;margin-top:8px}
+.sub{margin-top:12px}
+.boundary{background:var(--tint);padding:clamp(20px,3.4vw,36px);border-radius:16px;display:grid;grid-template-columns:1fr auto;align-items:center;gap:12px 38px}
+.boundary p{margin-top:10px;max-width:38em}
+.metric{gap:20px;line-height:1;justify-content:flex-end}
+.metric b{font:600 clamp(48px,6.5vw,75px)/1.05 -apple-system,system-ui,sans-serif;letter-spacing:-.045em}
+.metric b:last-child{color:var(--green)}
+.metric span{font-size:29px;color:var(--muted)}
+.figure small{display:block;margin-top:5px;text-align:right}
+.routes{margin-top:24px}
+.case{display:grid;grid-template-columns:1fr auto 22px;grid-template-areas:"title subject toggle";align-items:center;gap:18px;padding:16px 5px}
+.route{align-items:stretch;gap:8px;margin-bottom:14px}
+.route a{display:grid;gap:5px;flex:1 1 0;background:var(--pale);border-radius:10px;min-width:0;padding:14px 16px;font-size:14px;font-weight:550;text-decoration:none}
+.route a:hover{background:var(--tint)}
+.route a span{color:var(--muted);font-size:12px;font-weight:450;overflow-wrap:anywhere}
+.route i{align-self:center;font-style:normal;color:var(--muted)}
+.detail{padding:0 6px 20px}
+.checks{padding:0;list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:24px 48px;margin-top:24px}
+.checks p{font-size:14px;color:var(--muted);margin-top:5px}
+.note{padding-top:18px;border-top:1px solid var(--rule);margin-top:25px;color:var(--muted);font-size:14px}
+footer{border-top:1px solid var(--rule);margin-top:24px}
+@media(max-width:720px){
+main,header,footer{width:calc(100% - 36px)}
+header{padding:16px 0}.crumbs{gap:14px}
+main{padding-top:28px}.lead{font-size:15px}.cols{display:none}
+.releases summary{grid-template-columns:66px 1fr 20px;grid-template-areas:"id name toggle" "count area toggle";column-gap:8px;row-gap:5px;padding:13px 2px}
+.count,.area{font-size:13px}.count{text-align:left}.num{font-size:14px}
+.reason{margin:0 0 16px 0;font-size:14px}
+.boundary,.checks{grid-template-columns:1fr;gap:18px}.metric{justify-content:flex-start}.figure small{text-align:left}.route{flex-direction:column;gap:3px}.route i{transform:rotate(90deg);line-height:14px}.route a{display:flex;justify-content:space-between;flex-wrap:wrap;align-items:center;gap:4px}
+.case{grid-template-columns:1fr 18px;grid-template-areas:"title toggle" "subject toggle";gap:3px;padding:14px 2px}.case small{grid-area:subject}section{margin-top:32px}
+}
+@media(prefers-color-scheme:dark){.logo svg{filter:brightness(1.55)}}
+@media print{.crumbs{display:none}details,section,.checks li{break-inside:avoid}main{padding-top:20px}section{margin-top:22px}}
+</style>
+<header>
+<div class="logo"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="5.5" cy="5.5" r="3.5" fill="#7E90F8"/><path fill="#2A3FFA" d="M11 9A7 7 0 0 1 18 2V9ZM9 11A7 7 0 0 1 2 18V11Z"/><circle cx="14.5" cy="14.5" r="3.5" fill="#7E90F8"/></svg>Forma</div>
+<nav class="crumbs" aria-label="页面内容"><a href="#updates">版本记录</a><a href="#layers">分层核对</a><a href="#checks">验证范围</a></nav>
+</header>
+<main>
+<div id="updates" class="meta">2026 年 12 月 19 日发布的五个版本</div>
+<h1>最近五版，三版改到了画布</h1>
+<p class="lead">0.34.0 把 AI 改稿接到了选区上。此前的更新集中在属性编辑、控件、原型和品牌。五版都沿用了原有的画布相机和文档历史模块。</p>
+<div class="releases">
+<div class="cols" aria-hidden="true"><span>版本</span><span>主要变化</span><span>画布影响</span><span style="text-align:right">文件数</span></div>
+<details class="affected" open><summary class="release"><span class="num">0.34.0</span><span class="name">选区 AI 改稿与对话</span><span class="area">新增就地入口、进度和草稿转交</span><span class="count">24 份</span></summary>
+<div class="reason">选中图层后可以在画布上发起改稿，展开侧栏时带走草稿、引用和参考图。流式等待期间可以查看步骤或停止。<small>编辑器 24　·　<a href="https://github.com/hope-xw/forma/compare/v0.33.0...v0.34.0">查看相邻标签差异</a></small></div></details>
+<details class="affected"><summary class="release"><span class="num">0.33.0</span><span class="name">选区保护与编组缩放</span><span class="area">缩放子层，更新选区、标尺和辅助线</span><span class="count">58 份</span></summary>
+<div class="reason">属性栏删除键不再误删图层。编组调整尺寸会同步改变子层。导出预览可核对阴影和小数倍率下的尺寸。<small>编辑器 48　·　领域 8　·　运行时 2　·　<a href="https://github.com/hope-xw/forma/compare/v0.32.0...v0.33.0">查看相邻标签差异</a></small></div></details>
+<details class="affected"><summary class="release"><span class="num">0.32.0</span><span class="name">属性、图标与原型控件</span><span class="area">处理按键目标、工具栏和裁剪焦点</span><span class="count">110 份</span></summary>
+<div class="reason">四边参数和八类控件的初始状态可分别编辑。原型多个延迟动作各自计时。图标替换也涉及多处画布控件。<small>编辑器 98　·　领域 7　·　运行时 3　·　编译 1　·　基础设施 1　·　<a href="https://github.com/hope-xw/forma/compare/v0.31.1...v0.32.0">查看相邻标签差异</a></small></div></details>
+<details><summary class="release"><span class="num">0.31.1</span><span class="name">品牌标识</span><span class="area">更新工作台、编辑器和应用图标</span><span class="count">15 份</span></summary>
+<div class="reason">蓝色几何标识适配明暗主题和窄窗口。画布组件保持不变。<small>编辑器 14　·　公共资源 1　·　<a href="https://github.com/hope-xw/forma/compare/v0.31.0...v0.31.1">查看相邻标签差异</a></small></div></details>
+<details><summary class="release"><span class="num">0.31.0</span><span class="name">右侧设计与原型属性栏</span><span class="area">调整输入、提交、取消和条件设置</span><span class="count">15 份</span></summary>
+<div class="reason">窄窗口下优化图片角度、矢量、网格参数和原型条件的编辑。画布组件保持不变。<small>编辑器 15　·　<a href="https://github.com/hope-xw/forma/compare/v0.30.0...v0.31.0">查看相邻标签差异</a></small></div></details>
+</div>
+<p class="sub">按相邻 Git 标签统计 src、server、electron、public 的变化路径。包含样式、图标与版本说明。每版单独计数，文件数不表示工作量。<a href="versions.json">逐版文件清单</a></p>
+<section id="layers" class="boundary">
+<div><span class="eyebrow">0.35.0　/　视图、事件与服务</span><h2>视图绑定动作，控制器处理输入</h2>
+<p>入口为每个工作台提供服务。画布、属性栏和设计助手通过控制器调用接口，保存、网络请求和本机文件操作都在适配器里执行。</p></div>
+<div class="figure"><div class="metric" aria-label="从九十四处降至零处"><b>94</b><span>→</span><b>0</b></div><small>同一规则下的越层路径引用</small></div>
+</section>
+<p class="sub">改造前，编辑器直接引用基础设施 88 处，另有 2 条 Worker 路径、3 处服务端类型和 1 处 Agent 对基础设施的引用。<a href="before.json">原依赖</a>　<a href="after.json">新依赖</a></p>
+<section>
+<h2>操作经过哪些模块</h2>
+<div class="routes">
+<details open><summary class="case"><h3>在画布上用快捷键</h3><small>⌃G 切换网格，⌘G 编组</small></summary>
+<div class="route"><a href="../../../../src/editor/Canvas.tsx">渲染画布<span>Canvas.tsx</span></a><i aria-hidden="true">→</i><a href="../../../../src/editor/useEditor.ts">识别焦点与平台<span>useEditor.ts</span></a><i aria-hidden="true">→</i><a href="../../../../src/application/editor-shortcuts.ts">分派按键<span>editor-shortcuts.ts</span></a><i aria-hidden="true">→</i><a href="../../../../src/editor/useApp.ts">更新视图选项<span>useApp.ts</span></a></div>
+<p class="detail">Mac 上的两个动作各有归属。选择两个图层时，⌃G 不改变选区和历史。⌘G 可用一次撤销恢复。后台任务继续运行，工具焦点返回当前文件。</p></details>
+<details><summary class="case"><h3>从画布发起 AI 改稿</h3><small>用当前文件的选区确定位置</small></summary>
+<div class="route"><a href="../../../../src/editor/useCanvas.ts">计算选区<span>useCanvas.ts</span></a><i aria-hidden="true">→</i><a href="../../../../src/editor/selection-anchor.ts">通知所属文档<span>selection-anchor.ts</span></a><i aria-hidden="true">→</i><a href="../../../../src/editor/useCanvasAgentBar.ts">放置输入框<span>useCanvasAgentBar.ts</span></a><i aria-hidden="true">→</i><a href="../../../../src/editor/CanvasAgentBar.tsx">显示对话<span>CanvasAgentBar.tsx</span></a></div>
+<p class="detail">窗口和稳定缩放改变后都会重算。选区很大、上下均放不下时，助手靠下，留出上部文本入口。浮层仍可能遮住画板的下部。</p></details>
+<details><summary class="case"><h3>连接外部 Agent</h3><small>视图不接触具体网络实现</small></summary>
+<div class="route"><a href="../../../../src/editor/ExternalAgentSession.tsx">显示配对<span>ExternalAgentSession.tsx</span></a><i aria-hidden="true">→</i><a href="../../../../src/editor/useExternalAgentSession.ts">维护会话<span>useExternalAgentSession.ts</span></a><i aria-hidden="true">→</i><a href="../../../../src/application/ports/bridge.ts">定义接口<span>bridge.ts</span></a><i aria-hidden="true">→</i><a href="../../../../src/infrastructure/external-session.ts">同步与取消<span>external-session.ts</span></a></div>
+<p class="detail">服务由主入口注入。现有认证、冲突检查、旧服务兼容和中止信号保持在适配器里。</p></details>
+<details><summary class="case"><h3>预览和导出 React 工程</h3><small>预览与工程共用运行时</small></summary>
+<div class="route"><a href="../../../../src/runtime/PrototypePlayer.tsx">呈现画板<span>PrototypePlayer.tsx</span></a><i aria-hidden="true">→</i><a href="../../../../src/runtime/usePrototypePlayer.ts">处理交互<span>usePrototypePlayer.ts</span></a><i aria-hidden="true">→</i><a href="../../../../src/runtime/runtime-host.ts">导航与字体<span>runtime-host.ts</span></a></div>
+<p class="detail">普通片段引用 5 个运行时文件，带原型时共 8 个。完整工程自动包含依赖。画板暂时缺失后恢复时，预览可以继续。</p></details>
+</div>
+</section>
+<section id="checks">
+<h2>如何验证</h2>
+<ul class="checks">
+<li><h3>源码依赖</h3><p>把同一套规则用于 0.34.0 和本次代码，区分导入、事件监听、服务访问和文档写入。<a href="../../../../scripts/view-boundaries.mjs">规则源码</a></p></li>
+<li><h3>独立构建</h3><p>分别打包 247 个编辑器入口、9 个运行时入口和 19 个编译器入口，检查不应出现的实现。<a href="../../../../scripts/check-renderer-isolation.mjs">构建检查</a></p></li>
+<li><h3>多文件与浏览器</h3><p>在保留后台会话时检查键盘和滚轮。在 Chromium、Firefox 和 WebKit 中验证原型恢复、路由和迟到回调。<a href="../../../../scripts/check-view-isolation.mjs">复测脚本</a></p></li>
+<li><h3>设计师操作与独立工程</h3><p>从真实界面操作，下载 React ZIP，在独立目录安装、构建和运行。<a href="README.md">范围、结果与复现命令</a></p></li>
+</ul>
+<p class="note"><b>边界</b>　视图仍使用 React、DOM、共享模型和显示状态。存储与项目记忆之间有一组旧的内部循环引用。以上结论只覆盖编辑器、预览和导出路径的明确分层规则。</p>
+</section>
+</main>
+<footer><span>Forma　/　2026 年 12 月 21 日</span><nav class="crumbs"><a href="../../../ARCHITECTURE.md">架构约定</a><a href="../../../initiatives/2026-12-20-view-separation/TASKS.md">验收记录</a></nav></footer>
+</html>

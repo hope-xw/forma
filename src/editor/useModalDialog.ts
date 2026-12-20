@@ -1,5 +1,11 @@
-import { useLayoutEffect, useRef } from "react";
-import { anchoredFocusOwners, canRestoreFocus } from "./useAnchoredPopover";
+import { listen } from "./events";
+import { topActiveModal } from "./modal-stack";
+import { useContext, useLayoutEffect, useRef } from "react";
+import {
+  PopoverSurfaceContext,
+  anchoredFocusOwners,
+  canRestoreFocus,
+} from "./useAnchoredPopover";
 /** Isolates modal keyboard input from canvas commands and returns focus on close. */
 export function useModalDialog(
   open: boolean,
@@ -7,11 +13,12 @@ export function useModalDialog(
   modal = true,
   { restoreFocus = true }: { restoreFocus?: boolean } = {},
 ) {
+  const active = useContext(PopoverSurfaceContext);
   const ref = useRef<HTMLDivElement>(null),
     closeRef = useRef(close);
   closeRef.current = close;
   useLayoutEffect(() => {
-    if (!open || !ref.current) return;
+    if (!active || !open || !ref.current) return;
     const previous = document.activeElement as HTMLElement | null,
       dialog = ref.current;
     const focusable = () =>
@@ -22,9 +29,7 @@ export function useModalDialog(
       ).filter((n) => n.getClientRects().length);
     (focusable()[0] ?? dialog).focus();
     const key = (event: KeyboardEvent) => {
-      const topModal = Array.from(
-        document.querySelectorAll('[aria-modal="true"]'),
-      ).at(-1);
+      const topModal = topActiveModal(dialog.ownerDocument);
       if (
         modal
           ? topModal !== dialog
@@ -61,9 +66,9 @@ export function useModalDialog(
         }
       }
     };
-    document.addEventListener("keydown", key, true);
+    const stopKeyDown = listen(document, "keydown", key, true);
     return () => {
-      document.removeEventListener("keydown", key, true);
+      stopKeyDown();
       if (
         restoreFocus &&
         !anchoredFocusOwners.has(dialog) &&
@@ -72,6 +77,6 @@ export function useModalDialog(
       )
         previous.focus();
     };
-  }, [open, modal, restoreFocus]);
+  }, [active, open, modal, restoreFocus]);
   return ref;
 }

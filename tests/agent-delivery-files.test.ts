@@ -14,7 +14,7 @@ import {
 import {
   requestedDeliveryFiles,
   prepareTurnDelivery,
-} from "../src/editor/agent/delivery-files";
+} from "../src/infrastructure/delivery-files";
 
 test("explicitly requested files survive declared plans, plain editing stays lightweight and exclusions win", () => {
   assert.deepEqual(

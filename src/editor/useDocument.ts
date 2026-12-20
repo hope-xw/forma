@@ -1,3 +1,5 @@
+import { listen } from "./events";
+import { useEditorPort } from "./useEditorPort";
 import {
   useCallback,
   useEffect,
@@ -19,13 +21,9 @@ import type { Operation } from "../domain/commands";
 import { parseDocument, type DesignDocument } from "../domain/document";
 import { createStarter } from "../domain/seed";
 import { openPage } from "../domain/pages";
-import { FileLifetimeMismatchError } from "../infrastructure/project-memory-store";
-import {
-  BrowserDocumentRepository,
-  download,
-  type DocumentRepository,
-} from "../infrastructure/storage";
-const defaultRepository = new BrowserDocumentRepository();
+import { FileLifetimeMismatchError } from "../application/ports/memory";
+import type { DocumentRepository } from "../application/ports/files";
+
 export interface EditorFileOptions {
   active?: boolean;
   devMode?: boolean;
@@ -39,11 +37,18 @@ export interface EditorFileOptions {
 }
 export function useDocument({
   devMode = false,
-  repository = defaultRepository,
+  repository: suppliedRepository,
   initialDocument,
   initialSaved = true,
   loadError = "",
 }: EditorFileOptions = {}) {
+  const { download } = useEditorPort("files");
+
+  const { repository: makeRepository } = useEditorPort("files");
+  const repository = useMemo(
+    () => suppliedRepository ?? makeRepository(),
+    [suppliedRepository, makeRepository],
+  );
   const [initial] = useState(() => ({
     document: initialDocument ?? createStarter(),
     error: loadError,
@@ -272,8 +277,7 @@ export function useDocument({
       event.preventDefault();
       event.returnValue = "";
     };
-    window.addEventListener("beforeunload", guard);
-    return () => window.removeEventListener("beforeunload", guard);
+    return listen(window, "beforeunload", guard);
   }, [saved, protectCache]);
   // Update the ref synchronously: rapid keyboard/pointer events must never commit against stale React state.
   const replaceHistory = useCallback(

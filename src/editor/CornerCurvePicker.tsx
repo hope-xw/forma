@@ -1,3 +1,4 @@
+import { horizontalChoice } from "./field-events";
 import { cornerCurves, type CornerCurve } from "../domain/smooth-corners";
 
 export const cornerChoices: Record<
@@ -62,20 +63,7 @@ export function CornerCurvePicker({
               data-tip-desc={hint}
               data-tip-side="left"
               onClick={() => key !== value && onChange(key)}
-              onKeyDown={(event) => {
-                if (event.key !== "ArrowLeft" && event.key !== "ArrowRight")
-                  return;
-                event.preventDefault();
-                event.stopPropagation();
-                const count = cornerCurves.length;
-                const next =
-                  (index + (event.key === "ArrowRight" ? 1 : count - 1)) %
-                  count;
-                event.currentTarget.parentElement
-                  ?.querySelectorAll("button")
-                  [next].focus();
-                if (value !== cornerCurves[next]) onChange(cornerCurves[next]);
-              }}
+              onKeyDown={horizontalChoice(cornerCurves, index, value, onChange)}
             >
               <svg
                 width="16"

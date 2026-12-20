@@ -1,41 +1,27 @@
+import {
+  type VectorInspectorProps,
+  useVectorInspector,
+} from "./useVectorInspector";
 import { DraftNumberInput } from "./GridTracks";
 import { isEditActionEnabled } from "./actions";
-import { radialVector } from "../domain/shape-tools";
-import { useMemo, useState } from "react";
-import { isStraightSegment } from "../domain/vector-path";
 import { PenTool, Shapes } from "./icons";
 import { ColorField } from "./ColorField";
-import type { DesignNode } from "../domain/document";
-import type { EditorController } from "./useEditor";
-import { instanceOwner, isLocked } from "../domain/tree";
-export function VectorInspector({
-  node,
-  editor: e,
-}: {
-  node: DesignNode;
-  editor: EditorController;
-}) {
-  const [index, setIndex] = useState(0),
-    vector = node.vector!;
-  const i = Math.min(index, vector.paths.length - 1),
-    path = vector.paths[i];
-  const straightLine = useMemo(() => isStraightSegment(path.d), [path.d]);
-  const previewBlocked = Boolean(
-    e.previewRef?.current && e.doc !== e.committed,
-  );
-  const disabled =
-    previewBlocked ||
-    !!instanceOwner(e.doc, node.id) ||
-    isLocked(e.doc, node.id);
-  function change(patch: Partial<typeof path>) {
-    if (disabled || e.previewRef?.current) return;
-    e.update({
-      vector: {
-        ...vector,
-        paths: vector.paths.map((p, j) => (i === j ? { ...p, ...patch } : p)),
-      },
-    });
-  }
+export function VectorInspector(props: VectorInspectorProps) {
+  const {
+    togglePathEdit,
+    node,
+    e,
+    setIndex,
+    vector,
+    i,
+    path,
+    straightLine,
+    disabled,
+    change,
+    outlineStroke,
+    changeRadial,
+  } = useVectorInspector(props);
+
   return (
     <section>
       <div className="section-title">
@@ -54,7 +40,7 @@ export function VectorInspector({
               disabled ||
               !isEditActionEnabled("outlineStroke", e.actionEligibility)
             }
-            onClick={() => e.perform("outlineStroke")}
+            onClick={outlineStroke}
           >
             <Shapes size={14} />
           </button>
@@ -71,10 +57,7 @@ export function VectorInspector({
             }
             data-tip-side="left"
             disabled={disabled}
-            onClick={() => {
-              e.setTool("select");
-              e.setEditing(e.editing === node.id ? null : node.id);
-            }}
+            onClick={togglePathEdit}
           >
             <PenTool size={14} />
           </button>
@@ -111,21 +94,7 @@ export function VectorInspector({
                   max={isRatio ? 99 : 64}
                   step={1}
                   value={value}
-                  onCommit={(next) => {
-                    if (disabled || e.previewRef?.current) return;
-                    const data =
-                      isRatio && radial.kind === "star"
-                        ? { ...radial, innerRatio: next / 100 }
-                        : { ...radial, points: next };
-                    e.update({
-                      vector: radialVector(
-                        data,
-                        vector.width,
-                        vector.height,
-                        vector,
-                      ),
-                    });
-                  }}
+                  onCommit={(next) => changeRadial(isRatio, radial, next)}
                 />
               </label>
             );

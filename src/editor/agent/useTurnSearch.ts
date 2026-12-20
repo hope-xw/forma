@@ -1,13 +1,14 @@
+import { useEditorPort } from "../useEditorPort";
+import type { AgentPort } from "../../application/ports/agent";
 import { useCallback, useLayoutEffect, useRef, useState } from "react";
-import {
-  fetchSearchProviders,
-  onSearchProvidersChanged,
-} from "../agent-client";
 
 const missingProvider =
   "在模型设置中启用 Tavily、Brave Search 或 Exa 后即可联网参考。";
 
-async function searchAvailable(signal: AbortSignal) {
+async function searchAvailable(
+  fetchSearchProviders: AgentPort["fetchSearchProviders"],
+  signal: AbortSignal,
+) {
   const status = await fetchSearchProviders(signal);
   return (
     status.enabled &&
@@ -27,6 +28,10 @@ export function useTurnSearch(
   localCodex: boolean,
   managed: boolean,
 ) {
+  const preferences = useEditorPort("preferences");
+  const { onSearchProvidersChanged, fetchSearchProviders } =
+    useEditorPort("agent");
+
   const [enabled, setEnabled] = useState(false);
   const [note, setNote] = useState("");
   const check = useRef<AbortController | null>(null);
@@ -39,7 +44,7 @@ export function useTurnSearch(
 
   useLayoutEffect(() => {
     try {
-      localStorage.removeItem("forma.agent.webSearchEnabled");
+      preferences.forget("forma.agent.webSearchEnabled");
     } catch {
       // A blocked storage API must not prevent an offline editor from opening.
     }
@@ -70,7 +75,10 @@ export function useTurnSearch(
       return;
     }
     try {
-      const available = await searchAvailable(controller.signal);
+      const available = await searchAvailable(
+        fetchSearchProviders,
+        controller.signal,
+      );
       if (controller.signal.aborted) return;
       if (available) setEnabled(true);
       else setNote(missingProvider);
@@ -97,7 +105,7 @@ export function useTurnSearch(
     if (nativeCli) return true;
     // A different window may have disabled or removed the configured provider.
     try {
-      if (await searchAvailable(signal)) return true;
+      if (await searchAvailable(fetchSearchProviders, signal)) return true;
     } catch {
       // Continue the design task without granting network access.
     }

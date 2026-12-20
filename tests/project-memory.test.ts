@@ -2638,6 +2638,7 @@ test("applied proposal archive rejects the old tab and accepts the restored tab 
     };
     const archiveFrom = (repo: BrowserDocumentRepository) =>
       archiveAppliedProposal(
+        { saveDesignEpisodeWithReceipt },
         proposal,
         before,
         after,
@@ -8169,7 +8170,7 @@ for (const kind of ["legacy", "modern"] as const) {
       IS_REACT_ACT_ENVIRONMENT: true,
     });
     const { createElement, act } = await import("react");
-    const root = (await import("react-dom/client")).createRoot(host);
+    const root = (await import("./support/editor-client")).createRoot(host);
     try {
       const { AgentPanel } = await import("../src/editor/AgentPanel");
       const document = design([layer("frame", "board", "Archived board")]);

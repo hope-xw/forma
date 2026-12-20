@@ -19,10 +19,10 @@ async (launcherPage) => {
   page.setDefaultTimeout(8000);
   await page.goto(launcherPage.url());
 
-  const repoRoot =
-    process.env.FORMA_REPO_ROOT ?? process.env.INIT_CWD ?? process.cwd();
+  // Keep downloads beside the receipt, including isolated runs and per-engine directories.
+  const outputRoot = process.cwd();
   const evidenceDir = path.join(
-    repoRoot,
+    outputRoot,
     "output/playwright/wave-ab-regression",
   );
   await fs.mkdir(evidenceDir, { recursive: true });
@@ -1306,7 +1306,7 @@ async (launcherPage) => {
       button("导出整个文件为 React 项目…").click(),
     ]);
     const zipTarget = path.join(
-      repoRoot,
+      outputRoot,
       "output/playwright/agent-wave-ab-check.zip",
     );
     await fs.mkdir(path.dirname(zipTarget), { recursive: true });

@@ -15,7 +15,7 @@ import { strokePaintLayers } from "../compiler/stroke-paints";
 import { exposeSurface, sampleGlass } from "../compiler/figma-glass";
 import { separateCapsuleFill } from "../compiler/capsule-fill";
 import { blendedStrokePaint, linearBurnLayer } from "../compiler/layer-blend";
-import { siblingMaskPaint } from "../infrastructure/static-export";
+import { siblingMaskPaint } from "../compiler/svg-export";
 import { maskSiblings } from "../runtime/FormaRuntime";
 import { independentShadows } from "../compiler/material-composite";
 import { symbolPaintForView } from "../domain/symbol-background";
