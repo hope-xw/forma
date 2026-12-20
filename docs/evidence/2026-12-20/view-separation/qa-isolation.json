@@ -1,0 +1,122 @@
+{
+  "platform": "macOS 27.3 arm64 / Chrome 159.0.8154.110",
+  "toolingOnly": true,
+  "before": {
+    "statusCheck": "agent-scope rejected the nonempty configuration after agent-canvas-chat had already run",
+    "completedBeforeStop": 77,
+    "sameEventLoop": "original trial and retry measured 3 open responses for 2 slots. No late document write was observed."
+  },
+  "normalProductionPreview": [
+    {
+      "limit": 0,
+      "peak": 0,
+      "cancelledPage": false
+    },
+    {
+      "limit": 2,
+      "peak": 2,
+      "cancelledPage": true
+    },
+    {
+      "limit": 3,
+      "peak": 3,
+      "cancelledPage": false
+    },
+    {
+      "limit": 4,
+      "peak": 4,
+      "cancelledPage": false
+    }
+  ],
+  "offThreadTestService": [
+    {
+      "limit": 0,
+      "peak": 0,
+      "cancelledPage": false
+    },
+    {
+      "limit": 2,
+      "peak": 2,
+      "cancelledPage": true
+    },
+    {
+      "limit": 3,
+      "peak": 3,
+      "cancelledPage": false
+    },
+    {
+      "limit": 4,
+      "peak": 4,
+      "cancelledPage": false
+    }
+  ],
+  "timing": "One instrumented sample per mode. Milliseconds from the start of each test process. Negative delay means the previous response closed after the replacement started.",
+  "samples": {
+    "sameEventLoop": {
+      "previousCloseMs": 7976.684,
+      "replacementStartMs": 7976.292,
+      "delayAfterCloseMs": -0.392,
+      "requestAbortedMs": 7968.165
+    },
+    "separatePreview": {
+      "previousCloseMs": 7106.957,
+      "replacementStartMs": 7109.681,
+      "delayAfterCloseMs": 2.724
+    },
+    "worker": {
+      "previousCloseMs": 7863.404,
+      "replacementStartMs": 7866.106,
+      "delayAfterCloseMs": 2.702
+    }
+  },
+  "preconfiguredPreview": {
+    "syntheticProfileCount": 1,
+    "unchangedProfileAndSkillHashes": true,
+    "noLibraryFilesWritten": true,
+    "expectedMissingEditorTimeoutCleanedUp": true,
+    "cases": [
+      "agent-workspace",
+      "agent-selection",
+      "agent-messages",
+      "agent-canvas-chat",
+      "agent-scope",
+      "agent-wave-ab",
+      "agent-harness",
+      "agent-live-stream",
+      "agent-incomplete",
+      "agent-pair",
+      "agent-delivery",
+      "agent-reload"
+    ],
+    "agentDelivery": [
+      {
+        "limit": 0,
+        "peak": 0,
+        "cancelledPage": false
+      },
+      {
+        "limit": 2,
+        "peak": 2,
+        "cancelledPage": true
+      },
+      {
+        "limit": 3,
+        "peak": 3,
+        "cancelledPage": false
+      },
+      {
+        "limit": 4,
+        "peak": 4,
+        "cancelledPage": false
+      }
+    ]
+  },
+  "tests": [
+    "tests/qa-agent-host.test.ts"
+  ],
+  "scripts": {
+    "scripts/qa-agent-host.ts": "1f99c0a466b5ee0efe2bd1f48b464481df8d9dbacae53c02c7cade3700cd8264",
+    "scripts/qa-agent-worker.mjs": "9dae2ba031cdad74efe0e7fe82056d6c063df85b8bcd3bf2dcee5f4fedc3d5de",
+    "scripts/run-browser-checks.mjs": "1a9730247a03d89d226d12812834325fdee0b64b4e024d47f020ca361bae89bc"
+  }
+}

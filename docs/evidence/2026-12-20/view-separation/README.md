@@ -98,6 +98,16 @@
 
 这些是指定样本的重复测量。单轮拖动次数有限，P95 易受单次冷启动或调度影响。无头浏览器结果不代表其他设备或任意设计文件的性能。
 
+### 回归服务的隔离
+
+实际复跑发现，旧的 `agent-scope` 在第 78 项才检查配置是否为空。排在它前面的画布助手会保存模拟连接并导入测试技能，重新选回原有连接时会刷新其更新时间。默认测试不能依赖开发者手动指定空目录。
+
+[`test:browser` 入口](../../../../scripts/run-browser-checks.mjs)为每条 `agent-*` 用例启动[独立线程](../../../../scripts/qa-agent-worker.mjs)和[临时本机服务](../../../../scripts/qa-agent-host.ts)。前端仍取自选定的本地 HTTP 地址。测试服务使用正式的 Agent 和组件库请求处理函数，配空白配置、独立存储与临时工作目录。结束时先关闭上下文，再清理服务和目录。直接访问未包装的开发服务器仍使用该服务器自己的配置。封装只用于测试。
+
+同一进程内若把模拟模型和服务放在同一事件循环，停止一页后曾测得瞬时连接数 3，设置的并行上限为 2。一次记录显示，旧请求已触发中止，服务收到补位请求后约 0.39 ms 才收到旧连接的关闭事件。独立进程的生产预览先关闭，再补位。测试让两端各自拥有事件循环后保留原断言，另用 [2 条自动化用例](../../../../tests/qa-agent-host.test.ts)覆盖两组独立配置、写入范围、关闭回收及非本机地址拒绝。
+
+[隔离验证明细](qa-isolation.json)记录三次取消时序样本。预览目录预置一条模拟连接与一份技能配置后，连续运行全部 12 个 Agent 场景。两份原文件的 SHA-256 均未变化，也没有对原组件库目录写入。用缺少编辑器的页面单独触发超时，验证异常路径创建并回收了专属临时目录。以上使用模拟服务，未测试真实模型网关。
+
 ## 复核方式
 
 在对应源码根目录执行。浏览器和导出检查使用独立工作目录、独立浏览器配置和临时服务目录。生产预览应使用刚构建的文件和空白测试数据。先启动预览，再从另一终端运行依赖预览的命令。
@@ -109,7 +119,8 @@ npm run lint:arch
 node scripts/check-renderer-isolation.mjs
 node scripts/report-dependencies.mjs
 npm run build
-npx vite preview --host 127.0.0.1 --port 4173 --strictPort
+qa_dir=$(mktemp -d)
+FORMA_AGENT_CONFIG_DIR="$qa_dir/config" FORMA_CONFIG_DIR="$qa_dir/config" FORMA_LIBRARY_DIRECTORY="$qa_dir/libraries" AGENT_PORT=0 npx vite preview --host 127.0.0.1 --port 4173 --strictPort
 ```
 
 ```sh

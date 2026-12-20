@@ -124,6 +124,7 @@ async function fixtures() {
     ),
   );
 }
+const frontend = process.env.FORMA_URL || "http://127.0.0.1:5173/";
 try {
   const before = chosen.length ? null : await fixtures();
   if (before) await writeFile(receipt, "null");
@@ -149,6 +150,7 @@ try {
       hasTouch: name === "prototype-input",
     });
     const saveIcons = await observeUiIcons(context, name);
+    let agentHost;
     try {
       const page = await context.newPage();
       page.setDefaultTimeout(8000);
@@ -160,7 +162,11 @@ try {
           route.fulfill({ contentType: "application/json", body }),
         );
       }
-      const baseUrl = process.env.FORMA_URL || "http://127.0.0.1:5173/";
+      if (name.startsWith("agent-")) {
+        const { isolatedAgentHost } = await import("./qa-agent-worker.mjs");
+        agentHost = await isolatedAgentHost(frontend);
+      }
+      const baseUrl = agentHost?.url ?? frontend;
       const homeBoot =
         name === "workspace-home" ||
         name === "multi-tab" ||
@@ -188,8 +194,12 @@ try {
         }),
       );
     } finally {
-      await context.close();
-      saveIcons();
+      try {
+        await context.close();
+      } finally {
+        await agentHost?.close();
+        saveIcons();
+      }
     }
   }
   if (before) {
