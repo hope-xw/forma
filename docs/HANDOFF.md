@@ -1,5 +1,13 @@
 # Forma 设计工具交接文档
 
+**2026-12-21 · 0.36.0 多文件编辑、视图分层和原型预览**　[六版模块盘点与调用路径](evidence/2026-12-20/view-separation/index.html) · [验收与复测](evidence/2026-12-20/view-separation/README.md) · [分层契约](ARCHITECTURE.md#编辑器事件与宿主2026-12-21) · [课题](initiatives/2026-12-20-view-separation/TASKS.md)
+
+工作台切换文件时，后台任务和连接继续，输入、工具焦点、命令滚动与画布助手跟随当前文件。Mac 上 ⌃G 只切布局参考网格，⌘G 编组。恢复起始画板后可以继续预览。界面绑定动作，编辑控制器调用按根注入的 11 组服务。新增运行时文件要同步维护 `src/compiler/runtime-sources.ts`，普通片段 13 个文件，含原型 16 个。提交前运行 `npm run lint:arch`、`node scripts/check-renderer-isolation.mjs` 与 `node scripts/check-view-isolation.mjs`。
+
+同机生产预览各 8 轮，Chrome 159、1460 × 960。0.35.0 → 本次，10,000 层平铺的 5 步拖动中位数 232.5 → 226 ms，React 下载 222.5 → 237.5 ms。复杂样例 128 画板、8,288 层，每次 12 步，拖动 P50 257 → 257 ms，P95 259 → 259 ms，帧间隔 P95 17 → 17 ms。 [原始对照](evidence/2026-12-20/view-separation/performance.json)
+
+**仍需留意**　存储与项目记忆仍有一组内部事务互引。短窗口里大选区与浮层可能部分重叠。中间构建的一次写入回执超时未稳定复现。本次没有调用真实模型，没有运行实体手机、Windows 或 Linux 设备。
+
 **0.35.0 已发布**　[正式版与下载](https://github.com/hope-xw/forma/releases/tag/v0.35.0) · [Mac 安装包验收](evidence/2026-12-20/desktop-0.35.0.json) · [Safari 模拟器实测](evidence/2026-12-20/mobile-release/README.md) · [公开下载校验](evidence/2026-12-20/mobile-release/downloads.json)
 
 **2026-12-20 · 圆角类型（0.35.0）**　选中画框、矩形或按钮，在「外观 → 圆角类型」切换常规、iOS 连续、超椭圆和自定义。用[同半径对照稿](evidence/2026-12-20/ios-corner-styles/corner-styles.forma)看四个图标的差异，或在[整套设计](../public/examples/Forma-Mobile.forma)第 08 页调整文件夹和程序坞。圆钮与胶囊保留原形。已有稿件按原有半径、平滑度和算法显示。0.24.1 另存会丢失新增的类型字段，建议保留原件。

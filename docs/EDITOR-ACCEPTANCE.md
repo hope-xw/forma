@@ -1,5 +1,13 @@
 # Forma 手动设计与交付验收
 
+## 2026-12-21 · 0.36.0 视图、事件与服务
+
+在 macOS 27.3 arm64 对 v0.35.0 复现 Mac ⌃G 误编组、后台画布消费滚轮、原型恢复时报 Hook 顺序错误。修复后增加从活动标签按 R 和 Shift+S、双面板内滚动、两套独立宿主、过期订阅和助手迟到回调测试。120 个编辑器与运行时 TSX 均纳入规则，跨层路径引用 94 → 0，全局控件查找 18 → 0。入口仍需绑定 React、DOM 与共享模型。存储内部互引单列。
+
+66b4b72 的 Chrome 159 生产预览通过 85 条默认流程，独立安装、构建并运行全部 49 份 UI 导出工程。WebKit 27.2 和 Firefox 159 各通过 6 条。Chrome 与 WebKit 各切换 764 个移动变体并插入、重开 112 类实例。移动工程是浏览器模拟。Node 2,099 项通过、2 项跳过，IndexedDB 已在三种引擎各补测 14 个断言，真实 Codex 模型未调用。
+
+同机生产预览各 8 轮，Chrome 159、1460 × 960。0.35.0 → 本次，10,000 层平铺的 5 步拖动中位数 232.5 → 226 ms，React 下载 222.5 → 237.5 ms。复杂样例 128 画板、8,288 层，每次 12 步，拖动 P50 257 → 257 ms，P95 259 → 259 ms，帧间隔 P95 17 → 17 ms。 [核对范围及未验证项](evidence/2026-12-20/view-separation/README.md) · [详细记录](evidence/2026-12-20/view-separation/checks.json) · [对照数据](evidence/2026-12-20/view-separation/performance.json)
+
 ## 2026-12-20 · 0.35.0 正式版
 
 合入 0.34.0 主线后，在 Chromium 逐个切换 764 个移动变体，插入并重开 112 类组件，验证 18 个编辑场景与 14 份独立导出工程。iPhone 和 iPad 模拟器的 Safari 26.5 分别检查了主屏、月历、平板主屏及圆角变量、描边和尺寸变化。实体设备未测。大文档性能、系统字体环境、安装包挂载与源码比对见[正式版验收](evidence/2026-12-20/mobile-release/README.md)。[版本与下载](https://github.com/hope-xw/forma/releases/tag/v0.35.0) · [四份附件的完整校验值](evidence/2026-12-20/mobile-release/downloads.json)

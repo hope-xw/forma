@@ -1,18 +1,18 @@
 {
-  "fileCount": 721,
+  "fileCount": 770,
   "layers": {
     "electron": 4,
-    "scripts": 181,
+    "scripts": 191,
     "server": 29,
     "agent": 48,
-    "application": 31,
-    "compiler": 19,
-    "design-system": 16,
-    "domain": 66,
-    "editor": 247,
+    "application": 32,
+    "compiler": 22,
+    "design-system": 34,
+    "domain": 70,
+    "editor": 254,
     "infrastructure": 68,
     "src": 2,
-    "runtime": 9,
+    "runtime": 15,
     "vite.config.ts": 1
   },
   "imports": {
@@ -20,12 +20,12 @@
       "static": 1
     },
     "scripts -> scripts": {
-      "static": 68,
+      "static": 73,
       "dynamic": 1
     },
     "scripts -> domain": {
-      "static": 24,
-      "type": 3,
+      "static": 30,
+      "type": 5,
       "dynamic": 4
     },
     "scripts -> editor": {
@@ -36,10 +36,10 @@
       "dynamic": 1
     },
     "scripts -> design-system": {
-      "static": 8
+      "static": 14
     },
     "scripts -> infrastructure": {
-      "static": 28,
+      "static": 29,
       "type": 1
     },
     "scripts -> agent": {
@@ -48,7 +48,7 @@
       "dynamic": 6
     },
     "scripts -> compiler": {
-      "static": 6
+      "static": 9
     },
     "scripts -> application": {
       "static": 2
@@ -86,7 +86,7 @@
       "static": 1
     },
     "application -> domain": {
-      "type": 30,
+      "type": 31,
       "static": 42
     },
     "application -> agent": {
@@ -95,59 +95,59 @@
     },
     "application -> application": {
       "static": 3,
-      "type": 14
+      "type": 15
     },
     "compiler -> domain": {
-      "static": 80,
-      "type": 19
+      "static": 94,
+      "type": 24
     },
     "compiler -> runtime": {
-      "type": 8,
-      "static": 1
+      "type": 10,
+      "static": 3
     },
     "compiler -> compiler": {
-      "static": 39,
+      "static": 49,
       "type": 1
     },
     "design-system -> agent": {
       "static": 2
     },
     "design-system -> domain": {
-      "type": 21,
+      "type": 26,
       "static": 28
     },
     "design-system -> design-system": {
-      "static": 25,
-      "type": 3
+      "static": 70,
+      "type": 15
     },
     "domain -> domain": {
-      "type": 75,
-      "static": 201
+      "type": 76,
+      "static": 208
     },
     "editor -> editor": {
-      "static": 626,
-      "type": 142,
+      "static": 649,
+      "type": 143,
       "dynamic": 22
     },
     "editor -> application": {
-      "static": 67,
-      "type": 53
+      "static": 68,
+      "type": 54
     },
     "editor -> domain": {
-      "static": 248,
-      "type": 135
+      "static": 259,
+      "type": 140
     },
     "editor -> design-system": {
-      "static": 8,
+      "static": 9,
       "dynamic": 2,
+      "type": 2
+    },
+    "editor -> compiler": {
+      "static": 26,
       "type": 1
     },
     "editor -> runtime": {
-      "static": 4
-    },
-    "editor -> compiler": {
-      "static": 23,
-      "type": 1
+      "static": 7
     },
     "editor -> agent": {
       "static": 23,
@@ -160,14 +160,15 @@
     },
     "infrastructure -> domain": {
       "type": 38,
-      "static": 100
+      "static": 102,
+      "raw": 2
     },
     "infrastructure -> agent": {
       "static": 7,
       "type": 9
     },
     "infrastructure -> infrastructure": {
-      "static": 128,
+      "static": 127,
       "dynamic": 17,
       "type": 6
     },
@@ -175,7 +176,7 @@
       "static": 11
     },
     "infrastructure -> runtime": {
-      "raw": 9
+      "raw": 15
     },
     "infrastructure -> electron": {
       "static": 1
@@ -192,8 +193,11 @@
       "static": 1
     },
     "runtime -> runtime": {
-      "static": 17,
-      "type": 5
+      "type": 11,
+      "static": 29
+    },
+    "runtime -> domain": {
+      "static": 2
     },
     "src -> application": {
       "type": 4

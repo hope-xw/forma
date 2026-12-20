@@ -1,7 +1,7 @@
 # 视图边界与依赖方向
 
 - **最近更新日期** 2026-12-21
-- **状态**：草案
+- **状态**：已实施并验收
 - **关联源码** `scripts/check-architecture.mjs`、`src/editor/`、`src/application/`、`src/infrastructure/`、`src/main.tsx`、`src/runtime/`
 
 ## 起点与方向

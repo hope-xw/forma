@@ -1,7 +1,7 @@
 # 视图、交互与服务分层
 
 - **最近更新日期** 2026-12-21
-- **状态**：草案
+- **状态**：已实施并验收
 - **关联源码** `src/editor/`、`src/application/`、`src/infrastructure/`、`src/runtime/`、`src/main.tsx`
 
 ## 目标

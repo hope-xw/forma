@@ -1,0 +1,608 @@
+{
+  "baseline": {
+    "ok": false,
+    "rule": {
+      "layer": 94,
+      "view-import": 27,
+      "view-subscription": 469,
+      "host-api": 150,
+      "view-handler": 1241,
+      "view-write": 840,
+      "dom-owner": 18,
+      "event-owner": 251,
+      "view-async": 249,
+      "view-access": 541,
+      "view-input": 852
+    },
+    "byOwner": {
+      "agent": 1,
+      "editor": 93
+    },
+    "references": [
+      {
+        "file": "src/agent/project-memory.ts",
+        "line": 22,
+        "message": "agent cannot import \"../infrastructure/static-export\""
+      },
+      {
+        "file": "src/editor/App.tsx",
+        "line": 6,
+        "message": "editor cannot import \"../infrastructure/project-writeback\""
+      },
+      {
+        "file": "src/editor/App.tsx",
+        "line": 8,
+        "message": "editor cannot import \"../infrastructure/native-document\""
+      },
+      {
+        "file": "src/editor/App.tsx",
+        "line": 9,
+        "message": "editor cannot import \"../infrastructure/replacement-backup\""
+      },
+      {
+        "file": "src/editor/App.tsx",
+        "line": 20,
+        "message": "editor cannot import \"../infrastructure/font-import\""
+      },
+      {
+        "file": "src/editor/App.tsx",
+        "line": 32,
+        "message": "editor cannot import \"../infrastructure/project-memory-store\""
+      },
+      {
+        "file": "src/editor/App.tsx",
+        "line": 33,
+        "message": "editor cannot import \"../infrastructure/library-catalog-store\""
+      },
+      {
+        "file": "src/editor/App.tsx",
+        "line": 87,
+        "message": "editor cannot import \"../infrastructure/project-revision\""
+      },
+      {
+        "file": "src/editor/App.tsx",
+        "line": 116,
+        "message": "editor cannot import \"../infrastructure/storage\""
+      },
+      {
+        "file": "src/editor/App.tsx",
+        "line": 212,
+        "message": "editor cannot import \"../infrastructure/design-import/types\""
+      },
+      {
+        "file": "src/editor/App.tsx",
+        "line": 2341,
+        "message": "editor cannot import \"../infrastructure/project-revision\""
+      },
+      {
+        "file": "src/editor/App.tsx",
+        "line": 2345,
+        "message": "editor cannot import \"../infrastructure/project-writeback\""
+      },
+      {
+        "file": "src/editor/App.tsx",
+        "line": 2373,
+        "message": "editor cannot import \"../infrastructure/export-project\""
+      },
+      {
+        "file": "src/editor/App.tsx",
+        "line": 2580,
+        "message": "editor cannot import \"../infrastructure/export-project\""
+      },
+      {
+        "file": "src/editor/App.tsx",
+        "line": 3036,
+        "message": "editor cannot import \"../infrastructure/export-project\""
+      },
+      {
+        "file": "src/editor/App.tsx",
+        "line": 3601,
+        "message": "editor cannot import \"../infrastructure/export-project\""
+      },
+      {
+        "file": "src/editor/AssetsPanel.tsx",
+        "line": 50,
+        "message": "editor cannot import \"../infrastructure/library-catalog-store\""
+      },
+      {
+        "file": "src/editor/CanvasNode.tsx",
+        "line": 18,
+        "message": "editor cannot import \"../infrastructure/static-export\""
+      },
+      {
+        "file": "src/editor/CodeAndUpdateModals.tsx",
+        "line": 7,
+        "message": "editor cannot import \"../infrastructure/storage\""
+      },
+      {
+        "file": "src/editor/CodeAndUpdateModals.tsx",
+        "line": 8,
+        "message": "editor cannot import \"../infrastructure/export-project\""
+      },
+      {
+        "file": "src/editor/CodeAndUpdateModals.tsx",
+        "line": 9,
+        "message": "editor cannot import \"../infrastructure/project-revision\""
+      },
+      {
+        "file": "src/editor/ContextMenu.tsx",
+        "line": 13,
+        "message": "editor cannot import \"../infrastructure/static-export\""
+      },
+      {
+        "file": "src/editor/DesignImportDialog.tsx",
+        "line": 19,
+        "message": "editor cannot import \"../infrastructure/design-import/summary\""
+      },
+      {
+        "file": "src/editor/DesignImportDialog.tsx",
+        "line": 25,
+        "message": "editor cannot import \"../infrastructure/project-memory-store\""
+      },
+      {
+        "file": "src/editor/DesignImportDialog.tsx",
+        "line": 26,
+        "message": "editor cannot import \"../infrastructure/storage\""
+      },
+      {
+        "file": "src/editor/DesignImportDialog.tsx",
+        "line": 138,
+        "message": "editor cannot import \"../infrastructure/design-import/worker.ts\""
+      },
+      {
+        "file": "src/editor/DesignSystemDialog.tsx",
+        "line": 51,
+        "message": "editor cannot import \"../infrastructure/storage\""
+      },
+      {
+        "file": "src/editor/ErrorBoundary.tsx",
+        "line": 7,
+        "message": "editor cannot import \"../infrastructure/native-document\""
+      },
+      {
+        "file": "src/editor/ErrorBoundary.tsx",
+        "line": 8,
+        "message": "editor cannot import \"../infrastructure/storage\""
+      },
+      {
+        "file": "src/editor/ExportPanel.tsx",
+        "line": 21,
+        "message": "editor cannot import \"../infrastructure/static-export\""
+      },
+      {
+        "file": "src/editor/ExportPanel.tsx",
+        "line": 26,
+        "message": "editor cannot import \"../infrastructure/batch-export\""
+      },
+      {
+        "file": "src/editor/FileBrowser.tsx",
+        "line": 1,
+        "message": "editor cannot import \"../infrastructure/native-document\""
+      },
+      {
+        "file": "src/editor/FileBrowser.tsx",
+        "line": 17,
+        "message": "editor cannot import \"../infrastructure/library-catalog-store\""
+      },
+      {
+        "file": "src/editor/FileBrowser.tsx",
+        "line": 29,
+        "message": "editor cannot import \"../infrastructure/project-memory-store\""
+      },
+      {
+        "file": "src/editor/FileBrowser.tsx",
+        "line": 54,
+        "message": "editor cannot import \"../infrastructure/storage\""
+      },
+      {
+        "file": "src/editor/FileBrowser.tsx",
+        "line": 55,
+        "message": "editor cannot import \"../infrastructure/static-export\""
+      },
+      {
+        "file": "src/editor/FileBrowser.tsx",
+        "line": 75,
+        "message": "editor cannot import \"../infrastructure/design-import/types\""
+      },
+      {
+        "file": "src/editor/FileTrash.tsx",
+        "line": 3,
+        "message": "editor cannot import \"../infrastructure/local-trash\""
+      },
+      {
+        "file": "src/editor/FileTrash.tsx",
+        "line": 8,
+        "message": "editor cannot import \"../infrastructure/storage\""
+      },
+      {
+        "file": "src/editor/FontAssets.tsx",
+        "line": 18,
+        "message": "editor cannot import \"../infrastructure/font-import\""
+      },
+      {
+        "file": "src/editor/ImageInspector.tsx",
+        "line": 20,
+        "message": "editor cannot import \"../infrastructure/image-import\""
+      },
+      {
+        "file": "src/editor/IntegrationsModal.tsx",
+        "line": 7,
+        "message": "editor cannot import \"../infrastructure/storage\""
+      },
+      {
+        "file": "src/editor/LeaveDraftDialog.tsx",
+        "line": 7,
+        "message": "editor cannot import \"../infrastructure/storage\""
+      },
+      {
+        "file": "src/editor/LibraryManagerModal.tsx",
+        "line": 35,
+        "message": "editor cannot import \"../infrastructure/font-import\""
+      },
+      {
+        "file": "src/editor/LibraryManagerModal.tsx",
+        "line": 42,
+        "message": "editor cannot import \"../infrastructure/library-catalog-store\""
+      },
+      {
+        "file": "src/editor/LibraryManagerModal.tsx",
+        "line": 48,
+        "message": "editor cannot import \"../infrastructure/subscribed-libraries\""
+      },
+      {
+        "file": "src/editor/LibraryManagerModal.tsx",
+        "line": 49,
+        "message": "editor cannot import \"../infrastructure/storage\""
+      },
+      {
+        "file": "src/editor/LibraryManagerModal.tsx",
+        "line": 671,
+        "message": "editor cannot import \"../infrastructure/design-import/library-extract-worker.ts\""
+      },
+      {
+        "file": "src/editor/LibrarySubscriptions.tsx",
+        "line": 1,
+        "message": "editor cannot import \"../infrastructure/font-import\""
+      },
+      {
+        "file": "src/editor/LibrarySubscriptions.tsx",
+        "line": 10,
+        "message": "editor cannot import \"../infrastructure/subscribed-libraries\""
+      },
+      {
+        "file": "src/editor/ProjectWritebackDialog.tsx",
+        "line": 3,
+        "message": "editor cannot import \"../infrastructure/project-writeback\""
+      },
+      {
+        "file": "src/editor/PromoteModuleModal.tsx",
+        "line": 31,
+        "message": "editor cannot import \"../infrastructure/library-catalog-store\""
+      },
+      {
+        "file": "src/editor/PromoteModuleModal.tsx",
+        "line": 38,
+        "message": "editor cannot import \"../infrastructure/project-memory-store\""
+      },
+      {
+        "file": "src/editor/RecentFilesSubmenu.tsx",
+        "line": 6,
+        "message": "editor cannot import \"../infrastructure/project-memory-store\""
+      },
+      {
+        "file": "src/editor/RecentFilesSubmenu.tsx",
+        "line": 7,
+        "message": "editor cannot import \"../infrastructure/storage\""
+      },
+      {
+        "file": "src/editor/ReplaceDesignDialog.tsx",
+        "line": 3,
+        "message": "editor cannot import \"../infrastructure/native-document\""
+      },
+      {
+        "file": "src/editor/ReplaceDesignDialog.tsx",
+        "line": 4,
+        "message": "editor cannot import \"../infrastructure/replacement-backup\""
+      },
+      {
+        "file": "src/editor/WorkspaceHome.tsx",
+        "line": 34,
+        "message": "editor cannot import \"../infrastructure/design-import/types\""
+      },
+      {
+        "file": "src/editor/WorkspaceHome.tsx",
+        "line": 35,
+        "message": "editor cannot import \"../infrastructure/library-catalog-store\""
+      },
+      {
+        "file": "src/editor/WorkspaceHome.tsx",
+        "line": 36,
+        "message": "editor cannot import \"../infrastructure/native-document\""
+      },
+      {
+        "file": "src/editor/WorkspaceHome.tsx",
+        "line": 46,
+        "message": "editor cannot import \"../infrastructure/project-memory-store\""
+      },
+      {
+        "file": "src/editor/WorkspaceHome.tsx",
+        "line": 52,
+        "message": "editor cannot import \"../infrastructure/storage\""
+      },
+      {
+        "file": "src/editor/WorkspaceHomeShell.tsx",
+        "line": 3,
+        "message": "editor cannot import \"../infrastructure/font-import\""
+      },
+      {
+        "file": "src/editor/WorkspaceHomeShell.tsx",
+        "line": 4,
+        "message": "editor cannot import \"../infrastructure/native-document\""
+      },
+      {
+        "file": "src/editor/WorkspaceShell.tsx",
+        "line": 46,
+        "message": "editor cannot import \"../infrastructure/design-import/types\""
+      },
+      {
+        "file": "src/editor/WorkspaceShell.tsx",
+        "line": 50,
+        "message": "editor cannot import \"../infrastructure/font-import\""
+      },
+      {
+        "file": "src/editor/WorkspaceShell.tsx",
+        "line": 51,
+        "message": "editor cannot import \"../infrastructure/native-document\""
+      },
+      {
+        "file": "src/editor/WorkspaceShell.tsx",
+        "line": 52,
+        "message": "editor cannot import \"../infrastructure/project-memory-store\""
+      },
+      {
+        "file": "src/editor/WorkspaceShell.tsx",
+        "line": 58,
+        "message": "editor cannot import \"../infrastructure/storage\""
+      },
+      {
+        "file": "src/editor/agent-client.ts",
+        "line": 899,
+        "message": "editor cannot import \"../../server/managed-harness\""
+      },
+      {
+        "file": "src/editor/agent-client.ts",
+        "line": 903,
+        "message": "editor cannot import \"../../server/search-providers\""
+      },
+      {
+        "file": "src/editor/agent-client.ts",
+        "line": 905,
+        "message": "editor cannot import \"../../server/search-providers\""
+      },
+      {
+        "file": "src/editor/agent/ChatMessageItem.tsx",
+        "line": 17,
+        "message": "editor cannot import \"../../infrastructure/clipboard\""
+      },
+      {
+        "file": "src/editor/agent/DeliveryFilesCard.tsx",
+        "line": 2,
+        "message": "editor cannot import \"../../infrastructure/storage\""
+      },
+      {
+        "file": "src/editor/agent/EpisodeDrawer.tsx",
+        "line": 28,
+        "message": "editor cannot import \"../../infrastructure/project-memory-store\""
+      },
+      {
+        "file": "src/editor/agent/delivery-files.ts",
+        "line": 12,
+        "message": "editor cannot import \"../../infrastructure/native-document\""
+      },
+      {
+        "file": "src/editor/agent/delivery-files.ts",
+        "line": 57,
+        "message": "editor cannot import \"../../infrastructure/export-project\""
+      },
+      {
+        "file": "src/editor/agent/useAgentSession.ts",
+        "line": 63,
+        "message": "editor cannot import \"../../infrastructure/agent-session-store\""
+      },
+      {
+        "file": "src/editor/agent/useAgentSession.ts",
+        "line": 85,
+        "message": "editor cannot import \"../../infrastructure/project-memory-store\""
+      },
+      {
+        "file": "src/editor/file-actions.ts",
+        "line": 7,
+        "message": "editor cannot import \"../infrastructure/native-document\""
+      },
+      {
+        "file": "src/editor/file-actions.ts",
+        "line": 8,
+        "message": "editor cannot import \"../infrastructure/project-memory-store\""
+      },
+      {
+        "file": "src/editor/file-actions.ts",
+        "line": 13,
+        "message": "editor cannot import \"../infrastructure/storage\""
+      },
+      {
+        "file": "src/editor/html-forma-sandbox.ts",
+        "line": 27,
+        "message": "editor cannot import \"../infrastructure/static-export\""
+      },
+      {
+        "file": "src/editor/useDocument.ts",
+        "line": 22,
+        "message": "editor cannot import \"../infrastructure/project-memory-store\""
+      },
+      {
+        "file": "src/editor/useDocument.ts",
+        "line": 27,
+        "message": "editor cannot import \"../infrastructure/storage\""
+      },
+      {
+        "file": "src/editor/useEditor.ts",
+        "line": 6,
+        "message": "editor cannot import \"../infrastructure/text-outline\""
+      },
+      {
+        "file": "src/editor/useEditor.ts",
+        "line": 9,
+        "message": "editor cannot import \"../infrastructure/font-import\""
+      },
+      {
+        "file": "src/editor/useEditor.ts",
+        "line": 10,
+        "message": "editor cannot import \"../infrastructure/asset-import\""
+      },
+      {
+        "file": "src/editor/useEditor.ts",
+        "line": 11,
+        "message": "editor cannot import \"../infrastructure/svg-import\""
+      },
+      {
+        "file": "src/editor/useEditor.ts",
+        "line": 12,
+        "message": "editor cannot import \"../infrastructure/clipboard\""
+      },
+      {
+        "file": "src/editor/useFlowComparison.ts",
+        "line": 10,
+        "message": "editor cannot import \"../infrastructure/protected-flow-store\""
+      },
+      {
+        "file": "src/editor/useFlowComparison.ts",
+        "line": 11,
+        "message": "editor cannot import \"../infrastructure/flow-check\""
+      },
+      {
+        "file": "src/editor/useFlowComparison.ts",
+        "line": 143,
+        "message": "editor cannot import \"../infrastructure/export-project\""
+      },
+      {
+        "file": "src/editor/useFlowComparison.ts",
+        "line": 161,
+        "message": "editor cannot import \"../infrastructure/flow-check\""
+      }
+    ],
+    "documentLookups": [
+      {
+        "file": "src/editor/ActionMenu.tsx",
+        "line": 114,
+        "message": "use the current surface or dialog ref instead of a document-wide lookup"
+      },
+      {
+        "file": "src/editor/App.tsx",
+        "line": 543,
+        "message": "use the current surface or dialog ref instead of a document-wide lookup"
+      },
+      {
+        "file": "src/editor/App.tsx",
+        "line": 574,
+        "message": "use the current surface or dialog ref instead of a document-wide lookup"
+      },
+      {
+        "file": "src/editor/App.tsx",
+        "line": 709,
+        "message": "use the current surface or dialog ref instead of a document-wide lookup"
+      },
+      {
+        "file": "src/editor/App.tsx",
+        "line": 725,
+        "message": "use the current surface or dialog ref instead of a document-wide lookup"
+      },
+      {
+        "file": "src/editor/Canvas.tsx",
+        "line": 982,
+        "message": "use the current surface or dialog ref instead of a document-wide lookup"
+      },
+      {
+        "file": "src/editor/Canvas.tsx",
+        "line": 996,
+        "message": "use the current surface or dialog ref instead of a document-wide lookup"
+      },
+      {
+        "file": "src/editor/ShapeTools.tsx",
+        "line": 89,
+        "message": "use the current surface or dialog ref instead of a document-wide lookup"
+      },
+      {
+        "file": "src/editor/ShapeTools.tsx",
+        "line": 252,
+        "message": "use the current surface or dialog ref instead of a document-wide lookup"
+      },
+      {
+        "file": "src/editor/SkillsModal.tsx",
+        "line": 600,
+        "message": "use the current surface or dialog ref instead of a document-wide lookup"
+      },
+      {
+        "file": "src/editor/WorkspaceShell.tsx",
+        "line": 687,
+        "message": "use the current surface or dialog ref instead of a document-wide lookup"
+      },
+      {
+        "file": "src/editor/WorkspaceShell.tsx",
+        "line": 698,
+        "message": "use the current surface or dialog ref instead of a document-wide lookup"
+      },
+      {
+        "file": "src/editor/useEditor.ts",
+        "line": 894,
+        "message": "use the current surface or dialog ref instead of a document-wide lookup"
+      },
+      {
+        "file": "src/editor/useEditor.ts",
+        "line": 1064,
+        "message": "use the current surface or dialog ref instead of a document-wide lookup"
+      },
+      {
+        "file": "src/editor/useEditor.ts",
+        "line": 1065,
+        "message": "use the current surface or dialog ref instead of a document-wide lookup"
+      },
+      {
+        "file": "src/editor/useEditor.ts",
+        "line": 1071,
+        "message": "use the current surface or dialog ref instead of a document-wide lookup"
+      },
+      {
+        "file": "src/editor/useEditor.ts",
+        "line": 1072,
+        "message": "use the current surface or dialog ref instead of a document-wide lookup"
+      },
+      {
+        "file": "src/editor/useModalDialog.ts",
+        "line": 26,
+        "message": "use the current surface or dialog ref instead of a document-wide lookup"
+      }
+    ]
+  },
+  "current": {
+    "ok": true,
+    "rule": {},
+    "byOwner": {}
+  },
+  "bundles": {
+    "editor": {
+      "entries": 254,
+      "inputs": 456,
+      "forbidden": []
+    },
+    "runtime": {
+      "entries": 15,
+      "inputs": 17,
+      "forbidden": []
+    },
+    "compiler": {
+      "entries": 22,
+      "inputs": 70,
+      "forbidden": []
+    }
+  }
+}
