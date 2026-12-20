@@ -1,5 +1,9 @@
 import type { CSSProperties } from "react";
+import { liquidGlassPaint } from "./liquid-glass";
+import { cornerPaint, shadowCss } from "./corner-paint";
+import { splitCornerSurface } from "../runtime/CornerSurface";
 import { layoutBounds } from "../domain/geometry";
+import { supportsCornerCurve } from "../domain/smooth-corners";
 import { strokePaintLayers } from "./stroke-paints";
 import {
   exposeSurface,
@@ -117,22 +121,6 @@ export function nodeCss(
     .filter(Boolean)
     .join(" ");
   const shadows = s.shadows?.filter((effect) => effect.visible !== false);
-  const stroke: Record<string, string | number> =
-    s.strokeWidth || s.strokeSides
-      ? strokeCss(
-          s,
-          strokePaint
-            ? "transparent"
-            : s.strokeOpacity !== undefined && s.strokeOpacity !== 1
-              ? rgba(s.stroke ?? s.color, s.strokeOpacity)
-              : (s.stroke ?? s.color),
-          undefined,
-          node.type === "ellipse",
-        )
-      : { border: 0 };
-  const centerStroke = stroke["--forma-center-stroke"]
-    ? "var(--forma-center-stroke)"
-    : "";
   const scroll = nodeInteractions(node).find((r) => r.scroll)?.scroll;
   const inFlow =
     parent?.type === "frame" &&
@@ -163,9 +151,7 @@ export function nodeCss(
     }
   }
   const smooth =
-    (node.type === "frame" || node.type === "rectangle") &&
-    s.cornerSmoothing &&
-    !s.layoutBreakpoints?.some((rule) => rule.radius !== undefined)
+    (s.cornerCurve || s.cornerSmoothing) && supportsCornerCurve(node)
       ? smoothCornerCss(
           s,
           !!s.viewportWidth ||
@@ -173,12 +159,34 @@ export function nodeCss(
             !!constraints.height ||
             (!!s.widthMode && s.widthMode !== "fixed") ||
             (!!s.heightMode && s.heightMode !== "fixed"),
-          (node.type === "rectangle" || !!s.clipContent || !!layerInk) &&
+          (node.type !== "frame" || !!s.clipContent || !!layerInk) &&
             !s.strokeWidth &&
             !s.strokeSides &&
             !shadows?.length,
+          !!s.layoutBreakpoints?.some((rule) => rule.radius !== undefined) ||
+            !!node.variableBindings?.radius ||
+            !!Object.keys(node.variableBindings ?? {}).some((k) =>
+              k.startsWith("corners."),
+            ),
         )
       : {};
+  const stroke: Record<string, string | number> =
+    s.strokeWidth || s.strokeSides
+      ? strokeCss(
+          s,
+          strokePaint
+            ? "transparent"
+            : s.strokeOpacity !== undefined && s.strokeOpacity !== 1
+              ? rgba(s.stroke ?? s.color, s.strokeOpacity)
+              : (s.stroke ?? s.color),
+          undefined,
+          node.type === "ellipse",
+          !!smooth.borderShape,
+        )
+      : { border: 0 };
+  const centerStroke = stroke["--forma-center-stroke"]
+    ? "var(--forma-center-stroke)"
+    : "";
   return {
     boxSizing: "border-box",
     ...(parent ? flowItemCss(document, node, parent) : {}),
@@ -438,13 +446,7 @@ export function nodeCss(
     (node.type !== "text" || s.textEffectClip !== "glyphs") &&
     shadows?.length
       ? {
-          boxShadow: [
-            centerStroke,
-            ...shadows.map(
-              (shadow) =>
-                `${shadow.inset ? "inset " : ""}${shadow.x}px ${shadow.y}px ${shadow.blur}px ${shadow.spread}px ${rgba(shadow.color, shadow.opacity)}`,
-            ),
-          ]
+          boxShadow: [centerStroke, ...shadows.map(shadowCss)]
             .filter(Boolean)
             .join(", "),
         }
@@ -524,6 +526,7 @@ export function exportReact(document: DesignDocument): string {
     const style = nodeCss(node, compiledDoc);
     exposeSurface(node, style);
     const glass = sampleGlass(node, compiledDoc, style);
+    liquidGlassPaint(node, compiledDoc, style);
     const optics =
       glass && !glass.floorOnly
         ? `<span aria-hidden="true" style={${JSON.stringify(glass.layer)} as React.CSSProperties}><span style={${JSON.stringify(glass.source)} as React.CSSProperties}/></span><span aria-hidden="true" style={${JSON.stringify(glass.face)} as React.CSSProperties}/>`
@@ -616,7 +619,16 @@ export function exportReact(document: DesignDocument): string {
           `<span aria-hidden="true" style={${JSON.stringify(shadow)} as React.CSSProperties}/>`,
       )
       .join("");
-    return `${"  ".repeat(depth)}<${tag} data-design-id={${JSON.stringify(node.id)}} style={${JSON.stringify({ margin: 0, ...style })} as React.CSSProperties}>${opticalFloor}${optics}${burnMarkup}${shadows}${maskedFill}${vector}${content}${children ? "\n" + children + "\n" + "  ".repeat(depth) : ""}</${tag}>`;
+    const surface = splitCornerSurface(style, cornerPaint(display, style));
+    const contourEffect = (style?: CSSProperties) =>
+      style
+        ? `<span aria-hidden="true" style={${JSON.stringify(style)} as React.CSSProperties}/>`
+        : "";
+    const body = `${opticalFloor}${optics}${burnMarkup}${shadows}${maskedFill}${vector}${content}${children ? "\n" + children + "\n" + "  ".repeat(depth) : ""}`;
+    const inner = surface
+      ? `${contourEffect(surface.outside)}<div style={${JSON.stringify(surface.face)} as React.CSSProperties}>${contourEffect(surface.inside)}${surface.wrap ? body : ""}</div>${contourEffect(surface.stroke)}${surface.wrap ? "" : body}`
+      : body;
+    return `${"  ".repeat(depth)}<${tag} data-design-id={${JSON.stringify(node.id)}} style={${JSON.stringify({ margin: 0, ...style })} as React.CSSProperties}>${inner}</${tag}>`;
   };
   const tokens = Object.fromEntries(
     Object.entries(compiledDoc.tokens).map(([id, token]) => [

@@ -33,6 +33,106 @@ function deliveryNodes(doc) {
     : [...doc.nodes, ...(doc.pages ?? []).flatMap((p) => p.nodes ?? [])];
 }
 const checks = {
+  async "corner-styles"(page, doc) {
+    const nodes =
+      doc.format === "forma/design-parts"
+        ? doc.records.filter((r) => r.kind === "page").flatMap((r) => r.nodes)
+        : doc.nodes;
+    const board = page.locator('[data-design-id="corners"]');
+    await board.locator('[data-refraction="live"]').nth(1).waitFor();
+    const radii = nodes.find((n) => n.id === "music").style.corners;
+    assert.deepEqual(radii, { tl: 44, tr: 18, br: 44, bl: 14 });
+    const paths = [];
+    for (const id of ["circular", "continuous", "squircle", "custom"]) {
+      const item = board.locator('[data-design-id="' + id + '"]');
+      const [width, height, radius, clip] = await item.evaluate((e) => [
+        e.offsetWidth,
+        e.offsetHeight,
+        getComputedStyle(e).borderRadius,
+        getComputedStyle(e).clipPath,
+      ]);
+      assert.deepEqual([width, height], [168, 168]);
+      if (id === "circular") assert.equal(radius, "52px");
+      else assert.match(clip, /^path\(/);
+      paths.push(clip);
+    }
+    assert.equal(new Set(paths).size, 4);
+    const weather = board.locator('[data-design-id="weather"]');
+    const glass = weather.locator("[data-liquid-glass]");
+    assert.equal(await board.locator("[data-corner-stroke]").count(), 2);
+    assert.equal(
+      await weather
+        .locator('[data-corner-face] [data-design-id="badge"]')
+        .count(),
+      0,
+    );
+    await weather.dispatchEvent("pointerdown", {
+      pointerType: "touch",
+      clientX: 210,
+      clientY: 452,
+    });
+    assert.ok(
+      await glass.evaluate((el) =>
+        el.style.getPropertyValue("--glint-position"),
+      ),
+    );
+    await weather.dispatchEvent("pointerup", { pointerType: "touch" });
+    assert.equal(
+      await glass.evaluate((el) =>
+        el.style.getPropertyValue("--glint-position"),
+      ),
+      "",
+    );
+    await board.screenshot({
+      path: "output/playwright/corner-styles-runtime.png",
+      scale: "css",
+    });
+    const frame = () =>
+      page.evaluate(
+        () =>
+          new Promise((resolve) =>
+            requestAnimationFrame(() =>
+              requestAnimationFrame(() => requestAnimationFrame(resolve)),
+            ),
+          ),
+      );
+    const custom = board.locator('[data-design-id="custom"]');
+    await custom.evaluate((e) => e.style.setProperty("--icon-radius", "24"));
+    await frame();
+    const customPath = await custom.evaluate(
+      (e) => getComputedStyle(e).clipPath,
+    );
+    assert.match(customPath, /^path\(/);
+    assert.notEqual(customPath, paths[3]);
+    const music = board.locator('[data-design-id="music"]');
+    const snapshot = () =>
+      music.evaluate((e) => {
+        const face = e.querySelector(":scope > [data-corner-face]");
+        const stroke = e.querySelector(":scope > [data-corner-stroke]");
+        return {
+          path: getComputedStyle(face).clipPath,
+          mask: decodeURIComponent(getComputedStyle(stroke).maskImage),
+          radius: getComputedStyle(e).borderTopLeftRadius,
+        };
+      });
+    const before = await snapshot();
+    assert.equal(before.radius, "44px");
+    await music.evaluate((e) => e.style.setProperty("--music-radius", "28"));
+    await frame();
+    const changed = await snapshot();
+    assert.equal(changed.radius, "28px");
+    assert.notEqual(changed.path, before.path);
+    assert.notEqual(changed.mask, before.mask);
+    await music.evaluate((e) => {
+      e.style.width = "320px";
+    });
+    await frame();
+    const resized = await snapshot();
+    assert.notEqual(resized.path, changed.path);
+    assert.notEqual(resized.mask, changed.mask);
+    assert.ok(resized.mask.includes('width="320"'));
+    assert.ok(resized.mask.includes('stroke-width="1"'));
+  },
   async "assets-libraries"(page, doc) {
     const instances = deliveryNodes(doc).filter((node) => node.instance);
     assert.deepEqual(instances.map((n) => n.instance.componentId).sort(), [
@@ -56,6 +156,269 @@ const checks = {
         id,
       );
     }
+  },
+  async "mobile-sample"(page) {
+    await page.setViewportSize({ width: 390, height: 844 });
+    const start = page.getByRole("button", { name: "开始记录", exact: true });
+    await start.click();
+    await page.getByText("登录山野", { exact: true }).waitFor();
+    const phone = page.getByRole("textbox", { name: "手机号码", exact: true });
+    await phone.fill("13800000000");
+    assert.equal(await phone.inputValue(), "13800000000");
+    await page.getByRole("button", { name: "返回引导", exact: true }).click();
+    await start.waitFor();
+    await phone.waitFor({ state: "hidden" });
+  },
+  async "mobile-gallery"(page, doc, files) {
+    // A large design is written in multiple records per page.
+    const chunks =
+      doc.format === "forma/design-parts"
+        ? doc.records.filter((r) => r.kind === "page")
+        : doc.pages;
+    const nodes = chunks.flatMap((p) => p.nodes ?? doc.nodes);
+    const roots = nodes.filter((n) => !n.parentId);
+    assert.equal(roots.length, 68);
+    const modules = Object.keys(files).filter((path) =>
+      /^src\/components\/.*\.tsx$/.test(path),
+    );
+    assert.equal(modules.length, 112);
+    await page.goto(new URL("#screens", page.url()).href);
+    await page.getByRole("heading", { name: "画板目录" }).waitFor();
+    assert.equal(await page.getByRole("heading", { level: 2 }).count(), 19);
+    const links = await page
+      .getByRole("link")
+      .evaluateAll((els) => els.map((el) => el.href));
+    assert.equal(links.length, roots.length);
+    const visited = new Set();
+    for (const href of links) {
+      const id = new URLSearchParams(new URL(href).hash.slice(1)).get("screen");
+      const root = roots.find((r) => r.id === id);
+      assert.ok(root, href);
+      await page.goto(href);
+      const board = page.locator('[data-design-id="' + id + '"]');
+      await board.waitFor();
+      assert.deepEqual(
+        await board.evaluate((el) => [el.offsetWidth, el.offsetHeight]),
+        [root.style.width, root.style.height],
+        root.name,
+      );
+      const samples = [
+        ["锁屏与实时活动", 6],
+        ["工作空间", 5],
+        ["月历与浮动工具栏", 5],
+        ["主屏幕与程序坞", 18],
+        ["主屏与日程小组件", 19],
+      ];
+      const expected = samples.find(([label]) =>
+        root.name.includes(label),
+      )?.[1];
+      if (expected) {
+        await board
+          .locator("[data-liquid-glass][data-refraction]")
+          .last()
+          .waitFor();
+        assert.equal(
+          await board.locator("[data-liquid-glass]").count(),
+          expected,
+          root.name,
+        );
+      }
+      visited.add(id);
+    }
+    assert.equal(visited.size, roots.length);
+    const tap = (name) => page.getByRole("button", { name, exact: true });
+    const open = async (label) => {
+      const start = roots.find((r) => r.interaction?.flow === label);
+      assert.ok(start, label);
+      await page.goto(new URL("#screen=" + start.id, page.url()).href);
+      await page.locator('[data-design-id="' + start.id + '"]').waitFor();
+    };
+    for (const mode of ["浅色", "深色"]) {
+      await open("引导与登录 · " + mode);
+      await tap("开始记录").click();
+      await tap("返回引导").click();
+      await tap("开始记录").waitFor();
+      await open("锁屏通知与会话 · " + mode);
+      await tap("打开林小满的消息").click();
+      await tap("返回锁屏").click();
+      await tap("打开林小满的消息").waitFor();
+      await open("新建日程 · " + mode);
+      await tap("新建日程").click();
+      const field = page.getByRole("textbox", { name: "日程标题" });
+      await field.fill("出行准备");
+      assert.equal(await field.inputValue(), "出行准备");
+      await tap(mode === "浅色" ? "取消" : "添加").click();
+      await field.waitFor({ state: "hidden" });
+      await open("主屏与月历 · " + mode);
+      await tap("打开月历").click();
+      await tap("从月历添加日程").click();
+      await field.fill("月末聚会");
+      await tap("取消").click();
+      await field.waitFor({ state: "hidden" });
+      await tap("返回主屏").click();
+      await tap("打开月历").waitFor();
+      await open("切换平板外观 · " + mode);
+      await tap(mode === "浅色" ? "切换为深色" : "切换为浅色").click();
+      await tap("切换为" + mode).waitFor();
+    }
+  },
+  async "mobile-reference"(page, doc) {
+    const nodes =
+      doc.format === "forma/design-parts"
+        ? doc.records.filter((r) => r.kind === "page").flatMap((r) => r.nodes)
+        : doc.nodes;
+    const roots = nodes.filter((n) => !n.parentId);
+    assert.equal(roots.length, 3);
+    const lenses = [18, 5, 19];
+    for (const [i, root] of roots.entries()) {
+      const { width, height } = root.style;
+      await page.setViewportSize({ width, height });
+      await page.goto(
+        new URL("#screen=" + encodeURIComponent(root.id), page.url()).href,
+      );
+      const screen = page.locator('[data-design-id="' + root.id + '"]');
+      await screen
+        .locator('[data-refraction="live"]')
+        .nth(lenses[i] - 1)
+        .waitFor({ state: "attached" });
+      assert.equal(
+        await screen.locator("[data-liquid-glass]").count(),
+        lenses[i],
+      );
+      assert.deepEqual(
+        await screen.evaluate((e) => [e.offsetWidth, e.offsetHeight]),
+        [width, height],
+      );
+      if (i === 0)
+        await screen.getByText("2,048", { exact: true }).first().waitFor();
+      if (i === 1)
+        await screen.getByText("January", { exact: true }).first().waitFor();
+      if (i !== 1) {
+        const dock = screen.locator("[data-liquid-glass]").last();
+        const filter = await dock.evaluate((el) => {
+          const css = getComputedStyle(el.parentElement);
+          return [
+            css.clipPath.startsWith("path("),
+            el.dataset.sampler === "artwork"
+              ? !!el.querySelector("[data-refracted] span")
+              : css.backdropFilter.includes("url("),
+          ];
+        });
+        assert.deepEqual(filter, [true, true]);
+      }
+      await screen.screenshot({
+        path: "output/playwright/mobile-reference-runtime-" + i + ".png",
+      });
+    }
+  },
+  async "mobile-glass"(page, doc) {
+    await page.setViewportSize({ width: 390, height: 844 });
+    const nodes =
+      doc.format === "forma/design-parts"
+        ? doc.records.filter((r) => r.kind === "page").flatMap((r) => r.nodes)
+        : doc.nodes;
+    const layer = nodes.find((n) => n.instance?.componentId === "ios-live");
+    assert.ok(layer);
+    assert.equal(layer.style.liquidGlass.refraction, 56);
+    const card = page.locator('[data-design-id="' + layer.id + '"]');
+    const surface = card.locator(
+      ":scope > [data-corner-face] > [data-liquid-glass]",
+    );
+    const chromium =
+      page.context().browser().browserType().name() === "chromium";
+    await card
+      .locator(
+        `[data-refraction="live"][data-sampler="${chromium ? "backdrop" : "artwork"}"]`,
+      )
+      .waitFor();
+    assert.equal(await page.locator("[data-liquid-glass]").count(), 6);
+    assert.equal(
+      await page
+        .locator(
+          "[data-refracted] :is([id],[data-design-id],input,button,[role])",
+        )
+        .count(),
+      0,
+    );
+    const dims = await surface.evaluate((el) => {
+      const field = el.querySelector("feImage[result=lens]");
+      return [
+        Number(field?.getAttribute("width")),
+        Number(field?.getAttribute("height")),
+        el.clientWidth,
+        el.clientHeight,
+      ];
+    });
+    assert.deepEqual(dims.slice(0, 2), dims.slice(2));
+    const displacement = Number(
+      await surface.locator("feDisplacementMap").getAttribute("scale"),
+    );
+    assert.ok(Math.abs(displacement - 49.392) < 0.001);
+    const glint = () =>
+      surface.evaluate((el) => el.style.getPropertyValue("--glint-position"));
+    for (const end of ["pointerup", "pointercancel"]) {
+      await card.dispatchEvent("pointerdown", {
+        pointerType: "touch",
+        clientX: 160,
+        clientY: 470,
+      });
+      assert.ok(await glint());
+      await card.dispatchEvent(end, { pointerType: "touch" });
+      assert.equal(await glint(), "");
+    }
+    await page.mouse.move(170, 476);
+    assert.ok(await glint());
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await page.mouse.move(200, 460);
+    await page.waitForFunction(
+      () =>
+        !document.querySelector(
+          '[data-liquid-glass][style*="--glint-position"]',
+        ),
+    );
+    if (chromium) {
+      await page.emulateMedia({ forcedColors: "active" });
+      await card.locator('[data-refraction="opaque"]').waitFor();
+      await page.emulateMedia({
+        forcedColors: "none",
+        reducedMotion: "no-preference",
+      });
+      await card.locator('[data-refraction="live"]').waitFor();
+    }
+    await page.mouse.move(3, 3);
+    await page.screenshot({
+      path: "output/playwright/mobile-glass-runtime.png",
+    });
+  },
+  async "mobile-phone"(page) {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.getByText("新建日程", { exact: true }).waitFor();
+    const field = (name) => page.getByRole("textbox", { name, exact: true });
+    assert.equal(await field("日程标题").inputValue(), "设计例会");
+    await field("日程标题").fill("拍摄计划");
+    await field("位置").fill("北岸码头");
+    await field("备注").fill("携带三脚架");
+    const allDay = page.getByRole("switch");
+    assert.ok(!(await allDay.isChecked()));
+    await allDay.click();
+    assert.ok(await allDay.isChecked());
+    assert.equal(await field("日程标题").inputValue(), "拍摄计划");
+    assert.equal(await field("位置").inputValue(), "北岸码头");
+    assert.equal(await field("备注").inputValue(), "携带三脚架");
+  },
+  async "mobile-pages"(page) {
+    await page.getByText("自动调节色温", { exact: true }).waitFor();
+    const switches = page.getByRole("switch");
+    assert.equal(await switches.count(), 3);
+    const tone = switches.nth(1);
+    assert.ok(!(await tone.isChecked()));
+    await tone.focus();
+    await tone.press("Space");
+    assert.ok(await tone.isChecked());
+    const brightness = page.getByRole("slider");
+    assert.equal(await brightness.inputValue(), "50");
+    await brightness.press("ArrowRight");
+    assert.equal(await brightness.inputValue(), "51");
   },
   async "canvas-phase2"(page, doc) {
     const nodes =

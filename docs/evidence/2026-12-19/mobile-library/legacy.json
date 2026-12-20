@@ -1,0 +1,296 @@
+{
+  "source": "public/examples/mobile-studio.forma.json",
+  "revision": 2,
+  "existingComponents": 18,
+  "existingMobileRoles": 10,
+  "originalLayers": 452,
+  "cases": [
+    {
+      "template": "ios-inbox",
+      "mode": "Light",
+      "layers": 66,
+      "instances": 10,
+      "mobileLibraries": 1
+    },
+    {
+      "template": "ios-inbox",
+      "mode": "Dark",
+      "layers": 66,
+      "instances": 10,
+      "mobileLibraries": 1
+    },
+    {
+      "template": "ipad-mail",
+      "mode": "Light",
+      "layers": 135,
+      "instances": 12,
+      "mobileLibraries": 1
+    },
+    {
+      "template": "ipad-mail",
+      "mode": "Dark",
+      "layers": 135,
+      "instances": 12,
+      "mobileLibraries": 1
+    },
+    {
+      "template": "ios-messages",
+      "mode": "Light",
+      "layers": 49,
+      "instances": 9,
+      "mobileLibraries": 1
+    },
+    {
+      "template": "ios-messages",
+      "mode": "Dark",
+      "layers": 49,
+      "instances": 9,
+      "mobileLibraries": 1
+    },
+    {
+      "template": "ipad-files",
+      "mode": "Light",
+      "layers": 176,
+      "instances": 14,
+      "mobileLibraries": 1
+    },
+    {
+      "template": "ipad-files",
+      "mode": "Dark",
+      "layers": 176,
+      "instances": 14,
+      "mobileLibraries": 1
+    },
+    {
+      "template": "ios-calendar",
+      "mode": "Light",
+      "layers": 71,
+      "instances": 9,
+      "mobileLibraries": 1
+    },
+    {
+      "template": "ios-calendar",
+      "mode": "Dark",
+      "layers": 71,
+      "instances": 9,
+      "mobileLibraries": 1
+    },
+    {
+      "template": "ipad-notes",
+      "mode": "Light",
+      "layers": 147,
+      "instances": 14,
+      "mobileLibraries": 1
+    },
+    {
+      "template": "ipad-notes",
+      "mode": "Dark",
+      "layers": 147,
+      "instances": 14,
+      "mobileLibraries": 1
+    },
+    {
+      "template": "ios-event",
+      "mode": "Light",
+      "layers": 69,
+      "instances": 13,
+      "mobileLibraries": 1
+    },
+    {
+      "template": "ios-event",
+      "mode": "Dark",
+      "layers": 69,
+      "instances": 13,
+      "mobileLibraries": 1
+    },
+    {
+      "template": "ipad-calendar",
+      "mode": "Light",
+      "layers": 190,
+      "instances": 16,
+      "mobileLibraries": 1
+    },
+    {
+      "template": "ipad-calendar",
+      "mode": "Dark",
+      "layers": 190,
+      "instances": 16,
+      "mobileLibraries": 1
+    },
+    {
+      "template": "ios-reminders",
+      "mode": "Light",
+      "layers": 75,
+      "instances": 13,
+      "mobileLibraries": 1
+    },
+    {
+      "template": "ios-reminders",
+      "mode": "Dark",
+      "layers": 75,
+      "instances": 13,
+      "mobileLibraries": 1
+    },
+    {
+      "template": "ipad-journal",
+      "mode": "Light",
+      "layers": 75,
+      "instances": 5,
+      "mobileLibraries": 1
+    },
+    {
+      "template": "ipad-journal",
+      "mode": "Dark",
+      "layers": 75,
+      "instances": 5,
+      "mobileLibraries": 1
+    },
+    {
+      "template": "ios-health",
+      "mode": "Light",
+      "layers": 103,
+      "instances": 7,
+      "mobileLibraries": 1
+    },
+    {
+      "template": "ios-health",
+      "mode": "Dark",
+      "layers": 103,
+      "instances": 7,
+      "mobileLibraries": 1
+    },
+    {
+      "template": "ipad-settings",
+      "mode": "Light",
+      "layers": 93,
+      "instances": 13,
+      "mobileLibraries": 1
+    },
+    {
+      "template": "ipad-settings",
+      "mode": "Dark",
+      "layers": 93,
+      "instances": 13,
+      "mobileLibraries": 1
+    },
+    {
+      "template": "ios-welcome",
+      "mode": "Light",
+      "layers": 42,
+      "instances": 7,
+      "mobileLibraries": 1
+    },
+    {
+      "template": "ios-welcome",
+      "mode": "Dark",
+      "layers": 42,
+      "instances": 7,
+      "mobileLibraries": 1
+    },
+    {
+      "template": "ios-login",
+      "mode": "Light",
+      "layers": 59,
+      "instances": 6,
+      "mobileLibraries": 1
+    },
+    {
+      "template": "ios-login",
+      "mode": "Dark",
+      "layers": 59,
+      "instances": 6,
+      "mobileLibraries": 1
+    },
+    {
+      "template": "ios-subscription",
+      "mode": "Light",
+      "layers": 42,
+      "instances": 7,
+      "mobileLibraries": 1
+    },
+    {
+      "template": "ios-subscription",
+      "mode": "Dark",
+      "layers": 42,
+      "instances": 7,
+      "mobileLibraries": 1
+    },
+    {
+      "template": "ios-lock",
+      "mode": "Light",
+      "layers": 46,
+      "instances": 8,
+      "mobileLibraries": 1
+    },
+    {
+      "template": "ios-lock",
+      "mode": "Dark",
+      "layers": 46,
+      "instances": 8,
+      "mobileLibraries": 1
+    },
+    {
+      "template": "music",
+      "mode": "Light",
+      "layers": 311,
+      "instances": 20,
+      "mobileLibraries": 1
+    },
+    {
+      "template": "music",
+      "mode": "Dark",
+      "layers": 311,
+      "instances": 20,
+      "mobileLibraries": 1
+    },
+    {
+      "template": "settings",
+      "mode": "Light",
+      "layers": 59,
+      "instances": 10,
+      "mobileLibraries": 1
+    },
+    {
+      "template": "settings",
+      "mode": "Dark",
+      "layers": 59,
+      "instances": 10,
+      "mobileLibraries": 1
+    },
+    {
+      "template": "explore",
+      "mode": "Light",
+      "layers": 47,
+      "instances": 8,
+      "mobileLibraries": 1
+    },
+    {
+      "template": "explore",
+      "mode": "Dark",
+      "layers": 47,
+      "instances": 8,
+      "mobileLibraries": 1
+    },
+    {
+      "template": "tablet",
+      "mode": "Light",
+      "layers": 63,
+      "instances": 8,
+      "mobileLibraries": 1
+    },
+    {
+      "template": "tablet",
+      "mode": "Dark",
+      "layers": 63,
+      "instances": 8,
+      "mobileLibraries": 1
+    }
+  ],
+  "originalLayerContentPreserved": true,
+  "finalLayers": 4288,
+  "finalMobileKeys": [
+    "forma-mobile-v1"
+  ],
+  "finalMobileRoles": 16,
+  "packageBytes": 463284
+}

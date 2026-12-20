@@ -95,6 +95,7 @@ function readPersistedTabs(): string | null {
 
 function repositoryKeyForTab(tab: WorkspaceTab): string | undefined {
   if (tab.kind === "example") {
+    if (tab.example === "forma-mobile") return "forma.example.forma-mobile.v1";
     if (tab.example === "aura-showcase")
       return "forma.example.aura-showcase.v1";
     if (tab.example === "mobile-studio") {
@@ -112,6 +113,12 @@ function repositoryKeyForTab(tab: WorkspaceTab): string | undefined {
   }
   return undefined;
 }
+
+const exampleFiles = new Map([
+  ["forma-mobile", "Forma-Mobile.forma"],
+  ["mobile-studio", "mobile-studio.forma.json"],
+  ["aura-showcase", "aura-showcase.forma.json"],
+]);
 
 async function loadTabEditorOptions(
   tab: WorkspaceTab,
@@ -132,17 +139,17 @@ async function loadTabEditorOptions(
       "本机文件无法读取。可以从文件菜单下载存储备份，或恢复上个版本。";
   }
   const sample =
-    tab.kind === "example" &&
-    (tab.example === "mobile-studio" || tab.example === "aura-showcase");
+    tab.kind === "example" && tab.example
+      ? exampleFiles.get(tab.example)
+      : undefined;
   if (sample && !options.initialDocument && !options.loadError) {
     const response = await fetch(
-      import.meta.env.BASE_URL +
-        (tab.example === "aura-showcase"
-          ? "examples/aura-showcase.forma.json"
-          : "examples/mobile-studio.forma.json"),
+      import.meta.env.BASE_URL + "examples/" + sample,
     );
     if (!response.ok) throw new Error("未能加载设计样例");
-    options.initialDocument = parseDocument(await response.json());
+    options.initialDocument = sample.endsWith(".forma")
+      ? await readNativeDocument(await response.blob())
+      : parseDocument(await response.json());
     options.initialSaved = false;
   }
   let doc: DesignDocument | undefined = options.initialDocument;
@@ -248,13 +255,20 @@ function EditorTabPane({
   const [loaded, setLoaded] = useState<LoadedEditorOptions | null>(null);
   const [loadErr, setLoadErr] = useState("");
   const initialSnapshotRef = useRef(snapshot);
+  // This pane is keyed by tab ID. Replaying its mount effect must not fetch
+  // and decode the same large document twice.
+  const initialLoad = useRef<Promise<LoadedEditorOptions> | null>(null);
   const preloadedFontOwner = `tab-preload:${tab.id}`;
 
   useEffect(() => {
     let alive = true;
     setLoaded(null);
     setLoadErr("");
-    void loadTabEditorOptions(tab, initialSnapshotRef.current)
+    initialLoad.current ??= loadTabEditorOptions(
+      tab,
+      initialSnapshotRef.current,
+    );
+    void initialLoad.current
       .then(async (opts) => {
         if (!alive) return;
         await retainDocumentFonts(

@@ -1,0 +1,122 @@
+[
+  {
+    "total": 18,
+    "width": 393,
+    "count": 18,
+    "view": [
+      393,
+      852
+    ],
+    "over": [],
+    "focus": "程序坞",
+    "zoom": [
+      393,
+      852,
+      0,
+      0
+    ],
+    "panel": [
+      "artwork",
+      "live",
+      84.672
+    ],
+    "off": "flat",
+    "back": "live"
+  },
+  {
+    "total": 5,
+    "width": 393,
+    "count": 5,
+    "view": [
+      393,
+      852
+    ],
+    "over": [],
+    "focus": "月历工具栏",
+    "zoom": [
+      393,
+      852,
+      0,
+      0
+    ],
+    "panel": [
+      "artwork",
+      "live",
+      24.578400000000002
+    ],
+    "off": "flat",
+    "back": "live"
+  },
+  {
+    "total": 19,
+    "width": 1194,
+    "count": 19,
+    "view": [
+      1194,
+      834
+    ],
+    "over": [],
+    "focus": "宽程序坞",
+    "zoom": [
+      1194,
+      834,
+      0,
+      0
+    ],
+    "panel": [
+      "artwork",
+      "live",
+      84.672
+    ],
+    "off": "flat",
+    "back": "live"
+  },
+  {
+    "total": 19,
+    "width": 834,
+    "count": 19,
+    "view": [
+      834,
+      1032
+    ],
+    "over": [],
+    "focus": "宽程序坞",
+    "zoom": [
+      834,
+      582.53125,
+      0,
+      224.734375
+    ],
+    "panel": [
+      "artwork",
+      "live",
+      84.672
+    ],
+    "off": "flat",
+    "back": "live"
+  },
+  {
+    "total": 5,
+    "width": 320,
+    "count": 5,
+    "view": [
+      320,
+      655
+    ],
+    "over": [],
+    "focus": "月历工具栏",
+    "zoom": [
+      302.125,
+      655,
+      8.9375,
+      0
+    ],
+    "panel": [
+      "artwork",
+      "live",
+      24.578400000000002
+    ],
+    "off": "flat",
+    "back": "live"
+  }
+]

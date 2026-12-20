@@ -1035,6 +1035,7 @@ export function normalizeStylePatch(
 
   for (const key of [
     "blendMode",
+    "cornerCurve",
     "fillBlendMode",
     "strokeBlendMode",
     "leadingTrim",

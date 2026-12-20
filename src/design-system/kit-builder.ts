@@ -11,7 +11,7 @@ import {
   type DesignNode,
   type NodeStyle,
 } from "../domain/document";
-import type { Point } from "../domain/geometry";
+import { layoutBounds, type Point } from "../domain/geometry";
 import { installLibrary, instantiateComponent } from "../domain/library";
 import {
   integrateLibrarySystem,
@@ -45,6 +45,8 @@ export type KitTemplateMeta = {
   readonly width: number;
   readonly height: number;
   readonly platform: LibraryPlatform;
+  readonly device?: "iOS" | "iPadOS";
+  readonly glassOrder?: number;
 };
 
 type Axes = Record<string, readonly string[]>;
@@ -476,6 +478,8 @@ export function kitComponents(
 
 export type KitPlacement = {
   component: string;
+  /** Board layer key. The placement coordinates are local to this frame. */
+  parent?: string;
   x: number;
   y: number;
   props?: VariantProps;
@@ -521,12 +525,12 @@ function templateLibrary(doc: DesignDocument, library: ComponentLibrary) {
   return installLibrary(doc, library);
 }
 
-/** Every placement is a sibling on a free-layout board. Only the board and library
- * must exist while planning their independent insertions in one transaction. */
+/** Materialize the board and its free-layout frames once. Component placements
+ * are independent, including those in nested frames such as the album row. */
 export function assembleKitTemplate(
   doc: DesignDocument,
   library: ComponentLibrary,
-  board: KitBuilder,
+  board: Pick<KitBuilder, "nodes" | "appearance">,
   origin: Point,
   placements: KitPlacement[],
 ): { operations: Operation[]; id: string } {
@@ -541,12 +545,17 @@ export function assembleKitTemplate(
     JSON.stringify(doc.libraries?.[installed.id]) !== JSON.stringify(installed)
   )
     operations.push({ type: "putLibrary", library: installed });
+  // Remapped snapshots retain only variables used by component variants.
+  // The page itself may also use e.g. the canvas or section label color.
+  const collectionId = Object.values(installed.designSystem!.collections)[0].id;
   const variables = new Map(
-    Object.values(installed.designSystem!.variables).map((v) => [
-      v.codeSyntax,
-      v,
-    ]),
+    Object.values(system!.variables)
+      .filter((v) => v.collectionId === collectionId)
+      .map((v) => [v.codeSyntax, v.id]),
   );
+  // The stable library ID takes priority over editable, non-unique CSS names.
+  for (const v of Object.values(installed.designSystem!.variables))
+    if (v.collectionId === collectionId) variables.set(v.codeSyntax, v.id);
   const ids = new Map(board.nodes.map((n) => [n.id, crypto.randomUUID()]));
   for (const source of board.nodes) {
     const node = structuredClone(source);
@@ -555,19 +564,21 @@ export function assembleKitTemplate(
     node.parentId = source.parentId === null ? null : ids.get(source.parentId)!;
     for (const property of paintKeys) {
       const variable = node.variableBindings?.[property];
-      if (variable)
-        node.variableBindings![property] = variables.get("--" + variable)!.id;
+      if (variable) {
+        const resolved = variables.get("--" + variable);
+        if (!resolved) throw Error("找不到页面模板变量：" + variable);
+        node.variableBindings![property] = resolved;
+      }
     }
     if (!node.parentId) {
       Object.assign(node.style, origin);
-      const collectionId = Object.values(installed.designSystem!.collections)[0]
-        .id;
       node.variableModes = { [collectionId]: board.appearance.toLowerCase() };
     }
     operations.push({ type: "create", node });
   }
   const workspace = transact(doc, { baseRevision: doc.revision, operations });
   const id = ids.get("root")!;
+  const frames = layoutBounds(workspace);
   for (const placement of placements) {
     const component = installed.components.find(
       (c) => c.id === placement.component,
@@ -581,13 +592,17 @@ export function assembleKitTemplate(
     );
     if (!component || !variant)
       throw Error("找不到模板组件变体：" + placement.component);
+    const parentId = ids.get(placement.parent ?? "root");
+    const parent = parentId && frames.get(parentId);
+    if (!parentId || !parent)
+      throw Error("找不到页面模板容器：" + placement.parent);
     const insertion = instantiateComponent(
       workspace,
-      installed,
+      workspace.libraries![installed.id],
       component.id,
       variant.id,
-      id,
-      { x: origin.x + placement.x, y: origin.y + placement.y },
+      parentId,
+      { x: parent.x + placement.x, y: parent.y + placement.y },
     );
     operations.push(...insertion.operations);
     if (placement.inputValue !== undefined) {

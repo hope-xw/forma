@@ -1,5 +1,7 @@
 # Agent 事务协议、Design Agent Harness、零配置 MCP HTTP 与 A2A 运行时
 
+**2026-12-20 · 圆角（已实施并验收，Web 范围）**　[蓝图样式校验](../src/agent/blueprint-compiler.ts)接受 `cornerCurve` 四个枚举值 `circular`、`continuous`、`squircle`、`custom`。iOS 画板、矩形或按钮可设置 `{ "radius": 24, "cornerCurve": "continuous" }`。自定义平滑度 `cornerSmoothing` 为 0–1。未知类型不会进入补丁。[HTML 导入](../src/agent/html-to-forma.ts)优先读取有效的 `data-corner-curve`，也识别 `data-squircle`、CSS `squircle` 和 `superellipse(2)`。
+
 ## 2026-12-12 · 0.29.0 本机结构化输出与同时起稿
 
 - [本机结构化任务](../server/structured-codex.ts)在存在 `onSnapshot` 且本机 `codex-cli` 版本 ≥ 0.171 时尝试只读、临时的 app-server 会话。8 秒内完成握手与隔离检查，读取限额为单行 2 Mi 个码元、累计行内容 32 MiB、正文 2 Mi 个码元，调用总上限 175 秒。只消费本轮回答事件，收到正文后更新空闲超时。`turn/start` 发出后不再降级重发。输出完整时仍校验 JSON。普通提案仅提取公开 `message`，页面分支只产出过滤过的 `section_preview`。取消或结束清空对应临时层。

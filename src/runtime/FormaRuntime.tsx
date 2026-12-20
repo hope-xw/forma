@@ -10,6 +10,17 @@ import {
   type ComponentType,
   type ReactNode,
 } from "react";
+import { LiquidGlass, type LiquidPaint } from "./LiquidGlass";
+import {
+  cornerProbes,
+  fitCorners,
+  fitStrokePaints,
+  paintCorners,
+  splitCornerSurface,
+  type CornerPaint,
+  type CornerSize,
+} from "./CornerSurface";
+export { LiquidGlass, lensFor, type LiquidPaint } from "./LiquidGlass";
 export interface RuntimeControl {
   nativeCheckbox?: boolean;
   initialOverride?: boolean;
@@ -61,6 +72,8 @@ export interface VariantState {
 }
 export interface RuntimeNode {
   variantStates?: VariantState[];
+  liquid?: LiquidPaint;
+  corners?: CornerPaint;
   glass?: GlassSample;
   slotContent?: ReactNode;
   siblingMask?: { style: CSSProperties; assetId?: string; source?: string };
@@ -900,6 +913,41 @@ export function LayerText({
   backdrop?: string;
   style?: CSSProperties;
 }) {
+  // Native shadows follow shaped glyphs and stay behind the text. An
+  // absolutely positioned SVG paints over the ink of an unpositioned span.
+  // Reserve it for spread, inset, blend modes and custom glyph geometry.
+  if (
+    !backdrop &&
+    !inkPaints?.length &&
+    !sourceTextLayout &&
+    !sourceTextShape &&
+    !parts?.length &&
+    inkShadows?.length &&
+    inkShadows.every(
+      (s) =>
+        /^#[0-9a-f]{6}$/i.test(s.color) &&
+        !s.inset &&
+        !s.spread &&
+        (!s.blendMode ||
+          s.blendMode === "normal" ||
+          s.blendMode === "pass-through"),
+    )
+  ) {
+    const textShadow = inkShadows
+      .map((s) => {
+        const alpha = Math.round(s.opacity * 255)
+          .toString(16)
+          .padStart(2, "0");
+        return s.x + "px " + s.y + "px " + s.blur + "px " + s.color + alpha;
+      })
+      .join(", ");
+    return (
+      <span style={{ ...style, textShadow }}>
+        {text}
+        {(!text || text.endsWith("\n")) && <br />}
+      </span>
+    );
+  }
   if (backdrop || inkPaints?.length || inkShadows?.length) {
     return (
       <PaintedText
@@ -1731,20 +1779,49 @@ export function NativeCheckbox({
     />
   );
 }
-export function useContainerLayout(rule: RuntimeNode["gridBreakpoint"]) {
+export function useContainerLayout(
+  rule: RuntimeNode["gridBreakpoint"],
+  corners?: CornerPaint,
+) {
   const ref = useRef<HTMLDivElement>(null);
-  const [width, setWidth] = useState<number>();
-  const enabled = !!rule;
+  const [size, setSize] = useState<CornerSize>();
+  const width = size?.width;
+  const enabled = !!rule || !!corners?.dynamic;
+  const bound = !!corners?.dynamic?.sizes;
   useLayoutEffect(() => {
     const el = ref.current;
     if (!enabled || !el) return;
-    setWidth(el.offsetWidth);
-    const observer = new ResizeObserver(([entry]) =>
-      setWidth(entry.borderBoxSize?.[0]?.inlineSize ?? el.offsetWidth),
-    );
-    observer.observe(el);
+    const probes = bound
+      ? Array.from(
+          el.querySelectorAll<HTMLElement>(
+            ":scope > span > [data-corner-measure]",
+          ),
+        )
+      : [];
+    const update = (entries?: ResizeObserverEntry[]) => {
+      const box = entries?.find((e) => e.target === el)?.borderBoxSize?.[0];
+      const radii = probes.length
+        ? probes.map(
+            (probe) => Number.parseFloat(getComputedStyle(probe).width) || 0,
+          )
+        : undefined;
+      setSize((prev) => {
+        const w = box?.inlineSize ?? prev?.width ?? el.offsetWidth;
+        const h = box?.blockSize ?? prev?.height ?? el.offsetHeight;
+        return prev?.width === w &&
+          prev?.height === h &&
+          prev?.radii?.join() === radii?.join()
+          ? prev
+          : { width: w, height: h, radii };
+      });
+    };
+    update();
+    if (typeof ResizeObserver === "undefined") return;
+    const observer = new ResizeObserver(update);
+    observer.observe(el, { box: "border-box" });
+    for (const probe of probes) observer.observe(probe);
     return () => observer.disconnect();
-  }, [enabled]);
+  }, [enabled, bound]);
   const active =
     width === undefined
       ? undefined
@@ -1778,7 +1855,13 @@ export function useContainerLayout(rule: RuntimeNode["gridBreakpoint"]) {
       ...style,
     };
   }
-  return { ref, apply };
+  return {
+    ref,
+    apply,
+    size,
+    radius: active?.radius,
+    probes: cornerProbes(corners?.dynamic?.sizes),
+  };
 }
 
 export type DesignNodeProps = { node: RuntimeNode; onAction?: DesignAction };
@@ -1997,7 +2080,7 @@ export function DesignNodeContent({
   const node = current?.patch
     ? applyVariantAppearance(original, current.patch)
     : original;
-  const layout = useContainerLayout(node.gridBreakpoint);
+  const layout = useContainerLayout(node.gridBreakpoint, node.corners);
   useLayoutEffect(() => {
     const root = layout.ref.current;
     if (root && state?.motion) return playVariantMotion(root, state.motion);
@@ -2097,6 +2180,15 @@ export function DesignNodeContent({
   if (activated && c?.kind === "checkbox" && !c.nativeCheckbox)
     style.border = value ? 0 : `2px solid ${c.palette?.border ?? "#a0acc0"}`;
   stabilizeRoundFill(style);
+  const fitted = fitCorners(
+    style,
+    node.corners,
+    layout.size,
+    layout.radius,
+    node.liquid,
+  );
+  const { liquid, mask: cornerMask } = fitted;
+  const surface = splitCornerSurface(style, node.corners, fitted);
   // Clearing a filled instance must not expose its old text as a placeholder.
   const placeholder =
     c?.kind === "textfield" && c.value === "" && !c.initialOverride;
@@ -2197,12 +2289,14 @@ export function DesignNodeContent({
           !(activated && (c?.kind === "switch" || c?.kind === "checkbox")) && (
             <BlendedPaints paints={node.blendedPaints} />
           )}
-        {node.image && <ImagePaint paint={node.image} overlay={overlay} />}
+        {node.image && !surface && (
+          <ImagePaint paint={node.image} overlay={overlay} />
+        )}
         {node.glass && <GlassFace sample={node.glass} />}
         {node.boxBurn && <LinearBurn paint={node.boxBurn} />}
         <BoxShadows layers={node.boxPaint} />
         {node.capsule && <CapsulePaint capsule={node.capsule} />}
-        <BoxShadows layers={node.strokePaints} />
+        <BoxShadows layers={fitStrokePaints(node.strokePaints, cornerMask)} />
         <BoxShadows layers={node.boxShadows} />
         <Vector node={node} />
         {(node.type === "text" || text) && (
@@ -2319,12 +2413,22 @@ export function DesignNodeContent({
         : {})}
     >
       <ViewportVisibility id={node.id} ranges={node.viewportRanges} />
-      {c ? (
-        <div aria-hidden="true" style={{ display: "contents" }}>
-          {visual}
-        </div>
-      ) : (
-        visual
+      {layout.probes}
+      {paintCorners(
+        surface,
+        <>
+          {surface && node.image && node.slotContent === undefined && (
+            <ImagePaint paint={node.image} overlay={overlay} />
+          )}
+          {liquid && <LiquidGlass paint={liquid} />}
+        </>,
+        c ? (
+          <div aria-hidden="true" style={{ display: "contents" }}>
+            {visual}
+          </div>
+        ) : (
+          visual
+        ),
       )}
       {c?.kind === "button" && (
         <button

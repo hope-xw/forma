@@ -1,4 +1,16 @@
-import { NativeCheckbox, ViewportVisibility } from "../runtime/FormaRuntime";
+import { liquidGlassPaint } from "../compiler/liquid-glass";
+import { cornerPaint } from "../compiler/corner-paint";
+import {
+  fitCorners,
+  fitStrokePaints,
+  paintCorners,
+  splitCornerSurface,
+} from "../runtime/CornerSurface";
+import {
+  NativeCheckbox,
+  ViewportVisibility,
+  LiquidGlass,
+} from "../runtime/FormaRuntime";
 import { strokePaintLayers } from "../compiler/stroke-paints";
 import { exposeSurface, sampleGlass } from "../compiler/figma-glass";
 import { separateCapsuleFill } from "../compiler/capsule-fill";
@@ -164,8 +176,13 @@ export const CanvasNode = memo(
   }: Props) {
     const resolved = symbolPaintForView(resolveNode(document, node), "canvas");
     node = displayNode(resolved, document.colorProfile);
+    const style = (
+      node.hidden ? {} : nodeCss(resolved, document, "canvas")
+    ) as CSSProperties;
+    const corners = !outlineMode ? cornerPaint(node, style) : undefined;
     const layout = useContainerLayout(
       node.hidden ? undefined : gridBreakpoint(node),
+      corners,
     );
     if (node.hidden) return null;
     const vector = node.booleanOperation
@@ -203,9 +220,11 @@ export const CanvasNode = memo(
         ),
       })),
     );
-    const style = nodeCss(resolved, document, "canvas") as CSSProperties;
     exposeSurface(node, style);
     const glass = !outlineMode && sampleGlass(node, document, style);
+    const material = !outlineMode
+      ? liquidGlassPaint(resolved, document, style)
+      : undefined;
     const burn = !outlineMode && linearBurnLayer(node, document);
     const boxPaint =
       !outlineMode && !burn && blendedStrokePaint(node, document);
@@ -252,6 +271,15 @@ export const CanvasNode = memo(
         : {}),
     };
     stabilizeRoundFill(appliedStyle);
+    const fitted = fitCorners(
+      appliedStyle,
+      corners,
+      layout.size,
+      layout.radius,
+      material,
+    );
+    const { liquid, mask: cornerMask } = fitted;
+    const surface = splitCornerSurface(appliedStyle, corners, fitted);
     return (
       <div
         ref={layout.ref}
@@ -263,6 +291,7 @@ export const CanvasNode = memo(
         style={appliedStyle}
       >
         <ViewportVisibility id={node.id} ranges={node.style.viewportRanges} />
+        {layout.probes}
         {node.control?.nativeCheckbox && (
           <NativeCheckbox
             value={Boolean(node.control.value)}
@@ -297,94 +326,110 @@ export const CanvasNode = memo(
             <span>{node.name}</span>
           </div>
         )}
-        {node.image && !outlineMode && (
-          <ImagePaint
-            paint={imagePaint(
-              node.image,
-              document.images?.[node.image.assetId],
-            )}
-            source={document.images?.[node.image.assetId]?.data}
-            overlay={overlay}
-          />
-        )}
-        {glass && <GlassFace sample={glass} />}
-        {burn && <LinearBurn paint={burn} />}
-        {boxPaint && <BoxShadows layers={boxPaint} />}
-        {capsule && <CapsulePaint capsule={capsule} />}
-        {!outlineMode && <BoxShadows layers={strokePaintLayers(node)} />}
-        {!outlineMode && <BoxShadows layers={independentShadows(node)} />}
-        {!outlineMode && editing !== node.id && vector?.fillFromStyle && (
-          <VectorPaint vector={vector} />
-        )}
-        {vector && (
-          <svg
-            width={node.style.width === 0 ? vector.width : "100%"}
-            height={node.style.height === 0 ? vector.height : "100%"}
-            preserveAspectRatio={vector.stretch ? "none" : undefined}
-            viewBox={`0 0 ${vector.width} ${vector.height}`}
-            overflow={vector.overflowVisible ? "visible" : undefined}
-            aria-hidden="true"
-            style={{
-              ...vectorSurfaceStyle(vector),
-              pointerEvents: "none",
-              visibility: editing === node.id ? "hidden" : undefined,
-            }}
-          >
-            {vector.paths.map((path, index) => (
-              <path
-                key={index}
-                {...vectorPathProps(path, vector.fillFromStyle)}
-                {...(outlineMode
-                  ? {
-                      fill: "none",
-                      stroke: "var(--forma-selection)",
-                      strokeWidth: Math.max(1, path.strokeWidth || 1),
-                    }
-                  : {})}
+        {paintCorners(
+          surface,
+          <>
+            {node.image && !outlineMode && (
+              <ImagePaint
+                paint={imagePaint(
+                  node.image,
+                  document.images?.[node.image.assetId],
+                )}
+                source={document.images?.[node.image.assetId]?.data}
+                overlay={overlay}
               />
-            ))}
-          </svg>
+            )}
+            {liquid && <LiquidGlass paint={liquid} />}
+          </>,
+          <>
+            {glass && <GlassFace sample={glass} />}
+            {burn && <LinearBurn paint={burn} />}
+            {boxPaint && <BoxShadows layers={boxPaint} />}
+            {capsule && <CapsulePaint capsule={capsule} />}
+            {!outlineMode && (
+              <BoxShadows
+                layers={fitStrokePaints(strokePaintLayers(node), cornerMask)}
+              />
+            )}
+            {!outlineMode && <BoxShadows layers={independentShadows(node)} />}
+            {!outlineMode && editing !== node.id && vector?.fillFromStyle && (
+              <VectorPaint vector={vector} />
+            )}
+            {vector && (
+              <svg
+                width={node.style.width === 0 ? vector.width : "100%"}
+                height={node.style.height === 0 ? vector.height : "100%"}
+                preserveAspectRatio={vector.stretch ? "none" : undefined}
+                viewBox={`0 0 ${vector.width} ${vector.height}`}
+                overflow={vector.overflowVisible ? "visible" : undefined}
+                aria-hidden="true"
+                style={{
+                  ...vectorSurfaceStyle(vector),
+                  pointerEvents: "none",
+                  visibility: editing === node.id ? "hidden" : undefined,
+                }}
+              >
+                {vector.paths.map((path, index) => (
+                  <path
+                    key={index}
+                    {...vectorPathProps(path, vector.fillFromStyle)}
+                    {...(outlineMode
+                      ? {
+                          fill: "none",
+                          stroke: "var(--forma-selection)",
+                          strokeWidth: Math.max(1, path.strokeWidth || 1),
+                        }
+                      : {})}
+                  />
+                ))}
+              </svg>
+            )}
+            {editingText ? (
+              <InlineText node={resolved} />
+            ) : (
+              (node.type === "text" || node.text) && (
+                <LayerText
+                  text={node.text}
+                  inkPaints={textInkPaints(resolved)}
+                  inkShadows={
+                    node.type === "text" &&
+                    resolved.style.textEffectClip === "glyphs" &&
+                    !resolved.style.tint
+                      ? resolved.style.shadows?.filter(
+                          (s) => s.visible !== false,
+                        )
+                      : undefined
+                  }
+                  backdrop={
+                    (style as Record<string, string>)["--forma-text-backdrop"]
+                  }
+                  sourceTextLayout={currentTextLayout(resolved)}
+                  sourceTextShape={currentTextShape(resolved)}
+                  parts={node.textRuns?.length ? textParts(node) : undefined}
+                  style={{
+                    pointerEvents: "none",
+                    ...(node.style.leadingTrim === "cap"
+                      ? {
+                          display: "block",
+                          textBoxTrim: "trim-both",
+                          textBoxEdge: "cap alphabetic",
+                        }
+                      : {}),
+                  }}
+                />
+              )
+            )}
+            {node.booleanOperation
+              ? inspectOperands && (
+                  <div
+                    style={{ position: "absolute", inset: 0, opacity: 0.35 }}
+                  >
+                    {children}
+                  </div>
+                )
+              : children}
+          </>,
         )}
-        {editingText ? (
-          <InlineText node={resolved} />
-        ) : (
-          (node.type === "text" || node.text) && (
-            <LayerText
-              text={node.text}
-              inkPaints={textInkPaints(resolved)}
-              inkShadows={
-                node.type === "text" &&
-                resolved.style.textEffectClip === "glyphs" &&
-                !resolved.style.tint
-                  ? resolved.style.shadows?.filter((s) => s.visible !== false)
-                  : undefined
-              }
-              backdrop={
-                (style as Record<string, string>)["--forma-text-backdrop"]
-              }
-              sourceTextLayout={currentTextLayout(resolved)}
-              sourceTextShape={currentTextShape(resolved)}
-              parts={node.textRuns?.length ? textParts(node) : undefined}
-              style={{
-                pointerEvents: "none",
-                ...(node.style.leadingTrim === "cap"
-                  ? {
-                      display: "block",
-                      textBoxTrim: "trim-both",
-                      textBoxEdge: "cap alphabetic",
-                    }
-                  : {}),
-              }}
-            />
-          )
-        )}
-        {node.booleanOperation
-          ? inspectOperands && (
-              <div style={{ position: "absolute", inset: 0, opacity: 0.35 }}>
-                {children}
-              </div>
-            )
-          : children}
         {showLayoutGuides &&
           (node.type === "frame" || node.type === "section") &&
           resolved.style.layoutGuides &&

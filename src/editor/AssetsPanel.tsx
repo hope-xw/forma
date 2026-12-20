@@ -1,14 +1,20 @@
+import { variantLabel } from "./variant-labels";
 import { extractComponentManifest } from "../agent/library-intelligence";
 import { displayColor } from "../domain/color-profile";
 import { PublishLibrary } from "./PublishLibrary";
 import { LibraryReview } from "./LibraryReview";
 import { LibrarySubscriptions } from "./LibrarySubscriptions";
-import { createStarter } from "../domain/seed";
-import { transact } from "../domain/commands";
+import {
+  TemplatePreviewDialog,
+  templatePreview,
+} from "./TemplatePreviewDialog";
 import { useModalDialog } from "./useModalDialog";
 import { memo, useEffect, useMemo, useRef, useState } from "react";
 import {
   RefreshCw,
+  Maximize2,
+  ArrowUpRight,
+  BookOpen,
   Plus,
   Search,
   Upload,
@@ -59,7 +65,7 @@ import type {
 } from "../domain/library-schema";
 import { insertionParent, isLocked } from "../domain/tree";
 import { layoutBounds } from "../domain/geometry";
-import { AssetPreview } from "./AssetPreview";
+import { AssetPreview, hasGlass } from "./AssetPreview";
 import type { EditorController } from "./useEditor";
 
 const builtinTokenIds = new Set(
@@ -79,13 +85,93 @@ const templatePlatforms = {
   "web-modern": "现代 Web",
 };
 
-const TemplatePreview = memo(function TemplatePreview({
-  id,
-  appearance,
-}: {
-  id: string;
-  appearance: Appearance;
-}) {
+const phoneFilter = "iOS 手机";
+const tabletFilter = "iPadOS 平板";
+const glassFilter = "液态玻璃";
+const glassKeywords = "液态玻璃 Liquid Glass";
+const glassQuery = /玻璃|液态|glass|liquid/i;
+function mobileDevice(id: string) {
+  if (id.startsWith("ipad-") || ["menu-bar", "window", "sidebar"].includes(id))
+    return tabletFilter;
+  if (
+    [
+      "ios-mail-row",
+      "ios-search-bar",
+      "ios-home-folder",
+      "ios-app-icon",
+      "ios-app-badge",
+      "ios-home-search",
+    ].includes(id)
+  )
+    return "shared";
+  if (
+    id.startsWith("ios-") ||
+    [
+      "navigation",
+      "status-bar",
+      "home-indicator",
+      "keyboard",
+      "tab-bar",
+    ].includes(id)
+  )
+    return phoneFilter;
+  return "shared";
+}
+
+function filterComponents(
+  library: ComponentLibrary,
+  category: string,
+  query: string,
+) {
+  const mobile = findBuiltinEntry(library.id)?.platform === "ios";
+  const device = category === phoneFilter || category === tabletFilter;
+  const results = library.components.filter((c) => {
+    const supported = mobile ? mobileDevice(c.id) : undefined;
+    if (device) {
+      if (supported !== "shared" && supported !== category) return false;
+    } else if (category === glassFilter) {
+      if (c.category !== category && !c.variants.some(hasGlass)) return false;
+    } else if (category !== "全部" && category !== c.category) return false;
+    const keywords = mobile
+      ? [
+          supported !== tabletFilter ? "iOS 手机 iPhone" : "",
+          supported !== phoneFilter ? "iPadOS 平板" : "",
+        ].join(" ")
+      : "";
+    return matchesSearch(
+      query,
+      [
+        c.name,
+        c.category,
+        c.description,
+        c.id,
+        keywords,
+        query.trim() && c.variants.some(hasGlass) ? glassKeywords : "",
+      ].join(" "),
+    );
+  });
+  // Dedicated controls above shared primitives, retaining the authored order.
+  if (mobile && device)
+    results.sort(
+      (a, b) =>
+        Number(mobileDevice(b.id) === category) -
+        Number(mobileDevice(a.id) === category),
+    );
+  return results;
+}
+
+function matchesSearch(query: string, text: string) {
+  const haystack = text.toLowerCase();
+  return query
+    .trim()
+    .toLowerCase()
+    .split(/\s+/)
+    .every((term) => haystack.includes(term));
+}
+
+// Keep card dimensions and keyboard navigation stable while only mounting
+// native canvas layers near the scroll viewport.
+function usePreviewStage() {
   const stage = useRef<HTMLDivElement>(null);
   const [visible, setVisible] = useState(false);
   useEffect(() => {
@@ -93,41 +179,55 @@ const TemplatePreview = memo(function TemplatePreview({
     if (!el) return;
     const observer = new IntersectionObserver(
       (entries) => {
-        if (entries.some((entry) => entry.isIntersecting)) {
-          setVisible(true);
-          observer.disconnect();
-        }
+        setVisible(entries[entries.length - 1].isIntersecting);
       },
       { root: el.closest(".assets-list"), rootMargin: "120px" },
     );
     observer.observe(el);
     return () => observer.disconnect();
   }, []);
-  const preview = useMemo(() => {
-    if (!visible) return;
-    try {
-      const empty = { ...createStarter(), nodes: [] };
-      const { operations } = createBuiltinTemplate(empty, id, appearance, {
-        x: 0,
-        y: 0,
-      });
-      const doc = transact(empty, { baseRevision: empty.revision, operations });
-      return {
-        variant: { id, name: id, properties: {}, nodes: doc.nodes },
-        doc,
-      };
-    } catch {
-      return null;
-    }
-  }, [id, appearance, visible]);
+  return { stage, visible };
+}
+
+const ComponentPreview = memo(function ComponentPreview({
+  variant,
+  images,
+  designSystem,
+  compact,
+}: {
+  variant: ComponentVariant;
+  images?: ComponentLibrary["images"];
+  designSystem?: ComponentLibrary["designSystem"];
+  compact: boolean;
+}) {
+  const { stage, visible } = usePreviewStage();
+  return (
+    <div ref={stage} className="component-card-stage">
+      {visible && (
+        <AssetPreview
+          variant={variant}
+          images={images}
+          designSystem={designSystem}
+          compact={compact}
+        />
+      )}
+    </div>
+  );
+});
+
+const TemplatePreview = memo(function TemplatePreview({
+  id,
+  appearance,
+}: {
+  id: string;
+  appearance: Appearance;
+}) {
+  const { stage, visible } = usePreviewStage();
+  const preview = visible ? templatePreview(id, appearance) : undefined;
   return (
     <div ref={stage} className="template-stage">
       {preview ? (
-        <AssetPreview
-          variant={preview.variant}
-          designSystem={preview.doc.designSystem}
-          images={preview.doc.images}
-        />
+        <AssetPreview page {...preview} />
       ) : preview === null ? (
         "预览不可用"
       ) : null}
@@ -158,11 +258,13 @@ export function AssetsPanel({
   managerOpen,
   setManagerOpen,
   onPromoteModule,
+  onOpenMobileExample,
 }: {
   editor: EditorController;
   managerOpen: boolean;
   setManagerOpen: (open: boolean) => void;
   onPromoteModule?(): void;
+  onOpenMobileExample?(): void;
 }) {
   const [preferred, setPreferred] = useState(() => preferredIds(e.doc));
   const [coupled] = useState(() => {
@@ -211,12 +313,42 @@ export function AssetsPanel({
     setPreferred(setEnabledBuiltinLibraries(e.doc.id, next));
   }
   const [query, setQuery] = useState("");
+  const [previewIndex, setPreviewIndex] = useState<number | null>(null);
+  const [templateQuery, setTemplateQuery] = useState("");
   const [category, setCategory] = useState("全部");
   const [appearance, setAppearance] = useState<Appearance>("Light");
   const [layoutMode, setLayoutMode] = useState<"grid" | "list">("grid");
   const [view, setView] = useState<"components" | "templates" | "foundations">(
     "components",
   );
+  const searchingTemplates = view === "templates";
+  const searchValue = searchingTemplates ? templateQuery : query;
+  const setSearchValue = searchingTemplates ? setTemplateQuery : setQuery;
+  const searchTarget = searchingTemplates ? "页面" : "组件";
+  const visibleTemplates = BUILTIN_TEMPLATES.filter(
+    (t) =>
+      (templateLibFilter === "all" ||
+        (templateLibFilter === glassFilter && t.glassOrder !== undefined) ||
+        templateLibFilter === t.libraryId ||
+        templateLibFilter === t.device) &&
+      matchesSearch(
+        templateQuery,
+        [
+          t.name,
+          t.description,
+          t.glassOrder !== undefined ? glassKeywords : "",
+          t.device ?? templatePlatforms[t.platform],
+          t.device === "iOS" ? "iPhone" : "",
+          t.id,
+          t.width,
+          t.height,
+        ].join(" "),
+      ),
+  );
+  if (templateLibFilter === glassFilter || glassQuery.test(templateQuery))
+    visibleTemplates.sort(
+      (a, b) => (a.glassOrder ?? Infinity) - (b.glassOrder ?? Infinity),
+    );
   const [detailIds, setDetail] = useState<{
     libraryId: string;
     componentId: string;
@@ -280,24 +412,34 @@ export function AssetsPanel({
         entry.library.revision,
   );
   const categories = [
-    "全部",
-    ...new Set(
-      libraries.flatMap((lib) => lib.components.map((c) => c.category)),
-    ),
+    ...new Set([
+      "全部",
+      ...(libraries.some((lib) => findBuiltinEntry(lib.id)?.platform === "ios")
+        ? [phoneFilter, tabletFilter, glassFilter]
+        : []),
+      ...libraries.flatMap((lib) => lib.components.map((c) => c.category)),
+    ]),
   ];
   const activeCategory = categories.includes(category) ? category : "全部";
   const groupedVisible = libraries
     .map((library) => ({
       library,
-      components: library.components.filter(
-        (c) =>
-          (activeCategory === "全部" || c.category === activeCategory) &&
-          `${c.name} ${c.category} ${c.description}`
-            .toLowerCase()
-            .includes(query.trim().toLowerCase()),
-      ),
+      components: filterComponents(library, activeCategory, query),
     }))
     .filter((group) => group.components.length);
+  const insertPage = (id: string, mode: Appearance) =>
+    e.attempt(() => {
+      const result = createBuiltinTemplate(
+        e.historyRef.current.present,
+        id,
+        mode,
+        e.api.current?.center() ?? { x: 0, y: 0 },
+      );
+      e.apply(result.operations);
+      e.setSelection([result.id]);
+      setPreviewIndex(null);
+      requestAnimationFrame(() => e.api.current?.fit([result.id]));
+    });
   const insert = (
     library: ComponentLibrary,
     component: LibraryComponent,
@@ -355,7 +497,7 @@ export function AssetsPanel({
             aria-label="组件库管理"
             data-tip="组件库管理"
             data-tip-kbd="⌥3"
-            data-tip-desc="按文件启用 iOS / Material 3 / AntD 5 / shadcn 或管理自定义与导入组件库"
+            data-tip-desc="按文件启用 iOS 与 iPadOS、Material 3、AntD 5 或 shadcn，管理自定义与导入组件库"
             data-tip-side="bottom"
             onClick={() => setManagerOpen(true)}
           >
@@ -364,23 +506,27 @@ export function AssetsPanel({
           </button>
         </div>
         <div className="assets-controls">
-          {view === "components" && (
+          {view !== "foundations" && (
             <label className="asset-search">
               <Search size={13} />
               <input
-                aria-label="搜索组件"
-                placeholder="搜索组件、用途…"
-                value={query}
-                onChange={(ev) => setQuery(ev.target.value)}
+                aria-label={`搜索${searchTarget}`}
+                placeholder={
+                  searchingTemplates
+                    ? "搜索页面、设备、尺寸…"
+                    : "搜索组件、用途…"
+                }
+                value={searchValue}
+                onChange={(ev) => setSearchValue(ev.target.value)}
               />
-              {query && (
+              {searchValue && (
                 <button
                   type="button"
                   className="icon-btn icon-btn-sm"
                   style={{ width: 18, height: 18 }}
-                  aria-label="清空组件搜索"
-                  data-tip="清空组件搜索"
-                  onClick={() => setQuery("")}
+                  aria-label={`清空${searchTarget}搜索`}
+                  data-tip={`清空${searchTarget}搜索`}
+                  onClick={() => setSearchValue("")}
                 >
                   <X size={11} />
                 </button>
@@ -409,7 +555,14 @@ export function AssetsPanel({
                     : setFoundationId)(ev.target.value)
                 }
               >
-                {view === "templates" && <option value="all">全部体系</option>}
+                {view === "templates" && (
+                  <>
+                    <option value="all">全部体系</option>
+                    <option value="iOS">{phoneFilter}</option>
+                    <option value="iPadOS">{tabletFilter}</option>
+                    <option>{glassFilter}</option>
+                  </>
+                )}
                 {BUILTIN_LIBRARIES.map((entry) => (
                   <option key={entry.id} value={entry.id}>
                     {entry.shortName}
@@ -548,6 +701,22 @@ export function AssetsPanel({
         )}
       </div>
       <div className="assets-list" key={view}>
+        {view === "templates" &&
+          onOpenMobileExample &&
+          !templateQuery.trim() &&
+          visibleTemplates.some((t) => t.device) && (
+            <button
+              type="button"
+              className="mobile-sample-link"
+              onClick={onOpenMobileExample}
+              data-tip="打开完整设计稿"
+              data-tip-desc="在独立标签页浏览明暗页面、颜色、字体和组件实例"
+            >
+              <BookOpen size={14} />
+              iOS 与 iPadOS 设计系统
+              <ArrowUpRight size={13} />
+            </button>
+          )}
         {view === "components" &&
           groupedVisible.map(({ library, components }) => (
             <details className="assets-lib-group" key={library.id} open>
@@ -555,9 +724,7 @@ export function AssetsPanel({
                 <ChevronRight size={12} className="disclosure-chevron" />
                 <span className="assets-lib-name">{library.name}</span>
                 <span className="platform-pill">
-                  {findBuiltinEntry(library.id)?.platform === "ios"
-                    ? "iOS"
-                    : (findBuiltinEntry(library.id)?.platformLabel ?? "自定义")}
+                  {findBuiltinEntry(library.id)?.platformLabel ?? "自定义"}
                 </span>
                 <small
                   style={{ color: "var(--text-secondary)", fontWeight: 400 }}
@@ -574,10 +741,18 @@ export function AssetsPanel({
                 }
               >
                 {components.map((component) => {
+                  const glass =
+                    activeCategory === glassFilter || glassQuery.test(query);
                   const variant =
+                    (glass &&
+                      component.variants.find(
+                        (v) =>
+                          v.properties.Appearance === appearance && hasGlass(v),
+                      )) ||
                     component.variants.find(
                       (v) => v.properties.Appearance === appearance,
-                    ) ?? component.variants[0];
+                    ) ||
+                    component.variants[0];
                   return (
                     <button
                       className="component-card"
@@ -604,14 +779,12 @@ export function AssetsPanel({
                       aria-label={`查看 ${component.name}`}
                       title={`点击查看变体，或直接拖到画布插入 ${component.name}`}
                     >
-                      <div className="component-card-stage">
-                        <AssetPreview
-                          variant={variant}
-                          images={library.images}
-                          designSystem={library.designSystem}
-                          compact={layoutMode === "grid"}
-                        />
-                      </div>
+                      <ComponentPreview
+                        variant={variant}
+                        images={library.images}
+                        designSystem={library.designSystem}
+                        compact={layoutMode === "grid"}
+                      />
                       <div className="component-card-meta">
                         <strong>{component.name}</strong>
                         <span>
@@ -633,41 +806,41 @@ export function AssetsPanel({
           </button>
         )}
         {view === "templates" &&
-          BUILTIN_TEMPLATES.filter(
-            (t) =>
-              templateLibFilter === "all" || templateLibFilter === t.libraryId,
-          ).map((t) => (
-            <button
-              type="button"
-              className="template-card"
-              key={t.id}
-              title={t.description}
-              onClick={() =>
-                e.attempt(() => {
-                  const result = createBuiltinTemplate(
-                    e.historyRef.current.present,
-                    t.id,
-                    appearance,
-                    e.api.current?.center() ?? { x: 0, y: 0 },
-                  );
-                  e.apply(result.operations);
-                  e.setSelection([result.id]);
-                  requestAnimationFrame(() => e.api.current?.fit([result.id]));
-                })
-              }
-            >
-              <TemplatePreview id={t.id} appearance={appearance} />
-              <span className="template-meta">
-                <strong>{t.name}</strong>
-                <span className="platform-pill">
-                  {templatePlatforms[t.platform]}
+          visibleTemplates.map((t, i) => (
+            <div key={t.id} className="template-entry">
+              <button
+                type="button"
+                className="template-card"
+                title={t.description}
+                onClick={() => insertPage(t.id, appearance)}
+              >
+                <TemplatePreview id={t.id} appearance={appearance} />
+                <span className="template-meta">
+                  <strong>{t.name}</strong>
+                  <span className="platform-pill">
+                    {t.device ?? templatePlatforms[t.platform]}
+                  </span>
                 </span>
-              </span>
-              <small>
-                {t.width} × {t.height} · 插入页面
-              </small>
-            </button>
+                <small>
+                  {t.width} × {t.height} · 插入页面
+                </small>
+              </button>
+              <button
+                type="button"
+                className="icon-btn icon-btn-sm template-expand"
+                aria-label={`预览页面 ${t.name}`}
+                data-tip="放大预览"
+                data-tip-desc="查看原始尺寸，切换浅色与深色外观"
+                data-tip-side="right"
+                onClick={() => setPreviewIndex(i)}
+              >
+                <Maximize2 size={14} />
+              </button>
+            </div>
           ))}
+        {view === "templates" && !visibleTemplates.length && (
+          <p className="asset-empty">没有匹配的页面，试试其他设备或关键词。</p>
+        )}
         {view === "foundations" && (
           <Foundations editor={e} entry={foundation} appearance={appearance} />
         )}
@@ -734,6 +907,15 @@ export function AssetsPanel({
           close={() => setUpgrade(null)}
         />
       )}
+      {previewIndex !== null && visibleTemplates[previewIndex] && (
+        <TemplatePreviewDialog
+          templates={visibleTemplates}
+          initialIndex={previewIndex}
+          initialAppearance={appearance}
+          close={() => setPreviewIndex(null)}
+          insert={insertPage}
+        />
+      )}
       {detail && (
         <div
           className="modal-backdrop"
@@ -782,22 +964,7 @@ export function AssetsPanel({
                 <p>{detail.component.description}</p>
                 {Object.keys(detail.variant.properties).map((key) => (
                   <label key={key}>
-                    {(
-                      {
-                        Appearance: "外观",
-                        State: "状态",
-                        Size: "尺寸",
-                        Style: "样式",
-                        Value: "值",
-                        Material: "材质",
-                        Title: "标题",
-                        Selected: "选中项",
-                        Accessory: "附件",
-                        Actions: "操作数",
-                        Page: "页码",
-                        Type: "类型",
-                      } as Record<string, string>
-                    )[key] ?? key}
+                    {variantLabel(detail.library.id, detail.component, key)}
                     <select
                       aria-label={`预览 ${key}`}
                       value={detail.variant.properties[key]}
@@ -826,7 +993,14 @@ export function AssetsPanel({
                           ),
                         ),
                       ].map((value) => (
-                        <option key={value}>{value}</option>
+                        <option key={value} value={value}>
+                          {variantLabel(
+                            detail.library.id,
+                            detail.component,
+                            key,
+                            value,
+                          )}
+                        </option>
                       ))}
                     </select>
                   </label>

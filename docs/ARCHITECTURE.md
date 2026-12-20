@@ -1,5 +1,13 @@
 # 设计平台架构与实现约定
 
+**2026-12-20 · 圆角类型（已实施并验收，Web 范围）**　[可选样式字段](../src/domain/node.ts) `cornerCurve` 为 `circular | continuous | squircle | custom`。缺省时，正的 `cornerSmoothing` 沿用已有平滑算法，其他值用圆弧。[几何模块](../src/domain/smooth-corners.ts)依据边长、四角半径和类型生成控制点，[描边模块](../src/domain/stroke-geometry.ts)负责轮廓、描边和普通阴影。向量化、画板缩略图、开发模式、SVG 与玻璃光照共用同一形状定义。
+
+[绘制计划](../src/compiler/corner-paint.ts)只在需要分开绘制底面和内容，或需要跟随容器尺寸、断点和半径变量时生成。[画布与运行时](../src/runtime/CornerSurface.tsx)按需重算背景轮廓、蒙版、描边和透镜，独立 React 工程携带相同的几何模块。普通静态圆角走轻量分支。旧文档不做批量改写。[字段、兼容性及浏览器差异](initiatives/2026-12-20-ios-corner-styles/ENGINEERING.md)
+
+**2026-12-20 · 移动设计系统与液态玻璃。** [文档字段](../src/domain/node.ts)中的可选 `style.liquidGlass` 包含可见性及 0–100 的透光、折射、高光参数。它参与效果样式、实例覆盖和原生文件读写。旧版 Forma Mobile r2 从保存的组件来源识别原有玻璃层，不重写用户文件。图层的底色、变量、模糊和子节点保持独立。[材质编译](../src/compiler/liquid-glass.ts)生成形状与颜色描述，画布和完整 React 工程共用 [FormaRuntime](../src/runtime/FormaRuntime.tsx)。[SVG 导出](../src/compiler/liquid-glass-svg.ts)复用法线、高光和扩散遮罩，仅引用导出范围内更早的绘制内容。折射贴图属于临时渲染缓存，不进入文档或组件快照。
+
+[LiquidGlass](../src/runtime/LiquidGlass.tsx) 生成法线、反光与扩散遮罩，透光调节只改变一层底色的浓度。Chromium 通常直接过滤背景。带连续圆角裁剪的控件在原尺寸由外框取样，缩小后使用局部投影。WebKit 对下层装饰底图使用[局部投影](../src/runtime/glass-artwork.ts)，以普通滤镜弯折边缘，中心保留容器背景模糊。取样限于可见区域附近。取样节点不带设计 ID、文本和可交互内容。连续圆角的裁剪与反光共享同一条曲线。SVG 以取样窗口筛选之前的绘制，避免递归展开整棵图层树。两份运行时代码均随 React 工程交付，加入工程更新清单。[主屏和月历的实现](initiatives/2026-12-20-ios-glass-reference/ENGINEERING.md) · [WebKit 实现与边界](initiatives/2026-12-20-safari-glass/ENGINEERING.md) · [工程契约](initiatives/2026-12-20-liquid-glass/ENGINEERING.md) · [移动库](MOBILE-LIBRARY.md)
+
 **2026-12-19 · 编辑器与导出控件**　编辑器图标由 [icons.tsx](../src/editor/icons.tsx) 统一绘制，独立于画布素材。文档保留原值与稳定 ID。[runtimeControl](../src/compiler/runtime.ts) 比对控件与源变体，只给运行时数据添加 `initialOverride` 和 `optionsOverride`，由 [FormaRuntime](../src/runtime/FormaRuntime.tsx) 还原初始状态。原型计时器按时长合并，[prototype-machine](../src/runtime/prototype-machine.ts) 限定到期规则，预览和 React 工程共用。[验收](evidence/2026-12-19/interface-delivery/README.md)
 
 **2026-12-15 · 依赖检查与会话隔离。** `npm run lint:arch` 检查源码分层，`node scripts/report-dependencies.mjs` 输出直接依赖与静态循环。应用会话只读取[历史记录标识](../src/agent/episode-identity.ts)，会话存储使用[独立 IndexedDB 操作](../src/infrastructure/indexed-db.ts)。服务与浏览器共用[图片头检查](../src/domain/image-bytes.ts)。服务端 HTML 清洗接收当前调用的模板，保留浏览器入口。[依赖契约与复跑](initiatives/2026-12-15-code-health/ENGINEERING.md) · [已知互引与后续](initiatives/2026-12-15-code-health/TASKS.md)

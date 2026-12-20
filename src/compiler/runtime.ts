@@ -1,3 +1,5 @@
+import { liquidGlassPaint } from "./liquid-glass";
+import { cornerPaint } from "./corner-paint";
 import { strokePaintLayers } from "./stroke-paints";
 import { attachVariantStates } from "./variant-change";
 import {
@@ -337,6 +339,7 @@ export function runtimeNodes(
     } as RuntimeNode["style"];
     exposeSurface(node, style);
     const glass = sampleGlass(node, doc, style);
+    const liquid = liquidGlassPaint(node, doc, style);
     const boxPaint = !burn ? blendedStrokePaint(node, doc) : undefined;
     const capsule =
       !burn && !boxPaint ? separateCapsuleFill(node, style) : undefined;
@@ -367,6 +370,8 @@ export function runtimeNodes(
       })(),
       text: node.text,
       glass,
+      liquid,
+      corners: cornerPaint(node, style),
       boxBurn: burn,
       capsule,
       boxPaint,
@@ -641,9 +646,21 @@ export function exportInteractiveReact(
     "",
   ].join("\n");
 }
+// A caller can supply a single, self-contained custom runtime or the
+// separate modules used by Forma's canvas and exported React projects.
+export type RuntimeSources =
+  | string
+  | {
+      "src/FormaRuntime.tsx": string;
+      "src/LiquidGlass.tsx": string;
+      "src/CornerSurface.tsx": string;
+      "domain/smooth-corners.ts": string;
+      "domain/stroke-geometry.ts": string;
+      "src/glass-artwork.ts": string;
+    };
 export function reactProjectFiles(
   doc: DesignDocument,
-  runtimeSource: string,
+  runtimeSource: RuntimeSources,
   playerSources?: Record<string, string>,
   includeDesign = true,
   assets: "files" | "inline" = "files",
@@ -682,7 +699,7 @@ export const projectEntryFiles = {
 
 export function reactProjectBase(
   doc: DesignDocument,
-  runtimeSource: string,
+  runtimeSource: RuntimeSources,
   includeDesign = true,
   assets: "files" | "inline" = "files",
 ): Record<string, string> {
@@ -742,7 +759,9 @@ export function reactProjectBase(
       2,
     ),
     ...projectEntryFiles,
-    "src/FormaRuntime.tsx": runtimeSource,
+    ...(typeof runtimeSource === "string"
+      ? { "src/FormaRuntime.tsx": runtimeSource }
+      : runtimeSource),
     ...(Object.keys(doc.images ?? {}).length
       ? {
           "src/design-images.ts":

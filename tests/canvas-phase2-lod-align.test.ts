@@ -861,6 +861,7 @@ test("signature hashes compositing metadata, resolved style and every vector pat
     { strokeAlign: "outside" },
     { strokeVisible: false },
     { cornerSmoothing: 0.2 },
+    { cornerCurve: "continuous" },
     { paints: [paint] },
     { strokePaints: [paint] },
     { shadows: [shadow] },

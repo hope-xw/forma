@@ -532,6 +532,70 @@ test("radius scrub previews and releases the same clamped operation, even across
   assert.equal(ui.e.committed.nodes[0].style.radius, 12);
 });
 
+test("mixed corner types switch in one undo, preserving each radius, independent corners and custom values", async (t) => {
+  const a = createNode("rectangle"),
+    b = createNode("frame");
+  a.style.radius = 0;
+  b.style.corners = { tl: 31, tr: 0, br: 9, bl: 5 };
+  b.style.cornerSmoothing = 0.42;
+  b.style.cornerSmoothingModel = "figma";
+  const ui = await mount(t, [a, b]);
+  const choose = async (label: string) =>
+    act(() =>
+      ui.fire(
+        "click",
+        ui.named(label === "超椭圆" ? "超椭圆角" : label + "圆角"),
+      ),
+    );
+  assert.ok(ui.named("圆角类型").textContent?.includes("混合"));
+  assert.equal(ui.named("iOS 连续圆角").getAttribute("aria-pressed"), "false");
+  await choose("iOS 连续");
+  assert.equal(ui.e.historyRef.current.past.length, 1);
+  assert.equal(ui.named("iOS 连续圆角").getAttribute("aria-pressed"), "true");
+  assert.deepEqual(
+    ui.e.doc.nodes.map((n) => n.style.cornerCurve),
+    ["continuous", "continuous"],
+  );
+  assert.equal(ui.e.doc.nodes[0].style.radius, 0);
+  assert.deepEqual(ui.e.doc.nodes[1].style.corners, b.style.corners);
+  await choose("iOS 连续");
+  assert.equal(ui.e.historyRef.current.past.length, 1);
+  await act(() => ui.e.undo());
+  assert.ok(ui.named("圆角类型").textContent?.includes("混合"));
+  await act(() => ui.e.redo());
+  await choose("超椭圆");
+  await choose("常规");
+  await choose("自定义");
+  const slider = ui.named("圆角平滑");
+  assert.equal(slider.getAttribute("aria-valuetext"), "多值");
+  assert.equal(ui.e.doc.nodes[1].style.cornerSmoothing, 0.42);
+  assert.equal(ui.e.doc.nodes[1].style.cornerSmoothingModel, "figma");
+  await act(() => {
+    slider.value = "0";
+    ui.fire("input", slider);
+  });
+  await act(() => ui.fire("pointerup", slider));
+  assert.equal(ui.named("自定义圆角").getAttribute("aria-pressed"), "true");
+  assert.equal(ui.named("圆角平滑").getAttribute("aria-valuetext"), "0%");
+  await act(() => ui.e.setPreview({ ...ui.e.committed, name: "Preview" }));
+  assert.ok(ui.named("常规圆角").hasAttribute("disabled"));
+});
+
+test("locked selections disable all four corner types and the smoothing slider", async (t) => {
+  const n = createNode("button");
+  n.locked = true;
+  n.style.cornerCurve = "custom";
+  const ui = await mount(t, [n]);
+  for (const label of [
+    "常规圆角",
+    "iOS 连续圆角",
+    "超椭圆角",
+    "自定义圆角",
+    "圆角平滑",
+  ])
+    assert.ok(ui.named(label).hasAttribute("disabled"));
+});
+
 test("corner smoothing previews without history, cancels, commits once and yields to an arriving proposal", async (t) => {
   const a = createNode("rectangle"),
     b = createNode("rectangle");

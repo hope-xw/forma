@@ -4,7 +4,7 @@ import {
   type NodeStyle,
 } from "../domain/document";
 export type Appearance = "Light" | "Dark";
-export const mobileThemes = {
+export const baseThemes = {
   Light: {
     canvas: "#f3f5f9",
     surface: "#ffffff",
@@ -30,6 +30,46 @@ export const mobileThemes = {
     success: "#52d6a2",
   },
 } as const;
+// The native starter palette is also used outside Forma Mobile. Keep its
+// primitive and semantic collections stable when adding mobile-only roles.
+export const mobileThemes = {
+  Light: {
+    ...baseThemes.Light,
+    paper: "#fefefe",
+    ink: "#070709",
+    chrome: "#f6f6f7",
+    whiteInk: "#fffefe",
+    badge: "#ff383c",
+    indigo: "#5856d6",
+    orange: "#bd5700",
+    teal: "#007f85",
+    secondaryLabel: "#626979",
+    island: "#060608",
+    onAccent: "#fefeff",
+    glassAccent: "#154cc8",
+    glassTeal: "#004950",
+    glassMuted: "#213248",
+    glassSecondaryLabel: "#3a485f",
+  },
+  Dark: {
+    ...baseThemes.Dark,
+    paper: "#09090b",
+    ink: "#fafafa",
+    chrome: "#28282b",
+    whiteInk: "#fffefe",
+    badge: "#ff4245",
+    indigo: "#aaa5ff",
+    orange: "#ffad59",
+    teal: "#64d7de",
+    secondaryLabel: "#b6bfce",
+    island: "#060608",
+    onAccent: "#091629",
+    glassAccent: "#a2c7ff",
+    glassTeal: "#90f6f2",
+    glassMuted: "#dce5f3",
+    glassSecondaryLabel: "#d4dcea",
+  },
+} as const;
 export type MobileTheme = (typeof mobileThemes)[Appearance];
 export const mobileTypography = [
   { name: "Display", size: 34, lineHeight: 41, weight: 700 },
@@ -41,6 +81,28 @@ export const mobileTypography = [
   { name: "Caption", size: 11, lineHeight: 16, weight: 500 },
 ] as const;
 export const mobileIcons = {
+  compose:
+    "M12 4H5Q3 4 3 6V19Q3 21 5 21H18Q20 21 20 19V12 M9 12L19 2L22 5L12 15L8 16Z M16 5L19 8",
+  trash: "M3 6H21 M9 5V3H15V5 M6 7L7 21H17L18 7 M10 10V17 M14 10V17",
+  archive: "M3 4H21V8H3Z M5 8V20H19V8 M10 12H14",
+  reply: "M10 5L2 12L10 19V15Q18 14 22 20Q22 9 10 9Z",
+  attachment:
+    "M8 12L15 5Q19 1 22 5Q24 8 20 12L11 21Q6 24 3 20Q0 16 4 12L14 2 M17 8L9 16Q6 19 5 16Q5 15 7 13L9 11",
+  flag: "M5 22V3Q10 1 14 4Q17 6 21 4V15Q18 17 14 15Q10 12 5 14",
+  video: "M3 6H15V18H3Z M15 10L22 6V18L15 14",
+  mic: "M9 5A3 3 0 0 1 15 5V11A3 3 0 0 1 9 11Z M5 11A7 7 0 0 0 19 11 M12 18V22",
+  up: "M12 20V4 M5 11L12 4L19 11",
+  down: "M5 9L12 16L19 9",
+  sidebar: "M2 4H22V20H2Z M9 4V20 M5 8H6 M5 12H6",
+  document: "M5 2H14L20 8V22H5Z M14 2V8H20 M9 12H16 M9 16H14",
+  photo: "M2 4H22V20H2Z M3 18L9 12L13 16L17 11L22 17 M16 8H17",
+  pin: "M12 22Q4 14 4 10A8 8 0 0 1 20 10Q20 14 12 22Z M15 10A3 3 0 1 1 9 10A3 3 0 1 1 15 10",
+  star: "M12 2L15 9L22 10L17 15L18 22L12 18L6 22L7 15L2 10L9 9Z",
+  wifi: "M2 8Q12 0 22 8 M5 12Q12 6 19 12 M8 16Q12 12 16 16 M12 19V20",
+  activity: "M2 12H7L10 4L14 20L17 12H22",
+  moon: "M10 3A9 9 0 1 0 21 14A9 9 0 0 1 10 3Z",
+  tag: "M3 3H12L22 13L13 22L3 12Z M8 8H9",
+  lock: "M5 10H19V21H5Z M8 10V6A4 4 0 1 1 16 6V10 M12 14V17",
   play: "M7 3 L21 12 L7 21 Z",
   pause: "M8 4 V20 M16 4 V20",
   previous: "M5 4 V20 M20 4 L7 12 L20 20 Z",

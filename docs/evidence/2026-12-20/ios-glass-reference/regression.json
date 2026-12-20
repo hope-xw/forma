@@ -1,0 +1,114 @@
+{
+  "baseVersion": "0.24.1",
+  "commit": "43ac9aa (working tree)",
+  "os": "Linux x64",
+  "node": "24.22.3",
+  "browsers": [
+    "Chromium 156.0.8078.79",
+    "WebKitGTK 2.52.6"
+  ],
+  "gallery": {
+    "pages": 19,
+    "artboards": 68,
+    "templates": 46,
+    "guides": 22,
+    "instances": 806,
+    "layers": 10026,
+    "flows": 10,
+    "prototypeActions": 22
+  },
+  "browser": [
+    "mobile-reference",
+    "mobile-sample",
+    "mobile-glass",
+    "mobile-ink",
+    "mobile-pages",
+    "color-profile",
+    "rich-text",
+    "shapes",
+    "stroke-paints",
+    "figma-capsule",
+    "editor-panels",
+    "assets-libraries",
+    "library-tokens"
+  ],
+  "exportedReactProjects": [
+    "mobile-reference",
+    "mobile-glass",
+    "mobile-gallery",
+    "mobile-sample",
+    "mobile-pages",
+    "mobile-phone"
+  ],
+  "standaloneDesigns": 46,
+  "video": {
+    "seconds": 15,
+    "frames": 450,
+    "width": 1728,
+    "height": 972,
+    "fps": 30,
+    "engine": "WebKitGTK",
+    "capture": "Frame-by-frame, not a benchmark"
+  },
+  "svg": {
+    "ios-home": {
+      "expanded": 3010
+    },
+    "ios-month": {
+      "expanded": 1725
+    },
+    "ipad-home": {
+      "expanded": 3346
+    }
+  },
+  "compatibility": {
+    "version": "0.24.1",
+    "source": "43ac9aa",
+    "components": 112,
+    "variants": 764,
+    "pages": 19,
+    "layers": 10026,
+    "instances": 806,
+    "flows": 10,
+    "galleryEditAndReopen": true,
+    "libraryPlacementEditSwitchAndReopen": true
+  },
+  "unitTests": {
+    "tests": 1841,
+    "pass": 1831,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 10,
+    "skippedCases": [
+      "macOS system-ui resolves standalone PingFang SC and outlines every starter title glyph",
+      "IndexedDB transactions coordinate independent connections, ignore corrupt records and persist after reopen",
+      "real macOS Helvetica TTC imports a matching face with standalone checksums",
+      "real macOS system-ui outlines 让好设计，发生。",
+      "real macOS system-ui outlines Forma 让好设计 2026",
+      "PingFang SC at 20px in a 41px box keeps trailing punctuation, opening punctuation and small kana attached",
+      "macOS extracted Helvetica, PingFang SC and Hiragino Sans GB agree in HarfBuzz and opentype.js 2.0.0",
+      "real Helvetica and Apple Color Emoji leave A😀B editable when the bitmap face has only stub contours",
+      "P1-2 PingFang SC keeps solidus and hyphen on the preceding row at 41px and 10px",
+      "P1-3 native Avenir Next fi positions move every contour of i by exactly 50px"
+    ],
+    "durationMs": 497328.427478,
+    "timingChecks": [
+      "600 straight l1000 500 contours: 53.10 ms",
+      "600 straight l1000 373 contours: 27.07 ms",
+      "600 grid contours: 48.65 ms",
+      "600 l1000 500 contours: 48.54 ms",
+      "600 l1000 373 contours: 55.18 ms",
+      "600 l1000 1000 contours: 69.19 ms",
+      "600 l500 1000 contours: 44.35 ms",
+      "600 l-1000 373 contours: 55.37 ms",
+      "First-segment times (ms): 0.292, 0.034, 0.020; total 0.346; warm max 0.003"
+    ]
+  },
+  "checks": [
+    "npm run format:check",
+    "npm run lint:arch",
+    "npm run build",
+    "git diff --check",
+    "npm run release:assess -- --plan docs/initiatives/2026-12-20-ios-glass-reference/release-plan.json"
+  ]
+}

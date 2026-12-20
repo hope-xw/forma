@@ -1,0 +1,56 @@
+[
+  {
+    "check": "mobile-ink",
+    "result": {
+      "labels": 48,
+      "minimum": 4.89
+    }
+  },
+  {
+    "check": "mobile-glass",
+    "result": {
+      "nodeId": "dde7d377-8bef-428a-ae5f-6d7f8f77793b",
+      "optics": {
+        "full": {
+          "width": 350,
+          "edge": 21.45,
+          "bottom": 21.41,
+          "center": 0,
+          "movement": 38.48
+        },
+        "scaled": {
+          "width": 218,
+          "edge": 22.91,
+          "bottom": 23.56,
+          "center": 0,
+          "movement": 45.75
+        }
+      },
+      "edited": 28,
+      "material": {
+        "visible": true,
+        "transmission": 83,
+        "refraction": 56,
+        "highlight": 84
+      }
+    }
+  },
+  {
+    "check": "mobile-pages",
+    "result": {
+      "phone": "65daef21-6e37-4fb2-bb34-2a89ed9a1887",
+      "tablet": "6820ab90-bd79-4ec9-9626-069c3bf4d199",
+      "instances": 13,
+      "theme": "Dark",
+      "nodes": 93
+    }
+  },
+  {
+    "check": "mobile-sample",
+    "result": {
+      "requests": 1,
+      "isolated": true,
+      "previewFlows": 8
+    }
+  }
+]

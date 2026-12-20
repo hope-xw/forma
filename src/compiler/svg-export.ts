@@ -1,5 +1,7 @@
 import { polygonPoints } from "../domain/artwork";
 import { buttonInsets } from "../domain/sizing";
+import { liquidGlassSettings } from "./liquid-glass";
+import { liquidGlassSvg } from "./liquid-glass-svg";
 import { whiteAdditiveHighlights } from "./material-composite";
 import { polarPaint } from "../domain/polar-gradient";
 import { glassUnderlays, sampleGlass } from "./figma-glass";
@@ -27,10 +29,11 @@ import { displayColor, displayNode } from "../domain/color-profile";
 import { hexToRgb, rgbToHex } from "../domain/color";
 import { resolvedDocument } from "../domain/design-system";
 import type { DesignDocument, DesignNode, NodeStyle } from "../domain/document";
-import { layoutBounds, union, type Rect } from "../domain/geometry";
+import { intersects, layoutBounds, union, type Rect } from "../domain/geometry";
 import { nodeInteractions } from "../domain/prototype";
 import { textParts, type InlineStyle } from "../domain/rich-text";
 import { roundedContour, strokeArtwork } from "../domain/stroke";
+import { shadowPrimitives } from "../domain/stroke-geometry";
 import {
   inverse,
   localTransform,
@@ -384,7 +387,10 @@ export function svgAsset(
     return key;
   };
   const use = (id: string) => `<use href="#${id}"/>`;
-  const needsBackdrop = doc.nodes.some(
+  // Only ancestors of real backdrop consumers need to retain earlier layers.
+  // Replicating every leaf's full inherited scene in SVG <use> references
+  // explodes when several independent transparent controls share a board.
+  const samplers = doc.nodes.filter(
     (n) =>
       backdropSubtraction(
         n,
@@ -392,6 +398,7 @@ export function svgAsset(
       ) !== undefined ||
       textSubtraction(n) !== undefined ||
       n.style.figmaGlass?.visible === true ||
+      n.style.liquidGlass?.visible === true ||
       n.style.blendMode === "plus-darker" ||
       n.style.strokeBlendMode === "plus-darker" ||
       n.style.strokePaints?.some(
@@ -409,6 +416,30 @@ export function svgAsset(
         n.style.backdropSaturation !== undefined) &&
         n.style.backdropBlurVisible !== false),
   );
+  const parents = new Map(doc.nodes.map((n) => [n.id, n.parentId]));
+  const stages = new Set<string>();
+  // An app folder can be inside a transparent tile with a label and badge.
+  // Cull unrelated backgrounds for its ancestors too. Otherwise referencing
+  // every previous tile makes the expanded <use> tree grow exponentially.
+  const lensBranches = new Set<string>();
+  for (const n of samplers) {
+    if (!n.style.liquidGlass?.visible) continue;
+    let ancestor: string | null = n.id;
+    while (ancestor && !lensBranches.has(ancestor)) {
+      lensBranches.add(ancestor);
+      ancestor = parents.get(ancestor) ?? null;
+    }
+  }
+  const directSamplers = new Set(samplers.map((n) => n.id));
+  const consumers = new Set(directSamplers);
+  for (const n of samplers) {
+    let p = n.parentId;
+    while (p && !stages.has(p)) {
+      stages.add(p);
+      consumers.add(p);
+      p = parents.get(p) ?? null;
+    }
+  }
   function gradient(g: Gradient, w: number, h: number) {
     const sorted = g.stops.slice().sort((a, b) => a.offset - b.offset);
     const stops = sorted
@@ -576,7 +607,7 @@ export function svgAsset(
           )
         : undefined;
     const behind =
-      backdrop && needsBackdrop
+      backdrop && consumers.has(node.id)
         ? define("g", { transform: matrix(inverse(m)) }, use(backdrop))
         : undefined;
     let content = (opticalFloors.get(node.id) ?? [])
@@ -595,6 +626,7 @@ export function svgAsset(
           "/>",
       )
       .join("");
+    const liquid = liquidGlassSettings(node, doc);
     const glass = behind && s.figmaGlass && sampleGlass(raw, doc, {});
     if (glass && !glass.floorOnly && behind) {
       const g = s.figmaGlass!;
@@ -634,6 +666,7 @@ export function svgAsset(
       content += `<g mask="url(#${mask})" opacity="${glass.layer.opacity}"><rect width="${w}" height="${h}" fill="${glass.layer.background ?? glass.environment}"/><g filter="url(#${lowpass})">${use(behind)}</g></g>`;
     }
     if (
+      !liquid &&
       behind &&
       (s.backdropBlur ||
         s.backdropBrightness !== undefined ||
@@ -718,14 +751,14 @@ export function svgAsset(
       );
     else if (boxPaint) {
       const token = node.fillToken && doc.tokens[node.fillToken];
-      content += path(
-        s.gradient
-          ? gradient(s.gradient, w, h)
-          : token
-            ? displayColor(token.value, doc.colorProfile)
-            : s.fill,
-        s.fillOpacity,
-      );
+      const fill = s.gradient
+        ? gradient(s.gradient, w, h)
+        : token
+          ? displayColor(token.value, doc.colorProfile)
+          : s.fill;
+      content += liquid
+        ? clipped(liquidGlassSvg(node, liquid, w, h, xml(fill), behind, define))
+        : path(fill, s.fillOpacity);
     }
     const paint = node.image,
       asset = paint && doc.images?.[paint.assetId];
@@ -768,10 +801,7 @@ export function svgAsset(
         ? []
         : (s.shadows?.filter((v) => v.visible !== false) ?? []);
     const shadow = (effect: (typeof shadows)[number], scene?: string) => {
-      const { spread, blur, x, y, color, opacity, inset } = effect;
-      const morphology = spread
-        ? `<feMorphology operator="${spread > 0 !== inset ? "dilate" : "erode"}" radius="${Math.abs(spread)}"/>`
-        : "";
+      const { spread, blur, x, y, color, opacity } = effect;
       const extent = {
         x: -Math.abs(x) - blur * 3 - Math.abs(spread),
         y: -Math.abs(y) - blur * 3 - Math.abs(spread),
@@ -785,9 +815,7 @@ export function svgAsset(
       const filter = define(
         "filter",
         { filterUnits: "userSpaceOnUse", ...extent },
-        morphology +
-          `<feGaussianBlur stdDeviation="${blur / 2}"/><feOffset dx="${x}" dy="${y}" result="offset"/>` +
-          `<feComposite in="${inset ? "SourceAlpha" : "offset"}" in2="${inset ? "offset" : "SourceAlpha"}" operator="out" result="shadow"/>` +
+        shadowPrimitives(effect) +
           "<feFlood" +
           attrs({
             "flood-color": sub ? "white" : color,
@@ -858,7 +886,9 @@ export function svgAsset(
       : [
           {
             color: s.stroke ?? s.color,
-            opacity: s.strokeOpacity ?? 1,
+            opacity:
+              (s.strokeOpacity ?? 1) *
+              (liquid && !s.strokeSides ? 1 - liquid.transmission / 100 : 1),
             blendMode: strokeBlend,
             gradient: undefined,
           },
@@ -1100,13 +1130,22 @@ export function svgAsset(
       if (paintGlyphs) insetShadows();
     }
     let nested = "",
-      scene = needsBackdrop
+      scene = stages.has(node.id)
         ? define("g", {}, (behind ? use(behind) : "") + content)
         : undefined;
     const descendants = children.get(node.id) ?? [];
     const paintChildren = s.firstChildOnTop
       ? descendants.slice().reverse()
       : descendants;
+    // A lens is clipped to its own bounds. Reference just the earlier ink
+    // which can reach those bounds (including shadows and overflowing children).
+    // Sibling masks keep the ordinary ordered scene-composition path.
+    const pieces: { source: string; area: Rect }[] | undefined =
+      scene &&
+      paintChildren.some((c) => lensBranches.has(c.id)) &&
+      !paintChildren.some((c) => c.siblingMask)
+        ? []
+        : undefined;
     let siblingMask = "",
       inside = "",
       below = scene;
@@ -1162,10 +1201,27 @@ export function svgAsset(
           continue;
         }
         if (child.hidden) continue;
-        let painted = render(child, box, scene);
+        let source = scene;
+        if (scene && pieces && consumers.has(child.id)) {
+          const windows = lensBranches.has(child.id)
+            ? sampleWindows(child)
+            : undefined;
+          const previous = pieces.filter(
+            (p) => !windows || windows.some((r) => intersects(p.area, r)),
+          );
+          if (previous.length)
+            source = define(
+              "g",
+              {},
+              use(scene) + previous.map((p) => p.source).join(""),
+            );
+        }
+        let painted = render(child, box, source);
         if (scene) {
           painted = use(define("g", {}, painted));
-          scene = define("g", {}, use(scene) + painted);
+          if (pieces)
+            pieces.push({ source: painted, area: paintedBounds(child) });
+          else scene = define("g", {}, use(scene) + painted);
         }
         if (siblingMask) inside += painted;
         else nested += painted;
@@ -1340,8 +1396,39 @@ export function svgAsset(
         height: ink.height + 2 * bleed,
       };
     }
+    return inParent(n, ink);
+  }
+  // A transparent container may be much wider than the glass in it. Using
+  // the container as a sampling window joins adjacent, non-overlapping
+  // lenses into chains of <use> references. Propagate the actual sampling
+  // regions through the same transforms as their painted siblings.
+  const windowsByNode = new Map<string, Rect[]>();
+  function sampleWindows(n: DesignNode): Rect[] {
+    if (n.hidden || !consumers.has(n.id)) return [];
+    const cached = windowsByNode.get(n.id);
+    if (cached) return cached;
+    const windows: Rect[] = [];
+    if (directSamplers.has(n.id)) {
+      const { width, height } = bounds.get(n.id)!;
+      windows.push(
+        n.style.liquidGlass?.visible
+          ? inParent(n, { x: 0, y: 0, width, height })
+          : paintedBounds(n),
+      );
+    }
+    for (const child of children.get(n.id) ?? [])
+      for (const region of sampleWindows(child))
+        windows.push(inParent(n, region));
+    windowsByNode.set(n.id, windows);
+    return windows;
+  }
+  function inParent(n: DesignNode, ink: Rect): Rect {
+    const rect = bounds.get(n.id)!;
     const parent = n.parentId && bounds.get(n.parentId);
-    const transformed = visualBounds(ink, localTransform(n, box));
+    const transformed = visualBounds(
+      ink,
+      localTransform(n, { ...rect, x: 0, y: 0 }),
+    );
     return {
       ...transformed,
       x: transformed.x + (n === root ? 0 : rect.x - (parent ? parent.x : 0)),
@@ -1357,9 +1444,34 @@ export function svgAsset(
       {},
       `<rect width="${rootBox.width}" height="${rootBox.height}"/>`,
     );
-    const sceneBody = doc.nodes
-      .filter((n) => !n.parentId && n.type !== "slice" && !n.hidden)
-      .map((n) => render(n, rootBox))
+    const layers = doc.nodes.filter(
+      (n) => !n.parentId && n.type !== "slice" && !n.hidden,
+    );
+    // A slice can span independent roots. Supply actual earlier artwork
+    // when a glass layer sits directly on the canvas, outside a frame.
+    const glassOnCanvas = layers.some((n) => lensBranches.has(n.id));
+    const pieces: { area: Rect; source: string }[] = [];
+    const sceneBody = layers
+      .map((n) => {
+        if (!glassOnCanvas) return render(n, rootBox);
+        const area = paintedBounds(n);
+        const windows = lensBranches.has(n.id) ? sampleWindows(n) : [];
+        const sources = windows.length
+          ? pieces
+              .filter((p) => windows.some((r) => intersects(p.area, r)))
+              .map((p) => p.source)
+              .join("")
+          : "";
+        const source = use(
+          define(
+            "g",
+            {},
+            render(n, rootBox, sources ? define("g", {}, sources) : undefined),
+          ),
+        );
+        pieces.push({ area, source });
+        return source;
+      })
       .join("");
     body = `<g clip-path="url(#${clip})">${sceneBody}</g>`;
   } else {

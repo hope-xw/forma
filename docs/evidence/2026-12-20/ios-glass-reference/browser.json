@@ -1,0 +1,137 @@
+{
+  "mobile-reference": {
+    "boards": 3,
+    "optics": [
+      {
+        "name": "fitted",
+        "sampler": "artwork",
+        "width": 270,
+        "top": 7.005,
+        "middle": 0.152,
+        "bottom": 2.947
+      },
+      {
+        "name": "resumed",
+        "sampler": "artwork",
+        "width": 270,
+        "top": 7.005,
+        "middle": 0.152,
+        "bottom": 2.947
+      },
+      {
+        "name": "actual",
+        "sampler": "backdrop",
+        "width": 362,
+        "top": 8.183,
+        "middle": 0.149,
+        "bottom": 4.976
+      }
+    ],
+    "tint": [
+      {
+        "mode": "深色",
+        "width": 362,
+        "height": 104,
+        "top": 123.8,
+        "center": 123.9,
+        "bottom": 123.83
+      },
+      {
+        "mode": "浅色",
+        "width": 362,
+        "height": 104,
+        "top": 159.73,
+        "center": 159.83,
+        "bottom": 159.75
+      },
+      {
+        "mode": "深色",
+        "width": 150,
+        "height": 44,
+        "top": 96.02,
+        "center": 96.02,
+        "bottom": 96.03
+      },
+      {
+        "mode": "浅色",
+        "width": 150,
+        "height": 44,
+        "top": 190.88,
+        "center": 190.88,
+        "bottom": 190.89
+      },
+      {
+        "mode": "深色",
+        "width": 836,
+        "height": 96,
+        "top": 123.8,
+        "center": 123.9,
+        "bottom": 123.83
+      },
+      {
+        "mode": "浅色",
+        "width": 836,
+        "height": 96,
+        "top": 159.73,
+        "center": 159.83,
+        "bottom": 159.75
+      }
+    ],
+    "layers": 1205,
+    "instances": 89
+  },
+  "mobile-sample": {
+    "requests": 1,
+    "isolated": true,
+    "previewFlows": 10
+  },
+  "mobile-glass": {
+    "optics": {
+      "sampler": "backdrop",
+      "neutral": {
+        "dark": {
+          "top": 89.15,
+          "bottom": 88.51,
+          "center": 88.82
+        },
+        "light": {
+          "top": 201.29,
+          "bottom": 201.09,
+          "center": 200.95
+        }
+      },
+      "full": {
+        "width": 350,
+        "edge": 18.7,
+        "bottom": 18.88,
+        "center": 0,
+        "movement": 30.32
+      },
+      "scaled": {
+        "width": 218,
+        "edge": 22.73,
+        "bottom": 20.48,
+        "center": 0,
+        "movement": 37.81
+      }
+    },
+    "edited": 28,
+    "material": {
+      "visible": true,
+      "transmission": 83,
+      "refraction": 56,
+      "highlight": 84
+    }
+  },
+  "mobile-ink": {
+    "labels": 48,
+    "minimum": 4.65
+  },
+  "mobile-pages": {
+    "phone": "2c0eca4f-d4b3-4a0d-98e4-d7c73ec7951f",
+    "tablet": "2035fb10-aa0f-484b-972a-7c9d07877352",
+    "instances": 13,
+    "theme": "Dark",
+    "nodes": 93
+  }
+}

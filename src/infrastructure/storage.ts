@@ -1541,18 +1541,17 @@ export async function recentFiles(): Promise<FileSummary[]> {
   return recentCatalog;
 }
 export const listLocalFiles = recentFiles;
+const builtInUrls = new Map([
+  ["forma.document.v1", "./"],
+  ["forma.example.forma-mobile.v1", "?example=forma-mobile"],
+  ["forma.example.aura-showcase.v1", "?example=aura-showcase"],
+  ["forma.example.mobile-studio.atlas", "?example=mobile-studio&edition=atlas"],
+  ["forma.example.mobile-studio.v1", "?example=mobile-studio"],
+  ["forma.example.mobile-studio.flows", "?example=mobile-studio&edition=flows"],
+]);
 export const fileUrl = (key: string) =>
-  key === "forma.document.v1"
-    ? "./"
-    : key === "forma.example.aura-showcase.v1"
-      ? "?example=aura-showcase"
-      : key === "forma.example.mobile-studio.atlas"
-        ? "?example=mobile-studio&edition=atlas"
-        : key === "forma.example.mobile-studio.v1"
-          ? "?example=mobile-studio"
-          : key === "forma.example.mobile-studio.flows"
-            ? "?example=mobile-studio&edition=flows"
-            : "?file=" + encodeURIComponent(key);
+  builtInUrls.get(key) ?? "?file=" + encodeURIComponent(key);
+
 export async function createLocalFileWithKey(
   doc: DesignDocument,
 ): Promise<{ key: string; url: string }> {

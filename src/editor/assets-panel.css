@@ -1,4 +1,129 @@
 @layer panels {
+  /* This stage belongs to the preview, never the inserted instance. */
+  .asset-preview[data-glass-stage] {
+    --glass-sky: #4289ef;
+    --glass-surf: #7fddff;
+    --glass-glow: #fff5ec;
+    --glass-dusk: #fa989e;
+    --glass-shade: #485ed9;
+    --glass-plain: #ecf1ff;
+    background: var(--glass-plain);
+    position: relative;
+    isolation: isolate;
+  }
+  .asset-preview[data-glass-stage="dark"] {
+    --glass-sky: #263b99;
+    --glass-surf: #2474c4;
+    --glass-glow: #77eaff;
+    --glass-dusk: #b949ad;
+    --glass-shade: #150f45;
+    --glass-plain: #182339;
+  }
+  .asset-preview[data-glass-stage] > .glass-artwork {
+    position: absolute;
+    pointer-events: none;
+    inset: 0 -28%;
+    z-index: -1;
+    transform: translateX(var(--glass-offset, 0%));
+    background:
+      radial-gradient(
+        ellipse 51% 112% at 79% 125%,
+        transparent 59%,
+        var(--glass-dusk) 68%,
+        var(--glass-glow) 74%,
+        transparent 74.4%
+      ),
+      radial-gradient(
+        ellipse 54% 120% at 19% -22%,
+        var(--glass-sky) 18%,
+        var(--glass-surf) 69%,
+        var(--glass-glow) 72%,
+        transparent 72.5%
+      ),
+      linear-gradient(
+        132deg,
+        var(--glass-shade) 12%,
+        var(--glass-sky) 43%,
+        var(--glass-surf) 55%,
+        var(--glass-shade) 85%
+      );
+  }
+  .asset-preview[data-pattern="lines"] > .glass-artwork {
+    background: repeating-linear-gradient(
+      53deg,
+      var(--glass-shade) 0 16px,
+      var(--glass-surf) 16px 32px,
+      var(--glass-sky) 32px 48px,
+      var(--glass-dusk) 48px 64px
+    );
+  }
+  .asset-preview[data-pattern="plain"] > .glass-artwork {
+    display: none;
+  }
+  .library-stage:has(.glass-demo) {
+    padding: 0;
+  }
+  .glass-demo {
+    display: grid;
+    grid-template-rows: minmax(0, 1fr) auto;
+    width: 100%;
+    height: 100%;
+    min-width: 0;
+    min-height: 0;
+  }
+  .glass-demo .asset-preview {
+    min-height: 0;
+    pointer-events: auto;
+    touch-action: pan-y;
+    cursor: ew-resize;
+    user-select: none;
+  }
+  .glass-demo .asset-preview[data-pattern="plain"] {
+    cursor: default;
+  }
+  .glass-demo .asset-preview:focus-visible {
+    outline: 2px solid var(--ui-accent);
+    outline-offset: -2px;
+  }
+  .glass-demo .asset-preview > div {
+    pointer-events: none;
+  }
+  .glass-choices {
+    display: flex;
+    gap: 4px;
+    align-items: center;
+    justify-content: center;
+    padding: 8px;
+    background: var(--bg-panel);
+    color: var(--text-secondary);
+    font-size: 11px;
+    white-space: nowrap;
+    flex-wrap: wrap;
+  }
+  .glass-choices span {
+    margin-right: 6px;
+  }
+  .glass-choices button {
+    padding: 4px 10px;
+    border: none;
+    border-radius: 6px;
+    background: transparent;
+    font: inherit;
+    color: var(--text-primary);
+  }
+  .glass-choices .glass-compare {
+    box-shadow: inset 0 0 0 1px var(--border-strong, var(--border-subtle));
+    margin-left: 6px;
+    touch-action: none;
+    user-select: none;
+  }
+  .glass-choices button:hover {
+    background: var(--bg-input-hover);
+  }
+  .glass-choices button[aria-pressed="true"] {
+    background: var(--ui-tint);
+    color: var(--text-primary);
+  }
   .assets-panel .assets-sticky-top {
     background: var(--bg-panel);
     border-bottom: 1px solid var(--border-subtle);
@@ -258,6 +383,128 @@
     background: var(--bg-input-hover);
     border-color: var(--border-subtle);
   }
+  .assets-list .mobile-sample-link {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    padding: 0 8px;
+    min-height: 30px;
+    border: 1px solid var(--border-subtle);
+    border-radius: 6px;
+    background: var(--bg-panel-alt);
+    font-size: 11px;
+    color: var(--text-primary);
+  }
+  .mobile-sample-link svg:first-child {
+    color: var(--figma-blue);
+  }
+  .mobile-sample-link svg:last-child {
+    margin-left: auto;
+    color: var(--text-secondary);
+  }
+  .template-entry {
+    position: relative;
+  }
+  .template-entry .template-expand {
+    position: absolute;
+    right: 7px;
+    bottom: 3px;
+    width: 24px;
+    height: 22px;
+    color: var(--text-secondary);
+  }
+  .template-card small {
+    padding-right: 26px;
+  }
+  .template-dialog {
+    width: min(1180px, 94vw);
+    height: min(1010px, 93vh);
+    background: var(--bg-panel);
+    border: 1px solid var(--border-subtle);
+    color: var(--text-primary);
+    border-radius: 14px;
+    box-shadow: 0 18px 72px #10182833;
+    overflow: hidden;
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr) auto;
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .template-preview-bar {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px 14px;
+    padding: 12px 16px;
+    font-size: 12px;
+  }
+  .template-preview-bar span {
+    color: var(--text-secondary);
+    font-size: 11px;
+  }
+  .template-preview-title,
+  .template-preview-description {
+    flex: 1;
+    min-width: 120px;
+  }
+  .template-preview-title {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 3px 10px;
+  }
+  .template-preview-nav,
+  .template-preview-switch {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+  }
+  .template-preview-nav span {
+    text-align: center;
+    font-variant-numeric: tabular-nums;
+    min-width: 48px;
+  }
+  .template-preview-switch {
+    padding: 2px;
+    border-radius: 7px;
+    background: var(--bg-input);
+  }
+  .template-preview-switch button,
+  .template-preview-zoom {
+    padding: 0 10px;
+    height: 24px;
+    border: 0;
+    background: transparent;
+    border-radius: 5px;
+    font-size: 11px;
+    color: var(--text-secondary);
+  }
+  .template-preview-switch button[aria-pressed="true"] {
+    background: var(--bg-panel);
+    color: var(--text-primary);
+    box-shadow: 0 1px 4px #10182820;
+  }
+  .template-preview-canvas {
+    overflow: auto;
+    overscroll-behavior: contain;
+    display: flex;
+    min-height: 0;
+    background: #e1e4eb;
+    border-block: 1px solid var(--border-subtle);
+  }
+  .template-preview-canvas[data-appearance="Dark"] {
+    background: #080a10;
+  }
+  .template-preview-canvas .asset-preview {
+    background: none;
+    flex: none;
+    width: max-content;
+    height: auto;
+    margin: auto;
+    padding: 18px;
+  }
+  .template-preview-canvas .asset-preview > div {
+    filter: drop-shadow(0 5px 8px #1018281a);
+  }
   .assets-list .template-card {
     width: 100%;
     min-width: 0;
@@ -290,7 +537,7 @@
   .template-stage,
   .template-stage .asset-preview {
     min-width: 0;
-    height: 124px;
+    height: 174px;
     margin: 0;
     border-radius: 6px;
     background: var(--bg-canvas);

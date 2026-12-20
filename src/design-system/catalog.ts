@@ -88,6 +88,24 @@ const mobileScales: readonly KitScaleSpec[] = [
   { name: "Space MD", value: "16px", kind: "spacing" },
 ];
 
+// Keep material browsing independent of localized copy. The order starts
+// with the two artwork-backed scenes, followed by focused uses of the lens.
+const glassOrder = new Map(
+  [
+    "ios-lock",
+    "tablet",
+    "ios-home",
+    "ios-month",
+    "ipad-home",
+    "explore",
+    "ipad-journal",
+    "music",
+    "ios-inbox",
+    "ios-calendar",
+    "ipad-notes",
+    "ios-health",
+  ].map((id, i) => [id, i]),
+);
 const mobileTemplateList: readonly KitTemplateMeta[] = mobileTemplates.map(
   (t) => ({
     id: t.id,
@@ -97,6 +115,8 @@ const mobileTemplateList: readonly KitTemplateMeta[] = mobileTemplates.map(
     width: t.width,
     height: t.height,
     platform: "ios",
+    device: t.device,
+    glassOrder: glassOrder.get(t.id),
   }),
 );
 
@@ -201,7 +221,7 @@ export const BUILTIN_LIBRARIES: readonly BuiltinLibraryEntry[] = [
   {
     id: MOBILE_LIBRARY_ID,
     name: mobileLibrary.name,
-    shortName: "iOS · Mobile",
+    shortName: "iOS / iPadOS",
     platform: "ios",
     platformLabel: "iOS / iPadOS",
     accent: mobileThemes.Light.accent,
@@ -212,8 +232,7 @@ export const BUILTIN_LIBRARIES: readonly BuiltinLibraryEntry[] = [
       mobileThemes.Light.text,
       mobileThemes.Light.canvas,
     ],
-    summary:
-      "44 类原生移动与平板组件（参考 Apple HIG 组织方式），含导航栏、表单元件、玻璃浮层与 4 套整页模板。",
+    summary: `${mobileLibrary.components.length} 类原生组件与 ${mobileTemplates.length} 套明暗页面，涵盖 iPhone 主屏幕、月历、收件箱、会话和 iPad 多栏邮件、文件检查器、周日历与笔记。`,
     defaultEnabled: true,
     library: mobileLibrary,
     tokens: mobileTokens,

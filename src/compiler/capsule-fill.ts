@@ -1,5 +1,6 @@
 import type { CSSProperties } from "react";
 import { roundedContour } from "../domain/stroke";
+import { cornerCurve } from "../domain/smooth-corners";
 import type { RuntimeNode } from "../runtime/FormaRuntime";
 import type { DesignNode } from "../domain/document";
 
@@ -13,6 +14,7 @@ export function separateCapsuleFill(
   if (
     (node.type !== "rectangle" && node.type !== "frame") ||
     s.cornerSmoothingModel !== "figma" ||
+    cornerCurve(s) !== "custom" ||
     !s.cornerSmoothing ||
     s.radius < Math.min(s.width, s.height) / 2 ||
     s.width <= 0 ||
@@ -42,6 +44,7 @@ export function separateCapsuleFill(
     background,
     d: roundedContour(s.width, s.height, {
       ...s,
+      cornerCurve: "circular",
       cornerSmoothing: 0,
       radius: Math.min(s.width, s.height) / 2,
     }),

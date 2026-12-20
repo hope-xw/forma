@@ -1,4 +1,5 @@
 import type { DesignNode, DesignDocument } from "../domain/document";
+import { mobileGlassInk } from "../domain/liquid-glass";
 import { emptyDesignSystem } from "../domain/design-system-schema";
 import { mobileThemes, type Appearance } from "./mobile-foundations";
 
@@ -55,8 +56,33 @@ export function bindMobileAppearance(n: DesignNode, appearance: Appearance) {
   }
 }
 export function bindMobileVariant(nodes: DesignNode[], appearance: Appearance) {
+  const plates = new Set(
+    nodes.filter((n) => n.style.liquidGlass?.visible).map((n) => n.id),
+  );
   for (const node of nodes) {
+    // Apply the platform profile after the builder has set the final size.
+    // Discs, capsules, square corners and the designer's explicit choices stay intact.
+    const s = node.style;
+    if (
+      !s.cornerCurve &&
+      (node.type === "rectangle" ||
+        node.type === "frame" ||
+        node.type === "button") &&
+      s.radius > 0 &&
+      s.radius * 2 < Math.min(s.width, s.height)
+    )
+      s.cornerCurve = "continuous";
+    const bound = node.variableBindings?.color;
     bindMobileAppearance(node, appearance);
+    if (
+      !bound &&
+      node.parentId &&
+      plates.has(node.parentId) &&
+      node.variableBindings?.color
+    ) {
+      const ink = mobileGlassInk.get(node.variableBindings.color);
+      if (ink) node.variableBindings.color = ink;
+    }
     if (!node.parentId)
       (node.variableModes ??= {})[collectionId] = appearance.toLowerCase();
   }

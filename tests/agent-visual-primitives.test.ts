@@ -491,6 +491,36 @@ test("selected edits reuse document images, missing references produce warnings,
   );
 });
 
+test("blueprints keep explicit corner profiles and reject an unknown profile", () => {
+  const { reopened, named } = replay({
+    artboards: [
+      {
+        name: "Home",
+        children: [
+          {
+            type: "rectangle",
+            name: "Folder",
+            style: { radius: 15, cornerCurve: "continuous" },
+          },
+        ],
+      },
+    ],
+  });
+  const tile = named("Folder");
+  assert.equal(tile.style.cornerCurve, "continuous");
+  const changed = replay(
+    {
+      edits: [
+        { op: "update", id: tile.id, style: { cornerCurve: "squircle" } },
+      ],
+    },
+    { document: reopened, selection: tile.id },
+  ).named("Folder");
+  assert.equal(changed.style.radius, 15);
+  assert.equal(changed.style.cornerCurve, "squircle");
+  assert.deepEqual(normalizeStylePatch({ cornerCurve: "bogus" }, reopened), {});
+});
+
 test("material and typography patches survive validation on create and update, including explicit visibility overrides", () => {
   const style = {
     cornerSmoothing: 0.6,

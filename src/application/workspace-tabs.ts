@@ -63,6 +63,7 @@ export function makeFileTab(options: {
 }
 
 const exampleTitles = new Map([
+  ["forma-mobile", "iOS 与 iPadOS 设计系统"],
   ["mobile-studio", "移动设计研究室"],
   ["aura-showcase", "SaaS 工作台样例"],
 ]);

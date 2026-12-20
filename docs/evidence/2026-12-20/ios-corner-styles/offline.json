@@ -1,0 +1,57 @@
+{
+  "requests": [],
+  "errors": [],
+  "report": [
+    {
+      "kind": "demo",
+      "layers": 38,
+      "instances": 0,
+      "size": 3269,
+      "file": "Forma-custom-R53.forma",
+      "live": 1,
+      "viewport": {
+        "width": 393,
+        "height": 852
+      },
+      "reopen": {
+        "node": "custom",
+        "profile": "custom",
+        "clip": "path(\"M 0 84 C 0 55.0717 0 40.6076 5.4947 29.5 C 10.648 19.082"
+      }
+    },
+    {
+      "kind": "home",
+      "layers": 380,
+      "instances": 42,
+      "size": 38365,
+      "file": "iOS · 主屏幕与程序坞 · 浅色 · 超椭圆.forma",
+      "live": 18,
+      "viewport": {
+        "width": 393,
+        "height": 852
+      },
+      "reopen": {
+        "node": "f8ad01e8-fc0d-44df-81df-5ed16c205dcb",
+        "profile": "squircle",
+        "clip": "path(\"M 0 15 C 0 8.4225 0 4.7731 2.3866 2.3866 C 4.7731 0 8.42"
+      }
+    },
+    {
+      "kind": "tablet",
+      "layers": 442,
+      "instances": 42,
+      "size": 44833,
+      "file": "iPadOS · 主屏与日程小组件 · 深色.forma",
+      "live": 19,
+      "viewport": {
+        "width": 1194,
+        "height": 834
+      },
+      "reopen": {
+        "node": "87a4d229-0c44-4b20-b9e9-0d980a797d1e",
+        "profile": "continuous",
+        "clip": "path(\"M 0 48.9173 C 0 34.7552 0 27.776 2.08 21.376 C 5.0886 12"
+      }
+    }
+  ]
+}

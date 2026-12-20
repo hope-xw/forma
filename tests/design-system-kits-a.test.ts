@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { readRuntime, runtimeSources } from "./runtime-sources";
 import path from "node:path";
 import test from "node:test";
 import ts from "typescript";
@@ -140,8 +140,6 @@ const kits = [
 ];
 const apply = (doc: DesignDocument, operations: Operation[]) =>
   transact(doc, { baseRevision: doc.revision, operations });
-const readRuntime = (filename: string) =>
-  readFileSync(new URL("../src/runtime/" + filename, import.meta.url), "utf8");
 
 test("KitBuilder uses unique stable keys, valid themeable Lucide paths and a portable fallback", () => {
   const b = new KitBuilder("Light", "Example", 120, 100, {
@@ -566,7 +564,7 @@ for (const kit of kits) {
           const files = reactFileProject(
             reopened,
             [board.id],
-            readRuntime("FormaRuntime.tsx"),
+            runtimeSources,
             {
               "src/PrototypePlayer.tsx": readRuntime("PrototypePlayer.tsx"),
               "src/prototype-machine.ts": readRuntime("prototype-machine.ts"),

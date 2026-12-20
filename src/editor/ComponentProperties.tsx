@@ -1,3 +1,4 @@
+import { variantLabel } from "./variant-labels";
 import { useLayoutEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { MasterVariants } from "./MasterVariants";
@@ -782,20 +783,6 @@ export function InstanceProperties({
   );
 }
 
-const variantLabels: Record<string, string> = {
-  Appearance: "外观",
-  State: "状态",
-  Size: "尺寸",
-  Style: "样式",
-  Value: "值",
-  Material: "材质",
-  Selected: "选中项",
-  Title: "标题",
-  Accessory: "附件",
-  Actions: "操作数",
-  Page: "页码",
-  Type: "类型",
-};
 function VariantProperties({
   editor: e,
   selection,
@@ -837,13 +824,14 @@ function VariantProperties({
         const allValues = selection.map(
           ({ source }) => source.variant.properties[axis],
         );
+        const axisLabel = variantLabel(first.library.id, first.component, axis);
         const value = sameValue(allValues);
         let mixed = "mixed";
         while (values.includes(mixed)) mixed += "_";
         return (
           <label className="instance-property" key={axis}>
-            <span className="truncate" title={variantLabels[axis] ?? axis}>
-              {variantLabels[axis] ?? axis}
+            <span className="truncate" title={axisLabel}>
+              {axisLabel}
             </span>
             <select
               aria-label={`实例 ${axis}`}
@@ -871,8 +859,12 @@ function VariantProperties({
                 </option>
               )}
               {values.map((v) => (
-                <option key={v} disabled={!alternatives.every((m) => m.has(v))}>
-                  {v}
+                <option
+                  key={v}
+                  value={v}
+                  disabled={!alternatives.every((m) => m.has(v))}
+                >
+                  {variantLabel(first.library.id, first.component, axis, v)}
                 </option>
               ))}
             </select>

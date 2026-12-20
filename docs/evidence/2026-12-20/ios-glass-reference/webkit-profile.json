@@ -1,0 +1,89 @@
+{
+  "before": [
+    {
+      "view": "ios-home",
+      "boot": 4.164,
+      "rss": 586,
+      "move": [
+        17,
+        1109,
+        859,
+        786,
+        840,
+        851,
+        845,
+        906,
+        763
+      ],
+      "after_rss": 656,
+      "total": 11.934,
+      "firstProjectionSpanCount": 31
+    },
+    {
+      "view": "ipad-home",
+      "boot": 6.247,
+      "rss": 1056,
+      "move": [
+        18,
+        2002,
+        1737,
+        1668,
+        1815,
+        1883,
+        1630,
+        1698,
+        1767
+      ],
+      "after_rss": 1237,
+      "total": 22.029,
+      "firstProjectionSpanCount": 31
+    }
+  ],
+  "after": [
+    {
+      "view": "ios-home",
+      "boot": 2.607,
+      "rss": 555,
+      "move": [
+        17,
+        346,
+        661,
+        300,
+        572,
+        289,
+        551,
+        292,
+        532
+      ],
+      "after_rss": 577,
+      "total": 7.065,
+      "firstProjectionSpanCount": 4
+    },
+    {
+      "view": "ipad-home",
+      "boot": 4.359,
+      "rss": 818,
+      "move": [
+        17,
+        961,
+        1165,
+        667,
+        1042,
+        760,
+        1103,
+        732,
+        1026
+      ],
+      "after_rss": 988,
+      "total": 13.25,
+      "firstProjectionSpanCount": 9
+    }
+  ],
+  "units": {
+    "rss": "MiB",
+    "after_rss": "MiB",
+    "move": "ms between callbacks, including first tick",
+    "boot": "seconds",
+    "total": "seconds"
+  }
+}

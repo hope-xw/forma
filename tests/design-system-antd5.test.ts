@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { readRuntime, runtimeSources } from "./runtime-sources";
 import path from "node:path";
 import test from "node:test";
 import ts from "typescript";
@@ -280,9 +280,6 @@ test("interactive controls carry native preview/export control kinds, values and
   }
 });
 
-const runtimeSource = (name: string) =>
-  readFileSync(new URL("../src/runtime/" + name, import.meta.url), "utf8");
-
 // Type-check the generated project's own TS config and every module together.
 // The virtual project can resolve the workspace's installed npm dependencies.
 function checkGeneratedProject(files: Record<string, string>) {
@@ -392,12 +389,12 @@ for (const template of antd5Templates)
         const files = reactFileProject(
           reopened,
           [board.id],
-          runtimeSource("FormaRuntime.tsx"),
+          runtimeSources,
           {
-            "src/PrototypePlayer.tsx": runtimeSource("PrototypePlayer.tsx"),
-            "src/prototype-machine.ts": runtimeSource("prototype-machine.ts"),
+            "src/PrototypePlayer.tsx": readRuntime("PrototypePlayer.tsx"),
+            "src/prototype-machine.ts": readRuntime("prototype-machine.ts"),
           },
-          runtimeSource("FileRouter.tsx"),
+          readRuntime("FileRouter.tsx"),
         );
         const components = componentProjectFiles(reopened, (page) =>
           runtimeNodes(page, undefined, true),

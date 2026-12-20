@@ -1,9 +1,7 @@
 import type { DesignDocument } from "../domain/document";
 import type { Point } from "../domain/geometry";
-import { transact, type Operation } from "../domain/commands";
-import { instantiateComponent } from "../domain/library";
-import { mobileComponentLibrary } from "./mobile";
-import { MobileBuilder, type Appearance } from "./mobile-foundations";
+import { MobilePage } from "./mobile-page";
+import type { Appearance } from "./mobile-foundations";
 
 /** A complete editable composition. Layout frames remain editable; reusable parts are protected instances. */
 export function createMediaTemplate(
@@ -11,10 +9,9 @@ export function createMediaTemplate(
   appearance: Appearance,
   position: Point,
 ) {
-  const b = new MobileBuilder(appearance, "平板 · 声场音乐工作台", 1440, 1024),
+  const b = new MobilePage(appearance, "平板 · 声场音乐工作台", 1440, 1024),
     t = b.theme;
   Object.assign(b.root.style, {
-    ...position,
     fill: t.canvas,
     radius: 24,
     clipContent: true,
@@ -303,60 +300,8 @@ export function createMediaTemplate(
       queue.id,
     );
   });
-  const ids = new Map(b.nodes.map((n) => [n.id, crypto.randomUUID()]));
-  const operations: Operation[] = b.nodes.map((template) => {
-    const node = structuredClone(template);
-    node.id = ids.get(template.id)!;
-    node.parentId = template.parentId ? ids.get(template.parentId)! : null;
-    delete node.templateKey;
-    return { type: "create", node };
-  });
-  let working = transact(doc, { baseRevision: doc.revision, operations });
-  const insert = (
-    componentId: string,
-    x: number,
-    y: number,
-    properties: Record<string, string> = {},
-    texts: Record<string, string> = {},
-    parent = "root",
-  ) => {
-    const library = mobileComponentLibrary(componentId),
-      component = library.components[0];
-    const variant = component.variants.find(
-      (v) =>
-        v.properties.Appearance === appearance &&
-        Object.entries(properties).every(
-          ([key, value]) => v.properties[key] === value,
-        ),
-    );
-    if (!variant) throw new Error(`页面组件变体缺失：${componentId}`);
-    const container = b.nodes.find((n) => n.id === parent)!;
-    const result = instantiateComponent(
-      working,
-      library,
-      componentId,
-      variant.id,
-      ids.get(parent)!,
-      {
-        x: position.x + (parent === "root" ? 0 : container.style.x) + x,
-        y: position.y + (parent === "root" ? 0 : container.style.y) + y,
-      },
-    );
-    for (const op of result.operations)
-      if (
-        op.type === "create" &&
-        op.node.templateKey &&
-        op.node.templateKey in texts
-      )
-        op.node.text = texts[op.node.templateKey];
-    working = transact(working, {
-      baseRevision: working.revision,
-      operations: result.operations,
-    });
-    operations.push(...result.operations);
-  };
   ["为你推荐", "发现新声音", "电台与播客"].forEach((label, i) =>
-    insert(
+    b.place(
       "media-navigation",
       18,
       151 + i * 49,
@@ -366,7 +311,7 @@ export function createMediaTemplate(
     ),
   );
   ["喜欢的音乐", "最近播放", "已下载"].forEach((label, i) =>
-    insert(
+    b.place(
       "media-navigation",
       18,
       365 + i * 49,
@@ -377,7 +322,7 @@ export function createMediaTemplate(
   );
   ["工作时听的歌", "周末慢下来", "去山野走走", "深夜的灵感"].forEach(
     (label, i) =>
-      insert(
+      b.place(
         "media-navigation",
         18,
         578 + i * 48,
@@ -386,8 +331,8 @@ export function createMediaTemplate(
         "sidebar",
       ),
   );
-  insert("media-feature", 260, 140, { Mood: "Dusk" });
-  insert("media-focus", 1054, 140);
+  b.place("media-feature", 260, 140, { Mood: "Dusk" });
+  b.place("media-focus", 1054, 140);
   const albums = [
     ["Dusk", "山与回声", "氛围电子 · 24 首"],
     ["Forest", "绿色的呼吸", "自然采样 · 18 首"],
@@ -396,10 +341,10 @@ export function createMediaTemplate(
     ["Violet", "夜航电台", "深夜精选 · 21 首"],
   ];
   albums.forEach(([Mood, title, subtitle], i) =>
-    insert("media-album", i * 234, 0, { Mood }, { title, subtitle }, "albums"),
+    b.place("media-album", i * 234, 0, { Mood }, { title, subtitle }, "albums"),
   );
-  insert("media-track", 0, 0, { State: "Playing" }, {}, "tracks");
-  insert(
+  b.place("media-track", 0, 0, { State: "Playing" }, {}, "tracks");
+  b.place(
     "media-track",
     0,
     48,
@@ -413,6 +358,6 @@ export function createMediaTemplate(
     },
     "tracks",
   );
-  insert("media-player", 26, 930);
-  return { id: ids.get("root")!, operations };
+  b.place("media-player", 26, 930);
+  return b.assemble(doc, position);
 }

@@ -27,6 +27,7 @@ import {
   type DevTokenBinding,
   type DevUnit,
 } from "../compiler/dev-inspect";
+import { cornerChoices } from "./CornerCurvePicker";
 import { instanceAncestor, isLocked } from "../domain/tree";
 import "./figma-panels.css";
 
@@ -514,6 +515,28 @@ export function DevModePanel({
               </div>
             </div>
 
+            {inspection.boxModel.corners && (
+              <div className="fp-bm-meta-row" aria-label="圆角类型与半径">
+                <span>
+                  圆角{" "}
+                  <strong>
+                    {cornerChoices[inspection.boxModel.corners.curve].label}
+                    {inspection.boxModel.corners.smoothing !== undefined &&
+                      " · " +
+                        Math.round(
+                          100 * inspection.boxModel.corners.smoothing,
+                        ) +
+                        "%"}
+                  </strong>
+                </span>
+                <span>
+                  {inspection.boxModel.corners.radii
+                    .map((r) => fmtVal(r, unit))
+                    .join(" / ")}
+                  {unit === "px" ? " px" : ""}
+                </span>
+              </div>
+            )}
             {(inspection.boxModel.gap > 0 ||
               inspection.boxModel.rowGap !== undefined) && (
               <div className="fp-bm-meta-row">

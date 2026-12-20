@@ -1,0 +1,48 @@
+{
+  "currentVersion": "0.24.1",
+  "nextVersion": "0.25.0",
+  "recommendedBump": "minor",
+  "bump": "minor",
+  "packageDesktop": true,
+  "publishInReleaseNotes": true,
+  "subsystems": [
+    "agent",
+    "compiler",
+    "design-system",
+    "docs",
+    "domain",
+    "editor",
+    "infrastructure",
+    "public",
+    "runtime",
+    "scripts",
+    "tests"
+  ],
+  "coreSubsystems": [
+    "domain",
+    "editor",
+    "design-system",
+    "agent",
+    "compiler",
+    "runtime",
+    "infrastructure",
+    "public"
+  ],
+  "runtimeFileCount": 81,
+  "score": 97,
+  "reasons": [
+    "影响分 97（81 个运行时文件 + 2 × 8 个核心子系统）",
+    "已完成立项课题的可交付里程碑。",
+    "主版本与次版本均须同步打包。"
+  ],
+  "warnings": [],
+  "unshippedCompletedInitiatives": [
+    "docs/initiatives/2026-12-19-mobile-library",
+    "docs/initiatives/2026-12-20-ios-corner-styles",
+    "docs/initiatives/2026-12-20-ios-glass-reference",
+    "docs/initiatives/2026-12-20-liquid-glass",
+    "docs/initiatives/2026-12-20-safari-glass"
+  ],
+  "incompleteAssessment": false,
+  "published": false
+}

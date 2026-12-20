@@ -1,0 +1,39 @@
+{
+  "currentVersion": "0.24.1",
+  "nextVersion": "0.25.0",
+  "recommendedBump": "minor",
+  "packageDesktop": true,
+  "subsystems": [
+    "compiler",
+    "design-system",
+    "docs",
+    "domain",
+    "editor",
+    "infrastructure",
+    "public",
+    "runtime",
+    "scripts",
+    "tests"
+  ],
+  "coreSubsystems": [
+    "domain",
+    "editor",
+    "design-system",
+    "compiler",
+    "runtime",
+    "infrastructure",
+    "public"
+  ],
+  "score": 65,
+  "reasons": [
+    "影响分 65（51 个运行时文件 + 2 × 7 个核心子系统）",
+    "已完成立项课题的可交付里程碑。",
+    "主版本与次版本均须同步打包。"
+  ],
+  "warnings": [],
+  "incompleteAssessment": false,
+  "unshippedCompletedInitiatives": [
+    "docs/initiatives/2026-12-19-mobile-library",
+    "docs/initiatives/2026-12-20-liquid-glass"
+  ]
+}

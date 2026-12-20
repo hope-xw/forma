@@ -19,6 +19,20 @@ async (page) => {
   ]);
   if (dimensions.join("x") !== "393x852")
     throw Error("Incorrect iPhone 16 canvas size " + dimensions);
+  if ((await button("iOS 连续圆角").getAttribute("aria-pressed")) !== "true")
+    throw Error("The iPhone preset should use continuous corners");
+  const radius = page.getByLabel("圆角", { exact: true });
+  if ((await radius.inputValue()) !== "0")
+    throw Error("New artboards should remain square");
+  await radius.fill("44");
+  await radius.press("Enter");
+  if (
+    !(await frame.evaluate((el) =>
+      getComputedStyle(el).clipPath.startsWith("path("),
+    ))
+  )
+    throw Error("Missing iPhone continuous corner contour");
+  await button("撤销").click();
   await button("代码").click();
   const code = dialog("React 代码");
   if (!(await code.locator("pre").innerText()).includes("export"))

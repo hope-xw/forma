@@ -1,0 +1,840 @@
+{
+  "date": "2026-12-20",
+  "base": "0.24.1 + workspace",
+  "platform": "Linux x64",
+  "node": "v24.22.3",
+  "chromium": "156.0.8078.79",
+  "webkit": "WebKitGTK 2.52.6 MiniBrowser",
+  "npm": {
+    "tests": 1854,
+    "suites": 0,
+    "pass": 1844,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 10,
+    "todo": 0,
+    "duration_ms": 468215.012332,
+    "skip": [
+      "macOS system-ui resolves standalone PingFang SC and outlines every starter title glyph",
+      "IndexedDB transactions coordinate independent connections, ignore corrupt records and persist after reopen",
+      "real macOS Helvetica TTC imports a matching face with standalone checksums",
+      "real macOS system-ui outlines 让好设计，发生。",
+      "real macOS system-ui outlines Forma 让好设计 2026",
+      "PingFang SC at 20px in a 41px box keeps trailing punctuation, opening punctuation and small kana attached",
+      "macOS extracted Helvetica, PingFang SC and Hiragino Sans GB agree in HarfBuzz and opentype.js 2.0.0",
+      "real Helvetica and Apple Color Emoji leave A😀B editable when the bitmap face has only stub contours",
+      "P1-2 PingFang SC keeps solidus and hyphen on the preceding row at 41px and 10px",
+      "P1-3 native Avenir Next fi positions move every contour of i by exactly 50px"
+    ]
+  },
+  "terminalChecks": {
+    "format-final": "All matched files use Prettier code style!",
+    "arch-final": "as any: 0/0  |  CSS !important: 3/25",
+    "build-final": "✓ built in 18.46s"
+  },
+  "variants": {
+    "total": 764,
+    "components": 112,
+    "insertedAndReopened": 112,
+    "overflow": 0,
+    "continuous": 476,
+    "continuousClasses": 76,
+    "curvedLayers": 1344,
+    "glass": 208,
+    "glassClasses": 43,
+    "lenses": 216
+  },
+  "matchingScreens": 184,
+  "performance": {
+    "url": "127.0.0.1:4173",
+    "preview": "vite preview",
+    "viewport": [
+      1460,
+      960
+    ],
+    "browserCpuList": [
+      0,
+      1,
+      2
+    ],
+    "flat": {
+      "steps": 5,
+      "dx": 36,
+      "dy": 16
+    },
+    "nested": {
+      "runs": 6,
+      "steps": 12,
+      "dx": 28,
+      "dy": 12
+    }
+  },
+  "browserResults": {
+    "corner-styles": {
+      "types": 4,
+      "independent": [
+        44,
+        18,
+        44,
+        14
+      ],
+      "restoredSmoothing": 85,
+      "lenses": 2,
+      "cornerPixels": {
+        "outside": 1,
+        "inside": 46
+      }
+    },
+    "panel-dialogs": {
+      "shortcutHelp": true,
+      "preset": "iPhone 16 393×852",
+      "codeDownload": true,
+      "designSystemRoundTrip": true,
+      "layerBlur": 6,
+      "escapeReturnedFocus": true,
+      "variableDetails": "主按钮使用",
+      "selectionColor": "#2174ab",
+      "deleteUndo": true
+    },
+    "mobile-glass": {
+      "nodeId": "46c3d910-b1e7-4c4b-9183-f1d4536073dd",
+      "optics": {
+        "sampler": "backdrop",
+        "neutral": {
+          "dark": {
+            "top": 88.83,
+            "bottom": 88.39,
+            "center": 88.82
+          },
+          "light": {
+            "top": 200.96,
+            "bottom": 200.69,
+            "center": 200.95
+          }
+        },
+        "full": {
+          "width": 350,
+          "edge": 18.98,
+          "bottom": 18.83,
+          "center": 0,
+          "movement": 30.71
+        },
+        "scaled": {
+          "width": 218,
+          "edge": 16.73,
+          "bottom": 13.37,
+          "center": 0,
+          "movement": 29.07
+        }
+      },
+      "edited": 28,
+      "material": {
+        "visible": true,
+        "transmission": 83,
+        "refraction": 56,
+        "highlight": 84
+      }
+    },
+    "mobile-reference": {
+      "boards": 3,
+      "optics": [
+        {
+          "name": "fitted",
+          "sampler": "artwork",
+          "width": 270,
+          "top": 6.978,
+          "middle": 0.152,
+          "bottom": 2.949
+        },
+        {
+          "name": "resumed",
+          "sampler": "artwork",
+          "width": 270,
+          "top": 6.978,
+          "middle": 0.152,
+          "bottom": 2.949
+        },
+        {
+          "name": "actual",
+          "sampler": "backdrop",
+          "width": 362,
+          "top": 8.173,
+          "middle": 0.148,
+          "bottom": 4.975
+        }
+      ],
+      "tint": [
+        {
+          "mode": "深色",
+          "width": 362,
+          "height": 104,
+          "top": 123.8,
+          "center": 123.9,
+          "bottom": 123.83
+        },
+        {
+          "mode": "浅色",
+          "width": 362,
+          "height": 104,
+          "top": 159.73,
+          "center": 159.83,
+          "bottom": 159.75
+        },
+        {
+          "mode": "深色",
+          "width": 150,
+          "height": 44,
+          "top": 96.02,
+          "center": 96.02,
+          "bottom": 96.03
+        },
+        {
+          "mode": "浅色",
+          "width": 150,
+          "height": 44,
+          "top": 190.88,
+          "center": 190.88,
+          "bottom": 190.89
+        },
+        {
+          "mode": "深色",
+          "width": 836,
+          "height": 96,
+          "top": 123.8,
+          "center": 123.9,
+          "bottom": 123.83
+        },
+        {
+          "mode": "浅色",
+          "width": 836,
+          "height": 96,
+          "top": 159.73,
+          "center": 159.83,
+          "bottom": 159.75
+        }
+      ],
+      "layers": 1205,
+      "instances": 89
+    },
+    "mobile-ink": {
+      "labels": 48,
+      "minimum": 4.68
+    },
+    "mobile-pages": {
+      "phone": "596a410e-22ad-4a3e-b30a-83c3ebe0665b",
+      "tablet": "07415681-de84-458d-b8aa-44d08a361036",
+      "instances": 13,
+      "theme": "Dark",
+      "nodes": 93
+    },
+    "mobile-sample": {
+      "requests": 1,
+      "isolated": true,
+      "previewFlows": 10
+    },
+    "editor-panels": {
+      "checks": [
+        "滚轮只滚动图层树，页面、搜索和画布固定",
+        "画布底边右键菜单全部在屏内，空白处仅显示页面命令",
+        "图层菜单按组选取排列命令",
+        "键盘进入子菜单",
+        "右侧填充顺序可交换",
+        "选中画板实际呈现独立圆角、混合模式、描边和可见渐变",
+        "长属性面板单独滚动且标题保持可见",
+        "刷新保留属性",
+        "480px 高度菜单仍完整可见",
+        "没有浏览器运行异常"
+      ],
+      "before": {
+        "left": 0,
+        "tree": 0,
+        "pages": 80,
+        "search": 273,
+        "canvas": 275.9081115722656
+      },
+      "after": {
+        "left": 0,
+        "tree": 850,
+        "pages": 80,
+        "search": 273,
+        "canvas": 275.9081115722656
+      },
+      "css": [
+        "47px",
+        "multiply",
+        "dashed",
+        "radial-gradient(rgba(0, 0, 0, 0.16) 0%, rgba(147, 131, 255, 0.16) 100%), none"
+      ]
+    },
+    "library-tokens": {
+      "linkedRevision": {
+        "originalWidth": 64,
+        "updatedWidth": 88,
+        "keptName": true,
+        "undo": true
+      },
+      "exportedAndReimported": true,
+      "light": "#0066ff",
+      "dark": "#ff7733",
+      "saved": true
+    },
+    "layer-tree": [
+      {
+        "count": 100,
+        "importMs": 206,
+        "selectMs": 645,
+        "mountedRows": 100,
+        "treeScroll": 1890,
+        "zoomMs": 99,
+        "dragMs": 262,
+        "nativeDownloadMs": 130,
+        "reactDownloadMs": 197,
+        "heapMiB": 26
+      },
+      {
+        "count": 1000,
+        "importMs": 385,
+        "selectMs": 139,
+        "mountedRows": 38,
+        "treeScroll": 25290,
+        "zoomMs": 86,
+        "dragMs": 494,
+        "nativeDownloadMs": 176,
+        "reactDownloadMs": 189,
+        "heapMiB": 18
+      },
+      {
+        "count": 10000,
+        "importMs": 693,
+        "selectMs": 181,
+        "mountedRows": 38,
+        "treeScroll": 259290,
+        "zoomMs": 123,
+        "dragMs": 611,
+        "nativeDownloadMs": 386,
+        "reactDownloadMs": 868,
+        "heapMiB": 94
+      }
+    ],
+    "complex": [
+      {
+        "layers": 259,
+        "boards": 4,
+        "vectors": 130,
+        "instances": 6,
+        "importMs": 963,
+        "initialDomNodes": 259,
+        "dragSamplesMs": [
+          518,
+          402,
+          578,
+          461,
+          418,
+          384
+        ],
+        "dragP50": 418,
+        "dragP95": 578,
+        "rafSamples": 170,
+        "rafMax": 67,
+        "rafOver25ms": 6,
+        "rafP50": 17,
+        "rafP95": 17,
+        "heapMiB": 44
+      },
+      {
+        "layers": 8288,
+        "boards": 128,
+        "vectors": 4160,
+        "instances": 192,
+        "importMs": 3708,
+        "initialDomNodes": 128,
+        "dragSamplesMs": [
+          493,
+          1028,
+          887,
+          861,
+          1073,
+          982
+        ],
+        "dragP50": 887,
+        "dragP95": 1073,
+        "rafSamples": 214,
+        "rafMax": 183,
+        "rafOver25ms": 34,
+        "rafP50": 17,
+        "rafP95": 83,
+        "heapMiB": 166
+      }
+    ],
+    "strokes": [
+      {
+        "x": 230,
+        "y": 18,
+        "border": 12,
+        "outline": 0,
+        "offset": 0
+      },
+      {
+        "x": 230,
+        "y": 18,
+        "border": 6,
+        "outline": 12,
+        "offset": -6
+      },
+      {
+        "x": 230,
+        "y": 18,
+        "border": 0,
+        "outline": 12,
+        "offset": 0
+      }
+    ],
+    "stroke-paints": {
+      "editor": [
+        51,
+        51,
+        166
+      ],
+      "preview": [
+        51,
+        51,
+        166
+      ],
+      "pngStroke": [
+        51,
+        50,
+        165
+      ]
+    },
+    "figma-capsule": {
+      "native": true,
+      "zoomed": false,
+      "recovered": true,
+      "zoomedOut": {
+        "width": 1.47998046875,
+        "raster": false
+      },
+      "clipped": [
+        255,
+        255,
+        255
+      ]
+    },
+    "booleans": {
+      "modes": [
+        "union",
+        "subtract",
+        "intersect",
+        "exclude"
+      ],
+      "editableOperand": true,
+      "flattenUndo": true,
+      "path": "M80,0v10.76063c-21.70991,3.35466 -38,17.40986 -38,34.23937c0,9.79344 5.51635,18.64741 14.40698,25h-56.40698v-70zM80,70v-59.23937c3.22558,-0.49842 6.57079,-0.76063 10,-0.76063c26.50967,0 48,15.67003 48,35c0,19.32997 -21.49033,35 -48,35c-13.07866,0 -24.93563,-3.81406 -33.59302,-10z"
+    },
+    "shapes": {
+      "starPoints": 7,
+      "innerRadius": 0.3,
+      "polygonSides": 6,
+      "snappedLine": true,
+      "undoRestoredParameters": true
+    },
+    "container-rules": {
+      "widths": [
+        {
+          "width": 375,
+          "cols": 1,
+          "pad": 8,
+          "radius": 4,
+          "opacity": 0.8,
+          "fill": "rgb(51, 68, 85)",
+          "innerOpacity": 1,
+          "row": 6,
+          "gap": 8,
+          "next": [
+            8,
+            74,
+            359,
+            60
+          ],
+          "inner": [
+            26,
+            7,
+            10,
+            24
+          ],
+          "tileWidth": 359,
+          "tileGap": 9
+        },
+        {
+          "width": 390,
+          "cols": 1,
+          "pad": 8,
+          "radius": 4,
+          "opacity": 0.8,
+          "fill": "rgb(51, 68, 85)",
+          "innerOpacity": 1,
+          "row": 6,
+          "gap": 8,
+          "next": [
+            8,
+            74,
+            374,
+            60
+          ],
+          "inner": [
+            26,
+            7,
+            10,
+            24
+          ],
+          "tileWidth": 374,
+          "tileGap": 9
+        },
+        {
+          "width": 768,
+          "cols": 2,
+          "pad": 16,
+          "radius": 12,
+          "opacity": 0.8,
+          "fill": "rgb(102, 119, 136)",
+          "innerOpacity": 1,
+          "row": 12,
+          "gap": 12,
+          "next": [
+            390,
+            16,
+            362,
+            60
+          ],
+          "inner": [
+            26,
+            7,
+            10,
+            24
+          ],
+          "tileWidth": 362,
+          "tileGap": 9
+        },
+        {
+          "width": 1024,
+          "cols": 4,
+          "pad": 24,
+          "radius": 0,
+          "opacity": 1,
+          "fill": "rgb(255, 255, 255)",
+          "innerOpacity": 0.6,
+          "row": 12,
+          "gap": 16,
+          "next": [
+            272,
+            24,
+            232,
+            60
+          ],
+          "inner": [
+            15,
+            3,
+            10,
+            24
+          ],
+          "tileWidth": 232,
+          "tileGap": 2
+        },
+        {
+          "width": 1440,
+          "cols": 4,
+          "pad": 24,
+          "radius": 0,
+          "opacity": 1,
+          "fill": "rgb(255, 255, 255)",
+          "innerOpacity": 1,
+          "row": 12,
+          "gap": 16,
+          "next": [
+            376,
+            24,
+            336,
+            60
+          ],
+          "inner": [
+            26,
+            7,
+            10,
+            24
+          ],
+          "tileWidth": 336,
+          "tileGap": 9
+        },
+        {
+          "width": 390,
+          "cols": 1,
+          "pad": 8,
+          "radius": 4,
+          "opacity": 0.8,
+          "fill": "rgb(51, 68, 85)",
+          "innerOpacity": 1,
+          "row": 6,
+          "gap": 8,
+          "next": [
+            8,
+            74,
+            374,
+            60
+          ],
+          "inner": [
+            26,
+            7,
+            10,
+            24
+          ],
+          "tileWidth": 374,
+          "tileGap": 9
+        }
+      ],
+      "secondPage": "rgb(51, 34, 17)"
+    },
+    "responsive": [
+      {
+        "board": [
+          0,
+          0,
+          375,
+          400
+        ],
+        "badge": [
+          295,
+          8,
+          60,
+          12
+        ],
+        "grid": [
+          20,
+          30,
+          335,
+          340
+        ],
+        "cell0": [
+          30,
+          40,
+          315,
+          40
+        ],
+        "cell1": [
+          30,
+          90,
+          315,
+          42
+        ],
+        "cell5": [
+          30,
+          310,
+          315,
+          50
+        ]
+      },
+      {
+        "board": [
+          0,
+          0,
+          390,
+          400
+        ],
+        "badge": [
+          310,
+          8,
+          60,
+          12
+        ],
+        "grid": [
+          20,
+          30,
+          350,
+          178
+        ],
+        "cell0": [
+          30,
+          40,
+          160,
+          40
+        ],
+        "cell1": [
+          200,
+          40,
+          160,
+          42
+        ],
+        "cell5": [
+          200,
+          148,
+          160,
+          50
+        ]
+      },
+      {
+        "board": [
+          0,
+          0,
+          768,
+          400
+        ],
+        "badge": [
+          688,
+          8,
+          60,
+          12
+        ],
+        "grid": [
+          20,
+          30,
+          728,
+          126
+        ],
+        "cell0": [
+          30,
+          40,
+          170,
+          40
+        ],
+        "cell1": [
+          209,
+          40,
+          170,
+          42
+        ],
+        "cell5": [
+          209,
+          96,
+          170,
+          50
+        ]
+      },
+      {
+        "board": [
+          0,
+          0,
+          1024,
+          400
+        ],
+        "badge": [
+          944,
+          8,
+          60,
+          12
+        ],
+        "grid": [
+          20,
+          30,
+          984,
+          128
+        ],
+        "cell0": [
+          30,
+          40,
+          185,
+          40
+        ],
+        "cell1": [
+          225,
+          40,
+          185,
+          42
+        ],
+        "cell5": [
+          30,
+          98,
+          185,
+          50
+        ]
+      },
+      {
+        "board": [
+          0,
+          0,
+          1440,
+          400
+        ],
+        "badge": [
+          1360,
+          8,
+          60,
+          12
+        ],
+        "grid": [
+          20,
+          30,
+          1400,
+          70
+        ],
+        "cell0": [
+          30,
+          40,
+          222,
+          40
+        ],
+        "cell1": [
+          262,
+          40,
+          222,
+          42
+        ],
+        "cell5": [
+          1188,
+          40,
+          222,
+          50
+        ]
+      }
+    ],
+    "canvas-phase2": {
+      "alignmentControls": 8,
+      "boards": 128,
+      "nodes": 2176,
+      "cachedBoards": 128,
+      "liveDOM": 2176,
+      "cachedDOM": 128,
+      "movedAnchors": 2,
+      "bentSegments": 1,
+      "reopenedOutlines": 2,
+      "previewedOutlines": 2
+    }
+  },
+  "exportNames": [
+    "corner-styles",
+    "mobile-glass",
+    "mobile-reference",
+    "mobile-pages",
+    "mobile-phone",
+    "mobile-sample",
+    "mobile-gallery",
+    "stroke",
+    "stroke-paints",
+    "boolean",
+    "shapes",
+    "container-rules",
+    "responsive",
+    "canvas-phase2"
+  ],
+  "pixels": {
+    "width": 920,
+    "height": 624,
+    "chromium": {
+      "different": 0,
+      "maxDelta": 0
+    },
+    "webkitSameSession": {
+      "different": 21,
+      "maxDelta": 1
+    },
+    "scale": 255
+  },
+  "sha256": {
+    "corner-styles.forma": "0b7c86803bcb0ac38825d905d083ce6e43857dc95683d942a9c7ae07bc64d8b1",
+    "corner-styles-check.zip": "0ec8b996ec60a26f9f5e51c5a655d742aca039074cecc3b93f45576a515f6b8a",
+    "corner-styles.svg": "b18c326e144397a19bd83103e912143b54a404042f935141bf82d2d9222255c9",
+    "corner-styles-preview.png": "571954e741866cb876e56fc400ccb3be0f0ef346d3608b64091aa4bb26a551dd",
+    "corner-styles-runtime.png": "571954e741866cb876e56fc400ccb3be0f0ef346d3608b64091aa4bb26a551dd",
+    "webkit-preview.png": "cd0d8147fd38ff2f8227b292f905a148655fa21d7bf02e2ce301cd073746a7aa",
+    "webkit-react.png": "65b0c2e03b595d228b5804dc831d80594f83f8d8a83f6436a35b4481ce1e0fef",
+    "Forma-Corners.html": "7b3bc63c7266a5d0d6fe6b54f3814184bec822305667aee02ea376d28f0ff343"
+  }
+}

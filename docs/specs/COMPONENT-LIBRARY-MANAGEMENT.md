@@ -1,9 +1,11 @@
 # Forma 组件库管理与内置多体系规范
 
-- **最近更新**：2026-12-12
+- **最近更新**：2026-12-20
 - **状态**：已实施并验收
 - **关联源码**：`src/design-system/catalog.ts`、`src/design-system/mobile.ts`、`src/design-system/material3.ts`、`src/design-system/antd5.ts`、`src/design-system/shadcn.ts`、`src/domain/library-packaging.ts`、`src/domain/commands.ts`、`src/infrastructure/library-catalog-store.ts`、`src/infrastructure/design-import/library-extract-worker.ts`、`src/editor/AssetsPanel.tsx`、`src/editor/LibraryManagerModal.tsx`、`src/editor/assets-panel.css`
-- **验收方式**：单元测试（425/425，含 51 项新增单测）+ 浏览器端到端验收（9/9，含 `assets-libraries`）+ 导出多体系 React ZIP 工程独立安装构建运行（[实拍证据](../evidence/2026-11-25/assets-and-libraries/)）
+- **液态玻璃** [2026-12-20 的筛选与兼容约定](../MOBILE-LIBRARY.md#试用液态玻璃)覆盖 43 类组件、208 个变体和 12 套页面。组件详情的流光和条纹背景可供 WebKit 取样。预览底图和光学遮罩不参与插入、入库或快照比较。旧的 r2 原始定义缺少预设时可复用已有快照。自定义参数或显式关闭导致定义不同时，导入保留原快照并分配独立 ID。
+- **移动设计系统验收** 见[主屏与月历验收](../evidence/2026-12-20/ios-glass-reference/REPORT.md)，覆盖 112 类组件与 764 个变体。保留[首轮记录](../evidence/2026-12-19/mobile-library/REPORT.md)。
+- **2026-11-25 原验收方式**：单元测试（425/425，含 51 项新增单测）+ 浏览器端到端验收（9/9，含 `assets-libraries`）+ 导出多体系 React ZIP 工程独立安装构建运行（[实拍证据](../evidence/2026-11-25/assets-and-libraries/)）
 
 **2026-12-12**　选中图层时语义色默认绑定变量，首次使用只带入所需变量和集合。需要固定颜色可选「仅应用色值」。[操作、限制与验收](DELIVERY-RELIABILITY.md)
 
@@ -11,7 +13,7 @@
 
 ## 一、目标与定位
 
-Forma 组件库管理体系旨在为设计师提供对标 Figma Libraries 的专业资产治理能力，同时内置覆盖 iOS、Android、Web 中后台与现代 SaaS 四大主流生态的可编辑离线组件库（合计 **98 类组件、686 个明暗变体、10 套整页模板**），并确保手动编辑、变量换肤、AI Agent 检索与 React/TS 工程交付共用同一套可信组件快照（`forma/library` v1）。
+Forma 组件库管理体系旨在为设计师提供对标 Figma Libraries 的专业资产治理能力，同时内置覆盖 iOS、Android、Web 中后台与现代 SaaS 四大主流生态的可编辑离线组件库（合计 **154 类组件、1,062 个明暗变体、26 套整页模板**），并确保手动编辑、变量换肤、AI Agent 检索与 React/TS 工程交付共用同一套可信组件快照（`forma/library` v1）。
 
 ---
 
@@ -21,7 +23,7 @@ Forma 组件库管理体系旨在为设计师提供对标 Figma Libraries 的专
 
 | 组件库 | 稳定 ID | 平台定位 | 默认启用 | 实测规模与参考体系 |
 | --- | --- | --- | --- | --- |
-| **Forma Mobile (iOS)** | `forma-mobile-v1` | iOS / iPadOS | 是 | **44 类组件、290 变体**、10 语义色（Light/Dark）、7 级字阶、4 套整页模板（参考 Apple HIG 组织方式） |
+| [**Forma Mobile**](../MOBILE-LIBRARY.md) | `forma-mobile-v1` | iOS / iPadOS | 是 | **112 类组件、764 变体**、25 个语义色、7 级字阶、14 套 iOS 与 9 套 iPadOS 明暗整页。支持设备与用途组合检索、放大预览和原生设计稿复用。 |
 | **Material Design 3** | `forma-material3-v1` | Android / M3 | 按需启用 | **18 类核心组件、136 变体**（按钮、FAB、分段按钮、输入框、搜索栏、开关、复选框、芯片、滑块、顶栏、底栏、标签页、卡片、列表项、对话框、轻提示、进度指示等）、M3 语义色系（Light/Dark）、8 级 M3 字阶、2 套 Android 整页模板 |
 | **Ant Design 5** | `forma-antd5-v1` | Web 中后台 | 按需启用 | **20 类企业中后台组件、156 变体**（按钮、标签、徽标、头像、输入、选择、开关、多选、单选组、表单项、侧栏菜单、面包屑、标签页、分页器、步骤条、卡片、统计卡、数据表格、警告提示、弹窗）、AntD v5 Seed/Map 语义色（Light/Dark）、7 级字阶、2 套 1440×900 中后台模板 |
 | **shadcn/ui** | `forma-shadcn-v1` | 现代 Web / SaaS | 按需启用 | **16 类现代 Web 组件、104 变体**（Button、Badge、Input、Select、Switch、Checkbox、Tabs、Card、Alert、Dialog、Command Palette、Avatar Item、Data Table Card、Dropdown、Toast、App Sidebar）、Zinc 明暗语义色、8 级字阶、2 套 1440×900 SaaS 模板 |

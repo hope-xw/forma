@@ -1,6 +1,6 @@
+import { runtimeSources } from "./runtime-sources";
 import test from "node:test";
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
 import ts from "typescript";
 import { createStarter } from "../src/domain/seed";
 import {
@@ -241,13 +241,7 @@ test("material and typography styles are shared by canvas and exported React", (
 });
 test("generated interactive project compiles syntactically and carries independent runtime source", () => {
   const { doc } = insert(blank(), "toggle", "Light-On-Default");
-  const files = reactProjectFiles(
-    doc,
-    readFileSync(
-      new URL("../src/runtime/FormaRuntime.tsx", import.meta.url),
-      "utf8",
-    ),
-  );
+  const files = reactProjectFiles(doc, runtimeSources);
   for (const [name, source] of Object.entries(files).filter(([name]) =>
     name.endsWith("tsx"),
   )) {

@@ -1,0 +1,47 @@
+{
+  "simulatedWebKitPreferences": {
+    "begin": [
+      "live",
+      "live",
+      "live",
+      "live",
+      "live",
+      "live",
+      "fallback"
+    ],
+    "motion": [
+      "",
+      "",
+      ""
+    ],
+    "opaque": {
+      "paint": 0,
+      "colors": "rgb(32, 39, 52)",
+      "count": 7,
+      "filter": "none"
+    },
+    "return": [
+      "live",
+      "live",
+      "live",
+      "live",
+      "live",
+      "live",
+      "fallback"
+    ]
+  },
+  "simulatedMissingSupports": {
+    "engine": "Chromium 156.0.8078.79",
+    "profile": "CSS.supports disabled",
+    "count": 6,
+    "style": {
+      "filter": "blur(6.5px) saturate(1.24)",
+      "tint": "color(srgb 0.12549 0.152941 0.203922 / 0.516621)",
+      "shine": true,
+      "pointer": "none",
+      "clones": 0
+    },
+    "forcedColors": true,
+    "errors": []
+  }
+}

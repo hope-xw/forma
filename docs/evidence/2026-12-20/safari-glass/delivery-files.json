@@ -1,0 +1,38 @@
+{
+  "Forma-Liquid-Glass-React.zip": {
+    "bytes": 101941,
+    "sha256": "f19d2b4f40c7f9373982896c933d267750cb2e09bd9a6a4a2686ff61dbe74b89"
+  },
+  "Forma-Liquid-Glass.forma": {
+    "bytes": 13043,
+    "sha256": "84c0a02ba7c155c65c7c66ca8b4799f3ed7cdc409f9a9d8728936dd5ba63c2ff"
+  },
+  "Forma-Liquid-Glass.html": {
+    "bytes": 677654,
+    "sha256": "c3f1b6fbd920f6ddd377e3e471a86388173a41bf5e64604f264c6765b4cc6627"
+  },
+  "Forma-Liquid-Glass.mp4": {
+    "bytes": 2702170,
+    "sha256": "4d6176714f2df4afaa145a695c7755c20851cf2f0ca5cba5d301b11d6a9a7a76"
+  },
+  "Forma-Liquid-Glass.png": {
+    "bytes": 666593,
+    "sha256": "51570fefe132472f8ce9185bd6164b4fd658ddc45cff49e53f7c8339ca2c2a23"
+  },
+  "Forma-Mobile-Kit.zip": {
+    "bytes": 19684014,
+    "sha256": "7b06e1f710de5e18d2f44d8e8df852d08b9bc97794b97642e64d8c095d62430e"
+  },
+  "Forma-Mobile.forma": {
+    "bytes": 565891,
+    "sha256": "38add330766a1ce30d33bea8d6d2734aaba8c93fb0bcca5ed3e0f6c2d158bfaf"
+  },
+  "Forma-Mobile.forma-library.json": {
+    "bytes": 5238662,
+    "sha256": "7e0354a4e27657e95ecf693937d2c3df44398e897a6e7b97e4f906cf7b19f130"
+  },
+  "Forma-Mobile.html": {
+    "bytes": 17647217,
+    "sha256": "a1e2787ff7f4a288f24fc9334058d45de0e8769566c9d17e839e5fb80713d13f"
+  }
+}

@@ -1,13 +1,13 @@
 # 设计与原型属性栏
 
-- **最近更新日期**　2026-12-19
+- **最近更新日期**　2026-12-20
 - **状态**：已实施并验收（[本次范围](../initiatives/2026-12-19-selection-review/TASKS.md)）
 - **关联源码**　[Inspector](../../src/editor/Inspector.tsx) · [PrototypeInspector](../../src/editor/PrototypeInspector.tsx) · [共享样式](../../src/editor/inspector-controls.css) · [专用面板](../../src/editor/inspector-details.css) · [原型样式](../../src/editor/prototype-inspector.css)
 
 ## 选区切换与输入安全
 
 - 面板内聚焦按钮或折叠标题时，Backspace、Delete、方向键、`[` 和 `]` 不删除、不移动、不重排画布内容，也不改变已选锚点。Enter 展开摘要后焦点落回该交互的标题。点矢量锚点后焦点交还画布，Shift + 方向键仍可移动共享节点。图层树 Delete 与撤销保持可用。实现见 [键盘边界](../../src/editor/inspector-keys.ts)。
-- [滑块取消](../../src/editor/useRangeGesture.ts)覆盖圆角平滑与调色。字体轴独立处理相同的取消行为。拖动期间按 Esc，保持按下继续移动再松开，原值和历史不变。正常提交后撤销一次回到起点。
+- [滑块取消](../../src/editor/useRangeGesture.ts)覆盖[圆角平滑、液态玻璃](EDITOR-UI-CONTROLS.md#圆角类型)与调色。字体轴独立处理相同的取消行为。拖动期间按 Esc，保持按下继续移动再松开，原值和历史不变。正常提交后撤销一次回到起点。
 - 受保护的父级显示真实名称，禁用约束点不抢焦点。改父级时保护变体内已有的修改。多选父级不同才显示混合值。编组子层坐标相对组内原点，最外侧子层移动时悬停可查看边界随动说明。[组缩放](../../src/domain/group-resize.ts)按子层边界计算，存在受保护的子层时停用相应尺寸修改。
 - 每项断点保留自己的草稿，删除一行不将无效值带到下一行。滑块和步进器初始值的方向键按已设置的步长调整。例如步长 5，当前值 5，向上得到 10。
 - 同名渐变色标分别绑定。描边色标仅展示作用域可用于描边的变量。参考网格复用取色器，保留颜色格式和独立透明度。无效小数不做前缀解析。重开变量选择时清空搜索。

@@ -65,6 +65,16 @@ npm run dev
 
 两种操作都需要保留原工程中的 `forma-project.json` 和 `design.forma.json`。打包源码时排除 `node_modules`、`dist` 和 `.git`。回写依赖 Forma 生成的图层标识，无法把任意 React 应用还原成设计稿。[工程更新与回写规则](docs/specs/REACT-PROJECT-UPDATES.md) · [样例往返实测](docs/evidence/2026-11-30/pixel-fidelity/REPORT.md)
 
+## 从 iOS 与 iPadOS 设计系统起稿
+
+在工作台左侧或「资源 → 页面」顶部选择「iOS 与 iPadOS 设计系统」，也可以[下载可编辑样例](public/examples/Forma-Mobile.forma)再从文件菜单打开。前八页并排展示 14 套手机和 9 套平板布局的明暗外观。第九页是颜色和字体，后十页可直接复制组件实例。点击顶栏「预览」，在 01、03、06、08 页试用引导登录、锁屏通知、日历表单、平板外观与主屏月历五组交互。
+
+在「资源 → 页面」搜索「iPad 竖屏」或「iPhone 390 日程」。单击缩略图插入，或点右下角放大，切换浅色和深色后再插入。从「资源 → 组件」搜索「邮件摘要」，插入后可以在右侧改发件人和主题。[查看移动组件库用法](docs/MOBILE-LIBRARY.md)
+
+在组件分类或页面的体系下拉框选「液态玻璃」，可以找到 43 类组件和 12 套页面。先试「手机 · 主屏幕与程序坞」「手机 · 月历与浮动工具栏」或「平板 · 主屏与日程小组件」。选中玻璃图层，从「效果 → 液态玻璃」改透光、折射和高光。组件详情可切换条纹，左右拖动观察边缘。用纯色检查边缘与中心的明暗，再用条纹观察折射。[离线调节并下载单页稿](docs/evidence/2026-12-20/ios-glass-reference/Forma-iOS-Glass.html) · [主屏与月历实测](docs/evidence/2026-12-20/ios-glass-reference/pair.png) · [WebKit 动态对照](docs/evidence/2026-12-20/safari-glass/Forma-Liquid-Glass.mp4) · [同一背景下的前后对比](docs/evidence/2026-12-20/safari-glass/comparison.png)
+
+选中画板、矩形或按钮，在「外观 → 圆角类型」切换常规、iOS 连续、超椭圆或自定义。可先下载[可编辑的同半径对照稿](docs/evidence/2026-12-20/ios-corner-styles/corner-styles.forma)，也可下载[单文件对照页](docs/evidence/2026-12-20/ios-corner-styles/Forma-Corners.html)，用浏览器打开后放大比较曲线。
+
 ## 使用 Forma AI
 
 在空白画布上，可以让「AI 设计助手」起草多页流程。选中已有图层后，也可以限定修改范围，例如只改卡片文案和按钮跳转。生成的图层可以继续手动编辑。

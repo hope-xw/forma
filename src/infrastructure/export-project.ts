@@ -9,7 +9,12 @@ import {
   inspectSourceRevision,
 } from "./project-revision";
 import { Zip, ZipDeflate, ZipPassThrough, strToU8 } from "fflate";
-import runtimeSource from "../runtime/FormaRuntime.tsx?raw";
+import viewSource from "../runtime/FormaRuntime.tsx?raw";
+import glassSource from "../runtime/LiquidGlass.tsx?raw";
+import cornerSource from "../runtime/CornerSurface.tsx?raw";
+import geometrySource from "../domain/smooth-corners.ts?raw";
+import strokeGeometrySource from "../domain/stroke-geometry.ts?raw";
+import artworkSource from "../runtime/glass-artwork.ts?raw";
 import playerSource from "../runtime/PrototypePlayer.tsx?raw";
 import machineSource from "../runtime/prototype-machine.ts?raw";
 import routerSource from "../runtime/FileRouter.tsx?raw";
@@ -25,6 +30,15 @@ import type { DesignDocument } from "../domain/document";
 import type { ProtectedFlow } from "../domain/protected-flow";
 import { attachFlowCheck, type FlowExport } from "./flow-check";
 import checker from "./flow-check.mjs.txt?raw";
+
+const runtimeSource = {
+  "src/FormaRuntime.tsx": viewSource,
+  "src/LiquidGlass.tsx": glassSource,
+  "src/CornerSurface.tsx": cornerSource,
+  "domain/smooth-corners.ts": geometrySource,
+  "domain/stroke-geometry.ts": strokeGeometrySource,
+  "src/glass-artwork.ts": artworkSource,
+};
 
 async function projectArchive(
   document: DesignDocument,

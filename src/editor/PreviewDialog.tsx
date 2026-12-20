@@ -1,6 +1,8 @@
 import { useModalDialog } from "./useModalDialog";
 import { usePreviewFlow, type PreviewFlowControl } from "./PreviewFlow";
 import { layoutBounds } from "../domain/geometry";
+import { resolveNode } from "../domain/design-system";
+import { cornerBacking } from "../domain/stroke";
 import {
   useEffect,
   useLayoutEffect,
@@ -205,6 +207,17 @@ export function PreviewDialog({
         ? stageW / width
         : Math.min(1, stageW / width, stageH / height);
 
+  const shown =
+    boards[currentIdx] && resolveNode(document, boards[currentIdx]).style;
+  // Match the white backing plate to clipped artboards at the preview zoom.
+  const plainFrame =
+    shown?.clipContent && (shown.radius || shown.corners)
+      ? cornerBacking(shown, width, height, scale)
+      : undefined;
+  // A clip on the theater itself would cut off its shadow and prevent a
+  // prototype overlay from reaching beyond a corner. Clip only the paper.
+  const paper = plainFrame?.clipPath;
+
   return (
     <div
       className="modal-backdrop"
@@ -406,9 +419,36 @@ export function PreviewDialog({
                           display: "flex",
                           flexDirection: "column",
                         }
-                      : undefined
+                      : paper && shown
+                        ? {
+                            ...cornerBacking(
+                              shown,
+                              width,
+                              height,
+                              scale,
+                              false,
+                            ),
+                            position: "relative",
+                            isolation: "isolate",
+                            background: "transparent",
+                          }
+                        : plainFrame
               }
             >
+              {bezel === "none" && paper && (
+                <span
+                  data-frame-backing=""
+                  aria-hidden="true"
+                  style={{
+                    position: "absolute",
+                    inset: 0,
+                    pointerEvents: "none",
+                    zIndex: -1,
+                    background: "#fff",
+                    clipPath: paper,
+                  }}
+                />
+              )}
               {bezel === "iphone16" && (
                 <div
                   aria-hidden="true"

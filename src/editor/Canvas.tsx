@@ -13,6 +13,7 @@ import {
   type MinimapNodeSummary,
 } from "../application/minimap-layout";
 import { buildSpatialIndex } from "../domain/spatial-index";
+import { cornerBacking } from "../domain/stroke";
 import { CanvasOverlayHud } from "./CanvasOverlayHud";
 import { CanvasMinimap } from "./CanvasMinimap";
 import { CanvasPinOverlay } from "./CanvasPinOverlay";
@@ -2742,7 +2743,7 @@ export function Canvas({
                       width: rect.width,
                       height: rect.height,
                       background: summaryFill(e.doc, resolved),
-                      borderRadius: resolved.style.radius,
+                      ...cornerBacking(resolved.style, rect.width, rect.height),
                       pointerEvents: "none",
                     }}
                   />

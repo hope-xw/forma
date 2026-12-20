@@ -559,6 +559,33 @@
   .mode-row > span {
     color: var(--ui-muted);
   }
+  .liquid-controls {
+    display: grid;
+    gap: 5px;
+    margin: 7px 0;
+    font-size: 11px;
+  }
+  .liquid-mode,
+  .liquid-adjust {
+    display: grid;
+    grid-template-columns: 70px minmax(0, 1fr);
+    align-items: center;
+    gap: 8px;
+  }
+  .liquid-adjust {
+    grid-template-columns: 32px minmax(0, 1fr) 62px;
+  }
+  .liquid-adjust input[type="range"] {
+    width: 100%;
+    min-width: 0;
+    margin: 0;
+  }
+  .liquid-adjust .property-field {
+    padding: 0 5px;
+  }
+  .liquid-adjust .property-field input {
+    text-align: right;
+  }
   .effect-detail {
     background: var(--ui-field);
     border-radius: 5px;
@@ -2333,5 +2360,22 @@
     margin-right: 4px;
     border: 1px solid #0002;
     border-radius: 2px;
+  }
+}
+
+@layer panels {
+  .liquid-adjust input[type="range"] {
+    height: 24px;
+    padding: 0;
+    border: none;
+    box-shadow: none;
+    border-radius: 4px;
+  }
+  .liquid-adjust input[type="range"]:focus-visible {
+    outline: 1px solid var(--ui-accent);
+  }
+  .liquid-adjust input[type="range"]:disabled {
+    opacity: 0.45;
+    cursor: default;
   }
 }

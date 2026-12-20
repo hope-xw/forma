@@ -1,3 +1,4 @@
+import { mobileGlassInk, mobileGlassPreset } from "./liquid-glass";
 import { currentTextLayout } from "./text-shape";
 import { materializeSlots, variantFor, type SlotRef } from "./component-slots";
 import {
@@ -11,10 +12,82 @@ import {
   parseLibrary,
   type ComponentLibrary,
   type ComponentVariant,
+  type LibraryComponent,
 } from "./library-schema";
 import type { Operation } from "./commands";
 import { ancestors, isLocked, subtreeIds } from "./tree";
 import { layoutBounds, type Point } from "./geometry";
+
+// Generated alpha values (such as the sine wave in the music card) can differ
+// by a final bit between JS engines. Keep the saved definition in that case.
+// Older Mobile r2 snapshots lack the optional curve or optical preset. Reuse those
+// definitions only when all the authored fallback layers still agree.
+function sameComponent(
+  saved: LibraryComponent,
+  incoming: LibraryComponent,
+  mobile: boolean,
+) {
+  if (saved === incoming) return true;
+  const original = JSON.stringify(saved);
+  if (original === JSON.stringify(incoming)) return true;
+  if (saved.variants.length !== incoming.variants.length) return false;
+  const copy = structuredClone(incoming);
+  for (const [i, variant] of copy.variants.entries()) {
+    const previous = saved.variants[i];
+    if (
+      previous.id !== variant.id ||
+      previous.nodes.length !== variant.nodes.length
+    )
+      return false;
+    const legacyPlates = new Set(
+      mobile
+        ? previous.nodes
+            .filter((n) => n.style.backdropBlur && !n.style.liquidGlass)
+            .map((n) => n.id)
+        : [],
+    );
+    for (const [j, node] of variant.nodes.entries()) {
+      const prior = previous.nodes[j].style;
+      if (
+        mobile &&
+        !prior.cornerCurve &&
+        node.style.cornerCurve === "continuous"
+      )
+        delete node.style.cornerCurve;
+      const ink = previous.nodes[j].variableBindings?.color;
+      if (
+        ink &&
+        node.parentId &&
+        legacyPlates.has(node.parentId) &&
+        node.variableBindings?.color &&
+        mobileGlassInk.get(ink) === node.variableBindings.color
+      )
+        node.variableBindings.color = ink;
+      if (
+        mobile &&
+        !prior.liquidGlass &&
+        node.style.liquidGlass &&
+        JSON.stringify(node.style.liquidGlass) ===
+          JSON.stringify(mobileGlassPreset(prior))
+      )
+        delete node.style.liquidGlass;
+      const opacity = prior.opacity;
+      if (opacity === node.style.opacity) continue;
+      if (
+        opacity === undefined ||
+        node.style.opacity === undefined ||
+        opacity === 0 ||
+        node.style.opacity === 0 ||
+        opacity === 1 ||
+        node.style.opacity === 1 ||
+        Math.abs(opacity - node.style.opacity) > Number.EPSILON
+      )
+        return false;
+      node.style.opacity = opacity;
+    }
+  }
+  return original === JSON.stringify(copy);
+}
 
 export function installLibrary(doc: DesignDocument, input: unknown) {
   const library = parseLibrary(input);
@@ -24,7 +97,14 @@ export function installLibrary(doc: DesignDocument, input: unknown) {
       existing.revision === library.revision &&
       existing.components.every((c) => {
         const other = library.components.find((n) => n.id === c.id);
-        return !other || JSON.stringify(c) === JSON.stringify(other);
+        return (
+          !other ||
+          sameComponent(
+            c,
+            other,
+            library.id === "forma-mobile-v1" && library.revision === 2,
+          )
+        );
       });
     if (canMerge)
       library.components = [
@@ -108,7 +188,11 @@ export function instantiateComponent(
 ) {
   const { library: installed, system } = integrateLibrarySystem(
     doc,
-    installLibrary(doc, library),
+    // A template can place many siblings from the same validated snapshot.
+    // External inputs still go through the full parse and conflict checks.
+    doc.libraries?.[library.id] === library
+      ? library
+      : installLibrary(doc, library),
   );
   const component = installed.components.find((c) => c.id === componentId);
   const variant = component?.variants.find((v) => v.id === variantId);
@@ -123,6 +207,7 @@ export function instantiateComponent(
   for (const [id, image] of Object.entries(installed.images ?? {}))
     if (!doc.images?.[id]) operations.push({ type: "putImage", id, image });
   if (
+    doc.libraries?.[installed.id] !== installed &&
     JSON.stringify(doc.libraries?.[installed.id]) !== JSON.stringify(installed)
   )
     operations.push({ type: "putLibrary", library: installed });

@@ -1,0 +1,35 @@
+{
+  "count": 34,
+  "frame": [
+    0,
+    50,
+    1380,
+    898
+  ],
+  "rect": [
+    764.8760986328125,
+    318.6311950683594,
+    421.872802734375,
+    121.20101928710938
+  ],
+  "size": [
+    1380,
+    948
+  ],
+  "stripes": {
+    "top": 22.51,
+    "bottom": 26.52,
+    "center": 0.0
+  },
+  "document": {
+    "filename": "Forma-主屏-浅色.forma",
+    "length": 38169,
+    "count": 18,
+    "active": {
+      "visible": true,
+      "transmission": 86,
+      "refraction": 75,
+      "highlight": 98
+    }
+  }
+}

@@ -1190,6 +1190,7 @@ test("clamps extreme CSS at the document schema boundaries and omits zero-area g
       [500, 1000, 900, 200, 100],
     );
     const t = doc.nodes.find((n) => n.name === "Tile")!.style;
+    assert.equal(t.cornerCurve, "squircle");
     assert.deepEqual(
       [t.strokeSides?.top, t.radius, t.blur, t.backdropBlur, t.cornerSmoothing],
       [64, 10000, 100, 512, 0.6],

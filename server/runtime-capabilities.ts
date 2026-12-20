@@ -324,7 +324,8 @@ export function exportReactCode(
   }
   const dependencies = new Set<string>();
   if (!project) {
-    dependencies.add("src/FormaRuntime.tsx");
+    for (const name of Object.keys(reactSources().runtime))
+      dependencies.add(name);
     if (files["src/DesignPage.tsx"].includes('from "./PrototypePlayer"')) {
       dependencies.add("src/PrototypePlayer.tsx");
       dependencies.add("src/prototype-machine.ts");

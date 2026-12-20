@@ -1,7 +1,7 @@
+import { runtimeSources } from "./runtime-sources";
 import assert from "node:assert/strict";
 import test, { type TestContext } from "node:test";
 import { registerHooks } from "node:module";
-import { readFileSync } from "node:fs";
 import { DOMParser } from "@xmldom/xmldom";
 import { act, createElement } from "react";
 import { createRoot } from "react-dom/client";
@@ -473,10 +473,7 @@ test("native radius and spacing variables survive partial edits, mode changes an
         left: 11,
       });
       const css = symbolicNodeCss(changed, raw, nodeCss(raw, changed));
-      const files = reactProjectFiles(
-        changed,
-        readFileSync("src/runtime/FormaRuntime.tsx", "utf8"),
-      );
+      const files = reactProjectFiles(changed, runtimeSources);
       const react = files["src/DesignPage.tsx"];
       for (const key of [
         "borderTopLeftRadius",

@@ -1,0 +1,22 @@
+{
+  "kitBytes": 16702084,
+  "entries": 68,
+  "rawLibraryMatchesBuiltin": true,
+  "templates": 46,
+  "templateLayers": 6418,
+  "templateInstances": 582,
+  "Forma-Corners.forma": {
+    "pages": 1,
+    "boards": 1,
+    "layers": 38,
+    "instances": 0,
+    "continuous": 5
+  },
+  "Forma-Mobile-Corners.forma": {
+    "pages": 19,
+    "boards": 68,
+    "layers": 10026,
+    "instances": 806,
+    "continuous": 2486
+  }
+}

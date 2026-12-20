@@ -35,6 +35,12 @@ const names = chosen.length
       "library-tokens",
       "token-apply",
       "assets-libraries",
+      "mobile-pages",
+      "mobile-glass",
+      "mobile-reference",
+      "corner-styles",
+      "mobile-ink",
+      "mobile-sample",
       "library-subscription",
       "library-publish",
       "component-properties",
@@ -154,7 +160,10 @@ try {
         );
       }
       const baseUrl = process.env.FORMA_URL || "http://127.0.0.1:5173/";
-      const homeBoot = name === "workspace-home" || name === "multi-tab";
+      const homeBoot =
+        name === "workspace-home" ||
+        name === "multi-tab" ||
+        name === "mobile-sample";
       const targetUrl =
         homeBoot || baseUrl.includes("?") ? baseUrl : baseUrl + "?editor=1";
       await page.goto(targetUrl);

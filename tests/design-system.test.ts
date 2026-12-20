@@ -1,13 +1,8 @@
+import { runtimeSources } from "./runtime-sources";
 import test from "node:test";
 import assert from "node:assert/strict";
 import ts from "typescript";
-import {
-  readFileSync,
-  mkdtempSync,
-  rmSync,
-  mkdirSync,
-  writeFileSync,
-} from "node:fs";
+import { mkdtempSync, rmSync, mkdirSync, writeFileSync } from "node:fs";
 import { resolve, dirname } from "node:path";
 import {
   createNode,
@@ -572,10 +567,7 @@ test("exported project contains typed tokens, aliases, modes, composite styles a
       patch: { variableModes: { semantic: "dark" } },
     },
   ]);
-  const files = reactProjectFiles(
-    pageForExport(bound),
-    readFileSync("src/runtime/FormaRuntime.tsx", "utf8"),
-  );
+  const files = reactProjectFiles(pageForExport(bound), runtimeSources);
   assert.ok(files["design-system.json"].includes("alias"));
   assert.ok(
     files["src/tokens.css"].includes(

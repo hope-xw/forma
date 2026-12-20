@@ -95,6 +95,7 @@ export interface WorkspaceHomeProps {
 }
 
 const examples = [
+  { title: "iOS 与 iPadOS 设计系统", params: { example: "forma-mobile" } },
   { title: "SaaS 工作台样例", params: { example: "aura-showcase" } },
   {
     title: "移动设计研究室",
@@ -181,6 +182,7 @@ function returningFromEditor(): string | undefined {
   if (file) return file;
   if (previous.searchParams.get("editor") === "1") return "forma.document.v1";
   const example = previous.searchParams.get("example");
+  if (example === "forma-mobile") return "forma.example.forma-mobile.v1";
   if (example === "aura-showcase") return "forma.example.aura-showcase.v1";
   if (example === "mobile-studio") {
     const edition = previous.searchParams.get("edition");

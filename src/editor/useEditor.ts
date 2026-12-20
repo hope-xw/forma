@@ -702,7 +702,15 @@ export function useEditor(options?: import("./useDocument").EditorFileOptions) {
             void _layout;
             void _gap;
             void _padding;
-            setStyleClipboard(appearance);
+            // An ordinary source may omit every optional corner field.
+            // Pasting it must also clear an earlier curve on the target.
+            setStyleClipboard({
+              ...appearance,
+              corners: style.corners,
+              cornerCurve: style.cornerCurve,
+              cornerSmoothing: style.cornerSmoothing,
+              cornerSmoothingModel: style.cornerSmoothingModel,
+            });
           }
           break;
         }
@@ -1221,6 +1229,9 @@ export function useEditor(options?: import("./useDocument").EditorFileOptions) {
         node.style.width = width;
         node.style.height = height;
         node.style.radius = 0;
+        // Keep a new artboard square until the designer gives it a radius.
+        if (/^i(?:Phone|Pad)\b/.test(name))
+          node.style.cornerCurve = "continuous";
         node.style.clipContent = true;
         apply([{ type: "create", node }]);
         setSelection([node.id]);

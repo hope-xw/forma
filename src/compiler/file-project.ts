@@ -5,6 +5,7 @@ import { ancestors } from "../domain/tree";
 import {
   exportInteractiveReact,
   reactProjectBase,
+  type RuntimeSources,
   unwrapSectionsAndSlices,
 } from "./runtime";
 
@@ -19,7 +20,7 @@ export function wireProjectActions(source: string) {
 export function reactFileProject(
   doc: DesignDocument,
   selection: string[],
-  runtime: string,
+  runtime: RuntimeSources,
   player: Record<string, string>,
   router: string,
   includeDesign = true,

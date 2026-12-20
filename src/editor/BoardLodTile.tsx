@@ -5,6 +5,7 @@ import {
   isBoardLodRenderable,
 } from "../application/board-lod";
 import { resolveNode } from "../domain/design-system";
+import { cornerBacking } from "../domain/stroke";
 import type { DesignDocument, DesignNode } from "../domain/document";
 import type { Rect } from "../domain/geometry";
 import { symbolPaintForView } from "../domain/symbol-background";
@@ -108,11 +109,7 @@ function TileDisplay({
         top: rect.y,
         width: rect.width,
         height: rect.height,
-        borderRadius: s.corners
-          ? [s.corners.tl, s.corners.tr, s.corners.br, s.corners.bl]
-              .map((r) => r + "px")
-              .join(" ")
-          : s.radius,
+        ...cornerBacking(s, rect.width, rect.height, 1, !!s.clipContent),
         background: placeholder.current,
         overflow: s.clipContent ? "hidden" : "visible",
         contain: s.clipContent ? undefined : "layout style",

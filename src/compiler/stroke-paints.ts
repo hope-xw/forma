@@ -1,8 +1,32 @@
 import type { CSSProperties } from "react";
 import type { DesignNode } from "../domain/document";
-import { strokeArtwork, strokeEdges, strokeInset } from "../domain/stroke";
+import { strokeMaskImage } from "../domain/stroke-geometry";
+import { strokeEdges, strokeInset } from "../domain/stroke";
 import { gradientCss } from "./paints";
 import { subtractBlend } from "./subtract-blend";
+
+export function strokeMask(
+  node: DesignNode,
+  insideLayout = true,
+): CSSProperties | undefined {
+  const s = node.style;
+  const mask = strokeMaskImage(s, node.type === "ellipse");
+  if (!mask) return;
+  const { maskImage, outset } = mask;
+  return {
+    position: "absolute",
+    pointerEvents: "none",
+    inset: outset
+      .map(
+        (v, i) =>
+          -(v + (insideLayout ? strokeInset(s, strokeEdges[i]) : 0)) + "px",
+      )
+      .join(" "),
+    maskImage,
+    maskSize: "100% 100%",
+    maskRepeat: "no-repeat",
+  };
+}
 
 // Stroke width, alignment, individual sides and dashes belong to the outline.
 // Every paint on the outline uses the same mask without adding layout borders.
@@ -12,28 +36,8 @@ export function strokePaintLayers(
 ): CSSProperties[] | undefined {
   const s = node.style;
   if (!s.strokePaints?.length || s.strokeVisible === false) return;
-  const { body, outset } = strokeArtwork(
-    s,
-    s.width,
-    s.height,
-    "white",
-    node.type === "ellipse",
-  );
-  if (!body) return;
-  const [t, r, b, l] = outset,
-    w = s.width + l + r,
-    h = s.height + t + b;
-  const svg =
-    '<svg xmlns="http://www.w3.org/2000/svg" width="' +
-    w +
-    '" height="' +
-    h +
-    '" viewBox="' +
-    [-l, -t, w, h].join(" ") +
-    '" preserveAspectRatio="none">' +
-    body +
-    "</svg>";
-  const maskImage = 'url("data:image/svg+xml,' + encodeURIComponent(svg) + '")';
+  const mask = strokeMask(node);
+  if (!mask) return;
   return s.strokePaints
     .filter((p) => p.visible)
     .slice()
@@ -53,14 +57,7 @@ export function strokePaintLayers(
           ? subtractBlend(p.color)
           : undefined;
       return {
-        position: "absolute",
-        pointerEvents: "none",
-        inset: outset
-          .map((v, i) => -(v + strokeInset(s, strokeEdges[i])) + "px")
-          .join(" "),
-        maskImage,
-        maskSize: "100% 100%",
-        maskRepeat: "no-repeat",
+        ...mask,
         opacity,
         ...(filter
           ? { backdropFilter: filter.css, WebkitBackdropFilter: filter.css }

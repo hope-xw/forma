@@ -1,0 +1,302 @@
+{
+  "react": {
+    "duplicates": 0,
+    "ua": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/60.5 Safari/605.1.15",
+    "sampler": [
+      "artwork",
+      "artwork",
+      "artwork",
+      "artwork",
+      "artwork",
+      "artwork"
+    ],
+    "ink": "none",
+    "strength": 49.392,
+    "card": [
+      20,
+      430,
+      350,
+      136
+    ],
+    "screen": [
+      447,
+      844
+    ],
+    "touch": [
+      "pointerdown",
+      "pointerup",
+      "pointercancel",
+      "pointerleave"
+    ],
+    "stripes": {
+      "shift": {
+        "top": 26.2,
+        "bottom": 24.81,
+        "center": 0.0
+      },
+      "movement": {
+        "top": 58.8,
+        "bottom": 61.38,
+        "center": 51.71
+      }
+    },
+    "image": {
+      "shift": {
+        "top": 14.17,
+        "bottom": 10.3,
+        "center": 0.0
+      },
+      "movement": {
+        "top": 73.86,
+        "bottom": 75.11,
+        "center": 65.25
+      }
+    },
+    "transforms": {
+      "shift": {
+        "top": 22.53,
+        "bottom": 21.58,
+        "center": 0.0
+      },
+      "movement": {
+        "top": 71.4,
+        "bottom": 72.86,
+        "center": 64.82
+      }
+    }
+  },
+  "retina": {
+    "react": {
+      "dpr": 2,
+      "card": [
+        20,
+        430,
+        350,
+        136
+      ],
+      "sampler": "artwork",
+      "viewport": [
+        390,
+        844
+      ],
+      "strength": "49.392",
+      "rasterScale": 2.0,
+      "bend": {
+        "top": 26.28,
+        "bottom": 25.66,
+        "center": 0.0
+      },
+      "move": {
+        "top": 64.34,
+        "bottom": 67.44,
+        "center": 64.45
+      }
+    },
+    "390-锁屏": {
+      "samplers": [
+        [
+          "live",
+          "artwork"
+        ],
+        [
+          "live",
+          "artwork"
+        ],
+        [
+          "live",
+          "artwork"
+        ],
+        [
+          "live",
+          "artwork"
+        ],
+        [
+          "live",
+          "artwork"
+        ],
+        [
+          "live",
+          "artwork"
+        ]
+      ],
+      "mode": "锁屏",
+      "inside": true,
+      "screen": [
+        390,
+        844
+      ],
+      "content": 390,
+      "plain": [
+        "true",
+        true,
+        "live"
+      ]
+    },
+    "1194-工作空间": {
+      "samplers": [
+        [
+          "live",
+          "artwork"
+        ],
+        [
+          "live",
+          "artwork"
+        ],
+        [
+          "live",
+          "artwork"
+        ],
+        [
+          "live",
+          "artwork"
+        ],
+        [
+          "live",
+          "artwork"
+        ]
+      ],
+      "mode": "工作空间",
+      "inside": true,
+      "screen": [
+        1194,
+        834
+      ],
+      "content": 1194,
+      "plain": [
+        "true",
+        true,
+        "live"
+      ]
+    },
+    "834-工作空间": {
+      "samplers": [
+        [
+          "live",
+          "artwork"
+        ],
+        [
+          "live",
+          "artwork"
+        ],
+        [
+          "live",
+          "artwork"
+        ],
+        [
+          "live",
+          "artwork"
+        ],
+        [
+          "live",
+          "artwork"
+        ]
+      ],
+      "mode": "工作空间",
+      "inside": true,
+      "screen": [
+        834,
+        868
+      ],
+      "content": 834,
+      "plain": [
+        "true",
+        true,
+        "live"
+      ]
+    },
+    "320-发现": {
+      "samplers": [
+        [
+          "live",
+          "artwork"
+        ],
+        [
+          "live",
+          "artwork"
+        ]
+      ],
+      "mode": "发现",
+      "inside": true,
+      "screen": [
+        320,
+        640
+      ],
+      "content": 320,
+      "plain": [
+        "true",
+        true,
+        "live"
+      ]
+    }
+  },
+  "vector": {
+    "dpr": 2,
+    "size": 390,
+    "scales": [
+      "46.648",
+      "46.648",
+      "59.976",
+      "58.643200000000014",
+      "40.768",
+      "40.768"
+    ],
+    "screen": [
+      1194,
+      844
+    ],
+    "images": [
+      390,
+      844
+    ],
+    "svg": {
+      "top": 7.11,
+      "bottom": 3.38,
+      "center": 0.0
+    },
+    "img": {
+      "top": 7.03,
+      "bottom": 3.23,
+      "center": 0.0
+    },
+    "png": {
+      "top": 0.0,
+      "bottom": 0.0,
+      "center": 0.0
+    }
+  },
+  "catalogue": {
+    "count": 30,
+    "frame": [
+      0,
+      44,
+      1380,
+      904
+    ],
+    "rect": [
+      780.1156005859375,
+      277.92271423339844,
+      391.3978271484375,
+      152.0860137939453
+    ],
+    "size": [
+      1380,
+      948
+    ],
+    "stripes": {
+      "top": 7.19,
+      "bottom": 6.8,
+      "center": 0.0
+    },
+    "document": {
+      "filename": "Forma-锁屏-深色.forma",
+      "length": 12963,
+      "count": 6,
+      "active": {
+        "visible": true,
+        "transmission": 62,
+        "refraction": 75,
+        "highlight": 70
+      }
+    }
+  }
+}

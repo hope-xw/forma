@@ -279,13 +279,21 @@ test("React export compiles starter, scoped subtrees, component variants and tok
   assert.equal(full.delivery.kind, "project");
   assert.deepEqual(full.delivery.requiredFiles, []);
   assert.equal(full.delivery.writeback, false);
+  const runtimeFiles = [
+    "src/FormaRuntime.tsx",
+    "src/LiquidGlass.tsx",
+    "src/CornerSurface.tsx",
+    "domain/smooth-corners.ts",
+    "domain/stroke-geometry.ts",
+    "src/glass-artwork.ts",
+  ];
   for (const name of [
     "package.json",
     "tsconfig.json",
     "index.html",
     "src/main.tsx",
     "src/business.ts",
-    "src/FormaRuntime.tsx",
+    ...runtimeFiles,
   ])
     assert.ok(full.files[name], name);
   assert.ok(!full.files["design.forma.json"]);
@@ -298,7 +306,7 @@ test("React export compiles starter, scoped subtrees, component variants and tok
     includeComponents: false,
   });
   assert.equal(snippet.delivery.kind, "snippet");
-  assert.deepEqual(snippet.delivery.requiredFiles, ["src/FormaRuntime.tsx"]);
+  assert.deepEqual(snippet.delivery.requiredFiles, runtimeFiles);
   assert.ok(!snippet.files["package.json"]);
   assert.equal(fragment.targetName, label.name);
   assert.ok(fragment.files["src/DesignPage.tsx"].includes(label.text));

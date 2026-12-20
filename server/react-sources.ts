@@ -1,10 +1,18 @@
 import { readFileSync } from "node:fs";
+import type { RuntimeSources } from "../src/compiler/runtime";
 
 export function readReactSources() {
   const source = (name: string) =>
     readFileSync(new URL("../src/runtime/" + name, import.meta.url), "utf8");
   return {
-    runtime: source("FormaRuntime.tsx"),
+    runtime: {
+      "src/FormaRuntime.tsx": source("FormaRuntime.tsx"),
+      "src/LiquidGlass.tsx": source("LiquidGlass.tsx"),
+      "src/CornerSurface.tsx": source("CornerSurface.tsx"),
+      "domain/smooth-corners.ts": source("../domain/smooth-corners.ts"),
+      "domain/stroke-geometry.ts": source("../domain/stroke-geometry.ts"),
+      "src/glass-artwork.ts": source("glass-artwork.ts"),
+    } satisfies RuntimeSources,
     player: {
       "src/PrototypePlayer.tsx": source("PrototypePlayer.tsx"),
       "src/prototype-machine.ts": source("prototype-machine.ts"),

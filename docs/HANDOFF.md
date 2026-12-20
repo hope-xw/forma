@@ -1,5 +1,17 @@
 # Forma 设计工具交接文档
 
+**2026-12-20 · 圆角类型（0.35.0）**　选中画框、矩形或按钮，在「外观 → 圆角类型」切换常规、iOS 连续、超椭圆和自定义。用[同半径对照稿](evidence/2026-12-20/ios-corner-styles/corner-styles.forma)看四个图标的差异，或在[整套设计](../public/examples/Forma-Mobile.forma)第 08 页调整文件夹和程序坞。圆钮与胶囊保留原形。已有稿件按原有半径、平滑度和算法显示。0.24.1 另存会丢失新增的类型字段，建议保留原件。
+
+[交互对照](evidence/2026-12-20/ios-corner-styles/Forma-Corners.html) · [WebKit 手机](evidence/2026-12-20/ios-corner-styles/webkit-iphone-2x.png) · [WebKit 平板](evidence/2026-12-20/ios-corner-styles/webkit-ipad-2x.png) · [编辑、兼容与工程验收](evidence/2026-12-20/ios-corner-styles/REPORT.md) · [实现说明](initiatives/2026-12-20-ios-corner-styles/ENGINEERING.md)
+
+本轮的连续曲线为分段拟合。手机和平板的玻璃复测使用 Linux WebKitGTK 2.52.6，仍需在 iPhone 和 iPad 的 Safari 核对系统字体、合成与触摸反馈。本轮工作最初基于 0.24.1，发版前已同步到 0.34.0 的主线。
+
+**2026-12-20 · iOS / iPadOS 与液态玻璃（0.35.0）**　从工作台左侧或「资源 → 页面」打开[整套设计](../public/examples/Forma-Mobile.forma)。按「液态玻璃」筛选可找到 43 类组件、208 个变体和 12 套页面。选中玻璃图层后在「效果」调整透光、折射与高光。[主屏和月历实测](evidence/2026-12-20/ios-glass-reference/REPORT.md) · [交互预览](evidence/2026-12-20/ios-glass-reference/Forma-iOS-Glass.html) · [组件库指南](MOBILE-LIBRARY.md)
+
+完整样例含 19 页、68 张画板、10,026 个图层、806 个实例。第 08 页从主屏 Calendar 图标进入月历，可用加号打开表单，取消返回后用左上角按钮回到主屏。第 09 页有 25 个语义色和 7 级字体，10–19 页可直接选中明暗组件实例。另有引导登录、锁屏会话、日历新建和外观切换四组交互。新增程序坞、文件夹、月历工具栏与日程小组件均可单独复用。
+
+WebKitGTK 实测覆盖原稿、预览、单独导出的 SVG 和 React 工程。Safari 的系统合成、手势和高密度屏幕仍需在目标设备复查。0.24.1 能编辑原稿和实例，旧版另存可能丢失新增材质字段。参见[上一轮 Safari 对照](evidence/2026-12-20/safari-glass/REPORT.md)、[初版材质](evidence/2026-12-20/liquid-glass/REPORT.md)与[移动库起点](evidence/2026-12-19/mobile-library/REPORT.md)。
+
 **0.34.0 已发布**　[GitHub Release](https://github.com/hope-xw/forma/releases/tag/v0.34.0) · [源码与安装包复验](evidence/2026-12-19/agent-experience/README.md#发布与公开下载) · [四件附件完整下载](evidence/2026-12-19/agent-experience/checks/downloads.json)
 
 **2026-12-19 · 0.34.0 选区改稿和对话反馈**　[24 个场景与对照](evidence/2026-12-19/agent-experience/index.html) · [分段回放](evidence/2026-12-19/agent-experience/activity.mp4) · [实测与命令](evidence/2026-12-19/agent-experience/README.md) · [发行检查](evidence/2026-12-19/agent-experience/checks/regression.json) · [桌面包](evidence/2026-12-19/desktop-0.34.0.json)
@@ -170,7 +182,7 @@
 
 **0.6.2 同机实测。** 万层平铺导入 443 ms，拖动 219 ms。8,288 层复杂场景拖动中位数 241 ms、P95 243 ms，帧间隔 P95 17 ms。完整手势样本、堆内存口径及当前边界见[本版验收](EDITOR-ACCEPTANCE.md#062-面板复核)。
 
-自研 Forma Mobile 库有 **44 类组件、290 个变体**。下表是从原生设计文件重新统计的实际画布内容，不计库中尚未插入的定义。[移动库与参考范围](MOBILE-LIBRARY.md) · [可编辑源文件](../public/examples/mobile-studio.forma.json)
+自研 Forma Mobile 现有 **112 类组件、764 个变体**。[本次设计系统样例](../public/examples/Forma-Mobile.forma)有 68 个明暗画板。下表单独统计原有「移动设计研究室」的实际画布内容，不计库中尚未插入的定义。[移动库与参考范围](MOBILE-LIBRARY.md) · [可编辑源文件](../public/examples/mobile-studio.forma.json)
 
 | 页面 | 画板 | 图层 | 矢量图层 | 实例 | 接手时建议查看 |
 | --- | ---: | ---: | ---: | ---: | --- |
@@ -200,7 +212,7 @@
 | --- | --- | --- |
 | 1 | **性能覆盖** · 已完成两小时多位图编辑与万层/复杂稿基线 | 0.6.4 已用 8 张 JPEG、PNG、WebP 混排的横竖图重复编辑，最长边 4096；多编码长会话与设备差异仍待分开验收。若需与 Figma 作响应或内存比较，需使用相同输入、硬件、视口及手势。[本版实测](EDITOR-ACCEPTANCE.md) |
 | 2 | **功能缺口** · 右侧属性和设计系统未全面对齐 | 按[属性矩阵](specs/EDITOR-PARITY-PLAN.md)逐类实施。逐轨道尺寸、显式单元格、位图蒙版、字体轴已落地。已验证双断点网格、嵌套容器内边距及外层实例的嵌套替换。三层已验证公开属性逐层转交，以及多选实例的 Mixed。0.5.0 已验多文件公共属性重命名及断点填充、透明度、圆角。0.6.4 已验画布裁切、平铺与调色、滤镜和位图蒙版的静态与 React 交付。其余属性逐项验证操作、撤销、刷新、预览和导出。 |
-| 3 | **覆盖缺口** · 290 个变体已逐一切换预览，尚需与参考套件逐项视觉对照；平台材质、动态字号与无障碍模式覆盖有限 | 从已参考的分栏、分享和上下文菜单开始，逐项标出状态、尺寸、视觉差异及自研实现方式。对支持的变体留浅深色、长文案、窄屏证据，在真实复杂画板上检验实例保护与覆盖。 |
+| 3 | **覆盖缺口** · 764 个变体已逐一切换预览，尚需与参考套件逐项视觉对照；平台材质、动态字号与无障碍模式覆盖有限 | 从已参考的分栏、分享和上下文菜单开始，逐项标出状态、尺寸、视觉差异及自研实现方式。对支持的变体留浅深色、长文案、窄屏证据，在真实复杂画板上检验实例保护与覆盖。 |
 | 4 | **交付缺口** · 跨画板全量保真、复杂业务组件组合尚待验收 | 用同一份 Web/H5 稿对照编辑画布、预览与独立工程；固定字体和视口，核对几何、换行、Token、资源、焦点和每条交互。已核对两套样例全部画板、嵌套 React 组件、反馈表单改版保留业务扩展，以及 HTTP 422 后重试到 201。0.5.0 已对订单路由应用做实际改版、重建及嵌套浮层焦点回放。 |
 | 5 | **验收环境与覆盖** · 0.5.0 为 Firefox 创建独立应用数据和缓存目录，已通过完整桌面回归；Safari App 曾验证 Aura 原型；硬件触控另列，桌面全键盘创作及 macOS 简体拼音选词已实测 | Firefox 已实际操作短窗口菜单、输入和原型，对同一引擎导出的工程逐个验收。macOS 简体拼音已验证组合输入、提交与撤销。0.6.4 已在三款浏览器以触摸输入仿真操作 390 px H5，并复验复合控件的键盘焦点；真实触控设备另行验收。WebKit 自动化结果单独记录。 |
 | 6 | **后续能力** · 团队权限与协作、真实模型质量 | 已验证在线与文件式修订、发布凭证、逐组件接收、冲突处理和撤销。团队角色管理与审批单独验收。模型服务按需启用后，再验「生成 → 人工改 A/B → Agent 只改 C → 撤销 C」并评审设计质量。团队协作和企业部署按后续里程碑推进。[迭代计划](ROADMAP.md) |

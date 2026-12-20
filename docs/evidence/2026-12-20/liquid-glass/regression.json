@@ -1,0 +1,65 @@
+{
+  "baseVersion": "0.24.1",
+  "os": "Linux x64",
+  "node": "24.22.3",
+  "chromium": "156.0.8078.79",
+  "suite": {
+    "tests": 1832,
+    "suites": 0,
+    "pass": 1822,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 10,
+    "todo": 0,
+    "duration_ms": 512221.795505
+  },
+  "skipped": [
+    "macOS system-ui resolves standalone PingFang SC and outlines every starter title glyph",
+    "IndexedDB transactions coordinate independent connections, ignore corrupt records and persist after reopen",
+    "real macOS Helvetica TTC imports a matching face with standalone checksums",
+    "real macOS system-ui outlines 让好设计，发生。",
+    "real macOS system-ui outlines Forma 让好设计 2026",
+    "PingFang SC at 20px in a 41px box keeps trailing punctuation, opening punctuation and small kana attached",
+    "macOS extracted Helvetica, PingFang SC and Hiragino Sans GB agree in HarfBuzz and opentype.js 2.0.0",
+    "real Helvetica and Apple Color Emoji leave A😀B editable when the bitmap face has only stub contours",
+    "P1-2 PingFang SC keeps solidus and hyphen on the preceding row at 41px and 10px",
+    "P1-3 native Avenir Next fi positions move every contour of i by exactly 50px"
+  ],
+  "timing": [
+    "✔ 600 disjoint grid contours convert in under 100ms (53.591362ms)",
+    "✔ 11 large stroked paths short-circuit on the first segment in three cold document revisions (38.697132ms)",
+    "✔ ten thousand offscreen arcs with alternating spaces and commas reuse path bounds across three viewport widths (15.461388ms)"
+  ],
+  "build": "✓ built in 21.51s",
+  "format": "All matched files use Prettier code style!",
+  "architecture": [
+    "Architecture PASS (0 violations)",
+    "as any: 0/0  |  CSS !important: 3/25"
+  ],
+  "exports": [
+    "mobile-glass · install, build and browser passed",
+    "mobile-gallery · install, build and browser passed",
+    "mobile-sample · install, build and browser passed",
+    "mobile-pages · install, build and browser passed",
+    "mobile-phone · install, build and browser passed"
+  ],
+  "demo": "Passed: real offline controls, optical and baseline renders, 7 widths, no external requests.",
+  "catalog": [
+    "Downloaded and opened the custom dock design through the embedded preview.",
+    "9 glass scenes, glass demo on desktop/phone, 20 templates, 10 reference sheets, 60 images, switching, search, keyboard, 390px viewport, embedded download verified"
+  ],
+  "native": "All six downloads read and reopened. Custom settings and disabled effect verified in the editor.",
+  "library": [
+    "Forma-Mobile.forma-library.json 100 666 5238662",
+    "Roundtrip verified 100 components, 28 layers, override preserved"
+  ],
+  "video": [
+    "codec_name=h264",
+    "width=1440",
+    "height=810",
+    "r_frame_rate=30/1",
+    "nb_read_frames=420",
+    "duration=14.000000",
+    "size=2186630"
+  ]
+}

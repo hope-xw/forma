@@ -1,0 +1,56 @@
+[
+  {
+    "scene": "锁屏",
+    "mode": "浅色",
+    "file": "Forma-锁屏-浅色.forma",
+    "id": "glass-7c58b70645d71b0ba88cf8fe3d093912",
+    "layers": 67,
+    "instances": 8,
+    "glass": 6
+  },
+  {
+    "scene": "锁屏",
+    "mode": "深色",
+    "file": "Forma-锁屏-深色.forma",
+    "id": "glass-8332584236a720d2f13e5bd8503f44da",
+    "layers": 67,
+    "instances": 8,
+    "glass": 6
+  },
+  {
+    "scene": "工作空间",
+    "mode": "深色",
+    "file": "Forma-工作空间-深色.forma",
+    "id": "glass-d1edb8f9c11f8d01b85f6fdaeb95ddd1",
+    "layers": 105,
+    "instances": 4,
+    "glass": 5
+  },
+  {
+    "scene": "工作空间",
+    "mode": "浅色",
+    "file": "Forma-工作空间-浅色.forma",
+    "id": "glass-7d785b0d23d54132d4ef101a44df80d5",
+    "layers": 105,
+    "instances": 4,
+    "glass": 5
+  },
+  {
+    "scene": "发现",
+    "mode": "浅色",
+    "file": "Forma-发现-浅色.forma",
+    "id": "glass-21649f295e5f72d2858db211f238470f",
+    "layers": 49,
+    "instances": 5,
+    "glass": 2
+  },
+  {
+    "scene": "发现",
+    "mode": "深色",
+    "file": "Forma-发现-深色.forma",
+    "id": "glass-f19dc86b7f73cc38dba2226618331b40",
+    "layers": 49,
+    "instances": 5,
+    "glass": 2
+  }
+]

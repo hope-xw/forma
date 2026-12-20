@@ -12,6 +12,14 @@ import {
 import { layoutBounds } from "../domain/geometry";
 import { buttonInsets } from "../domain/sizing";
 import { cssTokenLength, cssVariableName } from "./design-tokens";
+import {
+  cornerCurve,
+  cornerRadii,
+  customSmoothing,
+  supportsCornerCurve,
+  type CornerCurve,
+} from "../domain/smooth-corners";
+import { smoothCornerCss } from "../domain/stroke";
 import { gradientCss, rgba } from "./paints";
 
 export type DevUnit = "px" | "rem";
@@ -24,6 +32,7 @@ export interface DevBoxModel {
   gap: number;
   rowGap?: number;
   layout: NodeStyle["layout"];
+  corners?: { curve: CornerCurve; radii: number[]; smoothing?: number };
 }
 
 export interface DevTokenBinding {
@@ -163,6 +172,17 @@ export function inspectNodeForDev(
       : {}),
     layout: s.layout,
   };
+  if (
+    supportsCornerCurve(resolved) &&
+    (s.radius || s.corners || s.cornerCurve || s.cornerSmoothing)
+  ) {
+    const curve = cornerCurve(s);
+    boxModel.corners = {
+      curve,
+      radii: s.corners ? cornerRadii(s) : [s.radius],
+      ...(curve === "custom" && { smoothing: customSmoothing(s) }),
+    };
+  }
 
   // Collect bound tokens & styles
   const tokens: DevTokenBinding[] = [];
@@ -441,9 +461,25 @@ export function inspectNodeForDev(
   }
 
   // Border radius
+  const shape =
+    boxModel.corners &&
+    smoothCornerCss(
+      { ...s, width, height },
+      false,
+      (resolved.type !== "frame" || !!s.clipContent) &&
+        !bt &&
+        !br &&
+        !bb &&
+        !bl &&
+        !s.shadows?.some((v) => v.visible !== false),
+    );
   if (resolved.type === "ellipse") {
     addDecl("border-radius", "borderRadius", "50%");
     tw.push("rounded-full");
+  } else if (shape?.clipPath) {
+    addDecl("clip-path", "clipPath", shape.clipPath);
+    if (shape.maskImage) addDecl("mask-image", "maskImage", shape.maskImage);
+    tw.push(`[clip-path:${shape.clipPath.replace(/\s+/g, "_")}]`);
   } else if (s.corners) {
     const rad = [s.corners.tl, s.corners.tr, s.corners.br, s.corners.bl]
       .map((v) => fmtLength(v, unit))
@@ -454,6 +490,10 @@ export function inspectNodeForDev(
     const rad = varSyntaxByProp.get("radius") ?? fmtLength(s.radius, unit);
     addDecl("border-radius", "borderRadius", rad);
     tw.push(`rounded-[${fmtLength(s.radius, unit)}]`);
+  }
+  if (shape?.borderShape) {
+    addDecl("border-shape", "borderShape", shape.borderShape);
+    tw.push(`[border-shape:${shape.borderShape.replace(/\s+/g, "_")}]`);
   }
 
   // Typography

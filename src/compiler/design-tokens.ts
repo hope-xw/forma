@@ -203,11 +203,12 @@ export function symbolicNodeCss(
   if (px("padding") && node.type === "frame" && !node.style.insets)
     css.padding = px("padding")!;
   if (px("radius") && !node.style.corners && node.type !== "ellipse") {
-    if (node.style.cornerSmoothing) {
-      delete css.borderShape;
-      delete css.clipPath;
-    }
-    css.borderRadius = px("radius")!;
+    if (
+      base.borderShape ||
+      (base.clipPath && (node.style.cornerCurve || node.style.cornerSmoothing))
+    )
+      css["--forma-curve-radius"] = px("radius")!;
+    else css.borderRadius = px("radius")!;
   }
   for (const key of ["opacity", "fontWeight"])
     if (variable(key)) css[key] = variable(key)!;
@@ -298,13 +299,22 @@ export function symbolicNodeCss(
               node.style.strokeOpacity ?? 1,
             ),
         px("strokeWidth") ?? `${node.style.strokeWidth ?? 0}px`,
+        node.type === "ellipse",
+        !!base.borderShape,
       ),
     );
   for (const [key, property] of Object.entries(nestedCssProperties)) {
     const value = px(key as NestedProperty);
     if (!value) continue;
-    if (key.startsWith("corners.") && node.type !== "ellipse")
-      css[property] = value;
+    if (key.startsWith("corners.") && node.type !== "ellipse") {
+      if (
+        base.borderShape ||
+        (base.clipPath &&
+          (node.style.cornerCurve || node.style.cornerSmoothing))
+      )
+        css["--forma-curve-" + key.slice(8)] = value;
+      else css[property] = value;
+    }
     if (
       key.startsWith("insets.") &&
       (node.type === "button" ||

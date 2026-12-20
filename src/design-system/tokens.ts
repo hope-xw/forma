@@ -2,7 +2,7 @@ import {
   emptyDesignSystem,
   type DesignSystem,
 } from "../domain/design-system-schema";
-import { mobileThemes } from "./mobile-foundations";
+import { baseThemes } from "./mobile-foundations";
 export function nativeDesignSystem(): DesignSystem {
   const system = emptyDesignSystem();
   system.collections = {
@@ -31,7 +31,7 @@ export function nativeDesignSystem(): DesignSystem {
       ],
     },
   };
-  for (const [appearance, colors] of Object.entries(mobileThemes))
+  for (const [appearance, colors] of Object.entries(baseThemes))
     for (const [name, value] of Object.entries(colors)) {
       const id = `palette-${appearance.toLowerCase()}-${name}`;
       system.variables[id] = {
@@ -45,7 +45,7 @@ export function nativeDesignSystem(): DesignSystem {
         scopes: [],
       };
     }
-  for (const name of Object.keys(mobileThemes.Light)) {
+  for (const name of Object.keys(baseThemes.Light)) {
     const id = `color-${name}`;
     system.variables[id] = {
       id,

@@ -1,0 +1,230 @@
+[
+  {
+    "contained": true,
+    "height": 70,
+    "box": [
+      703.943,
+      221.677,
+      281.667,
+      116.667
+    ],
+    "scale": 2,
+    "active": "live",
+    "scene": "锁屏",
+    "theme": "深色",
+    "layer": "天气小组件",
+    "center": 88.89,
+    "top": 88.98,
+    "bottom": 89.21,
+    "band": 0.32
+  },
+  {
+    "contained": true,
+    "height": 136,
+    "box": [
+      686.443,
+      206.897,
+      376.344,
+      146.237
+    ],
+    "scale": 2,
+    "active": "live",
+    "scene": "锁屏",
+    "theme": "深色",
+    "layer": "实时活动",
+    "center": 88.89,
+    "top": 89.14,
+    "bottom": 89.08,
+    "band": 0.25
+  },
+  {
+    "contained": true,
+    "height": 88,
+    "box": [
+      670.654,
+      228.722,
+      407.925,
+      102.564
+    ],
+    "scale": 2,
+    "active": "live",
+    "scene": "锁屏",
+    "theme": "深色",
+    "layer": "锁屏通知",
+    "center": 88.89,
+    "top": 89.11,
+    "bottom": 89.29,
+    "band": 0.4
+  },
+  {
+    "contained": true,
+    "height": 52,
+    "box": [
+      749.324,
+      234.787,
+      90.435,
+      90.435
+    ],
+    "scale": 2,
+    "active": "live",
+    "scene": "锁屏",
+    "theme": "深色",
+    "layer": "快捷操作 · 左",
+    "center": 151.9,
+    "top": 151.31,
+    "bottom": 151.45,
+    "band": 0.59
+  },
+  {
+    "contained": true,
+    "height": 70,
+    "box": [
+      703.943,
+      221.677,
+      281.667,
+      116.667
+    ],
+    "scale": 2,
+    "active": "live",
+    "scene": "锁屏",
+    "theme": "浅色",
+    "layer": "天气小组件",
+    "center": 201.02,
+    "top": 200.89,
+    "bottom": 201.2,
+    "band": 0.18
+  },
+  {
+    "contained": true,
+    "height": 136,
+    "box": [
+      686.443,
+      206.897,
+      376.344,
+      146.237
+    ],
+    "scale": 2,
+    "active": "live",
+    "scene": "锁屏",
+    "theme": "浅色",
+    "layer": "实时活动",
+    "center": 201.02,
+    "top": 201.11,
+    "bottom": 201.04,
+    "band": 0.09
+  },
+  {
+    "contained": true,
+    "height": 88,
+    "box": [
+      670.654,
+      228.722,
+      407.925,
+      102.564
+    ],
+    "scale": 2,
+    "active": "live",
+    "scene": "锁屏",
+    "theme": "浅色",
+    "layer": "锁屏通知",
+    "center": 201.02,
+    "top": 201.13,
+    "bottom": 201.18,
+    "band": 0.16
+  },
+  {
+    "contained": true,
+    "height": 52,
+    "box": [
+      749.324,
+      234.787,
+      90.435,
+      90.435
+    ],
+    "scale": 2,
+    "active": "live",
+    "scene": "锁屏",
+    "theme": "浅色",
+    "layer": "快捷操作 · 左",
+    "center": 135.69,
+    "top": 135.14,
+    "bottom": 135.26,
+    "band": 0.55
+  },
+  {
+    "contained": true,
+    "height": 78,
+    "box": [
+      732.881,
+      291.723,
+      367.468,
+      51.737
+    ],
+    "scale": 2,
+    "active": "live",
+    "scene": "工作空间",
+    "theme": "深色",
+    "layer": "平板程序坞",
+    "center": 88.89,
+    "top": 89.28,
+    "bottom": 89.32,
+    "band": 0.43
+  },
+  {
+    "contained": true,
+    "height": 68,
+    "box": [
+      735.378,
+      253.209,
+      362.48,
+      53.584
+    ],
+    "scale": 2,
+    "active": "live",
+    "scene": "工作空间",
+    "theme": "深色",
+    "layer": "标注工具盘",
+    "center": 88.89,
+    "top": 89.07,
+    "bottom": 89.06,
+    "band": 0.18
+  },
+  {
+    "contained": true,
+    "height": 78,
+    "box": [
+      732.881,
+      291.723,
+      367.468,
+      51.737
+    ],
+    "scale": 2,
+    "active": "live",
+    "scene": "工作空间",
+    "theme": "浅色",
+    "layer": "平板程序坞",
+    "center": 201.02,
+    "top": 201.21,
+    "bottom": 201.26,
+    "band": 0.24
+  },
+  {
+    "contained": true,
+    "height": 68,
+    "box": [
+      735.378,
+      253.209,
+      362.48,
+      53.584
+    ],
+    "scale": 2,
+    "active": "live",
+    "scene": "工作空间",
+    "theme": "浅色",
+    "layer": "标注工具盘",
+    "center": 201.02,
+    "top": 201.12,
+    "bottom": 201.01,
+    "band": 0.1
+  }
+]

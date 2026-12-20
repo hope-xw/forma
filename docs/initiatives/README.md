@@ -35,6 +35,11 @@ docs/initiatives/<YYYY-MM-DD>-<slug>/
 
 | 课题目录 | 状态 | 启动日期 | 核心目标 | 关联长期规格 |
 | --- | --- | --- | --- | --- |
+| [2026-12-20-ios-corner-styles](2026-12-20-ios-corner-styles/PRD.md) | 已实施并验收（Web 实测范围） | 2026-12-20 | 在属性面板切换常规、iOS 连续、超椭圆与自定义圆角，统一移动库、玻璃和导出轮廓 | [工程设计](2026-12-20-ios-corner-styles/ENGINEERING.md) · [任务](2026-12-20-ios-corner-styles/TASKS.md) |
+| [2026-12-20-ios-glass-reference](2026-12-20-ios-glass-reference/PRD.md) | 已实施并验收（Web 实测范围） | 2026-12-20 | 用手机月历和主屏校准移动玻璃与可编辑样例 | [工程设计](2026-12-20-ios-glass-reference/ENGINEERING.md) · [任务](2026-12-20-ios-glass-reference/TASKS.md) |
+| [2026-12-20-safari-glass](2026-12-20-safari-glass/PRD.md) | 已实施并验收（Web 实测范围） | 2026-12-20 | Safari 玻璃的背景位移、明暗与局部反光 | [工程设计](2026-12-20-safari-glass/ENGINEERING.md) · [任务](2026-12-20-safari-glass/TASKS.md) |
+| [2026-12-20-liquid-glass](2026-12-20-liquid-glass/PRD.md) | 已实施并验收（Web 实测范围） | 2026-12-20 | 移动端玻璃材质、真实背景折射、明暗示例与工程交付 | [工程设计](2026-12-20-liquid-glass/ENGINEERING.md) |
+| [2026-12-19-mobile-library](2026-12-19-mobile-library/PRD.md) | 已实施并验收（Web 实测范围） | 2026-12-19 | 默认资源库、设备筛选、原生图层与 20 套明暗页面 | [移动库](../MOBILE-LIBRARY.md) |
 | [2026-12-19-agent-experience](2026-12-19-agent-experience/PRD.md) | 已实施并验收 | 2026-12-19 | 选区改稿、对话与流式等待 | [任务](2026-12-19-agent-experience/TASKS.md) |
 | [2026-12-19-selection-review](2026-12-19-selection-review/PRD.md) | 已实施并验收 | 2026-12-19 | 双主题逐选区操作、安全编辑、品牌与状态色 | [进度](2026-12-19-selection-review/TASKS.md) |
 | [2026-12-19-interface-review](2026-12-19-interface-review/PRD.md) | 已实施并验收 | 2026-12-19 | 防误改、原型与控件编辑、全局线面图标 | [进度](2026-12-19-interface-review/TASKS.md) |

@@ -4,11 +4,23 @@ import { canIncludeSetDrawing } from "../domain/variant-authoring";
 import { localMasters } from "../domain/component-masters";
 import { ControlInspector } from "./ControlInspector";
 import {
+  glassPresets,
+  liquidGlassFor,
+  supportsLiquidGlass,
+} from "../domain/liquid-glass";
+import {
   getAlignEligibility,
   isEditActionEnabled,
   type ActionId,
 } from "./actions";
 import { maxLayerDimension } from "../domain/document-limits";
+import {
+  cornerCurve,
+  cornerRadii,
+  customSmoothing,
+  supportsCornerCurve,
+} from "../domain/smooth-corners";
+import { CornerCurvePicker } from "./CornerCurvePicker";
 import {
   editableRules,
   layoutRuleAt,
@@ -621,6 +633,185 @@ function usePropertyGesture(editor: EditorController, scope: string) {
   return { cancel, change, owns };
 }
 
+function LiquidGlassRange({
+  name,
+  value,
+  blocked,
+  adjust,
+  gesture,
+}: {
+  name: string;
+  value: number | undefined;
+  blocked: boolean;
+  adjust: (amount: number, preview?: boolean) => void;
+  gesture: ReturnType<typeof usePropertyGesture>;
+}) {
+  const control = useRef<HTMLInputElement>(null);
+  const range = useRangeGesture(
+    () => {
+      if (control.current && gesture.owns(name))
+        adjust(control.current.valueAsNumber);
+    },
+    () => gesture.cancel(name),
+  );
+  return (
+    <input
+      type="range"
+      min={0}
+      max={100}
+      step={1}
+      value={value ?? 50}
+      style={{
+        background: `linear-gradient(to right, var(--ui-accent) ${value ?? 0}%,var(--bg-input-hover) ${value ?? 0}%) center / 100% 4px no-repeat`,
+      }}
+      disabled={blocked}
+      aria-label={name + "滑块"}
+      aria-valuetext={value === undefined ? "混合" : value + "%"}
+      ref={control}
+      {...range.events}
+      onChange={(ev) => {
+        if (!range.cancelled()) adjust(ev.target.valueAsNumber, true);
+      }}
+    />
+  );
+}
+
+function LiquidGlassControls({
+  nodes,
+  doc,
+  disabled,
+  gesture,
+  change,
+}: {
+  nodes: DesignNode[];
+  doc: DesignDocument;
+  disabled: boolean;
+  gesture: ReturnType<typeof usePropertyGesture>;
+  change: (
+    get: (n: DesignNode) => Partial<NodeStyle>,
+    preview?: boolean,
+    key?: string,
+  ) => void;
+}) {
+  if (!nodes.length || !nodes.every(supportsLiquidGlass)) return null;
+  const get = (n: DesignNode) => liquidGlassFor(n, doc);
+  const values = nodes.map(get);
+  const enabled = values.every((m) => m?.visible);
+  const preset = (m: ReturnType<typeof get>) => {
+    if (!m?.visible) return "off";
+    for (const id of ["regular", "clear"] as const) {
+      const p = glassPresets[id];
+      if (
+        p.highlight === m.highlight &&
+        p.transmission === m.transmission &&
+        p.refraction === m.refraction
+      )
+        return id;
+    }
+    return "custom";
+  };
+  const mode = preset(values[0]);
+  const sameMode = values.every((m) => preset(m) === mode);
+  const adjustments = [
+    ["transmission", "透光", "保留底色，同时让更多背景色穿过表面"],
+    ["refraction", "折射", "调整圆角与边缘的背景弯折，前景文字保持清晰"],
+    ["highlight", "高光", "调整边缘反光和指针附近的光泽"],
+  ] as const;
+  return (
+    <div className="liquid-controls">
+      <label className="liquid-mode">
+        <span>液态玻璃</span>
+        <select
+          aria-label="液态玻璃"
+          disabled={disabled}
+          value={sameMode ? mode : "mixed"}
+          onChange={(ev) => {
+            const id = ev.target.value;
+            change((n) => ({
+              liquidGlass:
+                id === "off" || id === "restore"
+                  ? {
+                      ...(get(n) ?? glassPresets.regular),
+                      visible: id === "restore",
+                    }
+                  : { ...glassPresets[id === "clear" ? "clear" : "regular"] },
+            }));
+          }}
+        >
+          {!sameMode && (
+            <option value="mixed" disabled>
+              混合
+            </option>
+          )}
+          {mode === "custom" && (
+            <option value="custom" disabled>
+              自定义
+            </option>
+          )}
+          <option value="off">关闭</option>
+          {!enabled && values.some((m) => m && !m.visible) && (
+            <option value="restore">恢复上次设置</option>
+          )}
+          <option value="regular">常规</option>
+          <option value="clear">清透</option>
+        </select>
+      </label>
+      {enabled &&
+        adjustments.map(([key, label, hint]) => {
+          const name = "液态玻璃" + label;
+          const first = values[0]![key];
+          const value = values.every((m) => m![key] === first)
+            ? first
+            : undefined;
+          const blocked =
+            disabled ||
+            (key === "refraction" &&
+              nodes.every((n) => n.style.backdropBlurVisible === false));
+          const adjust = (amount: number, preview = false) =>
+            change(
+              (n) => ({
+                liquidGlass: {
+                  ...get(n)!,
+                  [key]: Math.min(100, Math.max(0, amount)),
+                },
+              }),
+              preview,
+              name,
+            );
+          return (
+            <div className="liquid-adjust" key={key}>
+              <span
+                data-tip={
+                  blocked && !disabled ? "启用背景模糊后可调整折射" : hint
+                }
+              >
+                {label}
+              </span>
+              <LiquidGlassRange
+                name={name}
+                value={value}
+                blocked={blocked}
+                adjust={adjust}
+                gesture={gesture}
+              />
+              <Field
+                prefixText="%"
+                label={name}
+                numeric
+                disabled={blocked}
+                value={value}
+                onPreview={(v) =>
+                  v === "" ? gesture.cancel(name) : adjust(Number(v), true)
+                }
+                onCommit={(v) => adjust(Number(v))}
+              />
+            </div>
+          );
+        })}
+    </div>
+  );
+}
+
 function contrastBackground(
   doc: DesignDocument,
   node: DesignNode,
@@ -858,7 +1049,9 @@ function InspectorPanel({
   };
   const common = <T,>(get: (n: DesignNode) => T): T | undefined =>
     nodes.every((n) => get(n) === get(node)) ? get(node) : undefined;
-  const smoothing = common((n) => n.style.cornerSmoothing ?? 0);
+  const supportsCurves = nodes.every(supportsCornerCurve);
+  const curve = common((n) => cornerCurve(n.style));
+  const smoothing = common((n) => customSmoothing(n.style));
   const smoothingText =
     smoothing === undefined ? "多值" : Math.round(smoothing * 100) + "%";
   function finishSmoothing() {
@@ -2811,63 +3004,65 @@ function InspectorPanel({
                   ))}
                 </div>
               )}
-            {nodes.every(
-              (n) =>
-                n.type !== "ellipse" && n.type !== "text" && n.type !== "slice",
-            ) &&
-              (Boolean(node.style.corners) ||
-                nodes.some(
-                  (n) =>
-                    n.style.radius > 0 || (n.style.cornerSmoothing ?? 0) > 0,
-                )) && (
-                <label
+            {supportsCurves && (
+              <CornerCurvePicker
+                value={curve}
+                disabled={anyLocked}
+                empty={nodes.every((n) => !cornerRadii(n.style).some(Boolean))}
+                onChange={(cornerCurve) => e.update({}, { cornerCurve })}
+              />
+            )}
+            {supportsCurves && curve === "custom" && (
+              <label
+                style={{
+                  display: "grid",
+                  gridTemplateColumns: "56px minmax(0, 1fr) 34px",
+                  alignItems: "center",
+                  gap: 6,
+                  marginTop: 6,
+                  fontSize: 11,
+                  color: "var(--text-secondary)",
+                }}
+              >
+                <span>圆角平滑</span>
+                <input
+                  type="range"
+                  aria-label="圆角平滑"
+                  disabled={anyLocked}
+                  min={0}
+                  max={100}
+                  step={1}
+                  style={{ width: "100%", minWidth: 0, margin: 0 }}
+                  value={Math.round((smoothing ?? 0) * 100)}
+                  aria-valuetext={smoothingText}
+                  {...smoothingGesture.events}
+                  onChange={(ev) => {
+                    if (smoothingGesture.cancelled()) return;
+                    const cornerSmoothing = Number(ev.target.value) / 100;
+                    const ops = nodes.map((n) => ({
+                      type: "update" as const,
+                      id: n.id,
+                      patch: {},
+                      style: {
+                        cornerCurve: "custom" as const,
+                        cornerSmoothing,
+                      },
+                    }));
+                    smoothingPending.current = ops;
+                    gesture.change("cornerSmoothing", ops, true);
+                  }}
+                />
+                <span
                   style={{
-                    display: "grid",
-                    gridTemplateColumns: "56px minmax(0, 1fr) 34px",
-                    alignItems: "center",
-                    gap: 6,
-                    marginTop: 6,
-                    fontSize: 11,
-                    color: "var(--text-secondary)",
+                    textAlign: "right",
+                    fontVariantNumeric: "tabular-nums",
+                    color: "var(--text-muted)",
                   }}
                 >
-                  <span>圆角平滑</span>
-                  <input
-                    type="range"
-                    aria-label="圆角平滑"
-                    disabled={anyLocked}
-                    min={0}
-                    max={100}
-                    step={1}
-                    style={{ width: "100%", minWidth: 0, margin: 0 }}
-                    value={Math.round((smoothing ?? 0) * 100)}
-                    aria-valuetext={smoothingText}
-                    {...smoothingGesture.events}
-                    onChange={(ev) => {
-                      if (smoothingGesture.cancelled()) return;
-                      const cornerSmoothing =
-                        Number(ev.target.value) / 100 || undefined;
-                      const ops = nodes.map((n) => ({
-                        type: "update" as const,
-                        id: n.id,
-                        patch: {},
-                        style: { cornerSmoothing },
-                      }));
-                      smoothingPending.current = ops;
-                      gesture.change("cornerSmoothing", ops, true);
-                    }}
-                  />
-                  <span
-                    style={{
-                      textAlign: "right",
-                      fontVariantNumeric: "tabular-nums",
-                      color: "var(--text-muted)",
-                    }}
-                  >
-                    {smoothingText}
-                  </span>
-                </label>
-              )}
+                  {smoothingText}
+                </span>
+              </label>
+            )}
           </section>
           {text && (
             <section>
@@ -3815,6 +4010,14 @@ function InspectorPanel({
               </div>
             </div>
             <StyleBinding editor={e} kind="effect" placement="body" />
+            <LiquidGlassControls
+              key={scope}
+              nodes={nodes}
+              doc={e.doc}
+              disabled={anyLocked}
+              gesture={gesture}
+              change={updateEachStyle}
+            />
             {node.style.shadows
               ?.slice(0, sharedShadowCount)
               .map((shadow, index) => (

@@ -1,0 +1,166 @@
+{
+  "file": "public/examples/Forma-Mobile.forma",
+  "sha256": "88159665d9fb6221b8cc79bf29ffc534ff7edb9ed978a731d7feb8bb1867dc45",
+  "bytes": 525203,
+  "libraryId": "forma-mobile-v1",
+  "revision": 2,
+  "components": 100,
+  "variants": 666,
+  "exposedText": 87,
+  "appearances": {
+    "Light": 333,
+    "Dark": 333
+  },
+  "artboards": 60,
+  "instances": 618,
+  "layers": 6848,
+  "flows": [
+    "引导与登录 · 浅色",
+    "引导与登录 · 深色",
+    "锁屏通知与会话 · 浅色",
+    "锁屏通知与会话 · 深色",
+    "新建日程 · 浅色",
+    "新建日程 · 深色",
+    "切换平板外观 · 浅色",
+    "切换平板外观 · 深色"
+  ],
+  "wiredNodes": 16,
+  "pages": [
+    {
+      "name": "01  iOS · 账户与引导",
+      "artboards": 8,
+      "instances": 56,
+      "documentLayers": 378,
+      "renderedLayers": 378,
+      "textOverflow": []
+    },
+    {
+      "name": "02  iOS · 通信与内容",
+      "artboards": 8,
+      "instances": 74,
+      "documentLayers": 442,
+      "renderedLayers": 442,
+      "textOverflow": []
+    },
+    {
+      "name": "03  iOS · 日程与健康",
+      "artboards": 8,
+      "instances": 84,
+      "documentLayers": 636,
+      "renderedLayers": 636,
+      "textOverflow": []
+    },
+    {
+      "name": "04  iPadOS · 邮件与文件",
+      "artboards": 4,
+      "instances": 52,
+      "documentLayers": 622,
+      "renderedLayers": 622,
+      "textOverflow": []
+    },
+    {
+      "name": "05  iPadOS · 笔记与手记",
+      "artboards": 4,
+      "instances": 38,
+      "documentLayers": 444,
+      "renderedLayers": 444,
+      "textOverflow": []
+    },
+    {
+      "name": "06  iPadOS · 日历与设置",
+      "artboards": 4,
+      "instances": 58,
+      "documentLayers": 566,
+      "renderedLayers": 566,
+      "textOverflow": []
+    },
+    {
+      "name": "07  iPadOS · 工作空间",
+      "artboards": 4,
+      "instances": 56,
+      "documentLayers": 748,
+      "renderedLayers": 748,
+      "textOverflow": []
+    },
+    {
+      "name": "08  规范 · 颜色与字体",
+      "artboards": 2,
+      "instances": 0,
+      "documentLayers": 204,
+      "renderedLayers": 204,
+      "textOverflow": []
+    },
+    {
+      "name": "09  组件 · iOS · 导航与通信",
+      "artboards": 2,
+      "instances": 20,
+      "documentLayers": 190,
+      "renderedLayers": 190,
+      "textOverflow": []
+    },
+    {
+      "name": "10  组件 · iOS · 日程与健康",
+      "artboards": 2,
+      "instances": 26,
+      "documentLayers": 322,
+      "renderedLayers": 322,
+      "textOverflow": []
+    },
+    {
+      "name": "11  组件 · iOS · 账号与系统",
+      "artboards": 2,
+      "instances": 24,
+      "documentLayers": 286,
+      "renderedLayers": 286,
+      "textOverflow": []
+    },
+    {
+      "name": "12  组件 · iPadOS · 分栏与文件",
+      "artboards": 2,
+      "instances": 22,
+      "documentLayers": 376,
+      "renderedLayers": 376,
+      "textOverflow": []
+    },
+    {
+      "name": "13  组件 · iPadOS · 工具与设置",
+      "artboards": 2,
+      "instances": 20,
+      "documentLayers": 348,
+      "renderedLayers": 348,
+      "textOverflow": []
+    },
+    {
+      "name": "14  组件 · 通用 · 输入与操作",
+      "artboards": 2,
+      "instances": 28,
+      "documentLayers": 304,
+      "renderedLayers": 304,
+      "textOverflow": []
+    },
+    {
+      "name": "15  组件 · 通用 · 导航与反馈",
+      "artboards": 2,
+      "instances": 26,
+      "documentLayers": 266,
+      "renderedLayers": 266,
+      "textOverflow": []
+    },
+    {
+      "name": "16  组件 · 通用 · 浮层与键盘",
+      "artboards": 2,
+      "instances": 16,
+      "documentLayers": 318,
+      "renderedLayers": 318,
+      "textOverflow": []
+    },
+    {
+      "name": "17  组件 · 平板 · 窗口与媒体",
+      "artboards": 2,
+      "instances": 18,
+      "documentLayers": 398,
+      "renderedLayers": 398,
+      "textOverflow": []
+    }
+  ]
+}

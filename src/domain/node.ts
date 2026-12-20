@@ -1,5 +1,6 @@
 import { maxGradientStops, maxLayerDimension } from "./document-limits";
 import { layoutBreakpoints } from "./layout-breakpoints";
+import { cornerCurves } from "./smooth-corners";
 import { fontSettingsSchema } from "./font-settings";
 import { trackList } from "./grid-tracks";
 import { variableProperties } from "./design-properties";
@@ -298,6 +299,9 @@ export const styleSchema = z.object({
       bl: z.number().min(0).max(10000),
     })
     .optional(),
+  // Keep imported smoothing and its algorithm when switching silhouettes.
+  // Files without a choice use the original smoothing semantics.
+  cornerCurve: z.enum(cornerCurves).optional(),
   cornerSmoothingModel: z.literal("figma").optional(),
   cornerSmoothing: z.number().min(0).max(1).optional(),
   layoutGuides: z.array(layoutGuideSchema).max(16).optional(),
@@ -360,6 +364,14 @@ export const styleSchema = z.object({
   glassSampleEnvironment: z
     .string()
     .regex(/^#[0-9a-f]{6}$/i)
+    .optional(),
+  liquidGlass: z
+    .object({
+      visible: z.boolean(),
+      transmission: z.number().min(0).max(100),
+      refraction: z.number().min(0).max(100),
+      highlight: z.number().min(0).max(100),
+    })
     .optional(),
   figmaGlass: z
     .object({

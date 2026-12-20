@@ -6,6 +6,8 @@ import {
 import { rgba } from "../compiler/paints";
 import { displayColor, displayNode } from "../domain/color-profile";
 import { resolveNode } from "../domain/design-system";
+import { cornerProfile, supportsCornerCurve } from "../domain/smooth-corners";
+import { roundedContour } from "../domain/stroke";
 import type { DesignDocument, DesignNode, NodeStyle } from "../domain/document";
 import type { Rect } from "../domain/geometry";
 import { imageExtent, type ImageFill, type ImageAsset } from "../domain/images";
@@ -213,6 +215,8 @@ function gradientFill(
 }
 
 function outlinePath(node: DesignNode, w: number, h: number) {
+  if (supportsCornerCurve(node) && cornerProfile(node.style))
+    return new Path2D(roundedContour(w, h, node.style));
   const path = new Path2D();
   const { radius, corners } = node.style;
   if (node.type === "ellipse")

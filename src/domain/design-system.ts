@@ -148,6 +148,7 @@ export function resolveNode(
           "shadows",
           "blur",
           "backdropBlur",
+          "liquidGlass",
           "fontFamily",
           "fontVariationSettings",
           "fontFeatureSettings",

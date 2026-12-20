@@ -915,6 +915,20 @@ function surface(
   };
   if (!radii.every((r) => r === corners.tl)) s.corners = corners;
   const shape = cs.getPropertyValue("corner-shape");
+  const curve = el.getAttribute("data-corner-curve");
+  if (
+    curve === "continuous" ||
+    curve === "squircle" ||
+    curve === "circular" ||
+    curve === "custom"
+  )
+    s.cornerCurve = curve;
+  else if (
+    el.hasAttribute("data-squircle") ||
+    shape === "squircle" ||
+    shape === "superellipse(2)"
+  )
+    s.cornerCurve = "squircle";
   if (
     el.hasAttribute("data-squircle") ||
     shape === "squircle" ||

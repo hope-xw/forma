@@ -3155,6 +3155,14 @@ export function App(options: AppProps) {
                     editor={editor}
                     managerOpen={libraryManagerOpen}
                     setManagerOpen={setLibraryManagerOpen}
+                    onOpenMobileExample={
+                      options.onOpenExampleTab
+                        ? () =>
+                            options.onOpenExampleTab?.({
+                              example: "forma-mobile",
+                            })
+                        : undefined
+                    }
                     onPromoteModule={() => setPromoteModalOpen(true)}
                   />
                 </Suspense>
