@@ -1,0 +1,15 @@
+{
+  "source": "git archive v0.35.0",
+  "commands": [
+    "npm ci --offline --ignore-scripts --no-audit --no-fund",
+    "npm run build",
+    "npm run desktop:service",
+    "npm run desktop:agent"
+  ],
+  "matchesZipAsar": {
+    "dist": 64,
+    "electron": 4,
+    "out-electron": 2
+  },
+  "packageVersion": "0.35.0"
+}

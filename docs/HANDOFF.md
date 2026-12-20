@@ -1,10 +1,12 @@
 # Forma 设计工具交接文档
 
+**0.35.0 已发布**　[正式版与下载](https://github.com/hope-xw/forma/releases/tag/v0.35.0) · [Mac 安装包验收](evidence/2026-12-20/desktop-0.35.0.json) · [Safari 模拟器实测](evidence/2026-12-20/mobile-release/README.md) · [公开下载校验](evidence/2026-12-20/mobile-release/downloads.json)
+
 **2026-12-20 · 圆角类型（0.35.0）**　选中画框、矩形或按钮，在「外观 → 圆角类型」切换常规、iOS 连续、超椭圆和自定义。用[同半径对照稿](evidence/2026-12-20/ios-corner-styles/corner-styles.forma)看四个图标的差异，或在[整套设计](../public/examples/Forma-Mobile.forma)第 08 页调整文件夹和程序坞。圆钮与胶囊保留原形。已有稿件按原有半径、平滑度和算法显示。0.24.1 另存会丢失新增的类型字段，建议保留原件。
 
 [交互对照](evidence/2026-12-20/ios-corner-styles/Forma-Corners.html) · [WebKit 手机](evidence/2026-12-20/ios-corner-styles/webkit-iphone-2x.png) · [WebKit 平板](evidence/2026-12-20/ios-corner-styles/webkit-ipad-2x.png) · [编辑、兼容与工程验收](evidence/2026-12-20/ios-corner-styles/REPORT.md) · [实现说明](initiatives/2026-12-20-ios-corner-styles/ENGINEERING.md)
 
-本轮的连续曲线为分段拟合。手机和平板的玻璃复测使用 Linux WebKitGTK 2.52.6，仍需在 iPhone 和 iPad 的 Safari 核对系统字体、合成与触摸反馈。本轮工作最初基于 0.24.1，发版前已同步到 0.34.0 的主线。
+本轮的连续曲线为分段拟合。开发时使用 Linux WebKitGTK 2.52.6，发布前补测 iPhone 与 iPad 模拟器的 Safari 26.5。实体设备的显示和触摸反馈仍待核对。本轮工作最初基于 0.24.1，发版前已同步到 0.34.0 的主线。
 
 **2026-12-20 · iOS / iPadOS 与液态玻璃（0.35.0）**　从工作台左侧或「资源 → 页面」打开[整套设计](../public/examples/Forma-Mobile.forma)。按「液态玻璃」筛选可找到 43 类组件、208 个变体和 12 套页面。选中玻璃图层后在「效果」调整透光、折射与高光。[主屏和月历实测](evidence/2026-12-20/ios-glass-reference/REPORT.md) · [交互预览](evidence/2026-12-20/ios-glass-reference/Forma-iOS-Glass.html) · [组件库指南](MOBILE-LIBRARY.md)
 

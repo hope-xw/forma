@@ -1,0 +1,153 @@
+{
+  "platform": "Xcode Simulator",
+  "devices": {
+    "iPhone": {
+      "version": [
+        26,
+        5
+      ],
+      "device": "iPhone 17 Pro Max"
+    },
+    "iPad": {
+      "version": [
+        26,
+        5
+      ],
+      "device": "iPad Pro 13-inch (M5)"
+    }
+  },
+  "screens": {
+    "phone": {
+      "scene": "phone",
+      "id": "ce36a6cd-fbf2-46d9-8f27-10189690b2a3",
+      "ua": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.5 Mobile/15E148 Safari/604.1",
+      "dpr": 3,
+      "viewport": [
+        440,
+        796
+      ],
+      "touch": 5,
+      "board": [
+        393,
+        852
+      ],
+      "count": 18,
+      "live": 18,
+      "sampling": [
+        "artwork"
+      ],
+      "clip": "path(\"M 0 52 C 0 3",
+      "imageCount": 259,
+      "content": true,
+      "visible": true,
+      "passed": true
+    },
+    "month": {
+      "scene": "month",
+      "id": "9c5c0f28-fc8a-4201-acd3-7ab5bf168273",
+      "ua": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.5 Mobile/15E148 Safari/604.1",
+      "dpr": 3,
+      "viewport": [
+        440,
+        796
+      ],
+      "touch": 5,
+      "board": [
+        393,
+        852
+      ],
+      "count": 5,
+      "live": 5,
+      "sampling": [
+        "artwork"
+      ],
+      "clip": "none",
+      "imageCount": 16,
+      "content": true,
+      "visible": true,
+      "passed": true
+    },
+    "tablet": {
+      "scene": "tablet",
+      "id": "2adadf5b-4e25-4fca-afbd-8afcc17432fe",
+      "ua": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.5 Safari/605.1.15",
+      "dpr": 2,
+      "viewport": [
+        1032,
+        1290
+      ],
+      "touch": 5,
+      "board": [
+        1194,
+        834
+      ],
+      "count": 19,
+      "live": 19,
+      "sampling": [
+        "artwork"
+      ],
+      "clip": "path(\"M 0 47.3886 ",
+      "imageCount": 271,
+      "content": true,
+      "visible": true,
+      "passed": true
+    },
+    "corners": {
+      "scene": "corners",
+      "id": "corners",
+      "ua": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.5 Mobile/15E148 Safari/604.1",
+      "dpr": 2,
+      "viewport": [
+        1032,
+        1244
+      ],
+      "touch": 5,
+      "board": [
+        920,
+        624
+      ],
+      "count": 2,
+      "live": 2,
+      "sampling": [
+        "artwork"
+      ],
+      "clip": "path(\"M 0 67.2613 ",
+      "imageCount": 8,
+      "content": true,
+      "shapes": 4,
+      "circular": "none",
+      "strokes": 2,
+      "changedRadius": true,
+      "restoredRadius": true,
+      "resized": true,
+      "frames": [
+        {
+          "radius": "44px",
+          "width": 410,
+          "path": "path(\"M 0 67.2613 C 0 47.7884 0 38.192 2.86 29.392 C 6.9968 16",
+          "maskLength": 995
+        },
+        {
+          "radius": "28px",
+          "width": 410,
+          "path": "path(\"M 0 42.8026 C 0 30.4108 0 24.304 1.82 18.704 C 4.4525 10",
+          "maskLength": 989
+        },
+        {
+          "radius": "44px",
+          "width": 410,
+          "path": "path(\"M 0 67.2613 C 0 47.7884 0 38.192 2.86 29.392 C 6.9968 16",
+          "maskLength": 995
+        },
+        {
+          "radius": "44px",
+          "width": 320,
+          "path": "path(\"M 0 67.2613 C 0 47.7884 0 38.192 2.86 29.392 C 6.9968 16",
+          "maskLength": 995
+        }
+      ],
+      "visible": true,
+      "passed": true
+    }
+  }
+}

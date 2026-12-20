@@ -1,0 +1,435 @@
+{
+  "candidateSource": "35c03a6b12f87f70073b16accc21c9caa90a28bd",
+  "platform": "Linux x64",
+  "node": "v24.22.3",
+  "browser": "Chromium 156.0.8078.79",
+  "tests": {
+    "command": "node_modules/.bin/tsx --test --test-concurrency=1 tests/*.test.ts",
+    "tests": 2063,
+    "pass": 2050,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 13,
+    "todo": 0
+  },
+  "qa": {
+    "scenarios": [
+      "corner-styles",
+      "panel-dialogs",
+      "mobile-glass",
+      "mobile-reference",
+      "mobile-ink",
+      "mobile-pages",
+      "mobile-sample",
+      "editor-panels",
+      "library-tokens",
+      "mcp-agent-runtime",
+      "strokes",
+      "stroke-paints",
+      "figma-capsule",
+      "booleans",
+      "shapes",
+      "container-rules",
+      "responsive",
+      "canvas-phase2"
+    ],
+    "exportedProjects": [
+      "corner-styles",
+      "mobile-glass",
+      "mobile-reference",
+      "mobile-pages",
+      "mobile-phone",
+      "mobile-sample",
+      "mobile-gallery",
+      "stroke",
+      "stroke-paints",
+      "boolean",
+      "shapes",
+      "container-rules",
+      "responsive",
+      "canvas-phase2"
+    ]
+  },
+  "componentLibrary": {
+    "overflow": 0,
+    "engine": "chromium",
+    "components": 112,
+    "verifiedVariants": 764,
+    "glassVariants": 208,
+    "continuousVariants": 476,
+    "insertedAndReopened": 112
+  },
+  "safariInputs": {
+    "corner-styles-check.zip": "5a600310fe8cfa168e07770e88d78156a14fdc480ea27e0646173623efc05ef7",
+    "mobile-reference-check.zip": "79dca488933e85e24260d7faac7a094b660f7f93735c0f526e13546a62c6d2f1"
+  },
+  "glassAndCorners": {
+    "corner-styles": {
+      "types": 4,
+      "independent": [
+        44,
+        18,
+        44,
+        14
+      ],
+      "restoredSmoothing": 85,
+      "lenses": 2,
+      "cornerPixels": {
+        "outside": 1,
+        "inside": 46
+      }
+    },
+    "mobile-glass": {
+      "nodeId": "28d80897-d0d1-415b-9a28-f73170bb6051",
+      "optics": {
+        "sampler": "backdrop",
+        "neutral": {
+          "dark": {
+            "top": 88.83,
+            "bottom": 88.39,
+            "center": 88.82
+          },
+          "light": {
+            "top": 200.96,
+            "bottom": 200.69,
+            "center": 200.95
+          }
+        },
+        "full": {
+          "width": 350,
+          "edge": 18.98,
+          "bottom": 18.83,
+          "center": 0,
+          "movement": 30.71
+        },
+        "scaled": {
+          "width": 218,
+          "edge": 16.73,
+          "bottom": 13.37,
+          "center": 0,
+          "movement": 29.07
+        }
+      },
+      "edited": 28,
+      "material": {
+        "visible": true,
+        "transmission": 83,
+        "refraction": 56,
+        "highlight": 84
+      }
+    },
+    "mobile-reference": {
+      "boards": 3,
+      "optics": [
+        {
+          "name": "fitted",
+          "sampler": "artwork",
+          "width": 270,
+          "top": 6.978,
+          "middle": 0.152,
+          "bottom": 2.949
+        },
+        {
+          "name": "resumed",
+          "sampler": "artwork",
+          "width": 270,
+          "top": 6.978,
+          "middle": 0.152,
+          "bottom": 2.949
+        },
+        {
+          "name": "actual",
+          "sampler": "backdrop",
+          "width": 362,
+          "top": 8.173,
+          "middle": 0.148,
+          "bottom": 4.975
+        }
+      ],
+      "tint": [
+        {
+          "mode": "深色",
+          "width": 362,
+          "height": 104,
+          "top": 123.8,
+          "center": 123.9,
+          "bottom": 123.83
+        },
+        {
+          "mode": "浅色",
+          "width": 362,
+          "height": 104,
+          "top": 159.73,
+          "center": 159.83,
+          "bottom": 159.75
+        },
+        {
+          "mode": "深色",
+          "width": 150,
+          "height": 44,
+          "top": 96.02,
+          "center": 96.02,
+          "bottom": 96.03
+        },
+        {
+          "mode": "浅色",
+          "width": 150,
+          "height": 44,
+          "top": 190.88,
+          "center": 190.88,
+          "bottom": 190.89
+        },
+        {
+          "mode": "深色",
+          "width": 836,
+          "height": 96,
+          "top": 123.8,
+          "center": 123.9,
+          "bottom": 123.83
+        },
+        {
+          "mode": "浅色",
+          "width": 836,
+          "height": 96,
+          "top": 159.73,
+          "center": 159.83,
+          "bottom": 159.75
+        }
+      ],
+      "layers": 1205,
+      "instances": 89
+    },
+    "mobile-ink": {
+      "labels": 48,
+      "minimum": 4.68
+    },
+    "mobile-sample": {
+      "requests": 1,
+      "isolated": true,
+      "previewFlows": 10
+    }
+  },
+  "canvasBenchmarks": {
+    "layer-tree": [
+      {
+        "count": 100,
+        "importMs": 261,
+        "selectMs": 183,
+        "mountedRows": 100,
+        "treeScroll": 1890,
+        "zoomMs": 122,
+        "dragMs": 282,
+        "nativeDownloadMs": 162,
+        "reactDownloadMs": 242,
+        "heapMiB": 24
+      },
+      {
+        "count": 1000,
+        "importMs": 357,
+        "selectMs": 140,
+        "mountedRows": 38,
+        "treeScroll": 25290,
+        "zoomMs": 97,
+        "dragMs": 261,
+        "nativeDownloadMs": 122,
+        "reactDownloadMs": 358,
+        "heapMiB": 19
+      },
+      {
+        "count": 10000,
+        "importMs": 770,
+        "selectMs": 302,
+        "mountedRows": 38,
+        "treeScroll": 259290,
+        "zoomMs": 377,
+        "dragMs": 1126,
+        "nativeDownloadMs": 301,
+        "reactDownloadMs": 726,
+        "heapMiB": 111
+      }
+    ],
+    "complex": [
+      {
+        "layers": 259,
+        "boards": 4,
+        "vectors": 130,
+        "instances": 6,
+        "importMs": 790,
+        "initialDomNodes": 259,
+        "dragSamplesMs": [
+          798,
+          516,
+          574,
+          377,
+          383,
+          326
+        ],
+        "dragP50": 383,
+        "dragP95": 798,
+        "rafSamples": 162,
+        "rafMax": 133,
+        "rafOver25ms": 10,
+        "rafP50": 17,
+        "rafP95": 33,
+        "heapMiB": 74
+      },
+      {
+        "layers": 8288,
+        "boards": 128,
+        "vectors": 4160,
+        "instances": 192,
+        "importMs": 4170,
+        "initialDomNodes": 128,
+        "dragSamplesMs": [
+          428,
+          907,
+          1226,
+          1231,
+          940,
+          1002
+        ],
+        "dragP50": 940,
+        "dragP95": 1231,
+        "rafSamples": 217,
+        "rafMax": 167,
+        "rafOver25ms": 32,
+        "rafP50": 17,
+        "rafP95": 117,
+        "heapMiB": 47
+      }
+    ]
+  },
+  "tagRecheck": {
+    "tag": "v0.35.0",
+    "commit": "992db3b6d0b198fe873955e2d11934ff61ab0456",
+    "scenarios": [
+      {
+        "check": "release-notes",
+        "result": {
+          "versions": 42,
+          "themes": [
+            "dark",
+            "light"
+          ],
+          "selection": "ws-modal-h"
+        }
+      },
+      {
+        "check": "mobile-sample",
+        "result": {
+          "requests": 1,
+          "isolated": true,
+          "previewFlows": 10
+        }
+      },
+      {
+        "check": "corner-styles",
+        "result": {
+          "types": 4,
+          "independent": [
+            44,
+            18,
+            44,
+            14
+          ],
+          "restoredSmoothing": 85,
+          "lenses": 2,
+          "cornerPixels": {
+            "outside": 1,
+            "inside": 46
+          }
+        }
+      },
+      {
+        "check": "mobile-reference",
+        "result": {
+          "boards": 3,
+          "optics": [
+            {
+              "name": "fitted",
+              "sampler": "artwork",
+              "width": 270,
+              "top": 6.978,
+              "middle": 0.152,
+              "bottom": 2.949
+            },
+            {
+              "name": "resumed",
+              "sampler": "artwork",
+              "width": 270,
+              "top": 6.978,
+              "middle": 0.152,
+              "bottom": 2.949
+            },
+            {
+              "name": "actual",
+              "sampler": "backdrop",
+              "width": 362,
+              "top": 8.173,
+              "middle": 0.148,
+              "bottom": 4.975
+            }
+          ],
+          "tint": [
+            {
+              "mode": "深色",
+              "width": 362,
+              "height": 104,
+              "top": 123.8,
+              "center": 123.9,
+              "bottom": 123.83
+            },
+            {
+              "mode": "浅色",
+              "width": 362,
+              "height": 104,
+              "top": 159.73,
+              "center": 159.83,
+              "bottom": 159.75
+            },
+            {
+              "mode": "深色",
+              "width": 150,
+              "height": 44,
+              "top": 96.02,
+              "center": 96.02,
+              "bottom": 96.03
+            },
+            {
+              "mode": "浅色",
+              "width": 150,
+              "height": 44,
+              "top": 190.88,
+              "center": 190.88,
+              "bottom": 190.89
+            },
+            {
+              "mode": "深色",
+              "width": 836,
+              "height": 96,
+              "top": 123.8,
+              "center": 123.9,
+              "bottom": 123.83
+            },
+            {
+              "mode": "浅色",
+              "width": 836,
+              "height": 96,
+              "top": 159.73,
+              "center": 159.83,
+              "bottom": 159.75
+            }
+          ],
+          "layers": 1205,
+          "instances": 89
+        }
+      }
+    ],
+    "exportedProjects": [
+      "corner-styles",
+      "mobile-reference",
+      "mobile-sample",
+      "mobile-gallery"
+    ]
+  }
+}

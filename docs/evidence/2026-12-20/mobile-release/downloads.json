@@ -1,0 +1,45 @@
+{
+  "tag": "v0.35.0",
+  "tagCommit": "992db3b6d0b198fe873955e2d11934ff61ab0456",
+  "release": "https://github.com/hope-xw/forma/releases/tag/v0.35.0",
+  "publishedAt": "2026-12-20T09:16:07Z",
+  "latest": "v0.35.0",
+  "build": "https://github.com/hope-xw/forma/actions/runs/50604626026/attempts/2",
+  "publication": "https://github.com/hope-xw/forma/actions/runs/50606397440",
+  "verifiedFullDownloads": [
+    "GitHub Actions ubuntu-latest",
+    "Linux x64 workspace"
+  ],
+  "files": [
+    {
+      "filename": "Forma-0.35.0-arm64.dmg",
+      "bytes": 127311786,
+      "sha256": "8bfd90d81353fb9a945b2cc4cd622d906354872a9f095554c0a95628a4bb29fb",
+      "url": "https://github.com/hope-xw/forma/releases/download/v0.35.0/Forma-0.35.0-arm64.dmg"
+    },
+    {
+      "filename": "Forma-0.35.0-arm64.zip",
+      "bytes": 122986427,
+      "sha256": "c5f0a561e25b6f495df4169b7d3967312dfcc8540b1f46a6be2f3d65e7d93b9d",
+      "url": "https://github.com/hope-xw/forma/releases/download/v0.35.0/Forma-0.35.0-arm64.zip"
+    },
+    {
+      "filename": "Forma-0.35.0-arm64.dmg.blockmap",
+      "bytes": 133814,
+      "sha256": "dcb6c348ce2092ead641154b6643d119429c92521c3b772b7fb1098513aa0fbb",
+      "url": "https://github.com/hope-xw/forma/releases/download/v0.35.0/Forma-0.35.0-arm64.dmg.blockmap"
+    },
+    {
+      "filename": "Forma-0.35.0-arm64.zip.blockmap",
+      "bytes": 129342,
+      "sha256": "413357171d44cf0c40a7948a9770bd5c8cc0ec2a9e826a58b0f8077182b83737",
+      "url": "https://github.com/hope-xw/forma/releases/download/v0.35.0/Forma-0.35.0-arm64.zip.blockmap"
+    }
+  ],
+  "retained": [
+    "Forma-0.35.0-arm64.dmg",
+    "Forma-0.35.0-arm64.dmg.blockmap",
+    "Forma-0.35.0-arm64.zip",
+    "Forma-0.35.0-arm64.zip.blockmap"
+  ]
+}
