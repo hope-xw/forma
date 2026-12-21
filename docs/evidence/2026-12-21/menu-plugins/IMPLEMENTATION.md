@@ -12,6 +12,8 @@
 
 ## 0.37.0 正式构建
 
+[正式版](https://github.com/hope-xw/forma/releases/tag/v0.37.0)于 2026-12-21 10:14（北京时间）发布。[公开下载与本地保留记录](publication.json)包含源码提交、4 个正式附件和前版清理结果。发布脚本比对本地完整 SHA-256 与 GitHub 元数据，并匿名请求每个附件的首字节，核对 HTTP 206 及全长。
+
 [DMG 验收](../desktop-0.37.0.json) · [执行明细](release-0.37.0.json) · [尺寸检查](plugins-size.png) · [改名预览](plugins-prefix-short.png)
 
 - 构建流程通过版本说明检查、格式检查、Node 测试、生产构建、两项桌面服务、打包、只读 DMG 验收。Node 2,119 项通过，2 项跳过，分别为真实 Codex 和独立 IndexedDB 连接。ZIP 与 DMG 应用一致，签名为 ad-hoc，未公证。

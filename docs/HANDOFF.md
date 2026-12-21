@@ -1,5 +1,9 @@
 # Forma 设计工具交接文档
 
+**0.37.0 已发布**　[下载 Mac 版](https://github.com/hope-xw/forma/releases/tag/v0.37.0) · [源码标签](https://github.com/hope-xw/forma/tree/v0.37.0) · [公开附件核验](evidence/2026-12-21/menu-plugins/publication.json)
+
+2026-12-21 10:14（北京时间）发布。GitHub Latest 指向 v0.37.0，源码 c9c3cc812125。0.36.0 和 0.37.0 共 8 个附件均已核对远端字节数、摘要及公开下载首字节响应。本地发行目录保留 0.37.0 arm64。Mac 应用为临时签名，未公证。
+
 **2026-12-21 · 0.37.0 顶部菜单与本机规则插件**　[操作与边界](specs/MENUS-AND-PLUGINS.md) · [执行记录](evidence/2026-12-21/menu-plugins/IMPLEMENTATION.md) · [可安装示例](initiatives/2026-12-21-menu-plugins/field-review.json)
 
 [Mac 安装包验收](evidence/2026-12-21/desktop-0.37.0.json)通过。单元测试 2,119 项通过，跳过 2 项。[正式版复查](evidence/2026-12-21/menu-plugins/release-0.37.0.json)覆盖 10 组菜单、4 组文件及三引擎的插件工程运行。Mac 原生菜单和编辑器命令搜索共用 13 组。桌面离屏核对 200 个静态位置，实际操作按流程抽测。三种浏览器引擎从野径图志验证库、标注、播放、页面、安装、授权失效和一次撤销。只接入本机 JSON 尺寸检查和前缀提议。未验证物理刘海屏、硬件组合键和真实输入法。

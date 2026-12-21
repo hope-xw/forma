@@ -1,0 +1,57 @@
+{
+  "source": "c9c3cc8121255308d98921781c192f6d057ff956",
+  "remote": {
+    "assets": [
+      {
+        "digest": "sha256:333b09dd11be66fdc751c496c25333e1b54ca34055194968157c099f6fe414b5",
+        "name": "Forma-0.37.0-arm64.dmg",
+        "size": 127343386,
+        "state": "uploaded"
+      },
+      {
+        "digest": "sha256:70216ab8468a091d85a544181b3e51739df04d1a1323c71f33461321dcdad47e",
+        "name": "Forma-0.37.0-arm64.dmg.blockmap",
+        "size": 134777,
+        "state": "uploaded"
+      },
+      {
+        "digest": "sha256:8797fbdede632a7da2fe27e55fcc0151dd398dae3c7176f28a360240deebee3f",
+        "name": "Forma-0.37.0-arm64.zip",
+        "size": 123010983,
+        "state": "uploaded"
+      },
+      {
+        "digest": "sha256:dbfa3a605f611c817d103e20d8f1af7b35810745fe0598316805124eb32e6495",
+        "name": "Forma-0.37.0-arm64.zip.blockmap",
+        "size": 130079,
+        "state": "uploaded"
+      }
+    ],
+    "isDraft": false,
+    "isPrerelease": false,
+    "publishedAt": "2026-12-21T02:14:19Z",
+    "tagName": "v0.37.0",
+    "url": "https://github.com/hope-xw/forma/releases/tag/v0.37.0"
+  },
+  "verification": {
+    "latest": "v0.37.0",
+    "versions": [
+      "0.36.0",
+      "0.37.0"
+    ],
+    "verifiedAssets": 8,
+    "removed": [
+      "Forma-0.36.0-arm64.dmg",
+      "Forma-0.36.0-arm64.dmg.blockmap",
+      "Forma-0.36.0-arm64.zip",
+      "Forma-0.36.0-arm64.zip.blockmap"
+    ],
+    "removedBytes": 250556551,
+    "retained": [
+      "Forma-0.37.0-arm64.dmg",
+      "Forma-0.37.0-arm64.dmg.blockmap",
+      "Forma-0.37.0-arm64.zip",
+      "Forma-0.37.0-arm64.zip.blockmap"
+    ]
+  }
+}
