@@ -28,9 +28,11 @@ Forma 是一款面向设计师和前端开发者的开源界面设计工具。�
 
 | 工作阶段 | 在 Forma 中可以做什么 |
 | --- | --- |
+| 查找工具 | 按 `⌘K` 或 `Ctrl K` 搜索操作、面板和插件。Mac 菜单栏按插入、图层、排列、资源、原型、交付等任务分组。 |
 | 开始设计 | 新建画板，或导入 Sketch、Figma 文件。先查看[导入报告与兼容范围](docs/specs/DESIGN-FILE-IMPORT.md)，再将内容导入为新文件。 |
 | 编辑界面 | 用自动布局、网格、约束和断点适配不同屏幕。编辑矢量路径、文字、图片、渐变与效果。 |
 | 复用设计 | 用组件变体、实例覆盖和[设计变量](docs/DESIGN-SYSTEM.md)管理不同状态与主题。按 `⌥3` 打开[组件库管理](docs/specs/COMPONENT-LIBRARY-MANAGEMENT.md)，按需启用 Forma Mobile、Material Design 3、Ant Design 5 和 shadcn/ui。 |
+| 应用团队规范 | 选中图层，在[插件](docs/specs/MENUS-AND-PLUGINS.md)里检查尺寸、预览并批量加名称前缀。可安装[本机 JSON 示例](docs/initiatives/2026-12-21-menu-plugins/field-review.json)，只支持内置的规则类型。 |
 | 验证交互 | 设置跳转、浮层、条件分支和控件状态。在预览中记录并保护关键流程，再用[改版对照](docs/specs/FLOW-COMPARISON.md)找出改版后跳转目标发生变化的步骤。 |
 | 交付与迭代 | 导出 React + TypeScript 源码。设计改版后可更新已有工程，开发者修改了文字、样式、变量或交互后，设计师可以[审阅并回写](docs/specs/REACT-PROJECT-UPDATES.md)。 |
 

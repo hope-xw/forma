@@ -1,0 +1,293 @@
+{
+  "version": "0.37.0",
+  "platform": "macOS 27.3 arm64",
+  "desktop": {
+    "mode": "offscreen",
+    "packaged": true,
+    "checks": [
+      "工作台、主题、版本日志、模态禁用",
+      "13 项菜单与全部路径、快捷键归属、样例进新标签",
+      "静置后的替换、回写、更新、图片选择器",
+      "标尺、原型、开发检查与受限插件",
+      "模态搜索框、文本全选和组合输入隔离",
+      "菜单读取控件、预览改名、确认及单次撤销",
+      "授权代次或最近命令变化后拒绝同名旧请求，新请求正常运行",
+      "本地安装、授权、原生菜单动态命令、停用后移除",
+      "切走切回前的迟到命令失效，当前命令正常执行",
+      "双窗口、失焦、切签、关闭右侧与其他标签及恢复"
+    ],
+    "electron": "45.4.1",
+    "version": "0.37.0",
+    "headings": [
+      "Forma",
+      "文件",
+      "编辑",
+      "视图",
+      "插入",
+      "图层",
+      "排列",
+      "资源",
+      "原型",
+      "交付",
+      "插件",
+      "窗口",
+      "帮助"
+    ],
+    "entries": 203,
+    "staticEntries": 200,
+    "uniqueStaticEntries": 194
+  },
+  "files": {
+    "01.13-R02": {
+      "state": "离屏验证通过",
+      "result": "离屏环境注入 open-file，四种文件均在独立窗口进入画布，菜单取消保留原地址。未操作 Finder、冷启动关联及真实系统快捷键。",
+      "proof": "scripts/check-follow-files-desktop.mjs",
+      "version": "0.37.0",
+      "packaged": true
+    },
+    "01.13-R03": {
+      "state": "离屏验证通过",
+      "result": "隔离环境原生菜单保存、原路径更新、取消另存再保存、另存、保存本地副本、再次保存后解包三份文件，原/副本保留取消后，新路径为另存后。选择器返回值由测试注入，未操作系统快捷键与真实保存窗口。",
+      "proof": "scripts/check-follow-files-desktop.mjs",
+      "version": "0.37.0",
+      "packaged": true
+    },
+    "01.13-R04": {
+      "state": "离屏验证通过",
+      "result": "离屏环境触发新标签、关闭、重开、新窗口，指定焦点时仅目标窗口减少一签。尚未验证真实前台快捷键与系统窗口关闭。",
+      "proof": "scripts/check-follow-files-desktop.mjs",
+      "version": "0.37.0",
+      "packaged": true
+    },
+    "01.13-R05": {
+      "state": "离屏验证通过",
+      "result": "离屏环境原生菜单撤销、重做后画板数分别减一、恢复，标尺显示，触发 100% 缩放，输入框全选。未操作系统剪贴板、全屏与实际前台焦点。",
+      "proof": "scripts/check-follow-files-desktop.mjs",
+      "version": "0.37.0",
+      "packaged": true
+    }
+  },
+  "rebuiltAndCompared": {
+    "electron": 5,
+    "dist": 80,
+    "mismatch": []
+  },
+  "commandFollowUp": {
+    "panels": {
+      "layout": {
+        "visible": true,
+        "focused": true
+      },
+      "appearance": {
+        "visible": true,
+        "focused": true
+      },
+      "paint": {
+        "visible": true,
+        "focused": true
+      },
+      "effects": {
+        "visible": true,
+        "focused": true
+      },
+      "assets.export": {
+        "visible": true,
+        "focused": true
+      }
+    },
+    "errors": [],
+    "matches": [
+      "查看 React 与 Token 代码…",
+      "导出画板或原型为 React 工程…",
+      "导出整个文件为 React 工程…",
+      "更新已有 React 工程…",
+      "从 React 工程回写设计稿…"
+    ],
+    "rightClick": "插件",
+    "afterReload": "external enabled, built-in disabled",
+    "uninstalled": true
+  },
+  "node": {
+    "passed": 2119,
+    "failed": 0,
+    "skipped": 2
+  },
+  "browsers": {
+    "chromium": {
+      "version": "159.0.8154.110",
+      "passed": [
+        "menu-commands",
+        "local-plugins",
+        "release-notes",
+        "multi-tab",
+        "workspace-home",
+        "editing-workflow",
+        "panel-parity",
+        "editor-panels"
+      ],
+      "plugins": {
+        "selected": 3,
+        "thresholds": [
+          44,
+          38,
+          40
+        ],
+        "deniedPermission": true,
+        "updateReauthorized": true,
+        "staleProposalRejected": true,
+        "undoRedo": true,
+        "reopenedBytes": 179343,
+        "editedAfterRemoval": true
+      },
+      "exports": [
+        "local-plugins"
+      ]
+    },
+    "firefox": {
+      "version": "159.0",
+      "passed": [
+        "menu-commands",
+        "local-plugins",
+        "release-notes"
+      ],
+      "plugins": {
+        "selected": 3,
+        "thresholds": [
+          44,
+          38,
+          40
+        ],
+        "deniedPermission": true,
+        "updateReauthorized": true,
+        "staleProposalRejected": true,
+        "undoRedo": true,
+        "reopenedBytes": 179343,
+        "editedAfterRemoval": true
+      },
+      "exports": [
+        "local-plugins"
+      ]
+    },
+    "webkit": {
+      "version": "27.2",
+      "passed": [
+        "menu-commands",
+        "local-plugins",
+        "release-notes"
+      ],
+      "plugins": {
+        "selected": 3,
+        "thresholds": [
+          44,
+          38,
+          40
+        ],
+        "deniedPermission": true,
+        "updateReauthorized": true,
+        "staleProposalRejected": true,
+        "undoRedo": true,
+        "reopenedBytes": 179343,
+        "editedAfterRemoval": true
+      },
+      "exports": [
+        "local-plugins"
+      ]
+    }
+  },
+  "largeFiles": [
+    {
+      "check": "layer-tree",
+      "result": [
+        {
+          "count": 100,
+          "importMs": 82,
+          "selectMs": 201,
+          "mountedRows": 100,
+          "treeScroll": 1890,
+          "zoomMs": 60,
+          "dragMs": 141,
+          "nativeDownloadMs": 109,
+          "reactDownloadMs": 88,
+          "heapMiB": 22
+        },
+        {
+          "count": 1000,
+          "importMs": 114,
+          "selectMs": 75,
+          "mountedRows": 38,
+          "treeScroll": 25290,
+          "zoomMs": 64,
+          "dragMs": 137,
+          "nativeDownloadMs": 47,
+          "reactDownloadMs": 87,
+          "heapMiB": 41
+        },
+        {
+          "count": 10000,
+          "importMs": 615,
+          "selectMs": 102,
+          "mountedRows": 38,
+          "treeScroll": 259290,
+          "zoomMs": 144,
+          "dragMs": 268,
+          "nativeDownloadMs": 101,
+          "reactDownloadMs": 246,
+          "heapMiB": 83
+        }
+      ]
+    },
+    {
+      "check": "complex",
+      "result": [
+        {
+          "layers": 259,
+          "boards": 4,
+          "vectors": 130,
+          "instances": 6,
+          "importMs": 230,
+          "initialDomNodes": 259,
+          "dragSamplesMs": [
+            261,
+            238,
+            239,
+            246,
+            242,
+            261
+          ],
+          "dragP50": 242,
+          "dragP95": 261,
+          "rafSamples": 86,
+          "rafMax": 17,
+          "rafOver25ms": 0,
+          "rafP50": 17,
+          "rafP95": 17,
+          "heapMiB": 70
+        },
+        {
+          "layers": 8288,
+          "boards": 128,
+          "vectors": 4160,
+          "instances": 192,
+          "importMs": 1098,
+          "initialDomNodes": 128,
+          "dragSamplesMs": [
+            266,
+            266,
+            257,
+            257,
+            259,
+            255
+          ],
+          "dragP50": 257,
+          "dragP95": 266,
+          "rafSamples": 90,
+          "rafMax": 17,
+          "rafOver25ms": 0,
+          "rafP50": 17,
+          "rafP95": 17,
+          "heapMiB": 95
+        }
+      ]
+    }
+  ]
+}

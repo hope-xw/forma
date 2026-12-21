@@ -555,6 +555,17 @@ export const releaseUpdates: ReleaseUpdate[] = [
       "更换或移除组件库订阅后，旧请求返回的结果不会覆盖新的订阅。",
     ],
   },
+  {
+    version: "0.37.0",
+    date: "2026-12-21",
+    title: "设计菜单与本机插件",
+    summary:
+      "在 Mac 菜单栏按工作步骤找功能，或按 ⌘K 搜索命令。用本机插件检查控件尺寸、批量给图层加前缀。",
+    highlights: [
+      "从插入、图层、排列、资源、原型和交付菜单进入常用操作。命令搜索也会说明操作为什么不可用。",
+      "支持安装团队 JSON 规则。可检查选中控件的宽高，改名前逐项预览，确认后一次撤销。",
+    ],
+  },
 ];
 
 export function publishedReleaseNotes(updates: readonly ReleaseUpdate[]) {
