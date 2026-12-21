@@ -162,6 +162,12 @@ export function useEditor(options?: import("./useDocument").EditorFileOptions) {
       setCropping(null);
   }, [cropping, committed, selection, editing, tool, devMode]);
   const [renaming, setRenaming] = useState<string | null>(null);
+  const [prototypeOrigin, setPrototypeOrigin] = useState<{
+    file: string;
+    page: string;
+    id: string;
+  } | null>(null);
+  useLayoutEffect(() => setPrototypeOrigin(null), [document.documentSession]);
   const [palette, setPalette] = useState(false);
   const [rulers, setRulers] = useState(false);
   const [help, setHelp] = useState(false);
@@ -1167,6 +1173,8 @@ export function useEditor(options?: import("./useDocument").EditorFileOptions) {
     setCropping,
     renaming,
     setRenaming,
+    prototypeOrigin,
+    setPrototypeOrigin,
     palette,
     setPalette,
     rulers,

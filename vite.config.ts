@@ -392,6 +392,18 @@ export default defineConfig({
   },
   plugins: [
     react(),
+    {
+      name: "forma-native-menu",
+      async generateBundle() {
+        this.emitFile({
+          type: "asset",
+          fileName: "menu-catalog.json",
+          source: await readFile(
+            path.resolve("src/application/menu-catalog.json"),
+          ),
+        });
+      },
+    },
     browserWoff2(),
     {
       name: "forma-local-fonts",

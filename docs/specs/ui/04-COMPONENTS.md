@@ -1,6 +1,6 @@
 # 04 组件、实例与属性保护
 
-最近更新日期 2026-12-14 · 状态 草案 · 关联源码 [编辑器](../../../src/editor/) · [返回总索引](README.md)
+最近更新日期 2026-12-21 · 状态 草案 · 关联源码 [编辑器](../../../src/editor/) · [返回总索引](README.md)
 
 [本组状态](INDEX-04.md) · [验收方式与证据](../../evidence/2026-12-14/ui-audit/REPORT.md)
 
@@ -67,7 +67,7 @@
 
 ## 04.27 表单控件可访问名称
 
-当选区内每个对象都带 control 时，更多属性可改「可访问名称」。　[Inspector.tsx](../../../src/editor/Inspector.tsx) · [FormaRuntime.tsx](../../../src/runtime/FormaRuntime.tsx)
+当选区内每个对象都带 control 时，在[控件属性](../../../src/editor/ControlInspector.tsx)中调整「可访问名称」。　[Inspector.tsx](../../../src/editor/Inspector.tsx) · [FormaRuntime.tsx](../../../src/runtime/FormaRuntime.tsx)
 
 | 需求编号 | 操作及可观察结果 | 状态 | 证据 |
 | --- | --- | --- | --- |

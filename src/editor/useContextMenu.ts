@@ -57,6 +57,7 @@ export interface ContextMenuProps {
   editor: EditorController;
   position: { x: number; y: number; layers?: string[] };
   close(): void;
+  onPlugins?(): void;
   onWrapSection?(): void;
   onSelectMatching?(): void;
   onToggleDevStatus?(): void;
@@ -70,6 +71,7 @@ export function useContextMenu({
   editor: e,
   position,
   close,
+  onPlugins,
   onWrapSection,
   onSelectMatching,
   onToggleDevStatus,
@@ -412,6 +414,10 @@ export function useContextMenu({
       allowed,
       openSubmenu,
       labelFor,
+      openPlugins() {
+        close();
+        onPlugins?.();
+      },
       handleWrapSection,
       handleSelectMatching,
       handleToggleDevStatus,

@@ -1,0 +1,1030 @@
+{
+  "Forma": [
+    {
+      "id": "about",
+      "name": "关于 Forma"
+    },
+    null,
+    {
+      "id": "theme",
+      "name": "切换界面主题"
+    },
+    {
+      "id": "models",
+      "name": "AI 模型与图像服务…"
+    },
+    {
+      "id": "connections",
+      "name": "外部工具与连接…"
+    },
+    null,
+    {
+      "id": "services",
+      "name": "服务"
+    },
+    {
+      "id": "hideApp",
+      "name": "隐藏 Forma",
+      "key": "⌘H"
+    },
+    {
+      "id": "hideOthers",
+      "name": "隐藏其他",
+      "key": "⌥⌘H"
+    },
+    {
+      "id": "unhide",
+      "name": "显示全部"
+    },
+    null,
+    {
+      "id": "quit",
+      "name": "退出 Forma",
+      "key": "⌘Q"
+    }
+  ],
+  "文件": [
+    {
+      "id": "newTab",
+      "name": "新建设计",
+      "key": "⌘N"
+    },
+    {
+      "name": "从预设新建",
+      "children": [
+        {
+          "id": "mobile",
+          "name": "移动端设计"
+        },
+        {
+          "id": "web",
+          "name": "桌面端设计"
+        },
+        {
+          "id": "newAI",
+          "name": "用 Forma AI 起稿…"
+        }
+      ]
+    },
+    {
+      "id": "newWindow",
+      "name": "新建窗口",
+      "key": "⇧⌘N"
+    },
+    {
+      "id": "open",
+      "name": "打开设计文件…",
+      "key": "⌘O"
+    },
+    {
+      "id": "recent",
+      "name": "最近打开…"
+    },
+    {
+      "id": "home",
+      "name": "返回工作台"
+    },
+    {
+      "id": "browse",
+      "name": "浏览本机文件…"
+    },
+    null,
+    {
+      "id": "save",
+      "name": "保存",
+      "key": "⌘S"
+    },
+    {
+      "id": "saveAs",
+      "name": "另存为 .forma…",
+      "key": "⇧⌘S"
+    },
+    {
+      "id": "copyFile",
+      "name": "保存本地副本…"
+    },
+    {
+      "name": "导入与恢复",
+      "children": [
+        {
+          "id": "replace",
+          "name": "替换当前设计…"
+        },
+        {
+          "id": "report",
+          "name": "查看导入报告…"
+        },
+        {
+          "id": "recover",
+          "name": "恢复上次保存版本…"
+        },
+        {
+          "id": "backup",
+          "name": "下载存储备份…"
+        }
+      ]
+    },
+    {
+      "id": "profile",
+      "name": "文件颜色配置…"
+    },
+    {
+      "name": "导出",
+      "children": [
+        {
+          "id": "assets.export",
+          "name": "导出所选图层…"
+        },
+        {
+          "id": "batch",
+          "name": "批量导出切片与资源…",
+          "key": "⇧⌘E"
+        },
+        {
+          "id": "project.scene",
+          "name": "导出画板或原型为 React 工程…"
+        },
+        {
+          "id": "project.all",
+          "name": "导出整个文件为 React 工程…"
+        }
+      ]
+    },
+    null,
+    {
+      "id": "reopenTab",
+      "name": "重新打开已关闭标签页",
+      "key": "⇧⌘T"
+    },
+    {
+      "id": "closeTab",
+      "name": "关闭标签页",
+      "key": "⌘W"
+    },
+    {
+      "id": "closeWindow",
+      "name": "关闭窗口",
+      "key": "⇧⌘W"
+    }
+  ],
+  "编辑": [
+    {
+      "id": "undo",
+      "name": "撤销",
+      "key": "⌘Z"
+    },
+    {
+      "id": "redo",
+      "name": "重做",
+      "key": "⇧⌘Z"
+    },
+    null,
+    {
+      "id": "cut",
+      "name": "剪切",
+      "key": "⌘X"
+    },
+    {
+      "id": "copy",
+      "name": "复制",
+      "key": "⌘C"
+    },
+    {
+      "id": "paste",
+      "name": "粘贴",
+      "key": "⌘V"
+    },
+    {
+      "id": "pasteHere",
+      "name": "原位粘贴",
+      "key": "⇧⌘V"
+    },
+    {
+      "id": "duplicate",
+      "name": "创建副本",
+      "key": "⌘D"
+    },
+    {
+      "id": "delete",
+      "name": "删除",
+      "key": "⌫"
+    },
+    null,
+    {
+      "id": "copyStyle",
+      "name": "复制样式",
+      "key": "⌥⌘C"
+    },
+    {
+      "id": "pasteStyle",
+      "name": "粘贴样式",
+      "key": "⌥⌘V"
+    },
+    {
+      "name": "复制为",
+      "children": [
+        {
+          "id": "css",
+          "name": "CSS"
+        },
+        {
+          "id": "svg",
+          "name": "SVG"
+        }
+      ]
+    },
+    null,
+    {
+      "id": "selectAll",
+      "name": "全选",
+      "key": "⌘A"
+    },
+    {
+      "id": "selectMatching",
+      "name": "选择匹配图层",
+      "key": "⌥⌘A"
+    },
+    {
+      "id": "find",
+      "name": "搜索图层…"
+    },
+    {
+      "name": "AI 编辑",
+      "children": [
+        {
+          "id": "chat",
+          "name": "画布对话…",
+          "key": "⌘↵"
+        },
+        {
+          "id": "pin",
+          "name": "图钉局部改稿…"
+        },
+        {
+          "id": "studio",
+          "name": "AI 图像工作室…"
+        },
+        {
+          "id": "direction",
+          "name": "动态视觉风格…"
+        }
+      ]
+    },
+    null,
+    {
+      "id": "search",
+      "name": "搜索命令…",
+      "key": "⌘K"
+    }
+  ],
+  "视图": [
+    {
+      "id": "zoomIn",
+      "name": "放大画布",
+      "key": "+"
+    },
+    {
+      "id": "zoomOut",
+      "name": "缩小画布",
+      "key": "−"
+    },
+    {
+      "id": "zoom100",
+      "name": "实际大小",
+      "key": "⇧0"
+    },
+    {
+      "id": "fit",
+      "name": "适应全部画板",
+      "key": "⇧1"
+    },
+    {
+      "id": "fitSelection",
+      "name": "适应选区",
+      "key": "⇧2"
+    },
+    null,
+    {
+      "id": "rulers",
+      "name": "标尺与辅助线",
+      "key": "⇧R"
+    },
+    {
+      "id": "guides",
+      "name": "布局参考网格",
+      "key": "⌃G"
+    },
+    {
+      "id": "pixels",
+      "name": "像素网格",
+      "key": "⌘'"
+    },
+    {
+      "id": "outline",
+      "name": "轮廓线框",
+      "key": "⌘Y"
+    },
+    {
+      "id": "snap",
+      "name": "智能吸附对齐"
+    },
+    {
+      "id": "map",
+      "name": "画布小地图",
+      "key": "⇧M"
+    },
+    {
+      "id": "comments",
+      "name": "画布评论",
+      "key": "⇧C"
+    },
+    null,
+    {
+      "name": "面板",
+      "children": [
+        {
+          "id": "layers",
+          "name": "图层",
+          "key": "⌥1"
+        },
+        {
+          "id": "assets",
+          "name": "资源",
+          "key": "⌥2"
+        },
+        {
+          "id": "inspector",
+          "name": "属性"
+        },
+        {
+          "id": "reviews",
+          "name": "评审评论"
+        },
+        {
+          "id": "inbox",
+          "name": "外部 Agent 任务收件箱"
+        },
+        {
+          "id": "memory",
+          "name": "历史需求档案…"
+        },
+        {
+          "id": "skills",
+          "name": "管理设计技能…"
+        }
+      ]
+    },
+    {
+      "id": "assistant",
+      "name": "AI 设计助手"
+    },
+    {
+      "id": "panels",
+      "name": "显示或隐藏侧栏",
+      "key": "⌘\\"
+    },
+    {
+      "id": "fullscreen",
+      "name": "切换全屏"
+    }
+  ],
+  "插入": [
+    {
+      "id": "frameTool",
+      "name": "画板工具",
+      "key": "F"
+    },
+    {
+      "id": "sectionTool",
+      "name": "画布分区工具",
+      "key": "⇧S"
+    },
+    {
+      "id": "sliceTool",
+      "name": "导出切片工具",
+      "key": "S"
+    },
+    {
+      "name": "直接插入",
+      "children": [
+        {
+          "id": "createFrame",
+          "name": "插入画板"
+        },
+        {
+          "id": "createSection",
+          "name": "插入画布分区"
+        },
+        {
+          "id": "createSlice",
+          "name": "插入导出切片"
+        },
+        {
+          "id": "createText",
+          "name": "插入文本"
+        }
+      ]
+    },
+    null,
+    {
+      "id": "rectangle",
+      "name": "矩形",
+      "key": "R"
+    },
+    {
+      "id": "ellipse",
+      "name": "椭圆",
+      "key": "O"
+    },
+    {
+      "id": "line",
+      "name": "直线",
+      "key": "L"
+    },
+    {
+      "id": "polygon",
+      "name": "多边形"
+    },
+    {
+      "id": "star",
+      "name": "星形"
+    },
+    {
+      "id": "pen",
+      "name": "钢笔",
+      "key": "P"
+    },
+    {
+      "id": "pencilTool",
+      "name": "铅笔",
+      "key": "⇧P"
+    },
+    {
+      "id": "textTool",
+      "name": "文本工具",
+      "key": "T"
+    },
+    {
+      "id": "image",
+      "name": "图像或 SVG…"
+    },
+    null,
+    {
+      "id": "insertComponent",
+      "name": "组件实例…"
+    },
+    {
+      "id": "template",
+      "name": "页面模板…"
+    },
+    {
+      "id": "commentTool",
+      "name": "评论图钉",
+      "key": "C"
+    },
+    {
+      "id": "vision",
+      "name": "从截图或草图重构…"
+    }
+  ],
+  "图层": [
+    {
+      "name": "工具",
+      "children": [
+        {
+          "id": "selectTool",
+          "name": "选择与移动",
+          "key": "V"
+        },
+        {
+          "id": "scaleTool",
+          "name": "比例缩放",
+          "key": "K"
+        },
+        {
+          "id": "hand",
+          "name": "抓手",
+          "key": "H"
+        }
+      ]
+    },
+    {
+      "name": "页面",
+      "children": [
+        {
+          "id": "pageNew",
+          "name": "新建页面"
+        },
+        {
+          "id": "pageCopy",
+          "name": "复制页面"
+        },
+        {
+          "id": "pageRename",
+          "name": "重命名页面…"
+        },
+        {
+          "id": "pageRemove",
+          "name": "删除页面…"
+        }
+      ]
+    },
+    null,
+    {
+      "id": "rename",
+      "name": "重命名…",
+      "key": "⌘R"
+    },
+    {
+      "id": "group",
+      "name": "编组",
+      "key": "⌘G"
+    },
+    {
+      "id": "ungroup",
+      "name": "取消编组",
+      "key": "⇧⌘G"
+    },
+    {
+      "id": "wrapFrame",
+      "name": "包裹为画板",
+      "key": "⌥⌘G"
+    },
+    {
+      "id": "wrapSection",
+      "name": "包裹为画布分区"
+    },
+    {
+      "id": "autoLayout",
+      "name": "添加自动布局",
+      "key": "⇧A"
+    },
+    null,
+    {
+      "id": "createComponent",
+      "name": "创建组件…",
+      "key": "⌥⌘K"
+    },
+    {
+      "name": "组件与实例",
+      "children": [
+        {
+          "id": "master",
+          "name": "定位主组件"
+        },
+        {
+          "id": "variants",
+          "name": "变体与组件属性…"
+        },
+        {
+          "id": "resetInstance",
+          "name": "重置覆盖…"
+        },
+        {
+          "id": "detach",
+          "name": "分离实例",
+          "key": "⌥⌘B"
+        }
+      ]
+    },
+    {
+      "name": "文字",
+      "children": [
+        {
+          "id": "typography",
+          "name": "文字属性…"
+        },
+        {
+          "id": "outlineText",
+          "name": "文字转轮廓",
+          "key": "⇧⌘O"
+        }
+      ]
+    },
+    {
+      "name": "矢量与布尔",
+      "children": [
+        {
+          "id": "path",
+          "name": "编辑路径"
+        },
+        {
+          "id": "outlineStroke",
+          "name": "轮廓化描边",
+          "key": "⇧⌘O"
+        },
+        null,
+        {
+          "id": "union",
+          "name": "形状联集"
+        },
+        {
+          "id": "subtract",
+          "name": "减去顶层"
+        },
+        {
+          "id": "intersect",
+          "name": "形状交集"
+        },
+        {
+          "id": "exclude",
+          "name": "排除重叠"
+        },
+        {
+          "id": "flatten",
+          "name": "拼合布尔图形",
+          "key": "⌘E"
+        }
+      ]
+    },
+    {
+      "name": "蒙版与图像",
+      "children": [
+        {
+          "id": "mask",
+          "name": "用作蒙版",
+          "key": "⌃⌘M"
+        },
+        {
+          "id": "releaseMask",
+          "name": "解除蒙版"
+        },
+        {
+          "id": "crop",
+          "name": "裁切图像…"
+        }
+      ]
+    },
+    {
+      "name": "属性",
+      "children": [
+        {
+          "id": "layout",
+          "name": "布局与断点…"
+        },
+        {
+          "id": "appearance",
+          "name": "外观与圆角…"
+        },
+        {
+          "id": "paint",
+          "name": "填充与描边…"
+        },
+        {
+          "id": "effects",
+          "name": "效果…"
+        }
+      ]
+    },
+    null,
+    {
+      "id": "lock",
+      "name": "锁定或解锁",
+      "key": "⇧⌘L"
+    },
+    {
+      "id": "hide",
+      "name": "隐藏或显示",
+      "key": "⇧⌘H"
+    }
+  ],
+  "排列": [
+    {
+      "id": "front",
+      "name": "置于顶层",
+      "key": "⌘]"
+    },
+    {
+      "id": "forward",
+      "name": "上移一层",
+      "key": "]"
+    },
+    {
+      "id": "backward",
+      "name": "下移一层",
+      "key": "["
+    },
+    {
+      "id": "back",
+      "name": "置于底层",
+      "key": "⌘["
+    },
+    null,
+    {
+      "id": "alignLeft",
+      "name": "左对齐"
+    },
+    {
+      "id": "alignCenter",
+      "name": "水平居中"
+    },
+    {
+      "id": "alignRight",
+      "name": "右对齐"
+    },
+    {
+      "id": "alignTop",
+      "name": "顶对齐"
+    },
+    {
+      "id": "alignMiddle",
+      "name": "垂直居中"
+    },
+    {
+      "id": "alignBottom",
+      "name": "底对齐"
+    },
+    null,
+    {
+      "id": "tidy",
+      "name": "智能整理"
+    },
+    {
+      "id": "distributeX",
+      "name": "水平等距分布"
+    },
+    {
+      "id": "distributeY",
+      "name": "垂直等距分布"
+    },
+    null,
+    {
+      "id": "flipX",
+      "name": "水平翻转",
+      "key": "⇧H"
+    },
+    {
+      "id": "flipY",
+      "name": "垂直翻转",
+      "key": "⇧V"
+    },
+    {
+      "id": "rotate",
+      "name": "旋转…"
+    }
+  ],
+  "资源": [
+    {
+      "id": "assets",
+      "name": "浏览资源",
+      "key": "⌥2"
+    },
+    {
+      "id": "libraries",
+      "name": "管理组件库…",
+      "key": "⌥3"
+    },
+    {
+      "id": "tokens",
+      "name": "变量与样式…"
+    },
+    {
+      "id": "fonts",
+      "name": "管理文件字体…"
+    },
+    null,
+    {
+      "id": "promote",
+      "name": "将选区存为库组件…"
+    },
+    {
+      "id": "pack",
+      "name": "打包主组件…"
+    },
+    {
+      "name": "导入与同步",
+      "children": [
+        {
+          "id": "importTokens",
+          "name": "导入变量与样式…"
+        },
+        {
+          "id": "importLib",
+          "name": "导入 JSON 组件库…"
+        },
+        {
+          "id": "extract",
+          "name": "从 Figma 或 Sketch 提取组件库…"
+        },
+        {
+          "id": "codeConnect",
+          "name": "从前端代码同步（Code Connect）…"
+        }
+      ]
+    },
+    {
+      "name": "导出",
+      "children": [
+        {
+          "id": "exportTokens",
+          "name": "导出变量与样式…"
+        },
+        {
+          "id": "exportLib",
+          "name": "导出 JSON 组件库…"
+        }
+      ]
+    },
+    {
+      "id": "publish",
+      "name": "发布组件库…"
+    },
+    {
+      "id": "subscribe",
+      "name": "订阅与更新组件库…"
+    }
+  ],
+  "原型": [
+    {
+      "id": "prototype",
+      "name": "切换设计与原型面板",
+      "key": "⇧E"
+    },
+    {
+      "id": "flows",
+      "name": "查看全部流程起点"
+    },
+    {
+      "id": "flow",
+      "name": "设为流程起点…"
+    },
+    {
+      "id": "addInteraction",
+      "name": "添加交互…"
+    },
+    {
+      "id": "protoVars",
+      "name": "管理原型变量…"
+    },
+    {
+      "id": "origin",
+      "name": "返回连线来源"
+    },
+    null,
+    {
+      "id": "play",
+      "name": "预览原型"
+    },
+    {
+      "id": "playFlow",
+      "name": "从流程起点预览…"
+    }
+  ],
+  "交付": [
+    {
+      "id": "inspect",
+      "name": "开发检查",
+      "key": "⇧D"
+    },
+    {
+      "id": "toggleDevStatus",
+      "name": "切换待开发标记"
+    },
+    {
+      "id": "annotation",
+      "name": "开发标注…"
+    },
+    {
+      "id": "code",
+      "name": "查看 React 与 Token 代码…"
+    },
+    {
+      "id": "compare",
+      "name": "改版对照…"
+    },
+    {
+      "id": "lint",
+      "name": "设计规范校验…"
+    },
+    null,
+    {
+      "id": "assets.export",
+      "name": "导出所选图层…"
+    },
+    {
+      "id": "batch",
+      "name": "批量导出切片与资源…",
+      "key": "⇧⌘E"
+    },
+    {
+      "id": "project.scene",
+      "name": "导出画板或原型为 React 工程…"
+    },
+    {
+      "id": "project.all",
+      "name": "导出整个文件为 React 工程…"
+    },
+    null,
+    {
+      "id": "update",
+      "name": "更新已有 React 工程…"
+    },
+    {
+      "id": "writeback",
+      "name": "从 React 工程回写设计稿…"
+    }
+  ],
+  "插件": [
+    {
+      "id": "plugin.last",
+      "name": "再次运行上一个插件"
+    },
+    null,
+    {
+      "id": "plugin.install",
+      "name": "从本机安装规则…"
+    },
+    {
+      "id": "plugin.manage",
+      "name": "管理插件…"
+    }
+  ],
+  "窗口": [
+    {
+      "id": "min",
+      "name": "最小化",
+      "key": "⌘M"
+    },
+    {
+      "id": "zoom",
+      "name": "缩放窗口"
+    },
+    null,
+    {
+      "id": "prev",
+      "name": "上一个标签页",
+      "key": "⌃⇧Tab"
+    },
+    {
+      "id": "next",
+      "name": "下一个标签页",
+      "key": "⌃Tab"
+    },
+    {
+      "id": "move",
+      "name": "在新窗口中打开"
+    },
+    {
+      "id": "closeOther",
+      "name": "关闭其他标签页"
+    },
+    {
+      "id": "closeRight",
+      "name": "关闭右侧标签页"
+    },
+    null,
+    {
+      "id": "allWindows",
+      "name": "前置全部窗口"
+    }
+  ],
+  "帮助": [
+    {
+      "id": "search",
+      "name": "搜索命令…",
+      "key": "⌘K"
+    },
+    {
+      "id": "shortcuts",
+      "name": "快捷键指南",
+      "key": "?"
+    },
+    {
+      "name": "打开样例",
+      "children": [
+        {
+          "id": "ios",
+          "name": "iOS 与 iPadOS 设计系统"
+        },
+        {
+          "id": "aura",
+          "name": "SaaS 工作台样例"
+        },
+        {
+          "id": "atlas",
+          "name": "移动设计研究室"
+        }
+      ]
+    },
+    {
+      "id": "notes",
+      "name": "版本日志"
+    },
+    null,
+    {
+      "name": "故障排查",
+      "children": [
+        {
+          "id": "devtools",
+          "name": "开发者工具",
+          "key": "⌥⌘I"
+        },
+        {
+          "id": "reload",
+          "name": "强制重新加载…",
+          "key": "⇧⌘R"
+        }
+      ]
+    }
+  ]
+}

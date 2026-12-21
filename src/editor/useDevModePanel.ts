@@ -1,3 +1,4 @@
+import { usePanelIntent } from "./usePanelIntent";
 import { useEffect, useMemo, useRef, useState } from "react";
 import type {
   Annotation,
@@ -197,6 +198,10 @@ export function useAnnotationEditor({
   const [addingNote, setAddingNote] = useState(false);
   const [noteCategory, setNoteCategory] =
     useState<Annotation["category"]>("spec");
+  usePanelIntent(["annotation"], () => {
+    if (disabled) return;
+    setAddingNote(true);
+  });
   const [noteText, setNoteText] = useState("");
   const [noteProps, setNoteProps] = useState<string[]>([]);
 

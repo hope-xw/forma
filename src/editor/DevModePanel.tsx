@@ -835,6 +835,7 @@ function AnnotationEditor(props: AnnotationEditorProps) {
 
           <textarea
             aria-label="标注内容"
+            autoFocus
             placeholder="填写规格说明、接口字段、交互边界或无障碍要求…"
             rows={3}
             value={noteText}

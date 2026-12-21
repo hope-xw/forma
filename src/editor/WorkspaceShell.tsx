@@ -1,3 +1,4 @@
+import { WorkspaceMenuContext } from "./useDesktopMenu";
 import {
   type EditorTabPaneProps,
   useEditorTabPane,
@@ -121,6 +122,7 @@ function EditorTabPane(props: EditorTabPaneProps) {
 
 export function WorkspaceShell() {
   const {
+    workspaceMenu,
     readSnapshot,
     saveSnapshot,
     openNewDesign,
@@ -157,7 +159,7 @@ export function WorkspaceShell() {
     handleOpenInNewWindow,
   } = useWorkspaceShell();
 
-  return (
+  const shell = (
     <div className="workspace-shell" data-theme={theme}>
       <WorkspaceTabBar
         tabs={state.tabs}
@@ -265,5 +267,10 @@ export function WorkspaceShell() {
       {dialog && <LeaveDraftDialog {...dialog} />}
       <TooltipHost />
     </div>
+  );
+  return (
+    <WorkspaceMenuContext.Provider value={workspaceMenu}>
+      {shell}
+    </WorkspaceMenuContext.Provider>
   );
 }

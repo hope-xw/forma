@@ -1,6 +1,6 @@
 # 04 选区、定位与响应式布局
 
-最近更新日期 2026-12-14 · 状态 草案 · 关联源码 [编辑器](../../../src/editor/) · [返回总索引](README.md)
+最近更新日期 2026-12-21 · 状态 草案 · 关联源码 [编辑器](../../../src/editor/) · [返回总索引](README.md)
 
 [本组状态](INDEX-04.md) · [验收方式与证据](../../evidence/2026-12-14/ui-audit/REPORT.md)
 
@@ -10,7 +10,7 @@
 
 ## 04.01 空选区与画板预设
 
-取消选择查看页面属性，F 进入分组预设。　[App.tsx](../../../src/editor/App.tsx) · [Inspector.tsx](../../../src/editor/Inspector.tsx) · [ux-copy.ts](../../../src/editor/ux-copy.ts)
+取消选择查看页面属性，F 进入[分组画板预设](../../../src/editor/FramePresets.tsx)。　[App.tsx](../../../src/editor/App.tsx) · [Inspector.tsx](../../../src/editor/Inspector.tsx) · [ux-copy.ts](../../../src/editor/ux-copy.ts)
 
 | 需求编号 | 操作及可观察结果 | 状态 | 证据 |
 | --- | --- | --- | --- |

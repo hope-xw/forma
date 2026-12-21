@@ -1,3 +1,4 @@
+import { useDesktopMenu } from "./useDesktopMenu";
 import { listenAll } from "./events";
 import { recentLimit } from "../application/ports/host";
 import { useEditorPort } from "./useEditorPort";
@@ -341,6 +342,35 @@ export function useWorkspaceHome(
     setSort(id === "recent" ? "opened" : "updated");
     if (expanded) menuButton.current?.focus();
   }
+  useDesktopMenu(
+    true,
+    [
+      { id: "theme", enabled: true, label: themeLabel },
+      { id: "recent", enabled: true },
+      { id: "browse", enabled: true },
+      { id: "models", enabled: !!onOpenModelConfig },
+      { id: "connections", enabled: !!onOpenIntegrations },
+      { id: "notes", enabled: !!onOpenReleaseNotes },
+    ],
+    (id) => {
+      switch (id) {
+        case "theme":
+          return setTheme((current) =>
+            current === "light" ? "dark" : "light",
+          );
+        case "recent":
+          return selectView("recent");
+        case "browse":
+          return selectView("all");
+        case "models":
+          return onOpenModelConfig?.();
+        case "connections":
+          return onOpenIntegrations?.();
+        case "notes":
+          return onOpenReleaseNotes?.();
+      }
+    },
+  );
   async function run(operation: () => Promise<void>) {
     if (pending.current) return;
     pending.current = true;

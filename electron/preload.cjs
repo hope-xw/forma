@@ -51,6 +51,14 @@ contextBridge.exposeInMainWorld("formaDesktop", {
     for (const info of bufferedOpens.splice(0)) listener(info);
     return () => openFileListeners.delete(listener);
   },
+  publishMenu(snapshot) {
+    return ipcRenderer.invoke("forma:menu-state", snapshot);
+  },
+  onMenuRequest(listener) {
+    const handler = (_event, request) => listener(request);
+    ipcRenderer.on("forma:menu-request", handler);
+    return () => ipcRenderer.removeListener("forma:menu-request", handler);
+  },
   onMenuAction(listener, fileActionListener) {
     // Existing edit handlers pass every event to the canvas action dispatcher.
     // File operations belong to the document owner and have a separate callback.

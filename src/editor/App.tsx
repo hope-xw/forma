@@ -1,3 +1,6 @@
+import { useEditorCommands } from "./useEditorCommands";
+import { PanelIntentContext } from "./usePanelIntent";
+import { PluginDialog } from "./PluginDialog";
 import { whenFocusLeaves, onDetailsToggle, openPicker } from "./react-events";
 import {
   useApp,
@@ -175,6 +178,8 @@ function CanvasChatDraft(inputProps: CanvasChatDraftProps) {
 export { type AppProps } from "./useApp";
 
 export function App(props: AppProps) {
+  const app = useApp(props);
+  const commands = useEditorCommands(app);
   const {
     options,
     tabActive,
@@ -185,7 +190,7 @@ export function App(props: AppProps) {
     actions,
     state,
     refs,
-  } = useApp(props);
+  } = app;
 
   const shell = (
     <FileColorContext.Provider value={doc.colorProfile ?? "srgb"}>
@@ -261,6 +266,16 @@ export function App(props: AppProps) {
               <ChevronDown size={12} className="brand-chevron" />
             </summary>
             <div onClick={actions.closeFileMenu}>
+              <button onClick={actions.showCommands}>
+                <ListFilter size={13} />
+                <span>全部命令与工具…</span>
+                <kbd>⌘K</kbd>
+              </button>
+              <button onClick={commands.openPlugins}>
+                <Package size={13} />
+                <span>插件…</span>
+              </button>
+              <hr />
               <button onClick={actions.openHome}>
                 <House size={13} />
                 <span>返回工作台首页</span>
@@ -642,7 +657,7 @@ export function App(props: AppProps) {
                 aria-label="操作"
                 data-tip="命令面板"
                 data-tip-kbd="⌘K"
-                data-tip-desc="搜索并快速执行编组、对齐、图层和视图命令"
+                data-tip-desc="查找编辑、资源、原型、交付与插件命令"
                 data-tip-side="bottom"
                 onClick={actions.showCommands}
               >
@@ -671,7 +686,6 @@ export function App(props: AppProps) {
               title="代码"
               aria-label="代码"
               data-tip="查看 React / Token 代码"
-              data-tip-kbd="⇧D"
               data-tip-desc="预览当前画板的 React + TypeScript 源码与 CSS Tokens"
               data-tip-side="bottom"
               onClick={actions.openCodePreview}
@@ -1559,6 +1573,9 @@ export function App(props: AppProps) {
             onDismissNotice={() => actions.setMemoryNotice("")}
           />
         )}
+        {commands.plugins.dialog && (
+          <PluginDialog {...commands.plugins.dialog} />
+        )}
         {state.menu && (
           <ContextMenu
             editor={editor}
@@ -1569,6 +1586,7 @@ export function App(props: AppProps) {
                 ? actions.openInlineAgent
                 : undefined
             }
+            onPlugins={commands.openPlugins}
             onWrapSection={actions.wrapSelection}
             onSelectMatching={actions.selectMatching}
             onToggleDevStatus={actions.toggleDevStatus}
@@ -1709,7 +1727,15 @@ export function App(props: AppProps) {
           </ErrorBoundary>
         )}
         {editor.palette && (
-          <CommandPalette editor={editor} close={actions.hideCommands} />
+          <CommandPalette
+            key={commands.chooseFlow ? "flows" : "commands"}
+            editor={editor}
+            close={commands.closePalette}
+            commands={commands.items}
+            initialSection={commands.initialSection}
+            flowPicker={commands.chooseFlow}
+            onRun={commands.run}
+          />
         )}
         {editor.help && <ShortcutHelp close={actions.hideHelp} />}
         {state.comparison.opened && tabActive && !devMode && (
@@ -1858,7 +1884,9 @@ export function App(props: AppProps) {
     <PopoverSurfaceContext.Provider value={tabActive}>
       <PopoverDocumentSessionContext.Provider value={editor.documentSession}>
         <PopoverOwnerContext.Provider value={refs.appRef}>
-          {shell}
+          <PanelIntentContext.Provider value={commands.pending}>
+            {shell}
+          </PanelIntentContext.Provider>
         </PopoverOwnerContext.Provider>
       </PopoverDocumentSessionContext.Provider>
     </PopoverSurfaceContext.Provider>

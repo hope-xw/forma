@@ -92,6 +92,15 @@ export function ContextMenu(props: ContextMenuProps) {
               <ChevronRight size={14} />
             </button>
           ))}
+        {props.onPlugins && nodes.length > 0 && (
+          <button
+            role="menuitem"
+            onMouseEnter={actions.leaveGroup}
+            onClick={actions.openPlugins}
+          >
+            <span>插件…</span>
+          </button>
+        )}
         {nodes.length > 0 && (
           <>
             <button
@@ -101,7 +110,6 @@ export function ContextMenu(props: ContextMenuProps) {
               onClick={actions.handleWrapSection}
             >
               <span>包裹为画布分区</span>
-              <kbd>⇧S</kbd>
             </button>
             <button
               role="menuitem"

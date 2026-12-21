@@ -1,3 +1,4 @@
+import { usePanelIntent } from "./usePanelIntent";
 import {
   actionSchema,
   hiddenSceneFrame,
@@ -28,11 +29,8 @@ export function usePrototypeInspector({
   editor: e,
   openVariables,
 }: PrototypeInspectorProps) {
-  const [origin, setOrigin] = useState<{
-    file: string;
-    page: string;
-    id: string;
-  } | null>(null);
+  const origin = e.prototypeOrigin,
+    setOrigin = e.setPrototypeOrigin;
   const cancelledRef = useRef(false);
   const activePage = e.doc.activePage ?? e.doc.pages?.[0]?.id ?? "first";
   function reveal(page: string, id: string) {
@@ -146,6 +144,14 @@ export function usePrototypeInspector({
   const openDraft = (slot: string | null) =>
     setDraft(node && slot ? { node, slot } : null);
   const [flowsOpen, setFlowsOpen] = useState<boolean | null>(null);
+  usePanelIntent(["flows", "addInteraction", "origin"], (id) => {
+    if (id === "flows") setFlowsOpen(true);
+    if (id === "addInteraction" && !disabled) openDraft("extra");
+    if (id === "origin" && origin) {
+      reveal(origin.page, origin.id);
+      setOrigin(null);
+    }
+  });
   const selectedIssues = node ? prototypeIssues(e.doc, node.id) : [];
   function finishFlowName(ev: React.FocusEvent<HTMLInputElement>) {
     if (cancelledRef.current) {

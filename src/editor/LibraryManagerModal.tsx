@@ -360,6 +360,7 @@ function CustomLibraries(props: CustomLibrariesProps) {
           <h3>导入 JSON 组件库</h3>
           <p>安装到当前文件，并保存至工作区。</p>
           <button
+            data-library-command="importLib"
             aria-label="从 JSON 导入组件库"
             onClick={openPicker(refs.json)}
           >
@@ -384,6 +385,7 @@ function CustomLibraries(props: CustomLibrariesProps) {
             </>
           ) : (
             <button
+              data-library-command="extract"
               aria-label="从 Figma 或 Sketch 提取组件库"
               onClick={openPicker(refs.design)}
             >
@@ -406,6 +408,7 @@ function CustomLibraries(props: CustomLibrariesProps) {
           </p>
           <button
             type="button"
+            data-library-command="codeConnect"
             aria-label="打开 Code Connect 代码同步"
             data-tip="Code Connect 代码同步"
             data-tip-desc="双向扫描本地前端组件库代码，生成带 Code Connect 映射的 Forma 组件库"
@@ -419,6 +422,7 @@ function CustomLibraries(props: CustomLibrariesProps) {
           <Archive size={17} />
           <h3>打包当前文档主组件</h3>
           <input
+            data-library-command="pack"
             aria-label="打包组件库名称"
             value={state.packageName}
             maxLength={200}
@@ -481,7 +485,10 @@ function CustomLibraries(props: CustomLibrariesProps) {
                     name={lib.name}
                     open={() => actions.openGuide(lib.id)}
                   />
-                  <button onClick={() => actions.downloadLocal(lib)}>
+                  <button
+                    data-library-command="exportLib"
+                    onClick={() => actions.downloadLocal(lib)}
+                  >
                     导出
                   </button>
                   {!builtin && (
@@ -491,6 +498,7 @@ function CustomLibraries(props: CustomLibrariesProps) {
                   )}
                   {local && (
                     <button
+                      data-library-command="publish"
                       aria-expanded={state.publishing === lib.id}
                       onClick={() =>
                         actions.setPublishing(
@@ -567,7 +575,10 @@ function CustomLibraries(props: CustomLibrariesProps) {
                 <button onClick={() => actions.installWorkspaceLibrary(r)}>
                   启用到当前文件
                 </button>
-                <button onClick={() => actions.downloadWorkspaceLibrary(r)}>
+                <button
+                  data-library-command="exportLib"
+                  onClick={() => actions.downloadWorkspaceLibrary(r)}
+                >
                   导出 JSON
                 </button>
                 <button onClick={() => actions.removeWorkspaceLibrary(r)}>
@@ -626,6 +637,7 @@ function OnlineLibraries(props: OnlineLibrariesProps) {
           <input
             type="url"
             required
+            data-library-command="subscribe"
             aria-label="组件库地址"
             placeholder="https://…/library.forma-library.json"
             value={address}

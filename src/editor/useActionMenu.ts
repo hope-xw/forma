@@ -1,14 +1,26 @@
 import { useEditorPort } from "./useEditorPort";
 import { useEffect, useRef, useState } from "react";
-import { editActions, isEditActionEnabled, type ActionId } from "./actions";
+import { editActions, isEditActionEnabled } from "./actions";
+import { actionMap, searchCommands, type Command } from "./command-catalog";
 import type { EditorController } from "./useEditor";
 import { useModalDialog } from "./useModalDialog";
 
 export type CommandPaletteProps = {
   editor: EditorController;
+  commands?: readonly Command[];
+  initialSection?: string;
+  flowPicker?: boolean;
+  onRun?(id: string): void;
   close(): void;
 };
-export function useCommandPalette({ editor: e, close }: CommandPaletteProps) {
+export function useCommandPalette({
+  editor: e,
+  close,
+  commands,
+  initialSection,
+  flowPicker,
+  onRun,
+}: CommandPaletteProps) {
   const preferences = useEditorPort("preferences");
 
   const [query, setQuery] = useState("");
@@ -16,88 +28,79 @@ export function useCommandPalette({ editor: e, close }: CommandPaletteProps) {
   const ref = useModalDialog(true, close);
   const inputRef = useRef<HTMLInputElement>(null);
 
-  const [recent] = useState<ActionId[]>(() => {
+  const [section, setSection] = useState(initialSection ?? "");
+  const [recent] = useState<string[]>(() => {
     try {
-      const stored: unknown = JSON.parse(
+      const saved: unknown = JSON.parse(
         preferences.get("forma.recent-actions") || "[]",
       );
-      return Array.isArray(stored)
-        ? stored
-            .filter((id) => editActions.some((action) => action.id === id))
-            .slice(0, 5)
+      return Array.isArray(saved)
+        ? saved.filter((s): s is string => typeof s === "string").slice(0, 5)
         : [];
     } catch {
       return [];
     }
   });
-  const term = query.trim().toLowerCase();
-  const matches = (text: string) => {
-    if (text.includes(term)) return true;
-    if (term.length < 2) return false;
-    let offset = 0;
-    for (const char of text)
-      if (char === term[offset] && ++offset === term.length) return true;
-    return false;
-  };
-  const category = (action: (typeof editActions)[number]) =>
-    !term && recent.includes(action.id) ? "最近使用" : action.category;
-  const groups = [
-    "最近使用",
-    "编辑",
-    "组织与组件",
-    "排列与对齐",
-    "矢量与路径",
-    "视图",
-  ];
-  const items = editActions
-    .filter(
-      (a) =>
-        !term ||
-        [a.label, ...a.keywords.split(" "), a.shortcut || ""].some((s) =>
-          matches(s.toLowerCase()),
-        ),
-    )
-    .sort(
-      (a, b) =>
-        groups.indexOf(category(a)) - groups.indexOf(category(b)) ||
-        (category(a) === "最近使用"
-          ? recent.indexOf(a.id) - recent.indexOf(b.id)
-          : 0),
-    );
-
-  const enabledIds = new Set(
-    items
-      .filter((item) => isEditActionEnabled(item.id, e.actionEligibility))
-      .map((item) => item.id),
-  );
-  const disabled = (item: (typeof editActions)[number]) =>
-    !enabledIds.has(item.id);
+  const catalog: readonly Command[] =
+    commands ??
+    editActions.map((a) => ({
+      ...a,
+      path: a.category,
+      disabledReason: isEditActionEnabled(a.id, e.actionEligibility)
+        ? undefined
+        : "当前不可用",
+    }));
+  const sections = [...new Set(catalog.map((c) => c.category))];
+  const items = searchCommands(catalog, query, section, recent);
+  const category = (c: Command) =>
+    !query.trim() && !section && recent.includes(c.id) ? "最近使用" : c.path;
+  const disabled = (c: Command) => !!c.disabledReason;
+  function chooseSection(value: string) {
+    setSection(value);
+    setQuery("");
+    inputRef.current?.focus();
+  }
 
   const enabledIndices = items
     .map((item, idx) => (!disabled(item) ? idx : -1))
     .filter((idx) => idx >= 0);
 
   useEffect(() => {
-    setActiveIndex(enabledIndices[0] ?? -1);
-  }, [query]);
+    const first = items[0];
+    const exactDisabled =
+      first &&
+      disabled(first) &&
+      [first.id, first.label].some(
+        (name) => name.toLowerCase() === query.trim().toLowerCase(),
+      );
+    setActiveIndex(exactDisabled ? -1 : (enabledIndices[0] ?? -1));
+    const list = ref.current?.querySelector('[role="listbox"]');
+    if (list) list.scrollTop = 0;
+  }, [query, section]);
 
   useEffect(() => {
     inputRef.current?.focus();
   }, []);
 
-  const run = (id: ActionId) => {
+  const run = (id: string) => {
+    if (!items.some((item) => item.id === id && !disabled(item))) return;
     try {
-      preferences.put(
-        "forma.recent-actions",
-        JSON.stringify(
-          [id, ...recent.filter((entry) => entry !== id)].slice(0, 5),
-        ),
-      );
+      if (!flowPicker && !id.startsWith("plugin."))
+        preferences.put(
+          "forma.recent-actions",
+          JSON.stringify(
+            [id, ...recent.filter((entry) => entry !== id)].slice(0, 5),
+          ),
+        );
     } catch {
       /* Storage is optional. */
     }
-    e.perform(id);
     close();
+    if (onRun) onRun(id);
+    else {
+      const action = actionMap.get(id);
+      if (action) e.perform(action.id);
+    }
   };
 
   const stepActive = (delta: 1 | -1) => {
@@ -112,7 +115,7 @@ export function useCommandPalette({ editor: e, close }: CommandPaletteProps) {
     const next = enabledIndices[nextPos];
     setActiveIndex(next);
     ref.current
-      ?.querySelector("#cmd-" + items[next].id)
+      ?.querySelector("#cmd-" + CSS.escape(items[next].id))
       ?.scrollIntoView({ block: "nearest" });
   };
   const handlePaletteKeys = (event: React.KeyboardEvent<HTMLDivElement>) => {
@@ -145,11 +148,14 @@ export function useCommandPalette({ editor: e, close }: CommandPaletteProps) {
     const chosen =
       activeIndex >= 0 && items[activeIndex] && !disabled(items[activeIndex])
         ? items[activeIndex]
-        : items.find((item) => !disabled(item));
+        : undefined;
     if (chosen) run(chosen.id);
   };
 
   return {
+    sections,
+    section,
+    chooseSection,
     handlePaletteKeys,
     handleSearchKeys,
     close,

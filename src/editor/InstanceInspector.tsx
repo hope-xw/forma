@@ -47,7 +47,10 @@ export function InstanceInspector(props: InstanceInspectorProps) {
       ) {
         const ref = selectedMasters[0]!;
         return (
-          <section className="instance-inspector">
+          <section
+            data-inspector-area="variants"
+            className="instance-inspector"
+          >
             <div className="section-title">
               <Component size={14} />
               组件变体<span>{e.selected.length} 个已选</span>
@@ -64,7 +67,7 @@ export function InstanceInspector(props: InstanceInspectorProps) {
       return <CombineVariants key={JSON.stringify(e.selection)} editor={e} />;
     }
     return (
-      <section className="instance-inspector">
+      <section data-inspector-area="variants" className="instance-inspector">
         <div className="section-title">
           <Diamond size={14} />
           组件实例<span>{selection.length} 个实例</span>
@@ -85,7 +88,7 @@ export function InstanceInspector(props: InstanceInspectorProps) {
       const firstMasterId =
         comp.variants[0]?.masterNodeId ?? comp.master?.nodeId ?? members[0]?.id;
       return (
-        <section className="instance-inspector">
+        <section data-inspector-area="variants" className="instance-inspector">
           <div className="section-title">
             <SelectionSet size={14} />
             组件集<span>{comp.variants.length} 个变体</span>
@@ -134,7 +137,7 @@ export function InstanceInspector(props: InstanceInspectorProps) {
       : null;
   if (selected.id !== node.id)
     return (
-      <section className="instance-inspector">
+      <section data-inspector-area="variants" className="instance-inspector">
         <div
           className="section-title"
           title="内部结构与几何受保护，可修改文字与外观"
@@ -155,7 +158,7 @@ export function InstanceInspector(props: InstanceInspectorProps) {
       </section>
     );
   return (
-    <section className="instance-inspector">
+    <section data-inspector-area="variants" className="instance-inspector">
       <div className="section-title">
         <Diamond size={14} />
         组件实例

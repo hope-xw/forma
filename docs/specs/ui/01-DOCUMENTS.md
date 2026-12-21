@@ -1,6 +1,6 @@
 # 01 原生文件、外部原稿与桌面操作
 
-最近更新日期 2026-12-15 · 状态 草案 · 关联源码 [文件读写](../../../src/editor/file-actions.ts)、[桌面外壳](../../../electron/main.mjs) · [返回总索引](README.md)
+最近更新日期 2026-12-21 · 状态 草案 · 关联源码 [文件读写](../../../src/editor/file-actions.ts)、[桌面外壳](../../../electron/main.mjs) · [返回总索引](README.md)
 
 [本组状态](INDEX-01.md) · [验收方式与证据](../../evidence/2026-12-14/ui-audit/REPORT.md)
 
@@ -62,7 +62,7 @@
 
 ## 01.13 桌面窗口、文件关联与另存为
 
-入口　macOS 访达与原生「文件」「编辑」「视图」「窗口」菜单。关联[主进程](../../../electron/main.mjs)、[桌面桥接](../../../electron/preload.cjs)、[菜单规则](../VERSIONING-AND-DESKTOP.md)。本版 Web 操作不计入桌面验收。
+入口　macOS 访达与[系统菜单栏](../../../electron/menu.mjs)。完整分类与插件边界见[菜单与插件](../MENUS-AND-PLUGINS.md)。关联[主进程](../../../electron/main.mjs)、[桌面桥接](../../../electron/preload.cjs)、[菜单规则](../VERSIONING-AND-DESKTOP.md)。本版 Web 操作不计入桌面验收。
 
 | 需求编号 | 操作及可观察结果 | 状态 | 证据 |
 | --- | --- | --- | --- |

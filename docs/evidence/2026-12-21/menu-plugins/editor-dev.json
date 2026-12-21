@@ -1,0 +1,113 @@
+{
+  "chromium": {
+    "menu-commands": {
+      "sections": [
+        "全部",
+        "Forma",
+        "文件",
+        "编辑",
+        "视图",
+        "插入",
+        "图层",
+        "排列",
+        "资源",
+        "原型",
+        "交付",
+        "插件",
+        "窗口",
+        "帮助"
+      ],
+      "count": 180,
+      "before": 4,
+      "errors": []
+    },
+    "local-plugins": {
+      "selected": 3,
+      "thresholds": [
+        44,
+        38,
+        40
+      ],
+      "deniedPermission": true,
+      "updateReauthorized": true,
+      "staleProposalRejected": true,
+      "undoRedo": true,
+      "reopenedBytes": 179343,
+      "editedAfterRemoval": true
+    }
+  },
+  "firefox": {
+    "menu-commands": {
+      "sections": [
+        "全部",
+        "Forma",
+        "文件",
+        "编辑",
+        "视图",
+        "插入",
+        "图层",
+        "排列",
+        "资源",
+        "原型",
+        "交付",
+        "插件",
+        "窗口",
+        "帮助"
+      ],
+      "count": 180,
+      "before": 4,
+      "errors": []
+    },
+    "local-plugins": {
+      "selected": 3,
+      "thresholds": [
+        44,
+        38,
+        40
+      ],
+      "deniedPermission": true,
+      "updateReauthorized": true,
+      "staleProposalRejected": true,
+      "undoRedo": true,
+      "reopenedBytes": 179343,
+      "editedAfterRemoval": true
+    }
+  },
+  "webkit": {
+    "menu-commands": {
+      "sections": [
+        "全部",
+        "Forma",
+        "文件",
+        "编辑",
+        "视图",
+        "插入",
+        "图层",
+        "排列",
+        "资源",
+        "原型",
+        "交付",
+        "插件",
+        "窗口",
+        "帮助"
+      ],
+      "count": 180,
+      "before": 4,
+      "errors": []
+    },
+    "local-plugins": {
+      "selected": 3,
+      "thresholds": [
+        44,
+        38,
+        40
+      ],
+      "deniedPermission": true,
+      "updateReauthorized": true,
+      "staleProposalRejected": true,
+      "undoRedo": true,
+      "reopenedBytes": 179343,
+      "editedAfterRemoval": true
+    }
+  }
+}

@@ -6,6 +6,8 @@
 - **图标源码** [icons.tsx](../../src/editor/icons.tsx) · [layer-icon.tsx](../../src/editor/layer-icon.tsx) · [图标用例](../../tests/ui-icons.test.ts)
 - **关联验收**：[编辑器验收记录](../EDITOR-ACCEPTANCE.md)
 
+**2026-12-21 · 菜单与插件**　顶部 Forma → 全部命令与工具… 或 ⌘K 进入分类导航。插件在原生菜单、窗口内菜单和选中图层的右键菜单均有入口。[路径、焦点、键位和授权](MENUS-AND-PLUGINS.md)。
+
 ## 0.36.0 多文件输入与焦点
 
 - [按键规则](../../src/application/editor-shortcuts.ts)和[编辑动作](../../src/editor/useEditor.ts)各自只处理未被消费的输入。Mac 上，选中两个可编组图层按 ⌃G 只开关布局参考网格，图层与选区不变。⌘G 编组，⌘Z 一次恢复。使用 Ctrl 作为平台修饰键时保留 Ctrl+G 编组。文字输入、输入法组合与模态弹窗不得触发画布编组。

@@ -1,3 +1,4 @@
+import { usePanelIntent } from "./usePanelIntent";
 import {
   cornerCurve,
   cornerRadii,
@@ -481,6 +482,9 @@ export function useInspectorPanel({
   const [blurOpen, setBlurOpen] = useState(false);
   const [typeDetailsOpen, setTypeDetailsOpen] = useState(false);
   const [aiStudioNodeId, setAiStudioNodeId] = useState<string | null>(null);
+  usePanelIntent(["studio"], () =>
+    setAiStudioNodeId(e.selected[0]?.id ?? null),
+  );
   const typeBtnRef = useRef<HTMLButtonElement>(null);
   const activeTool = tool ?? e.tool;
   const nodes = e.selected.map((n) => resolveNode(e.doc, n)),

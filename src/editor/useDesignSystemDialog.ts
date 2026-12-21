@@ -1,3 +1,4 @@
+import { usePanelIntent } from "./usePanelIntent";
 import { usePointerSession } from "./usePointerSession";
 import type { PaintChannel } from "./color-context";
 import type { NodeStyle } from "../domain/document";
@@ -83,6 +84,11 @@ export function useDesignSystemDialog({
       useState<keyof typeof styleGroups>("paint"),
     [dragOffset, setDragOffset] = useState({ x: 0, y: 0 }),
     [error, setError] = useState("");
+  usePanelIntent(["importTokens"], () =>
+    modal.current
+      ?.querySelector<HTMLButtonElement>('[aria-label="导入设计系统"]')
+      ?.focus(),
+  );
   const system = e.doc.designSystem ?? emptyDesignSystem(),
     collections = Object.values(system.collections),
     collection = system.collections[collectionId] ?? collections[0];

@@ -364,6 +364,10 @@ export function useDocument({
       options?: {
         allowOverExternalPreview?: boolean;
         developerMetadata?: boolean;
+        validateResult?: (
+          before: DesignDocument,
+          after: DesignDocument,
+        ) => void;
       },
     ): false | void => {
       if (
@@ -400,6 +404,7 @@ export function useDocument({
         operations,
         baseRevision ?? current.present.revision,
       );
+      options?.validateResult?.(target, next);
       branchIdsRef.current.set(next, branchOf(current.present));
       replaceHistory(commit(takeFinishedHistory(), next));
       setError("");

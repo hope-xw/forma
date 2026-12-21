@@ -1,6 +1,6 @@
 # 06 原型设计、播放与评审
 
-最近更新日期 2026-12-15 · 状态 草案 · 关联源码 [原型面板](../../../src/editor/PrototypeInspector.tsx)、[播放器](../../../src/runtime/PrototypePlayer.tsx) · [返回总索引](README.md)
+最近更新日期 2026-12-21 · 状态 草案 · 关联源码 [原型面板](../../../src/editor/PrototypeInspector.tsx)、[播放器](../../../src/runtime/PrototypePlayer.tsx) · [返回总索引](README.md)
 
 [本组状态](INDEX-06.md) · [验收方式与证据](../../evidence/2026-12-14/ui-audit/REPORT.md)
 
@@ -24,7 +24,7 @@
 
 ## 06.02 交互、条件与多动作
 
-[右栏交互规则](../../../src/editor/PrototypeInspector.tsx) → 触发方式、条件和动作。在[状态机](../../../src/runtime/prototype-machine.ts)中核对执行次序。一个规则一个触发器，一个图层可有附加规则。
+在[右栏交互规则](../../../src/editor/PrototypeInspector.tsx)中[添加交互](../../../src/editor/PrototypeComposer.tsx)，设置触发方式、条件和动作。在[状态机](../../../src/runtime/prototype-machine.ts)中核对执行次序。一个规则一个触发器，一个图层可有附加规则。
 
 | 需求编号 | 操作与可见结果 | 状态 | 证据 |
 | --- | --- | --- | --- |

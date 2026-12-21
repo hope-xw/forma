@@ -1,5 +1,7 @@
 # 设计平台架构与实现约定
 
+**2026-12-21 · 菜单与规则扩展**　[应用层清单](../src/application/menu-catalog.json)随 Vite 产物进入 dist。Electron 仅持有系统角色、菜单状态与请求编号。活动工作台和编辑器核对上下文并调用已有操作。插件以严格 JSON 声明参数，[领域规则](../src/domain/plugin-rules.ts)只收本次的尺寸或名称和临时句柄。[应用层](../src/application/plugins.ts)审查选区和资源导出影响，宿主在共同事务进入历史前执行 validateResult。授权、最近命令和运行会话不进入设计稿或交付工程。详见[规格](specs/MENUS-AND-PLUGINS.md)。
+
 **2026-12-20 · 圆角类型（已实施并验收，Web 范围）**　[可选样式字段](../src/domain/node.ts) `cornerCurve` 为 `circular | continuous | squircle | custom`。缺省时，正的 `cornerSmoothing` 沿用已有平滑算法，其他值用圆弧。[几何模块](../src/domain/smooth-corners.ts)依据边长、四角半径和类型生成控制点，[描边模块](../src/domain/stroke-geometry.ts)负责轮廓、描边和普通阴影。向量化、画板缩略图、开发模式、SVG 与玻璃光照共用同一形状定义。
 
 [绘制计划](../src/compiler/corner-paint.ts)只在需要分开绘制底面和内容，或需要跟随容器尺寸、断点和半径变量时生成。[画布与运行时](../src/runtime/CornerSurface.tsx)调用[几何计算](../src/runtime/corner-surface.ts)按需重算背景轮廓、蒙版、描边和透镜，独立 React 工程携带相同的几何模块。普通静态圆角走轻量分支。旧文档不做批量改写。[字段、兼容性及浏览器差异](initiatives/2026-12-20-ios-corner-styles/ENGINEERING.md)

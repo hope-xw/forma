@@ -956,6 +956,7 @@ export function Canvas(props: Props) {
         type="file"
         accept=".svg,image/svg+xml,image/png,image/jpeg,image/webp,image/gif"
         multiple
+        data-insert-image=""
         ref={refs.assetFile}
         onChange={actions.importChosenAssets}
       />

@@ -73,6 +73,8 @@ function desktop(): DesktopPort | undefined {
     closeCurrentWindow,
     onOpenFileInTab,
     onMenuAction,
+    publishMenu,
+    onMenuRequest,
   } = bridge;
   return {
     version,
@@ -83,6 +85,8 @@ function desktop(): DesktopPort | undefined {
     closeCurrentWindow,
     onOpenFileInTab,
     onMenuAction,
+    publishMenu,
+    onMenuRequest,
     async nextFile() {
       const pending = await bridge.consumePendingFile();
       return (

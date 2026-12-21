@@ -10,7 +10,32 @@ export interface DesktopOpenFileInfo {
   nativePath?: string | null;
 }
 
+export interface DesktopMenuEntry {
+  id: string;
+  enabled: boolean;
+  checked?: boolean;
+  label?: string;
+}
+
+export interface DesktopMenuSnapshot {
+  session: string;
+  version: number;
+  activation: number;
+  home: boolean;
+  blocked: boolean;
+  entries: DesktopMenuEntry[];
+}
+
+export interface DesktopMenuRequest {
+  session: string;
+  version: number;
+  id: string;
+  request: number;
+}
+
 export interface DesktopCommands {
+  publishMenu?(snapshot: DesktopMenuSnapshot): Promise<void>;
+  onMenuRequest?(listener: (request: DesktopMenuRequest) => void): () => void;
   version: string;
   platform: string;
   hasConfiguredAgent(): Promise<boolean>;

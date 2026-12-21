@@ -1,6 +1,6 @@
 # 02 页面、图层与样例
 
-最近更新日期 2026-12-14 · 状态 草案 · 关联源码 [页面](../../../src/editor/PagesPanel.tsx)、[图层](../../../src/editor/LayersPanel.tsx) · [返回总索引](README.md)
+最近更新日期 2026-12-21 · 状态 草案 · 关联源码 [页面](../../../src/editor/PagesPanel.tsx)、[图层](../../../src/editor/LayersPanel.tsx) · [返回总索引](README.md)
 
 [本组状态](INDEX-02.md) · [验收方式与证据](../../evidence/2026-12-14/ui-audit/REPORT.md)
 
@@ -25,7 +25,7 @@
 
 ## 02.02 图层树与搜索
 
-入口　左栏「图层」下半部。关联[图层树](../../../src/editor/LayersPanel.tsx)、[层级索引](../../../src/domain/scene-index.ts)。自由堆叠和布局顺序应分开核对。
+入口　左栏「图层」下半部。关联[图层树](../../../src/editor/LayersPanel.tsx)、[图层类型图标](../../../src/editor/layer-icon.tsx)、[层级索引](../../../src/domain/scene-index.ts)。自由堆叠和布局顺序应分开核对。
 
 | 需求编号 | 操作及可观察结果 | 状态 | 证据 |
 | --- | --- | --- | --- |

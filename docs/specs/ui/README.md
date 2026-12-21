@@ -1,8 +1,10 @@
 # Forma UI 功能与需求索引
 
-最近更新日期 2026-12-15 · 状态 草案 · 关联源码 [编辑器](../../../src/editor/)、[运行时](../../../src/runtime/)、[工程生成](../../../src/compiler/)、[桌面端](../../../electron/)
+最近更新日期 2026-12-21 · 状态 草案 · 关联源码 [编辑器](../../../src/editor/)、[运行时](../../../src/runtime/)、[工程生成](../../../src/compiler/)、[桌面端](../../../electron/)
 
-**12 月 15 日当前台账 · 124 模块，609 条**　[五项 P0 复验](../../evidence/2026-12-15/p0/README.md) · [06.07 改版对照](../FLOW-COMPARISON.md)　[逐号查询新旧状态](../../evidence/2026-12-15/product-review/ledger/index.html) · [5 项调整与新增 08.06-R04](../../evidence/2026-12-15/product-review/README.md) · [执行顺序](../../initiatives/2026-12-15-forma-product/index.html#plan)。下表保留 12 月 14 日原始统计。
+**12 月 21 日菜单与插件**　[01.03 操作搜索与本机规则插件](01-FILES-AND-COMMANDS.md#m-01-03) · [原生菜单、命令与授权边界](../MENUS-AND-PLUGINS.md) · [底层编辑动作](COMMANDS.md) · [界面源码反查](SOURCES.md)
+
+**12 月 15 日台账 · 124 模块，609 条**　[五项 P0 复验](../../evidence/2026-12-15/p0/README.md) · [06.07 改版对照](../FLOW-COMPARISON.md)　[逐号查询新旧状态](../../evidence/2026-12-15/product-review/ledger/index.html) · [5 项调整与新增 08.06-R04](../../evidence/2026-12-15/product-review/README.md) · [执行顺序](../../initiatives/2026-12-15-forma-product/index.html#plan)。下表保留 12 月 14 日原始统计。
 
 [离线检索与 68 张走查实拍](../../evidence/2026-12-14/ui-audit/index.html) · [问题与优化方案 38 项](../../initiatives/2026-12-14-ui-audit/PLAN.md) · [首轮记录](../../evidence/2026-12-14/ui-audit/REPORT.md)
 

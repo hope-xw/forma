@@ -361,7 +361,7 @@ function InspectorPanel(props: InspectorProps) {
         aria-pressed={state.aiStudioOpen}
         title="AI 生图"
         data-tip="AI 生图"
-        data-tip-desc="使用已连接的生图插件生成图片并填充到当前图层"
+        data-tip-desc="使用已连接的图像服务生成图片并填充到当前图层"
         data-tip-side="left"
         onClick={() =>
           actions.setAiStudioNodeId((cur) => (cur === node.id ? null : node.id))
@@ -992,7 +992,7 @@ function InspectorPanel(props: InspectorProps) {
                 ))}
               </div>
             )}
-            <div className="section-title">
+            <div data-inspector-area="rotate" className="section-title">
               位置
               {state.hasAutoLayoutParent && (
                 <button
@@ -1065,7 +1065,7 @@ function InspectorPanel(props: InspectorProps) {
               </div>
             </div>
           </section>
-          <section>
+          <section data-inspector-area="layout">
             <div className="section-title">
               布局
               <button
@@ -1721,7 +1721,7 @@ function InspectorPanel(props: InspectorProps) {
                 )}
             </div>
           </section>
-          <section>
+          <section data-inspector-area="appearance">
             <div className="section-title">
               <span>外观</span>
               <div className="section-actions">
@@ -1840,7 +1840,7 @@ function InspectorPanel(props: InspectorProps) {
             )}
           </section>
           {state.text && (
-            <section>
+            <section data-inspector-area="typography fonts">
               <div className="section-title">
                 <span>文字</span>
                 <div className="section-actions">
@@ -2236,7 +2236,7 @@ function InspectorPanel(props: InspectorProps) {
               />
             </section>
           )}
-          <section>
+          <section data-inspector-area="paint studio">
             {nodes.length === 1 &&
             (!["text", "group", "vector"].includes(node.type) ||
               node.vector?.fillFromStyle) ? (
@@ -2565,7 +2565,7 @@ function InspectorPanel(props: InspectorProps) {
               )}
             </section>
           )}
-          <section>
+          <section data-inspector-area="effects">
             <div className="section-title">
               <span>效果</span>
               <div className="section-actions">

@@ -1,3 +1,4 @@
+import { usePanelIntent } from "./usePanelIntent";
 import { hasGlass } from "./useAssetPreview";
 import { templatePreview } from "./useTemplatePreviewDialog";
 import type { KitTypographySpec } from "../design-system/kit-builder";
@@ -277,6 +278,9 @@ export function useAssetsPanel({
     visibleTemplates.sort(
       (a, b) => (a.glassOrder ?? Infinity) - (b.glassOrder ?? Infinity),
     );
+  usePanelIntent(["insertComponent", "template"], (id) =>
+    setView(id === "template" ? "templates" : "components"),
+  );
   const [detailIds, setDetail] = useState<{
     libraryId: string;
     componentId: string;

@@ -1,0 +1,623 @@
+[
+  {
+    "engine": "chromium",
+    "version": "159.0.8154.110",
+    "sample": "?example=mobile-studio&edition=atlas&page=atlas&node=atlas-tablet-search",
+    "err": [],
+    "requests": [],
+    "checks": [
+      {
+        "name": "size",
+        "role": "检查控件尺寸",
+        "theme": "light",
+        "x": 387.5,
+        "y": 261.90625,
+        "w": 490,
+        "h": 311.1875,
+        "screen": [
+          1265,
+          835
+        ],
+        "over": 0,
+        "bodyOver": 0,
+        "scroll": 0,
+        "focused": true,
+        "focus": "关闭插件窗口"
+      },
+      {
+        "name": "prefix",
+        "role": "批量添加名称前缀",
+        "theme": "light",
+        "x": 205,
+        "y": 150.703125,
+        "w": 490,
+        "h": 188.59375,
+        "screen": [
+          900,
+          490
+        ],
+        "over": 0,
+        "bodyOver": 0,
+        "scroll": 0,
+        "focused": true,
+        "focus": "名称前缀"
+      },
+      {
+        "name": "preview",
+        "role": "批量添加名称前缀",
+        "theme": "light",
+        "x": 205,
+        "y": 70.15625,
+        "w": 490,
+        "h": 349.6875,
+        "screen": [
+          900,
+          490
+        ],
+        "over": 0,
+        "bodyOver": 0,
+        "scroll": 0,
+        "focused": true,
+        "focus": "DIV"
+      },
+      {
+        "name": "install",
+        "role": "安装本机插件",
+        "theme": "dark",
+        "x": 205,
+        "y": 148.609375,
+        "w": 490,
+        "h": 192.78125,
+        "screen": [
+          900,
+          490
+        ],
+        "over": 0,
+        "bodyOver": 0,
+        "scroll": 0,
+        "focused": true,
+        "focus": "关闭插件窗口"
+      },
+      {
+        "name": "denied",
+        "role": "安装本机插件",
+        "theme": "dark",
+        "x": 205,
+        "y": 130.8125,
+        "w": 490,
+        "h": 228.375,
+        "screen": [
+          900,
+          490
+        ],
+        "over": 0,
+        "bodyOver": 0,
+        "scroll": 0,
+        "focused": true,
+        "focus": "BUTTON"
+      },
+      {
+        "name": "grant",
+        "role": "安装本机插件",
+        "theme": "dark",
+        "x": 205,
+        "y": 36,
+        "w": 490,
+        "h": 418,
+        "screen": [
+          900,
+          490
+        ],
+        "over": 0,
+        "bodyOver": 0,
+        "scroll": 1467,
+        "focused": true,
+        "focus": "DIV"
+      },
+      {
+        "name": "grant-tail",
+        "role": "安装本机插件",
+        "theme": "dark",
+        "x": 205,
+        "y": 36,
+        "w": 490,
+        "h": 418,
+        "screen": [
+          900,
+          490
+        ],
+        "over": 0,
+        "bodyOver": 0,
+        "scroll": 1467,
+        "focused": true,
+        "focus": "关闭插件窗口"
+      },
+      {
+        "name": "manage",
+        "role": "管理插件",
+        "theme": "dark",
+        "x": 205,
+        "y": 83,
+        "w": 490,
+        "h": 324,
+        "screen": [
+          900,
+          490
+        ],
+        "over": 0,
+        "bodyOver": 0,
+        "scroll": 0,
+        "focused": true,
+        "focus": "DIV"
+      },
+      {
+        "name": "expanded",
+        "role": "管理插件",
+        "theme": "dark",
+        "x": 205,
+        "y": 36,
+        "w": 490,
+        "h": 418,
+        "screen": [
+          900,
+          490
+        ],
+        "over": 0,
+        "bodyOver": 0,
+        "scroll": 1150,
+        "focused": true,
+        "focus": "SUMMARY"
+      },
+      {
+        "name": "upgrade",
+        "role": "安装本机插件",
+        "theme": "dark",
+        "x": 205,
+        "y": 36,
+        "w": 490,
+        "h": 418,
+        "screen": [
+          900,
+          490
+        ],
+        "over": 0,
+        "bodyOver": 0,
+        "scroll": 1915,
+        "focused": true,
+        "focus": "DIV"
+      },
+      {
+        "name": "dev",
+        "role": "检查控件尺寸",
+        "theme": "dark",
+        "x": 387.5,
+        "y": 261.90625,
+        "w": 490,
+        "h": 311.1875,
+        "screen": [
+          1265,
+          835
+        ],
+        "over": 0,
+        "bodyOver": 0,
+        "scroll": 0,
+        "focused": true,
+        "focus": "关闭插件窗口"
+      }
+    ]
+  },
+  {
+    "engine": "firefox",
+    "version": "159.0",
+    "sample": "?example=mobile-studio&edition=atlas&page=atlas&node=atlas-tablet-search",
+    "err": [],
+    "requests": [],
+    "checks": [
+      {
+        "name": "size",
+        "role": "检查控件尺寸",
+        "theme": "light",
+        "x": 387.5,
+        "y": 261.8999938964844,
+        "w": 490,
+        "h": 311.20001220703125,
+        "screen": [
+          1265,
+          835
+        ],
+        "over": 0,
+        "bodyOver": 0,
+        "scroll": 0,
+        "focused": true,
+        "focus": "关闭插件窗口"
+      },
+      {
+        "name": "prefix",
+        "role": "批量添加名称前缀",
+        "theme": "light",
+        "x": 205,
+        "y": 150.1999969482422,
+        "w": 490,
+        "h": 189.60000610351562,
+        "screen": [
+          900,
+          490
+        ],
+        "over": 0,
+        "bodyOver": 0,
+        "scroll": 0,
+        "focused": true,
+        "focus": "名称前缀"
+      },
+      {
+        "name": "preview",
+        "role": "批量添加名称前缀",
+        "theme": "light",
+        "x": 205,
+        "y": 69.64999389648438,
+        "w": 490,
+        "h": 350.70001220703125,
+        "screen": [
+          900,
+          490
+        ],
+        "over": 0,
+        "bodyOver": 0,
+        "scroll": 0,
+        "focused": true,
+        "focus": "DIV"
+      },
+      {
+        "name": "install",
+        "role": "安装本机插件",
+        "theme": "dark",
+        "x": 205,
+        "y": 148.60000610351562,
+        "w": 490,
+        "h": 192.79998779296875,
+        "screen": [
+          900,
+          490
+        ],
+        "over": 0,
+        "bodyOver": 0,
+        "scroll": 0,
+        "focused": true,
+        "focus": "关闭插件窗口"
+      },
+      {
+        "name": "denied",
+        "role": "安装本机插件",
+        "theme": "dark",
+        "x": 205,
+        "y": 130.8000030517578,
+        "w": 490,
+        "h": 228.39999389648438,
+        "screen": [
+          900,
+          490
+        ],
+        "over": 0,
+        "bodyOver": 0,
+        "scroll": 0,
+        "focused": true,
+        "focus": "DIV"
+      },
+      {
+        "name": "grant",
+        "role": "安装本机插件",
+        "theme": "dark",
+        "x": 205,
+        "y": 36,
+        "w": 490,
+        "h": 418,
+        "screen": [
+          900,
+          490
+        ],
+        "over": 0,
+        "bodyOver": 0,
+        "scroll": 1467,
+        "focused": true,
+        "focus": "DIV"
+      },
+      {
+        "name": "grant-tail",
+        "role": "安装本机插件",
+        "theme": "dark",
+        "x": 205,
+        "y": 36,
+        "w": 490,
+        "h": 418,
+        "screen": [
+          900,
+          490
+        ],
+        "over": 0,
+        "bodyOver": 0,
+        "scroll": 1467,
+        "focused": true,
+        "focus": "关闭插件窗口"
+      },
+      {
+        "name": "manage",
+        "role": "管理插件",
+        "theme": "dark",
+        "x": 205,
+        "y": 83,
+        "w": 490,
+        "h": 324,
+        "screen": [
+          900,
+          490
+        ],
+        "over": 0,
+        "bodyOver": 0,
+        "scroll": 0,
+        "focused": true,
+        "focus": "DIV"
+      },
+      {
+        "name": "expanded",
+        "role": "管理插件",
+        "theme": "dark",
+        "x": 205,
+        "y": 36,
+        "w": 490,
+        "h": 418,
+        "screen": [
+          900,
+          490
+        ],
+        "over": 0,
+        "bodyOver": 0,
+        "scroll": 1150,
+        "focused": true,
+        "focus": "SUMMARY"
+      },
+      {
+        "name": "upgrade",
+        "role": "安装本机插件",
+        "theme": "dark",
+        "x": 205,
+        "y": 36,
+        "w": 490,
+        "h": 418,
+        "screen": [
+          900,
+          490
+        ],
+        "over": 0,
+        "bodyOver": 0,
+        "scroll": 1915,
+        "focused": true,
+        "focus": "DIV"
+      },
+      {
+        "name": "dev",
+        "role": "检查控件尺寸",
+        "theme": "dark",
+        "x": 387.5,
+        "y": 261.8999938964844,
+        "w": 490,
+        "h": 311.20001220703125,
+        "screen": [
+          1265,
+          835
+        ],
+        "over": 0,
+        "bodyOver": 0,
+        "scroll": 0,
+        "focused": true,
+        "focus": "关闭插件窗口"
+      }
+    ]
+  },
+  {
+    "engine": "webkit",
+    "version": "27.2",
+    "sample": "?example=mobile-studio&edition=atlas&page=atlas&node=atlas-tablet-search",
+    "err": [],
+    "requests": [],
+    "checks": [
+      {
+        "name": "size",
+        "role": "检查控件尺寸",
+        "theme": "light",
+        "x": 387.5,
+        "y": 264.90625,
+        "w": 490,
+        "h": 305.1875,
+        "screen": [
+          1265,
+          835
+        ],
+        "over": 0,
+        "bodyOver": 0,
+        "scroll": 0,
+        "focused": true,
+        "focus": "关闭插件窗口"
+      },
+      {
+        "name": "prefix",
+        "role": "批量添加名称前缀",
+        "theme": "light",
+        "x": 205,
+        "y": 152.203125,
+        "w": 490,
+        "h": 185.59375,
+        "screen": [
+          900,
+          490
+        ],
+        "over": 0,
+        "bodyOver": 0,
+        "scroll": 0,
+        "focused": true,
+        "focus": "名称前缀"
+      },
+      {
+        "name": "preview",
+        "role": "批量添加名称前缀",
+        "theme": "light",
+        "x": 205,
+        "y": 73.15625,
+        "w": 490,
+        "h": 343.6875,
+        "screen": [
+          900,
+          490
+        ],
+        "over": 0,
+        "bodyOver": 0,
+        "scroll": 0,
+        "focused": true,
+        "focus": "批量添加名称前缀"
+      },
+      {
+        "name": "install",
+        "role": "安装本机插件",
+        "theme": "dark",
+        "x": 205,
+        "y": 150.109375,
+        "w": 490,
+        "h": 189.78125,
+        "screen": [
+          900,
+          490
+        ],
+        "over": 0,
+        "bodyOver": 0,
+        "scroll": 0,
+        "focused": true,
+        "focus": "关闭插件窗口"
+      },
+      {
+        "name": "denied",
+        "role": "安装本机插件",
+        "theme": "dark",
+        "x": 205,
+        "y": 132.3125,
+        "w": 490,
+        "h": 225.375,
+        "screen": [
+          900,
+          490
+        ],
+        "over": 0,
+        "bodyOver": 0,
+        "scroll": 0,
+        "focused": true,
+        "focus": "安装本机插件"
+      },
+      {
+        "name": "grant",
+        "role": "安装本机插件",
+        "theme": "dark",
+        "x": 205,
+        "y": 36,
+        "w": 490,
+        "h": 418,
+        "screen": [
+          900,
+          490
+        ],
+        "over": 0,
+        "bodyOver": 0,
+        "scroll": 1464,
+        "focused": true,
+        "focus": "安装本机插件"
+      },
+      {
+        "name": "grant-tail",
+        "role": "安装本机插件",
+        "theme": "dark",
+        "x": 205,
+        "y": 36,
+        "w": 490,
+        "h": 418,
+        "screen": [
+          900,
+          490
+        ],
+        "over": 0,
+        "bodyOver": 0,
+        "scroll": 1464,
+        "focused": true,
+        "focus": "DIV"
+      },
+      {
+        "name": "manage",
+        "role": "管理插件",
+        "theme": "dark",
+        "x": 205,
+        "y": 87,
+        "w": 490,
+        "h": 316,
+        "screen": [
+          900,
+          490
+        ],
+        "over": 0,
+        "bodyOver": 0,
+        "scroll": 0,
+        "focused": true,
+        "focus": "管理插件"
+      },
+      {
+        "name": "expanded",
+        "role": "管理插件",
+        "theme": "dark",
+        "x": 205,
+        "y": 36,
+        "w": 490,
+        "h": 418,
+        "screen": [
+          900,
+          490
+        ],
+        "over": 0,
+        "bodyOver": 0,
+        "scroll": 1142,
+        "focused": true,
+        "focus": "SUMMARY"
+      },
+      {
+        "name": "upgrade",
+        "role": "安装本机插件",
+        "theme": "dark",
+        "x": 205,
+        "y": 36,
+        "w": 490,
+        "h": 418,
+        "screen": [
+          900,
+          490
+        ],
+        "over": 0,
+        "bodyOver": 0,
+        "scroll": 1861,
+        "focused": true,
+        "focus": "安装本机插件"
+      },
+      {
+        "name": "dev",
+        "role": "检查控件尺寸",
+        "theme": "dark",
+        "x": 387.5,
+        "y": 264.90625,
+        "w": 490,
+        "h": 305.1875,
+        "screen": [
+          1265,
+          835
+        ],
+        "over": 0,
+        "bodyOver": 0,
+        "scroll": 0,
+        "focused": true,
+        "focus": "关闭插件窗口"
+      }
+    ]
+  }
+]

@@ -27,6 +27,8 @@ const names = chosen.length
       "aura",
       "editing-workflow",
       "atlas",
+      "menu-commands",
+      "local-plugins",
       "cross-page",
       "responsive-player",
       "shapes",

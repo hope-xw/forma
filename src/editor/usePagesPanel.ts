@@ -1,3 +1,4 @@
+import { usePanelIntent } from "./usePanelIntent";
 import { listenAll } from "./events";
 import { usePointerSession } from "./usePointerSession";
 import { useEditorPort } from "./useEditorPort";
@@ -23,6 +24,10 @@ export function usePagesPanel({ editor }: PagesPanelProps) {
   const [hovered, setHovered] = useState<string | null>(null);
   const [loading, load] = useState(false);
   const [collapsed, setCollapsed] = useState(false);
+  usePanelIntent(["pageRename"], () => {
+    setCollapsed(false);
+    rename(active);
+  });
   const trackPointer = usePointerSession(
     editor.tabActive,
     editor.documentSession,

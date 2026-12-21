@@ -1,0 +1,111 @@
+{
+  "date": "2026-12-21",
+  "scope": "review only",
+  "node": "v25.8.0",
+  "sample": [
+    {
+      "name": "地图搜索",
+      "width": 238,
+      "height": 42
+    },
+    {
+      "name": "地图范围",
+      "width": 38,
+      "height": 38
+    },
+    {
+      "name": "分享路线",
+      "width": 38,
+      "height": 38
+    }
+  ],
+  "menu": {
+    "top": [
+      "Forma",
+      "文件",
+      "编辑",
+      "视图",
+      "插入",
+      "图层",
+      "排列",
+      "资源",
+      "原型",
+      "交付",
+      "插件",
+      "窗口",
+      "帮助"
+    ],
+    "positions": 202,
+    "distinct": 196,
+    "matched": 54
+  },
+  "transaction": {
+    "changed": 3,
+    "otherChangesExcludingRevision": 0,
+    "undoSteps": 1,
+    "staleRevisionRejected": true
+  },
+  "exportCase": {
+    "before": [
+      "home.svg",
+      "icons/home.svg"
+    ],
+    "after": [
+      "icons/home.svg",
+      "icons/home@1x.svg"
+    ]
+  },
+  "browsers": [
+    {
+      "name": "chromium",
+      "version": "159.0.8154.110",
+      "found": {
+        "React": 5,
+        "组件库": 6,
+        "插件": 5
+      },
+      "localFile": true,
+      "dimensions": [
+        "1265x835",
+        "900x490"
+      ],
+      "checks": "menu + submenus, size, prefix, invalid prefix, undo, redo, selection change, empty, dev, locked, busy, disable, rerun requires confirmation, search",
+      "network": [],
+      "errors": []
+    },
+    {
+      "name": "webkit",
+      "version": "27.2",
+      "found": {
+        "React": 5,
+        "组件库": 6,
+        "插件": 5
+      },
+      "localFile": true,
+      "dimensions": [
+        "1265x835",
+        "900x490"
+      ],
+      "checks": "menu + submenus, size, prefix, invalid prefix, undo, redo, selection change, empty, dev, locked, busy, disable, rerun requires confirmation, search",
+      "network": [],
+      "errors": []
+    },
+    {
+      "name": "firefox",
+      "version": "159.0",
+      "found": {
+        "React": 5,
+        "组件库": 6,
+        "插件": 5
+      },
+      "localFile": true,
+      "dimensions": [
+        "1265x835",
+        "900x490"
+      ],
+      "checks": "menu + submenus, size, prefix, invalid prefix, undo, redo, selection change, empty, dev, locked, busy, disable, rerun requires confirmation, search",
+      "network": [],
+      "errors": []
+    }
+  ]
+}

@@ -2998,3 +2998,84 @@
     }
   }
 }
+
+@layer panels {
+  .action-menu.command-palette:has(.command-sections) {
+    width: min(600px, 94vw);
+    height: min(512px, 84dvh);
+    max-height: calc(100dvh - 24px);
+  }
+  .command-browser {
+    display: flex;
+    min-height: 0;
+    flex: 1 1 auto;
+  }
+  .command-browser .menu-items {
+    min-width: 0;
+    flex: 1;
+    padding: 4px 0 6px 6px;
+    overscroll-behavior: contain;
+  }
+  .command-browser .menu-items button {
+    min-height: 31px;
+    height: auto;
+    gap: 10px;
+    padding-block: 6px;
+  }
+  .command-browser .command-label {
+    min-width: 0;
+    overflow-wrap: anywhere;
+    white-space: normal;
+    line-height: 1.5;
+  }
+  .command-browser .menu-items button:disabled {
+    color: var(--text-muted);
+    opacity: 1;
+  }
+  .command-browser .menu-items button:disabled small {
+    font-size: 11px;
+    max-width: 51%;
+    white-space: normal;
+    text-align: right;
+  }
+  .command-sections {
+    flex: 0 0 100px;
+    display: flex;
+    flex-direction: column;
+    overflow: auto;
+    overscroll-behavior: contain;
+    padding: 7px 6px 6px 0;
+    border-right: 1px solid var(--border-subtle);
+    gap: 1px;
+  }
+  .command-sections button {
+    flex-shrink: 0;
+    justify-content: flex-start;
+    padding: 0 12px;
+    height: 30px;
+    border-radius: 6px;
+    color: var(--text-secondary);
+    font-size: 12px;
+  }
+  .command-sections button:hover {
+    background: var(--bg-hover);
+  }
+  .command-sections button[aria-pressed="true"] {
+    color: var(--text-primary);
+    background: color-mix(in srgb, var(--forma-primary) 13%, transparent);
+    font-weight: 600;
+  }
+  @media (max-width: 480px) {
+    .command-sections {
+      flex-basis: 74px;
+    }
+    .command-browser .menu-items button:disabled {
+      flex-wrap: wrap;
+      gap: 2px;
+    }
+    .command-browser .menu-items button:disabled small {
+      max-width: 100%;
+      text-align: left;
+    }
+  }
+}

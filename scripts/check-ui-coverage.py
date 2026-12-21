@@ -170,10 +170,10 @@ def links(modules, codes, short=False):
     return " · ".join(result)
 
 
-def header(title, source, description):
+def header(title, source, description, updated="2026-12-14"):
     return [
         "# " + title, "",
-        f"最近更新日期 2026-12-14 · 状态 草案 · 关联源码 {source} · [返回总索引](README.md)", "",
+        f"最近更新日期 {updated} · 状态 草案 · 关联源码 {source} · [返回总索引](README.md)", "",
         description, "",
         "验收方式　在项目根目录运行 `python3 scripts/check-ui-coverage.py` 校验三份反查表。"
         "更新分册与映射后加 `--write` 重建。验收状态以链接中的逐项记录为准。", "",
@@ -244,8 +244,9 @@ def commands_index(modules):
     reconcile("editActions", mapping, seen)
     out = header(
         "从操作命令查模块", "[actions.ts](../../../src/editor/actions.ts)",
-        f"按「操作」面板的 {len(groups)} 类列出 {len(seen)} 个命令。命令 ID 同时核对 ActionId 与 editActions。"
-        "键位为命令表显示值，空白以「—」表示。检索、禁用和焦点另见 " + links(modules, "01.03") + "。"
+        f"此表按底层动作的 {len(groups)} 类列出 {len(seen)} 个编辑命令。完整分类见[菜单与插件](../MENUS-AND-PLUGINS.md)。命令 ID 同时核对 ActionId 与 editActions。"
+        "键位为命令表显示值，空白以「—」表示。检索、禁用和焦点另见 " + links(modules, "01.03") + "。",
+        updated="2026-12-21",
     )
     for group, rows in groups.items():
         out += [f"## {group}（{len(rows)} 项）", "", "| 命令 ID | 面板文案 | 快捷键 | 模块与需求 |",
@@ -261,7 +262,8 @@ def sources_index(modules, sources):
     out = header(
         "从 TSX 文件查模块", "[src/](../../../src/)",
         f"逐个查找 src 下的 {len(sources)} 个 TSX 文件。仅收录模块正文中的精确源码链接。"
-        "同一文件可以服务多个模块，公共组件、应用入口和兼容转出也列入，不能据文件数推断功能数。"
+        "同一文件可以服务多个模块，公共组件、应用入口和兼容转出也列入，不能据文件数推断功能数。",
+        updated="2026-12-21",
     )
     by_parent = defaultdict(list)
     for path in sorted(sources):

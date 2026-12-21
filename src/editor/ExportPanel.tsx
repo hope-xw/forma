@@ -82,7 +82,11 @@ export function ExportPanel(props: ExportPanelProps) {
   } = useExportPanel(props);
 
   return (
-    <section className="fp-section fp-export-section" aria-label="导出设置">
+    <section
+      data-inspector-area="assets.export"
+      className="fp-section fp-export-section"
+      aria-label="导出设置"
+    >
       <div className="section-title">
         <span className="fp-section-heading">
           导出

@@ -718,6 +718,23 @@ const checks = {
       [0, 50, 100, 40],
     ]);
   },
+  async "local-plugins"(page, doc, files) {
+    const nodes = deliveryNodes(doc);
+    for (const [key, name] of [
+      ["search", "路线搜索"],
+      ["north", "地图范围"],
+      ["share", "分享路线"],
+    ]) {
+      const layer = nodes.find((node) => node.id === "atlas-tablet-" + key);
+      assert.equal(layer?.name, "AT · " + name);
+    }
+    assert.doesNotMatch(
+      new TextDecoder().decode(files["package.json"]),
+      /atlas\.touch|forma\.selection/,
+    );
+    assert.doesNotMatch(JSON.stringify(doc), /atlas\.touch|forma\.selection/);
+    await checks.atlas(page);
+  },
   async atlas(page) {
     const n = (id) => page.locator('[data-design-id="' + id + '"]');
     await n("atlas-tablet-open").click();

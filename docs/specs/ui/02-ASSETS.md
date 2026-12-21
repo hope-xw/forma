@@ -1,6 +1,6 @@
 # 02 资源、模板与规范
 
-最近更新日期 2026-12-14 · 状态 草案 · 关联源码 [资源面板](../../../src/editor/AssetsPanel.tsx)、[内置目录](../../../src/design-system/catalog.ts) · [返回总索引](README.md)
+最近更新日期 2026-12-21 · 状态 草案 · 关联源码 [资源面板](../../../src/editor/AssetsPanel.tsx)、[内置目录](../../../src/design-system/catalog.ts) · [返回总索引](README.md)
 
 [本组状态](INDEX-02.md) · [验收方式与证据](../../evidence/2026-12-14/ui-audit/REPORT.md)
 
@@ -55,7 +55,7 @@
 
 ## 02.10 官方体系与页面模板
 
-入口　资源 → 组件库管理 → 官方体系，以及资源 → 页面。关联[管理中心](../../../src/editor/LibraryManagerModal.tsx)、[模板卡片](../../../src/editor/AssetsPanel.tsx)、[体系数据](../../../src/design-system/catalog.ts)。当前移动体系在产品中的名称为 Forma Mobile。
+入口　资源 → 组件库管理 → 官方体系，以及资源 → 页面。关联[管理中心](../../../src/editor/LibraryManagerModal.tsx)、[模板卡片](../../../src/editor/AssetsPanel.tsx)、[页面放大预览](../../../src/editor/TemplatePreviewDialog.tsx)、[体系数据](../../../src/design-system/catalog.ts)。当前移动体系在产品中的名称为 Forma Mobile。
 
 | 需求编号 | 操作及可观察结果 | 状态 | 证据 |
 | --- | --- | --- | --- |

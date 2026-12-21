@@ -1,3 +1,4 @@
+import { usePanelIntent } from "./usePanelIntent";
 import { useLibraryChecks } from "./useLibraryChecks";
 import {
   buildLibraryManifest,
@@ -120,6 +121,28 @@ export function useLibraryManagerModal(props: ManagerProps) {
       ?.focus();
     returnGuideFocusId.current = "";
   }, [guideId, modal]);
+  usePanelIntent(
+    [
+      "importLib",
+      "exportLib",
+      "pack",
+      "extract",
+      "publish",
+      "subscribe",
+      "codeConnect",
+    ],
+    (id) => {
+      setTab(id === "subscribe" ? "subscriptions" : "custom");
+      requestAnimationFrame(() => {
+        const target = modal.current?.querySelector<HTMLElement>(
+          '[data-library-command~="' + id + '"]',
+        );
+        if (!target) return;
+        target.scrollIntoView({ block: "nearest" });
+        target.focus({ preventScroll: true });
+      });
+    },
+  );
   const guideLibrary = useMemo(() => {
     if (!guideId) return;
     const entry =

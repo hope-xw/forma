@@ -1,3 +1,4 @@
+import { useWorkspaceMenu } from "./useDesktopMenu";
 import { hasActiveModal } from "./modal-stack";
 import { listen, listenAll } from "./events";
 import {
@@ -726,7 +727,81 @@ export function useWorkspaceShell() {
     setState((prev) => updateTabMeta(prev, tab.id, { preset: undefined }));
   const selectHome = () => navigate((prev) => activateTab(prev, HOME_TAB_ID));
 
+  const home = activeTab.id === HOME_TAB_ID;
+  const workspaceMenu = useWorkspaceMenu(
+    activeTab.id,
+    home,
+    {
+      newTab: true,
+      mobile: true,
+      web: true,
+      newAI: true,
+      ios: true,
+      atlas: true,
+      aura: true,
+      home: !home,
+      reopenTab: state.closedStack.length > 0,
+      closeTab: !home || !!host.desktop(),
+      prev: state.tabs.length > 1,
+      next: state.tabs.length > 1,
+      move: !home,
+      closeOther: state.tabs.length > (home ? 1 : 2),
+      closeRight: state.tabs.at(-1)?.id !== activeTab.id,
+    },
+    (id) => {
+      if (activeTab.id !== stateRef.current.activeTabId) return;
+      switch (id) {
+        case "newTab":
+          return createFromPreset("blank");
+        case "mobile":
+          return createFromPreset("mobile");
+        case "web":
+          return createFromPreset("desktop");
+        case "newAI":
+          return createFromPreset("ai");
+        case "ios":
+          return openExampleInTab({
+            example: "forma-mobile",
+            title: "iOS 与 iPadOS 设计系统",
+          });
+        case "atlas":
+          return openExampleInTab({
+            example: "mobile-studio",
+            edition: "atlas",
+            page: "atlas",
+            node: "atlas-tablet-root",
+            title: "移动设计研究室",
+          });
+        case "aura":
+          return openExampleInTab({
+            example: "aura-showcase",
+            title: "SaaS 工作台样例",
+          });
+        case "home":
+          return selectHome();
+        case "reopenTab":
+          return reopenRecentTab();
+        case "closeTab":
+          if (home) void host.desktop()?.closeCurrentWindow();
+          else handleCloseTab(activeTab.id);
+          return;
+        case "prev":
+        case "next":
+          return navigate((prev) =>
+            switchAdjacentTab(prev, id === "prev" ? -1 : 1),
+          );
+        case "move":
+          return handleOpenInNewWindow(activeTab);
+        case "closeOther":
+          return closeOtherDesigns(activeTab.id);
+        case "closeRight":
+          return closeDesignsToRight(activeTab.id);
+      }
+    },
+  );
+
   return {
+    workspaceMenu,
     readSnapshot,
     saveSnapshot,
     openNewDesign,

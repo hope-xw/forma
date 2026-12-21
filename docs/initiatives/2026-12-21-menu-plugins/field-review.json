@@ -1,0 +1,21 @@
+{
+  "api": 1,
+  "id": "example.field-review",
+  "version": "1.0.0",
+  "name": "地图控件规范",
+  "author": "示例团队",
+  "commands": [
+    {
+      "id": "size",
+      "label": "检查控件尺寸",
+      "requires": ["selection.size.read"],
+      "rule": { "kind": "minSize", "width": 44, "height": 44 }
+    },
+    {
+      "id": "prefix",
+      "label": "批量添加名称前缀",
+      "requires": ["selection.name.read", "selection.name.propose"],
+      "rule": { "kind": "prefixName", "defaultPrefix": "控件 · " }
+    }
+  ]
+}

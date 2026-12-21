@@ -1,6 +1,6 @@
 # 01 界面提示、浮层与故障恢复
 
-最近更新日期 2026-12-14 · 状态 草案 · 关联源码 [悬停提示](../../../src/editor/TooltipHost.tsx)、[消息](../../../src/editor/ToastHost.tsx) · [返回总索引](README.md)
+最近更新日期 2026-12-21 · 状态 草案 · 关联源码 [悬停提示](../../../src/editor/TooltipHost.tsx)、[消息](../../../src/editor/ToastHost.tsx) · [返回总索引](README.md)
 
 [本组状态](INDEX-01.md) · [验收方式与证据](../../evidence/2026-12-14/ui-audit/REPORT.md)
 
@@ -10,7 +10,7 @@
 
 ## 01.15 主题与悬停提示
 
-入口　工作台、顶栏和文件菜单的主题开关，图标按钮悬停或键盘聚焦。关联[工作台](../../../src/editor/WorkspaceHome.tsx)、[提示层](../../../src/editor/TooltipHost.tsx)。这里切换编辑器界面，作品模式见 05.02。
+入口　工作台、顶栏和文件菜单的主题开关，图标按钮悬停或键盘聚焦。关联[工作台](../../../src/editor/WorkspaceHome.tsx)、[编辑器图标](../../../src/editor/icons.tsx)、[提示层](../../../src/editor/TooltipHost.tsx)。这里切换编辑器界面，作品模式见 05.02。
 
 | 需求编号 | 操作及可观察结果 | 状态 | 证据 |
 | --- | --- | --- | --- |

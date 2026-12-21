@@ -1,6 +1,6 @@
 # 08 生成进度、并行、恢复与交付
 
-最近更新日期 2026-12-14 · 状态 草案 · 关联源码 [助手](../../../src/editor/AgentPanel.tsx)、[画布任务条](../../../src/editor/CanvasWorkingHud.tsx)、[调度器](../../../src/agent/harness/parallel-pages.ts) · [返回总索引](README.md)
+最近更新日期 2026-12-21 · 状态 草案 · 关联源码 [助手](../../../src/editor/AgentPanel.tsx)、[画布任务条](../../../src/editor/CanvasWorkingHud.tsx)、[调度器](../../../src/agent/harness/parallel-pages.ts) · [返回总索引](README.md)
 
 [本组状态](INDEX-08.md) · [验收方式与证据](../../evidence/2026-12-14/ui-audit/REPORT.md)
 
@@ -68,7 +68,7 @@
 
 ## 08.22 生成过程与质量反馈
 
-展开回复的[生成过程](../../../src/editor/agent/AgentTimeline.tsx)，对照[消息状态](../../../src/editor/agent/ChatMessageItem.tsx)、画板和交互，不将工具成功等同于人工视觉验收。
+生成中查看[当前活动与耗时](../../../src/editor/agent/AgentActivity.tsx)，展开回复的[生成过程](../../../src/editor/agent/AgentTimeline.tsx)，对照[消息状态](../../../src/editor/agent/ChatMessageItem.tsx)、画板和交互，不将工具成功等同于人工视觉验收。
 
 | 需求编号 | 操作与可见结果 | 状态 | 证据 |
 | --- | --- | --- | --- |

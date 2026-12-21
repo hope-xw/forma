@@ -1,6 +1,6 @@
 # 04 外观、色彩与效果
 
-最近更新日期 2026-12-14 · 状态 草案 · 关联源码 [编辑器](../../../src/editor/) · [返回总索引](README.md)
+最近更新日期 2026-12-21 · 状态 草案 · 关联源码 [编辑器](../../../src/editor/) · [返回总索引](README.md)
 
 [本组状态](INDEX-04.md) · [验收方式与证据](../../evidence/2026-12-14/ui-audit/REPORT.md)
 
@@ -10,7 +10,7 @@
 
 ## 04.07 外观、透明度与独立圆角
 
-右栏外观区，独立圆角开关可拆出四个值。　[Inspector.tsx](../../../src/editor/Inspector.tsx)
+右栏外观区，独立圆角开关可拆出四个值。　[Inspector.tsx](../../../src/editor/Inspector.tsx) · [圆角类型](../../../src/editor/CornerCurvePicker.tsx) · [运行时圆角绘制](../../../src/runtime/CornerSurface.tsx)
 
 | 需求编号 | 操作及可观察结果 | 状态 | 证据 |
 | --- | --- | --- | --- |
@@ -77,7 +77,7 @@
 
 ## 04.12 效果列表
 
-右栏效果区添加投影，展开详情，模糊区另列图层与背景。　[Inspector.tsx](../../../src/editor/Inspector.tsx)
+右栏效果区添加投影，展开详情，模糊区另列图层与背景。　[Inspector.tsx](../../../src/editor/Inspector.tsx) · [液态玻璃渲染](../../../src/runtime/LiquidGlass.tsx)
 
 | 需求编号 | 操作及可观察结果 | 状态 | 证据 |
 | --- | --- | --- | --- |

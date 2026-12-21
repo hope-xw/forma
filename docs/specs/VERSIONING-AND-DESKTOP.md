@@ -1,6 +1,6 @@
 # 产品版本号规范与 Electron 桌面客户端架构规格
 
-- **最近更新**：2026-12-19
+- **最近更新**：2026-12-21
 - **状态**：已实施并验收
 - **核心实现**：[package.json](../../package.json)、[vite.config.ts](../../vite.config.ts)、[electron/main.mjs](../../electron/main.mjs)、[electron/preload.cjs](../../electron/preload.cjs)、[src/application/workspace-tabs.ts](../../src/application/workspace-tabs.ts)、[src/editor/WorkspaceShell.tsx](../../src/editor/WorkspaceShell.tsx)、[src/editor/WorkspaceTabBar.tsx](../../src/editor/WorkspaceTabBar.tsx)、[src/editor/RecentFilesSubmenu.tsx](../../src/editor/RecentFilesSubmenu.tsx)、[src/infrastructure/forma-package.ts](../../src/infrastructure/forma-package.ts)、[src/editor/WorkspaceHome.tsx](../../src/editor/WorkspaceHome.tsx)、[src/editor/App.tsx](../../src/editor/App.tsx)、[scripts/release/pipeline.ts](../../scripts/release/pipeline.ts)
 - **关联文档**：[架构约定](../ARCHITECTURE.md) · [规格目录](README.md) · [编辑器验收记录](../EDITOR-ACCEPTANCE.md)
@@ -109,10 +109,10 @@ Forma 采用语义化版本号 `MAJOR.MINOR.PATCH[-prerelease]`：
 
 ### 3. 原生菜单与快捷键防冲突规则
 
-桌面端菜单（[electron/main.mjs](../../electron/main.mjs)）遵循「不劫持画布高频快捷键」原则：
+[原生菜单](../../electron/menu.mjs)和应用内入口共用[命令清单](../../src/application/menu-catalog.json)。完整路径见[菜单与插件](MENUS-AND-PLUGINS.md)。原生菜单由前台工作台通过 `forma:menu-state` 更新。帮助 → 版本日志与左上角入口打开同一面板。
 
 - **保留给画布原生处理**：`⌘R`（重命名图层，因此强制刷新改为 `⇧⌘R`）、`⌘0` / `⌘+` / `⌘-`（画布缩放，不触发浏览器整页缩放）、`⌘K`（命令面板）、`⌘G` / `⌘D` / `⇧⌘H` / `⇧⌘L`。
-- **输入框与画布双态路由**：`撤销 (⌘Z)`、`重做 (⇧⌘Z)`、`全选 (⌘A)` 由原生菜单经 IPC `forma:menu-action` 转发给渲染进程；当前焦点位于可编辑文本控件时执行原生 `document.execCommand`，否则执行 `editor.perform(...)`。
+- **输入框与画布双态路由**：`撤销 (⌘Z)`、`重做 (⇧⌘Z)`、`全选 (⌘A)` 由原生菜单经 IPC `forma:menu-request` 转发给渲染进程；当前焦点位于可编辑文本控件时执行原生 `document.execCommand`，否则执行 `editor.perform(...)`。
 - **原生剪贴板直通**：`剪切 (⌘X)`、`复制 (⌘C)`、`粘贴 (⌘V)` 使用 Electron 原生菜单角色，触发标准 DOM `cut` / `copy` / `paste` 事件，同时兼容输入框文本与画布图层子树剪贴板协议。
 - **文件打开关联与原生 `.forma` 保存**：安装包在 macOS 注册 `.forma` 与 `.forma.json` 文件关联，支持从访达双击或 `文件 → 打开设计文件… (⌘O)` 打开本地文件（执行 512 MiB 原生 / 256 MiB 外部设计文件上限与 Zod `parseDocument` 校验）。自 `0.13.0` 起默认保存为原生单后缀 `.forma` ZIP 容器格式（`forma/package` v1，含 `manifest.json`、`document.json` / `document.parts.ndjson`、`preview.svg` 与原始二进制 `assets/images/*`、`assets/fonts/*`；完全向后兼容读取旧版 `.forma.json`）；桌面端绑定已打开/保存的 `.forma` 本地路径，支持 `⌘S` 原子原地保存与 `⇧⌘S` 原生另存为，且常规启动默认进入全屏工作台首页（[WorkspaceHome.tsx](../../src/editor/WorkspaceHome.tsx)），深链（`?file=`、`?example=`、`?editor=1`）与双击文件直达编辑器。
 - **单窗口多文件顶部 Tab 栏与 macOS 融合标题栏（自 `0.14.0` 起）**：macOS 主窗口采用 `titleBarStyle: "hiddenInset"`（`trafficLightPosition: { x: 14, y: 11 }`）将原生红黄绿窗口按钮融入 36px 顶部 Tab 栏（[WorkspaceTabBar.tsx](../../src/editor/WorkspaceTabBar.tsx)），左侧保留固定不可关闭的「工作台」Tab（`⌂`），右侧支持多份设计稿/样例并行开启、拖拽重排、中键关闭与右键菜单（「在新窗口中打开」通过受控 `openInNewWindow` IPC 启动新窗）。访达双击或 `⌘O` 打开本地文件时，主进程将文件句柄按 FIFO 队列挂载到当前活跃窗口并触发 `forma:open-file-in-tab` IPC 直接在现有窗口新增或去重聚焦 Tab（无存活主窗时自动创建新窗；离屏导入回归模式 `--forma-offscreen-qa` 保持逐文件独立窗口契约）。原生菜单接入 `⌘T`/`⌘N`（新建设计标签页）、`⌘W`（优先关闭当前文件 Tab，仅在工作台 Tab 激活时经 `closeCurrentWindow` 关闭窗口）、`⇧⌘T`（恢复最近关闭标签页）与 `⇧⌘N`/`⇧⌘W`（新建/关闭窗口）。

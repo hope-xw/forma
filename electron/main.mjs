@@ -8,6 +8,7 @@ import {
   shell,
 } from "electron";
 import fs from "node:fs";
+import { desktopMenu } from "./menu.mjs";
 import { resolveSystemFonts } from "./system-fonts.mjs";
 import { randomUUID } from "node:crypto";
 import path from "node:path";
@@ -134,11 +135,15 @@ function tabDeliveryWindow() {
     : BrowserWindow.getAllWindows().find(isReady);
 }
 
-async function openDesignFile(filePath, separateWindow) {
+async function openDesignFile(filePath, separateWindow, target) {
   let payload;
   try {
     payload = await readDesignFile(filePath);
-    const win = separateWindow ? null : tabDeliveryWindow();
+    if (target && !target.current()) {
+      await payload.handle.close();
+      return;
+    }
+    const win = target?.win ?? (separateWindow ? null : tabDeliveryWindow());
     if (!win) {
       createWindow("", payload);
       return;
@@ -167,10 +172,10 @@ async function openDesignFile(filePath, separateWindow) {
   }
 }
 
-function deliverDesignFile(filePath, separateWindow = false) {
+function deliverDesignFile(filePath, separateWindow = false, target) {
   // File opens and stats can finish out of order after a multi-selection in Finder.
   fileDelivery = fileDelivery.then(() =>
-    openDesignFile(filePath, separateWindow),
+    openDesignFile(filePath, separateWindow, target),
   );
   return fileDelivery;
 }
@@ -242,6 +247,7 @@ function createWindow(search = "", file = null) {
     if (file.nativePath) pendingPaths.set(owner, file.nativePath);
   }
   function release() {
+    applicationMenu.release(win);
     readyTabWindows.delete(win);
     pendingPaths.delete(owner);
     const active = pendingFiles.get(owner);
@@ -250,6 +256,8 @@ function createWindow(search = "", file = null) {
     for (const queued of queue.splice(0))
       void queued.handle.close().catch(() => {});
   }
+  win.on("focus", applicationMenu.update);
+  win.on("blur", applicationMenu.update);
   owner.once("destroyed", release);
   win.once("closed", release);
   owner.on("render-process-gone", release);
@@ -272,16 +280,7 @@ function createWindow(search = "", file = null) {
   return win;
 }
 
-function sendMenuAction(action) {
-  const win =
-    BrowserWindow.getFocusedWindow() || BrowserWindow.getAllWindows()[0];
-  if (win && !win.isDestroyed()) {
-    win.webContents.send("forma:menu-action", action);
-  }
-}
-
-async function openDesignFileDialog() {
-  const win = BrowserWindow.getFocusedWindow() || undefined;
+async function openDesignFileDialog(win, current) {
   const result = await dialog.showOpenDialog(win, {
     title: "打开设计文件",
     properties: ["openFile"],
@@ -293,155 +292,28 @@ async function openDesignFileDialog() {
     ],
   });
   if (!result.canceled && result.filePaths[0]) {
-    deliverDesignFile(result.filePaths[0]);
+    if (!win) deliverDesignFile(result.filePaths[0], true);
+    else if (current())
+      deliverDesignFile(result.filePaths[0], false, { win, current });
   }
 }
 
-function buildMenu() {
-  const isMac = process.platform === "darwin";
-  const newDesignTab = () => {
-    if (BrowserWindow.getFocusedWindow()) sendMenuAction("newTab");
-    else createWindow(`?file=forma.file.${randomUUID()}&preset=blank`);
-  };
-  const template = [
-    ...(isMac
-      ? [
-          {
-            label: "Forma",
-            submenu: [
-              { role: "about", label: `关于 Forma (v${APP_VERSION})` },
-              { type: "separator" },
-              { role: "services", label: "服务" },
-              { type: "separator" },
-              { role: "hide", label: "隐藏 Forma" },
-              { role: "hideOthers", label: "隐藏其他" },
-              { role: "unhide", label: "显示全部" },
-              { type: "separator" },
-              { role: "quit", label: "退出 Forma" },
-            ],
-          },
-        ]
-      : []),
-    {
-      label: "文件",
-      submenu: [
-        {
-          label: "新建设计标签页",
-          accelerator: "CmdOrCtrl+T",
-          click: newDesignTab,
-        },
-        {
-          label: "新建设计",
-          accelerator: "CmdOrCtrl+N",
-          click: newDesignTab,
-        },
-        {
-          label: "新建窗口",
-          accelerator: "Shift+CmdOrCtrl+N",
-          click: () => createWindow(),
-        },
-        {
-          label: "打开设计文件…",
-          accelerator: "CmdOrCtrl+O",
-          click: () => void openDesignFileDialog(),
-        },
-        {
-          label: "保存",
-          accelerator: "CmdOrCtrl+S",
-          click: () => sendMenuAction("save"),
-        },
-        {
-          label: "另存为 .forma…",
-          accelerator: "Shift+CmdOrCtrl+S",
-          click: () => sendMenuAction("saveAs"),
-        },
-        { type: "separator" },
-        {
-          label: "打开移动设计研究室",
-          click: () =>
-            createWindow(
-              "?example=mobile-studio&edition=atlas&page=atlas&node=atlas-tablet-root",
-            ),
-        },
-        {
-          label: "打开 SaaS 产品与营销样例",
-          click: () => createWindow("?example=aura-showcase"),
-        },
-        { type: "separator" },
-        {
-          label: "重新打开已关闭标签页",
-          accelerator: "Shift+CmdOrCtrl+T",
-          click: () => sendMenuAction("reopenTab"),
-        },
-        {
-          label: "关闭标签页",
-          accelerator: "CmdOrCtrl+W",
-          click: () => {
-            if (BrowserWindow.getFocusedWindow()) sendMenuAction("closeTab");
-          },
-        },
-        { role: "close", label: "关闭窗口", accelerator: "Shift+CmdOrCtrl+W" },
-        ...(!isMac ? [{ role: "quit", label: "退出" }] : []),
-      ],
-    },
-    {
-      label: "编辑",
-      submenu: [
-        {
-          label: "撤销",
-          accelerator: "CmdOrCtrl+Z",
-          click: () => sendMenuAction("undo"),
-        },
-        {
-          label: "重做",
-          accelerator: "Shift+CmdOrCtrl+Z",
-          click: () => sendMenuAction("redo"),
-        },
-        { type: "separator" },
-        { role: "cut", label: "剪切" },
-        { role: "copy", label: "复制" },
-        { role: "paste", label: "粘贴" },
-        {
-          label: "全选",
-          accelerator: "CmdOrCtrl+A",
-          click: () => sendMenuAction("selectAll"),
-        },
-      ],
-    },
-    {
-      label: "视图",
-      submenu: [
-        { label: "缩放至 100%", click: () => sendMenuAction("zoom100") },
-        { label: "适应全部内容", click: () => sendMenuAction("fit") },
-        { label: "适应选区", click: () => sendMenuAction("fitSelection") },
-        { label: "显示或隐藏标尺", click: () => sendMenuAction("rulers") },
-        { type: "separator" },
-        { role: "togglefullscreen", label: "切换全屏" },
-        {
-          label: "开发者工具",
-          accelerator: isMac ? "Alt+Command+I" : "Ctrl+Shift+I",
-          click: (_item, win) => win?.webContents.toggleDevTools(),
-        },
-        {
-          label: "强制重新加载",
-          accelerator: "Shift+CmdOrCtrl+R",
-          click: (_item, win) => win?.webContents.reloadIgnoringCache(),
-        },
-      ],
-    },
-    {
-      label: "窗口",
-      submenu: [
-        { role: "minimize", label: "最小化" },
-        { role: "zoom", label: "缩放" },
-        ...(isMac
-          ? [{ type: "separator" }, { role: "front", label: "前置全部窗口" }]
-          : []),
-      ],
-    },
-  ];
-  Menu.setApplicationMenu(Menu.buildFromTemplate(template));
-}
+const applicationMenu = desktopMenu({
+  Menu,
+  BrowserWindow,
+  dialog,
+  version: APP_VERSION,
+  createWindow,
+  openFile: openDesignFileDialog,
+  isAppUrl,
+});
+
+ipcMain.handle("forma:menu-state", (event, snapshot) => {
+  requireAppFrame(event);
+  const win = BrowserWindow.fromWebContents(event.sender);
+  if (!win || !pendingFileQueues.has(event.sender)) throw Error("窗口不可用");
+  applicationMenu.publish(win, snapshot);
+});
 
 let localAgent;
 let openingAgent;
@@ -937,7 +809,7 @@ ipcMain.handle("forma:read-pending-chunk", async (event) => {
 
 app.whenReady().then(async () => {
   if (!DEV_URL) registerAppProtocol();
-  buildMenu();
+  applicationMenu.update();
   if (
     fs.existsSync(
       path.join(app.getPath("userData"), "published-libraries", "port.json"),

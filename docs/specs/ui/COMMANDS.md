@@ -1,8 +1,8 @@
 # 从操作命令查模块
 
-最近更新日期 2026-12-14 · 状态 草案 · 关联源码 [actions.ts](../../../src/editor/actions.ts) · [返回总索引](README.md)
+最近更新日期 2026-12-21 · 状态 草案 · 关联源码 [actions.ts](../../../src/editor/actions.ts) · [返回总索引](README.md)
 
-按「操作」面板的 5 类列出 54 个命令。命令 ID 同时核对 ActionId 与 editActions。键位为命令表显示值，空白以「—」表示。检索、禁用和焦点另见 [01.03 操作搜索](01-FILES-AND-COMMANDS.md#m-01-03)。
+此表按底层动作的 5 类列出 54 个编辑命令。完整分类见[菜单与插件](../MENUS-AND-PLUGINS.md)。命令 ID 同时核对 ActionId 与 editActions。键位为命令表显示值，空白以「—」表示。检索、禁用和焦点另见 [01.03 操作搜索](01-FILES-AND-COMMANDS.md#m-01-03)。
 
 验收方式　在项目根目录运行 `python3 scripts/check-ui-coverage.py` 校验三份反查表。更新分册与映射后加 `--write` 重建。验收状态以链接中的逐项记录为准。
 
@@ -11,11 +11,11 @@
 | 命令 ID | 面板文案 | 快捷键 | 模块与需求 |
 | --- | --- | --- | --- |
 | `createComponent` | 创建组件 | ⌥ ⌘ K | [04.17 主组件、变体与画布组件集](04-COMPONENTS.md#m-04-17) |
-| `createFrame` | 插入画板 | F → Enter | [03.03 绘制工具栏与形状菜单](03-TOOLS.md#m-03-03) |
-| `createSection` | 插入画布分区 | ⇧ S | [03.08 画布分区（Section）](03-NAVIGATION.md#m-03-08) |
-| `createSlice` | 插入导出切片 | S | [03.10 导出切片（Slice）与批量导出](03-NAVIGATION.md#m-03-10) |
-| `createText` | 插入文本 | T → Enter | [03.05 文字就地编辑与浮动格式栏](03-TOOLS.md#m-03-05) |
-| `wrapSection` | 包裹为画布分区 | ⇧ S | [03.08 画布分区（Section）](03-NAVIGATION.md#m-03-08) |
+| `createFrame` | 插入画板 | — | [03.03 绘制工具栏与形状菜单](03-TOOLS.md#m-03-03) |
+| `createSection` | 插入画布分区 | — | [03.08 画布分区（Section）](03-NAVIGATION.md#m-03-08) |
+| `createSlice` | 插入导出切片 | — | [03.10 导出切片（Slice）与批量导出](03-NAVIGATION.md#m-03-10) |
+| `createText` | 插入文本 | — | [03.05 文字就地编辑与浮动格式栏](03-TOOLS.md#m-03-05) |
+| `wrapSection` | 包裹为画布分区 | — | [03.08 画布分区（Section）](03-NAVIGATION.md#m-03-08) |
 | `toggleDevStatus` | 切换待开发标记 (Ready for dev) | — | [07.04 开发检查模式（Dev Mode）](07-DELIVERY.md#m-07-04) |
 | `group` | 编组 | ⌘ G | [03.15 剪贴、编组与层序](03-SELECTION.md#m-03-15) |
 | `union` | 形状联集 | — | [04.15 矢量、布尔与分区填色](04-CONTENT.md#m-04-15) |

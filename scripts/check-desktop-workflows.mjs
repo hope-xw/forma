@@ -138,9 +138,8 @@ async function editorFlow(name) {
     const newWindow = async () => {
       const opening = app.waitForEvent("window");
       await app.evaluate(({ Menu }) => {
-        const command = Menu.getApplicationMenu()
-          .items.flatMap((m) => m.submenu?.items ?? [])
-          .find((m) => m.label === "新建窗口");
+        const command = Menu.getApplicationMenu().getMenuItemById("newWindow");
+        if (!command?.enabled) throw Error("新建窗口命令不可用");
         command.click();
       });
       const other = await opening;

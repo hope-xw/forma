@@ -1,3 +1,4 @@
+import { usePanelIntent } from "../usePanelIntent";
 import { useCanvasScopeReady } from "./useCanvasScopeReady";
 import { useEditorPort } from "../useEditorPort";
 
@@ -3380,6 +3381,15 @@ export function useAgentSession({
     }
   }, [document]);
 
+  usePanelIntent(["memory", "skills"], (id) => {
+    if (id === "memory") {
+      setMentionOpen(false);
+      setMemoryDrawerOpen(true);
+    } else {
+      skillRequest.current?.abort();
+      setSkillsOpen(true);
+    }
+  });
   return {
     header: {
       sessionSwitcher: localCodex

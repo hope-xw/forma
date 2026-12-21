@@ -10,6 +10,9 @@ import { Search, X } from "./icons";
 
 export function CommandPalette(props: CommandPaletteProps) {
   const {
+    sections,
+    section,
+    chooseSection,
     handlePaletteKeys,
     handleSearchKeys,
     close,
@@ -51,7 +54,9 @@ export function CommandPalette(props: CommandPaletteProps) {
                 : undefined
             }
             value={query}
-            placeholder="搜索操作（支持中英文，例如：复制、group、align）…"
+            placeholder={
+              props.flowPicker ? "查找流程起点…" : "搜索命令、面板或插件…"
+            }
             onChange={(event) => setQuery(event.target.value)}
             onKeyDown={handleSearchKeys}
           />
@@ -67,45 +72,68 @@ export function CommandPalette(props: CommandPaletteProps) {
             </button>
           )}
         </div>
-        <div
-          id="command-results"
-          className="menu-items"
-          role="listbox"
-          aria-label="操作结果"
-        >
-          {!items.length && (
-            <p className="compact-empty" role="status">
-              无匹配操作
-            </p>
-          )}
-          {items.map((item, idx) => {
-            const isDisabled = disabled(item);
-            const highlighted = idx === activeIndex && !isDisabled;
-            return (
-              <Fragment key={item.id}>
-                {(!idx || category(items[idx - 1]) !== category(item)) && (
-                  <div role="presentation" className="command-category">
-                    {category(item)}
-                  </div>
-                )}
+        <div className="command-browser">
+          {props.commands && !props.flowPicker && (
+            <nav aria-label="命令分类" className="command-sections">
+              {["", ...sections].map((tab) => (
                 <button
-                  id={`cmd-${item.id}`}
-                  role="option"
-                  aria-selected={highlighted}
-                  tabIndex={-1}
-                  className={highlighted ? "is-highlighted" : ""}
-                  disabled={isDisabled}
-                  onMouseEnter={
-                    isDisabled ? undefined : () => setActiveIndex(idx)
-                  }
-                  onClick={() => run(item.id)}
+                  type="button"
+                  key={tab}
+                  aria-pressed={(query.trim() ? "" : section) === tab}
+                  onClick={() => chooseSection(tab)}
                 >
-                  <span>{item.label}</span>
-                  {item.shortcut && <kbd>{item.shortcut}</kbd>}
+                  {tab || "全部"}
                 </button>
-              </Fragment>
-            );
-          })}
+              ))}
+            </nav>
+          )}
+          <div
+            id="command-results"
+            className="menu-items"
+            role="listbox"
+            aria-label="操作结果"
+          >
+            {!items.length && (
+              <p className="compact-empty" role="status">
+                无匹配操作
+              </p>
+            )}
+            {items.map((item, idx) => {
+              const isDisabled = disabled(item);
+              const highlighted = idx === activeIndex && !isDisabled;
+              return (
+                <Fragment key={item.id}>
+                  {(!idx || category(items[idx - 1]) !== category(item)) && (
+                    <div role="presentation" className="command-category">
+                      {category(item)}
+                    </div>
+                  )}
+                  <button
+                    id={`cmd-${item.id}`}
+                    role="option"
+                    aria-selected={highlighted}
+                    tabIndex={-1}
+                    className={highlighted ? "is-highlighted" : ""}
+                    disabled={isDisabled}
+                    onMouseEnter={
+                      isDisabled ? undefined : () => setActiveIndex(idx)
+                    }
+                    onClick={() => run(item.id)}
+                  >
+                    <span className="command-label">
+                      {item.checked ? "✓ " : ""}
+                      {item.label}
+                    </span>
+                    {item.disabledReason ? (
+                      <small>{item.disabledReason}</small>
+                    ) : (
+                      item.shortcut && <kbd>{item.shortcut}</kbd>
+                    )}
+                  </button>
+                </Fragment>
+              );
+            })}
+          </div>
         </div>
       </div>
     </div>
@@ -132,7 +160,7 @@ const shortcutGroups: Record<string, [string, string][]> = {
     ["画布内联 AI 对话", "⌘ ↵"],
     ["批量导出资源与切片", "⇧ ⌘ E"],
     ["切换图层 / 资源面板", "⌥ 1 / ⌥ 2"],
-    ["搜索命令", "⌘ K / ⌘ /"],
+    ["搜索命令", "⌘ K"],
   ],
   工具与绘制: [
     ["选择与移动工具", "V"],
@@ -165,7 +193,7 @@ const shortcutGroups: Record<string, [string, string][]> = {
   ],
   布局与组件: [
     ["编组 / 取消编组", "⌘ G / ⇧ ⌘ G"],
-    ["包裹为画板 / 分区", "⌥ ⌘ G / ⇧ S"],
+    ["包裹为画板", "⌥ ⌘ G"],
     ["添加自动布局", "⇧ A"],
     ["创建主组件", "⌥ ⌘ K"],
     ["分离组件实例", "⌥ ⌘ B"],

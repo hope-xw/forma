@@ -1,8 +1,8 @@
 # 01 文件与工作区
 
-最近更新日期 2026-12-15 · 状态 草案 · 关联源码 [编辑器](../../../src/editor/)、[运行时](../../../src/runtime/)、[工程生成](../../../src/compiler/)、[桌面端](../../../electron/)
+最近更新日期 2026-12-21 · 状态 草案 · 关联源码 [编辑器](../../../src/editor/)、[运行时](../../../src/runtime/)、[工程生成](../../../src/compiler/)、[桌面端](../../../electron/)
 
-[查看本组当前验收](../../evidence/2026-12-15/product-review/ledger/index.html#01)。下表保留 12 月 14 日状态。
+[12 月 21 日命令搜索与本机插件入口](01-FILES-AND-COMMANDS.md#m-01-03) · [菜单与插件规格](../MENUS-AND-PLUGINS.md) · [12 月 15 日验收](../../evidence/2026-12-15/product-review/ledger/index.html#01)。下表保留 12 月 14 日状态。
 
 [全部分组](README.md) · [本组复验](../../evidence/2026-12-14/ui-audit/recheck/01.md) · [问题与改法](../../initiatives/2026-12-14-ui-audit/PLAN.md)
 
