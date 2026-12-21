@@ -1,11 +1,11 @@
 import { maxGradientStops, maxLayerDimension } from "./document-limits";
-import { layoutBreakpoints } from "./layout-breakpoints";
+import { layoutBreakpoints } from "./layout-breakpoint-schema";
 import { cornerCurves } from "./smooth-corners";
 import { fontSettingsSchema } from "./font-settings";
 import { trackList } from "./grid-tracks";
-import { variableProperties } from "./design-properties";
-import { interactionSchema } from "./prototype";
-import { imageFillSchema } from "./images";
+import { variableProperties } from "./variable-properties";
+import { interactionSchema } from "./interaction-schema";
+import { imageFillSchema } from "./image-schema";
 import { textRunsSchema, validateRuns } from "./rich-text";
 import { z } from "zod";
 
@@ -317,6 +317,9 @@ export const styleSchema = z.object({
   strokeStyle: z.enum(["solid", "dashed", "dotted", "double"]).optional(),
   opacity: z.number().min(0).max(1).optional(),
   fillOpacity: z.number().min(0).max(1).optional(),
+  // Layer-local visibility of the base paint, independent of its alpha,
+  // variable/style bindings, additional paints, images and foreground ink.
+  fillState: z.enum(["hidden", "none"]).optional(),
   colorOpacity: z.number().min(0).max(1).optional(),
   strokeOpacity: z.number().min(0).max(1).optional(),
   stroke: z
@@ -365,6 +368,7 @@ export const styleSchema = z.object({
     .string()
     .regex(/^#[0-9a-f]{6}$/i)
     .optional(),
+  suppressLegacyGlass: z.literal(true).optional(),
   liquidGlass: z
     .object({
       visible: z.boolean(),

@@ -2,7 +2,7 @@ import {
   parseCssColor,
   parseCssGradient,
   parseCssBoxShadows,
-} from "../agent/html-to-forma";
+} from "../compiler/html-to-forma";
 import { cssVariableName } from "../compiler/design-tokens";
 import type { DesignDocument, DesignNode, NodeStyle } from "../domain/document";
 import { variableProperties } from "../domain/design-properties";

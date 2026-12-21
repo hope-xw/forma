@@ -1,0 +1,101 @@
+{
+  "v0.36.0": {
+    "files": 577,
+    "filesAfter": 646,
+    "before": 3274,
+    "after": 3806,
+    "missing": {},
+    "mismatch": {},
+    "added": {
+      "src/agent/html-to-forma.ts": [
+        "IconResolver"
+      ],
+      "src/agent/model-catalog.ts": [
+        "StructuredOutputMode"
+      ],
+      "src/application/inspector-edits.ts": [
+        "basePaintActions"
+      ],
+      "src/application/ports/desktop.ts": [
+        "DesktopMenuEntry",
+        "DesktopMenuSnapshot",
+        "DesktopMenuRequest"
+      ],
+      "src/domain/liquid-glass.ts": [
+        "hasLegacyGlassSource"
+      ],
+      "src/domain/symbol-background.ts": [
+        "visibleBaseFill"
+      ],
+      "src/editor/GradientEditor.tsx": [
+        "GradientField",
+        "BaseGradientField",
+        "gradientLabels"
+      ],
+      "src/editor/PaintStack.tsx": [
+        "PaintActions"
+      ],
+      "src/editor/icons.tsx": [
+        "DropShadow",
+        "InnerShadow",
+        "GlassLens",
+        "GripVertical"
+      ],
+      "src/editor/inspector-glass.ts": [
+        "EffectGesture",
+        "EffectChange"
+      ],
+      "src/editor/inspector-keys.ts": [
+        "keepInspectorFocus",
+        "keepsNativeBackspace"
+      ]
+    }
+  },
+  "v0.37.0": {
+    "files": 588,
+    "filesAfter": 646,
+    "before": 3329,
+    "after": 3806,
+    "missing": {},
+    "mismatch": {},
+    "added": {
+      "src/agent/html-to-forma.ts": [
+        "IconResolver"
+      ],
+      "src/agent/model-catalog.ts": [
+        "StructuredOutputMode"
+      ],
+      "src/application/inspector-edits.ts": [
+        "basePaintActions"
+      ],
+      "src/domain/liquid-glass.ts": [
+        "hasLegacyGlassSource"
+      ],
+      "src/domain/symbol-background.ts": [
+        "visibleBaseFill"
+      ],
+      "src/editor/GradientEditor.tsx": [
+        "GradientField",
+        "BaseGradientField",
+        "gradientLabels"
+      ],
+      "src/editor/PaintStack.tsx": [
+        "PaintActions"
+      ],
+      "src/editor/icons.tsx": [
+        "DropShadow",
+        "InnerShadow",
+        "GlassLens",
+        "GripVertical"
+      ],
+      "src/editor/inspector-glass.ts": [
+        "EffectGesture",
+        "EffectChange"
+      ],
+      "src/editor/inspector-keys.ts": [
+        "keepInspectorFocus",
+        "keepsNativeBackspace"
+      ]
+    }
+  }
+}

@@ -131,6 +131,7 @@
     > button {
     height: calc(var(--inspector-field-height) - 4px);
   }
+  .right-panel .corner-options > button[aria-pressed="true"],
   .right-panel
     :is(
       .flip-group,
@@ -173,8 +174,9 @@
     ) {
     color: var(--text-secondary);
   }
-  .right-panel .token-binding.bound {
-    background: color-mix(in srgb, var(--inspector-action) 9%, transparent);
+  :is(.right-panel, .inspector-popup) .token-binding.bound {
+    border-radius: 6px;
+    background: var(--forma-tint);
   }
 
   .right-panel .property-field > .field-prefix,
@@ -227,8 +229,14 @@
     padding: 0 4px;
     color: var(--text-secondary);
   }
-  .right-panel .token-binding.bound > button {
-    color: var(--inspector-action);
+  :is(.right-panel, .inspector-popup) .token-binding.bound > button {
+    color: var(--forma-action);
+    background: transparent;
+  }
+  :is(.right-panel, .inspector-popup)
+    .token-binding.bound
+    > button:is(:hover, [aria-expanded="true"]):not(:disabled) {
+    background: var(--forma-tint);
   }
 
   @media (hover: hover) and (pointer: fine) {
@@ -240,7 +248,8 @@
   }
 
   /* Preserve the select indicator in all states, including header pickers. */
-  .right-panel select {
+  .right-panel select,
+  .inspector-popup select {
     min-width: 0;
     max-width: 100%;
     text-overflow: ellipsis;
@@ -276,14 +285,14 @@
     border-color: var(--inspector-action);
   }
 
-  .right-panel
+  :is(.right-panel, .inspector-popup, .binding-popover, .color-popover)
     :is(
       button,
       summary,
       input[type="checkbox"],
       input[type="range"]
     ):focus-visible {
-    outline: 2px solid var(--inspector-action);
+    outline: 2px solid var(--forma-action);
     outline-offset: 1px;
   }
 

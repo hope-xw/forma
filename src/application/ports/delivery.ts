@@ -4,7 +4,7 @@ import type {
   DeliveryFileKind,
   DesignTaskPlan,
   PersistedAgentTurn,
-} from "../../agent/harness/types";
+} from "../../contracts/agent-session";
 import type { ExportTarget } from "../export-targets";
 type Hop = Pick<
   ProtectedFlow["steps"][number],

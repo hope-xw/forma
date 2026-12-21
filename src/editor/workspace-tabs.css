@@ -17,9 +17,9 @@
   .workspace-tabbar {
     display: flex;
     align-items: center;
-    flex: 0 0 36px;
+    flex: 0 0 var(--workspace-chrome-h);
     box-sizing: border-box;
-    height: 36px;
+    height: var(--workspace-chrome-h);
     min-width: 0;
     gap: 4px;
     padding-inline: 4px 8px;

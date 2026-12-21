@@ -1,3 +1,4 @@
+import { visibleBaseFill } from "../domain/symbol-background";
 import { useContext, useMemo, useRef, useState } from "react";
 import { resolveNode } from "../domain/design-system";
 import { FileColorContext } from "./color-context";
@@ -34,7 +35,7 @@ export function useSelectionColors({ editor }: SelectionColorsProps) {
     const sys = editor.doc.designSystem;
     for (const layer of editor.doc.nodes) {
       if (!included.has(layer.id) || isLocked(editor.doc, layer.id)) continue;
-      const n = resolveNode(editor.doc, layer),
+      const n = visibleBaseFill(resolveNode(editor.doc, layer)),
         s = n.style;
       const add = (color: string | undefined, slot: Slot) => {
         if (!color) return;

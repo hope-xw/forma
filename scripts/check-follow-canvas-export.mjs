@@ -315,7 +315,6 @@ export default (test) => {
   test("04.12-R04", async (t) => {
     const {
       load,
-      panel,
       select,
       click,
       input,
@@ -330,11 +329,13 @@ export default (test) => {
     await load();
     await select("B");
     for (const i of [1, 2]) {
-      await click("添加投影");
-      const row = panel.locator(".effect-detail").nth(i - 1);
-      if (!(await row.evaluate((el) => el.open)))
-        await row.locator("summary").click();
-      if (i === 2) await row.getByLabel("内阴影").check();
+      await click("添加效果");
+      await p
+        .getByRole("menuitem", {
+          name: i === 1 ? "投影" : "内阴影",
+          exact: true,
+        })
+        .click();
       for (const [k, v] of [
         ["Y", i + 4],
         ["模糊", i + 9],
@@ -343,22 +344,20 @@ export default (test) => {
       ])
         await input("阴影 " + i + " " + k, v);
     }
-    await panel
-      .locator("summary")
-      .filter({ hasText: /^模糊$/ })
-      .click();
+    await click("添加效果");
+    await p.getByRole("menuitem", { name: "背景模糊", exact: true }).click();
     await input("背景模糊", 6);
     const read = (el) => css(el, "boxShadow", "backdropFilter");
     const before = await read(layer("B"));
     note("effects", before);
     await click("隐藏阴影 1");
-    await click("切换背景模糊可见性");
+    await click("隐藏背景模糊");
     const hidden = await read(layer("B"));
     note("hidden", hidden);
     check(hidden[0].includes("inset"), true);
     check(hidden[1], "none");
     await click("显示阴影 1");
-    await click("切换背景模糊可见性");
+    await click("显示背景模糊");
     check(await read(layer("B")), before);
     await click("预览");
     const live = await read(preview("B"));
@@ -398,7 +397,8 @@ export default (test) => {
     } = t;
     await load([board("A", { radius: 40 }), rect()]);
     await select("A");
-    await click("添加投影");
+    await click("添加效果");
+    await t.p.getByRole("menuitem", { name: "投影", exact: true }).click();
     const read = (el) =>
       css(
         el,

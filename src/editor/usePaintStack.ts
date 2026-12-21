@@ -1,4 +1,5 @@
-import type { ReactNode } from "react";
+import { useRef, type ReactNode } from "react";
+import { useStackDrag } from "./useStackDrag";
 import type { DesignSystem } from "../domain/design-system-schema";
 import type { NodeStyle } from "../domain/document";
 import type { PaintChannel } from "./color-context";
@@ -7,6 +8,7 @@ export type PaintStackProps = {
   layers?: Paint[];
   kind?: "fill" | "stroke";
   hideHeader?: boolean;
+  addBase?(): void;
   system?: DesignSystem;
   disabled?: boolean;
   previewBlocked?: boolean;
@@ -48,12 +50,24 @@ export function usePaintStack({
       ),
       preview,
     );
-  const move = (index: number, direction: number) => {
+  const root = useRef<HTMLDivElement>(null);
+  const reorder = (index: number, target: number) => {
+    if (target < 0 || target >= layers.length || index === target) return;
     const reordered = layers.slice();
-    reordered.splice(index + direction, 0, ...reordered.splice(index, 1));
+    reordered.splice(target, 0, ...reordered.splice(index, 1));
     update(reordered);
   };
 
+  const drag = useStackDrag(layers.length, disabled, reorder, root);
+  const move = (index: number, direction: number) =>
+    reorder(index, index + direction);
+  function rowKey(ev: React.KeyboardEvent, index: number) {
+    if (disabled || !ev.altKey || !["ArrowUp", "ArrowDown"].includes(ev.key))
+      return;
+    ev.preventDefault();
+    ev.stopPropagation();
+    move(index, ev.key === "ArrowUp" ? -1 : 1);
+  }
   function addLayer() {
     update([
       {
@@ -104,6 +118,9 @@ export function usePaintStack({
   }
 
   return {
+    root,
+    drag,
+    rowKey,
     layers,
     kind,
     hideHeader,

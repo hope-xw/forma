@@ -2,7 +2,7 @@
 
 - **最近更新日期** 2026-12-21
 - **状态**：已实施并验收（macOS、Web，首期声明式规则）
-- **关联源码** [菜单数据](../../src/application/menu-catalog.json) · [原生菜单](../../electron/menu.mjs) · [命令](../../src/editor/useEditorCommands.ts) · [安装与运行](../../src/editor/usePlugins.ts) · [校验](../../src/domain/plugin-rules.ts) · [改名保护](../../src/application/plugins.ts)
+- **关联源码** [菜单数据](../../shared/menu-catalog.json) · [原生菜单](../../electron/menu.mjs) · [命令](../../src/editor/useEditorCommands.ts) · [安装与运行](../../src/editor/usePlugins.ts) · [校验](../../src/domain/plugin-rules.ts) · [改名保护](../../src/application/plugins.ts)
 - [参考工具与逐项归属](../initiatives/2026-12-21-menu-plugins/PRD.md) · [可安装的示例 JSON](../initiatives/2026-12-21-menu-plugins/field-review.json) · [实测](../evidence/2026-12-21/menu-plugins/IMPLEMENTATION.md)
 
 ## 从设计工作进入

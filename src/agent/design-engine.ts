@@ -1,3 +1,15 @@
+import type {
+  AgentProgressStage,
+  AgentProgressEvent,
+  AgentChatResult,
+  VisualCritiqueResult,
+} from "../contracts/agent-chat";
+export type {
+  AgentProgressStage,
+  AgentProgressEvent,
+  AgentChatResult,
+  VisualCritiqueResult,
+} from "../contracts/agent-chat";
 import type { ImageGeneratorCallback } from "./media-assets";
 import { parseDocument, type DesignDocument } from "../domain/document";
 import {
@@ -11,15 +23,10 @@ import {
   type AdapterResponse,
   type AdapterToolDefinition,
 } from "./adapters";
-import {
-  type CompileDiagnostic,
-  type CompileBlueprintResult,
-  type CompileBlueprintStats,
-} from "./blueprint-compiler";
+import { type CompileBlueprintResult } from "./blueprint-compiler";
 import {
   assessDesignTaskComplexity,
   selectRoutedModel,
-  type RouteTier,
   type RoutingPreference,
 } from "./model-routing";
 import {
@@ -35,17 +42,14 @@ import {
   episodeReference,
   deduplicateRecalledEpisodes,
   type DesignChatContext,
-  type ScopeProposal,
 } from "./context-builder";
 import type { HtmlArtboardSpec } from "./html-to-forma";
-import type { Transaction } from "./provider";
 import {
   FormaToolExecutor,
   compileValidatedProposal,
   getFormaToolDefinitions,
   isEpisodeTool,
   toolProgress,
-  type AgentToolTraceItem,
   type SkillRuntimeProvider,
   type HtmlDesignDraftProposal,
 } from "./forma-tools";
@@ -58,42 +62,6 @@ export type {
 } from "./forma-tools";
 
 export const designChatTimeoutMs = 240_000;
-
-export type AgentProgressStage =
-  "analyzing" | "planning" | "generating" | "validating" | "repairing" | "done";
-
-export interface AgentProgressEvent {
-  stage: AgentProgressStage;
-  message: string;
-  detail?: string;
-}
-
-export interface AgentChatResult {
-  routeInfo?: {
-    tier: RouteTier;
-    modelUsed: string;
-    reason: string;
-    fastPath: boolean;
-  };
-  htmlDraft?: HtmlDesignDraftProposal;
-  critiqueNotes?: string[];
-  toolTrace?: AgentToolTraceItem[];
-  activatedSkills?: string[];
-  recalledEpisodeIds?: string[];
-  diagnostics?: CompileDiagnostic[];
-  mode: "generate" | "edit" | "answer" | "clarify";
-  scopeProposal?: ScopeProposal;
-  targetLibraryId?: string;
-  reply: string;
-  summary: string;
-  transaction?: Transaction;
-  createdRootIds: string[];
-  stats: CompileBlueprintStats;
-  modelUsed: string;
-  providerId: string;
-  providerName: string;
-  capabilities: ModelCapabilities;
-}
 
 export interface RunDesignChatOptions {
   adapterConfig: AdapterConfig & { models?: DiscoveredModel[] };
@@ -654,16 +622,6 @@ export async function runDesignChat(
 
 export const critiquePngDataUrl =
   /^data:image\/png;base64,[A-Za-z0-9+/]+={0,2}$/;
-
-export interface VisualCritiqueResult {
-  improved: boolean;
-  htmlDraft: HtmlDesignDraftProposal;
-  critiqueNotes: string[];
-  reply: string;
-  summary: string;
-  toolTrace: AgentToolTraceItem[];
-  modelUsed: string;
-}
 
 export async function runVisualCritique(
   ctx: {

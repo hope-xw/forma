@@ -76,6 +76,7 @@ import {
 import {
   reconcileActiveMount,
   outputHashes,
+  packagedSource,
   assertPinnedOutputs,
   evidenceTarget,
   sha256File,
@@ -1137,8 +1138,7 @@ async function execute(
       assertBuilderEnvironment(checkout);
       const pins = tx.buildOutputHashes!;
       for (const [file, digest] of Object.entries(expectedShippedHashes(tx))) {
-        if (file === "package.json" || file.startsWith("electron/"))
-          pins[file] = digest;
+        if (packagedSource(file)) pins[file] = digest;
       }
       await assertPinnedOutputs(checkout, pins);
       persist(root, tx);

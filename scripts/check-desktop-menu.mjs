@@ -134,7 +134,7 @@ try {
   Object.assign(report, { electron: first.electron, version: first.version });
   await focus(first.id);
   const catalog = JSON.parse(
-    await readFile("src/application/menu-catalog.json", "utf8"),
+    await readFile("shared/menu-catalog.json", "utf8"),
   );
   const titles = await app.evaluate(({ Menu }) =>
     Menu.getApplicationMenu().items.map((i) => i.label),

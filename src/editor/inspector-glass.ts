@@ -5,21 +5,20 @@ import {
   liquidGlassFor,
   supportsLiquidGlass,
 } from "../domain/liquid-glass";
-import type { usePropertyGesture } from "./useInspector";
 import { useRangeGesture } from "./useRangeGesture";
 
-type GlassGesture = Pick<
-  ReturnType<typeof usePropertyGesture>,
-  "cancel" | "owns"
->;
-type StyleChange = (
-  get: (node: DesignNode) => Partial<NodeStyle>,
+export interface EffectGesture {
+  cancel(key: string): void;
+  owns(key: string): boolean;
+}
+export type EffectChange = (
+  get: (node: DesignNode) => Partial<NodeStyle> | undefined,
   preview?: boolean,
   key?: string,
 ) => void;
 
 function preset(material: ReturnType<typeof liquidGlassFor>) {
-  if (!material?.visible) return "off";
+  if (!material) return "custom";
   for (const id of ["regular", "clear"] as const) {
     const p = glassPresets[id];
     if (
@@ -42,71 +41,63 @@ export function glassControls(
   nodes: DesignNode[],
   doc: DesignDocument,
   disabled: boolean,
-  gesture: GlassGesture,
-  change: StyleChange,
+  gesture: EffectGesture,
+  change: EffectChange,
 ) {
   if (!nodes.length || !nodes.every(supportsLiquidGlass)) return null;
   const get = (node: DesignNode) => liquidGlassFor(node, doc);
   const values = nodes.map(get);
-  const enabled = values.every((m) => m?.visible);
+  if (values.some((m) => !m)) return null;
   const mode = preset(values[0]);
   const sameMode = values.every((m) => preset(m) === mode);
-  function selectMode(id: string) {
+  function selectMode(id: "regular" | "clear") {
     change((n) => ({
-      liquidGlass:
-        id === "off" || id === "restore"
-          ? { ...(get(n) ?? glassPresets.regular), visible: id === "restore" }
-          : { ...glassPresets[id === "clear" ? "clear" : "regular"] },
+      liquidGlass: { ...glassPresets[id], visible: get(n)!.visible },
     }));
   }
-  const controls = !enabled
-    ? []
-    : adjustments.map(([key, label, hint]) => {
-        const name = "液态玻璃" + label;
-        const first = values[0]![key];
-        const value = values.every((m) => m![key] === first)
-          ? first
-          : undefined;
-        const blocked =
-          disabled ||
-          (key === "refraction" &&
-            nodes.every((n) => n.style.backdropBlurVisible === false));
-        const adjust = (amount: number, preview = false) =>
-          change(
-            (n) => ({
-              liquidGlass: {
-                ...get(n)!,
-                [key]: Math.min(100, Math.max(0, amount)),
-              },
-            }),
-            preview,
-            name,
-          );
-        const cancel = () => gesture.cancel(name);
-        return {
-          key,
-          label,
-          name,
-          value,
-          blocked,
-          tip: blocked && !disabled ? "启用背景模糊后可调整折射" : hint,
-          cancel,
-          preview: (v: string) =>
-            v === "" ? cancel() : adjust(Number(v), true),
-          commit: (v: string) => adjust(Number(v)),
-          previewRange: (amount: number) => adjust(amount, true),
-          finishRange: (amount: number) => {
-            if (gesture.owns(name)) adjust(amount);
+  const controls = adjustments.map(([key, label, hint]) => {
+    const name = "液态玻璃" + label;
+    const first = values[0]![key];
+    const value = values.every((m) => m![key] === first) ? first : undefined;
+    const blocked =
+      disabled ||
+      (key === "refraction" &&
+        nodes.every((n) => n.style.backdropBlurVisible === false));
+    const adjust = (amount: number, preview = false) =>
+      change(
+        (n) => ({
+          liquidGlass: {
+            ...get(n)!,
+            [key]: Math.min(100, Math.max(0, amount)),
           },
-        };
-      });
+        }),
+        preview,
+        name,
+      );
+    const cancel = () => gesture.cancel(name);
+    return {
+      key,
+      label,
+      name,
+      value,
+      blocked,
+      adjusting: gesture.owns(name),
+      tip: blocked && !disabled ? "启用背景模糊后可调整折射" : hint,
+      cancel,
+      preview: (v: string) => (v === "" ? cancel() : adjust(Number(v), true)),
+      commit: (v: string) => adjust(Number(v)),
+      previewRange: (amount: number) => adjust(amount, true),
+      finishRange: (amount: number) => {
+        if (gesture.owns(name)) adjust(amount);
+      },
+    };
+  });
   return {
     disabled,
     mode,
     sameMode,
     selectMode,
     controls,
-    canRestore: !enabled && values.some((m) => m && !m.visible),
   };
 }
 

@@ -1,6 +1,6 @@
 import type { DesignDocument } from "../../domain/document";
 import type { ColorProfile } from "../../domain/color-profile";
-import type { ProjectSpace } from "../../agent/project-memory";
+import type { ProjectSpace } from "../../domain/project-memory";
 export interface SaveOptions {
   replacedDocument?: boolean;
   backup?: ReplacementBackup;

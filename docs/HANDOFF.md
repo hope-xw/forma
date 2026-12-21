@@ -1,5 +1,11 @@
 # Forma 设计工具交接文档
 
+**2026-12-21 · 效果与属性栏**　[界面前后对照](evidence/2026-12-21/effect-inspector/index.html) · [入口、复测与当前边界](evidence/2026-12-21/effect-inspector/README.md) · [存储与模块检查](evidence/2026-12-21/dependency-isolation/README.md)
+
+从「野径图志 → iPad · 雾岭路线规划」点「效果」右侧加号，直接选液态玻璃、阴影或模糊。点已有行打开设置，点标题换类型，眼睛保留参数，减号只移除当前项。空效果区从 107 px 收至 37 px，三条投影打开设置仍为 143 px。圆角图文完整，画布和两栏紧接顶栏。三种浏览器引擎各量取 52 种选区、208 种界面状态。当前支持五种效果和均匀模糊。
+
+文件、项目记忆、库目录按代次核实写入，不依赖加载先后。改造前含类型引用有九组互引，生产分包另有两组动态回路。现有 647 个产品文件、自有职责层和 59 份产物 JS 均无循环。架构检查覆盖直接及间接越层，正式构建追加分包检查。第三方 Zod 内部引用和按契约保留的单向调用见实测记录。
+
 **0.37.0 已发布**　[下载 Mac 版](https://github.com/hope-xw/forma/releases/tag/v0.37.0) · [源码标签](https://github.com/hope-xw/forma/tree/v0.37.0) · [公开附件核验](evidence/2026-12-21/menu-plugins/publication.json)
 
 2026-12-21 10:14（北京时间）发布。GitHub Latest 指向 v0.37.0，源码 c9c3cc812125。0.36.0 和 0.37.0 共 8 个附件均已核对远端字节数、摘要及公开下载首字节响应。本地发行目录保留 0.37.0 arm64。Mac 应用为临时签名，未公证。
@@ -18,7 +24,7 @@
 
 同机生产预览各 8 轮，Chrome 159、1460 × 960。0.35.0 → 本次，10,000 层平铺的 5 步拖动中位数 232.5 → 226 ms，React 下载 222.5 → 237.5 ms。复杂样例 128 画板、8,288 层，每次 12 步，拖动 P50 257 → 257 ms，P95 259 → 259 ms，帧间隔 P95 17 → 17 ms。 [原始对照](evidence/2026-12-20/view-separation/performance.json)
 
-**仍需留意**　存储与项目记忆仍有一组内部事务互引。短窗口里大选区与浮层可能部分重叠。中间构建的一次写入回执超时未稳定复现。本次没有调用真实模型，没有运行实体手机、Windows 或 Linux 设备。
+**仍需留意**　该版记录的存储与项目记忆互引已在[后续治理](evidence/2026-12-21/dependency-isolation/README.md)关闭。短窗口里大选区与浮层可能部分重叠。中间构建的一次写入回执超时未稳定复现。本次没有调用真实模型，没有运行实体手机、Windows 或 Linux 设备。
 
 **0.35.0 已发布**　[正式版与下载](https://github.com/hope-xw/forma/releases/tag/v0.35.0) · [Mac 安装包验收](evidence/2026-12-20/desktop-0.35.0.json) · [Safari 模拟器实测](evidence/2026-12-20/mobile-release/README.md) · [公开下载校验](evidence/2026-12-20/mobile-release/downloads.json)
 
@@ -241,7 +247,7 @@ WebKitGTK 实测覆盖原稿、预览、单独导出的 SVG 和 React 工程。S
 
 ## 五、工程入口与复测
 
-**2026-12-15 · 0.29.1 底层清理。** [依赖图与验证记录](evidence/2026-12-15/code-health/REPORT.md)覆盖会话、存储、颜色、图片和服务端 HTML 清洗。另修复 macOS 托管进程结束时偶发的状态查询失败。用 `node scripts/report-dependencies.mjs` 复查静态循环。文件存储与项目记忆仍互引，拆分前先按[后续清单](initiatives/2026-12-15-code-health/TASKS.md)验证跨窗口删除与恢复。未发版。
+**2026-12-15 · 0.29.1 底层清理。** [依赖图与验证记录](evidence/2026-12-15/code-health/REPORT.md)覆盖会话、存储、颜色、图片和服务端 HTML 清洗。另修复 macOS 托管进程结束时偶发的状态查询失败。用 `node scripts/report-dependencies.mjs` 复查静态循环。该次未发版。[后续清单](initiatives/2026-12-15-code-health/TASKS.md)中的跨窗口删除、恢复和存储互引已在[12 月 21 日](evidence/2026-12-21/dependency-isolation/README.md)复核。
 
 在 Apple Silicon 的 macOS 安装包上运行 `node scripts/check-desktop-workflows.mjs` 可复测键盘创作、材质多选、网格与蒙版、嵌入字体、创建变体集、系统打开文件和跨重启发布。测试使用临时用户目录及实际 Electron 下载。
 

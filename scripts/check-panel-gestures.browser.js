@@ -94,10 +94,11 @@ async (page) => {
   assert.ok(bg.includes("17, 34, 68") && bg.includes("187, 68, 128"), bg);
   await df("新建样式类型").selectOption("effect");
   await db("新建样式").click();
-  await db("添加样式阴影").click();
-  const shadows = ds.locator(".style-shadow");
+  await db("添加效果").click();
+  await page.getByRole("menuitem", { name: "投影", exact: true }).click();
+  const shadows = ds.locator("[data-stack-index]");
   const count = await shadows.count();
-  await db("删除样式阴影 " + count).click();
+  await db("移除阴影 " + count).click();
   assert.equal(await shadows.count(), count - 1);
   await ds.focus();
   await page.keyboard.press("Escape");

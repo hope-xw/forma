@@ -1,6 +1,6 @@
 # Forma Mobile 组件库 · 2026-12-20
 
-**最近更新日期** 2026-12-20 · **状态** 已实施并验收（Web 实测范围） · **关联源码** `src/design-system/mobile*.ts`、`src/editor/AssetsPanel.tsx`、`src/editor/ComponentProperties.tsx`、`src/domain/liquid-glass.ts`、`src/runtime/LiquidGlass.tsx`、`src/runtime/glass-artwork.ts`
+**最近更新日期** 2026-12-21 · **状态** 已实施并验收（Web 实测范围） · **关联源码** `src/design-system/mobile*.ts`、`src/editor/AssetsPanel.tsx`、`src/editor/ComponentProperties.tsx`、`src/domain/liquid-glass.ts`、`src/runtime/LiquidGlass.tsx`、`src/runtime/glass-artwork.ts`
 
 [打开可编辑样例](../public/examples/Forma-Mobile.forma) · [主屏和月历实测](evidence/2026-12-20/ios-glass-reference/REPORT.md) · [前一轮 WebKit 与 Chromium 实测](evidence/2026-12-20/safari-glass/REPORT.md) · [上一版材质](evidence/2026-12-20/liquid-glass/REPORT.md) · [组件和模板验收](evidence/2026-12-19/mobile-library/REPORT.md) · [工程设计](initiatives/2026-12-19-mobile-library/ENGINEERING.md)
 
@@ -54,9 +54,9 @@
 
 **调整玻璃上的字色**　打开「Mobile Appearance」的颜色变量。玻璃上的蓝色操作、青色行程信息、未选中标签和辅助文字分别使用 `glassAccent`、`glassTeal`、`glassMuted`、`glassSecondaryLabel`。这四个变量都有明暗值，可以单独调整，实色变体、进度条和徽章仍用原来的颜色。照片或渐变换过以后，请在新背景上检查小字对比度。
 
-从「效果 → 液态玻璃」设置常规（透光 62%、折射 68%、高光 70%）或清透（83%、80%、84%）。三个数值均可在 0–100% 间单独调整。深背景和正文密集的卡片可先用常规。希望保留下方色彩时可从清透开始。底图接近纯色时，弯折不容易看清，可以换成有清晰边界的图案观察。
+从「效果 → ＋ → 液态玻璃」添加，点已有的「液态玻璃」行设置常规（透光 62%、折射 68%、高光 70%）或清透（83%、80%、84%）。三个数值均可在 0–100% 间单独调整。深背景和正文密集的卡片可先用常规。希望保留下方色彩时可从清透开始。底图接近纯色时，弯折不容易看清，可以换成有清晰边界的图案观察。
 
-- 原生材质适用于单色画板、矩形及椭圆。图像、渐变、多层填充、蒙版容器与导入文件的专用玻璃沿原渲染路径处理。关闭后恢复底色与原始模糊，选择「恢复上次设置」取回参数。
+- 原生材质适用于单色画板、矩形及椭圆。图像、渐变、多层填充、蒙版容器与导入文件的专用玻璃沿原渲染路径处理。点眼睛隐藏后恢复底色与原始模糊，再次点击取回参数。减号仅删除玻璃，旧版移动实例重开后也不会重新推断。详见[效果与绘制行](specs/EDITOR-UI-CONTROLS.md#效果与绘制行)。
 - 画布、原型和 React 工程共用实时材质。中心和弧边着色浓度相同，静态反光集中在左上与右下的细窄弧面。高光可跟随指针，触摸结束或取消时消退。减少动态效果时停用跟随，减少透明度或强制颜色时改用实色。
 - Safari 所用的 WebKit 在此版本通过普通 SVG 滤镜折射下方的装饰底图，中心继续使用系统背景模糊。支持背景 SVG 滤镜的 Chromium 可直接折射背景。连续圆角带有裁剪路径，原尺寸直接过滤外框，缩小后切换到局部底图投影。实测环境为 Linux 上的 WebKitGTK 2.52.6 与 Chromium 156，仍须在目标 iPhone 和 iPad 的 Safari 中检查显示和触感。
 - 为 WebKit 准备底图时，优先将图片、渐变或矢量放在玻璃下方的同一画板中。文字、表单、视频及跨画板内容不作为独立弯折源。没有可用底图、超出绘制预算或缺少对应滤镜时，保留可用的背景柔化、着色及局部反光。[光学与采样约定](initiatives/2026-12-20-safari-glass/ENGINEERING.md)

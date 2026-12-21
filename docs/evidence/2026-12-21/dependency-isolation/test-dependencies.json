@@ -1,0 +1,298 @@
+{
+  "files": 1002,
+  "layers": {
+    "electron": 5,
+    "scripts": 206,
+    "server": 30,
+    "shared": 2,
+    "agent": 49,
+    "application": 40,
+    "compiler": 26,
+    "contracts": 9,
+    "design-system": 35,
+    "domain": 87,
+    "editor": 269,
+    "infrastructure": 78,
+    "src": 2,
+    "runtime": 15,
+    "tests": 148,
+    "vite.config.ts": 1
+  },
+  "unresolved": [],
+  "computed": [
+    {
+      "file": "scripts/check-follow-canvas.mjs",
+      "line": 355,
+      "kind": "dynamic"
+    },
+    {
+      "file": "scripts/check-follow-files-sources.mjs",
+      "line": 31,
+      "kind": "dynamic"
+    },
+    {
+      "file": "scripts/verify-exports.mjs",
+      "line": 23,
+      "kind": "url"
+    },
+    {
+      "file": "tests/agent-http-integration.test.ts",
+      "line": 1905,
+      "kind": "dynamic"
+    },
+    {
+      "file": "tests/agent-http-integration.test.ts",
+      "line": 1905,
+      "kind": "url"
+    },
+    {
+      "file": "tests/agent-http-integration.test.ts",
+      "line": 1907,
+      "kind": "dynamic"
+    },
+    {
+      "file": "tests/architecture-boundaries.test.ts",
+      "line": 38,
+      "kind": "dynamic"
+    },
+    {
+      "file": "tests/architecture-boundaries.test.ts",
+      "line": 516,
+      "kind": "dynamic"
+    },
+    {
+      "file": "tests/architecture-boundaries.test.ts",
+      "line": 531,
+      "kind": "dynamic"
+    },
+    {
+      "file": "tests/design-archive.test.ts",
+      "line": 322,
+      "kind": "dynamic"
+    },
+    {
+      "file": "tests/desktop-menu.test.ts",
+      "line": 76,
+      "kind": "dynamic"
+    },
+    {
+      "file": "tests/library-promotion.test.ts",
+      "line": 70,
+      "kind": "dynamic"
+    },
+    {
+      "file": "tests/project-memory.test.ts",
+      "line": 79,
+      "kind": "dynamic"
+    },
+    {
+      "file": "tests/release-pipeline.test.ts",
+      "line": 499,
+      "kind": "dynamic"
+    },
+    {
+      "file": "tests/support/storage-tab.ts",
+      "line": 31,
+      "kind": "dynamic"
+    },
+    {
+      "file": "tests/system-fonts-and-outline.test.ts",
+      "line": 770,
+      "kind": "dynamic"
+    }
+  ],
+  "nonModuleReads": [
+    {
+      "file": "server/react-sources.ts",
+      "line": 6
+    },
+    {
+      "file": "tests/runtime-sources.ts",
+      "line": 5
+    }
+  ],
+  "externalOrGenerated": {
+    "tests/library-promotion.test.ts": "vitest | node:test",
+    "tests/project-memory.test.ts": "vitest | node:test",
+    "tests/release-pipeline.test.ts": "data URL of a literal release-notes array"
+  },
+  "sharedBrowserCandidates": [
+    "scripts/check-agent-canvas-chat.browser.js",
+    "scripts/check-agent-delivery-live.browser.js",
+    "scripts/check-agent-harness.browser.js",
+    "scripts/check-agent-incomplete.browser.js",
+    "scripts/check-agent-live-stream.browser.js",
+    "scripts/check-agent-messages.browser.js",
+    "scripts/check-agent-scope.browser.js",
+    "scripts/check-agent-selection.browser.js",
+    "scripts/check-agent-stream-codex.browser.js",
+    "scripts/check-agent-wave-ab.browser.js",
+    "scripts/check-agent-workspace.browser.js",
+    "scripts/check-asset-import.browser.js",
+    "scripts/check-assets-and-libraries.browser.js",
+    "scripts/check-atlas.browser.js",
+    "scripts/check-aura.browser.js",
+    "scripts/check-bitmap-session.browser.js",
+    "scripts/check-booleans.browser.js",
+    "scripts/check-canvas-component-set.browser.js",
+    "scripts/check-canvas-phase2.browser.js",
+    "scripts/check-canvas-pro-feel.browser.js",
+    "scripts/check-color-profile.browser.js",
+    "scripts/check-component-properties.browser.js",
+    "scripts/check-container-rules.browser.js",
+    "scripts/check-corner-layout.browser.js",
+    "scripts/check-corner-styles.browser.js",
+    "scripts/check-cross-page.browser.js",
+    "scripts/check-delivery-reopen.browser.js",
+    "scripts/check-designer-delivery.browser.js",
+    "scripts/check-dev-readonly.browser.js",
+    "scripts/check-editing-workflow.browser.js",
+    "scripts/check-editor-input.browser.js",
+    "scripts/check-editor-panels.browser.js",
+    "scripts/check-effect-inspector.browser.js",
+    "scripts/check-figma-capsule.browser.js",
+    "scripts/check-figma-new-panels.browser.js",
+    "scripts/check-files.browser.js",
+    "scripts/check-follow-tea.browser.js",
+    "scripts/check-group-tint.browser.js",
+    "scripts/check-guides.browser.js",
+    "scripts/check-image-paint.browser.js",
+    "scripts/check-images.browser.js",
+    "scripts/check-inspector-controls.browser.js",
+    "scripts/check-inspector-focus.browser.js",
+    "scripts/check-inspector-layout.browser.js",
+    "scripts/check-inspector-ux.browser.js",
+    "scripts/check-keyboard-authoring.browser.js",
+    "scripts/check-library-publish.browser.js",
+    "scripts/check-library-subscription.browser.js",
+    "scripts/check-library-tokens.browser.js",
+    "scripts/check-local-codex.browser.js",
+    "scripts/check-local-plugins.browser.js",
+    "scripts/check-mask.browser.js",
+    "scripts/check-mcp-agent-runtime.browser.js",
+    "scripts/check-mcp.browser.js",
+    "scripts/check-menu-commands.browser.js",
+    "scripts/check-mixed-instances.browser.js",
+    "scripts/check-mixed-materials.browser.js",
+    "scripts/check-mobile-glass.browser.js",
+    "scripts/check-mobile-ink.browser.js",
+    "scripts/check-mobile-pages.browser.js",
+    "scripts/check-mobile-reference.browser.js",
+    "scripts/check-mobile-sample.browser.js",
+    "scripts/check-multi-tab.browser.js",
+    "scripts/check-nested-instances.browser.js",
+    "scripts/check-optional-gateway.browser.js",
+    "scripts/check-paint-inspector.browser.js",
+    "scripts/check-panel-data-safety.browser.js",
+    "scripts/check-panel-dialogs.browser.js",
+    "scripts/check-panel-gestures.browser.js",
+    "scripts/check-panel-parity.browser.js",
+    "scripts/check-professional-editor.browser.js",
+    "scripts/check-prototype-input.browser.js",
+    "scripts/check-prototype.browser.js",
+    "scripts/check-release-notes.browser.js",
+    "scripts/check-responsive-player.browser.js",
+    "scripts/check-responsive.browser.js",
+    "scripts/check-rich-text.browser.js",
+    "scripts/check-section-preview.browser.js",
+    "scripts/check-shapes.browser.js",
+    "scripts/check-size-limits.browser.js",
+    "scripts/check-sizing.browser.js",
+    "scripts/check-smart-selection.browser.js",
+    "scripts/check-source-layout.browser.js",
+    "scripts/check-storage.browser.js",
+    "scripts/check-stroke-paints.browser.js",
+    "scripts/check-strokes.browser.js",
+    "scripts/check-studio.browser.js",
+    "scripts/check-text-position.browser.js",
+    "scripts/check-token-apply.browser.js",
+    "scripts/check-ui-audit.browser.js",
+    "scripts/check-ui-recovery.browser.js",
+    "scripts/check-ui-report.browser.js",
+    "scripts/check-ui-systems.browser.js",
+    "scripts/check-ui-transitions.browser.js",
+    "scripts/check-variant-authoring.browser.js",
+    "scripts/check-vector-network.browser.js",
+    "scripts/check-vector.browser.js",
+    "scripts/check-wires.browser.js",
+    "scripts/check-workspace-home.browser.js",
+    "scripts/check-workspace-layout.browser.js",
+    "scripts/check-wrap.browser.js"
+  ],
+  "expanded": {
+    "scripts/run-browser-checks.mjs": [
+      "<sharedBrowserCandidates>",
+      "scripts/bench-complex.browser.js",
+      "scripts/bench-layer-tree.browser.js",
+      "scripts/bench-studio.browser.js"
+    ],
+    "scripts/check-desktop-workflows.mjs": [
+      "<sharedBrowserCandidates>"
+    ],
+    "scripts/verify-exports.mjs": [
+      "<sharedBrowserCandidates>"
+    ],
+    "scripts/check-follow-canvas.mjs": [
+      "scripts/check-follow-canvas-assets.mjs",
+      "scripts/check-follow-canvas-bridge.mjs",
+      "scripts/check-follow-canvas-components.mjs",
+      "scripts/check-follow-canvas-export.mjs",
+      "scripts/check-follow-canvas-inspector.mjs",
+      "scripts/check-follow-canvas-layout.mjs",
+      "scripts/check-follow-canvas-master.mjs",
+      "scripts/check-follow-canvas-paint.mjs",
+      "scripts/check-follow-canvas-tools.mjs",
+      "scripts/check-follow-canvas-vector.mjs",
+      "scripts/check-follow-canvas-view.mjs"
+    ],
+    "scripts/check-follow-files-sources.mjs": [
+      "scripts/check-apple-kit-import.mjs",
+      "scripts/check-figma-motion.mjs",
+      "scripts/check-design-import-desktop.mjs"
+    ],
+    "scripts/check-follow-conversation.mjs": [
+      "scripts/check-agent-incomplete.browser.js",
+      "scripts/check-agent-live-stream.browser.js",
+      "scripts/check-agent-canvas-chat.browser.js"
+    ],
+    "scripts/check-follow-wave.mjs": [
+      "scripts/check-agent-wave-ab.browser.js"
+    ],
+    "scripts/check-follow-delivery.mjs": [
+      "scripts/check-nested-instances.browser.js",
+      "scripts/check-workspace-home.browser.js"
+    ],
+    "scripts/check-desktop-delivery.mjs": [
+      "scripts/check-agent-live-stream.browser.js",
+      "scripts/check-agent-incomplete.browser.js"
+    ],
+    "scripts/check-mobile-pilot.mjs": [
+      "scripts/check-designer-delivery.browser.js"
+    ],
+    "tests/architecture-boundaries.test.ts": [
+      "scripts/check-architecture.mjs",
+      "scripts/check-renderer-isolation.mjs",
+      "scripts/check-built-dependencies.mjs",
+      "scripts/report-dependencies.mjs"
+    ],
+    "tests/design-archive.test.ts": [
+      "electron/main.mjs"
+    ],
+    "tests/desktop-menu.test.ts": [
+      "electron/menu.mjs"
+    ],
+    "tests/system-fonts-and-outline.test.ts": [
+      "electron/system-fonts.mjs"
+    ],
+    "tests/agent-http-integration.test.ts": [
+      "electron/main.mjs"
+    ],
+    "tests/support/storage-tab.ts": [
+      "src/infrastructure/storage.ts",
+      "src/infrastructure/project-memory-store.ts",
+      "src/infrastructure/library-catalog-store.ts"
+    ]
+  },
+  "cycles": [],
+  "layerCycles": []
+}

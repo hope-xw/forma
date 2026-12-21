@@ -13,14 +13,48 @@ export { type DocumentRepository } from "../application/ports/files";
 
 import {
   beginWorkspaceScopeFence,
-  bumpWorkspaceScopeFence,
-  registerCatalogFileGuard,
+  endWorkspaceScopeFence,
+} from "./workspace-fences";
+import {
   withFenceOpClaim,
-  fallbackFenceOpActive,
   isFallbackFenceOp,
   verifyFallbackFenceClaim,
-  endWorkspaceScopeFence,
-} from "./library-catalog-store";
+} from "./fence-claims";
+import { withDocumentIdentityGuard } from "./document-identity";
+
+import {
+  storeName,
+  catalogName,
+  summary,
+  pendingCleanupRecordKey,
+  pendingFenceRecordKey,
+  internalKey,
+  checkFileKey,
+  retiredLegacyKeys,
+  retireLegacyKey,
+  retryLegacyRemovals,
+  legacyCleanupKeys,
+  cleanupIntents,
+  fenceIntents,
+  forgetLegacyCleanup,
+  deletionFenceClaims,
+  storedDocumentId,
+  readFileLifetime,
+  type FileRecord,
+  type CleanupIntent,
+  type FenceIntent,
+} from "./file-ledger";
+export {
+  acknowledgeFileCommit,
+  authorizeFileCommit,
+  checkArchiveFile,
+  checkDeleteFenceOp,
+  checkPendingFileDeletion,
+  isFileCommitAuthorized,
+  readLiveFileState,
+  canReplayFileMemory,
+} from "./file-ledger";
+export { withDocumentIdentityGuard } from "./document-identity";
 import { splitDocument, useLargeDocumentFormat } from "./document-parts";
 import { verifyEncodedAsset, checkImageMetadata } from "./verified-asset";
 import { nativeDocumentBlob } from "./native-document";
@@ -43,11 +77,11 @@ import {
   assignFileToProject,
   getFileProjectSpace,
   listProjectSpaces,
-  removeFileMemoryState,
   clearFileMemoryTombstone,
-  FileLifetimeMismatchError,
-  withFileProjectScopeLock,
-} from "./project-memory-store";
+  fileRecovery,
+} from "./workspace-persistence";
+import { FileLifetimeMismatchError } from "../application/ports/memory";
+import { withFileProjectScopeLock } from "./project-memory-repository";
 import {
   query,
   readSnapshot,
@@ -62,13 +96,18 @@ import {
   type StoredSnapshot,
 } from "./storage-parts";
 
-interface FileRecord {
-  lifetimeToken?: string;
-  replacementEpoch?: number;
-  generation: number;
-  current: StoredSnapshot;
-  previous?: StoredSnapshot;
-}
+const {
+  openDatabase,
+  withCleanupLock,
+  flushFileCleanup,
+  flushFenceIntent,
+  finishDeletedFileCleanup,
+} = fileRecovery;
+export const {
+  assertFileMemoryWritable,
+  checkCatalogFile,
+  flushPendingFileMemoryCleanups,
+} = fileRecovery;
 
 type ImageSize = { width: number; height: number };
 interface CachedAsset {
@@ -177,642 +216,7 @@ async function pruneDocumentParts(
   });
 }
 
-const storeName = "documents";
-const catalogName = "files";
-const summary = (
-  key: string,
-  doc: DesignDocument,
-  updatedAt = Date.now(),
-  lifetimeToken: string = crypto.randomUUID(),
-): FileSummary => ({
-  key,
-  lifetimeToken,
-  name: doc.name,
-  updatedAt,
-  pages: doc.pages?.length ?? 1,
-});
-let sharedDb: Promise<IDBDatabase> | undefined;
 let recentCatalog: FileSummary[] = [];
-const cleanupQueueKey = "forma.pending-file-memory-cleanup";
-
-const pendingCleanupRecordKey = "__forma_internal_pending_memory_cleanups__";
-const committedOpsRecordKey = "__forma_internal_committed_ops__";
-const commitRecordPrefix = "__forma_internal_commit__:";
-const commitRecordKey = (commitId: string) => commitRecordPrefix + commitId;
-const pendingFenceRecordKey = "__forma_internal_pending_file_fences__";
-type FenceIntent = { fileKey: string; docId: string; opId: string };
-const retiredLegacyRecordKey = "__forma_internal_retired_legacy_keys__";
-type CleanupIntent = {
-  fenceOp?: string;
-  fenceInvalidated?: boolean;
-  fileKey: string;
-  deletedDocId?: string;
-  deletedLifetimeToken?: string;
-};
-type RetiredLegacyKeys = {
-  fenceClaims?: Record<string, number>;
-  keys: string[];
-  pendingLocalStorageRemovals: string[];
-};
-
-function internalKey(key: IDBValidKey) {
-  return (
-    (typeof key === "string" && key.startsWith(trashPrefix)) ||
-    key === committedOpsRecordKey ||
-    (typeof key === "string" && key.startsWith(commitRecordPrefix)) ||
-    key === pendingCleanupRecordKey ||
-    key === retiredLegacyRecordKey ||
-    key === pendingFenceRecordKey
-  );
-}
-function checkFileKey(key: string) {
-  if (internalKey(key)) throw new Error("此键由本地文件存储保留");
-}
-
-async function retiredLegacyKeys(
-  store: IDBObjectStore,
-): Promise<RetiredLegacyKeys> {
-  return (
-    (await query<RetiredLegacyKeys | undefined>(
-      store.get(retiredLegacyRecordKey),
-    )) ?? { keys: [], pendingLocalStorageRemovals: [] }
-  );
-}
-
-function retireLegacyKey(
-  store: IDBObjectStore,
-  record: RetiredLegacyKeys,
-  key: string,
-  queueRemoval: boolean,
-) {
-  if (!record.keys.includes(key)) record.keys.push(key);
-  if (queueRemoval && !record.pendingLocalStorageRemovals.includes(key))
-    record.pendingLocalStorageRemovals.push(key);
-  store.put(record, retiredLegacyRecordKey);
-}
-
-// Acknowledge localStorage removal independently of project-memory cleanup.
-async function retryLegacyRemovals(
-  db: IDBDatabase,
-  key?: string,
-  deleted = false,
-) {
-  const tx = db.transaction(storeName, "readwrite");
-  const store = tx.objectStore(storeName);
-  const [retired] = await Promise.all([
-    retiredLegacyKeys(store).then((record) => {
-      // A committed cleanup from an older version can predate the retirement record.
-      const newlyRetired =
-        deleted && key !== undefined && !record.keys.includes(key);
-      if (newlyRetired) record.keys.push(key);
-      const retired = key !== undefined && record.keys.includes(key);
-      const pending = new Set(record.pendingLocalStorageRemovals);
-      if (retired) pending.add(key);
-      const remaining: string[] = [];
-      for (const entry of pending) {
-        try {
-          localStorage.removeItem(entry);
-        } catch {
-          remaining.push(entry);
-        }
-      }
-      if (
-        newlyRetired ||
-        remaining.length !== record.pendingLocalStorageRemovals.length ||
-        remaining.some(
-          (entry, i) => entry !== record.pendingLocalStorageRemovals[i],
-        )
-      )
-        store.put(
-          { ...record, pendingLocalStorageRemovals: remaining },
-          retiredLegacyRecordKey,
-        );
-      return retired;
-    }),
-    transactionDone(tx),
-  ]);
-  return retired;
-}
-
-function cleanupIntents(store: IDBObjectStore): Promise<CleanupIntent[]> {
-  return query<
-    (CleanupIntent | { key: string; deletedDocId?: string })[] | undefined
-  >(store.get(pendingCleanupRecordKey)).then((rows) =>
-    (rows ?? []).map((row) =>
-      "fileKey" in row
-        ? row
-        : { fileKey: row.key, deletedDocId: row.deletedDocId },
-    ),
-  );
-}
-
-async function fenceIntents(store: IDBObjectStore): Promise<FenceIntent[]> {
-  return (
-    (await query<FenceIntent[] | undefined>(
-      store.get(pendingFenceRecordKey),
-    )) ?? []
-  );
-}
-
-async function flushFenceIntent(db: IDBDatabase, intent: FenceIntent) {
-  await bumpWorkspaceScopeFence({ fileKey: intent.fileKey });
-  const tx = db.transaction(storeName, "readwrite");
-  const store = tx.objectStore(storeName);
-  await Promise.all([
-    transactionDone(tx),
-    fenceIntents(store).then((rows) => {
-      const remaining = rows.filter((row) => row.opId !== intent.opId);
-      if (remaining.length === rows.length) return;
-      if (remaining.length) store.put(remaining, pendingFenceRecordKey);
-      else store.delete(pendingFenceRecordKey);
-    }),
-  ]);
-}
-
-// Older versions recorded intents before the file transaction in localStorage.
-function legacyCleanupKeys(): string[] {
-  try {
-    const keys: unknown = JSON.parse(
-      localStorage.getItem(cleanupQueueKey) ?? "[]",
-    );
-    if (Array.isArray(keys))
-      return keys.filter(
-        (key): key is string => typeof key === "string" && !internalKey(key),
-      );
-  } catch {
-    /* Storage access is optional. */
-  }
-  return [];
-}
-
-function forgetLegacyCleanup(key: string) {
-  const keys = legacyCleanupKeys();
-  if (!keys.includes(key)) return;
-  try {
-    const rest = keys.filter((other) => other !== key);
-    if (rest.length)
-      localStorage.setItem(cleanupQueueKey, JSON.stringify(rest));
-    else localStorage.removeItem(cleanupQueueKey);
-  } catch {
-    /* IndexedDB tracks all new deletions. */
-  }
-}
-
-let cleanupQueue = Promise.resolve();
-function withCleanupLock<T>(work: () => Promise<T>): Promise<T> {
-  const result = cleanupQueue.then(async () => {
-    return (
-      globalThis.navigator?.locks?.request(cleanupQueueKey, work) ?? work()
-    );
-  });
-  cleanupQueue = result.then(
-    () => {},
-    () => {},
-  );
-  return result;
-}
-
-function deletionFenceClaims(db: IDBDatabase) {
-  return {
-    db,
-    store: storeName,
-    key: retiredLegacyRecordKey,
-    initial: { keys: [], pendingLocalStorageRemovals: [] },
-    inlineKey: false,
-  };
-}
-export async function checkDeleteFenceOp(opId: string) {
-  const db = await openDatabase();
-  const rows = await cleanupIntents(
-    db.transaction(storeName).objectStore(storeName),
-  );
-  if (rows.some((row) => row.fenceOp === opId)) return "completed" as const;
-  if (
-    isFallbackFenceOp(opId) &&
-    (await fallbackFenceOpActive(deletionFenceClaims(db), opId))
-  )
-    return "active" as const;
-  return "abandoned" as const;
-}
-
-async function finishDeletedFileCleanup(
-  db: IDBDatabase,
-  intent: CleanupIntent,
-) {
-  const { fileKey: key, deletedDocId, deletedLifetimeToken } = intent;
-  // Invalidate independently of memory availability. Keeping both milestones
-  // in the original deletion intent makes a crash between databases retryable.
-  const invalidation = async () => {
-    if (intent.fenceInvalidated) return;
-    if (intent.fenceOp)
-      await endWorkspaceScopeFence({ fileKey: key }, intent.fenceOp);
-    else await bumpWorkspaceScopeFence({ fileKey: key });
-    const tx = db.transaction(storeName, "readwrite");
-    const store = tx.objectStore(storeName);
-    await Promise.all([
-      transactionDone(tx),
-      cleanupIntents(store).then((rows) => {
-        const row = rows.find(
-          (row) =>
-            row.fileKey === key &&
-            row.fenceOp === intent.fenceOp &&
-            row.deletedLifetimeToken === deletedLifetimeToken &&
-            row.deletedDocId === deletedDocId,
-        );
-        if (row) {
-          row.fenceInvalidated = true;
-          store.put(rows, pendingCleanupRecordKey);
-        }
-      }),
-    ]);
-  };
-  const [fence, memory] = await Promise.allSettled([
-    invalidation(),
-    removeFileMemoryState(key, { deletedDocId, deletedLifetimeToken }),
-  ]);
-  await retryLegacyRemovals(db, key, true);
-  if (fence.status === "rejected") throw fence.reason;
-  if (memory.status === "rejected") throw memory.reason;
-
-  // A new file may have been saved at this key while memory writes were denied.
-  // Retire the old lifetime first, then activate the committed replacement.
-  const live = await readLiveFileState(key);
-  if (!live) throw new Error("无法核验文件清理状态，请稍后重试");
-  if (live.exists) {
-    if (
-      !live.docId ||
-      !live.lifetimeToken ||
-      live.lifetimeToken === deletedLifetimeToken
-    )
-      throw new Error("无法核验替换文件的生命周期，请稍后重试");
-    await clearFileMemoryTombstone(
-      key,
-      {
-        activeDocId: live.docId,
-        activeDocGeneration: live.generation,
-        activeDocEpoch: live.documentEpoch,
-        activeLifetimeToken: live.lifetimeToken,
-      },
-      { requireDurable: true },
-    );
-  }
-
-  // Without Web Locks a second tab may have committed a replacement during
-  // activation. Acknowledge only the identity verified by this cleanup.
-  const tx = db.transaction([storeName, catalogName, partStore], "readwrite");
-  const store = tx.objectStore(storeName);
-  await Promise.all([
-    transactionDone(tx),
-    Promise.all([cleanupIntents(store), liveFileIn(tx, key)]).then(
-      ([rows, current]) => {
-        if (
-          !current ||
-          live.exists !== current.exists ||
-          live.lifetimeToken !== current.lifetimeToken ||
-          live.docId !== current.docId ||
-          live.generation !== current.generation
-        )
-          throw new Error("文件清理期间源文件已变更，请稍后重试");
-        const remaining = rows.filter(
-          (row) =>
-            row.fileKey !== key ||
-            row.fenceOp !== intent.fenceOp ||
-            row.deletedDocId !== deletedDocId ||
-            row.deletedLifetimeToken !== deletedLifetimeToken,
-        );
-        if (remaining.length === rows.length) return;
-        if (remaining.length) store.put(remaining, pendingCleanupRecordKey);
-        else store.delete(pendingCleanupRecordKey);
-      },
-    ),
-  ]);
-  forgetLegacyCleanup(key);
-}
-
-// All callers hold the cleanup lock. An intent is acknowledged only after the
-// memory transaction commits, including when retrying an older journal format.
-async function flushFileCleanup(db: IDBDatabase, key: string) {
-  const store = db.transaction(storeName).objectStore(storeName);
-  const rows = await cleanupIntents(store);
-  let intent = rows.find((row) => row.fileKey === key);
-  if (!intent && legacyCleanupKeys().includes(key)) {
-    if (
-      (await query(
-        db.transaction(storeName).objectStore(storeName).getKey(key),
-      )) === undefined
-    )
-      intent = { fileKey: key };
-    else forgetLegacyCleanup(key);
-  }
-  if (!intent) return false;
-  await finishDeletedFileCleanup(db, intent);
-  return true;
-}
-
-export async function assertFileMemoryWritable(
-  fileKey: string,
-  expectedLifetimeToken?: string,
-) {
-  if (typeof indexedDB === "undefined") return;
-  return withCleanupLock(async () => {
-    const db = await openDatabase();
-    if (await flushFileCleanup(db, fileKey))
-      throw new Error("该设计文件已删除，请刷新文件列表后重试");
-    const live = await readFileLifetime(db, fileKey);
-    if (expectedLifetimeToken && live !== expectedLifetimeToken)
-      throw new FileLifetimeMismatchError(
-        "该设计文件已删除或已替换，请刷新文件列表后重试",
-      );
-    return live;
-  });
-}
-
-// These checks can run inside the memory repository queue. They must never
-// call back into memory cleanup, or keep a memory transaction open across databases.
-export async function checkPendingFileDeletion(
-  fileKey: string,
-): Promise<"clean" | "pending" | "unavailable"> {
-  try {
-    const db = await openDatabase();
-    const store = db.transaction(storeName).objectStore(storeName);
-    const [rows, key] = await Promise.all([
-      cleanupIntents(store),
-      query(store.getKey(fileKey)),
-    ]);
-    return rows.some((row) => row.fileKey === fileKey) ||
-      (key === undefined && legacyCleanupKeys().includes(fileKey))
-      ? "pending"
-      : "clean";
-  } catch {
-    return "unavailable";
-  }
-}
-
-// The scope lock spans both checks. A connection can still close between the
-// pending-intent read and the legacy catalog-token backfill.
-export async function checkArchiveFile(
-  fileKey: string,
-  expectedLifetimeToken?: string,
-) {
-  const status = await checkPendingFileDeletion(fileKey);
-  if (status !== "clean") return { status, token: expectedLifetimeToken };
-  let token: string | undefined;
-  try {
-    token = await readFileLifetime(await openDatabase(), fileKey);
-  } catch {
-    return { status: "unavailable" as const, token: expectedLifetimeToken };
-  }
-  if (expectedLifetimeToken !== undefined && token !== expectedLifetimeToken)
-    return { status: "stale" as const, token };
-  return { status, token };
-}
-
-async function storedDocumentId(
-  tx: IDBTransaction,
-  key: string,
-  current?: StoredSnapshot,
-) {
-  if (!isPartitioned(current)) return current?.id;
-  if (!isValidGeneration(current.generation)) return undefined;
-  const chunk = await query(
-    tx.objectStore(partStore).get([key, current.generation, 0]),
-  );
-  const id = chunk?.[0]?.document?.id;
-  return typeof id === "string" ? id : undefined;
-}
-
-async function liveFileIn(tx: IDBTransaction, fileKey: string) {
-  const [record, entry] = await Promise.all([
-    query<FileRecord | undefined>(tx.objectStore(storeName).get(fileKey)),
-    query<FileSummary | undefined>(tx.objectStore(catalogName).get(fileKey)),
-  ]);
-  const docId = await storedDocumentId(tx, fileKey, record?.current);
-  if (record && !docId) return null;
-  return {
-    exists: !!record,
-    lifetimeToken: record?.lifetimeToken ?? entry?.lifetimeToken,
-    docId,
-    generation: record?.generation,
-    documentEpoch: record && (record.replacementEpoch ?? 1),
-  };
-}
-// This transaction shares the document writer's stores. A suspended caller can
-// never authorize an identity it observed before a committed replacement.
-export async function authorizeFileCommit(
-  input: {
-    commitId: string;
-    fileKey: string;
-    expectedDocId?: string;
-    expectedDocumentEpoch?: number;
-    expectedLifetimeToken?: string;
-    requireNoPendingDeletion?: boolean;
-    requireNoPendingReplacement?: boolean;
-    requireBoundLifetime?: boolean;
-    binding?: Record<string, unknown>;
-  },
-  stageExpiresAt = Infinity,
-): Promise<"authorized" | "rejected" | "unavailable"> {
-  try {
-    const db = await openDatabase();
-    const tx = db.transaction([storeName, catalogName, partStore], "readwrite");
-    const done = transactionDone(tx);
-    void done.catch(() => {});
-    const store = tx.objectStore(storeName);
-    // A catalog fence was captured before staging. Even an A→B→A import
-    // invalidates that selection while its catalog epoch update is pending.
-    const guardedMutation = input.commitId.startsWith("mut-");
-    const rejectPendingReplacement =
-      input.requireNoPendingReplacement ||
-      input.commitId.startsWith("cat-") ||
-      guardedMutation;
-    const [live, deletions, replacements] = await Promise.all([
-      liveFileIn(tx, input.fileKey),
-      cleanupIntents(store),
-      rejectPendingReplacement || input.expectedDocId !== undefined
-        ? fenceIntents(store)
-        : [],
-    ]);
-    if (
-      !live ||
-      !live.exists ||
-      (input.requireBoundLifetime &&
-        !input.expectedLifetimeToken &&
-        live.lifetimeToken) ||
-      deletions.some((row) => row.fileKey === input.fileKey) ||
-      replacements.some(
-        (row) =>
-          row.fileKey === input.fileKey &&
-          (rejectPendingReplacement || row.docId !== input.expectedDocId),
-      ) ||
-      (input.expectedDocId !== undefined &&
-        live.docId !== input.expectedDocId) ||
-      (input.expectedDocumentEpoch !== undefined &&
-        live.documentEpoch !== input.expectedDocumentEpoch) ||
-      (input.expectedLifetimeToken !== undefined &&
-        (guardedMutation || live.lifetimeToken) &&
-        live.lifetimeToken !== input.expectedLifetimeToken)
-    ) {
-      tx.abort();
-      await done.catch(() => {});
-      return live ? "rejected" : "unavailable";
-    }
-    // An expired stage may already be under collection by a peer that read
-    // "missing". Compare its deadline inside the same transaction as the grant.
-    if (Date.now() >= stageExpiresAt) {
-      tx.abort();
-      await done.catch(() => {});
-      return "unavailable";
-    }
-    store.put(
-      {
-        commitId: input.commitId,
-        authorizedAt: Date.now(),
-        ...(input.binding && { binding: input.binding }),
-      },
-      commitRecordKey(input.commitId),
-    );
-    await done;
-    return "authorized";
-  } catch {
-    return "unavailable";
-  }
-}
-
-export async function isFileCommitAuthorized(
-  commitId: string,
-  expectedBinding?: Record<string, unknown>,
-): Promise<"authorized" | "missing" | "unavailable"> {
-  try {
-    const db = await openDatabase();
-    const decision = await query(
-      db
-        .transaction(storeName)
-        .objectStore(storeName)
-        .get(commitRecordKey(commitId)),
-    );
-    return decision?.commitId === commitId &&
-      (expectedBinding === undefined ||
-        canonicalJson(decision.binding) === canonicalJson(expectedBinding))
-      ? "authorized"
-      : "missing";
-  } catch {
-    return "unavailable";
-  }
-}
-
-function canonicalJson(value: unknown) {
-  return JSON.stringify(value, (_key, item) =>
-    item && typeof item === "object" && !Array.isArray(item)
-      ? Object.fromEntries(
-          Object.keys(item)
-            .sort()
-            .map((key) => [key, item[key]]),
-        )
-      : item,
-  );
-}
-
-export async function acknowledgeFileCommit(commitId: string): Promise<void> {
-  const db = await openDatabase();
-  const tx = db.transaction(storeName, "readwrite");
-  tx.objectStore(storeName).delete(commitRecordKey(commitId));
-  await transactionDone(tx);
-}
-
-export async function readLiveFileState(fileKey: string) {
-  try {
-    const db = await openDatabase();
-    return await liveFileIn(
-      db.transaction([storeName, catalogName, partStore]),
-      fileKey,
-    );
-  } catch {
-    return null;
-  }
-}
-
-export async function checkCatalogFile(
-  fileKey: string,
-  expectedDocId?: string,
-  expectedDocumentEpoch?: number,
-): Promise<"ok" | "changed" | "unavailable"> {
-  try {
-    const db = await openDatabase();
-    const tx = db.transaction([storeName, catalogName, partStore]);
-    const store = tx.objectStore(storeName);
-    const [deletions, replacements] = await Promise.all([
-      cleanupIntents(store),
-      fenceIntents(store),
-    ]);
-    const replacement = replacements.find((row) => row.fileKey === fileKey);
-    const deleted = deletions.some((row) => row.fileKey === fileKey);
-    if (deleted || replacement) {
-      await withCleanupLock(async () => {
-        if (deleted) await flushFileCleanup(db, fileKey).catch(() => {});
-        if (replacement) await flushFenceIntent(db, replacement);
-      }).catch(() => {});
-      return "changed";
-    }
-    const live = await liveFileIn(tx, fileKey);
-    if (!live) return "unavailable";
-    if (
-      !live.exists ||
-      (expectedDocId !== undefined && expectedDocId !== live.docId) ||
-      (expectedDocumentEpoch !== undefined &&
-        expectedDocumentEpoch !== live.documentEpoch)
-    ) {
-      await bumpWorkspaceScopeFence({ fileKey }).catch(() => {});
-      return "changed";
-    }
-    return "ok";
-  } catch {
-    return "unavailable";
-  }
-}
-registerCatalogFileGuard(checkCatalogFile);
-
-export async function canReplayFileMemory(
-  fileKey: string,
-  expectedLifetimeToken?: string,
-): Promise<boolean> {
-  if (typeof indexedDB === "undefined") return true;
-  if ((await checkPendingFileDeletion(fileKey)) !== "clean") return false;
-  if (expectedLifetimeToken === undefined) return true;
-  const live = await readLiveFileState(fileKey);
-  return !!live?.exists && live.lifetimeToken === expectedLifetimeToken;
-}
-
-let flushingCleanups: Promise<void> | undefined;
-export function flushPendingFileMemoryCleanups(): Promise<void> {
-  if (flushingCleanups) return flushingCleanups;
-  flushingCleanups = withCleanupLock(async () => {
-    const db = await openDatabase();
-    await retryLegacyRemovals(db);
-    const intents = await cleanupIntents(
-      db.transaction(storeName).objectStore(storeName),
-    );
-    for (const key of legacyCleanupKeys()) {
-      if (intents.some((intent) => intent.fileKey === key)) continue;
-      const stored = await query(
-        db.transaction(storeName).objectStore(storeName).getKey(key),
-      );
-      if (stored !== undefined) forgetLegacyCleanup(key);
-      else intents.push({ fileKey: key });
-    }
-    for (const intent of intents)
-      await finishDeletedFileCleanup(db, intent).catch(() => {
-        /* Retry on next open. */
-      });
-    for (const intent of await fenceIntents(
-      db.transaction(storeName).objectStore(storeName),
-    ))
-      await flushFenceIntent(db, intent).catch(() => {});
-  }).finally(() => {
-    flushingCleanups = undefined;
-  });
-  return flushingCleanups;
-}
-
 function upsertCatalog(entry: FileSummary) {
   recentCatalog = [
     entry,
@@ -824,109 +228,6 @@ export function cachedRecentFiles(): FileSummary[] {
   return recentCatalog;
 }
 
-async function migrateCommitDecisions(db: IDBDatabase) {
-  const legacy = await query(
-    db.transaction(storeName).objectStore(storeName).get(committedOpsRecordKey),
-  );
-  if (!Array.isArray(legacy) || !legacy.length) return;
-  const tx = db.transaction(storeName, "readwrite");
-  const store = tx.objectStore(storeName);
-  await Promise.all([
-    transactionDone(tx),
-    query(store.get(committedOpsRecordKey)).then((ids) => {
-      if (!Array.isArray(ids)) return;
-      for (const commitId of ids) {
-        if (typeof commitId === "string")
-          store.put(
-            { commitId, authorizedAt: Date.now() },
-            commitRecordKey(commitId),
-          );
-      }
-      store.delete(committedOpsRecordKey);
-    }),
-  ]);
-}
-
-function openDatabase(): Promise<IDBDatabase> {
-  if (sharedDb) return sharedDb;
-  sharedDb = new Promise<IDBDatabase>((resolve, reject) => {
-    const request = indexedDB.open("forma-studio", 3);
-    request.onupgradeneeded = () => {
-      const db = request.result;
-      for (const name of [partStore, assetStore])
-        if (!db.objectStoreNames.contains(name)) db.createObjectStore(name);
-      if (!db.objectStoreNames.contains(storeName))
-        db.createObjectStore(storeName);
-      if (!db.objectStoreNames.contains(catalogName)) {
-        const catalog = db.createObjectStore(catalogName, { keyPath: "key" });
-        const cursor = request.transaction!.objectStore(storeName).openCursor();
-        cursor.onsuccess = () => {
-          const item = cursor.result;
-          if (!item) return;
-          const doc = item.value?.current;
-          if (!internalKey(item.key) && doc?.name)
-            catalog.put(summary(String(item.key), doc, 0));
-          item.continue();
-        };
-      }
-    };
-    request.onerror = () => {
-      sharedDb = undefined;
-      reject(request.error);
-    };
-    request.onsuccess = () => {
-      const db = request.result;
-      db.onversionchange = () => {
-        sharedDb = undefined;
-        db.close();
-      };
-      db.onclose = () => {
-        sharedDb = undefined;
-      };
-      migrateCommitDecisions(db).then(
-        () => {
-          resolve(db);
-          void flushPendingFileMemoryCleanups().catch(() => {});
-        },
-        (error) => {
-          db.close();
-          reject(error);
-        },
-      );
-    };
-  }).catch((error) => {
-    sharedDb = undefined;
-    throw error;
-  });
-  return sharedDb;
-}
-const identityQueues = new Map<string, Promise<void>>();
-export async function withDocumentIdentityGuard<T>(
-  fileKey: string,
-  task: () => Promise<T>,
-): Promise<T> {
-  const previous = identityQueues.get(fileKey) ?? Promise.resolve();
-  const result = previous.then(async () => {
-    const locks = globalThis.navigator?.locks;
-    return locks?.request
-      ? locks.request(
-          "forma:doc-identity:" + fileKey,
-          { mode: "exclusive" },
-          task,
-        )
-      : task();
-  });
-  const tail = result.then(
-    () => {},
-    () => {},
-  );
-  identityQueues.set(fileKey, tail);
-  try {
-    return await result;
-  } finally {
-    if (identityQueues.get(fileKey) === tail) identityQueues.delete(fileKey);
-  }
-}
 const transientReadErrors = new Set([
   "UnknownError",
   "AbortError",
@@ -1472,37 +773,6 @@ export class BrowserDocumentRepository implements DocumentRepository {
     });
   }
 }
-async function readFileLifetime(
-  db: IDBDatabase,
-  fileKey: string,
-): Promise<string | undefined> {
-  const catalog = db.transaction(catalogName).objectStore(catalogName);
-  const entry = await query<FileSummary | undefined>(catalog.get(fileKey));
-  if (entry?.lifetimeToken) return entry.lifetimeToken;
-  // Backfill old catalog entries atomically. Concurrent first readers see one token.
-  const tx = db.transaction([catalogName, storeName], "readwrite");
-  const done = transactionDone(tx);
-  const files = tx.objectStore(catalogName);
-  const [token] = await Promise.all([
-    (async () => {
-      const current = await query<FileSummary | undefined>(files.get(fileKey));
-      if (current?.lifetimeToken) return current.lifetimeToken;
-      const docs = tx.objectStore(storeName);
-      const record = await query<FileRecord | undefined>(docs.get(fileKey));
-      if (!record) return undefined;
-      const lifetimeToken = record.lifetimeToken ?? crypto.randomUUID();
-      if (!record.lifetimeToken)
-        docs.put({ ...record, lifetimeToken }, fileKey);
-      if (current) files.put({ ...current, lifetimeToken });
-      else if (record.current && !isPartitioned(record.current))
-        files.put(summary(fileKey, record.current, 0, lifetimeToken));
-      return lifetimeToken;
-    })(),
-    done,
-  ]);
-  return token;
-}
-
 export async function getLocalFileLifetimeToken(
   fileKey: string,
 ): Promise<string | undefined> {

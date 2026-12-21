@@ -23,9 +23,7 @@ interface SystemFontFace {
   data: Uint8Array | string;
 }
 declare module "*/system-fonts.mjs" {
-  export function parseFontFamilies(
-    css: string,
-  ): { css: string; name: string; quoted: boolean }[];
+  export const parseFontFamilies: typeof import("../shared/font-families.mjs").parseFontFamilies;
   export function resolveSystemFonts(
     req: SystemFontRequest,
   ): Promise<ResolvedSystemFontFace[]>;

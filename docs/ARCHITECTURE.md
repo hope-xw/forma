@@ -1,6 +1,10 @@
 # 设计平台架构与实现约定
 
-**2026-12-21 · 菜单与规则扩展**　[应用层清单](../src/application/menu-catalog.json)随 Vite 产物进入 dist。Electron 仅持有系统角色、菜单状态与请求编号。活动工作台和编辑器核对上下文并调用已有操作。插件以严格 JSON 声明参数，[领域规则](../src/domain/plugin-rules.ts)只收本次的尺寸或名称和临时句柄。[应用层](../src/application/plugins.ts)审查选区和资源导出影响，宿主在共同事务进入历史前执行 validateResult。授权、最近命令和运行会话不进入设计稿或交付工程。详见[规格](specs/MENUS-AND-PLUGINS.md)。
+最近更新日期 2026-12-21 · 状态 已实施并验收（[核验范围](evidence/2026-12-21/dependency-isolation/README.md)） · 关联源码 [装配](../src/main.tsx)、[持久化](../src/infrastructure/workspace-persistence.ts)、[领域](../src/domain/)、[协议](../src/contracts/)、[构建检查](../scripts/check-built-dependencies.mjs)
+
+**2026-12-21 · 依赖与属性栏**　[存储和模块依赖](#存储和模块依赖)已消除文件、记忆、组件库的互引。属性面板根据[领域规则](../src/domain/effects.ts)列出有效效果，经[控制器](../src/editor/useEffectInspector.ts)与共享文档事务更新。底色、描边、效果的隐藏状态与值分离。[交互及兼容性](initiatives/2026-12-21-effect-inspector/ENGINEERING.md)
+
+**2026-12-21 · 菜单与规则扩展**　[共享清单](../shared/menu-catalog.json)供 Web 和 Electron 直接读取，Vite 保留原有的 dist 副本。Electron 仅持有系统角色、菜单状态与请求编号。活动工作台和编辑器核对上下文并调用已有操作。插件以严格 JSON 声明参数，[领域规则](../src/domain/plugin-rules.ts)只收本次的尺寸或名称和临时句柄。[应用层](../src/application/plugins.ts)审查选区和资源导出影响，宿主在共同事务进入历史前执行 validateResult。授权、最近命令和运行会话不进入设计稿或交付工程。详见[规格](specs/MENUS-AND-PLUGINS.md)。
 
 **2026-12-20 · 圆角类型（已实施并验收，Web 范围）**　[可选样式字段](../src/domain/node.ts) `cornerCurve` 为 `circular | continuous | squircle | custom`。缺省时，正的 `cornerSmoothing` 沿用已有平滑算法，其他值用圆弧。[几何模块](../src/domain/smooth-corners.ts)依据边长、四角半径和类型生成控制点，[描边模块](../src/domain/stroke-geometry.ts)负责轮廓、描边和普通阴影。向量化、画板缩略图、开发模式、SVG 与玻璃光照共用同一形状定义。
 
@@ -98,7 +102,20 @@ Figma 玻璃层在 `style.figmaGlass` 保存原始光学参数。源码场景仍
 
 跨文件消息由具体的文档会话持有。[组件库检查](../src/application/library-checks.ts)由[订阅控制器](../src/editor/useLibraryChecks.ts)按文档建立，重新检查、改订、移除和卸载时取消相应请求，即使服务忽略取消信号也会丢弃迟到的结果。[画布助手](../src/editor/selection-anchor.ts)只订阅该文件的选区位置与可用高度，后打开也能获得最新值。原生指针事件的取消、指针丢失、失焦和卸载均须释放。用户可见的选区、画布和弹窗焦点以当前文档及活动标签为准。工具快捷键调用当前文件注册的 `CanvasApi.focus()`，画布卸载时移除该接口。[命令搜索](../src/editor/useActionMenu.ts)在本面板内滚动到选项。编辑器和独立运行时禁止直接从全局 `document` 查找某一实例的控件。
 
-执行 `npm run lint:arch` 核查路径、类型来源、动作及事件所有权，执行 `node scripts/check-renderer-isolation.mjs` 分别打包编辑器、预览运行时和编译器。二者均通过才满足源码边界。静态规则不能证明异步时序正确，仍需[实际操作验证](initiatives/2026-12-20-view-separation/ENGINEERING.md)。本约定允许 React 绑定、DOM 测量、显示状态和共享数据模型。存储与项目记忆之间的内部事务互引单独记录。
+执行 `npm run lint:arch` 核查路径、类型来源、动作及事件所有权，执行 `node scripts/check-renderer-isolation.mjs` 分别打包编辑器、预览运行时和编译器。二者均通过才满足源码边界。静态规则不能证明异步时序正确，仍需[实际操作验证](initiatives/2026-12-20-view-separation/ENGINEERING.md)。本约定允许 React 绑定、DOM 测量、显示状态和共享数据模型。原存储互引的复核结果见下节。
+
+### 存储和模块依赖
+
+[文件入口](../src/infrastructure/storage.ts)与[项目记忆入口](../src/infrastructure/project-memory-store.ts)调用[工作台持久化装配](../src/infrastructure/workspace-persistence.ts)。文件归属变更在文件锁内先检查待清理项和生命周期，再进入项目记忆事务。恢复服务只能调用清理旧记录和确认新生命周期两个命令。读取收据、围栏与重放日志直接查询[文件记录](../src/infrastructure/file-ledger.ts)，不会启动恢复，也不加载编辑器。库发布、删除与旧版恢复共用同一份文件身份检查。旧入口、存储键、代次、数据库版本保持兼容。
+
+| 模块 | 依赖方向 |
+| --- | --- |
+| [协议](../src/contracts/)、[设计系统](../src/design-system/) | 各自只向领域取数。模型和会话协议可由编辑器、应用或 Agent 引用，组件样例不加载 Agent |
+| [领域](../src/domain/)、[公共资源](../shared/) | 领域包含持久数据与校验、项目记忆、选区与操作规则。共享字体和菜单不依赖桌面实现 |
+| [应用](../src/application/)、[编译](../src/compiler/)、[独立运行时](../src/runtime/) | 应用依赖领域与协议。编译可用协议、领域和运行时。运行时只复用独立的圆角和描边几何 |
+| 浏览器、服务端、Electron | [浏览器装配](../src/main.tsx)提供服务实现。服务端组合 Agent、领域和编译。Electron 使用共享资源与两项构建后的本机服务，不能导入编辑器或任意服务源码 |
+
+[源码检查](../scripts/check-architecture.mjs)和[依赖报告](../scripts/report-dependencies.mjs)共用解析器。前者拒绝直接及经中转文件的越层路径、类型回路、运行时回路、层间互引与不透明的模块加载。后者加 `--product` 只统计产品，不加则含构建与验收脚本。资源文本和宿主加载分别标记。[生产分包](../scripts/production-chunks.ts)按首次需要模块的加载层次分配共享代码。`npm run build` 检查实发主线程和 Worker 文件，避免打包再次制造动态回路。单向契约与运行期回调仍然存在，数据与时序要用[旧库、多窗口和真实编辑检查](evidence/2026-12-21/dependency-isolation/README.md)验证。
 
 ### 数据依赖
 

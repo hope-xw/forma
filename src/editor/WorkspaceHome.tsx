@@ -33,7 +33,7 @@ import {
   Upload,
   X,
 } from "./icons";
-import { projectScopeId } from "../agent/project-memory";
+import { projectScopeId } from "../domain/project-memory";
 import { acceptedDesignFiles } from "../application/design-files";
 
 import {

@@ -2,7 +2,7 @@ import type { TurnDeliveryInput } from "../application/ports/delivery";
 import type {
   PersistedAgentTurn,
   TurnDeliveryFile,
-} from "../agent/harness/types";
+} from "../contracts/agent-session";
 import type { DesignDocument } from "../domain/document";
 import { ancestors } from "../domain/tree";
 import { formaFilename, formaPackageBlob } from "./native-document";

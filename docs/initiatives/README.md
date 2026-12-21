@@ -36,6 +36,8 @@ docs/initiatives/<YYYY-MM-DD>-<slug>/
 | 课题目录 | 状态 | 启动日期 | 核心目标 | 关联长期规格 |
 | --- | --- | --- | --- | --- |
 | [2026-12-21-menu-plugins](2026-12-21-menu-plugins/PRD.md) | 已实施并验收 | 2026-12-21 | Mac 顶部菜单、跨端命令搜索及两种本机规则插件 | [工程](2026-12-21-menu-plugins/ENGINEERING.md) · [任务](2026-12-21-menu-plugins/TASKS.md) |
+| [2026-12-21-effect-inspector](2026-12-21-effect-inspector/PRD.md) | 已实施并验收 | 2026-12-21 | 效果列表、类型切换与属性面板交互复查 | [工程](2026-12-21-effect-inspector/ENGINEERING.md) · [任务](2026-12-21-effect-inspector/TASKS.md) · [实测](../evidence/2026-12-21/effect-inspector/README.md) |
+| [2026-12-21-dependency-isolation](2026-12-21-dependency-isolation/PRD.md) | 已实施并验收 | 2026-12-21 | 存储、跨层依赖及直接与间接循环治理 | [工程](2026-12-21-dependency-isolation/ENGINEERING.md) · [任务](2026-12-21-dependency-isolation/TASKS.md) · [实测](../evidence/2026-12-21/dependency-isolation/README.md) |
 | [2026-12-20-view-separation](2026-12-20-view-separation/PRD.md) | 已实施并验收 | 2026-12-21 | 视图、事件、文档事务与服务解耦 | [工程](2026-12-20-view-separation/ENGINEERING.md) · [任务](2026-12-20-view-separation/TASKS.md) · [实测](../evidence/2026-12-20/view-separation/README.md) |
 | [2026-12-20-ios-corner-styles](2026-12-20-ios-corner-styles/PRD.md) | 已实施并验收（Web 实测范围） | 2026-12-20 | 在属性面板切换常规、iOS 连续、超椭圆与自定义圆角，统一移动库、玻璃和导出轮廓 | [工程设计](2026-12-20-ios-corner-styles/ENGINEERING.md) · [任务](2026-12-20-ios-corner-styles/TASKS.md) |
 | [2026-12-20-ios-glass-reference](2026-12-20-ios-glass-reference/PRD.md) | 已实施并验收（Web 实测范围） | 2026-12-20 | 用手机月历和主屏校准移动玻璃与可编辑样例 | [工程设计](2026-12-20-ios-glass-reference/ENGINEERING.md) · [任务](2026-12-20-ios-glass-reference/TASKS.md) |

@@ -26,7 +26,7 @@ import {
   localTransform,
 } from "./transforms";
 import { ancestors, selectionRoots, subtreeIds } from "./tree";
-import type { Operation } from "./commands";
+import type { Operation } from "./transaction-schema";
 const schema = z.object({
   format: z.literal("forma/clipboard"),
   version: z.literal(1),

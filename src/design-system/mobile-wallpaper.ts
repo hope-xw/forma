@@ -1,10 +1,10 @@
-import type { MobilePage } from "./mobile-page";
+import type { MobileDrawing } from "./mobile-layout";
 import { mediaGradient } from "./mobile-media";
 
 // Original, individually editable Bézier folds. The arcs pass beneath the
 // lock widgets and floating dock so the lens has actual colour boundaries to
 // sample. Both artboard orientations use the same normalized drawing.
-export function tidalWallpaper(b: MobilePage) {
+export function tidalWallpaper(b: MobileDrawing) {
   const { width, height } = b.root.style;
   const night = b.appearance === "Dark";
   const art = b.add(

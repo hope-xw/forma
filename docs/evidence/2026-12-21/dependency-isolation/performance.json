@@ -1,0 +1,698 @@
+{
+  "v0.37.0": {
+    "medians": {
+      "layer-tree": [
+        {
+          "count": 100,
+          "importMs": 79,
+          "selectMs": 135,
+          "mountedRows": 100,
+          "treeScroll": 1890,
+          "zoomMs": 66,
+          "dragMs": 142,
+          "nativeDownloadMs": 72,
+          "reactDownloadMs": 74,
+          "heapMiB": 22
+        },
+        {
+          "count": 1000,
+          "importMs": 93,
+          "selectMs": 73,
+          "mountedRows": 38,
+          "treeScroll": 25290,
+          "zoomMs": 64,
+          "dragMs": 143,
+          "nativeDownloadMs": 49,
+          "reactDownloadMs": 80,
+          "heapMiB": 40
+        },
+        {
+          "count": 10000,
+          "importMs": 600,
+          "selectMs": 99,
+          "mountedRows": 38,
+          "treeScroll": 259290,
+          "zoomMs": 110,
+          "dragMs": 273,
+          "nativeDownloadMs": 102,
+          "reactDownloadMs": 250,
+          "heapMiB": 81
+        }
+      ],
+      "complex": [
+        {
+          "layers": 259,
+          "boards": 4,
+          "vectors": 130,
+          "instances": 6,
+          "importMs": 237,
+          "initialDomNodes": 259,
+          "dragP50": 243,
+          "dragP95": 261,
+          "rafSamples": 87,
+          "rafMax": 17,
+          "rafOver25ms": 0,
+          "rafP50": 17,
+          "rafP95": 17,
+          "heapMiB": 69
+        },
+        {
+          "layers": 8288,
+          "boards": 128,
+          "vectors": 4160,
+          "instances": 192,
+          "importMs": 1050,
+          "initialDomNodes": 128,
+          "dragP50": 257,
+          "dragP95": 258,
+          "rafSamples": 90,
+          "rafMax": 17,
+          "rafOver25ms": 0,
+          "rafP50": 17,
+          "rafP95": 17,
+          "heapMiB": 173
+        }
+      ]
+    },
+    "runs": [
+      {
+        "layer-tree": [
+          {
+            "count": 100,
+            "importMs": 81,
+            "selectMs": 138,
+            "mountedRows": 100,
+            "treeScroll": 1890,
+            "zoomMs": 66,
+            "dragMs": 142,
+            "nativeDownloadMs": 73,
+            "reactDownloadMs": 73,
+            "heapMiB": 22
+          },
+          {
+            "count": 1000,
+            "importMs": 93,
+            "selectMs": 73,
+            "mountedRows": 38,
+            "treeScroll": 25290,
+            "zoomMs": 64,
+            "dragMs": 143,
+            "nativeDownloadMs": 49,
+            "reactDownloadMs": 80,
+            "heapMiB": 40
+          },
+          {
+            "count": 10000,
+            "importMs": 600,
+            "selectMs": 121,
+            "mountedRows": 38,
+            "treeScroll": 259290,
+            "zoomMs": 124,
+            "dragMs": 258,
+            "nativeDownloadMs": 102,
+            "reactDownloadMs": 254,
+            "heapMiB": 81
+          }
+        ],
+        "complex": [
+          {
+            "layers": 259,
+            "boards": 4,
+            "vectors": 130,
+            "instances": 6,
+            "importMs": 230,
+            "initialDomNodes": 259,
+            "dragSamplesMs": [
+              263,
+              251,
+              258,
+              242,
+              245,
+              257
+            ],
+            "dragP50": 251,
+            "dragP95": 263,
+            "rafSamples": 87,
+            "rafMax": 17,
+            "rafOver25ms": 0,
+            "rafP50": 17,
+            "rafP95": 17,
+            "heapMiB": 68
+          },
+          {
+            "layers": 8288,
+            "boards": 128,
+            "vectors": 4160,
+            "instances": 192,
+            "importMs": 1063,
+            "initialDomNodes": 128,
+            "dragSamplesMs": [
+              254,
+              257,
+              258,
+              256,
+              257,
+              256
+            ],
+            "dragP50": 256,
+            "dragP95": 258,
+            "rafSamples": 90,
+            "rafMax": 17,
+            "rafOver25ms": 0,
+            "rafP50": 17,
+            "rafP95": 17,
+            "heapMiB": 95
+          }
+        ]
+      },
+      {
+        "layer-tree": [
+          {
+            "count": 100,
+            "importMs": 79,
+            "selectMs": 123,
+            "mountedRows": 100,
+            "treeScroll": 1890,
+            "zoomMs": 65,
+            "dragMs": 142,
+            "nativeDownloadMs": 71,
+            "reactDownloadMs": 74,
+            "heapMiB": 22
+          },
+          {
+            "count": 1000,
+            "importMs": 93,
+            "selectMs": 73,
+            "mountedRows": 38,
+            "treeScroll": 25290,
+            "zoomMs": 64,
+            "dragMs": 143,
+            "nativeDownloadMs": 47,
+            "reactDownloadMs": 80,
+            "heapMiB": 40
+          },
+          {
+            "count": 10000,
+            "importMs": 605,
+            "selectMs": 99,
+            "mountedRows": 38,
+            "treeScroll": 259290,
+            "zoomMs": 110,
+            "dragMs": 273,
+            "nativeDownloadMs": 96,
+            "reactDownloadMs": 246,
+            "heapMiB": 81
+          }
+        ],
+        "complex": [
+          {
+            "layers": 259,
+            "boards": 4,
+            "vectors": 130,
+            "instances": 6,
+            "importMs": 237,
+            "initialDomNodes": 259,
+            "dragSamplesMs": [
+              260,
+              238,
+              259,
+              243,
+              259,
+              242
+            ],
+            "dragP50": 243,
+            "dragP95": 260,
+            "rafSamples": 87,
+            "rafMax": 17,
+            "rafOver25ms": 0,
+            "rafP50": 17,
+            "rafP95": 17,
+            "heapMiB": 69
+          },
+          {
+            "layers": 8288,
+            "boards": 128,
+            "vectors": 4160,
+            "instances": 192,
+            "importMs": 1043,
+            "initialDomNodes": 128,
+            "dragSamplesMs": [
+              255,
+              257,
+              257,
+              258,
+              257,
+              257
+            ],
+            "dragP50": 257,
+            "dragP95": 258,
+            "rafSamples": 90,
+            "rafMax": 17,
+            "rafOver25ms": 0,
+            "rafP50": 17,
+            "rafP95": 17,
+            "heapMiB": 173
+          }
+        ]
+      },
+      {
+        "layer-tree": [
+          {
+            "count": 100,
+            "importMs": 71,
+            "selectMs": 135,
+            "mountedRows": 100,
+            "treeScroll": 1890,
+            "zoomMs": 69,
+            "dragMs": 143,
+            "nativeDownloadMs": 72,
+            "reactDownloadMs": 74,
+            "heapMiB": 22
+          },
+          {
+            "count": 1000,
+            "importMs": 93,
+            "selectMs": 87,
+            "mountedRows": 38,
+            "treeScroll": 25290,
+            "zoomMs": 64,
+            "dragMs": 143,
+            "nativeDownloadMs": 68,
+            "reactDownloadMs": 75,
+            "heapMiB": 40
+          },
+          {
+            "count": 10000,
+            "importMs": 582,
+            "selectMs": 91,
+            "mountedRows": 38,
+            "treeScroll": 259290,
+            "zoomMs": 109,
+            "dragMs": 274,
+            "nativeDownloadMs": 104,
+            "reactDownloadMs": 250,
+            "heapMiB": 85
+          }
+        ],
+        "complex": [
+          {
+            "layers": 259,
+            "boards": 4,
+            "vectors": 130,
+            "instances": 6,
+            "importMs": 241,
+            "initialDomNodes": 259,
+            "dragSamplesMs": [
+              261,
+              239,
+              256,
+              241,
+              257,
+              240
+            ],
+            "dragP50": 241,
+            "dragP95": 261,
+            "rafSamples": 87,
+            "rafMax": 17,
+            "rafOver25ms": 0,
+            "rafP50": 17,
+            "rafP95": 17,
+            "heapMiB": 69
+          },
+          {
+            "layers": 8288,
+            "boards": 128,
+            "vectors": 4160,
+            "instances": 192,
+            "importMs": 1050,
+            "initialDomNodes": 128,
+            "dragSamplesMs": [
+              256,
+              257,
+              257,
+              257,
+              254,
+              257
+            ],
+            "dragP50": 257,
+            "dragP95": 257,
+            "rafSamples": 90,
+            "rafMax": 17,
+            "rafOver25ms": 0,
+            "rafP50": 17,
+            "rafP95": 17,
+            "heapMiB": 173
+          }
+        ]
+      }
+    ]
+  },
+  "candidate": {
+    "medians": {
+      "layer-tree": [
+        {
+          "count": 100,
+          "importMs": 82,
+          "selectMs": 124,
+          "mountedRows": 100,
+          "treeScroll": 1886,
+          "zoomMs": 68,
+          "dragMs": 143,
+          "nativeDownloadMs": 70,
+          "reactDownloadMs": 69,
+          "heapMiB": 22
+        },
+        {
+          "count": 1000,
+          "importMs": 91,
+          "selectMs": 58,
+          "mountedRows": 38,
+          "treeScroll": 25286,
+          "zoomMs": 65,
+          "dragMs": 144,
+          "nativeDownloadMs": 50,
+          "reactDownloadMs": 78,
+          "heapMiB": 40
+        },
+        {
+          "count": 10000,
+          "importMs": 587,
+          "selectMs": 95,
+          "mountedRows": 38,
+          "treeScroll": 259286,
+          "zoomMs": 112,
+          "dragMs": 258,
+          "nativeDownloadMs": 94,
+          "reactDownloadMs": 245,
+          "heapMiB": 85
+        }
+      ],
+      "complex": [
+        {
+          "layers": 259,
+          "boards": 4,
+          "vectors": 130,
+          "instances": 6,
+          "importMs": 236,
+          "initialDomNodes": 259,
+          "dragP50": 245,
+          "dragP95": 261,
+          "rafSamples": 85,
+          "rafMax": 17,
+          "rafOver25ms": 0,
+          "rafP50": 17,
+          "rafP95": 17,
+          "heapMiB": 67
+        },
+        {
+          "layers": 8288,
+          "boards": 128,
+          "vectors": 4160,
+          "instances": 192,
+          "importMs": 1058,
+          "initialDomNodes": 128,
+          "dragP50": 257,
+          "dragP95": 258,
+          "rafSamples": 90,
+          "rafMax": 17,
+          "rafOver25ms": 0,
+          "rafP50": 17,
+          "rafP95": 17,
+          "heapMiB": 95
+        }
+      ]
+    },
+    "runs": [
+      {
+        "layer-tree": [
+          {
+            "count": 100,
+            "importMs": 80,
+            "selectMs": 124,
+            "mountedRows": 100,
+            "treeScroll": 1886,
+            "zoomMs": 68,
+            "dragMs": 143,
+            "nativeDownloadMs": 70,
+            "reactDownloadMs": 72,
+            "heapMiB": 22
+          },
+          {
+            "count": 1000,
+            "importMs": 90,
+            "selectMs": 56,
+            "mountedRows": 38,
+            "treeScroll": 25286,
+            "zoomMs": 65,
+            "dragMs": 144,
+            "nativeDownloadMs": 50,
+            "reactDownloadMs": 78,
+            "heapMiB": 40
+          },
+          {
+            "count": 10000,
+            "importMs": 587,
+            "selectMs": 95,
+            "mountedRows": 38,
+            "treeScroll": 259286,
+            "zoomMs": 111,
+            "dragMs": 275,
+            "nativeDownloadMs": 93,
+            "reactDownloadMs": 232,
+            "heapMiB": 81
+          }
+        ],
+        "complex": [
+          {
+            "layers": 259,
+            "boards": 4,
+            "vectors": 130,
+            "instances": 6,
+            "importMs": 236,
+            "initialDomNodes": 259,
+            "dragSamplesMs": [
+              261,
+              240,
+              245,
+              245,
+              245,
+              242
+            ],
+            "dragP50": 245,
+            "dragP95": 261,
+            "rafSamples": 85,
+            "rafMax": 17,
+            "rafOver25ms": 0,
+            "rafP50": 17,
+            "rafP95": 17,
+            "heapMiB": 67
+          },
+          {
+            "layers": 8288,
+            "boards": 128,
+            "vectors": 4160,
+            "instances": 192,
+            "importMs": 1058,
+            "initialDomNodes": 128,
+            "dragSamplesMs": [
+              254,
+              258,
+              257,
+              257,
+              257,
+              258
+            ],
+            "dragP50": 257,
+            "dragP95": 258,
+            "rafSamples": 90,
+            "rafMax": 17,
+            "rafOver25ms": 0,
+            "rafP50": 17,
+            "rafP95": 17,
+            "heapMiB": 95
+          }
+        ]
+      },
+      {
+        "layer-tree": [
+          {
+            "count": 100,
+            "importMs": 82,
+            "selectMs": 123,
+            "mountedRows": 100,
+            "treeScroll": 1886,
+            "zoomMs": 68,
+            "dragMs": 143,
+            "nativeDownloadMs": 44,
+            "reactDownloadMs": 67,
+            "heapMiB": 31
+          },
+          {
+            "count": 1000,
+            "importMs": 91,
+            "selectMs": 58,
+            "mountedRows": 38,
+            "treeScroll": 25286,
+            "zoomMs": 65,
+            "dragMs": 145,
+            "nativeDownloadMs": 52,
+            "reactDownloadMs": 76,
+            "heapMiB": 38
+          },
+          {
+            "count": 10000,
+            "importMs": 621,
+            "selectMs": 92,
+            "mountedRows": 38,
+            "treeScroll": 259286,
+            "zoomMs": 112,
+            "dragMs": 241,
+            "nativeDownloadMs": 94,
+            "reactDownloadMs": 245,
+            "heapMiB": 85
+          }
+        ],
+        "complex": [
+          {
+            "layers": 259,
+            "boards": 4,
+            "vectors": 130,
+            "instances": 6,
+            "importMs": 221,
+            "initialDomNodes": 259,
+            "dragSamplesMs": [
+              265,
+              241,
+              242,
+              244,
+              244,
+              245
+            ],
+            "dragP50": 244,
+            "dragP95": 265,
+            "rafSamples": 85,
+            "rafMax": 17,
+            "rafOver25ms": 0,
+            "rafP50": 17,
+            "rafP95": 17,
+            "heapMiB": 68
+          },
+          {
+            "layers": 8288,
+            "boards": 128,
+            "vectors": 4160,
+            "instances": 192,
+            "importMs": 1057,
+            "initialDomNodes": 128,
+            "dragSamplesMs": [
+              256,
+              257,
+              256,
+              257,
+              257,
+              257
+            ],
+            "dragP50": 257,
+            "dragP95": 257,
+            "rafSamples": 90,
+            "rafMax": 17,
+            "rafOver25ms": 0,
+            "rafP50": 17,
+            "rafP95": 17,
+            "heapMiB": 176
+          }
+        ]
+      },
+      {
+        "layer-tree": [
+          {
+            "count": 100,
+            "importMs": 86,
+            "selectMs": 155,
+            "mountedRows": 100,
+            "treeScroll": 1886,
+            "zoomMs": 64,
+            "dragMs": 143,
+            "nativeDownloadMs": 74,
+            "reactDownloadMs": 69,
+            "heapMiB": 22
+          },
+          {
+            "count": 1000,
+            "importMs": 94,
+            "selectMs": 88,
+            "mountedRows": 38,
+            "treeScroll": 25286,
+            "zoomMs": 62,
+            "dragMs": 144,
+            "nativeDownloadMs": 48,
+            "reactDownloadMs": 79,
+            "heapMiB": 40
+          },
+          {
+            "count": 10000,
+            "importMs": 568,
+            "selectMs": 98,
+            "mountedRows": 38,
+            "treeScroll": 259286,
+            "zoomMs": 112,
+            "dragMs": 258,
+            "nativeDownloadMs": 101,
+            "reactDownloadMs": 248,
+            "heapMiB": 85
+          }
+        ],
+        "complex": [
+          {
+            "layers": 259,
+            "boards": 4,
+            "vectors": 130,
+            "instances": 6,
+            "importMs": 245,
+            "initialDomNodes": 259,
+            "dragSamplesMs": [
+              261,
+              239,
+              245,
+              245,
+              245,
+              242
+            ],
+            "dragP50": 245,
+            "dragP95": 261,
+            "rafSamples": 86,
+            "rafMax": 17,
+            "rafOver25ms": 0,
+            "rafP50": 17,
+            "rafP95": 17,
+            "heapMiB": 67
+          },
+          {
+            "layers": 8288,
+            "boards": 128,
+            "vectors": 4160,
+            "instances": 192,
+            "importMs": 1070,
+            "initialDomNodes": 128,
+            "dragSamplesMs": [
+              258,
+              257,
+              258,
+              258,
+              257,
+              256
+            ],
+            "dragP50": 257,
+            "dragP95": 258,
+            "rafSamples": 90,
+            "rafMax": 17,
+            "rafOver25ms": 0,
+            "rafP50": 17,
+            "rafP95": 17,
+            "heapMiB": 95
+          }
+        ]
+      }
+    ]
+  }
+}

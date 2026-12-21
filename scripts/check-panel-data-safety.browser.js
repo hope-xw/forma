@@ -66,6 +66,10 @@ async (page) => {
       .evaluateAll((els) =>
         els.map((el) => [el.textContent, el.style.left, el.style.minWidth]),
       );
+  // File selection can resolve before a worker finishes importing the document.
+  // Wait for both the canvas and layer tree before taking the baseline.
+  await layer(1).waitFor({ state: "attached" });
+  await b("选择图层 乙").waitFor();
   const initial = await measured();
   assert.deepEqual(
     initial.map((row) => row[0]),
@@ -112,6 +116,12 @@ async (page) => {
   await content.press("Tab");
   assert.deepEqual(await measured(), initial);
   await select("甲");
+  assert.equal(await f("最小宽度").inputValue(), "40");
+  await f("最小宽度").fill("45");
+  await f("最小宽度").press("End");
+  await f("最小宽度").press("Backspace");
+  assert.equal(await f("最小宽度").inputValue(), "4");
+  await f("最小宽度").press("Escape");
   assert.equal(await f("最小宽度").inputValue(), "40");
   await select("乙");
   assert.equal(await f("最小宽度").inputValue(), "60");

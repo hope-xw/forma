@@ -1,23 +1,13 @@
 import { CornerCurvePicker } from "./CornerCurvePicker";
-import {
-  useGlassRange,
-  type GlassControls,
-  type GlassAdjustment,
-} from "./inspector-glass";
-import {
-  preventDefault,
-  cancelAndRun,
-  mixedCheckbox,
-  onDetailsToggle,
-} from "./react-events";
+import { Field } from "./InspectorField";
+import { EffectInspector } from "./EffectInspector";
+import { preventDefault, mixedCheckbox, onDetailsToggle } from "./react-events";
 import { activatePin } from "./field-events";
 import {
   paddingSides,
   radiusCorners,
-  useField,
   useInspectorPanel,
   useTextContent,
-  type FieldProps,
   type InspectorProps,
   type TextContentProps,
 } from "./useInspector";
@@ -83,8 +73,6 @@ import {
   Unlock,
   Plus,
   Trash2,
-  ChevronUp,
-  ChevronDown,
   Italic,
   Underline,
   Strikethrough,
@@ -107,13 +95,13 @@ import {
   isContainer,
 } from "../domain/tree";
 import { PopoverSurfaceContext } from "./useAnchoredPopover";
-import { blendModes, maxShadows, parentTypeError } from "../domain/node";
+import { blendModes, parentTypeError } from "../domain/node";
 import type { VariableProperty } from "../domain/design-properties";
 import { InstanceInspector } from "./InstanceInspector";
 import { ColorField } from "./ColorField";
-import { PropertyGlyph, BooleanIcon } from "./property-icons";
-import { GradientEditor } from "./GradientEditor";
-import { PaintStack } from "./PaintStack";
+import { BooleanIcon } from "./property-icons";
+import { GradientEditor, BaseGradientField } from "./GradientEditor";
+import { PaintStack, PaintActions } from "./PaintStack";
 import { ImageFillTrigger, ImageInspector } from "./ImageInspector";
 import { VectorInspector } from "./VectorInspector";
 import { booleanNames, type BooleanOperation } from "../domain/boolean-shapes";
@@ -125,107 +113,6 @@ import { ScalePanel } from "./ScalePanel";
 import { LayoutGuidesInspector } from "./LayoutGuidesInspector";
 import { ExportPanel } from "./ExportPanel";
 
-function Field(props: FieldProps) {
-  const {
-    focusField,
-    finishFieldEdit,
-    handleFieldKeys,
-    property,
-    label,
-    prefixText,
-    suffix,
-    value,
-    disabled,
-    percent,
-    isNumeric,
-    disabledHint,
-    hint,
-    constrained,
-    list,
-    multilineExample,
-    children,
-    draft,
-    invalid,
-    canScrub,
-    suppressDragClick,
-    changeDraft,
-    fillExample,
-    scrub,
-  } = useField(props);
-
-  const Entry = multilineExample ? "textarea" : "input";
-  return (
-    <label
-      className="property-field"
-      title={label}
-      data-tip={label}
-      style={
-        constrained && !invalid && !disabled
-          ? { borderColor: "var(--figma-blue)" }
-          : undefined
-      }
-      data-tip-desc={
-        invalid
-          ? invalid
-          : disabled
-            ? disabledHint
-            : (hint ??
-              (isNumeric
-                ? (value === undefined
-                    ? "所选图层的值不同，输入后统一修改。"
-                    : canScrub
-                      ? "左右拖动图标，"
-                      : "") + "↑↓ 调整，Shift ×10，⌥ ×0.1，支持四则运算"
-                : undefined))
-      }
-      data-tip-side="top"
-    >
-      <span
-        className={`field-prefix ${canScrub ? "scrubbable" : ""}`}
-        onPointerDown={scrub}
-        onClick={suppressDragClick}
-      >
-        {prefixText ? (
-          <span aria-hidden>{prefixText}</span>
-        ) : (
-          <PropertyGlyph property={property} label={label} />
-        )}
-      </span>
-      <Entry
-        aria-label={label}
-        disabled={disabled}
-        rows={multilineExample ? 2 : undefined}
-        list={list}
-        aria-invalid={invalid ? true : undefined}
-        aria-description={invalid ? invalid : disabled ? disabledHint : hint}
-        value={draft}
-        placeholder={value === undefined ? "多值" : (multilineExample ?? "")}
-        onFocus={focusField}
-        onChange={(e) => changeDraft(e.target.value)}
-        onBlur={finishFieldEdit}
-        onKeyDown={handleFieldKeys}
-      />
-      {multilineExample && !disabled && !draft && (
-        <button
-          type="button"
-          className="font-example"
-          aria-label={`填入${label}示例`}
-          onClick={fillExample}
-        >
-          填入示例
-        </button>
-      )}
-      {multilineExample && invalid && (
-        <small className="component-field-error" role="alert">
-          {invalid}
-        </small>
-      )}
-      {percent && <small>%</small>}
-      {!percent && suffix && <small>{suffix}</small>}
-      {children}
-    </label>
-  );
-}
 const paddingEdges = [
   ["left", "左边距"],
   ["top", "上边距"],
@@ -268,78 +155,6 @@ export function Inspector({ tabActive = true, ...props }: InspectorProps) {
     <PopoverSurfaceContext.Provider value={surfaceActive}>
       <InspectorPanel {...props} tabActive={surfaceActive} />
     </PopoverSurfaceContext.Provider>
-  );
-}
-
-function LiquidGlassRange({ adjustment }: { adjustment: GlassAdjustment }) {
-  const { value, name, blocked } = adjustment;
-  const range = useGlassRange(adjustment);
-  return (
-    <input
-      type="range"
-      min={0}
-      max={100}
-      step={1}
-      value={value ?? 50}
-      style={{
-        background: `linear-gradient(to right, var(--ui-accent) ${value ?? 0}%,var(--bg-input-hover) ${value ?? 0}%) center / 100% 4px no-repeat`,
-      }}
-      disabled={blocked}
-      aria-label={name + "滑块"}
-      aria-valuetext={value === undefined ? "混合" : value + "%"}
-      {...range}
-    />
-  );
-}
-
-function LiquidGlassControls({ model }: { model: GlassControls }) {
-  const { disabled, sameMode, mode, canRestore, selectMode, controls } = model;
-  return (
-    <div className="liquid-controls">
-      <label className="liquid-mode">
-        <span>液态玻璃</span>
-        <select
-          aria-label="液态玻璃"
-          disabled={disabled}
-          value={sameMode ? mode : "mixed"}
-          onChange={(ev) => selectMode(ev.target.value)}
-        >
-          {!sameMode && (
-            <option value="mixed" disabled>
-              混合
-            </option>
-          )}
-          {mode === "custom" && (
-            <option value="custom" disabled>
-              自定义
-            </option>
-          )}
-          <option value="off">关闭</option>
-          {canRestore && <option value="restore">恢复上次设置</option>}
-          <option value="regular">常规</option>
-          <option value="clear">清透</option>
-        </select>
-      </label>
-      {controls.map((adjustment) => {
-        const { key, tip, label, value, blocked, name, preview, commit } =
-          adjustment;
-        return (
-          <div className="liquid-adjust" key={key}>
-            <span data-tip={tip}>{label}</span>
-            <LiquidGlassRange adjustment={adjustment} />
-            <Field
-              prefixText="%"
-              label={name}
-              numeric
-              disabled={blocked}
-              value={value}
-              onPreview={preview}
-              onCommit={commit}
-            />
-          </div>
-        );
-      })}
-    </div>
   );
 }
 
@@ -454,8 +269,6 @@ function InspectorPanel(props: InspectorProps) {
                           {
                             fillOpacity: 1,
                             strokeWidth: 0,
-                            blur: 0,
-                            backdropBlur: 0,
                             fontWeight: 400,
                             lineHeight:
                               Math.round(n.style.fontSize * 1.4 * 100) / 100,
@@ -520,27 +333,76 @@ function InspectorPanel(props: InspectorProps) {
       </Field>
     );
   };
+  const base = state.basePaint;
+  const stroke = {
+    visible: nodes.every((n) => n.style.strokeVisible === false)
+      ? false
+      : nodes.some((n) => n.style.strokeVisible === false)
+        ? ("mixed" as const)
+        : true,
+    toggle: actions.toggleStroke,
+    remove: actions.clearStroke,
+  };
   const colors = (property: "base" | "color" | "stroke", label: string) => {
     const { binding, ...paint } = actions.colorField(property);
+    const row =
+      property === "stroke"
+        ? stroke
+        : property === "base" && base.supported
+          ? base
+          : undefined;
+    const gradient =
+      property === "base" && state.colorProperty === "fill"
+        ? base.gradient
+        : undefined;
     return (
-      <div className="paint-row">
-        <ColorField
-          label={label}
-          {...paint}
-          disabled={state.anyLocked}
-          palette={actions.getPalette}
-        />
-        {binding && (
-          <TokenBinding
+      <div
+        className={
+          row || gradient ? "paint-row paint-layer base-paint-row" : "paint-row"
+        }
+        data-visible={row?.visible}
+      >
+        {gradient ? (
+          <BaseGradientField
+            key={state.scope}
             editor={e}
-            property={binding}
+            gradient={gradient}
+            open={base.gradientOpen}
+            onOpen={base.setGradientOpen}
             disabled={state.anyLocked}
+            alpha={paint.mixedAlpha ? undefined : paint.alpha}
+            changeAlpha={(value) => paint.onChange(paint.color, value, "alpha")}
           />
+        ) : (
+          <>
+            <ColorField
+              label={label}
+              {...paint}
+              disabled={state.anyLocked}
+              palette={actions.getPalette}
+            />
+            {binding && (
+              <TokenBinding
+                editor={e}
+                property={binding}
+                disabled={state.anyLocked}
+              />
+            )}
+          </>
+        )}
+        {row && (
+          <PaintActions {...row} label={label} disabled={state.anyLocked} />
         )}
       </div>
     );
   };
-
+  const fillType = state.colorProperty === "fill" && !base.empty && (
+    <GradientEditor
+      editor={e}
+      placement="header"
+      onSelectKind={base.selectKind}
+    />
+  );
   return (
     <>
       {state.activeTool === "scale" && nodes.length > 0 && (
@@ -893,12 +755,7 @@ function InspectorPanel(props: InspectorProps) {
             )}
           </fieldset>
           <section>
-            <div
-              className="alignment-toolbar"
-              hidden={
-                nodes.length === 1 && !state.canAlign && !state.canDistribute
-              }
-            >
+            <div className="alignment-toolbar" hidden={!state.showAlignment}>
               {(
                 [
                   { id: "left", name: "左对齐", icon: AlignLeftIcon },
@@ -2236,7 +2093,21 @@ function InspectorPanel(props: InspectorProps) {
               />
             </section>
           )}
-          <section data-inspector-area="paint studio">
+          <section
+            data-inspector-area="paint studio"
+            className={
+              base.empty &&
+              nodes.every(
+                (n) =>
+                  !n.style.paints?.length &&
+                  !n.image &&
+                  !n.styleBindings?.paint,
+              ) &&
+              !state.aiStudioOpen
+                ? "is-collapsed-section"
+                : undefined
+            }
+          >
             {nodes.length === 1 &&
             (!["text", "group", "vector"].includes(node.type) ||
               node.vector?.fillFromStyle) ? (
@@ -2244,15 +2115,18 @@ function InspectorPanel(props: InspectorProps) {
                 previewBlocked={state.previewBlocked}
                 system={e.doc.designSystem}
                 layers={node.style.paints}
+                addBase={
+                  base.empty && !node.style.paints?.length
+                    ? base.add
+                    : undefined
+                }
                 disabled={state.anyLocked}
                 palette={actions.getPalette}
                 cancelPreview={actions.cancelPaint}
                 update={actions.setPaints}
                 headerActions={
                   <>
-                    {state.colorProperty === "fill" && (
-                      <GradientEditor editor={e} placement="header" />
-                    )}
+                    {fillType}
                     <StyleBinding editor={e} kind="paint" placement="header" />
                     {state.colorProperty === "fill" &&
                       node.type !== "vector" && (
@@ -2274,10 +2148,22 @@ function InspectorPanel(props: InspectorProps) {
                     : "填充"}
                 </span>
                 <div className="section-actions">
-                  {state.colorProperty === "fill" && (
-                    <GradientEditor editor={e} placement="header" />
-                  )}
+                  {fillType}
                   <StyleBinding editor={e} kind="paint" placement="header" />
+                  {base.empty && (
+                    <button
+                      type="button"
+                      className="icon-btn icon-btn-sm"
+                      aria-label="添加填充"
+                      data-stack-add=""
+                      data-tip="添加填充"
+                      data-tip-side="left"
+                      disabled={state.anyLocked}
+                      onClick={base.add}
+                    >
+                      <Plus size={14} />
+                    </button>
+                  )}
                   {state.colorProperty === "fill" && nodes.length === 1 && (
                     <>
                       <ImageFillTrigger editor={e} node={node} />
@@ -2288,10 +2174,7 @@ function InspectorPanel(props: InspectorProps) {
               </div>
             )}
             <StyleBinding editor={e} kind="paint" placement="body" />
-            {!nodes.every((n) => !!n.style.gradient) && colors("base", "填充")}
-            {state.colorProperty === "fill" && (
-              <GradientEditor editor={e} placement="body" />
-            )}
+            {!base.empty && colors("base", "填充")}
             {state.colorProperty === "fill" &&
               nodes.length === 1 &&
               node.type !== "vector" && (
@@ -2349,28 +2232,14 @@ function InspectorPanel(props: InspectorProps) {
                     )}
                   {nodes.some((n) => n.style.strokeWidth) && (
                     <>
-                      <button
-                        className="icon-btn icon-btn-sm"
-                        disabled={state.anyLocked}
-                        aria-label={
-                          nodes.every((n) => n.style.strokeVisible === false)
-                            ? "显示描边"
-                            : "隐藏描边"
-                        }
-                        data-tip={
-                          nodes.every((n) => n.style.strokeVisible === false)
-                            ? "显示描边"
-                            : "隐藏描边"
-                        }
-                        data-tip-side="left"
-                        onClick={actions.toggleStroke}
-                      >
-                        {nodes.every((n) => n.style.strokeVisible === false) ? (
-                          <EyeOff size={12} />
-                        ) : (
-                          <Eye size={12} />
+                      {nodes.length === 1 &&
+                        !!node.style.strokePaints?.length && (
+                          <PaintActions
+                            {...stroke}
+                            label="全部描边"
+                            disabled={state.anyLocked}
+                          />
                         )}
-                      </button>
                       {nodes.length === 1 && (
                         <button
                           className={`icon-btn icon-btn-sm ${state.showStrokes ? "active" : ""}`}
@@ -2392,17 +2261,6 @@ function InspectorPanel(props: InspectorProps) {
                           <StrokeSides size={12} />
                         </button>
                       )}
-                      <button
-                        className="remove-property icon-btn icon-btn-sm"
-                        disabled={state.anyLocked}
-                        title="移除描边"
-                        aria-label="移除描边"
-                        data-tip="移除描边"
-                        data-tip-side="left"
-                        onClick={actions.clearStroke}
-                      >
-                        <Trash2 size={12} />
-                      </button>
                     </>
                   )}
                   <button
@@ -2430,6 +2288,7 @@ function InspectorPanel(props: InspectorProps) {
                     }
                     data-tip-side="left"
                     onClick={actions.toggleStrokeWidth}
+                    data-stack-add=""
                   >
                     <Plus size={14} />
                   </button>
@@ -2565,248 +2424,32 @@ function InspectorPanel(props: InspectorProps) {
               )}
             </section>
           )}
-          <section data-inspector-area="effects">
-            <div className="section-title">
-              <span>效果</span>
-              <div className="section-actions">
-                <StyleBinding editor={e} kind="effect" placement="header" />
-                <button
-                  className="icon-btn icon-btn-sm"
-                  title="添加投影"
-                  aria-label="添加投影"
-                  data-tip="添加投影效果"
-                  data-tip-desc={`新增一层可自定义偏移与模糊度的投影（最多 ${maxShadows} 层）`}
-                  data-tip-side="left"
-                  disabled={
-                    state.anyLocked ||
-                    nodes.some(
-                      (n) => (n.style.shadows?.length ?? 0) >= maxShadows,
-                    )
-                  }
-                  onClick={actions.addShadow}
-                >
-                  <Plus size={14} />
-                </button>
-              </div>
-            </div>
-            <StyleBinding editor={e} kind="effect" placement="body" />
-            {state.glass && (
-              <LiquidGlassControls key={state.scope} model={state.glass} />
-            )}
-            {node.style.shadows
-              ?.slice(0, state.sharedShadowCount)
-              .map((shadow, index) => (
-                <details
-                  className="effect-detail"
-                  key={index}
-                  style={
-                    shadow.visible === false ? { opacity: 0.55 } : undefined
-                  }
-                >
-                  <summary>
-                    <span>
-                      {actions.common((n) => n.style.shadows![index].inset) ===
-                      undefined
-                        ? "混合阴影"
-                        : shadow.inset
-                          ? "内阴影"
-                          : "投影"}
-                    </span>
-                    <small>
-                      {actions.common((n) =>
-                        [
-                          n.style.shadows![index].x,
-                          n.style.shadows![index].y,
-                          n.style.shadows![index].blur,
-                        ].join(", "),
-                      ) ?? "多值"}
-                    </small>
-                    <button
-                      className="icon-btn icon-btn-sm"
-                      disabled={state.anyLocked}
-                      aria-label={
-                        shadow.visible === false
-                          ? `显示阴影 ${index + 1}`
-                          : `隐藏阴影 ${index + 1}`
-                      }
-                      data-tip={
-                        shadow.visible === false ? "显示效果" : "隐藏效果"
-                      }
-                      data-tip-side="top"
-                      onClick={cancelAndRun(() =>
-                        actions.changeShadow(index, {
-                          visible: shadow.visible === false,
-                        }),
-                      )}
-                    >
-                      {shadow.visible === false ? (
-                        <EyeOff size={12} />
-                      ) : (
-                        <Eye size={12} />
-                      )}
-                    </button>
-                    {([-1, 1] as const).map((step) => {
-                      const label = step === -1 ? "上移阴影" : "下移阴影";
-                      const Icon = step === -1 ? ChevronUp : ChevronDown;
-                      return (
-                        <button
-                          key={step}
-                          className="icon-btn icon-btn-sm"
-                          aria-label={`${label} ${index + 1}`}
-                          data-tip={label}
-                          data-tip-side="top"
-                          disabled={
-                            state.anyLocked ||
-                            index + step < 0 ||
-                            index + step >= state.sharedShadowCount
-                          }
-                          onClick={cancelAndRun(() =>
-                            actions.moveShadow(index, index + step),
-                          )}
-                        >
-                          <Icon size={13} />
-                        </button>
-                      );
-                    })}
-                    <button
-                      className="icon-btn icon-btn-sm"
-                      disabled={state.anyLocked}
-                      aria-label={`删除阴影 ${index + 1}`}
-                      data-tip="删除效果"
-                      title="删除效果"
-                      onClick={(ev) => actions.deleteShadow(index, ev)}
-                    >
-                      <Trash2 size={12} />
-                    </button>
-                  </summary>
-                  <div className="property-grid">
-                    {(
-                      [
-                        ["x", "X"],
-                        ["y", "Y"],
-                        ["blur", "模糊"],
-                        ["spread", "扩散"],
-                      ] as const
-                    ).map(([key, short]) => (
-                      <Field
-                        key={key}
-                        prefixText={short}
-                        label={`阴影 ${index + 1} ${short}`}
-                        numeric
-                        disabled={state.anyLocked}
-                        value={actions.common(
-                          (n) => n.style.shadows![index][key],
-                        )}
-                        onCommit={(v) => actions.editShadowValue(index, key, v)}
-                      />
-                    ))}
-                  </div>
-                  <ColorField
-                    label={`阴影 ${index + 1}`}
-                    color={shadow.color}
-                    alpha={shadow.opacity}
-                    disabled={state.anyLocked}
-                    palette={actions.getPalette}
-                    mixedColor={
-                      actions.common((n) => n.style.shadows![index].color) ===
-                      undefined
-                    }
-                    mixedAlpha={
-                      actions.common((n) => n.style.shadows![index].opacity) ===
-                      undefined
-                    }
-                    onCancelPreview={() => actions.cancelShadow(index)}
-                    onPreview={(color, opacity, channel) =>
-                      actions.changeShadow(
-                        index,
-                        channel === "alpha" ? { opacity } : { color },
-                        true,
-                      )
-                    }
-                    onChange={(color, opacity, channel) =>
-                      actions.changeShadow(index, {
-                        ...(channel !== "alpha" && { color }),
-                        ...(channel !== "color" && { opacity }),
-                      })
-                    }
-                  />
-                  <label className="compact-check">
-                    <input
-                      type="checkbox"
-                      disabled={state.anyLocked}
-                      checked={shadow.inset}
-                      ref={mixedCheckbox(
-                        actions.common((n) => n.style.shadows![index].inset) ===
-                          undefined,
-                      )}
-                      onChange={(ev) =>
-                        actions.changeShadow(index, {
-                          inset: ev.target.checked,
-                        })
-                      }
-                    />
-                    内阴影
-                  </label>
-                </details>
-              ))}
-            <details
-              className="advanced-properties"
-              open={state.blurOpen}
-              onToggle={onDetailsToggle(actions.setBlurOpen)}
-            >
-              <summary>模糊</summary>
-              <div className="property-grid" style={{ alignItems: "center" }}>
-                <div style={{ display: "flex", gap: 4, alignItems: "center" }}>
-                  <div style={{ flex: 1, minWidth: 0 }}>
-                    {numeric("blur", "图层模糊")}
-                  </div>
-                  <button
-                    type="button"
-                    className="icon-btn icon-btn-sm"
-                    disabled={state.anyLocked}
-                    aria-label="切换图层模糊可见性"
-                    data-tip={
-                      nodes.every((n) => n.style.blurVisible === false)
-                        ? "启用图层模糊"
-                        : "暂时隐藏图层模糊"
-                    }
-                    onClick={actions.toggleBlur}
-                  >
-                    {nodes.every((n) => n.style.blurVisible === false) ? (
-                      <EyeOff size={12} />
-                    ) : (
-                      <Eye size={12} />
-                    )}
-                  </button>
-                </div>
-                <div style={{ display: "flex", gap: 4, alignItems: "center" }}>
-                  <div style={{ flex: 1, minWidth: 0 }}>
-                    {numeric("backdropBlur", "背景模糊")}
-                  </div>
-                  <button
-                    type="button"
-                    className="icon-btn icon-btn-sm"
-                    disabled={state.anyLocked}
-                    aria-label="切换背景模糊可见性"
-                    data-tip={
-                      nodes.every((n) => n.style.backdropBlurVisible === false)
-                        ? "启用背景模糊"
-                        : "暂时隐藏背景模糊"
-                    }
-                    onClick={actions.toggleBackdropBlur}
-                  >
-                    {nodes.every(
-                      (n) => n.style.backdropBlurVisible === false,
-                    ) ? (
-                      <EyeOff size={12} />
-                    ) : (
-                      <Eye size={12} />
-                    )}
-                  </button>
-                </div>
-              </div>
-            </details>
-          </section>
+          <EffectInspector
+            key={state.scope}
+            model={state.effects}
+            bindings={{
+              blur: (
+                <TokenBinding
+                  editor={e}
+                  property="blur"
+                  disabled={state.anyLocked}
+                />
+              ),
+              backdropBlur: (
+                <TokenBinding
+                  editor={e}
+                  property="backdropBlur"
+                  disabled={state.anyLocked}
+                />
+              ),
+            }}
+            styleButton={
+              <StyleBinding editor={e} kind="effect" placement="header" />
+            }
+            styleBinding={
+              <StyleBinding editor={e} kind="effect" placement="body" />
+            }
+          />
           {nodes.length === 1 &&
             (node.type === "frame" || node.type === "section") && (
               <LayoutGuidesInspector

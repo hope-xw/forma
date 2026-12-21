@@ -1,0 +1,258 @@
+{
+  "fileCount": 578,
+  "layers": {
+    "electron": 4,
+    "server": 29,
+    "agent": 48,
+    "application": 32,
+    "compiler": 22,
+    "design-system": 34,
+    "domain": 70,
+    "editor": 254,
+    "infrastructure": 68,
+    "src": 2,
+    "runtime": 15
+  },
+  "imports": {
+    "electron -> electron": {
+      "static": 1
+    },
+    "electron -> server": {
+      "host": 2
+    },
+    "server -> server": {
+      "static": 41,
+      "type": 5
+    },
+    "server -> domain": {
+      "static": 30,
+      "type": 2
+    },
+    "server -> agent": {
+      "type": 8,
+      "static": 33
+    },
+    "server -> compiler": {
+      "static": 7
+    },
+    "agent -> agent": {
+      "type": 61,
+      "static": 87
+    },
+    "agent -> domain": {
+      "type": 30,
+      "static": 79
+    },
+    "agent -> design-system": {
+      "static": 2
+    },
+    "agent -> compiler": {
+      "static": 1
+    },
+    "application -> domain": {
+      "type": 31,
+      "static": 42
+    },
+    "application -> agent": {
+      "type": 34,
+      "static": 2
+    },
+    "application -> application": {
+      "static": 3,
+      "type": 15
+    },
+    "compiler -> domain": {
+      "static": 94,
+      "type": 24
+    },
+    "compiler -> runtime": {
+      "type": 10,
+      "static": 3
+    },
+    "compiler -> compiler": {
+      "static": 49,
+      "type": 1
+    },
+    "design-system -> agent": {
+      "static": 2
+    },
+    "design-system -> domain": {
+      "type": 26,
+      "static": 28
+    },
+    "design-system -> design-system": {
+      "static": 70,
+      "type": 15
+    },
+    "domain -> domain": {
+      "type": 76,
+      "static": 208
+    },
+    "editor -> editor": {
+      "static": 649,
+      "type": 143,
+      "dynamic": 22
+    },
+    "editor -> application": {
+      "static": 68,
+      "type": 54
+    },
+    "editor -> domain": {
+      "static": 259,
+      "type": 140
+    },
+    "editor -> design-system": {
+      "static": 9,
+      "dynamic": 2,
+      "type": 2
+    },
+    "editor -> compiler": {
+      "static": 26,
+      "type": 1
+    },
+    "editor -> runtime": {
+      "static": 7
+    },
+    "editor -> agent": {
+      "static": 23,
+      "type": 24,
+      "dynamic": 2
+    },
+    "infrastructure -> application": {
+      "static": 19,
+      "type": 24
+    },
+    "infrastructure -> domain": {
+      "type": 38,
+      "static": 102,
+      "raw": 2
+    },
+    "infrastructure -> agent": {
+      "static": 7,
+      "type": 9
+    },
+    "infrastructure -> infrastructure": {
+      "static": 127,
+      "dynamic": 17,
+      "type": 6,
+      "raw": 1,
+      "worker": 2
+    },
+    "infrastructure -> compiler": {
+      "static": 11
+    },
+    "infrastructure -> runtime": {
+      "raw": 15
+    },
+    "infrastructure -> electron": {
+      "static": 1
+    },
+    "src -> infrastructure": {
+      "static": 2,
+      "dynamic": 1
+    },
+    "src -> editor": {
+      "static": 2,
+      "dynamic": 1
+    },
+    "src -> domain": {
+      "static": 1
+    },
+    "runtime -> runtime": {
+      "type": 11,
+      "static": 29
+    },
+    "runtime -> domain": {
+      "static": 2
+    },
+    "src -> application": {
+      "type": 4
+    }
+  },
+  "cycles": [
+    [
+      "src/infrastructure/project-memory-store.ts",
+      "src/infrastructure/storage.ts"
+    ]
+  ],
+  "runtimeCycles": [
+    [
+      "src/infrastructure/library-catalog-store.ts",
+      "src/infrastructure/project-memory-store.ts",
+      "src/infrastructure/storage.ts"
+    ]
+  ],
+  "allCycles": [
+    [
+      "server/managed-codex-stream.ts",
+      "server/managed-harness.ts",
+      "server/managed-text-stream.ts"
+    ],
+    [
+      "src/agent/capabilities.ts",
+      "src/agent/model-catalog.ts"
+    ],
+    [
+      "src/agent/episode-identity.ts",
+      "src/agent/project-memory.ts"
+    ],
+    [
+      "src/agent/harness/agent-loop.ts",
+      "src/agent/harness/canvas-tools.ts",
+      "src/agent/harness/delivery-checkpoint.ts"
+    ],
+    [
+      "src/design-system/mobile-home.ts",
+      "src/design-system/mobile-page.ts",
+      "src/design-system/mobile-sky.ts",
+      "src/design-system/mobile-tablet-home.ts",
+      "src/design-system/mobile.ts"
+    ],
+    [
+      "src/domain/boolean-shapes.ts",
+      "src/domain/commands.ts",
+      "src/domain/component-masters.ts",
+      "src/domain/design-system-actions.ts",
+      "src/domain/editing.ts",
+      "src/domain/library.ts",
+      "src/domain/section.ts",
+      "src/domain/variant-authoring.ts"
+    ],
+    [
+      "src/domain/component-slots.ts",
+      "src/domain/design-direction.ts",
+      "src/domain/design-properties.ts",
+      "src/domain/design-system-schema.ts",
+      "src/domain/design-system.ts",
+      "src/domain/document.ts",
+      "src/domain/images.ts",
+      "src/domain/layout-breakpoints.ts",
+      "src/domain/library-schema.ts",
+      "src/domain/node.ts",
+      "src/domain/paint-bindings.ts",
+      "src/domain/prototype.ts",
+      "src/domain/scene-index.ts",
+      "src/domain/stroke-paint-overrides.ts",
+      "src/domain/stroke.ts",
+      "src/domain/tree.ts"
+    ],
+    [
+      "src/editor/inspector-glass.ts",
+      "src/editor/useInspector.ts"
+    ],
+    [
+      "src/infrastructure/library-catalog-store.ts",
+      "src/infrastructure/project-memory-store.ts",
+      "src/infrastructure/storage.ts"
+    ]
+  ],
+  "layerCycles": [
+    [
+      "agent",
+      "design-system"
+    ]
+  ],
+  "unresolved": [],
+  "opaque": [],
+  "resourceCount": 56
+}

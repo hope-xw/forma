@@ -1,5 +1,5 @@
-import type { PersistedAgentTurn } from "../../agent/harness/types";
-import type { AgentProgressStage } from "../../agent/design-engine";
+import type { PersistedAgentTurn } from "../../contracts/agent-session";
+import type { AgentProgressStage } from "../../contracts/agent-chat";
 import type { DesignDocument } from "../../domain/document";
 import type { PendingAgentProposal } from "./models";
 import type {

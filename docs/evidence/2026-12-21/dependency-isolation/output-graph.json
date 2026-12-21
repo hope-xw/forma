@@ -1,0 +1,84 @@
+{
+  "v0.37.0": {
+    "ok": false,
+    "files": 60,
+    "imports": {
+      "static": 417,
+      "dynamic": 45,
+      "worker": 2,
+      "url": 0
+    },
+    "external": [
+      "acorn"
+    ],
+    "missing": [],
+    "opaque": [],
+    "staticCycles": [],
+    "allCycles": [
+      [
+        "assets/AgentInboxPopover-V3hYYGfs.js",
+        "assets/App-C4FjNuC0.js",
+        "assets/AssetsPanel-DhgS12Kv.js",
+        "assets/CodeAndUpdateModals-CbHScP56.js",
+        "assets/DesignImportDialog-DHstEMlY.js",
+        "assets/DesignLintPanel-Deguu2FN.js",
+        "assets/DesignSystemDialog-BXBMq7eJ.js",
+        "assets/DevModePanel-DIqy48UA.js",
+        "assets/FileBrowser-U_Klz8v-.js",
+        "assets/FlowComparisonDialog-CzSfMgVX.js",
+        "assets/IntegrationsModal-CB2qHbqN.js",
+        "assets/ModelConfigModal-CDd2YAKJ.js",
+        "assets/PreviewDialog-BrWy_xf7.js",
+        "assets/ProjectWritebackDialog-BPXHfRQc.js",
+        "assets/PromoteModuleModal-COm_Uz9x.js",
+        "assets/ReleaseNotesDialog-BPeTsWwx.js",
+        "assets/WorkspaceHomeShell-B6QjlgZL.js",
+        "assets/WorkspaceShell-CX7iKIky.js",
+        "assets/bridge-D25dfSEH.js",
+        "assets/browser-ports-XC1Av6QA.js",
+        "assets/catalog-Cox49VeP.js",
+        "assets/commands-BNi9Afnp.js",
+        "assets/design-files-DZzUOiJi.js",
+        "assets/dist-BABGcxwn.js",
+        "assets/export-project-C0CrCJNr.js",
+        "assets/file-project-DF9KgRMn.js",
+        "assets/files-tY_qNZq_.js",
+        "assets/flow-check-BmyJuLe9.js",
+        "assets/geometry-preview-kIxzSYWx.js",
+        "assets/html-forma-sandbox-Bl8jY0LH.js",
+        "assets/html-to-forma-zD5OlDv9.js",
+        "assets/icon-library-CbN5KdjQ.js",
+        "assets/index-DoQ5yBvI.js",
+        "assets/library-packaging-DAjEdRXR.js",
+        "assets/mobile-foundations-4AOO1U4_.js",
+        "assets/project-writeback-C4E6oy5W.js",
+        "assets/protected-flow-DPcd_gEB.js",
+        "assets/provider-registry-BUbz62BU.js",
+        "assets/runtime-dpgKd_bs.js",
+        "assets/text-outline-B__dNPio.js",
+        "assets/vector-outline-Cgu-RlY8.js"
+      ],
+      [
+        "assets/storage-CPrsWHLX.js",
+        "assets/worker-BdJ-T-E8.js"
+      ]
+    ]
+  },
+  "candidate": {
+    "ok": true,
+    "files": 59,
+    "imports": {
+      "static": 369,
+      "dynamic": 45,
+      "worker": 2,
+      "url": 0
+    },
+    "external": [
+      "acorn"
+    ],
+    "missing": [],
+    "opaque": [],
+    "staticCycles": [],
+    "allCycles": []
+  }
+}

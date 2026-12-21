@@ -1,23 +1,7 @@
 import type { NodeStyle } from "./node";
 
-export const nestedCssProperties = {
-  "insets.top": "paddingTop",
-  "insets.right": "paddingRight",
-  "insets.bottom": "paddingBottom",
-  "insets.left": "paddingLeft",
-  "corners.tl": "borderTopLeftRadius",
-  "corners.tr": "borderTopRightRadius",
-  "corners.br": "borderBottomRightRadius",
-  "corners.bl": "borderBottomLeftRadius",
-  "strokeSides.top": "borderTopWidth",
-  "strokeSides.right": "borderRightWidth",
-  "strokeSides.bottom": "borderBottomWidth",
-  "strokeSides.left": "borderLeftWidth",
-} as const;
-export type NestedProperty = keyof typeof nestedCssProperties;
-export function isNestedProperty(key: string): key is NestedProperty {
-  return Object.hasOwn(nestedCssProperties, key);
-}
+import type { NestedProperty } from "./variable-properties";
+export * from "./variable-properties";
 export function nestedStylePatch(
   style: NodeStyle,
   key: NestedProperty,
@@ -45,44 +29,6 @@ export function nestedStylePatch(
   return { strokeSides: { ...style.strokeSides, [side]: value } };
 }
 
-export const variableProperties = [
-  ...(Object.keys(nestedCssProperties) as NestedProperty[]),
-  "fill",
-  "color",
-  "stroke",
-  "width",
-  "height",
-  "minWidth",
-  "maxWidth",
-  "minHeight",
-  "maxHeight",
-  "radius",
-  "padding",
-  "gap",
-  "rowGap",
-  "opacity",
-  "fillOpacity",
-  "colorOpacity",
-  "strokeOpacity",
-  "strokeWidth",
-  "fontSize",
-  "fontWeight",
-  "lineHeight",
-  "letterSpacing",
-  "blur",
-  "backdropBlur",
-  "fontFamily",
-  "text",
-  "visible",
-] as const;
-export type VariableProperty = (typeof variableProperties)[number];
-export type VariableType = "color" | "number" | "string" | "boolean";
-export function propertyType(key: string): VariableType {
-  if (["fill", "color", "stroke"].includes(key)) return "color";
-  if (["fontFamily", "text"].includes(key)) return "string";
-  if (key === "visible") return "boolean";
-  return "number";
-}
 export const styleGroups = {
   grid: [
     "gridTracks",
@@ -130,7 +76,10 @@ export const styleGroups = {
   effect: [
     "shadows",
     "blur",
+    "blurVisible",
     "backdropBlur",
+    "backdropBlurVisible",
+    "suppressLegacyGlass",
     "backdropSaturation",
     "backdropBrightness",
     "liquidGlass",
@@ -182,6 +131,7 @@ export const propertyLabels: Record<string, string> = {
   gap: "间距",
   opacity: "不透明度",
   fillOpacity: "填充透明度",
+  fillState: "基础填充状态",
   colorOpacity: "文字透明度",
   strokeOpacity: "描边透明度",
   strokeWidth: "描边宽度",
@@ -199,6 +149,9 @@ export const propertyLabels: Record<string, string> = {
   lineHeight: "行高",
   letterSpacing: "字距",
   blur: "图层模糊",
+  blurVisible: "图层模糊可见性",
+  backdropBlurVisible: "背景模糊可见性",
+  suppressLegacyGlass: "移除旧版玻璃",
   liquidGlass: "液态玻璃",
   backdropBlur: "背景模糊",
   fontFamily: "字体",

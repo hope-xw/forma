@@ -2,9 +2,9 @@ import type {
   AgentMention,
   PendingAgentProposal as ClientProposal,
 } from "../../application/ports/agent";
-import type { ManagedCliId } from "../../agent/harness/types";
+import type { ManagedCliId } from "../../contracts/agent-session";
 import type { DesignDocument } from "../../domain/document";
-import type { DesignEpisode } from "../../agent/project-memory";
+import type { DesignEpisode } from "../../domain/project-memory";
 
 export type PendingAgentProposal = ClientProposal & {
   scopeProjectId: string;

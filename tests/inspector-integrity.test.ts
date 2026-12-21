@@ -619,10 +619,15 @@ test("corner smoothing previews without history, cancels, commits once and yield
   await act(() => slide("72"));
   await act(() => ui.fire("keydown", slider, { key: "Escape" }));
   await act(() => slide("87"));
-  await act(() => ui.fire("pointerup", slider));
+  await act(() => {
+    ui.fire("pointerup", slider);
+    // Gecko delivers the last native input after mouseup even on a cancelled drag.
+    slide("92");
+  });
   assert.equal(ui.e.previewRef.current, null);
   assert.equal(ui.e.historyRef.current.past.length, 0);
   assert.equal(slider.getAttribute("aria-valuetext"), "多值");
+  await act(() => ui.fire("pointerdown", slider, { button: 0 }));
   await act(() => slide("35"));
   await act(() => slide("40"));
   await act(() => ui.fire("pointerup", slider));

@@ -25,7 +25,7 @@ import {
 import { wireProjectActions } from "../compiler/file-project";
 import { exportTokenFiles, cssVariableName } from "../compiler/design-tokens";
 import { mapStyle, type Change } from "./project-writeback-style";
-import { parseCssColor } from "../agent/html-to-forma";
+import { parseCssColor } from "../compiler/html-to-forma";
 import { instanceOwner } from "../domain/tree";
 import {
   designSystemSchema,

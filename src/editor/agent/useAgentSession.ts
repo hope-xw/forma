@@ -1,13 +1,14 @@
 import { usePanelIntent } from "../usePanelIntent";
+import { rankProjectEpisodes } from "../../domain/episode-recall";
 import { useCanvasScopeReady } from "./useCanvasScopeReady";
 import { useEditorPort } from "../useEditorPort";
 
 import { useTurnSearch } from "./useTurnSearch";
-import { agentTargets, assertAgentWrite } from "../../agent/edit-scope";
+import { agentTargets, assertAgentWrite } from "../../domain/edit-scope";
 import {
   matchesConfirmedDraft,
   verifyCompiledDraft,
-} from "../../agent/harness/confirmed-draft";
+} from "../../application/confirmed-draft";
 import { reloadPolicy, matchesReloadDelivery } from "./reload-delivery";
 
 import {
@@ -53,7 +54,7 @@ import type {
   HarnessTimelineItem,
   ManagedCliId,
   PersistedAgentSession,
-} from "../../agent/harness/types";
+} from "../../contracts/agent-session";
 import {
   captureManualEditBaseline,
   captureNodeDigest,
@@ -62,7 +63,7 @@ import {
   protectManualEdits,
 } from "../../application/agent-turn-history";
 
-import { compactConversationIfNeeded } from "../../agent/harness/context-manager";
+import { compactConversationIfNeeded } from "../../application/agent-conversation";
 import { requestedDeliveryFiles } from "../../application/delivery-files";
 import type { EditorPorts } from "../../application/ports/editor";
 
@@ -78,14 +79,13 @@ import {
   type SessionIdentity,
   type SessionMessage,
 } from "./agent-copy";
+import { buildManualEpisodeFromSelection } from "../../compiler/episode-archive";
 import {
-  buildManualEpisodeFromSelection,
-  episodeIdentityKey,
-  rankProjectEpisodes,
   resolveProjectMemoryScope,
   type DesignEpisode,
   type ProjectSpace,
-} from "../../agent/project-memory";
+} from "../../domain/project-memory";
+import { episodeIdentityKey } from "../../domain/episode-identity";
 import {
   FileLifetimeMismatchError,
   isFileLifetimeMismatchError,
@@ -95,7 +95,7 @@ import {
   validateProposal,
   type GenerationContext,
   type Transaction,
-} from "../../agent/provider";
+} from "../../domain/proposal";
 
 import type {
   AgentAttachment,
@@ -112,7 +112,7 @@ import type {
   ScopeProposal,
   SkillSummary,
 } from "../../application/ports/agent";
-import { formatContextWindow } from "../agent/presentation";
+import { formatContextWindow } from "./presentation";
 
 import {
   archiveAppliedProposal,
@@ -255,7 +255,7 @@ async function compileDraftProposal(
   scopeProjectId: string,
   targetLibraryId?: string,
 ): Promise<PendingAgentProposal & { diagnostics: CompileDiagnostic[] }> {
-  const { iconToInlineSvg } = await import("../../agent/icon-library");
+  const { iconToInlineSvg } = await import("../../domain/icon-library");
   const { compileHtmlDraftInBrowser } = await loadSandbox();
   const activeLibraryId = draft.targetLibraryId ?? targetLibraryId;
   const compiled = await compileHtmlDraftInBrowser(draft, {
@@ -1934,7 +1934,7 @@ export function useAgentSession({
         if (!isCurrent()) return;
         const current = getLatestDocument?.() ?? liveDoc;
         if (req.kind === "compile_html_section") {
-          const { iconToInlineSvg } = await import("../../agent/icon-library");
+          const { iconToInlineSvg } = await import("../../domain/icon-library");
           const res = await sandbox.compileHtmlSectionInBrowser(req.payload, {
             baseDocument: current,
             iconResolver: iconToInlineSvg,

@@ -1,6 +1,6 @@
 import { mergeStrokePaintOverrides } from "./stroke-paint-overrides";
 import { paintVariables, mapPaintVariables } from "./paint-bindings";
-import type { DesignDocument, DesignNode, NodeStyle } from "./document";
+import type { DesignDocument, DesignNode, NodeStyle } from "./document-schema";
 import { findLayer, isPublished } from "./scene-index";
 import { replaceText } from "./rich-text";
 import { styleSchema, fillUsesTextColor } from "./node";
@@ -147,7 +147,10 @@ export function resolveNode(
           "strokeBlendMode",
           "shadows",
           "blur",
+          "blurVisible",
           "backdropBlur",
+          "backdropBlurVisible",
+          "suppressLegacyGlass",
           "liquidGlass",
           "fontFamily",
           "fontVariationSettings",

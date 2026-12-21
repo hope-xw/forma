@@ -103,9 +103,10 @@ async (page) => {
   await button("切换描边可见性").first().click();
   check(await canvas.screenshot(), [51, 51, 77]);
   await button("切换描边可见性").first().click();
-  await button("下移描边").first().click();
+  await button("描边层 1 设置").click();
+  await button("下移描边").click();
   check(await canvas.screenshot(), [51, 51, 102]);
-  await button("上移描边").last().click();
+  await button("上移描边").click();
   await button("选择图层 board").click();
   const pending = page.waitForEvent("download");
   await page.getByLabel("设计文件", { exact: true }).click();

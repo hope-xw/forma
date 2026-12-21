@@ -1,6 +1,6 @@
 import { listen } from "../events";
 import { useEffect, useId, useRef, useState } from "react";
-import type { PersistedAgentSession } from "../../agent/harness/types";
+import type { PersistedAgentSession } from "../../contracts/agent-session";
 
 export interface SessionSwitcherProps {
   sessions: PersistedAgentSession[];

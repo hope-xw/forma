@@ -1,8 +1,8 @@
-import { changedNodeFields, type ProtectedEdit } from "../agent/edit-scope";
+import { changedNodeFields, type ProtectedEdit } from "../domain/edit-scope";
 import type {
   ManualEditSummary,
   PersistedAgentSession,
-} from "../agent/harness/types";
+} from "../contracts/agent-session";
 import type { Operation } from "../domain/commands";
 import {
   cloneDocument,

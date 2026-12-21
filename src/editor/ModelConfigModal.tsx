@@ -20,7 +20,7 @@ import {
   RefreshCw,
   X,
 } from "./icons";
-import { applyCapabilityOverrides } from "../agent/capabilities";
+import { applyCapabilityOverrides } from "../application/model-capabilities";
 import { ImageProviderConfigTab } from "./ImageProviderConfigTab";
 import {
   formatCapabilitySourceLabel,

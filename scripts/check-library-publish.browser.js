@@ -5,10 +5,12 @@ async (page, { newWindow = () => page.context().newPage() } = {}) => {
     { tmpdir } = await import("node:os"),
     path = (await import("node:path")).default;
   const embedded = process.env.FORMA_TEST_LOCAL_PUBLISH === "1";
-  const root = process.env.INIT_CWD ?? process.cwd();
+  const root =
+    process.env.FORMA_REPO_ROOT ?? process.env.INIT_CWD ?? process.cwd();
   const { libraryServer } = await tsImport(
-    pathToFileURL(path.join(root, "server/library-service.ts")).href,
-    pathToFileURL(path.join(root, "package.json")).href,
+    "../server/library-service.ts",
+    pathToFileURL(path.join(root, "scripts/check-library-publish.browser.js"))
+      .href,
   );
   const directory = await mkdtemp(path.join(tmpdir(), "forma-publish-"));
   const server = libraryServer({

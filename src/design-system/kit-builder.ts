@@ -1,4 +1,4 @@
-import { iconToFormaVector } from "../agent/icon-library";
+import { iconToFormaVector } from "../domain/icon-library";
 import { transact, type Operation } from "../domain/commands";
 import { remapDesignBindings } from "../domain/design-system";
 import {

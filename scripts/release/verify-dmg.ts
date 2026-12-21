@@ -7,6 +7,7 @@ import {
 import { createHash } from "node:crypto";
 import {
   createReadStream,
+  existsSync,
   openSync,
   fstatSync,
   closeSync,
@@ -126,7 +127,20 @@ const packagedInputs = [
   "out-electron/library-service.mjs",
   "package.json",
 ];
-export async function outputHashes(root: string, groups = packagedInputs) {
+// The editor bundle and the desktop process both consume these sources.
+// Only runtime JS and JSON are shipped, never the TS declarations.
+export function packagedSource(file: string) {
+  return (
+    file === "package.json" ||
+    file.startsWith("electron/") ||
+    /^shared\/.*\.(?:mjs|json)$/.test(file)
+  );
+}
+
+export async function outputHashes(root: string, groups?: string[]) {
+  groups ??= existsSync(path.join(root, "shared"))
+    ? [...packagedInputs, "shared"]
+    : packagedInputs;
   const hashes: Record<string, string> = {};
   for (const group of groups) {
     const dir = workspacePath(root, group);
@@ -134,8 +148,10 @@ export async function outputHashes(root: string, groups = packagedInputs) {
       ? await distFiles(root, group)
       : [group];
     if (!files.length) throw Error("Empty build output: " + group);
-    for (const file of files)
+    for (const file of files) {
+      if (group === "shared" && !packagedSource(file)) continue;
       hashes[file] = await sha256File(regularFile(root, file));
+    }
   }
   return hashes;
 }

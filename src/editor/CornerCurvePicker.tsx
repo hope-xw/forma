@@ -48,7 +48,7 @@ export function CornerCurvePicker({
           <span>设置半径后可见</span>
         ) : null}
       </div>
-      <div className="layout-options">
+      <div className="corner-options">
         {cornerCurves.map((key, index) => {
           const { label, hint, path } = cornerChoices[key];
           const name = key === "squircle" ? "超椭圆角" : label + "圆角";

@@ -8,7 +8,8 @@ export function hasGlass(variant: ComponentVariant) {
   );
   return variant.nodes.some(
     (n) =>
-      (n.style.liquidGlass?.visible ?? (legacy && n.style.backdropBlur)) &&
+      (n.style.liquidGlass?.visible ??
+        (legacy && !n.style.suppressLegacyGlass && n.style.backdropBlur)) &&
       supportsLiquidGlass(n),
   );
 }
@@ -53,6 +54,10 @@ export function useGlassStage(compare: (active: boolean) => void) {
   const compareEvents: React.HTMLAttributes<HTMLButtonElement> = {
     onPointerDown(e) {
       if (!e.isPrimary || e.button !== 0) return;
+      // In WebKit the mouse default would blur a keyboard-focused button
+      // during the same press and end the comparison before pointerup.
+      e.preventDefault();
+      e.currentTarget.focus({ preventScroll: true });
       e.currentTarget.setPointerCapture(e.pointerId);
       compare(true);
     },

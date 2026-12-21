@@ -1,3 +1,4 @@
+import { EffectInspector } from "./EffectInspector";
 import { openPicker } from "./react-events";
 import { fieldKey, commitField } from "./field-events";
 import {
@@ -91,6 +92,35 @@ function CommitInput({
 export function DesignSystemDialog(props: DesignSystemDialogProps) {
   const { e, view, actions, refs, state } = useDesignSystemDialog(props);
 
+  function styleVariable(key: keyof typeof state.style.properties) {
+    return (
+      variableProperties.some((k) => k === key) && (
+        <select
+          aria-label={`样式变量 ${key}`}
+          value={
+            state.style.bindings[key as keyof typeof state.style.bindings] ?? ""
+          }
+          onChange={(ev) => actions.bindStyleVariable(key, ev)}
+        >
+          <option value="">未绑定</option>
+          {Object.values(state.system.variables)
+            .filter(
+              (v) =>
+                v.type === propertyType(key) &&
+                (!v.scopes.length ||
+                  v.scopes.includes(
+                    key as (typeof variableProperties)[number],
+                  )),
+            )
+            .map((v) => (
+              <option value={v.id} key={v.id}>
+                {v.name}
+              </option>
+            ))}
+        </select>
+      )
+    );
+  }
   return (
     <div
       className="modal-backdrop ds-floating-backdrop"
@@ -637,6 +667,7 @@ export function DesignSystemDialog(props: DesignSystemDialogProps) {
                   {styleGroups[state.style.kind]
                     .filter(
                       (key) =>
+                        state.style.kind !== "effect" &&
                         ![
                           "shadows",
                           "sketchGlass",
@@ -768,35 +799,7 @@ export function DesignSystemDialog(props: DesignSystemDialogProps) {
                               }
                             />
                           )}
-                          {variableProperties.some((k) => k === key) && (
-                            <select
-                              aria-label={`样式变量 ${key}`}
-                              value={
-                                state.style.bindings[
-                                  key as keyof typeof state.style.bindings
-                                ] ?? ""
-                              }
-                              onChange={(ev) =>
-                                actions.bindStyleVariable(key, ev)
-                              }
-                            >
-                              <option value="">未绑定</option>
-                              {Object.values(state.system.variables)
-                                .filter(
-                                  (v) =>
-                                    v.type === propertyType(key) &&
-                                    (!v.scopes.length ||
-                                      v.scopes.includes(
-                                        key as (typeof variableProperties)[number],
-                                      )),
-                                )
-                                .map((v) => (
-                                  <option value={v.id} key={v.id}>
-                                    {v.name}
-                                  </option>
-                                ))}
-                            </select>
-                          )}
+                          {styleVariable(key)}
                         </label>
                       );
                     })}
@@ -823,62 +826,39 @@ export function DesignSystemDialog(props: DesignSystemDialogProps) {
                       update={actions.changeStrokePaints}
                     />
                   )}
-                  {state.style.kind === "effect" && (
-                    <div className="section-title">
-                      阴影
-                      <button
-                        className="icon-btn icon-btn-sm"
-                        aria-label="添加样式阴影"
-                        data-tip="添加阴影"
-                        disabled={
-                          (state.style.properties.shadows?.length ?? 0) >= 32
-                        }
-                        onClick={actions.addShadow}
-                      >
-                        <Plus size={14} />
-                      </button>
-                    </div>
-                  )}
-                  {state.style.properties.shadows?.map((shadow, index) => (
-                    <div className="style-shadow" key={index}>
-                      <div className="section-title">
-                        <strong>阴影 {index + 1}</strong>
-                        <button
-                          className="icon-btn icon-btn-sm"
-                          aria-label={`删除样式阴影 ${index + 1}`}
-                          data-tip="删除阴影"
-                          onClick={() => actions.removeShadow(index)}
-                        >
-                          <Trash2 size={13} />
-                        </button>
-                      </div>
-                      {(["x", "y", "blur", "spread"] as const).map((key) => (
-                        <label key={key}>
-                          {
-                            { x: "X", y: "Y", blur: "模糊", spread: "扩散" }[
-                              key
-                            ]
-                          }
-                          <CommitInput
-                            label={`样式阴影 ${index + 1} ${key}`}
-                            type="number"
-                            value={shadow[key]}
-                            commit={(value) =>
-                              actions.changeShadowValue(index, key, value)
-                            }
-                          />
-                        </label>
-                      ))}
-                      <ColorField
-                        label={`样式阴影 ${index + 1}`}
-                        color={shadow.color}
-                        alpha={shadow.opacity}
-                        onChange={(color, opacity) =>
-                          actions.changeShadowColor(index, color, opacity)
-                        }
+                  {state.effects && (
+                    <>
+                      <EffectInspector
+                        key={state.style.id}
+                        model={state.effects}
+                        bindings={{
+                          blur: styleVariable("blur"),
+                          backdropBlur: styleVariable("backdropBlur"),
+                        }}
                       />
-                    </div>
-                  ))}
+                      <details className="advanced-properties">
+                        <summary>背景调色</summary>
+                        {(
+                          ["backdropSaturation", "backdropBrightness"] as const
+                        ).map((key) => (
+                          <label key={key} className="mode-row">
+                            <span>
+                              {key === "backdropSaturation" ? "饱和度" : "亮度"}
+                            </span>
+                            <CommitInput
+                              label={`样式属性 ${key}`}
+                              type="number"
+                              allowClear
+                              value={state.style.properties[key] ?? ""}
+                              commit={(text) =>
+                                actions.commitStyleProperty(key, text)
+                              }
+                            />
+                          </label>
+                        ))}
+                      </details>
+                    </>
+                  )}
                   <label className="detail-label">
                     描述
                     <CommitInput

@@ -4,9 +4,8 @@ import { nativeTextParts } from "../domain/document-parts";
 import { query, transactionDone } from "./indexed-db";
 import { nativeDocumentBlob, readNativeDocument } from "./native-document";
 
-// Reserve a namespace inside the existing documents store. The manifest and both
-// snapshots participate in the same IDB transaction as the catalog removal.
-export const trashPrefix = "__forma_internal_trash__:";
+import { trashPrefix } from "./storage-records";
+export { trashPrefix } from "./storage-records";
 const indexKey = trashPrefix + "index";
 const metadata = z.object({
   id: z.uuid(),

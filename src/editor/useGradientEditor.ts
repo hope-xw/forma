@@ -54,6 +54,7 @@ export type Edit = (value: Gradient, color: string) => Gradient;
 export type GradientEditorProps = {
   editor: EditorController;
   placement?: "inline" | "header" | "body";
+  onSelectKind?(kind: string): void;
 };
 export function useGradientEditor({
   editor: e,
@@ -95,6 +96,7 @@ export type GradientControlsProps = {
   property?: "fill" | "stroke";
   disabled?: boolean;
   placement?: "inline" | "header" | "body";
+  onSelectKind?(kind: string): void;
   update?(value: Gradient, preview?: boolean): void;
   apply?(change: Edit, preview?: boolean): void;
   cancelPreview?(): void;
@@ -108,6 +110,7 @@ export function useGradientControls({
   disabled = false,
   placement = "inline",
   update,
+  onSelectKind,
   apply,
   cancelPreview,
   selection,
@@ -135,6 +138,7 @@ export function useGradientControls({
     );
 
   function selectGradient(value: string) {
+    if (disabled || !value) return;
     edit((g, baseColor) =>
       value === "solid"
         ? undefined
@@ -147,6 +151,7 @@ export function useGradientControls({
             ],
           },
     );
+    onSelectKind?.(value);
   }
   function setAngle(angle: number) {
     edit(

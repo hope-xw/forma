@@ -87,7 +87,7 @@ async (page) => {
     throw Error("Selecting an anchor did not return focus to the canvas");
   const disclosure = page
     .locator(".right-panel summary")
-    .filter({ hasText: /^模糊$/ });
+    .filter({ hasText: /^更多属性$/ });
   for (const key of ["ArrowRight", "Backspace", "Delete"]) {
     await disclosure.press(key);
     if (JSON.stringify(await result()) !== JSON.stringify(before))

@@ -48,7 +48,7 @@ for (const [viewportWidth, viewportHeight] of [
         viewportHeight - 24,
         viewportHeight + 70,
       ]) {
-        for (const preferredSide of ["left", "bottom"] as const) {
+        for (const preferredSide of ["left", "bottom", "top"] as const) {
           for (const x of [-50, 13.75, viewportWidth / 2, viewportWidth - 18]) {
             for (const y of [
               -20,

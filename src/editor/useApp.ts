@@ -18,10 +18,10 @@ import type { ReplacementRequest } from "./useReplaceDesignDialog";
 import {
   resolveProjectMemoryScope,
   type ProjectSpace,
-} from "../agent/project-memory";
+} from "../domain/project-memory";
 import type { LiveTextSource } from "./agent/live-text";
 import { SectionPreviewStore } from "./agent/section-preview-store";
-import type { CanvasWorkingState } from "../agent/harness/types";
+import type { CanvasWorkingState } from "../contracts/agent-session";
 import { isFileLifetimeMismatchError } from "../application/ports/memory";
 import { parseLibrary } from "../domain/library-schema";
 import { indexPublishedScene } from "../domain/scene-index";
@@ -47,7 +47,7 @@ import {
   countPendingInboxTasks,
   type BridgeTabSummary,
 } from "../application/external-bridge";
-import type { Transaction } from "../agent/provider";
+import type { Transaction } from "../domain/proposal";
 import type { ExternalBridgeSnapshot } from "./useExternalAgentSession";
 import type { PendingIntegrationProposal } from "./useIntegrationsModal";
 import type { EditorFileOptions } from "./useDocument";
@@ -63,7 +63,7 @@ import {
   validateCanvasPins,
   type CanvasTouchPin,
 } from "../application/canvas-pins";
-import { buildVisionReconstructPrompt } from "../agent/vision-reconstruct";
+import { buildVisionReconstructPrompt } from "../application/vision-reconstruct";
 import type {
   SketchReconstructAttachment,
   SketchReconstructSubmitPayload,
@@ -91,7 +91,7 @@ import type {
 import {
   EXPLORATION_DIRECTIONS,
   buildExplorationAdoptionOperations,
-} from "../agent/exploration";
+} from "../application/exploration";
 import {
   DEFAULT_STYLE_SLIDER_VALUES,
   captureStyleBaseline,

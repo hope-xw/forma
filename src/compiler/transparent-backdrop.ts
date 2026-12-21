@@ -1,3 +1,4 @@
+import { visibleBaseFill } from "../domain/symbol-background";
 import type { DesignDocument, DesignNode } from "../domain/document";
 import { resolveNode } from "../domain/design-system";
 import { intersects, layoutBounds, type Rect } from "../domain/geometry";
@@ -22,7 +23,7 @@ function paintsOutsideBox(n: DesignNode) {
 export function hasClearBackdrop(node: DesignNode, doc: DesignDocument) {
   let boxes: Map<string, Rect> | undefined;
   function covers(raw: DesignNode): boolean {
-    const n = resolveNode(doc, raw),
+    const n = visibleBaseFill(resolveNode(doc, raw)),
       s = n.style;
     if (n.hidden || s.opacity === 0 || n.type === "slice") return false;
     if (paintsOutsideBox(n)) return true;
@@ -53,7 +54,7 @@ export function hasClearBackdrop(node: DesignNode, doc: DesignDocument) {
   let branch: DesignNode | undefined = node;
   while (branch) {
     const rawParent = findLayer(doc, branch.parentId);
-    const parent = rawParent && resolveNode(doc, rawParent);
+    const parent = rawParent && visibleBaseFill(resolveNode(doc, rawParent));
     if (parent) {
       const s = parent.style;
       if (

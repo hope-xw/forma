@@ -2,6 +2,9 @@ import { usePanelIntent } from "./usePanelIntent";
 import { usePointerSession } from "./usePointerSession";
 import type { PaintChannel } from "./color-context";
 import type { NodeStyle } from "../domain/document";
+import { effectEditor } from "./inspector-effects";
+import { usePropertyGesture } from "./usePropertyGesture";
+import { defaultStyle } from "../domain/node";
 import {
   propertyLabels,
   styleGroups,
@@ -28,6 +31,7 @@ import {
   mergeDesignSystem,
   parseDesignSystem,
   resolveVariable,
+  resolveNode,
 } from "../domain/design-system";
 import { saveRules } from "../domain/layout-breakpoints";
 
@@ -187,20 +191,7 @@ export function useDesignSystemDialog({
             lineHeight: 24,
             letterSpacing: 0,
           },
-          effect: {
-            shadows: [
-              {
-                x: 0,
-                y: 4,
-                blur: 12,
-                spread: 0,
-                color: "#000000",
-                opacity: 0.16,
-                visible: true,
-                inset: false,
-              },
-            ],
-          },
+          effect: {},
           grid: { columns: 4, gap: 16, rowGap: 16 },
         }[newStyleKind];
         s.styles[id] = {
@@ -522,38 +513,50 @@ export function useDesignSystemDialog({
             ]
           : strokePaints;
     });
-  const addShadow = () =>
-    mutate((s) => {
-      (s.styles[style.id].properties.shadows ??= []).push({
-        x: 0,
-        y: 4,
-        blur: 12,
-        spread: 0,
-        color: "#000000",
-        opacity: 0.16,
-        inset: false,
-        visible: true,
-      });
-    });
-  const removeShadow = (index: number) =>
-    mutate((s) => {
-      s.styles[style.id].properties.shadows!.splice(index, 1);
-    });
-  const changeShadowValue = (
-    index: number,
-    key: "x" | "y" | "blur" | "spread",
-    value: string,
-  ) =>
-    mutate((s) => {
-      s.styles[style.id].properties.shadows![index][key] = Number(value);
-    });
-  const changeShadowColor = (index: number, color: string, opacity: number) =>
-    mutate((s) => {
-      Object.assign(s.styles[style.id].properties.shadows![index], {
-        color,
-        opacity,
-      });
-    });
+  const gesture = usePropertyGesture(
+    e,
+    JSON.stringify([e.doc.id, view, selected]),
+  );
+  // Resolve the style on its own neutral swatch. Editing a style must not read
+  // overrides from, or write the resulting parameters into, the selected node.
+  const swatch =
+    style?.kind === "effect"
+      ? resolveNode(e.doc, {
+          id: style.id,
+          name: style.name,
+          type: "rectangle",
+          parentId: null,
+          locked: false,
+          hidden: false,
+          text: "",
+          style: { ...defaultStyle },
+          styleBindings: { effect: style.id },
+        })
+      : undefined;
+  const effects = swatch
+    ? effectEditor(
+        [swatch],
+        e.doc,
+        Boolean(e.hasExternalPreview),
+        gesture,
+        (patch, preview, key = "style-effects") =>
+          act(() => {
+            const delta = patch(swatch);
+            if (!delta) return;
+            const next = structuredClone(system);
+            const item = next.styles[style.id];
+            Object.assign(item.properties, delta);
+            for (const property of Object.keys(delta))
+              delete item.bindings[property as keyof typeof item.bindings];
+            gesture.change(
+              key,
+              [{ type: "setDesignSystem", system: next }],
+              preview,
+            );
+          }),
+        () => [],
+      )
+    : undefined;
   const describeStyle = (description: string) =>
     mutate((s) => {
       s.styles[style.id].description = description;
@@ -669,10 +672,7 @@ export function useDesignSystemDialog({
       changeGradient,
       changePaints,
       changeStrokePaints,
-      addShadow,
-      removeShadow,
-      changeShadowValue,
-      changeShadowColor,
+
       describeStyle,
       describeVariable,
       setCodeSyntax,
@@ -717,6 +717,7 @@ export function useDesignSystemDialog({
       variable,
       styles,
       style,
+      effects,
     },
   };
 }

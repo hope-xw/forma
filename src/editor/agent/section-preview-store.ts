@@ -1,7 +1,7 @@
 import { listen } from "../events";
 import type { DesignDocument } from "../../domain/document";
 import { z } from "zod";
-import type { HarnessStreamEvent } from "../../agent/harness/types";
+import type { HarnessStreamEvent } from "../../contracts/agent-session";
 
 export type SectionPreview = Extract<
   HarnessStreamEvent,

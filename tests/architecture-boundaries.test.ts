@@ -104,10 +104,13 @@ test("layer checks resolve imports from nested files and report the specifier's 
       '"react/jsx-runtime";',
       'const load = () => import("../../infrastructure/store");',
       'export * from "../../../server/api";',
-      'import "../../agent/allowed";',
+      'import "../../contracts/allowed";',
     ].join("\n"),
     "src/compiler/export.ts":
       'type T = import("../editor/view").T;\nimport "../runtime/allowed";',
+    "src/domain/allowed.ts": "export {};",
+    "src/contracts/allowed.ts": "export {};",
+    "src/runtime/allowed.ts": "export {};",
     "src/runtime/ui/view.tsx":
       'import "react";\nconst bridge = require("../../../electron/main");\nconst label = <p>import "../editor/view"</p>;',
   });
@@ -170,6 +173,8 @@ test("runtime adapters stay separate from tools and host-only code", (t) => {
       'import type Search = require("../../server/search");',
     "src/main.tsx": 'import "/server/api";',
     "src/infrastructure/store.ts": 'import "../../scripts/build";',
+    "src/compiler/runtime.ts": "export {};",
+    "server/agent-service.ts": "export {};",
     "server/generate.mts": [
       'import "node:fs";',
       'import "../src/compiler/runtime";',
@@ -367,6 +372,7 @@ test("editor imports cannot bypass the service port through types, aliases, work
       'import type { FilePort } from "../../application/ports/files";',
     ].join("\n"),
     "src/editor/File.tsx": "export const File=()=> <div/>",
+    "src/application/ports/files.ts": "export interface FilePort {}",
     "src/editor/nested-view/index.tsx": "export const View=()=> <section/>",
     "src/agent/session.ts": 'import "../infrastructure/storage";',
     "src/runtime/playback.ts": 'import "../application/store";',
@@ -493,6 +499,9 @@ test("presentation bindings, DOM measurement, type-only DTOs and injected action
     ].join("\n"),
     "src/editor/useView.ts":
       'import {useEditorPort} from "./useEditorPort";\nconst files=useEditorPort("files");\nconst save=()=>files.save(doc);',
+    "src/editor/icon.svg": "<svg/>",
+    "src/application/ports/files.ts": "export interface FileSummary {}",
+    "src/editor/useEditorPort.ts": "export function useEditorPort(){}",
     "src/runtime/runtime-host.ts":
       'window.addEventListener("hashchange", update);',
     "src/infrastructure/browser-host.ts":
@@ -612,4 +621,302 @@ test("JSX delegates propagation, pointer capture, focus and multi-step handlers 
       bad.map((_, i) => [i + 1, "view-handler"]),
     );
   assert.equal(violations.length, bad.length * 2);
+});
+
+test("the graph separates eager, worker, lazy and type cycles, including aliases and self references", (t) => {
+  const root = fixture(t, {
+    "tsconfig.json": JSON.stringify({
+      compilerOptions: { paths: { "#domain/*": ["./src/domain/*"] } },
+    }),
+    "src/domain/one.ts": 'export * from "#domain/two";',
+    "src/domain/two/index.ts": 'import "../one.js";',
+    "src/editor/useLazy.ts": 'export const load = ()=>import("./" + "lazy");',
+    "src/editor/lazy.ts": 'export * from "./useLazy";',
+    "src/infrastructure/start.ts":
+      'new Worker(new URL("./worker.ts", import.meta.url));',
+    "src/infrastructure/worker.ts": 'import "./start";',
+    "src/contracts/message.d.ts": 'type T=import("./other").T;',
+    "src/contracts/other.ts": 'export type {T} from "./message";',
+    "src/domain/self.ts": 'import type X = require("./self");',
+    "src/domain/embedded.ts": 'import body from "./embedded.ts?raw";',
+    "shared/format.d.mts": "export declare const format:string;",
+    "shared/format.mjs": 'export { format } from "./format.mjs";',
+  });
+  const cli = spawnSync(
+    process.execPath,
+    [fileURLToPath(new URL("./report-dependencies.mjs", checker))],
+    { cwd: root, encoding: "utf8" },
+  );
+  assert.equal(cli.status, 0, cli.stderr);
+  const report = JSON.parse(cli.stdout);
+  const eager = [
+    ["shared/format.mjs"],
+    ["src/domain/one.ts", "src/domain/two/index.ts"],
+  ];
+  const runtime = [
+    ...eager,
+    ["src/editor/lazy.ts", "src/editor/useLazy.ts"],
+    ["src/infrastructure/start.ts", "src/infrastructure/worker.ts"],
+  ];
+  assert.deepEqual(report.cycles, eager);
+  assert.deepEqual(report.runtimeCycles, runtime);
+  assert.deepEqual(
+    report.allCycles,
+    [
+      ...runtime,
+      ["src/domain/self.ts"],
+      ["src/contracts/message.d.ts", "src/contracts/other.ts"],
+    ].sort(),
+  );
+  assert.deepEqual(report.unresolved, []);
+  assert.deepEqual(report.opaque, []);
+  assert.equal(report.imports["domain -> domain"].raw, 1);
+  assert.equal(report.imports["infrastructure -> infrastructure"].worker, 1);
+  const violations = checkArchitecture(root).violations;
+  assert.deepEqual(
+    violations.map((v) => v.rule),
+    Array(6).fill("cycle"),
+  );
+});
+
+test("host loaders, declaration references and worker scripts cannot bypass layers", (t) => {
+  const root = fixture(t, {
+    "src/domain/io.ts": 'process.getBuiltinModule("node:fs");',
+    "src/editor/legacy.d.ts":
+      '/// <reference path="../infrastructure/storage.ts" />',
+    "src/infrastructure/storage.ts": "export const id = 1;",
+    "src/editor/start.ts":
+      'new window.Worker(new URL("./worker.ts",import.meta.url));',
+    "src/editor/worker.ts":
+      'self.importScripts("start.ts", "../infrastructure/storage.ts");',
+    "src/editor/other.ts": "new globalThis.SharedWorker(name);",
+  });
+  const { violations } = checkArchitecture(root);
+  assert.deepEqual(
+    violations
+      .filter((v) => v.rule === "layer")
+      .map((v) => v.file)
+      .sort(),
+    ["src/domain/io.ts", "src/editor/legacy.d.ts", "src/editor/worker.ts"],
+  );
+  assert.ok(
+    violations.some(
+      (v) =>
+        v.rule === "cycle" &&
+        v.message.includes("start.ts") &&
+        v.message.includes("worker.ts"),
+    ),
+  );
+  assert.ok(
+    violations.some(
+      (v) => v.rule === "dynamic-path" && v.file === "src/editor/other.ts",
+    ),
+  );
+});
+
+test("mutually dependent layers fail even when no individual file can reach itself", (t) => {
+  const root = fixture(t, {
+    "src/kit/loader.ts": 'import type {T} from "../plugin/model";',
+    "src/kit/model.ts": "export type U = string;",
+    "src/plugin/loader.ts": 'export {U} from "../kit/model";',
+    "src/plugin/model.ts": "export type T = number;",
+  });
+  const result = checkArchitecture(root);
+  assert.equal(result.violations.length, 1);
+  assert.equal(result.violations[0].rule, "layer-cycle");
+  assert.match(result.violations[0].message, /kit, plugin/);
+});
+
+test("indirect layer witnesses cover type-only, aliased, deferred and host dependencies", (t) => {
+  const root = fixture(t, {
+    "tsconfig.json": JSON.stringify({
+      compilerOptions: { paths: { "#bridge": ["./src/bridge/index"] } },
+    }),
+    "src/editor/Input.tsx": 'import type {Data} from "#bridge";',
+    "src/bridge/index.ts": 'export type * from "./nested";',
+    "src/bridge/nested.ts": 'import("../infrastructure/adapter");',
+    "src/infrastructure/adapter.ts": "export type Data=string;",
+    "src/editor/View.tsx": 'import {listen} from "./barrel";',
+    "src/editor/barrel.ts": 'export * from "./events";',
+    "src/editor/events.ts": "export function listen(){}",
+    "src/contracts/sample.ts": 'export * from "../bridge/server";',
+    "src/bridge/server.ts": 'import fs from "node:fs";',
+    "src/application/port.ts": 'import type {Result} from "../agent/service";',
+    "src/agent/service.ts": "export type Result=string;",
+  });
+  const { violations } = checkArchitecture(root);
+  const witness = (file: string, rule: string) =>
+    violations.find((v) => v.file === file && v.rule === rule)?.message ?? "";
+  assert.match(
+    witness("src/editor/Input.tsx", "indirect-layer"),
+    /bridge\/index\.ts -> src\/bridge\/nested\.ts -> src\/infrastructure\/adapter\.ts/,
+  );
+  assert.match(witness("src/editor/View.tsx", "view-proxy"), /events\.ts/);
+  assert.match(witness("src/contracts/sample.ts", "indirect-layer"), /node:fs/);
+  assert.match(witness("src/application/port.ts", "layer"), /agent\/service/);
+});
+
+test("unknown module paths, absent resources and unbuilt desktop inputs fail closed", (t) => {
+  const root = fixture(t, {
+    "src/domain/entry.ts": [
+      "import(name);",
+      "require(variable);",
+      'import.meta.glob("./*.ts");',
+      'import("./missing");',
+      'import data from "./not-found.txt?raw";',
+    ].join("\n"),
+    "src/infrastructure/loader.ts":
+      "new Worker(new URL(scriptName,import.meta.url));",
+    "electron/main.mjs":
+      'import("../out-electron/agent-service.mjs");\nimport("../out-electron/library-service.mjs");\nimport("../out-electron/other.mjs");',
+    "server/library-service.ts": "export const name='library';",
+  });
+  assert.deepEqual(
+    checkArchitecture(root).violations.map(({ file, line, rule }) => [
+      file,
+      line,
+      rule,
+    ]),
+    [
+      ["electron/main.mjs", 1, "unresolved"],
+      ["electron/main.mjs", 3, "unresolved"],
+      ...[1, 2, 3].map((line) => ["src/domain/entry.ts", line, "dynamic-path"]),
+      ...[4, 5].map((line) => ["src/domain/entry.ts", line, "unresolved"]),
+      ["src/infrastructure/loader.ts", 1, "dynamic-path"],
+    ],
+  );
+});
+
+test("view aliases cannot forward event or port primitives while legitimate actions stay local", (t) => {
+  const root = fixture(t, {
+    "tsconfig.json": JSON.stringify({
+      compilerOptions: { paths: { "#panel": ["./src/editor/intermediate"] } },
+    }),
+    "src/editor/events.ts": "export function listen(){}",
+    "src/editor/useEditorPort.ts": "export function useEditorPort(){}",
+    "src/application/ports/files.ts":
+      "export interface FileSummary {name:string}",
+    "src/editor/intermediate.ts": [
+      'import {listen as connect} from "./events";',
+      'import {useEditorPort as read} from "./useEditorPort";',
+      'import type {FileSummary} from "../application/ports/files";',
+      "export type {FileSummary};",
+      "export {connect as watch};",
+      "export const source=read;",
+      "export function useItems() {connect();return {items:[]}}",
+    ].join("\n"),
+    "src/editor/View.tsx": [
+      'import {watch as init} from "#panel";',
+      'import {source} from "#panel";',
+      'import * as controls from "#panel";',
+      'import {useItems,type FileSummary} from "#panel";',
+      "const leaked=controls.watch;",
+      "const {items}=useItems();",
+    ].join("\n"),
+  });
+  const violations = checkArchitecture(root).violations;
+  assert.deepEqual(
+    violations.map((v) => [v.line, v.rule]),
+    [
+      [1, "view-proxy"],
+      [2, "view-proxy"],
+      [5, "view-proxy"],
+    ],
+  );
+  assert.match(violations[0].message, /events\.ts/);
+  assert.match(violations[1].message, /useEditorPort\.ts/);
+});
+
+test("durable checks and data repositories cannot pull in workspace entry points or renderers", async () => {
+  for (const name of [
+    "file-ledger",
+    "workspace-fences",
+    "file-recovery",
+    "project-memory-repository",
+    "library-catalog-store",
+  ]) {
+    const entry = "src/infrastructure/" + name + ".ts";
+    const { metafile } = await build({
+      entryPoints: [entry],
+      platform: "browser",
+      format: "esm",
+      bundle: true,
+      packages: "external",
+      write: false,
+      metafile: true,
+    });
+    const inputs = Object.keys(metafile.inputs);
+    assert.ok(inputs.includes(entry));
+    if (name === "file-ledger") {
+      assert.deepEqual(
+        inputs.sort(),
+        ["fence-claims", "file-ledger", "indexed-db", "storage-records"].map(
+          (k) => "src/infrastructure/" + k + ".ts",
+        ),
+      );
+    }
+    const upper = [
+      "storage",
+      "project-memory-store",
+      "storage-parts",
+      "local-trash",
+      "document-parts",
+    ];
+    if (name !== "library-catalog-store")
+      upper.push("workspace-persistence", "library-catalog-store");
+    if (name !== "library-catalog-store" && name !== "file-recovery")
+      upper.push("file-recovery");
+    const blocked = upper.map((k) => "src/infrastructure/" + k + ".ts");
+    assert.deepEqual(
+      inputs.filter(
+        (f) =>
+          blocked.includes(f) ||
+          /^src\/(?:agent|compiler|editor|runtime)\//.test(f),
+      ),
+      [],
+      entry,
+    );
+  }
+});
+
+test("production chunks reject cycles through lazy helpers, workers and missing output", (t) => {
+  const gate = fileURLToPath(
+    new URL("./check-built-dependencies.mjs", checker),
+  );
+  const root = fixture(t, {
+    "assets/a.js":
+      'import "./shared.js";import("./lazy.js");new Worker(new URL("/assets/worker.js",import.meta.url));',
+    "assets/shared.js": "export const n=1;",
+    "assets/worker.js": 'import "./shared.js";',
+    "assets/lazy.js":
+      'import "./shared.js";new URL("./image.wasm",import.meta.url);',
+    "assets/image.wasm": "",
+  });
+  const run = () =>
+    spawnSync(process.execPath, [gate, root], { encoding: "utf8" });
+  const clean = run();
+  assert.equal(clean.status, 0, clean.stderr);
+  assert.deepEqual(JSON.parse(clean.stdout).imports, {
+    static: 3,
+    dynamic: 1,
+    worker: 1,
+    url: 0,
+  });
+  writeFileSync(
+    path.join(root, "assets/lazy.js"),
+    'export * from "./a.js";import(deferred);',
+  );
+  writeFileSync(
+    path.join(root, "assets/worker.js"),
+    'import "./a.js";import "./gone.js";',
+  );
+  const fail = run();
+  assert.equal(fail.status, 1);
+  const result = JSON.parse(fail.stdout);
+  assert.deepEqual(result.allCycles, [
+    ["assets/a.js", "assets/lazy.js", "assets/worker.js"],
+  ]);
+  assert.deepEqual(result.staticCycles, []);
+  assert.equal(result.opaque[0].file, "assets/lazy.js");
+  assert.equal(result.missing[0].specifier, "./gone.js");
 });

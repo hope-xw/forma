@@ -1,6 +1,6 @@
 import { resolveNode } from "./design-system";
 import { childrenOf, findLayer, isPublished } from "./scene-index";
-import type { DesignDocument, DesignNode } from "./document";
+import type { DesignDocument, DesignNode } from "./document-schema";
 export function isContainer(node: DesignNode) {
   return (
     node.type === "frame" || node.type === "group" || node.type === "section"

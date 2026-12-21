@@ -1,0 +1,493 @@
+@layer panels {
+  .effect-row {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 24px 24px;
+    gap: 6px;
+    align-items: center;
+  }
+  .effect-row + .effect-row {
+    margin-top: 6px;
+  }
+  .effect-row .effect-name,
+  .effect-header .effect-type {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 7px;
+    min-height: 28px;
+    padding: 0 7px;
+    border: 1px solid transparent;
+    border-radius: 6px;
+    font-size: 12px;
+    color: var(--text-primary);
+    min-width: 0;
+    white-space: nowrap;
+  }
+  .effect-row .effect-name {
+    width: 100%;
+    background: var(--bg-input);
+  }
+  .effect-name > span {
+    display: inline-flex;
+    flex: none;
+  }
+  .effect-row :is(.effect-name, .icon-btn):not(:disabled):hover,
+  .effect-header .effect-type:is(:hover, [aria-expanded="true"]) {
+    background: var(--bg-input-hover);
+  }
+  .effect-row .effect-name[aria-expanded="true"] {
+    color: var(--forma-action);
+    background: var(--bg-active);
+    border-color: var(--forma-action);
+  }
+  .effect-row[data-visible="false"] .effect-name:not([aria-expanded="true"]),
+  .effect-name small {
+    color: var(--text-secondary);
+  }
+  .effect-name small {
+    margin-left: auto;
+    font-size: 10px;
+  }
+  .effect-row .icon-btn,
+  .inspector-popup .icon-btn {
+    height: 24px;
+    width: 24px;
+    padding: 0;
+    color: var(--text-secondary);
+    background: transparent;
+  }
+  .effect-row[data-visible="mixed"] .icon-btn[aria-pressed] {
+    color: var(--forma-action);
+  }
+  .effect-row .effect-grip {
+    cursor: grab;
+    touch-action: none;
+  }
+  .effect-row .effect-grip svg:last-child,
+  .effect-row .effect-grip:hover svg:first-child {
+    display: none;
+  }
+  .effect-row .effect-grip:hover svg:last-child {
+    display: block;
+  }
+  [data-stack-index][data-drag="moving"] {
+    opacity: 0.5;
+  }
+  [data-stack-index]:is([data-drag="before"], [data-drag="after"])::before {
+    content: "";
+    position: absolute;
+    inset-inline: 0;
+    height: 2px;
+    background: var(--forma-action);
+    top: -4px;
+  }
+  [data-stack-index][data-drag="after"]::before {
+    top: auto;
+    bottom: -4px;
+  }
+  .inspector-popup,
+  .effect-menu {
+    box-sizing: border-box;
+    position: fixed;
+    margin: 0;
+    padding: 0;
+    max-height: calc(100dvh - 24px);
+    max-width: calc(100vw - 24px);
+    overflow: auto;
+    overscroll-behavior: contain;
+    color: var(--text-primary);
+    background: var(--bg-elevated);
+    box-shadow: var(--shadow-popover);
+    border: 1px solid var(--border-subtle);
+    border-radius: 12px;
+    font-size: 12px;
+    z-index: 128;
+  }
+  .inspector-popup {
+    width: 252px;
+  }
+  .effect-header {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    padding: 6px 8px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--border-subtle);
+    background: var(--bg-elevated);
+    cursor: move;
+    user-select: none;
+    touch-action: none;
+  }
+  .effect-header .effect-type {
+    font-weight: 500;
+    padding: 0 5px;
+    gap: 6px;
+  }
+  .effect-body,
+  .liquid-controls {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
+  }
+  .effect-body {
+    padding: 12px;
+  }
+  .effect-body p {
+    color: var(--text-secondary);
+    margin: 0;
+    line-height: 1.5;
+  }
+  .effect-body .property-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    margin: 0;
+  }
+  .effect-body :is(.property-field, .paint-field) {
+    height: 28px;
+    min-height: 28px;
+    margin: 0;
+  }
+  .effect-body :is(.property-field, .paint-field) input {
+    font-size: 12px;
+    min-width: 0;
+  }
+  .effect-body .field-prefix {
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--text-secondary);
+    flex: none;
+  }
+  .effect-blur,
+  .liquid-adjust {
+    display: grid;
+    grid-template-columns: 54px minmax(0, 1fr);
+    align-items: center;
+    gap: 8px;
+  }
+  .effect-position {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    color: var(--text-secondary);
+  }
+  .effect-position span {
+    margin-right: auto;
+  }
+  .liquid-mode {
+    display: flex;
+    align-items: stretch;
+    gap: 2px;
+    background: var(--bg-input);
+    border-radius: 6px;
+    padding: 2px;
+  }
+  .liquid-mode :is(button, span) {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    height: 24px;
+    flex: 1;
+    font-size: 11px;
+    color: var(--text-secondary);
+    background: transparent;
+    border-radius: 5px;
+  }
+  .liquid-mode button:hover {
+    background: var(--bg-input-hover);
+  }
+  .liquid-mode button[aria-pressed="true"],
+  .liquid-mode span {
+    color: var(--forma-action);
+    background: var(--bg-elevated);
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.16);
+  }
+  .liquid-adjust {
+    grid-template-columns: 32px minmax(0, 1fr) 62px;
+  }
+  .liquid-adjust input[type="range"] {
+    width: 100%;
+    min-width: 0;
+    margin: 0;
+  }
+  .liquid-adjust .property-field input {
+    text-align: right;
+  }
+  .effect-menu {
+    width: 168px;
+    z-index: 129;
+    color: #fff;
+    background: var(--bg-menu);
+    border-color: rgb(255 255 255 / 12%);
+    padding: 6px;
+    border-radius: 10px;
+  }
+  .effect-menu button {
+    display: grid;
+    align-items: center;
+    grid-template-columns: 16px 1fr 14px;
+    text-align: left;
+    gap: 10px;
+    color: inherit;
+    height: 30px;
+    padding: 0 10px;
+    width: 100%;
+    font-size: 12px;
+    border-radius: 5px;
+    background: transparent;
+  }
+  .effect-menu button[aria-disabled="true"] {
+    color: #a2a4ae;
+    cursor: default;
+  }
+  .effect-menu button:focus:not([aria-disabled]) {
+    background: var(--forma-primary);
+    color: #fff;
+    outline: none;
+  }
+}
+
+@layer panels {
+  .stack-editor .paint-layer {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) repeat(3, 24px);
+    gap: 6px;
+    align-items: center;
+    margin-bottom: 6px;
+  }
+  .paint-layer > .icon-btn {
+    width: 24px;
+    height: 24px;
+    padding: 0;
+    color: var(--text-secondary);
+    background: transparent;
+  }
+  .paint-layer > button.paint-settings[aria-expanded="true"] {
+    color: var(--forma-action);
+    background: var(--bg-active);
+  }
+  .paint-layer .paint-settings[aria-keyshortcuts] {
+    touch-action: none;
+  }
+  .paint-layer .icon-btn:hover:not(:disabled) {
+    background: var(--bg-hover);
+  }
+  .paint-layer[data-visible="false"] .paint-field {
+    opacity: 0.7;
+  }
+  .paint-layer .paint-field {
+    gap: 5px;
+  }
+  .paint-layer .paint-field > input {
+    width: 0;
+    /* Reserve all six hex digits before letting a variable name use the
+       remaining space. This works across the compact/regular padding change. */
+    flex: 1 0 calc(6ch + 3px);
+    min-width: 0;
+    padding-inline: 0;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    letter-spacing: normal;
+  }
+  .paint-layer .paint-field .paint-alpha-input {
+    width: 30px;
+    min-width: 0;
+    padding: 0;
+  }
+  .paint-layer .paint-gradient {
+    display: flex;
+    justify-content: flex-start;
+    gap: 6px;
+    align-items: center;
+    padding: 0;
+    min-width: 0;
+    flex: 1;
+    height: 100%;
+    font-size: 12px;
+    color: var(--text-primary);
+  }
+  .paint-gradient i {
+    width: 18px;
+    height: 18px;
+    border-radius: 4px;
+    box-shadow: inset 0 0 0 1px var(--border-subtle);
+    flex: none;
+  }
+  .paint-gradient span {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .paint-layer .paint-gradient + span {
+    display: flex;
+    align-items: center;
+    border-left: 1px solid var(--border-subtle);
+    font-size: 11px;
+    padding-left: 4px;
+    color: var(--text-secondary);
+  }
+  .paint-layer .paint-gradient + span > input {
+    width: 32px;
+    padding: 0;
+    text-align: right;
+    margin: 0;
+    background: transparent;
+    border: none;
+  }
+  .inspector-popup.paint-popup {
+    width: 284px;
+  }
+  .paint-popup .effect-header strong {
+    font-size: 12px;
+    font-weight: 600;
+    padding-left: 4px;
+  }
+  .paint-popup .mode-row {
+    display: grid;
+    grid-template-columns: 60px minmax(0, 1fr);
+    gap: 6px;
+    align-items: center;
+    margin: 0;
+  }
+  .paint-popup .gradient-editor {
+    min-width: 0;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
+  }
+  .paint-popup .gradient-preview,
+  .paint-popup .gradient-stop-row {
+    margin: 0;
+  }
+  .paint-popup .gradient-stop-row > input {
+    height: 28px;
+  }
+  .paint-popup .mode-row > span {
+    color: var(--text-secondary);
+  }
+  .paint-popup :is(.mode-row > select, .mode-row > input, .gradient-variable) {
+    max-width: 100%;
+    width: 100%;
+    min-width: 0;
+    height: 28px;
+    color: var(--text-primary);
+    background-color: var(--bg-input);
+    font-size: 12px;
+  }
+  .inspector-popup select {
+    padding-inline: 8px 24px;
+  }
+  .effect-blur .property-field > select {
+    max-width: 78px;
+    font-size: 11px;
+    height: 24px;
+  }
+  .ds-dialog .effect-inspector {
+    min-width: 0;
+  }
+  .ds-dialog .effect-inspector > .section-title {
+    margin-bottom: 6px;
+  }
+  .ds-dialog .effect-inspector .section-actions {
+    display: inline-flex;
+    margin-left: auto;
+  }
+  .ds-dialog .effect-inspector .effect-row .effect-name {
+    height: 28px;
+  }
+
+  .inspector-popup .token-binding > button {
+    height: 22px;
+    min-width: 22px;
+    padding-inline: 4px;
+  }
+  .inspector-popup .token-binding.bound .binding-trigger > span {
+    max-width: 48px;
+  }
+  .inspector-popup .property-field > input {
+    flex: 1;
+  }
+  .inspector-popup .field-prefix.scrubbable {
+    height: 100%;
+    display: flex;
+    align-items: center;
+    touch-action: none;
+  }
+  .inspector-popup .field-prefix.scrubbable:hover {
+    color: var(--forma-action);
+  }
+  .inspector-popup .effect-blur:has(.token-binding.bound) {
+    grid-template-columns: 32px minmax(0, 1fr);
+  }
+}
+
+@layer panels {
+  .right-panel section.is-collapsed-section > .stack-editor > .section-title {
+    margin-bottom: 0;
+  }
+  .right-panel .base-paint-row {
+    container: base-paint / inline-size;
+    gap: 6px;
+  }
+  /* Keep the two actions on the same columns as paints and effects.
+     A bound token needs less space immediately around its own buttons. */
+  .base-paint-row:has(> .token-binding.bound) {
+    gap: 2px;
+  }
+  .base-paint-row:has(> .token-binding.bound) > .icon-btn + .icon-btn {
+    margin-inline-start: 4px;
+  }
+  .base-paint-row .paint-field {
+    flex: 1;
+    min-width: 0;
+  }
+  .base-paint-row > .icon-btn {
+    flex: 0 0 24px;
+  }
+  .base-paint-row .paint-field:has(> input) {
+    flex: 1 0 auto;
+  }
+  .base-paint-row .token-binding.bound,
+  .right-panel .base-paint-row .token-binding.bound > .binding-trigger {
+    min-width: 0;
+    flex-shrink: 1;
+  }
+  .right-panel .paint-field:has(> button:focus-visible) {
+    border-color: transparent;
+  }
+  .right-panel .paint-field > .paint-gradient:focus-visible {
+    outline: 1px solid var(--inspector-action);
+    outline-offset: 0;
+    border-radius: 4px;
+    padding-inline: 3px;
+    margin-inline: -3px;
+  }
+  .base-paint-row .paint-gradient[aria-expanded="true"] {
+    color: var(--forma-action);
+  }
+  .base-paint-row[data-visible="mixed"] .icon-btn[aria-pressed] {
+    color: var(--forma-action);
+  }
+  @container base-paint (max-width: 264px) {
+    .base-paint-row .token-binding.bound > .binding-trigger > span {
+      display: none;
+    }
+  }
+  @container base-paint (max-width: 300px) {
+    .right-panel .base-paint-row .token-binding.bound > button {
+      min-width: 20px;
+      padding-inline: 2px;
+      gap: 3px;
+    }
+    .right-panel .base-paint-row .paint-field {
+      gap: 4px;
+      padding-inline: 4px;
+    }
+    .base-paint-row .paint-field .paint-alpha-input {
+      width: 26px;
+    }
+  }
+}

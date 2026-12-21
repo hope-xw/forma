@@ -6,11 +6,9 @@ import {
   type WorkspaceScopeFence,
 } from "../application/ports/libraries";
 
-import { z } from "zod";
 import { query, transactionDone } from "./indexed-db";
 import {
   isSafeIdentifierKey,
-  migratedLibraryId,
   parseLibrary,
   type ComponentLibrary,
 } from "../domain/library-schema";
@@ -65,33 +63,46 @@ export function setEnabledBuiltinLibraries(
   return enabled;
 }
 
-const sourceKinds = z.enum(["json", "figma", "sketch", "packaged"]);
-const storedRecord = z.object({
-  id: z.string(),
-  name: z.string(),
-  revision: z.number().int().nonnegative(),
-  savedAt: z.iso.datetime(),
-  sourceKind: sourceKinds,
-  componentCount: z.number().int().nonnegative(),
-  variantCount: z.number().int().nonnegative(),
-  library: z.unknown(),
-});
-const variantCount = (library: ComponentLibrary) =>
-  library.components.reduce(
-    (sum, component) => sum + component.variants.length,
-    0,
-  );
+import {
+  database,
+  storeName,
+  fenceStore,
+  readRecord,
+  recoverLegacyLibrary,
+  catalogRequest,
+  sourceKinds,
+  variantCount,
+  type FenceRow,
+} from "./catalog-database";
+import { readFences, reconcileFences } from "./workspace-fences";
+import {
+  authorizeFileCommit,
+  isFileCommitAuthorized,
+  acknowledgeFileCommit,
+} from "./file-ledger";
+import { fileRecovery } from "./workspace-persistence";
+export {
+  beginWorkspaceScopeFence,
+  endWorkspaceScopeFence,
+  bumpWorkspaceScopeFence,
+  registerFenceOpStatusChecker,
+} from "./workspace-fences";
+export {
+  type FenceClaimLocation,
+  isFallbackFenceOp,
+  fallbackFenceOpActive,
+  verifyFallbackFenceClaim,
+  withFenceOpClaim,
+} from "./fence-claims";
 
-const fenceStore = "fences";
 const sourceChanged = "所属项目空间或源文件状态已变更，请刷新后重试";
 const fenceChanged = "所属项目空间已变更，请重新确认目标组件库后再沉淀";
-type FenceScope = { fileKey?: string; projectId?: string | null };
 type CatalogFileGuard = (
   fileKey: string,
   expectedDocId?: string,
   expectedDocumentEpoch?: number,
 ) => Promise<"ok" | "changed" | "unavailable">;
-let catalogFileGuard: CatalogFileGuard;
+let catalogFileGuard: CatalogFileGuard = fileRecovery.checkCatalogFile;
 export function registerCatalogFileGuard(guard: CatalogFileGuard) {
   catalogFileGuard = guard;
 }
@@ -100,210 +111,12 @@ async function verifyCatalogFile(
   expectedDocId?: string,
   expectedDocumentEpoch?: number,
 ) {
-  const guard =
-    catalogFileGuard ?? (await import("./storage")).checkCatalogFile;
-  if ((await guard(fileKey, expectedDocId, expectedDocumentEpoch)) !== "ok")
+  if (
+    (await catalogFileGuard(fileKey, expectedDocId, expectedDocumentEpoch)) !==
+    "ok"
+  )
     throw new Error(sourceChanged);
 }
-type FenceRow = {
-  id: string;
-  __formaFence: true;
-  epoch: number;
-  inFlightOps: string[];
-};
-const memoryFences = new Map<string, FenceRow>();
-function emptyFence(id: string): FenceRow {
-  return { id, __formaFence: true, epoch: 0, inFlightOps: [] };
-}
-function fenceKeys({ fileKey, projectId }: FenceScope) {
-  const keys: string[] = [];
-  if (fileKey !== undefined) keys.push("file:" + fileKey);
-  if (projectId) keys.push("project:" + projectId);
-  return keys;
-}
-async function readFences(
-  scope: FenceScope,
-  store?: IDBObjectStore,
-): Promise<FenceRow[]> {
-  return Promise.all(
-    fenceKeys(scope).map(async (id) => {
-      const row = store ? await query(store.get(id)) : memoryFences.get(id);
-      if (row === undefined) return emptyFence(id);
-      if (
-        row.__formaFence !== true ||
-        !Number.isSafeInteger(row.epoch) ||
-        !Array.isArray(row.inFlightOps) ||
-        !row.inFlightOps.every((id: unknown) => typeof id === "string")
-      )
-        throw new Error("项目归属校验记录损坏");
-      return row;
-    }),
-  );
-}
-
-type FenceOpStatus = "active" | "completed" | "abandoned";
-let checkStoredFenceOp: ((id: string) => Promise<FenceOpStatus>) | undefined;
-export function registerFenceOpStatusChecker(
-  check: (opId: string) => Promise<FenceOpStatus>,
-) {
-  checkStoredFenceOp = check;
-}
-// Without Web Locks a different tab cannot see this module's active operations.
-// Keep a renewable claim in the mutation's own database. A resumed writer must
-// still own that claim in its commit transaction after a peer reclaimed it.
-export type FenceClaimLocation = {
-  db: IDBDatabase;
-  store: string;
-  key: string;
-  initial: Record<string, unknown>;
-  inlineKey: boolean;
-};
-const claimDuration = 15_000;
-async function changeFenceClaim(
-  location: FenceClaimLocation,
-  id: string,
-  action: "begin" | "renew" | "status" | "release",
-) {
-  const tx = location.db.transaction(location.store, "readwrite");
-  const store = tx.objectStore(location.store);
-  const done = transactionDone(tx);
-  const [active] = await Promise.all([
-    (async () => {
-      const row = (await query(store.get(location.key))) ?? location.initial;
-      const claims: Record<string, number> = { ...row.fenceClaims };
-      const now = Date.now();
-      const wasActive = claims[id] > now;
-      // Expiration is irreversible once observed, even after a clock adjustment.
-      for (const [key, expires] of Object.entries(claims))
-        if (expires <= now) delete claims[key];
-      if (action === "begin" || (action === "renew" && wasActive))
-        claims[id] = now + claimDuration;
-      if (action === "release") delete claims[id];
-      if (
-        action === "begin" ||
-        (action === "renew" && wasActive) ||
-        Object.keys(claims).length !== Object.keys(row.fenceClaims ?? {}).length
-      ) {
-        const next = { ...row, fenceClaims: claims };
-        if (location.inlineKey) store.put(next);
-        else store.put(next, location.key);
-      }
-      return wasActive;
-    })(),
-    done,
-  ]);
-  return active;
-}
-export const isFallbackFenceOp = (opId: string) => opId.includes(":lease:");
-export async function fallbackFenceOpActive(
-  location: FenceClaimLocation,
-  id: string,
-) {
-  return changeFenceClaim(location, id, "status");
-}
-export function verifyFallbackFenceClaim(
-  row: { fenceClaims?: Record<string, number> } | undefined,
-  id: string,
-) {
-  if (isFallbackFenceOp(id) && !row?.fenceClaims?.[id])
-    throw new Error("项目归属变更已过期，请重试");
-}
-export async function withFenceOpClaim<T>(
-  location: FenceClaimLocation | undefined,
-  kind: "memory" | "delete",
-  task: (id: string) => Promise<T>,
-): Promise<T> {
-  const uuid = crypto.randomUUID();
-  if (
-    !location ||
-    (typeof globalThis.navigator?.locks?.query === "function" &&
-      typeof globalThis.navigator?.locks?.request === "function")
-  )
-    return task(kind + ":" + uuid);
-  const id = kind + ":lease:" + uuid;
-  await changeFenceClaim(location, id, "begin");
-  const timer = setInterval(() => {
-    void changeFenceClaim(location, id, "renew").catch(() => {});
-  }, claimDuration / 3);
-  try {
-    return await task(id);
-  } finally {
-    clearInterval(timer);
-    await changeFenceClaim(location, id, "release").catch(() => {});
-  }
-}
-type FenceOwner = { release: () => void; finished?: Promise<unknown> };
-const activeFenceOps = new Map<string, FenceOwner>();
-async function fenceOpStatus(id: string): Promise<FenceOpStatus> {
-  if (activeFenceOps.has(id)) return "active";
-  const locks = globalThis.navigator?.locks;
-  if (
-    locks?.query &&
-    (await locks.query()).held?.some(
-      (lock) => lock.name === "forma:fence-op:" + id,
-    )
-  )
-    return "active";
-  // Catalog-only readers can load the storage checker on first orphan.
-  const check =
-    checkStoredFenceOp ??
-    (await import("./project-memory-store")).checkWorkspaceFenceOp;
-  return check(id);
-}
-
-async function mutateFences(
-  scope: FenceScope,
-  change: (row: FenceRow) => FenceRow,
-) {
-  if (typeof indexedDB === "undefined") {
-    for (const id of fenceKeys(scope))
-      memoryFences.set(id, change(memoryFences.get(id) ?? emptyFence(id)));
-    return;
-  }
-  const tx = (await database()).transaction(fenceStore, "readwrite");
-  const done = transactionDone(tx);
-  void done.catch(() => {});
-  const store = tx.objectStore(fenceStore);
-  try {
-    for (const row of await readFences(scope, store)) {
-      const next = change(row);
-      if (next !== row) store.put(next);
-    }
-    await done;
-  } catch (error) {
-    try {
-      tx.abort();
-    } catch {
-      /* already finished */
-    }
-    throw error;
-  }
-}
-
-// Cross-database status reads happen outside the catalog transaction. Only retire
-// the specific immutable operation IDs observed, preserving any later begin.
-async function reconcileFences(scope: FenceScope): Promise<FenceRow[]> {
-  for (;;) {
-    const store =
-      typeof indexedDB === "undefined"
-        ? undefined
-        : (await database()).transaction(fenceStore).objectStore(fenceStore);
-    const rows = await readFences(scope, store);
-    const ids = new Set(rows.flatMap((row) => row.inFlightOps));
-    const retired = new Set<string>();
-    for (const id of ids)
-      if ((await fenceOpStatus(id)) !== "active") retired.add(id);
-    if (!retired.size) return rows;
-    await mutateFences(scope, (row) => {
-      const remaining = row.inFlightOps.filter((id) => !retired.has(id));
-      const removed = row.inFlightOps.length - remaining.length;
-      return removed
-        ? { ...row, inFlightOps: remaining, epoch: row.epoch + removed }
-        : row;
-    });
-  }
-}
-
 export async function readWorkspaceScopeFence(
   fileKey: string,
   projectId?: string | null,
@@ -324,67 +137,6 @@ export async function readWorkspaceScopeFence(
   };
 }
 
-export async function beginWorkspaceScopeFence(
-  scope: FenceScope,
-  opId: string = crypto.randomUUID(),
-): Promise<string> {
-  await reconcileFences(scope);
-  const begin = async () => {
-    await mutateFences(scope, (row) => ({
-      ...row,
-      epoch: row.epoch + 1,
-      inFlightOps: [...row.inFlightOps, opId],
-    }));
-    return opId;
-  };
-  let release!: () => void;
-  const lifetime = new Promise<void>((resolve) => {
-    release = resolve;
-  });
-  const owner: FenceOwner = { release };
-  activeFenceOps.set(opId, owner);
-  try {
-    const locks = globalThis.navigator?.locks;
-    if (!locks?.request) return await begin();
-    return await new Promise<string>((resolve, reject) => {
-      owner.finished = locks
-        .request("forma:fence-op:" + opId, { mode: "exclusive" }, async () => {
-          resolve(await begin());
-          await lifetime;
-        })
-        .catch(reject);
-    });
-  } catch (error) {
-    activeFenceOps.delete(opId);
-    release();
-    throw error;
-  }
-}
-export async function endWorkspaceScopeFence(
-  scope: FenceScope,
-  opId: string,
-): Promise<void> {
-  try {
-    await mutateFences(scope, (row) =>
-      row.inFlightOps.includes(opId)
-        ? {
-            ...row,
-            epoch: row.epoch + 1,
-            inFlightOps: row.inFlightOps.filter((id) => id !== opId),
-          }
-        : row,
-    );
-  } finally {
-    const owner = activeFenceOps.get(opId);
-    owner?.release();
-    await owner?.finished;
-    activeFenceOps.delete(opId);
-  }
-}
-export async function bumpWorkspaceScopeFence(scope: FenceScope) {
-  await mutateFences(scope, (row) => ({ ...row, epoch: row.epoch + 1 }));
-}
-
 class LibraryStageUnavailable extends Error {}
 class LibraryStageConflict extends Error {}
 class FenceInFlightError extends LibraryStageConflict {}
@@ -399,157 +151,6 @@ function checkFence(
     (expected.projectId && project.epoch !== expected.projectEpoch)
   )
     throw new LibraryStageConflict(fenceChanged);
-}
-
-function readRecord(raw: unknown): WorkspaceLibraryRecord | undefined {
-  try {
-    const record = storedRecord.parse(raw);
-    const library = parseLibrary(record.library);
-    if (
-      record.id === library.id &&
-      record.name === library.name &&
-      record.revision === library.revision &&
-      record.componentCount === library.components.length &&
-      record.variantCount === variantCount(library)
-    )
-      return { ...record, library };
-  } catch {
-    // One damaged snapshot must not hide other libraries in the catalog.
-  }
-}
-
-const storeName = "libraries";
-let opening: Promise<IDBDatabase> | undefined;
-
-function database(): Promise<IDBDatabase> {
-  if (opening) return opening;
-  opening = new Promise<IDBDatabase>((resolve, reject) => {
-    const request = indexedDB.open("forma-workspace-libraries-v1", 2);
-    let blocked = false;
-    request.onblocked = () => {
-      blocked = true;
-      reject(new Error("组件库仓库被其他窗口占用"));
-    };
-    request.onerror = () => reject(request.error);
-    request.onupgradeneeded = (event) => {
-      if (!request.result.objectStoreNames.contains(storeName))
-        request.result.createObjectStore(storeName, { keyPath: "id" });
-      const fences = request.result.createObjectStore(fenceStore, {
-        keyPath: "id",
-      });
-      if (event.oldVersion === 1) {
-        const cursor = request.transaction!.objectStore(storeName).openCursor();
-        cursor.onsuccess = () => {
-          const item = cursor.result;
-          if (!item) return;
-          const row = item.value;
-          const prefix = "__forma_fence__:";
-          if (
-            row?.__formaFence === true &&
-            typeof item.key === "string" &&
-            item.key.startsWith(prefix) &&
-            !readRecord(row)
-          ) {
-            // Invalidate every v1 publisher. An old connection cannot write past the upgrade.
-            fences.put({
-              ...emptyFence(item.key.slice(prefix.length)),
-              epoch: (Number.isSafeInteger(row.epoch) ? row.epoch : 0) + 1,
-            });
-            item.delete();
-          }
-          item.continue();
-        };
-      }
-    };
-    request.onsuccess = () => {
-      const db = request.result;
-      if (blocked) {
-        db.close();
-        return;
-      }
-      db.onversionchange = () => {
-        opening = undefined;
-        db.close();
-      };
-      db.onclose = () => {
-        opening = undefined;
-      };
-      resolve(db);
-    };
-  }).catch((error) => {
-    opening = undefined;
-    throw error;
-  });
-  return opening;
-}
-
-async function catalogRequest<T>(
-  mode: IDBTransactionMode,
-  operation: (store: IDBObjectStore) => IDBRequest<T>,
-): Promise<T> {
-  const db = await database();
-  return new Promise<T>((resolve, reject) => {
-    const tx = db.transaction(storeName, mode);
-    const request = operation(tx.objectStore(storeName));
-    tx.oncomplete = () => resolve(request.result);
-    tx.onerror = (event) =>
-      reject(
-        (event?.target as IDBRequest | null)?.error ??
-          tx.error ??
-          new Error("工作区事务失败"),
-      );
-    tx.onabort = () => reject(tx.error ?? new Error("工作区事务已取消"));
-  });
-}
-
-// Keep an alias under the retired key so old project bindings survive both the
-// migration and a collision with a designer's existing safe library ID.
-async function recoverLegacyLibrary(
-  id: string,
-): Promise<WorkspaceLibraryRecord | null> {
-  const db = await database();
-  const tx = db.transaction(storeName, "readwrite");
-  const done = transactionDone(tx);
-  void done.catch(() => {});
-  const store = tx.objectStore(storeName);
-  try {
-    const raw = await query(store.get(id));
-    let record: WorkspaceLibraryRecord | undefined;
-    if (
-      raw?.redirectTo &&
-      typeof raw.redirectTo === "string" &&
-      isSafeIdentifierKey(raw.redirectTo)
-    )
-      record = readRecord(await query(store.get(raw.redirectTo)));
-    else if (raw) {
-      const base = migratedLibraryId(id);
-      let target = base;
-      for (
-        let suffix = 2;
-        (await query(store.getKey(target))) !== undefined;
-        suffix++
-      )
-        target = base + "-" + suffix;
-      if (raw.id === id && raw.library?.id === id)
-        record = readRecord({
-          ...raw,
-          id: target,
-          library: { ...raw.library, id: target },
-        });
-      if (!record) throw new Error("工作区组件库记录损坏");
-      store.put(record);
-      store.put({ id, redirectTo: target });
-    }
-    await done;
-    return record ?? null;
-  } catch (error) {
-    try {
-      tx.abort();
-    } catch {
-      /* already complete */
-    }
-    throw error;
-  }
 }
 
 // Memory-only saves and uncommitted deletes shadow older entries in the catalog list.
@@ -865,7 +466,6 @@ async function finalizeLibraryStage(db: IDBDatabase, stage: LibraryStage) {
     pending.delete(result.id);
     memory.set(result.id, result);
   }
-  const { acknowledgeFileCommit } = await import("./storage");
   await acknowledgeFileCommit(stage.commitId).catch(() => {});
   return structuredClone(result);
 }
@@ -894,7 +494,6 @@ async function reconcileLibraryStages(libraryId?: string) {
 }
 
 async function reconcileLibraryStage(db: IDBDatabase, stage: LibraryStage) {
-  const { isFileCommitAuthorized } = await import("./storage");
   const expired = stage.createdAt + libraryStageGraceMs <= Date.now();
   const state = await isFileCommitAuthorized(stage.commitId);
   if (state === "unavailable")
@@ -912,7 +511,6 @@ async function reconcileLibraryStage(db: IDBDatabase, stage: LibraryStage) {
           { cause: error },
         );
       await discardLibraryStage(db, stage);
-      const { acknowledgeFileCommit } = await import("./storage");
       await acknowledgeFileCommit(stage.commitId).catch(() => {});
     }
   } else if (
@@ -979,7 +577,6 @@ async function retryPublication(
     transactionDone(tx),
   ]);
   if (applied || !stage) return applied;
-  const { isFileCommitAuthorized } = await import("./storage");
   const status = await isFileCommitAuthorized(commitId);
   if (status === "authorized") return finalizeLibraryStage(db, stage);
   // A peer may have atomically replaced the stage with its outcome, then acknowledged
@@ -1016,8 +613,6 @@ async function saveScopedLibrary(
 ) {
   const db = await database();
   const commitId = callerCommitId ?? "cat-" + crypto.randomUUID();
-  const { authorizeFileCommit, isFileCommitAuthorized, acknowledgeFileCommit } =
-    await import("./storage");
   await verifyCatalogFile(
     fence.fileKey,
     fence.expectedDocId,
@@ -1139,11 +734,7 @@ export async function saveWorkspaceLibraryIfUnchanged(
         fence.expectedDocId,
         fence.expectedDocumentEpoch,
       );
-      await reconcileFences(fence);
-      checkFence(
-        fence,
-        fenceKeys(fence).map((id) => memoryFences.get(id) ?? emptyFence(id)),
-      );
+      checkFence(fence, await reconcileFences(fence));
       // A concurrent retry may have completed while the fence was checked.
       if (commitId !== undefined) outcome = sessionOutcomes.get(commitId);
     }

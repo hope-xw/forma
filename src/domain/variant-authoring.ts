@@ -1,4 +1,3 @@
-import { z } from "zod";
 import { localMasters } from "./component-masters";
 import { createLibraryFromSelection } from "./library";
 import { referencedComponents } from "./component-slots";
@@ -12,48 +11,8 @@ import {
 import { createNode, type DesignDocument, type DesignNode } from "./document";
 import { layoutBounds } from "./geometry";
 import type { ComponentVariant, ExposedProperty } from "./library-schema";
-
-const id = z.string().min(1).max(128);
-const axisName = z
-  .string()
-  .trim()
-  .min(1)
-  .max(128)
-  .refine((name) => !["__proto__", "constructor", "prototype"].includes(name));
-const valueName = z.string().trim().min(1).max(200);
-export const variantOperations = [
-  z.object({
-    type: z.literal("addComponentVariant"),
-    id,
-    newId: id,
-    variantId: id,
-    axis: axisName,
-    value: valueName,
-    defaultValue: valueName.optional(),
-  }),
-  z.object({
-    type: z.literal("editVariantProperty"),
-    id,
-    axis: axisName,
-    newAxis: axisName,
-    value: valueName,
-  }),
-  z.object({ type: z.literal("unlinkComponentVariant"), id }),
-  z.object({ type: z.literal("arrangeComponentSet"), id }),
-  z.object({ type: z.literal("includeSetDrawing"), id, setId: id }),
-  z.object({
-    type: z.literal("createVariantSet"),
-    canvas: z.literal(true).optional(),
-    libraryId: id,
-    name: valueName,
-    axis: axisName,
-    members: z
-      .array(z.object({ id, value: valueName, variantId: id }))
-      .min(2)
-      .max(200),
-  }),
-] as const;
-type Change = z.infer<(typeof variantOperations)[number]>;
+import type { VariantChange as Change } from "./transaction-schema";
+export { variantOperations } from "./transaction-schema";
 
 function uniqueCombinations(variants: ComponentVariant[]) {
   const seen = new Set<string>();

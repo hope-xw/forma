@@ -1,4 +1,4 @@
-import type { DesignDocument, DesignNode } from "./document";
+import type { DesignDocument, DesignNode } from "./document-schema";
 export interface NodeDelta {
   dx: number;
   dy: number;

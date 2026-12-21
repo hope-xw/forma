@@ -257,6 +257,20 @@ export const TextSpacing = symbol("TextSpacing", {
 export const TextLeading = symbol("TextLeading", {
   line: "M7 3h7M7 8h5m-5 5h7M3 2v12m-2-2 2 2 2-2M1 4l2-2 2 2",
 });
+export const DropShadow = symbol("DropShadow", {
+  line: "M3 3h10v8H3Z",
+  solid: "M3 12.5h10V14H3z",
+});
+export const InnerShadow = symbol("InnerShadow", {
+  line: "M3 3h10v10H3Z",
+  solid: "M4.5 4.5h7V6h-7z",
+});
+export const GlassLens = symbol("GlassLens", {
+  line: "M14 8a6 6 0 1 1-12 0 6 6 0 0 1 12 0ZM4.6 7.3a3.5 3.5 0 0 1 2.7-2.7m4.1 4.1a3.5 3.5 0 0 1-2.7 2.7",
+});
+export const GripVertical = symbol("GripVertical", {
+  base: Lucide.GripVertical,
+});
 export const LayerBlur = symbol("LayerBlur", {
   line: "M8 2a6 6 0 1 0 0 12",
   solid:

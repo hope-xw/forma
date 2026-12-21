@@ -1,6 +1,6 @@
 import { z } from "zod";
 import { styleSchema } from "./node";
-import { variableProperties } from "./design-properties";
+import { variableProperties } from "./variable-properties";
 const id = z.string().min(1).max(128);
 export const variableValueSchema = z.union([
   z.string().max(10000),

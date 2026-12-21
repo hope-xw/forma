@@ -21,7 +21,7 @@ export const mobileGlassInk: ReadonlyMap<string, string> = new Map([
 // Mobile r2 authored its glass as a translucent base plus a backdrop blur.
 // Keep that base in the file for older readers and when the effect is hidden.
 export function mobileGlassPreset(s: NodeStyle): LiquidGlass | undefined {
-  if (!s.backdropBlur) return;
+  if (!s.backdropBlur || s.suppressLegacyGlass) return;
   if (Math.min(s.width, s.height) <= 54 || (s.fillOpacity ?? 1) < 0.4)
     return {
       ...glassPresets.clear,
@@ -62,36 +62,48 @@ export function liquidGlassFor(
 ): LiquidGlass | undefined {
   if (n.style.liquidGlass) return n.style.liquidGlass;
   if (
+    n.style.suppressLegacyGlass ||
     !n.style.backdropBlur ||
     n.style.backdropBlurVisible === false ||
-    !n.templateKey ||
-    n.styleBindings?.effect
+    n.styleBindings?.effect ||
+    !hasLegacyGlassSource(n, doc, true)
   )
     return;
+  return mobileGlassPreset(n.style);
+}
+
+// Only old Forma Mobile components can infer a glass from the background.
+// An explicit edit may change the radius before the document is read again.
+export function hasLegacyGlassSource(
+  n: DesignNode,
+  doc: DesignDocument,
+  requireOriginalRadius = false,
+) {
+  if (!n.templateKey) return false;
   let owner: DesignNode | undefined = n;
   while (owner && !owner.instance && owner.templateKey !== "root")
     owner = findLayer(doc, owner.parentId);
   if (!owner?.instance) {
-    if (owner?.id === "root" && owner.variableModes?.["mobile-appearance"])
-      return mobileGlassPreset(n.style);
-    return;
+    return Boolean(
+      owner?.id === "root" && owner.variableModes?.["mobile-appearance"],
+    );
   }
   // A designer can add ordinary backdrop blur to the Solid variant. Only
   // infer a missing material for the original glass layer in the saved r2
   // definition, never for a new or hidden blur in an instance.
   const ref = owner.instance;
-  if (ref.libraryId !== "forma-mobile-v1") return;
+  if (ref.libraryId !== "forma-mobile-v1") return false;
   const library = doc.libraries?.[ref.libraryId];
-  if (library?.revision !== 2) return;
+  if (library?.revision !== 2) return false;
   const original = library.components
     .find((c) => c.id === ref.componentId)
     ?.variants.find((v) => v.id === ref.variantId)
     ?.nodes.find((t) => t.templateKey === n.templateKey);
-  if (
-    original?.style.backdropBlur !== n.style.backdropBlur ||
-    original?.style.liquidGlass?.visible === false ||
-    original?.style.backdropBlurVisible === false
-  )
-    return;
-  return mobileGlassPreset(n.style);
+  return Boolean(
+    original?.style.backdropBlur &&
+    (!requireOriginalRadius ||
+      original.style.backdropBlur === n.style.backdropBlur) &&
+    original.style.liquidGlass?.visible !== false &&
+    original.style.backdropBlurVisible !== false,
+  );
 }

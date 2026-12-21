@@ -2,6 +2,7 @@ import { useEditorCommands } from "./useEditorCommands";
 import { PanelIntentContext } from "./usePanelIntent";
 import { PluginDialog } from "./PluginDialog";
 import { whenFocusLeaves, onDetailsToggle, openPicker } from "./react-events";
+import { keepInspectorFocus } from "./inspector-keys";
 import {
   useApp,
   useCanvasChatDraft,
@@ -11,6 +12,7 @@ import {
 import { UNIFIED_FRAME_PRESET_GROUPS } from "./FramePresets";
 
 import "./inspector-controls.css";
+import "./effect-inspector.css";
 import { FormaLogo } from "./FormaLogo";
 import { compareProtectedFlow } from "../domain/protected-flow";
 import { sourceNameFonts } from "./SourceName";
@@ -727,6 +729,7 @@ export function App(props: AppProps) {
             </button>
             <button
               className="primary header-export-btn"
+              aria-label="导出 React 项目"
               data-tip="导出独立 React 工程"
               data-tip-desc="打包选中画板与原型依赖为可直接构建的 Vite + TS ZIP"
               data-tip-side="bottom"
@@ -1057,6 +1060,8 @@ export function App(props: AppProps) {
         />
         <aside
           ref={refs.rightPanelRef}
+          tabIndex={-1}
+          onClick={keepInspectorFocus}
           id={state.rightPanelId}
           className={`right-panel ${devMode ? "is-dev-mode" : ""}`}
           hidden={!state.showRight}

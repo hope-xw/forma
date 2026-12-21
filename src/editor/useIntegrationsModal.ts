@@ -1,6 +1,6 @@
 import { useEditorPort } from "./useEditorPort";
 import { useState } from "react";
-import { validateProposal, type Transaction } from "../agent/provider";
+import { validateProposal, type Transaction } from "../domain/proposal";
 import { extractCreatedRootIds } from "../application/agent-session";
 import type { BridgeTabSummary } from "../application/external-bridge";
 import type { DesignDocument } from "../domain/document";

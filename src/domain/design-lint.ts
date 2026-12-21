@@ -1,5 +1,6 @@
+import { visibleBaseFill } from "./symbol-background";
 import type { DesignDocument, DesignNode } from "./document";
-import type { Operation } from "./commands";
+import type { Operation } from "./transaction-schema";
 import type { ReusableStyle } from "./design-system-schema";
 import {
   hexToRgb,
@@ -132,7 +133,7 @@ function effectiveBackground(
   let bg = pageBase;
   for (const layer of chain) {
     if (["text", "group", "vector", "slice"].includes(layer.type)) continue;
-    const resolved = resolveNode(doc, layer, byId);
+    const resolved = visibleBaseFill(resolveNode(doc, layer, byId));
     const fillHex =
       resolved.fillToken && doc.tokens[resolved.fillToken]
         ? doc.tokens[resolved.fillToken].value
@@ -314,7 +315,7 @@ export function checkDesigns(
 
   // 1-3: Per-node checks
   for (const node of targets) {
-    const resolved = resolveNode(doc, node, byId);
+    const resolved = visibleBaseFill(resolveNode(doc, node, byId));
     const locked = isLocked(doc, node.id);
     const modes = system ? effectiveModes(doc, node, byId) : {};
 

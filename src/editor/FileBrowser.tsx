@@ -12,7 +12,7 @@ import {
 } from "./useFileBrowser";
 
 import { lazy, Suspense } from "react";
-import { projectScopeId, type ProjectSpace } from "../agent/project-memory";
+import { projectScopeId, type ProjectSpace } from "../domain/project-memory";
 
 import {
   Plus,

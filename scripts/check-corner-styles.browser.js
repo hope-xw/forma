@@ -2,17 +2,8 @@ async (page) => {
   const { strict: assert } = await import("node:assert");
   const { PNG } = (await import("playwright-core/lib/utilsBundle")).default;
   const { readFile } = await import("node:fs/promises");
-  const { resolve } = await import("node:path");
-  const { pathToFileURL } = await import("node:url");
-  const { createRequire } = await import("node:module");
-  const source = pathToFileURL(
-    resolve(
-      process.env.FORMA_REPO_ROOT ?? process.cwd(),
-      "scripts/browser-checks/corner-study.mjs",
-    ),
-  );
-  const { cornerStudy } = await import(source);
-  const { unzipSync, strFromU8 } = createRequire(source)("fflate");
+  const { cornerStudy } = await import("./browser-checks/corner-study.mjs");
+  const { unzipSync, strFromU8 } = await import("fflate");
   const output = "output/playwright/corner-styles";
   const errors = [];
   page.on("pageerror", (error) => errors.push(error.message));

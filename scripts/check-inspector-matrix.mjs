@@ -336,6 +336,65 @@ function measure(panel) {
   const rect = panel.getBoundingClientRect();
   const issues = [],
     checks = [];
+  // A control can fit while its second line crosses the divider. Compare
+  // actual text fragments with their boxes and with adjacent controls.
+  // Ignore closed details (some engines still return ranges inside them)
+  // and the sticky tab strip, which deliberately covers scrolled content.
+  function rendered(el) {
+    if (
+      el.closest(
+        "details:not([open]) > :not(summary), .inspector-tabs, [hidden], .sr-only, svg, style",
+      )
+    )
+      return false;
+    return el.checkVisibility({
+      opacityProperty: true,
+      visibilityProperty: true,
+    });
+  }
+  function intersects(a, b) {
+    return (
+      Math.min(a.right, b.right) - Math.max(a.left, b.left) > 1.5 &&
+      Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top) > 2
+    );
+  }
+  const text = [],
+    truncated = [];
+  const walker = document.createTreeWalker(panel, NodeFilter.SHOW_TEXT);
+  for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+    const label = node.textContent.trim();
+    const el = node.parentElement;
+    if (!label || el.closest("select,option,textarea") || !rendered(el))
+      continue;
+    const range = document.createRange();
+    range.selectNodeContents(node);
+    for (const line of range.getClientRects()) {
+      if (!line.width || !line.height) continue;
+      let shortened = false;
+      for (let owner = el; owner !== panel; owner = owner.parentElement) {
+        const s = getComputedStyle(owner);
+        if (s.display === "contents" || s.display === "inline") continue;
+        const box = owner.getBoundingClientRect();
+        if (!box.width || !box.height) continue;
+        const x = Math.max(box.left - line.left, line.right - box.right);
+        const y = Math.max(box.top - line.top, line.bottom - box.bottom);
+        if (y > 2) issues.push(["vertical-text", label, owner.tagName, y]);
+        if (x <= 1) continue;
+        if (s.textOverflow === "ellipsis" && el.closest("[title],[data-tip]")) {
+          truncated.push(label);
+          shortened = true;
+          break;
+        }
+        if (x > 2 || ["hidden", "clip"].includes(s.overflowX))
+          issues.push(["horizontal-text", label, owner.tagName, x]);
+      }
+      if (shortened) continue;
+      for (const entry of text)
+        if (el !== entry.el && intersects(line, entry.line))
+          issues.push(["overlap-text", label, entry.label]);
+      text.push({ el, line, label });
+    }
+  }
   let controls = 0;
   for (const el of panel.querySelectorAll(
     "input, select, textarea, button, summary",
@@ -350,6 +409,10 @@ function measure(panel) {
       el.innerText?.slice(0, 25) ||
       el.labels?.[0]?.innerText ||
       el.className;
+    if (rendered(el))
+      for (const entry of text)
+        if (!el.contains(entry.el) && intersects(r, entry.line))
+          issues.push(["covered-text", entry.label, label]);
     if (r.x < rect.x - 1 || r.right > rect.right + 1)
       issues.push([
         "outside",
@@ -399,6 +462,8 @@ function measure(panel) {
     height: rect.height,
     scroll: panel.scrollHeight,
     controls,
+    textFragments: text.length,
+    truncated,
     checks,
     issues,
   };
@@ -504,6 +569,13 @@ try {
           if (id === "guides") await button("展开网格参数").first().click();
         }
         const observation = await panel.evaluate(measure);
+        if (id === "bound" && tab === "design" && theme === "light") {
+          assert.equal(observation.truncated.includes("品牌主色"), false);
+          await panel
+            .locator(".base-paint-row .binding-trigger > span")
+            .filter({ hasText: "品牌主色" })
+            .waitFor();
+        }
         assert.equal(
           await b.getAttribute("aria-pressed"),
           "true",

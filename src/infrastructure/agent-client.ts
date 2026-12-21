@@ -7,28 +7,30 @@ import type {
 import {
   scanReactCodebaseToLibrary,
   type ScannedSourceFile,
-} from "../agent/code-connect-scanner";
-import type { GeneratedLibraryPlaybook } from "../agent/library-intelligence";
-import type { PartialDesignSnapshot } from "../agent/streaming-parser";
+} from "../compiler/code-connect-scanner";
+import type { GeneratedLibraryPlaybook } from "../domain/library-intelligence";
+import type {
+  HtmlDesignDraftProposal,
+  PartialDesignSnapshot,
+  VisualCritiqueResult,
+} from "../contracts/agent-chat";
 import type {
   HarnessBridgeSubmission,
   HarnessChatResult,
   HarnessStreamEvent,
-} from "../agent/harness/types";
+} from "../contracts/agent-session";
 import {
   IMAGE_PROVIDER_PRESETS as IMAGE_BACKEND_PRESETS,
   type ImageEditInput,
   type ImageGenerationInput,
   type ImagePipelineResult,
   type ImageProviderId,
-} from "../agent/image-providers";
+} from "../contracts/image-providers";
 import {
   listPublicProviderPresets,
   type ProviderPresetPublic,
-} from "../agent/provider-registry";
-import type { SkillSettings } from "../agent/skills";
-import type { HtmlDesignDraftProposal } from "../agent/forma-tools";
-import type { VisualCritiqueResult } from "../agent/design-engine";
+} from "../contracts/provider-registry";
+import type { SkillSettings } from "../contracts/skills";
 import type {
   SkillSummary,
   SkillsListResponse,

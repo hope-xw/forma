@@ -1,0 +1,17 @@
+{
+  "editor": {
+    "entries": 269,
+    "inputs": 486,
+    "forbidden": []
+  },
+  "runtime": {
+    "entries": 15,
+    "inputs": 17,
+    "forbidden": []
+  },
+  "compiler": {
+    "entries": 26,
+    "inputs": 93,
+    "forbidden": []
+  }
+}

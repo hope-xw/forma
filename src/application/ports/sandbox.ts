@@ -1,16 +1,16 @@
 import type {
-  hydrateIconsInDom,
+  IconResolver,
   HtmlDesignDraft,
   HtmlToFormaResult,
-} from "../../agent/html-to-forma";
+} from "../../contracts/design-input";
 import type { DesignDocument } from "../../domain/document";
 import type {
   CompileHtmlSectionBridgePayload,
   CompileHtmlSectionBridgeResult,
-} from "../../agent/harness/types";
+} from "../../contracts/agent-session";
 type SandboxOptions = {
   baseDocument: DesignDocument;
-  iconResolver?: Parameters<typeof hydrateIconsInDom>[1];
+  iconResolver?: IconResolver;
   selectionParentId?: string | null;
   viewportCenter?: {
     x: number;

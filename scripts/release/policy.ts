@@ -179,6 +179,7 @@ export function classifyPathSubsystem(filePath: string): ReleaseSubsystem {
     }
   }
   switch (root) {
+    case "shared":
     case "build":
       return "electron";
     case "electron":

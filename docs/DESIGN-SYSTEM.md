@@ -1,6 +1,8 @@
 # 本地变量与样式
 
-最近更新日期 2026-12-14 · 状态 已实施并验收（限[分项记录](specs/ui/INDEX-05.md)中的实测操作） · 关联源码 [变量与样式](../src/editor/DesignSystemDialog.tsx)、[绑定](../src/editor/TokenBinding.tsx)、[解析](../src/domain/design-system.ts)
+最近更新日期 2026-12-21 · 状态 已实施并验收（限[分项记录](specs/ui/INDEX-05.md)中的实测操作） · 关联源码 [变量与样式](../src/editor/DesignSystemDialog.tsx)、[绑定](../src/editor/TokenBinding.tsx)、[解析](../src/domain/design-system.ts)
+
+**2026-12-21 · 填充与效果**　[基础填充](../src/domain/symbol-background.ts)用可选 `fillState` 区分隐藏和移除。隐藏保留原色、渐变、透明度和绑定，局部显隐不进入共享填充样式。移除清除相应底色关联，保留其余叠加层。[效果](../src/domain/effects.ts)共用 `effect` 样式属性组。隐藏模糊保留半径及变量。删除关联的模糊项才清除相应引用。旧移动稿推断出的玻璃可以单独移除，背景模糊继续生效。按[同一选区](evidence/2026-12-21/effect-inspector/README.md)验证绑定、切换、撤销、重开与交付。
 
 **2026-12-12 · 0.29.0 间距与描边变量**　[设计属性](../src/domain/design-properties.ts)将换行间距 `rowGap` 作为可独立绑定的数值属性。`gap` 和 `rowGap` 当前数值相等时仍保留各自的 CSS 变量，防止更换模式后两轴分离。Figma 矢量填充路径为空、实际以纯色描边绘制的图标取可见描边的颜色变量。仅在源记录可验证时映射。[导入契约](specs/DESIGN-FILE-IMPORT.md) · [编辑、重开和 React 实测](evidence/2026-12-12/observed-workflows/SUMMARY.md#figma-原稿与工程回写)
 

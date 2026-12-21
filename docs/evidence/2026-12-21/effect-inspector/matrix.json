@@ -1,0 +1,332 @@
+{
+  "chromium": {
+    "measuredText": 3632,
+    "abbreviatedWithTooltip": [
+      "PrimaryButtonWithVeryLongUnbrokenName",
+      "PrimaryButtonWithVeryLongUnbrokenName",
+      "PrimaryButtonWithVeryLongUnbrokenName",
+      "PrimaryButtonWithVeryLongUnbrokenName",
+      "PrimaryButtonWithVeryLongUnbrokenName",
+      "PrimaryButtonWithVeryLongUnbrokenName"
+    ],
+    "version": "159.0.8154.110",
+    "groups": 208,
+    "selections": [
+      "boolean",
+      "bound",
+      "button",
+      "child",
+      "column",
+      "component-set",
+      "control-button",
+      "control-checkbox",
+      "control-progress",
+      "control-segmented",
+      "control-slider",
+      "control-stepper",
+      "control-switch",
+      "control-textfield",
+      "cut",
+      "effects",
+      "ellipse",
+      "empty",
+      "frame",
+      "grid",
+      "grid-cell",
+      "group",
+      "guides",
+      "hidden",
+      "image",
+      "instance-hover",
+      "instance-normal",
+      "line",
+      "locked",
+      "mask",
+      "mask-source",
+      "masked",
+      "master-hover",
+      "master-normal",
+      "mixed",
+      "multi-instance",
+      "multi-master",
+      "multi-shape",
+      "nested-hover",
+      "nested-normal",
+      "operand",
+      "polygon",
+      "rectangle",
+      "rich-text",
+      "row",
+      "section",
+      "slice",
+      "star",
+      "text",
+      "title-hover",
+      "title-normal",
+      "vector"
+    ],
+    "summary": {
+      "light-design": {
+        "widths": [
+          292
+        ],
+        "heights": [
+          836
+        ],
+        "controls": 3665,
+        "issues": []
+      },
+      "light-prototype": {
+        "widths": [
+          292
+        ],
+        "heights": [
+          836
+        ],
+        "controls": 492,
+        "issues": []
+      },
+      "dark-design": {
+        "widths": [
+          256
+        ],
+        "heights": [
+          544
+        ],
+        "controls": 3665,
+        "issues": []
+      },
+      "dark-prototype": {
+        "widths": [
+          256
+        ],
+        "heights": [
+          544
+        ],
+        "controls": 492,
+        "issues": []
+      }
+    },
+    "errors": []
+  },
+  "webkit": {
+    "measuredText": 3638,
+    "abbreviatedWithTooltip": [
+      "PrimaryButtonWithVeryLongUnbrokenName",
+      "PrimaryButtonWithVeryLongUnbrokenName",
+      "PrimaryButtonWithVeryLongUnbrokenName",
+      "PrimaryButtonWithVeryLongUnbrokenName",
+      "PrimaryButtonWithVeryLongUnbrokenName",
+      "PrimaryButtonWithVeryLongUnbrokenName"
+    ],
+    "version": "27.2",
+    "groups": 208,
+    "selections": [
+      "boolean",
+      "bound",
+      "button",
+      "child",
+      "column",
+      "component-set",
+      "control-button",
+      "control-checkbox",
+      "control-progress",
+      "control-segmented",
+      "control-slider",
+      "control-stepper",
+      "control-switch",
+      "control-textfield",
+      "cut",
+      "effects",
+      "ellipse",
+      "empty",
+      "frame",
+      "grid",
+      "grid-cell",
+      "group",
+      "guides",
+      "hidden",
+      "image",
+      "instance-hover",
+      "instance-normal",
+      "line",
+      "locked",
+      "mask",
+      "mask-source",
+      "masked",
+      "master-hover",
+      "master-normal",
+      "mixed",
+      "multi-instance",
+      "multi-master",
+      "multi-shape",
+      "nested-hover",
+      "nested-normal",
+      "operand",
+      "polygon",
+      "rectangle",
+      "rich-text",
+      "row",
+      "section",
+      "slice",
+      "star",
+      "text",
+      "title-hover",
+      "title-normal",
+      "vector"
+    ],
+    "summary": {
+      "light-design": {
+        "widths": [
+          292
+        ],
+        "heights": [
+          836
+        ],
+        "controls": 3671,
+        "issues": []
+      },
+      "light-prototype": {
+        "widths": [
+          292
+        ],
+        "heights": [
+          836
+        ],
+        "controls": 492,
+        "issues": []
+      },
+      "dark-design": {
+        "widths": [
+          256
+        ],
+        "heights": [
+          544
+        ],
+        "controls": 3671,
+        "issues": []
+      },
+      "dark-prototype": {
+        "widths": [
+          256
+        ],
+        "heights": [
+          544
+        ],
+        "controls": 492,
+        "issues": []
+      }
+    },
+    "errors": []
+  },
+  "firefox": {
+    "measuredText": 3638,
+    "abbreviatedWithTooltip": [
+      "PrimaryButtonWithVeryLongUnbrokenName",
+      "PrimaryButtonWithVeryLongUnbrokenName",
+      "PrimaryButtonWithVeryLongUnbrokenName",
+      "PrimaryButtonWithVeryLongUnbrokenName",
+      "PrimaryButtonWithVeryLongUnbrokenName",
+      "PrimaryButtonWithVeryLongUnbrokenName"
+    ],
+    "version": "159.0",
+    "groups": 208,
+    "selections": [
+      "boolean",
+      "bound",
+      "button",
+      "child",
+      "column",
+      "component-set",
+      "control-button",
+      "control-checkbox",
+      "control-progress",
+      "control-segmented",
+      "control-slider",
+      "control-stepper",
+      "control-switch",
+      "control-textfield",
+      "cut",
+      "effects",
+      "ellipse",
+      "empty",
+      "frame",
+      "grid",
+      "grid-cell",
+      "group",
+      "guides",
+      "hidden",
+      "image",
+      "instance-hover",
+      "instance-normal",
+      "line",
+      "locked",
+      "mask",
+      "mask-source",
+      "masked",
+      "master-hover",
+      "master-normal",
+      "mixed",
+      "multi-instance",
+      "multi-master",
+      "multi-shape",
+      "nested-hover",
+      "nested-normal",
+      "operand",
+      "polygon",
+      "rectangle",
+      "rich-text",
+      "row",
+      "section",
+      "slice",
+      "star",
+      "text",
+      "title-hover",
+      "title-normal",
+      "vector"
+    ],
+    "summary": {
+      "light-design": {
+        "widths": [
+          292
+        ],
+        "heights": [
+          836
+        ],
+        "controls": 3671,
+        "issues": []
+      },
+      "light-prototype": {
+        "widths": [
+          292
+        ],
+        "heights": [
+          836
+        ],
+        "controls": 492,
+        "issues": []
+      },
+      "dark-design": {
+        "widths": [
+          256
+        ],
+        "heights": [
+          544
+        ],
+        "controls": 3671,
+        "issues": []
+      },
+      "dark-prototype": {
+        "widths": [
+          256
+        ],
+        "heights": [
+          544
+        ],
+        "controls": 492,
+        "issues": []
+      }
+    },
+    "errors": []
+  }
+}

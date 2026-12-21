@@ -1,5 +1,5 @@
 import { useEditorPort } from "../useEditorPort";
-import type { PersistedAgentTurn } from "../../agent/harness/types";
+import type { PersistedAgentTurn } from "../../contracts/agent-session";
 
 export type DeliveryFilesCardProps = {
   delivery: NonNullable<PersistedAgentTurn["delivery"]>;

@@ -142,6 +142,7 @@ async function mount(t: TestContext) {
         Array.from(el.getElementsByTagName("*")).some(
           (child) => child === node,
         ),
+      scrollIntoView() {},
       getClientRects: () => [],
       getBoundingClientRect: () => ({
         top: 10,
@@ -1102,6 +1103,7 @@ test("stack gradient stops list only shared and matching fill or stroke variable
         ],
       }),
     );
+    await ui.click(kind === "stroke" ? "描边层 1 设置" : "填充层 1 设置");
     ui.named(kind === "stroke" ? "描边类型" : "填充类型");
     for (const index of [1, 2]) {
       const select = ui.named(`色标 ${index} 颜色变量`);
@@ -1132,10 +1134,19 @@ test("paint summaries identify all four gradients, reads remain available and pr
     h(PaintStack, { layers, previewBlocked: true, update: writes }),
   );
   assert.deepEqual(
-    ui.all("summary").map((el) => el.textContent),
+    ui
+      .all("button")
+      .filter((el) => el.getAttribute("class") === "paint-gradient")
+      .map((el) => el.textContent),
     ["线性渐变", "径向渐变", "角度渐变", "菱形渐变"],
   );
-  for (const label of ["添加填充层", "填充层 1 混合模式", "编辑填充层 1颜色"])
+  await ui.click("填充层 1 设置");
+  for (const label of [
+    "添加填充层",
+    "填充层 1 混合模式",
+    "填充层 1不透明度",
+    "编辑色标 1颜色",
+  ])
     assert.ok(ui.named(label).hasAttribute("disabled"));
   assert.equal(writes.mock.callCount(), 0);
   await ui.show(h(PropertyGlyph, { property: "letterSpacing", label: "字距" }));

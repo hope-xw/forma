@@ -1,4 +1,4 @@
-import type { MobileLayout, MobilePage } from "./mobile-page";
+import type { MobileLayout, MobileDrawing } from "./mobile-layout";
 import { systemFont } from "./mobile-screen";
 
 const week = 107;
@@ -50,7 +50,7 @@ const reminders = [
 // A separate frame for each event makes colour, icon and title movable
 // together, including the multi-day strip crossing the first weekend.
 function chip(
-  b: MobilePage,
+  b: MobileDrawing,
   parent: string,
   day: number,
   row: number,
@@ -138,7 +138,7 @@ function chip(
   );
 }
 
-function drawMonth(b: MobilePage) {
+function drawMonth(b: MobileDrawing) {
   const dark = b.appearance === "Dark";
   const { paper, ink } = b.theme;
   const muted = dark ? "#a1a1aa" : "#8b8b90";

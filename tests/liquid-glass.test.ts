@@ -1,3 +1,4 @@
+import { removeEffect } from "../src/domain/effects";
 import { lensFor } from "../src/runtime/FormaRuntime";
 import { resolveNode } from "../src/domain/design-system";
 import { svgAsset } from "../src/compiler/svg-export";
@@ -501,5 +502,44 @@ test("the editable React project registers each lens module for subsequent updat
       identity,
     ),
     /未登记的生成文件/,
+  );
+});
+
+test("removing inferred mobile glass survives a file round trip, a variant change and an explicit reset", async () => {
+  const legacy = activity(oldSnapshot());
+  const card = root(legacy);
+  const changed = apply(legacy, [
+    {
+      type: "update",
+      id: card.id,
+      patch: {},
+      style: removeEffect(card, legacy, "liquidGlass"),
+    },
+  ]);
+  const reopened = await decodeFormaPackage(encodeFormaPackage(changed));
+  assert.equal(root(reopened).style.backdropBlur, card.style.backdropBlur);
+  assert.equal(liquidGlassFor(root(reopened), reopened), undefined);
+  const dark = apply(
+    reopened,
+    switchInstance(reopened, card.id, "Dark-Arrived"),
+  );
+  assert.equal(liquidGlassFor(root(dark), dark), undefined);
+  const reset = apply(
+    dark,
+    switchInstance(dark, card.id, "Dark-Arrived", true),
+  );
+  assert.ok(liquidGlassFor(root(reset), reset)?.visible);
+  const removedBlur = apply(legacy, [
+    {
+      type: "update",
+      id: card.id,
+      patch: {},
+      style: removeEffect(card, legacy, "backdropBlur"),
+    },
+  ]);
+  assert.equal(root(removedBlur).style.backdropBlur, undefined);
+  assert.deepEqual(
+    liquidGlassFor(root(removedBlur), removedBlur),
+    liquidGlassFor(card, legacy),
   );
 });

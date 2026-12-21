@@ -6,7 +6,7 @@ import {
   type BridgeCommand,
 } from "../application/ports/bridge";
 import { useEffect, useId, useMemo, useRef, useState } from "react";
-import { validateProposal, type Transaction } from "../agent/provider";
+import { validateProposal, type Transaction } from "../domain/proposal";
 import {
   buildClientConfigSnippet,
   resolveBridgeEndpoints,

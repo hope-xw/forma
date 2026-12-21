@@ -80,6 +80,7 @@ async (page) => {
   await b("撤销").click();
   if (JSON.stringify(await style()) !== JSON.stringify(before))
     throw Error("Batch replacement did not undo as a single edit");
+  await b("填充 线性渐变").click();
   const hex = f("色标 1 HEX");
   if (
     (await hex.inputValue()) !== "" ||
@@ -89,7 +90,10 @@ async (page) => {
   await hex.fill("112233");
   await hex.press("Enter");
   await b("添加描边").click();
-  await b("添加投影").click();
+  await b("添加效果").click();
+  await page.getByRole("menuitem", { name: "投影", exact: true }).click();
+  if (!(await b("下移阴影 2").isDisabled()))
+    throw Error("Last shadow can move down");
   let actual = await style();
   if (
     !actual[0][0].includes("17, 34, 51, 0.25") ||
@@ -99,7 +103,7 @@ async (page) => {
     !actual.every((v, i) => v[2].includes(before[i][2]))
   )
     throw Error(JSON.stringify(actual));
-  await page.locator(".effect-detail summary").first().click();
+  await page.locator(".effect-name").first().click();
   const shadow = f("阴影 1 X");
   if ((await shadow.getAttribute("placeholder")) !== "多值")
     throw Error("Shadow offset not mixed");
@@ -109,11 +113,7 @@ async (page) => {
   if (!actual.every((v) => v[2].includes("12px 0px 8px")))
     throw Error(JSON.stringify(actual));
   const originalOrder = await style();
-  if (
-    !(await b("上移阴影 1").isDisabled()) ||
-    !(await b("下移阴影 2").isDisabled())
-  )
-    throw Error("Shadow stack bounds");
+  if (!(await b("上移阴影 1").isDisabled())) throw Error("Shadow stack bounds");
   await b("下移阴影 1").click();
   const reordered = await style();
   for (const [i, css] of reordered.entries()) {

@@ -1,5 +1,5 @@
 import { maxPageNodes } from "./document-limits";
-import type { DesignDocument, DesignNode } from "./document";
+import type { DesignDocument, DesignNode } from "./document-schema";
 import type { ComponentVariant } from "./library-schema";
 import { remapInteraction } from "./prototype";
 import { stableHash } from "./stable-hash";

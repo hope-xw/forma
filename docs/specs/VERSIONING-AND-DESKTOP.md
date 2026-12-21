@@ -109,7 +109,7 @@ Forma 采用语义化版本号 `MAJOR.MINOR.PATCH[-prerelease]`：
 
 ### 3. 原生菜单与快捷键防冲突规则
 
-[原生菜单](../../electron/menu.mjs)和应用内入口共用[命令清单](../../src/application/menu-catalog.json)。完整路径见[菜单与插件](MENUS-AND-PLUGINS.md)。原生菜单由前台工作台通过 `forma:menu-state` 更新。帮助 → 版本日志与左上角入口打开同一面板。
+[原生菜单](../../electron/menu.mjs)和应用内入口共用[命令清单](../../shared/menu-catalog.json)。完整路径见[菜单与插件](MENUS-AND-PLUGINS.md)。原生菜单由前台工作台通过 `forma:menu-state` 更新。帮助 → 版本日志与左上角入口打开同一面板。
 
 - **保留给画布原生处理**：`⌘R`（重命名图层，因此强制刷新改为 `⇧⌘R`）、`⌘0` / `⌘+` / `⌘-`（画布缩放，不触发浏览器整页缩放）、`⌘K`（命令面板）、`⌘G` / `⌘D` / `⇧⌘H` / `⇧⌘L`。
 - **输入框与画布双态路由**：`撤销 (⌘Z)`、`重做 (⇧⌘Z)`、`全选 (⌘A)` 由原生菜单经 IPC `forma:menu-request` 转发给渲染进程；当前焦点位于可编辑文本控件时执行原生 `document.execCommand`，否则执行 `editor.perform(...)`。

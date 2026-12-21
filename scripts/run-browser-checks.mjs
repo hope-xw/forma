@@ -11,6 +11,7 @@ const names = chosen.length
   ? chosen
   : [
       "workspace-home",
+      "workspace-layout",
       "multi-tab",
       "editor-input",
       "canvas-pro-feel",
@@ -21,6 +22,8 @@ const names = chosen.length
       "professional-editor",
       "container-rules",
       "mixed-materials",
+      "effect-inspector",
+      "paint-inspector",
       "mixed-instances",
       "keyboard-authoring",
       "designer-delivery",
@@ -42,6 +45,7 @@ const names = chosen.length
       "mobile-glass",
       "mobile-reference",
       "corner-styles",
+      "corner-layout",
       "mobile-ink",
       "mobile-sample",
       "library-subscription",
@@ -59,6 +63,7 @@ const names = chosen.length
       "studio",
       "editor-panels",
       "inspector-controls",
+      "inspector-focus",
       "inspector-layout",
       "inspector-ux",
       "panel-dialogs",
@@ -144,7 +149,7 @@ try {
             : "check-" + name + ".browser.js";
     const source = await readFile(path.join(dir, file), "utf8");
     const run = runInThisContext(source, {
-      filename: file,
+      filename: path.join(dir, file),
       importModuleDynamically: constants.USE_MAIN_CONTEXT_DEFAULT_LOADER,
     });
     const context = await browser.newContext({

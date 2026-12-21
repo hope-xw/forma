@@ -3,7 +3,7 @@ import { listenAll } from "./events";
 import { recentLimit } from "../application/ports/host";
 import { useEditorPort } from "./useEditorPort";
 import { useEffect, useRef, useState, type FormEvent } from "react";
-import type { ProjectSpace } from "../agent/project-memory";
+import type { ProjectSpace } from "../domain/project-memory";
 import { BUILTIN_LIBRARIES } from "../design-system/catalog";
 import { checkDesignFileSize } from "../application/design-files";
 import {

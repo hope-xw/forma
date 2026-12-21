@@ -5,7 +5,7 @@ import {
   Check,
   ChevronRight,
 } from "../icons";
-import type { DesignTaskPlan } from "../../agent/harness/types";
+import type { DesignTaskPlan } from "../../contracts/agent-session";
 
 import { pageTaskPhase, type PageTask } from "./page-task-copy";
 import { StopDraftButton } from "./PageTaskControls";

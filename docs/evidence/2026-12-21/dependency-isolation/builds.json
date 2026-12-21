@@ -1,0 +1,35 @@
+{
+  "app": {
+    "entries": 50,
+    "bytes": 3626466,
+    "cycles": [],
+    "srcCycles": [
+      [
+        "node_modules/zod/v4/core/core.js",
+        "node_modules/zod/v4/core/util.js"
+      ]
+    ]
+  },
+  "worker": {
+    "entries": 6,
+    "bytes": 1306766,
+    "cycles": [],
+    "srcCycles": [
+      [
+        "node_modules/zod/v4/core/core.js",
+        "node_modules/zod/v4/core/util.js"
+      ]
+    ]
+  },
+  "library-extract-worker": {
+    "entries": 4,
+    "bytes": 786024,
+    "cycles": [],
+    "srcCycles": [
+      [
+        "node_modules/zod/v4/core/core.js",
+        "node_modules/zod/v4/core/util.js"
+      ]
+    ]
+  }
+}

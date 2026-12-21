@@ -142,6 +142,9 @@ export function LiquidGlass({ paint }: { paint: LiquidPaint }) {
               ...plate,
               borderRadius: 0,
               overflow: "hidden",
+              // Keep the SVG filter in this local box. WebKit otherwise resolves
+              // feImage against the translated scene and shifts the entire plate.
+              transform: "translate(0)",
               filter: "url(#" + id + ")",
             }}
           />

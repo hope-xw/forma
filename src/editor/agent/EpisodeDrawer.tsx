@@ -1,7 +1,7 @@
 import { useSvgPreview } from "../useSvgPreview";
 import { useEpisodeDrawer } from "./useEpisodeDrawer";
 import { FolderOpen, Pin, PinOff, Trash2, X } from "../icons";
-import { episodeIdentityKey } from "../../agent/project-memory";
+import { episodeIdentityKey } from "../../domain/episode-identity";
 
 import type { EpisodeDrawerProps } from "./useEpisodeArchive";
 function EpisodeThumbnail({ svg }: { svg: string }) {

@@ -13,12 +13,12 @@ import {
   sanitizeDesignHtml,
   type HtmlDesignDraft,
   type HtmlToFormaResult,
-} from "../agent/html-to-forma";
+} from "../compiler/html-to-forma";
 import type { DesignDocument } from "../domain/document";
 import type {
   CompileHtmlSectionBridgePayload,
   CompileHtmlSectionBridgeResult,
-} from "../agent/harness/types";
+} from "../contracts/agent-session";
 import { commitEditorOperations } from "../application/geometry-preview";
 import { layoutBounds } from "../domain/geometry";
 import { subtreeIds } from "../domain/tree";

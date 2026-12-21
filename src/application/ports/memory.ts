@@ -1,4 +1,4 @@
-import type { DesignEpisode, ProjectSpace } from "../../agent/project-memory";
+import type { DesignEpisode, ProjectSpace } from "../../domain/project-memory";
 export type ProjectInput = Pick<
   ProjectSpace,
   "name" | "description" | "defaultLibraryId"

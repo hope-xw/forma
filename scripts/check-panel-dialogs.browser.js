@@ -80,7 +80,8 @@ async (page) => {
     "rgb(33, 116, 171)"
   )
     throw Error("Selection color did not paint the frame");
-  await page.getByText("模糊", { exact: true }).click();
+  await button("添加效果").click();
+  await page.getByRole("menuitem", { name: "图层模糊", exact: true }).click();
   const blur = page.getByRole("textbox", { name: "图层模糊", exact: true });
   await blur.fill("6");
   await blur.press("Enter");
@@ -91,6 +92,9 @@ async (page) => {
   )
     throw Error("Layer blur was not drawn");
   await button("撤销").click();
+  await button("撤销").click();
+  if (await button("编辑图层模糊").count())
+    throw Error("Left a blur row after undo");
   await page.getByText("更多属性", { exact: true }).click();
   await button("删除所选图层").click();
   if (await frame.count()) throw Error("Frame still visible");

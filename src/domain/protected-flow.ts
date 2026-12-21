@@ -1,5 +1,5 @@
 import { z } from "zod";
-import type { Operation } from "./commands";
+import type { Operation } from "./transaction-schema";
 import type { DesignDocument, DesignNode } from "./document";
 import { isSceneFrame, nodeInteractions } from "./prototype";
 import { childrenOf, findLayer } from "./scene-index";

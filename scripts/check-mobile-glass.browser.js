@@ -328,9 +328,21 @@ async (page) => {
     assert.ok(await touch("pointerdown"));
     assert.equal(await touch(end), "");
   }
+  // WebKit publishes the preference change on the next rendering update.
+  // Confirm that a live reflection clears and cannot restart in reduced motion.
+  assert.ok(await touch("pointerdown"));
   await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.waitForFunction(
+    () => matchMedia("(prefers-reduced-motion: reduce)").matches,
+  );
+  await surface
+    .locator('[data-liquid-glass][style*="--glint-position"]')
+    .waitFor({ state: "detached" });
   assert.equal(await touch("pointerdown"), "");
   await page.emulateMedia({ reducedMotion: "no-preference" });
+  await page.waitForFunction(
+    () => !matchMedia("(prefers-reduced-motion: reduce)").matches,
+  );
   if (isChromium) {
     await page.emulateMedia({ forcedColors: "active" });
     await surface.locator('[data-refraction="opaque"]').waitFor();
@@ -392,22 +404,34 @@ async (page) => {
   }
   await row.click();
   await page.setViewportSize({ width: 1280, height: 650 });
-  const menu = field("液态玻璃");
+  const editGlass = () => button("编辑液态玻璃").click();
+  await editGlass();
+  const menu = page.getByRole("group", { name: "玻璃预设" });
   const bend = field("液态玻璃折射");
   const slider = field("液态玻璃折射滑块");
-  assert.equal(await menu.inputValue(), "regular");
-  await menu.selectOption("clear");
+  assert.equal(await button("常规", menu).getAttribute("aria-pressed"), "true");
+  await button("清透", menu).click();
   assert.equal(await bend.inputValue(), "80");
   await slider.scrollIntoViewIfNeeded();
   const bounds = await slider.boundingBox();
+  const steady = async () => {
+    const next = await slider.boundingBox();
+    assert.ok(
+      Math.abs(next.y - bounds.y) < 1 && Math.abs(next.x - bounds.x) < 1,
+      JSON.stringify({ bounds, next }),
+    );
+  };
   const x = bounds.x + bounds.width * 0.8,
     y = bounds.y + bounds.height / 2;
   await page.mouse.move(x, y);
   await page.mouse.down();
   await page.mouse.move(bounds.x + bounds.width * 0.5, y, { steps: 4 });
+  await steady();
+  assert.ok(Number(await bend.inputValue()) < 65);
   await page.keyboard.press("Escape");
   await page.mouse.move(bounds.x + bounds.width * 0.2, y, { steps: 3 });
   await page.mouse.up();
+  await steady();
   assert.equal(await bend.inputValue(), "80");
   await page.mouse.move(x, y);
   await page.mouse.down();
@@ -415,17 +439,23 @@ async (page) => {
   await page.mouse.up();
   const edited = Number(await bend.inputValue());
   assert.ok(edited > 15 && edited < 45, "drag: " + edited);
+  // An idle slider yields Escape to its settings panel.
+  await slider.press("Escape");
+  await menu.waitFor({ state: "hidden" });
   await button("撤销").click();
+  await editGlass();
   assert.equal(await bend.inputValue(), "80");
   await button("重做").click();
+  await editGlass();
   assert.equal(Number(await bend.inputValue()), edited);
   await bend.fill("56");
   await bend.press("Enter");
-  assert.equal(await menu.inputValue(), "custom");
+  await menu.getByText("自定义", { exact: true }).waitFor();
   assert.equal(await bend.inputValue(), "56");
-  await menu.selectOption("off");
+  await button("隐藏液态玻璃").click();
   assert.equal(await canvas.locator("[data-liquid-glass]").count(), 5);
-  await menu.selectOption("restore");
+  await button("显示液态玻璃").click();
+  await editGlass();
   assert.equal(await bend.inputValue(), "56");
   await page.locator(".liquid-controls").scrollIntoViewIfNeeded();
   assert.ok(
@@ -440,6 +470,7 @@ async (page) => {
   await page.reload();
   await live.waitFor();
   await row.click();
+  await editGlass();
   assert.equal(await bend.inputValue(), "56");
   await button("预览").click();
   const player = page.getByRole("dialog", { name: "交互预览", exact: true });

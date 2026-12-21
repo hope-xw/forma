@@ -3,7 +3,7 @@ import { hasGlass } from "./useAssetPreview";
 import { templatePreview } from "./useTemplatePreviewDialog";
 import type { KitTypographySpec } from "../design-system/kit-builder";
 import { useEditorPort } from "./useEditorPort";
-import { extractComponentManifest } from "../agent/library-intelligence";
+import { extractComponentManifest } from "../domain/library-intelligence";
 import { useModalDialog } from "./useModalDialog";
 import { useEffect, useMemo, useRef, useState } from "react";
 import {

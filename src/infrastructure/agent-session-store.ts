@@ -1,4 +1,4 @@
-import type { PersistedAgentSession } from "../agent/harness/types";
+import type { PersistedAgentSession } from "../contracts/agent-session";
 import { query, transactionDone } from "./indexed-db";
 
 const perFileLimit = 20;

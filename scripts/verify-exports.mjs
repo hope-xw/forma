@@ -33,6 +33,41 @@ function deliveryNodes(doc) {
     : [...doc.nodes, ...(doc.pages ?? []).flatMap((p) => p.nodes ?? [])];
 }
 const checks = {
+  async "paint-inspector"(page, doc) {
+    const layers = deliveryNodes(doc);
+    const saved = (name) => layers.find((n) => n.id === name);
+    const view = (name) =>
+      page.locator('[data-design-id="' + name + '"]').first();
+    assert.equal(saved("Surface").style.fillState, "hidden");
+    assert.equal(saved("Surface").style.gradient.angle, 64);
+    assert.equal(saved("Surface").style.gradient.stops[0].offset, 0.15);
+    assert.deepEqual(saved("Surface").variableBindings, {
+      fill: "paper",
+      fillOpacity: "strength",
+    });
+    assert.equal(saved("Surface").style.shadows.length, 1);
+    assert.equal(saved("Frost").style.fillState, "none");
+    assert.equal(saved("Glass").style.liquidGlass.refraction, 52);
+    const surface = await view("Surface").evaluate((el) => {
+      const style = getComputedStyle(el);
+      return [style.backgroundImage, style.backgroundColor, style.boxShadow];
+    });
+    assert.equal(surface[0], "none");
+    assert.match(surface[1], /^rgba?\(.*?, 0\)$/);
+    assert.match(surface[2], /0px 4px 12px/);
+    await view("Glass")
+      .locator("[data-liquid-glass]")
+      .first()
+      .waitFor({ state: "attached" });
+    assert.match(
+      await view("Frost").evaluate(
+        (el) =>
+          getComputedStyle(el).backdropFilter ||
+          getComputedStyle(el).webkitBackdropFilter,
+      ),
+      /17px/,
+    );
+  },
   async "corner-styles"(page, doc) {
     const nodes =
       doc.format === "forma/design-parts"

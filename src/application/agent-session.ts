@@ -1,15 +1,15 @@
 import type { DesignDocument } from "../domain/document";
-import type { AdapterImageAttachment } from "../agent/adapters";
 import type {
+  AdapterImageAttachment,
+  AgentChatResult,
   AgentMention,
   DesignChatContext,
   ScopeProposal,
-} from "../agent/context-builder";
-import type { AgentChatResult } from "../agent/design-engine";
-import type { HtmlArtboardSpec } from "../agent/html-to-forma";
-import { episodeIdentityKey } from "../agent/episode-identity";
-import type { DesignEpisode } from "../agent/project-memory";
-import type { Transaction } from "../agent/provider";
+} from "../contracts/agent-chat";
+import type { HtmlArtboardSpec } from "../contracts/design-input";
+import { episodeIdentityKey } from "../domain/episode-identity";
+import type { DesignEpisode } from "../domain/project-memory";
+import type { Transaction } from "../domain/proposal";
 import { findInstalledLibrary } from "../domain/library-lookup";
 
 export { findInstalledLibrary };

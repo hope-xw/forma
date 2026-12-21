@@ -1,6 +1,6 @@
 import { useMemo, useSyncExternalStore } from "react";
 import { SectionPreviewStore } from "./agent/section-preview-store";
-import type { CanvasWorkingState } from "../agent/harness/types";
+import type { CanvasWorkingState } from "../contracts/agent-session";
 import type { DesignDocument } from "../domain/document";
 import { layoutBounds } from "../domain/geometry";
 

@@ -1,4 +1,4 @@
-import type { NodeStyle } from "./document";
+import type { NodeStyle } from "./document-schema";
 
 type Paints = Pick<Partial<NodeStyle>, "gradient" | "paints" | "strokePaints">;
 type PaintProperty = "fill" | "fillOpacity" | "stroke" | "strokeOpacity";

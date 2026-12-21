@@ -27,7 +27,7 @@ import type { DesignDocument } from "../domain/document";
 import {
   resolveProjectMemoryScope,
   type DesignEpisode,
-} from "../agent/project-memory";
+} from "../domain/project-memory";
 import type {
   AgentAttachment,
   AgentMention,

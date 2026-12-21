@@ -6,11 +6,13 @@ import {
   type GradientEditorProps,
   useGradientEditor,
 } from "./useGradientEditor";
-import { Minus, Plus } from "./icons";
+import { Minus, Plus, X } from "./icons";
+import { createPortal } from "react-dom";
+import { useInspectorPopup } from "./useInspectorPopup";
 import { maxGradientStops } from "../domain/document-limits";
-import { useContext } from "react";
+import { useContext, type Ref } from "react";
 import { displayColor } from "../domain/color-profile";
-import { FileColorContext } from "./ColorProfileDialog";
+import { FileColorContext } from "./color-context";
 import { gradientCss } from "../compiler/paints";
 import { DraftNumberInput } from "./GridTracks";
 import { ColorField } from "./ColorField";
@@ -27,6 +29,7 @@ export function GradientEditor(props: GradientEditorProps) {
       system={e.doc.designSystem}
       disabled={locked || preview.blocked}
       placement={placement}
+      onSelectKind={props.onSelectKind}
       color={nodes[0].style.fill}
       gradient={nodes[0].style.gradient}
       selection={nodes.map((n) => n.style.gradient)}
@@ -206,5 +209,132 @@ export function GradientControls(props: GradientControlsProps) {
         </>
       )}
     </fieldset>
+  );
+}
+
+type PaintGradient = NonNullable<GradientControlsProps["gradient"]>;
+export const gradientLabels = {
+  linear: "线性渐变",
+  radial: "径向渐变",
+  angular: "角度渐变",
+  diamond: "菱形渐变",
+};
+
+interface GradientFieldProps {
+  name: string;
+  gradient: PaintGradient;
+  alpha?: number;
+  disabled: boolean;
+  open: boolean;
+  trigger?: Ref<HTMLButtonElement>;
+  toggle(): void;
+  changeAlpha(value: number): void;
+}
+export function GradientField({
+  name,
+  gradient,
+  alpha,
+  disabled,
+  open,
+  trigger,
+  toggle,
+  changeAlpha,
+}: GradientFieldProps) {
+  const profile = useContext(FileColorContext);
+  const type = gradientLabels[gradient.type];
+  return (
+    <div className="paint-field">
+      <button
+        type="button"
+        ref={trigger}
+        className="paint-gradient"
+        aria-label={name + " " + type}
+        aria-haspopup="dialog"
+        aria-expanded={open}
+        data-tip={"编辑" + type}
+        data-tip-side="left"
+        onClick={toggle}
+      >
+        <i
+          style={{
+            background: gradientCss(
+              {
+                ...gradient,
+                stops: gradient.stops.map((stop) => ({
+                  ...stop,
+                  color: displayColor(stop.color, profile),
+                })),
+              },
+              alpha ?? 1,
+            ),
+          }}
+        />
+        <span>{type}</span>
+      </button>
+      <span>
+        <DraftNumberInput
+          aria-label={name + "不透明度"}
+          min={0}
+          max={100}
+          value={alpha === undefined ? undefined : Math.round(alpha * 100)}
+          placeholder="多值"
+          disabled={disabled}
+          onCommit={(value) => changeAlpha(value / 100)}
+        />
+        %
+      </span>
+    </div>
+  );
+}
+
+export function BaseGradientField({
+  editor,
+  onOpen,
+  open,
+  ...props
+}: Omit<GradientFieldProps, "name" | "trigger" | "toggle"> & {
+  editor: GradientEditorProps["editor"];
+  onOpen(next: boolean): void;
+}) {
+  const close = () => onOpen(false);
+  const { trigger, popup, onDragPointerDown } = useInspectorPopup(open, close);
+  return (
+    <>
+      <GradientField
+        {...props}
+        name="填充"
+        trigger={trigger}
+        open={open}
+        toggle={() => onOpen(!open)}
+      />
+      {open &&
+        createPortal(
+          <div
+            ref={popup}
+            role="dialog"
+            aria-label="渐变设置"
+            className="inspector-popup paint-popup"
+            data-popover-surface=""
+          >
+            <div className="effect-header" onPointerDown={onDragPointerDown}>
+              <strong>{gradientLabels[props.gradient.type]}</strong>
+              <button
+                type="button"
+                className="icon-btn icon-btn-sm"
+                aria-label="关闭渐变设置"
+                data-tip="关闭渐变设置"
+                data-tip-side="top"
+                onClick={close}
+              >
+                <X size={16} />
+              </button>
+            </div>
+            <div className="effect-body">
+              <GradientEditor editor={editor} placement="body" />
+            </div>
+          </div>,
+          document.body,
+        )}
+    </>
   );
 }

@@ -1,4 +1,4 @@
-import type { PersistedAgentSession } from "../../agent/harness/types";
+import type { PersistedAgentSession } from "../../contracts/agent-session";
 import type { AgentPort } from "./agent";
 import type { AssetPort } from "./assets";
 import type { BridgePort } from "./bridge";

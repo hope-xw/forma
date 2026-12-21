@@ -2,7 +2,7 @@ import { glassPresets } from "../domain/liquid-glass";
 import { tabletHomeLayout } from "./mobile-tablet-home";
 import { tidalWallpaper } from "./mobile-wallpaper";
 import { landscape } from "./mobile-detail";
-import type { MobileLayout, MobilePage } from "./mobile-page";
+import type { MobileLayout, MobileDrawing } from "./mobile-layout";
 
 function tablet(
   id: string,
@@ -36,7 +36,7 @@ function tablet(
   };
 }
 
-function split(b: MobilePage, mail: boolean) {
+function split(b: MobileDrawing, mail: boolean) {
   b.place("ipad-sidebar", 14, 46, { App: mail ? "Mail" : "Notes" });
   b.panel("list", 254, 40, 382, 764, 22);
   b.panel("reader", 644, 40, 538, 764, 22);
@@ -415,7 +415,7 @@ export const tabletPages = [
 ];
 
 /** A free-layout window with its own editable artwork and floating controls. */
-export function drawWorkspace(b: MobilePage) {
+export function drawWorkspace(b: MobileDrawing) {
   const dark = b.appearance === "Dark",
     t = b.theme;
   tidalWallpaper(b);

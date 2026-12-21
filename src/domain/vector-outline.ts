@@ -1,6 +1,6 @@
 import paper from "paper";
 import svgpath from "svgpath";
-import type { Operation } from "./commands";
+import type { Operation } from "./transaction-schema";
 import {
   type NodeStyle,
   nodeSchema,

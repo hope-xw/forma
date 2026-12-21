@@ -44,7 +44,7 @@ import { maxSkillResourcePageChars, maxSkillSearchMatches } from "../skills";
 import type {
   HarnessToolExecutionOutcome,
   HarnessToolExecutorInterface,
-} from "./agent-loop";
+} from "./tool-executor";
 import { createAiSdkLanguageModel } from "./ai-sdk-model";
 import { designPlanInputSchema } from "./design-plan-schema";
 import { DesignPlanManager } from "./design-plan";

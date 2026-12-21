@@ -1,0 +1,552 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Forma · 属性栏前后对照</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      :root {
+        --ink: #1d2130;
+        --muted: #5f667b;
+        --action: #2a3ffa;
+        --line: #e0e3ee;
+        --tint: #edf0ff;
+        color: var(--ink);
+        font:
+          14px/1.6 -apple-system,
+          BlinkMacSystemFont,
+          "PingFang SC",
+          "Microsoft YaHei",
+          sans-serif;
+      }
+      body {
+        margin: 0;
+        background: #f8f9fc;
+      }
+      header {
+        background: #fff;
+        border-bottom: 1px solid var(--line);
+      }
+      .top,
+      main {
+        max-width: 1390px;
+        margin: auto;
+        padding: 0 clamp(16px, 4vw, 64px);
+      }
+      .top,
+      .top div,
+      figcaption,
+      footer,
+      .pager {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        justify-content: space-between;
+      }
+      .top {
+        height: 62px;
+        font-size: 13px;
+        color: var(--muted);
+      }
+      .top img {
+        width: 72px;
+        height: 24px;
+      }
+      .top div {
+        font-weight: 600;
+        color: var(--ink);
+        font-size: 15px;
+      }
+      .top div::after {
+        content: "";
+        order: 0;
+      }
+      .top strong {
+        padding-left: 18px;
+        border-left: 1px solid var(--line);
+      }
+      main {
+        display: grid;
+        grid-template-columns: 178px minmax(0, 1fr);
+        gap: clamp(18px, 3vw, 52px);
+        margin-block: 32px;
+      }
+      nav {
+        display: flex;
+        flex-direction: column;
+        gap: 3px;
+      }
+      nav h2 {
+        font-size: 12px;
+        color: var(--muted);
+        font-weight: 500;
+        margin: 20px 12px 5px;
+      }
+      nav h2:first-child {
+        margin-top: 0;
+      }
+      button {
+        font: inherit;
+        color: inherit;
+        cursor: pointer;
+        border: 0;
+        border-radius: 7px;
+        text-align: left;
+        background: transparent;
+        padding: 7px 12px;
+      }
+      button:hover {
+        background: #eaeef7;
+      }
+      button[aria-current] {
+        color: var(--action);
+        background: #e5e9ff;
+        font-weight: 600;
+      }
+      button:focus-visible,
+      a:focus-visible {
+        outline: 2px solid var(--action);
+        outline-offset: 3px;
+      }
+      h1 {
+        font-size: clamp(22px, 2.6vw, 31px);
+        line-height: 1.35;
+        margin: 4px 0 8px;
+        letter-spacing: -0.5px;
+      }
+      #intro {
+        max-width: 760px;
+        margin: 0 0 24px;
+        font-size: 15px;
+        color: var(--muted);
+      }
+      .eyebrow {
+        font-variant-numeric: tabular-nums;
+        font-size: 12px;
+        color: var(--action);
+        font-weight: 600;
+      }
+      #views {
+        display: grid;
+        gap: 18px;
+        grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+      }
+      #views.equal {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      #views.wide {
+        grid-template-columns: 1fr;
+      }
+      figure {
+        display: flex;
+        flex-direction: column;
+        margin: 0;
+        border-radius: 14px;
+        border: 1px solid var(--line);
+        overflow: hidden;
+        background: white;
+        min-width: 0;
+      }
+      figcaption {
+        padding: 15px 18px;
+        border-bottom: 1px solid var(--line);
+        font-weight: 600;
+        flex-wrap: wrap;
+        gap: 6px;
+      }
+      figcaption span {
+        font-weight: 500;
+        color: var(--muted);
+        font-size: 13px;
+      }
+      figure + figure b {
+        color: var(--action);
+      }
+      figure a {
+        display: flex;
+        min-height: 212px;
+        align-items: flex-start;
+        justify-content: center;
+        flex: 1;
+        padding: 24px 12px;
+        cursor: zoom-in;
+        background:
+          radial-gradient(#dce0ec 0.7px, transparent 1px) 0 0 / 14px 14px,
+          #f4f6fb;
+      }
+      figure a:focus-visible {
+        outline-offset: -3px;
+      }
+      figure img {
+        max-width: 100%;
+        display: block;
+        height: auto;
+        box-shadow:
+          0 1px 4px #171e341a,
+          0 6px 22px #2229530c;
+      }
+      .wide figure a {
+        padding: 14px 8px;
+        min-height: 0;
+      }
+      footer {
+        margin: 18px 0;
+        color: var(--muted);
+        font-size: 12px;
+        flex-wrap: wrap;
+      }
+      .pager {
+        gap: 5px;
+      }
+      .pager button {
+        font-size: 13px;
+        line-height: 1.4;
+        background: #fff;
+        border: 1px solid var(--line);
+        white-space: nowrap;
+      }
+      .pager button:hover {
+        border-color: var(--action);
+        color: var(--action);
+      }
+      @media (max-width: 900px) {
+        main {
+          display: block;
+          margin-block: 16px;
+        }
+        nav {
+          flex-direction: row;
+          overflow-x: auto;
+          white-space: nowrap;
+          padding: 4px;
+          margin: -4px -4px 18px;
+        }
+        nav h2 {
+          display: none;
+        }
+        nav button {
+          padding: 7px 10px;
+        }
+        figure a {
+          padding: 18px 8px;
+        }
+      }
+      @media (max-width: 650px) {
+        #views,
+        #views.equal {
+          grid-template-columns: 1fr;
+        }
+        .top > span {
+          display: none;
+        }
+        #intro {
+          margin-bottom: 14px;
+        }
+        footer {
+          gap: 11px;
+        }
+        .pager {
+          width: 100%;
+        }
+        .top {
+          height: 52px;
+        }
+        figure a {
+          min-height: 0;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="top">
+        <div>
+          <img
+            src="../../../../src/editor/brand/editor-light.svg"
+            alt="Forma"
+          /><strong>属性栏前后对照</strong>
+        </div>
+        <span>野径图志　/　iPad · 雾岭路线规划</span>
+      </div>
+    </header>
+    <main>
+      <nav aria-label="对照项目"></nav>
+      <section aria-live="polite">
+        <div class="eyebrow"></div>
+        <h1></h1>
+        <p id="intro"></p>
+        <div id="views">
+          <figure>
+            <figcaption><b>0.37.0</b><span></span></figcaption>
+            <a target="_blank" rel="noopener"><img /></a>
+          </figure>
+          <figure>
+            <figcaption><b>0.38.0</b><span></span></figcaption>
+            <a target="_blank" rel="noopener"><img /></a>
+          </figure>
+        </div>
+        <footer>
+          <span id="source"></span>
+          <div class="pager">
+            <button id="prev">← 上一项</button
+            ><button id="next">下一项 →</button>
+          </div>
+        </footer>
+      </section>
+    </main>
+    <script>
+      const folder = "../dependency-isolation/ui/";
+      const cases = [
+        [
+          "效果",
+          "添加效果",
+          "从加号直接选液态玻璃",
+          "旧版每点一次加号都会增加一条投影。现在点加号打开菜单，选好才创建，按 Esc 取消。右图按 End 定位到了液态玻璃。",
+          "effects-before-three",
+          "effects-after-add-first",
+          "连点三次加号",
+          "加号 → 选择效果",
+        ],
+        [
+          "效果",
+          "切换类型",
+          "在设置里直接更换效果",
+          "点已有行打开侧边设置，再点标题切换类型。当前类型有勾。切换只产生一次历史记录。",
+          "effects-before-opened",
+          "effects-after-blur-types",
+          "第二条投影展开",
+          "背景模糊 → 切换类型",
+        ],
+        [
+          "效果",
+          "液态玻璃",
+          "只给当前图层添加一层玻璃",
+          "选择液态玻璃后才显示常规、清透和三个调整项。透光、折射与高光可以拖动或直接输入。",
+          "effects-before-empty",
+          "effects-after-only-glass",
+          "常驻关闭开关",
+          "仅添加玻璃",
+        ],
+        [
+          "效果",
+          "空状态",
+          "没加效果时只留一行",
+          "保留标题、样式与添加入口。原先常驻的玻璃开关和模糊折叠项一并收起。",
+          "effects-before-empty",
+          "effects-after-empty",
+          "107 px",
+          "37 px",
+          "equal",
+        ],
+        [
+          "效果",
+          "三条投影",
+          "效果的显隐和移除放在行尾",
+          "拖动行首图标或聚焦名称后按 ⌥ ↑ / ↓ 调整顺序。右侧不再常驻两个排序箭头。",
+          "effects-before-three",
+          "effects-after-three",
+          "215 px",
+          "143 px",
+          "equal",
+        ],
+        [
+          "效果",
+          "阴影参数",
+          "调参数时下方内容保持原位",
+          "同样打开第二条投影。新设置显示在画布侧，行尾保留显隐与移除。",
+          "effects-before-opened",
+          "effects-after-shadow",
+          "展开占 350 px",
+          "仍为 143 px",
+        ],
+        [
+          "填充与描边",
+          "多层绘制",
+          "让填充、描边和效果对齐",
+          "在 256 px 属性栏中，填充与描边分区各省出 100 px。点调节按钮改类型和混合模式，拖动它可以排序。",
+          "paint-before-light",
+          "paint-after-light",
+          "243 + 277 px",
+          "143 + 177 px",
+          "equal",
+        ],
+        [
+          "填充与描边",
+          "深色界面",
+          "隐藏一层或一次隐藏全部描边",
+          "多层描边的整体操作留在标题旁，每一层有独立的眼睛和减号。变量名在窄栏收为图标，色值和百分比完整保留。",
+          "paint-before-dark",
+          "paint-after-dark",
+          "深色 · 256 px",
+          "深色 · 256 px",
+          "equal",
+        ],
+        [
+          "填充与描边",
+          "渐变",
+          "点渐变预览再编辑色标",
+          "预览、类型和透明度留在行内，色标与角度放进设置。收起后，下一组属性直接可见。",
+          "base-before-gradient",
+          "base-after-gradient",
+          "285 px",
+          "75 px",
+          "equal",
+        ],
+        [
+          "填充与描边",
+          "渐变设置",
+          "调整角度和颜色时仍看得到描边",
+          "浮窗可以拖动。嵌套取色器和设置按 Esc 逐层退出。",
+          "base-before-gradient",
+          "base-after-popup",
+          "原位展开",
+          "画布侧设置",
+        ],
+        [
+          "外观与工作台",
+          "圆角类型",
+          "两行内容完整留在按钮里",
+          "原先的按钮只有 24 px 高，标签越出分割线 1 px。现在每个按钮至少 44 px 高，当前样本的文字底部距分割线 18 px。",
+          "before-light",
+          "after-light",
+          "单行布局误用于圆角",
+          "双行圆角选择器",
+          "equal",
+          folder,
+        ],
+        [
+          "外观与工作台",
+          "自定义圆角",
+          "短窗口里仍留出滑块间距",
+          "深色 256 px 属性栏，自定义按钮的背景与下一行滑块之间留 6 px。",
+          "before-narrow-dark-custom",
+          "after-narrow-dark-custom",
+          "1180 × 520",
+          "1180 × 520",
+          "equal",
+          folder,
+        ],
+        [
+          "外观与工作台",
+          "顶部间距",
+          "左右侧栏和画布紧接标题栏",
+          "原网格预留 44 px，标题栏实际只有 40 px。现在使用实际行高，三个区域从同一条边开始。",
+          "shell-before-1438",
+          "shell-after-1438",
+          "标题栏底边 76 · 内容起点 80",
+          "标题栏底边 76 · 内容起点 76",
+          "wide",
+          folder,
+        ],
+        [
+          "外观与工作台",
+          "窄窗口",
+          "预览和导出仍能点到",
+          "390 px 宽窗口内让工具换行，标题栏随内容增高，底部绘图工具保持在窗口内。",
+          "menus-before-390",
+          "menus-after-390",
+          "标题栏溢出 89 px",
+          "标题栏溢出 0 px",
+          "equal",
+          folder,
+          1,
+        ],
+        [
+          "渲染",
+          "玻璃取样",
+          "WebKit 中的折射回到边缘",
+          "测试使用斜纹底图观察采样位置。旧版上方有一条断层。新版中心保持清晰，弯折主要发生在镜片边缘。",
+          "webkit-before",
+          "webkit-after",
+          "中心误差 38.7",
+          "中心误差 0",
+          "equal",
+          "",
+          1,
+        ],
+      ];
+      const nav = document.querySelector("nav"),
+        views = document.getElementById("views");
+      const buttons = cases.map(([group, title], i) => {
+        if (!i || cases[i - 1][0] !== group) {
+          const h = document.createElement("h2");
+          h.textContent = group;
+          nav.append(h);
+        }
+        const b = document.createElement("button");
+        b.textContent = title;
+        b.onclick = () => go(i);
+        nav.append(b);
+        return b;
+      });
+      let current = 0;
+      function go(i, focus = false) {
+        current = (i + cases.length) % cases.length;
+        const [
+          group,
+          label,
+          title,
+          intro,
+          a,
+          b,
+          descA,
+          descB,
+          layout = "",
+          path = "",
+          scale = 2,
+        ] = cases[current];
+        document.querySelector("h1").textContent = title;
+        document.querySelector(".eyebrow").textContent =
+          group +
+          "　" +
+          String(current + 1).padStart(2, "0") +
+          " / " +
+          cases.length;
+        document.querySelector("#intro").textContent = intro;
+        document.querySelector("#source").textContent =
+          (group === "渲染"
+            ? "WebKit 27.2 · 折射测试图"
+            : "Chrome 159 · 原界面截图") + "　点击图片打开原图";
+        views.className = layout;
+        buttons.forEach((el, j) => {
+          if (current === j) el.setAttribute("aria-current", "true");
+          else el.removeAttribute("aria-current");
+        });
+        if (focus) buttons[current].focus({ preventScroll: true });
+        if (matchMedia("(max-width:900px)").matches) {
+          const el = buttons[current];
+          nav.scrollLeft =
+            el.offsetLeft -
+            nav.offsetLeft -
+            (nav.clientWidth - el.clientWidth) / 2;
+        }
+        views.querySelectorAll("figure").forEach((figure, j) => {
+          const img = figure.querySelector("img");
+          const src = path + (j ? b : a) + ".png";
+          const desc = j ? descB : descA;
+          figure.querySelector("span").textContent = desc;
+          figure.querySelector("a").href = src;
+          img.alt = label + " · " + desc;
+          img.onload = () => {
+            img.style.width = img.naturalWidth / scale + "px";
+          };
+          img.src = src;
+        });
+      }
+      document.querySelector("#prev").onclick = () => go(current - 1);
+      document.querySelector("#next").onclick = () => go(current + 1);
+      document.addEventListener("keydown", (e) => {
+        if (e.metaKey || e.ctrlKey || e.altKey || e.shiftKey) return;
+        const d = e.key === "ArrowLeft" ? -1 : e.key === "ArrowRight" ? 1 : 0;
+        if (d) {
+          e.preventDefault();
+          go(current + d, nav.contains(e.target));
+        }
+      });
+      go(0);
+    </script>
+  </body>
+</html>

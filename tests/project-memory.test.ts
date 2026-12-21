@@ -1,3 +1,4 @@
+import { storageTab } from "./support/storage-tab";
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
 import { readFile } from "node:fs/promises";
@@ -3335,17 +3336,7 @@ test("scope reads and transaction-guarded pin and delete reject the former edito
   }
 });
 
-// Each URL instantiates a new scope queue and database connection, as in a second tab.
-async function isolatedMemoryTab() {
-  const url = new URL(
-    "../src/infrastructure/project-memory-store.ts",
-    import.meta.url,
-  );
-  url.searchParams.set("tab", crypto.randomUUID());
-  return (await import(
-    url.href
-  )) as typeof import("../src/infrastructure/project-memory-store");
-}
+const isolatedMemoryTab = () => storageTab("project-memory-store");
 
 for (const useWebLocks of [false, true]) {
   test(`publication serializes with file moves and project deletion across isolated modules using ${useWebLocks ? "real exclusive Web Locks" : "only IndexedDB leases"}`, async () => {
@@ -4541,14 +4532,7 @@ for (const scenario of [
         await repo.saveEpisode({ ...ep, pinned: true });
       let writer = local;
       if (scenario !== "shared guard") {
-        const url = new URL(
-          "../src/infrastructure/storage.ts",
-          import.meta.url,
-        );
-        url.searchParams.set("tab", crypto.randomUUID());
-        const remote = (await import(
-          url.href
-        )) as typeof import("../src/infrastructure/storage");
+        const remote = await isolatedDocumentTab();
         assert.notEqual(
           remote.BrowserDocumentRepository,
           BrowserDocumentRepository,
@@ -4855,14 +4839,7 @@ test("a peer without Web Locks recognizes a live writer and an expired writer ca
       repo = connect();
     await new BrowserDocumentRepository(key).save(design([]));
     const project = await repo.createProject({ name: "Target" });
-    const url = new URL(
-      "../src/infrastructure/library-catalog-store.ts",
-      import.meta.url,
-    );
-    url.searchParams.set("tab", crypto.randomUUID());
-    const peer = (await import(
-      url.href
-    )) as typeof import("../src/infrastructure/library-catalog-store");
+    const peer = await storageTab("library-catalog-store");
     const before = await peer.readWorkspaceScopeFence(key);
     catalogState.delayCompletion = (stores, puts) => {
       if (stores.includes("fences") && puts.includes("file:" + key)) {
@@ -5599,13 +5576,7 @@ test("file commit authorization serializes source identity and retains each rese
   }
 });
 
-async function isolatedDocumentTab() {
-  const url = new URL("../src/infrastructure/storage.ts", import.meta.url);
-  url.searchParams.set("tab", crypto.randomUUID());
-  return (await import(
-    url.href
-  )) as typeof import("../src/infrastructure/storage");
-}
+const isolatedDocumentTab = () => storageTab("storage");
 
 for (const replay of [false, true]) {
   for (const authorized of [false, true]) {

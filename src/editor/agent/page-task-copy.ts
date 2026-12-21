@@ -1,4 +1,4 @@
-import type { CanvasWorkingState } from "../../agent/harness/types";
+import type { CanvasWorkingState } from "../../contracts/agent-session";
 
 export type PageTask = NonNullable<CanvasWorkingState["tasks"]>[number];
 export const pageTaskPhase: Record<PageTask["phase"], string> = {

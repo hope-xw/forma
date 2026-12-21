@@ -1,3 +1,4 @@
+import { literal } from "./dependency-graph.mjs";
 import path from "node:path";
 import ts from "typescript";
 
@@ -99,6 +100,8 @@ const scopedLayers = new Set([
   "runtime",
   "application",
   "domain",
+  "shared",
+  "contracts",
   "compiler",
   "design-system",
 ]);
@@ -133,20 +136,6 @@ function unbox(node) {
     node = node.expression;
   return node;
 }
-function literal(node) {
-  node = unbox(node);
-  if (!node) return;
-  if (ts.isStringLiteralLike(node)) return node.text;
-  if (
-    ts.isBinaryExpression(node) &&
-    node.operatorToken.kind === ts.SyntaxKind.PlusToken
-  ) {
-    const left = literal(node.left),
-      right = literal(node.right);
-    if (left !== undefined && right !== undefined) return left + right;
-  }
-}
-
 // Read operation discriminants from the canonical schemas, so new operations
 // inherit the same restriction without duplicating the protocol here.
 export function operationNames(root) {
@@ -157,7 +146,10 @@ export function operationNames(root) {
     "setDesignSystem",
     "setInstanceSlot",
   ]);
-  const file = path.join(root, "src/domain/commands.ts");
+  const schema = path.join(root, "src/domain/transaction-schema.ts");
+  const file = ts.sys.fileExists(schema)
+    ? schema
+    : path.join(root, "src/domain/commands.ts");
   const source = ts.sys.readFile(file);
   if (!source) return names;
   const parsed = ts.createSourceFile(
@@ -227,8 +219,6 @@ export function checkViewBoundaries({
   layer,
   report,
   operations,
-  importSpecifier,
-  checkPath,
 }) {
   if (!scopedLayers.has(layer)) return;
   const isEditor = layer === "editor";
@@ -415,30 +405,7 @@ export function checkViewBoundaries({
         flag(node, "view-subscription", "use a controller for " + node.text);
     }
     if (isolated && (ts.isCallExpression(node) || ts.isNewExpression(node))) {
-      const spec = importSpecifier(node);
-      const url =
-        ts.isNewExpression(node) &&
-        node.expression.getText(parsed) === "URL" &&
-        node.arguments?.[1]?.getText(parsed) === "import.meta.url";
-      const value = url ? node.arguments[0] : spec;
-      if (value && (url || !ts.isStringLiteralLike(value))) {
-        const resolved = literal(value);
-        if (resolved === undefined)
-          flag(
-            value,
-            "dynamic-path",
-            "a local module path must be statically verifiable",
-          );
-        else
-          checkPath({
-            specifier: resolved,
-            kind: "dynamic",
-            position: value.getStart(parsed),
-          });
-      }
       const name = node.expression.getText(parsed);
-      if (name === "import.meta.glob")
-        flag(node, "dynamic-path", "declare module dependencies explicitly");
       if (
         view &&
         [

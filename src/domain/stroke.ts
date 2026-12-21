@@ -1,4 +1,4 @@
-import type { NodeStyle } from "./document";
+import type { NodeStyle } from "./document-schema";
 import {
   circularFallback,
   cornerBackdropMask,

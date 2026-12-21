@@ -10,7 +10,7 @@ import {
 import type {
   ReconstructComponentStrictness,
   ReconstructSourceKind,
-} from "../agent/vision-reconstruct";
+} from "../application/vision-reconstruct";
 import type { ComponentLibrary } from "../domain/library-schema";
 import { useModalDialog } from "./useModalDialog";
 

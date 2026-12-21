@@ -3,7 +3,7 @@ import type {
   DesignTaskPlan,
   PersistedAgentSession,
   PersistedAgentTurn,
-} from "../../agent/harness/types";
+} from "../../contracts/agent-session";
 import type { MaskedProviderProfile } from "../../application/ports/agent";
 
 import type { ReloadDelivery } from "../../application/ports/host";

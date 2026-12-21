@@ -1,3 +1,11 @@
+import type {
+  CompileBlueprintStats,
+  CompileDiagnostic,
+} from "../contracts/agent-chat";
+export type {
+  CompileBlueprintStats,
+  CompileDiagnostic,
+} from "../contracts/agent-chat";
 import {
   synthesizePrototypeVariables,
   verifyInteractiveFlowTransaction,
@@ -190,21 +198,6 @@ export interface DesignBlueprint {
   edits?: BlueprintEdit[];
   operations?: unknown[];
   baseRevision?: number;
-}
-
-export interface CompileBlueprintStats {
-  created: number;
-  updated: number;
-  removed: number;
-  componentsInserted: number;
-  tokensBound: number;
-}
-
-export interface CompileDiagnostic {
-  severity: "warning" | "error";
-  code: string;
-  message: string;
-  suggestion?: string;
 }
 
 export interface CompileBlueprintResult {

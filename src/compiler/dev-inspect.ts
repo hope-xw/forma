@@ -1,3 +1,4 @@
+import { visibleBaseFill } from "../domain/symbol-background";
 import type {
   Annotation,
   DesignDocument,
@@ -131,7 +132,7 @@ export function inspectNodeForDev(
   if (!raw) throw new Error(`图层不存在：${nodeId}`);
 
   const byId = new Map(doc.nodes.map((n) => [n.id, n]));
-  const resolved = resolveNode(doc, raw, byId);
+  const resolved = visibleBaseFill(resolveNode(doc, raw, byId));
   const s = resolved.style;
   const measured = layoutBounds(doc).get(nodeId);
   const width = round(measured?.width ?? s.width, 2);

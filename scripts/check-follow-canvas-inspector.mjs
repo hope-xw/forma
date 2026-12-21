@@ -201,7 +201,7 @@ export default (test) => {
     await click("撤销");
     check((await style()).strokeSides, before.strokeSides);
     await click("添加描边层");
-    await panel.locator(".stack-editor summary").first().click();
+    await click("描边层 1 设置");
     for (const [name, val] of [
       ["颜色变量", "tone"],
       ["透明度变量", "alpha"],

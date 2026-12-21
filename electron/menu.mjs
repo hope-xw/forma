@@ -1,12 +1,6 @@
 import fs from "node:fs";
 
-const paths = [
-  "../src/application/menu-catalog.json",
-  "../dist/menu-catalog.json",
-];
-const source = paths
-  .map((file) => new URL(file, import.meta.url))
-  .find((file) => fs.existsSync(file));
+const source = new URL("../shared/menu-catalog.json", import.meta.url);
 const catalog = JSON.parse(fs.readFileSync(source, "utf8"));
 const commandIds = new Set();
 function collect(items) {

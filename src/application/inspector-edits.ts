@@ -1,3 +1,4 @@
+import { visibleBaseFill } from "../domain/symbol-background";
 import type { Operation } from "../domain/commands";
 import type { DesignDocument, DesignNode, NodeStyle } from "../domain/document";
 import { maxLayerDimension } from "../domain/document-limits";
@@ -7,7 +8,7 @@ import {
   expandGroupDimensions,
   type selectedGroups,
 } from "../domain/group-resize";
-import { fillUsesTextColor } from "../domain/node";
+import { defaultStyle, fillUsesTextColor } from "../domain/node";
 import { findLayer } from "../domain/scene-index";
 import { modeKey, sizingMode, supportsOverlap } from "../domain/sizing";
 import { compositeSurface } from "../domain/surface-color";
@@ -136,6 +137,49 @@ export type PaintChannel = "color" | "alpha" | "both";
 export type PaintProperty = "base" | "color" | "stroke";
 export const fillProperty = (n: DesignNode) =>
   fillUsesTextColor(n) ? "color" : "fill";
+export function basePaintActions(nodes: DesignNode[]) {
+  const supported =
+    nodes.length > 0 &&
+    nodes.every(
+      (n) =>
+        !fillUsesTextColor(n) && !["group", "slice", "vector"].includes(n.type),
+    );
+  const present = nodes.filter((n) => n.style.fillState !== "none");
+  const empty = supported && !present.length;
+  const hidden = present.every((n) => n.style.fillState === "hidden");
+  const visible = hidden
+    ? false
+    : present.some((n) => n.style.fillState === "hidden")
+      ? ("mixed" as const)
+      : true;
+  function operations(action: "show" | "hide" | "remove" | "add"): Operation[] {
+    if (!supported) return [];
+    const targets =
+      action === "add"
+        ? nodes.filter((n) => n.style.fillState === "none")
+        : present;
+    return targets.map((n) => {
+      const change = action === "add" || action === "remove";
+      const style: Partial<NodeStyle> = change
+        ? {
+            fill: defaultStyle.fill,
+            fillOpacity: action === "add" ? 1 : 0,
+            fillBlendMode: undefined,
+            gradient: undefined,
+            fillState: action === "remove" ? "none" : undefined,
+          }
+        : { fillState: action === "hide" ? "hidden" : undefined };
+      return {
+        type: "update",
+        id: n.id,
+        patch: change ? { fillToken: undefined } : {},
+        style,
+      };
+    });
+  }
+  return { supported, empty, visible, operations };
+}
+
 // A single-channel change must preserve mixed values and bindings on the other channel.
 export function paintEdit(
   doc: DesignDocument,
@@ -195,7 +239,7 @@ export function contrastBackground(
   );
   function paint(index: number, backdrop: string): string {
     if (index === layers.length) return backdrop;
-    const layer = resolveNode(doc, layers[index]);
+    const layer = visibleBaseFill(resolveNode(doc, layers[index]));
     const style = layer.style;
     let surface = backdrop;
     if (!["text", "group", "slice", "vector"].includes(layer.type)) {

@@ -40,7 +40,7 @@ export async function checkRendererBundles(root = process.cwd()) {
         (/^src\/editor\//.test(file) || /\.[jt]sx$/.test(file))
       )
         return true;
-      return /^(?:src\/(?:infrastructure\/|main\.)|server\/|electron\/|scripts\/)/.test(
+      return /^(?:src\/(?:infrastructure\/|agent\/|main\.)|server\/|electron\/|scripts\/)/.test(
         file,
       );
     });

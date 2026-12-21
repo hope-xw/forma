@@ -11,7 +11,7 @@ import {
   ShieldCheck,
   Globe,
 } from "../icons";
-import type { HarnessTimelineItem } from "../../agent/harness/types";
+import type { HarnessTimelineItem } from "../../contracts/agent-session";
 
 import type { LiveTextSource } from "./live-text";
 import { LiveText } from "./LiveText";

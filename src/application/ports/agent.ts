@@ -5,22 +5,27 @@ import type {
   LibraryAiGuide,
 } from "../../domain/library-schema";
 import type {
+  AgentToolTraceItem,
+  CompileDiagnostic,
   DesignMemoryScope,
   EpisodeDecisionRecord,
+  HtmlDesignDraftProposal,
+  PartialDesignSnapshot,
   PinContextItem,
   PinContextPayload,
   RecalledEpisodePayload,
+  RouteTier,
+  RoutingPreference,
   ScopeProposal,
-} from "../../agent/context-builder";
+  VisualCritiqueResult,
+} from "../../contracts/agent-chat";
 import type {
   CodeConnectScanReport,
   ScannedSourceFile,
-} from "../../agent/code-connect-scanner";
+} from "../../contracts/design-input";
 
-import type { GeneratedLibraryPlaybook } from "../../agent/library-intelligence";
-import type { Transaction } from "../../agent/provider";
-import type { RouteTier, RoutingPreference } from "../../agent/model-routing";
-import type { PartialDesignSnapshot } from "../../agent/streaming-parser";
+import type { GeneratedLibraryPlaybook } from "../../domain/library-intelligence";
+import type { Transaction } from "../../domain/proposal";
 import type {
   HarnessEngineMode,
   ManagedCliId,
@@ -29,35 +34,29 @@ import type {
   HarnessNodeLedgerEntry,
   HarnessStreamEvent,
   ManualEditSummary,
-} from "../../agent/harness/types";
+} from "../../contracts/agent-session";
 import type {
   ImageEditInput,
   ImageGenerationInput,
   ImagePipelineResult,
   ImageProviderId,
-} from "../../agent/image-providers";
+} from "../../contracts/image-providers";
 import type {
   KeyDetectionResult,
   ProviderPresetPublic,
-} from "../../agent/provider-registry";
+} from "../../contracts/provider-registry";
 import type {
   CapabilitySource,
   DiscoveredModel,
   ModelCapabilities,
   ModelCapabilityOverrides,
-} from "../../agent/capabilities";
+} from "../../contracts/model-capabilities";
 import type {
   SkillCompatibilityReport,
   SkillSummary as AgentSkillSummary,
   SkillSettings,
   SkillsListResponse as AgentSkillsListResponse,
-} from "../../agent/skills";
-import type {
-  AgentToolTraceItem,
-  HtmlDesignDraftProposal,
-} from "../../agent/forma-tools";
-import type { VisualCritiqueResult } from "../../agent/design-engine";
-import type { CompileDiagnostic } from "../../agent/blueprint-compiler";
+} from "../../contracts/skills";
 export type {
   DesignMemoryScope,
   EpisodeScreenSummary,
@@ -67,8 +66,8 @@ export type {
   ScopeDecisionOption,
   ScopeProposal,
   ScopeScreenPlan,
-} from "../../agent/context-builder";
-export type { GeneratedLibraryPlaybook } from "../../agent/library-intelligence";
+} from "../../contracts/agent-chat";
+export type { GeneratedLibraryPlaybook } from "../../domain/library-intelligence";
 export type {
   ProviderPresetPublic,
   CapabilitySource,
@@ -96,9 +95,9 @@ export type {
   CodeConnectScanReport,
   ScannedSourceFile,
 };
-export type { ProviderRegion } from "../../agent/provider-registry";
-export type { StructuredOutputMode } from "../../agent/capabilities";
-export type { SkillCompatibilityLevel } from "../../agent/skills";
+export type { ProviderRegion } from "../../contracts/provider-registry";
+export type { StructuredOutputMode } from "../../contracts/model-capabilities";
+export type { SkillCompatibilityLevel } from "../../contracts/skills";
 export type AgentProtocol = ModelCapabilities["protocol"];
 export type GenerationMode = "auto" | "html" | "blueprint";
 export type ProviderProtocol = ProviderPresetPublic["protocol"];
@@ -234,7 +233,7 @@ export interface AgentChatRequest {
   selection: string | null;
   selectionCount?: number;
   selectionIds?: string[];
-  protectedEdits?: import("../../agent/edit-scope").ProtectedEdit[];
+  protectedEdits?: import("../../domain/edit-scope").ProtectedEdit[];
   profileId?: string;
   model?: string;
   history?: AgentHistoryTurn[];

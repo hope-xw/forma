@@ -10,7 +10,7 @@ import { emptyDesignSystem } from "./design-system-schema";
 import type { ComponentLibrary } from "./library-schema";
 import { libraryDesignSystem, templateNodes } from "./library-design-system";
 import type { DesignDocument, DesignNode } from "./document";
-import type { Operation } from "./commands";
+import type { Operation } from "./transaction-schema";
 import { createLibraryFromSelection, planSwitchInstance } from "./library";
 import { isLocked, subtreeIds } from "./tree";
 

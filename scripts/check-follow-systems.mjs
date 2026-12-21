@@ -484,7 +484,7 @@ try {
   );
   await run(
     "gradient",
-    async ({ load, select, label, field, log, doc, snapshot }) => {
+    async ({ load, select, label, field, log, doc, snapshot, click }) => {
       await load();
       await select("Card");
       await label("填充类型").selectOption("linear");
@@ -493,6 +493,7 @@ try {
       await field("色标 1不透明度", "57");
       const values = async () => (await doc()).nodes[0].style.gradient?.stops;
       log("alpha", await values());
+      await click("填充 线性渐变");
       await field("色标 1 HEX", "ACADEF");
       log("hex", await values());
       await snapshot();

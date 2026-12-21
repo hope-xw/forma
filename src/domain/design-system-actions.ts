@@ -1,6 +1,7 @@
 import type { DesignDocument, DesignNode } from "./document";
-import type { Operation } from "./commands";
+import type { Operation } from "./transaction-schema";
 import { resolveNode, styleForSlot } from "./design-system";
+import { liquidGlassFor } from "./liquid-glass";
 import {
   isNestedProperty,
   styleGroups,
@@ -135,6 +136,8 @@ export function captureStyle(
 ): ReusableStyle {
   const resolved = structuredClone(resolveNode(doc, node)),
     id = crypto.randomUUID();
+  if (kind === "effect")
+    resolved.style.liquidGlass ??= liquidGlassFor(resolved, doc);
   const sourceId = node.styleBindings?.[kind];
   const inheritedBindings = Object.entries(
     sourceId && doc.designSystem?.styles[sourceId]

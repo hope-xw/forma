@@ -291,6 +291,13 @@ const cases: [
   ["UX polish", { significance: "ux-polish" }, "patch", false, false],
   ["Electron", { changedFiles: ["electron/main.mjs"] }, "patch", true, false],
   [
+    "Shared host data",
+    { changedFiles: ["shared/menu-catalog.json"] },
+    "patch",
+    true,
+    false,
+  ],
+  [
     "server",
     { significance: "bugfix", changedFiles: ["server/a"] },
     "patch",
@@ -3272,6 +3279,38 @@ test("recovery preserves a foreign sibling inode and accepts a later rollback", 
   assert.equal(
     verifyReleaseMetadataSync(f.root).packageVersion,
     currentVersion,
+  );
+});
+
+test("the workspace inventories shared modules and the installed app ships their runtime files", async (t) => {
+  const img = await imageFixture(t);
+  for (const file of [
+    "shared/font-families.mjs",
+    "shared/font-families.d.mts",
+    "shared/menu-catalog.json",
+  ])
+    put(img.root, file, "fixture");
+  const sources = sourceHashes(img.root),
+    outputs = await outputHashes(img.root);
+  assert.deepEqual(
+    Object.keys(sources)
+      .filter((k) => k.startsWith("shared/"))
+      .sort(),
+    [
+      "shared/font-families.d.mts",
+      "shared/font-families.mjs",
+      "shared/menu-catalog.json",
+    ],
+  );
+  assert.deepEqual(
+    Object.keys(outputs)
+      .filter((k) => k.startsWith("shared/"))
+      .sort(),
+    ["shared/font-families.mjs", "shared/menu-catalog.json"],
+  );
+  assert.equal(
+    outputs["shared/font-families.mjs"],
+    sources["shared/font-families.mjs"],
   );
 });
 

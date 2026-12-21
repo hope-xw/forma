@@ -2,11 +2,11 @@
 async function fixture(t, n = 4, tag = "entry") {
   const { tsImport, board, node, rect, load, select, button, row } = t;
   const [{ parseDocument }, { instantiateComponent }, { transact }] =
-    await Promise.all(
-      ["document", "library", "commands"].map((k) =>
-        tsImport("../src/domain/" + k + ".ts", import.meta.url),
-      ),
-    );
+    await Promise.all([
+      tsImport("../src/domain/document.ts", import.meta.url),
+      tsImport("../src/domain/library.ts", import.meta.url),
+      tsImport("../src/domain/commands.ts", import.meta.url),
+    ]);
   const nodes = [
     board(),
     rect("B"),

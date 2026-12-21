@@ -6,13 +6,13 @@ import {
 import type { HostPort } from "../../application/ports/host";
 import { useCallback, useLayoutEffect, useMemo, useState } from "react";
 import type { DesignDocument } from "../../domain/document";
+import { buildEpisodeFromAppliedProposal } from "../../compiler/episode-archive";
 import {
-  buildEpisodeFromAppliedProposal,
-  episodeIdentityKey,
   resolveProjectMemoryScope,
   type DesignEpisode,
   type ProjectSpace,
-} from "../../agent/project-memory";
+} from "../../domain/project-memory";
+import { episodeIdentityKey } from "../../domain/episode-identity";
 
 import type { PendingAgentProposal } from "./models";
 import type { SessionIdentity } from "./agent-copy";

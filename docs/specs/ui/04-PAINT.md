@@ -23,7 +23,7 @@
 
 ## 04.08 填充堆栈与渐变
 
-右栏添加填充层，展开色层选择类型，区分图层混合与各填充层混合。　[PaintStack.tsx](../../../src/editor/PaintStack.tsx) · [GradientEditor.tsx](../../../src/editor/GradientEditor.tsx) · [document-limits.ts](../../../src/domain/document-limits.ts)
+基础填充可隐藏、移除或添加。点渐变预览进入设置。叠加填充点调节图标编辑，区分图层混合与各填充层混合。　[PaintStack.tsx](../../../src/editor/PaintStack.tsx) · [GradientEditor.tsx](../../../src/editor/GradientEditor.tsx) · [document-limits.ts](../../../src/domain/document-limits.ts)
 
 | 需求编号 | 操作及可观察结果 | 状态 | 证据 |
 | --- | --- | --- | --- |
@@ -63,7 +63,7 @@
 
 ## 04.11 描边
 
-单选已有描边时从右栏「添加描边层」管理多层描边。旧 04.11 的多重描边缺口需按新入口复核。　[Inspector.tsx](../../../src/editor/Inspector.tsx) · [PaintStack.tsx](../../../src/editor/PaintStack.tsx)
+单选已有描边时从右栏「添加描边层」管理多层描边。单层从行尾切换显隐或移除。多层支持逐行操作及整体显隐，拖动调节图标可排序。　[Inspector.tsx](../../../src/editor/Inspector.tsx) · [PaintStack.tsx](../../../src/editor/PaintStack.tsx)
 
 | 需求编号 | 操作及可观察结果 | 状态 | 证据 |
 | --- | --- | --- | --- |
@@ -77,13 +77,13 @@
 
 ## 04.12 效果列表
 
-右栏效果区添加投影，展开详情，模糊区另列图层与背景。　[Inspector.tsx](../../../src/editor/Inspector.tsx) · [液态玻璃渲染](../../../src/runtime/LiquidGlass.tsx)
+右栏「效果」点加号直接选择内阴影、投影、图层模糊、背景模糊或液态玻璃。点名称打开可拖动的侧浮窗，点标题切换类型。详见[交互规格](../EDITOR-UI-CONTROLS.md#效果与绘制行)与[复测](../../evidence/2026-12-21/effect-inspector/README.md)。[EffectInspector.tsx](../../../src/editor/EffectInspector.tsx) · [InspectorField.tsx](../../../src/editor/InspectorField.tsx) · 　[Inspector.tsx](../../../src/editor/Inspector.tsx) · [液态玻璃渲染](../../../src/runtime/LiquidGlass.tsx)
 
 | 需求编号 | 操作及可观察结果 | 状态 | 证据 |
 | --- | --- | --- | --- |
 | 04.12-R01 | 混选有不同原阴影的两个对象加投影，原有阴影保留。把 Mixed 的首层横向偏移改为 12，两个对象相应更新。 | 通过 | `mixed-materials` |
 | 04.12-R02 | 首行上移和末行下移不可用。下移第一层后两个对象各自逆序，撤销一次各自还原。 | 通过 | `mixed-materials` |
-| 04.12-R03 | 展开模糊填写图层模糊，检查画布实际滤镜。 | 通过 | `panel-dialogs` |
+| 04.12-R03 | 从加号选择图层模糊，填写模糊半径，检查画布实际滤镜。 | 通过 | `panel-dialogs` |
 | 04.12-R04 | 逐项编辑内外阴影颜色、纵向偏移、模糊和扩展，再切换投影、背景模糊的显隐，比较预览与导出。 | 通过 | [复验通过 · 观察记录](../../evidence/2026-12-14/ui-audit/recheck/04.md#04-12-r04) |
 
 <a id="m-04-25"></a>

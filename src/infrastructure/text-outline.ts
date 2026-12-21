@@ -1,4 +1,4 @@
-import { parseFontFamilies } from "../../electron/system-fonts.mjs";
+import { parseFontFamilies } from "../../shared/font-families.mjs";
 import svgpath from "svgpath";
 import { decodeBase64, assetByteLength } from "../domain/asset-bytes";
 import type { DesignDocument, NodeStyle } from "../domain/document";

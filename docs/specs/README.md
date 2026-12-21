@@ -9,7 +9,8 @@
 | 文档 | 状态 | 最近更新 | 覆盖范围 | 核心实现路径 |
 | --- | --- | --- | --- | --- |
 | [菜单、命令搜索与本机规则插件](MENUS-AND-PLUGINS.md) | 已实施并验收（首期） | 2026-12-21 | Mac 原生菜单、Web 导航、快捷键、规则权限和一次撤销 | menu-catalog.json、useEditorCommands、usePlugins、electron/menu.mjs |
-| [外观面板的圆角类型](EDITOR-UI-CONTROLS.md#圆角类型) | 已实施并验收（Web 实测范围） | 2026-12-20 | 常规、iOS 连续、超椭圆、自定义、混选与工程交付 | `src/editor/CornerCurvePicker.tsx`、`src/domain/smooth-corners.ts`、`src/runtime/CornerSurface.tsx` |
+| [效果与绘制行](EDITOR-UI-CONTROLS.md#效果与绘制行) | 已实施并验收（见实测范围） | 2026-12-21 | 添加与切换五种效果，显隐、重排、浮窗和多选，填充与描边的行内编辑 | `src/editor/EffectInspector.tsx`、`src/editor/PaintStack.tsx` |
+| [外观面板的圆角类型](EDITOR-UI-CONTROLS.md#圆角类型) | 已实施并验收（Web 实测范围） | 2026-12-21 | 常规、iOS 连续、超椭圆、自定义、混选与工程交付 | `src/editor/CornerCurvePicker.tsx`、`src/domain/smooth-corners.ts`、`src/runtime/CornerSurface.tsx` |
 | [Forma Mobile 设备、材质与模板](../MOBILE-LIBRARY.md) | 已实施并验收（Web 实测范围） | 2026-12-20 | iOS / iPadOS 组件分类、WebKit 与 Chromium 玻璃效果、页面搜索与放大预览、明暗变体、实例属性 | `src/design-system/mobile.ts`、`src/editor/AssetsPanel.tsx` |
 | [设计与原型属性栏](INSPECTOR-CONTROLS.md) | 已实施并验收 | 2026-12-19 | 逐选区验收、键盘与拖动防误改、控件、原型草稿、导出尺寸、层级与窄栏 | Inspector、PrototypeInspector、inspector-controls.css |
 | [UI 验收复审对照](../evidence/2026-12-15/product-review/ledger/index.html) | 草案（校正建议） | 2026-12-15 | 保留原 604 条的当日结论，5 项调整、新增 08.06-R04 单列。[证据](../evidence/2026-12-15/product-review/README.md) · [优化排期](../initiatives/2026-12-15-forma-product/TASKS.md) | `src/editor/`、`src/application/`、`scripts/check-forma-review-index.py` |

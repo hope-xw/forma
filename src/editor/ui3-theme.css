@@ -204,6 +204,7 @@
       .color-popover,
       .binding-popover,
       .type-details-popover,
+      .inspector-popup,
       .shortcut-drawer,
       .vector-tools,
       .inline-type-options,
@@ -232,6 +233,7 @@
       .color-popover,
       .binding-popover,
       .type-details-popover,
+      .inspector-popup,
       .shortcut-drawer,
       .vector-tools,
       .inline-type-options,
@@ -264,6 +266,7 @@
       .color-popover,
       .binding-popover,
       .type-details-popover,
+      .inspector-popup,
       .action-menu,
       .inline-type-options
     )
@@ -274,7 +277,7 @@
       textarea,
       select
     ) {
-    background: var(--ui-control-surface, var(--bg-input));
+    background-color: var(--ui-control-surface, var(--bg-input));
     color: var(--ui-control-ink, var(--text-primary));
     border: var(--ui-control-border, 1px solid transparent);
     border-radius: 6px;
@@ -298,6 +301,7 @@
       .color-popover,
       .binding-popover,
       .type-details-popover,
+      .inspector-popup,
       .action-menu,
       .inline-type-options
     )
@@ -308,7 +312,7 @@
       textarea,
       select
     ):hover:not(:disabled) {
-    background: var(--ui-control-surface, var(--bg-input-hover));
+    background-color: var(--ui-control-surface, var(--bg-input-hover));
   }
   :is(
       header,
@@ -325,6 +329,7 @@
       .color-popover,
       .binding-popover,
       .type-details-popover,
+      .inspector-popup,
       .action-menu,
       .inline-type-options
     )
@@ -337,7 +342,7 @@
     ):focus {
     outline: none;
     border-color: var(--ui-control-focus-border, var(--figma-blue));
-    background: var(--ui-control-surface, var(--bg-input));
+    background-color: var(--ui-control-surface, var(--bg-input));
   }
 
   /* Grouped fields paint their interactive surface and focus ring on the wrapper. */
@@ -362,6 +367,7 @@
       .ds-dialog,
       .color-popover,
       .type-details-popover,
+      .inspector-popup,
       .library-update-dialog
     )
     input[type="number"] {
@@ -375,6 +381,7 @@
       .ds-dialog,
       .color-popover,
       .type-details-popover,
+      .inspector-popup,
       .library-update-dialog
     )
     input[type="number"]::-webkit-outer-spin-button,
@@ -384,6 +391,7 @@
       .ds-dialog,
       .color-popover,
       .type-details-popover,
+      .inspector-popup,
       .library-update-dialog
     )
     input[type="number"]::-webkit-inner-spin-button {
@@ -407,6 +415,7 @@
       .color-popover,
       .binding-popover,
       .type-details-popover,
+      .inspector-popup,
       .wire-layer
     )
     select {
@@ -438,6 +447,7 @@
       .color-popover,
       .binding-popover,
       .type-details-popover,
+      .inspector-popup,
       .wire-layer
     )
     select:disabled {
@@ -528,7 +538,7 @@
   }
 
   /* Custom-styled Figma UI3 Range Slider (Editor chrome only — preserve hue/alpha gradients) */
-  :is(.left-panel, .right-panel, .color-popover, .ds-dialog)
+  :is(.left-panel, .right-panel, .color-popover, .ds-dialog, .inspector-popup)
     input[type="range"] {
     appearance: none;
     -webkit-appearance: none;
@@ -536,7 +546,7 @@
     border-radius: 99px;
     cursor: pointer;
   }
-  :is(.left-panel, .right-panel, .color-popover, .ds-dialog)
+  :is(.left-panel, .right-panel, .color-popover, .ds-dialog, .inspector-popup)
     input[type="range"]:not(.hue-slider):not(.alpha-slider) {
     background: var(--bg-input-hover);
   }
@@ -556,7 +566,7 @@
   .color-sliders input.alpha-slider {
     height: 10px;
   }
-  :is(.left-panel, .right-panel, .color-popover, .ds-dialog)
+  :is(.left-panel, .right-panel, .color-popover, .ds-dialog, .inspector-popup)
     input[type="range"]::-webkit-slider-thumb {
     -webkit-appearance: none;
     width: 12px;
@@ -567,7 +577,7 @@
     box-shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
     cursor: pointer;
   }
-  :is(.left-panel, .right-panel, .color-popover, .ds-dialog)
+  :is(.left-panel, .right-panel, .color-popover, .ds-dialog, .inspector-popup)
     input[type="range"]::-moz-range-thumb {
     width: 12px;
     height: 12px;
@@ -606,7 +616,6 @@
 
   /* ---------- Streamlined Figma UI3 Shell (Single 40px Top Bar, Full-Bleed Canvas) ---------- */
   .app {
-    grid-template-rows: 40px calc(100dvh - 40px);
     background: var(--bg-canvas);
   }
 
@@ -687,7 +696,7 @@
 
   /* File Menu Dropdown (01.01) */
   .file-menu > div {
-    max-height: calc(100dvh - 48px);
+    max-height: calc(100dvh - var(--workspace-chrome-h, 0px) - 48px);
     overflow-y: auto;
     overscroll-behavior: contain;
     background: var(--bg-menu);
@@ -1080,12 +1089,16 @@
   .canvas-area {
     background: var(--bg-canvas);
   }
+  .app > .workspace {
+    container: canvas / size;
+    --canvas-bar-height: 28px;
+  }
   .canvas,
   .editor-canvas {
-    inset: 28px 0 0;
+    inset: var(--canvas-bar-height, 28px) 0 0;
   }
   .canvas-top {
-    height: 28px;
+    height: var(--canvas-bar-height, 28px);
     padding: 0 10px;
     background: var(--bg-canvas);
     border-bottom: 1px solid var(--border-subtle);
@@ -1525,6 +1538,7 @@
     color: var(--text-primary);
   }
   .layout-options,
+  .corner-options,
   .text-alignment,
   .stroke-placement,
   .flip-group,
@@ -1535,6 +1549,7 @@
     gap: 2px;
   }
   .layout-options button,
+  .corner-options button,
   .text-alignment button,
   .stroke-placement button,
   .flip-group button,
@@ -1545,6 +1560,7 @@
   }
   .layout-options button.active,
   .layout-options button[aria-pressed="true"],
+  .corner-options button[aria-pressed="true"],
   .text-alignment button.active,
   .text-alignment button[aria-pressed="true"],
   .stroke-placement button.active,
@@ -1568,16 +1584,19 @@
   .corner-caption span {
     color: var(--text-muted);
   }
-  .corner-curves .layout-options {
+  /* Two rows of content must not inherit the single-line layout control height. */
+  .corner-options {
     display: grid;
     grid-template-columns: 1fr 1.2fr 1fr 1fr;
     margin: 5px 0 0;
   }
-  .corner-curves .layout-options button {
+  .corner-options button {
     display: grid;
     place-items: center;
+    align-content: center;
     gap: 2px;
-    height: 44px;
+    height: auto;
+    min-height: 44px;
     padding: 5px 0;
     line-height: 14px;
     white-space: nowrap;
@@ -1852,31 +1871,6 @@
     gap: 6px;
     align-items: center;
     margin-bottom: 6px;
-  }
-
-  /* Effect Detail Cards (04.12) */
-  .effect-detail {
-    background: var(--bg-panel-alt);
-    border: 1px solid var(--border-subtle);
-    border-radius: 6px;
-    padding: 5px 8px;
-    margin: 6px 0;
-  }
-  .effect-detail summary {
-    gap: 3px;
-  }
-  .effect-detail summary .icon-btn-sm {
-    width: 18px;
-    height: 18px;
-    padding: 0;
-    flex-shrink: 0;
-  }
-  .effect-detail .property-field {
-    background: var(--bg-input);
-  }
-  .effect-detail .property-field > span {
-    max-width: none;
-    direction: ltr;
   }
 
   /* ---------- Context Menu (01.05) — Figma Dark Cascading Menu ---------- */

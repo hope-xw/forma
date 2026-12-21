@@ -1,10 +1,8 @@
 import { episodeMentionLimitNote } from "./models";
 import { useEditorPort } from "../useEditorPort";
 import { useEffect, useMemo, useRef, useState } from "react";
-import {
-  episodeIdentityKey,
-  type DesignEpisode,
-} from "../../agent/project-memory";
+import { type DesignEpisode } from "../../domain/project-memory";
+import { episodeIdentityKey } from "../../domain/episode-identity";
 import {
   FileLifetimeMismatchError,
   isFileLifetimeMismatchError,

@@ -1,4 +1,4 @@
-import type { DeliveryFileKind } from "../agent/harness/types";
+import type { DeliveryFileKind } from "../contracts/agent-session";
 const fileKinds: DeliveryFileKind[] = ["editable_design", "react_project"];
 const targets: Record<DeliveryFileKind, string> = {
   editable_design:

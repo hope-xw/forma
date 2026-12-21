@@ -1,3 +1,11 @@
+import type {
+  HtmlDesignDraftProposal,
+  AgentToolTraceItem,
+} from "../contracts/agent-chat";
+export type {
+  HtmlDesignDraftProposal,
+  AgentToolTraceItem,
+} from "../contracts/agent-chat";
 import { z } from "zod";
 import { DOMParser, XMLSerializer } from "@xmldom/xmldom";
 import { iconToInlineSvg, searchIcons } from "./icon-library";
@@ -77,18 +85,6 @@ export type {
   SkillCatalogEntry,
   SkillRuntimeProvider,
 } from "./skills";
-interface HtmlPreparationStats {
-  imagesLocalized?: number;
-  iconsHydrated?: number;
-  componentSlotsResolved?: number;
-}
-export type HtmlDesignDraftProposal = Omit<HtmlDesignDraft, "artboards"> &
-  HtmlPreparationStats & {
-    reply: string;
-    summary: string;
-    artboards?: (HtmlArtboardSpec & HtmlPreparationStats)[];
-  };
-
 export type ToolRuntimeOptions = {
   imageGenerator?: ImageGeneratorCallback;
   fetchImpl?: typeof fetch;
@@ -100,14 +96,6 @@ type MediaOptions = NonNullable<
   Parameters<typeof resolveMediaAssetsForHtml>[1]
 >;
 const maxHtmlImages = 12;
-
-export interface AgentToolTraceItem {
-  name: string;
-  status: "ok" | "warning" | "error";
-  summary: string;
-  durationMs: number;
-  detail?: string;
-}
 
 const id = z.string().min(1).max(256);
 const query = z.string().max(500).optional();

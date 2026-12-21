@@ -1,4 +1,4 @@
-import { iconToFormaVector } from "../agent/icon-library";
+import { iconToFormaVector } from "../domain/icon-library";
 import type { Operation } from "../domain/commands";
 import {
   emptyDesignSystem,

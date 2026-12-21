@@ -16,6 +16,19 @@ export const PopoverDocumentSessionContext = createContext<number>(0);
 // A modal trap can share the same portal. Only the anchor returns its focus.
 export const anchoredFocusOwners = new WeakSet<HTMLElement>();
 
+// A nested picker may render in a separate portal. Its events still belong
+// to the surface containing the trigger, including when a grandchild is open.
+const portalTriggers = new WeakMap<Node, Node>();
+function containsPopupTarget(popup: HTMLElement, node: Node | null) {
+  for (
+    let current = node;
+    current;
+    current = portalTriggers.get(current) ?? current.parentNode
+  )
+    if (current === popup) return true;
+  return false;
+}
+
 export function canRestoreFocus(el: HTMLElement | null): el is HTMLElement {
   if (
     !el?.isConnected ||
@@ -29,7 +42,7 @@ export function canRestoreFocus(el: HTMLElement | null): el is HTMLElement {
   );
 }
 
-type Side = "left" | "bottom";
+type Side = "left" | "bottom" | "top";
 type Point = { left: number; top: number };
 type Anchor = Pick<DOMRect, "left" | "right" | "top" | "bottom">;
 type Size = Pick<DOMRect, "width" | "height">;
@@ -59,7 +72,11 @@ export function computeAnchoredPopoverLayout({
   const lastTop = Math.max(padding, viewportHeight - height - padding);
   let left = anchor.left - width - gap;
   let top = anchor.top;
-  if (preferredSide === "bottom") {
+  if (preferredSide === "top") {
+    left = anchor.left;
+    const above = anchor.top - height - gap;
+    top = above >= padding ? above : anchor.bottom + gap;
+  } else if (preferredSide === "bottom") {
     left = anchor.right - width;
     if (
       (left < padding || left > lastLeft) &&
@@ -151,6 +168,7 @@ export function useAnchoredPopover({
       dismissHidden();
       return;
     }
+    portalTriggers.set(popup, trigger);
     let anchorLost = false;
     let dragged: Point | undefined;
     let endDrag: (() => void) | undefined;
@@ -158,7 +176,9 @@ export function useAnchoredPopover({
       // Keep the edited property and adjacent controls visible when there is room.
       const panel =
         preferredSide === "left"
-          ? trigger.closest(".right-panel")?.getBoundingClientRect()
+          ? trigger
+              .closest(".right-panel, [data-popover-surface]")
+              ?.getBoundingClientRect()
           : undefined;
       const layout = computeAnchoredPopoverLayout({
         triggerRect:
@@ -246,7 +266,7 @@ export function useAnchoredPopover({
     const outside = (event: PointerEvent) => {
       if (
         event.target instanceof Node &&
-        !popup.contains(event.target) &&
+        !containsPopupTarget(popup, event.target) &&
         !trigger.contains(event.target) &&
         close.current
       ) {
@@ -261,9 +281,10 @@ export function useAnchoredPopover({
     const stopOutsideClick = listen(document, "pointerdown", outside, true);
 
     // React may detach the portal (and clear activeElement) before layout cleanup.
-    let focusInside = popup.contains(document.activeElement);
+    let focusInside = containsPopupTarget(popup, document.activeElement);
     const trackFocus = (event: FocusEvent) => {
-      if (popup.isConnected) focusInside = popup.contains(event.target as Node);
+      if (popup.isConnected)
+        focusInside = containsPopupTarget(popup, event.target as Node);
     };
     const stopTrackingFocus = listen(document, "focusin", trackFocus, true);
 
@@ -321,6 +342,7 @@ export function useAnchoredPopover({
       observer.disconnect();
       content.disconnect();
       stopWindowEvents();
+      portalTriggers.delete(popup);
       stopOutsideClick();
       stopTrackingFocus();
       restoreFocus.current =

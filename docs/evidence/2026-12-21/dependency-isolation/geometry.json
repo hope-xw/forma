@@ -1,0 +1,7399 @@
+{
+  "before-light": {
+    "viewport": {
+      "width": 1470,
+      "height": 956
+    },
+    "version": "159.0.8154.110",
+    "engine": "chromium",
+    "selection": "iPad · 雾岭路线规划",
+    "panel": {
+      "x": 1178,
+      "y": 80,
+      "width": 292,
+      "height": 876,
+      "bottom": 956,
+      "right": 1470
+    },
+    "group": {
+      "x": 1191,
+      "y": 511,
+      "width": 267,
+      "height": 49,
+      "bottom": 560,
+      "right": 1458
+    },
+    "row": {
+      "x": 1191,
+      "y": 532,
+      "width": 267,
+      "height": 28,
+      "bottom": 560,
+      "right": 1458
+    },
+    "section": {
+      "x": 1179,
+      "y": 439,
+      "width": 291,
+      "height": 130,
+      "bottom": 569,
+      "right": 1470
+    },
+    "next": {
+      "x": 1179,
+      "y": 569,
+      "width": 291,
+      "height": 75,
+      "bottom": 644,
+      "right": 1470
+    },
+    "buttons": [
+      {
+        "label": "常规",
+        "button": {
+          "x": 1193,
+          "y": 534,
+          "width": 61.1875,
+          "height": 24,
+          "bottom": 558,
+          "right": 1254.1875
+        },
+        "svg": {
+          "x": 1215.59375,
+          "y": 539,
+          "width": 16,
+          "height": 16,
+          "bottom": 555,
+          "right": 1231.59375
+        },
+        "text": {
+          "x": 1212.59375,
+          "y": 557,
+          "width": 22,
+          "height": 13,
+          "bottom": 570,
+          "right": 1234.59375
+        },
+        "scrollHeight": 37
+      },
+      {
+        "label": "iOS 连续",
+        "button": {
+          "x": 1256.1875,
+          "y": 534,
+          "width": 73.421875,
+          "height": 24,
+          "bottom": 558,
+          "right": 1329.609375
+        },
+        "svg": {
+          "x": 1284.890625,
+          "y": 539,
+          "width": 16,
+          "height": 16,
+          "bottom": 555,
+          "right": 1300.890625
+        },
+        "text": {
+          "x": 1271.109375,
+          "y": 557,
+          "width": 43.578125,
+          "height": 13,
+          "bottom": 570,
+          "right": 1314.6875
+        },
+        "scrollHeight": 37
+      },
+      {
+        "label": "超椭圆",
+        "button": {
+          "x": 1331.609375,
+          "y": 534,
+          "width": 61.1875,
+          "height": 24,
+          "bottom": 558,
+          "right": 1392.796875
+        },
+        "svg": {
+          "x": 1354.203125,
+          "y": 539,
+          "width": 16,
+          "height": 16,
+          "bottom": 555,
+          "right": 1370.203125
+        },
+        "text": {
+          "x": 1345.703125,
+          "y": 557,
+          "width": 33,
+          "height": 13,
+          "bottom": 570,
+          "right": 1378.703125
+        },
+        "scrollHeight": 37
+      },
+      {
+        "label": "自定义",
+        "button": {
+          "x": 1394.796875,
+          "y": 534,
+          "width": 61.203125,
+          "height": 24,
+          "bottom": 558,
+          "right": 1456
+        },
+        "svg": {
+          "x": 1417.390625,
+          "y": 539,
+          "width": 16,
+          "height": 16,
+          "bottom": 555,
+          "right": 1433.390625
+        },
+        "text": {
+          "x": 1408.890625,
+          "y": 557,
+          "width": 33,
+          "height": 13,
+          "bottom": 570,
+          "right": 1441.890625
+        },
+        "scrollHeight": 37
+      }
+    ],
+    "clearance": -1
+  },
+  "after-light": {
+    "viewport": {
+      "width": 1470,
+      "height": 956
+    },
+    "version": "159.0.8154.110",
+    "engine": "chromium",
+    "selection": "iPad · 雾岭路线规划",
+    "panel": {
+      "x": 1178,
+      "y": 76,
+      "width": 292,
+      "height": 880,
+      "bottom": 956,
+      "right": 1470
+    },
+    "group": {
+      "x": 1191,
+      "y": 499,
+      "width": 267,
+      "height": 69,
+      "bottom": 568,
+      "right": 1458
+    },
+    "row": {
+      "x": 1191,
+      "y": 520,
+      "width": 267,
+      "height": 48,
+      "bottom": 568,
+      "right": 1458
+    },
+    "section": {
+      "x": 1179,
+      "y": 427,
+      "width": 291,
+      "height": 150,
+      "bottom": 577,
+      "right": 1470
+    },
+    "next": {
+      "x": 1179,
+      "y": 577,
+      "width": 291,
+      "height": 75,
+      "bottom": 652,
+      "right": 1470
+    },
+    "buttons": [
+      {
+        "label": "常规",
+        "button": {
+          "x": 1193,
+          "y": 522,
+          "width": 61.1875,
+          "height": 44,
+          "bottom": 566,
+          "right": 1254.1875
+        },
+        "svg": {
+          "x": 1215.59375,
+          "y": 528,
+          "width": 16,
+          "height": 16,
+          "bottom": 544,
+          "right": 1231.59375
+        },
+        "text": {
+          "x": 1212.59375,
+          "y": 546,
+          "width": 22,
+          "height": 13,
+          "bottom": 559,
+          "right": 1234.59375
+        },
+        "scrollHeight": 44
+      },
+      {
+        "label": "iOS 连续",
+        "button": {
+          "x": 1256.1875,
+          "y": 522,
+          "width": 73.421875,
+          "height": 44,
+          "bottom": 566,
+          "right": 1329.609375
+        },
+        "svg": {
+          "x": 1284.890625,
+          "y": 528,
+          "width": 16,
+          "height": 16,
+          "bottom": 544,
+          "right": 1300.890625
+        },
+        "text": {
+          "x": 1271.109375,
+          "y": 546,
+          "width": 43.578125,
+          "height": 13,
+          "bottom": 559,
+          "right": 1314.6875
+        },
+        "scrollHeight": 44
+      },
+      {
+        "label": "超椭圆",
+        "button": {
+          "x": 1331.609375,
+          "y": 522,
+          "width": 61.1875,
+          "height": 44,
+          "bottom": 566,
+          "right": 1392.796875
+        },
+        "svg": {
+          "x": 1354.203125,
+          "y": 528,
+          "width": 16,
+          "height": 16,
+          "bottom": 544,
+          "right": 1370.203125
+        },
+        "text": {
+          "x": 1345.703125,
+          "y": 546,
+          "width": 33,
+          "height": 13,
+          "bottom": 559,
+          "right": 1378.703125
+        },
+        "scrollHeight": 44
+      },
+      {
+        "label": "自定义",
+        "button": {
+          "x": 1394.796875,
+          "y": 522,
+          "width": 61.203125,
+          "height": 44,
+          "bottom": 566,
+          "right": 1456
+        },
+        "svg": {
+          "x": 1417.390625,
+          "y": 528,
+          "width": 16,
+          "height": 16,
+          "bottom": 544,
+          "right": 1433.390625
+        },
+        "text": {
+          "x": 1408.890625,
+          "y": 546,
+          "width": 33,
+          "height": 13,
+          "bottom": 559,
+          "right": 1441.890625
+        },
+        "scrollHeight": 44
+      }
+    ],
+    "clearance": 18
+  },
+  "before-narrow-dark-custom": {
+    "viewport": {
+      "width": 1180,
+      "height": 520
+    },
+    "version": "159.0.8154.110",
+    "engine": "chromium",
+    "selection": "iPad · 雾岭路线规划",
+    "panel": {
+      "x": 924,
+      "y": 80,
+      "width": 256,
+      "height": 440,
+      "bottom": 520,
+      "right": 1180
+    },
+    "group": {
+      "x": 937,
+      "y": 293,
+      "width": 231,
+      "height": 49,
+      "bottom": 342,
+      "right": 1168
+    },
+    "row": {
+      "x": 937,
+      "y": 314,
+      "width": 231,
+      "height": 28,
+      "bottom": 342,
+      "right": 1168
+    },
+    "section": {
+      "x": 925,
+      "y": 221,
+      "width": 255,
+      "height": 156,
+      "bottom": 377,
+      "right": 1180
+    },
+    "next": {
+      "x": 925,
+      "y": 377,
+      "width": 255,
+      "height": 75,
+      "bottom": 452,
+      "right": 1180
+    },
+    "buttons": [
+      {
+        "label": "常规",
+        "button": {
+          "x": 939,
+          "y": 316,
+          "width": 52.609375,
+          "height": 24,
+          "bottom": 340,
+          "right": 991.609375
+        },
+        "svg": {
+          "x": 957.296875,
+          "y": 321,
+          "width": 16,
+          "height": 16,
+          "bottom": 337,
+          "right": 973.296875
+        },
+        "text": {
+          "x": 954.296875,
+          "y": 339,
+          "width": 22,
+          "height": 13,
+          "bottom": 352,
+          "right": 976.296875
+        },
+        "scrollHeight": 37
+      },
+      {
+        "label": "iOS 连续",
+        "button": {
+          "x": 993.609375,
+          "y": 316,
+          "width": 63.140625,
+          "height": 24,
+          "bottom": 340,
+          "right": 1056.75
+        },
+        "svg": {
+          "x": 1017.171875,
+          "y": 321,
+          "width": 16,
+          "height": 16,
+          "bottom": 337,
+          "right": 1033.171875
+        },
+        "text": {
+          "x": 1003.390625,
+          "y": 339,
+          "width": 43.578125,
+          "height": 13,
+          "bottom": 352,
+          "right": 1046.96875
+        },
+        "scrollHeight": 37
+      },
+      {
+        "label": "超椭圆",
+        "button": {
+          "x": 1058.75,
+          "y": 316,
+          "width": 52.625,
+          "height": 24,
+          "bottom": 340,
+          "right": 1111.375
+        },
+        "svg": {
+          "x": 1077.0625,
+          "y": 321,
+          "width": 16,
+          "height": 16,
+          "bottom": 337,
+          "right": 1093.0625
+        },
+        "text": {
+          "x": 1068.5625,
+          "y": 339,
+          "width": 33,
+          "height": 13,
+          "bottom": 352,
+          "right": 1101.5625
+        },
+        "scrollHeight": 37
+      },
+      {
+        "label": "自定义",
+        "button": {
+          "x": 1113.375,
+          "y": 316,
+          "width": 52.625,
+          "height": 24,
+          "bottom": 340,
+          "right": 1166
+        },
+        "svg": {
+          "x": 1131.6875,
+          "y": 321,
+          "width": 16,
+          "height": 16,
+          "bottom": 337,
+          "right": 1147.6875
+        },
+        "text": {
+          "x": 1123.1875,
+          "y": 339,
+          "width": 33,
+          "height": 13,
+          "bottom": 352,
+          "right": 1156.1875
+        },
+        "scrollHeight": 37
+      }
+    ],
+    "clearance": 25
+  },
+  "after-narrow-dark-custom": {
+    "viewport": {
+      "width": 1180,
+      "height": 520
+    },
+    "version": "159.0.8154.110",
+    "engine": "chromium",
+    "selection": "iPad · 雾岭路线规划",
+    "panel": {
+      "x": 924,
+      "y": 76,
+      "width": 256,
+      "height": 444,
+      "bottom": 520,
+      "right": 1180
+    },
+    "group": {
+      "x": 937,
+      "y": 281,
+      "width": 231,
+      "height": 69,
+      "bottom": 350,
+      "right": 1168
+    },
+    "row": {
+      "x": 937,
+      "y": 302,
+      "width": 231,
+      "height": 48,
+      "bottom": 350,
+      "right": 1168
+    },
+    "section": {
+      "x": 925,
+      "y": 209,
+      "width": 255,
+      "height": 176,
+      "bottom": 385,
+      "right": 1180
+    },
+    "next": {
+      "x": 925,
+      "y": 385,
+      "width": 255,
+      "height": 75,
+      "bottom": 460,
+      "right": 1180
+    },
+    "buttons": [
+      {
+        "label": "常规",
+        "button": {
+          "x": 939,
+          "y": 304,
+          "width": 52.609375,
+          "height": 44,
+          "bottom": 348,
+          "right": 991.609375
+        },
+        "svg": {
+          "x": 957.296875,
+          "y": 310,
+          "width": 16,
+          "height": 16,
+          "bottom": 326,
+          "right": 973.296875
+        },
+        "text": {
+          "x": 954.296875,
+          "y": 328,
+          "width": 22,
+          "height": 13,
+          "bottom": 341,
+          "right": 976.296875
+        },
+        "scrollHeight": 44
+      },
+      {
+        "label": "iOS 连续",
+        "button": {
+          "x": 993.609375,
+          "y": 304,
+          "width": 63.140625,
+          "height": 44,
+          "bottom": 348,
+          "right": 1056.75
+        },
+        "svg": {
+          "x": 1017.171875,
+          "y": 310,
+          "width": 16,
+          "height": 16,
+          "bottom": 326,
+          "right": 1033.171875
+        },
+        "text": {
+          "x": 1003.390625,
+          "y": 328,
+          "width": 43.578125,
+          "height": 13,
+          "bottom": 341,
+          "right": 1046.96875
+        },
+        "scrollHeight": 44
+      },
+      {
+        "label": "超椭圆",
+        "button": {
+          "x": 1058.75,
+          "y": 304,
+          "width": 52.625,
+          "height": 44,
+          "bottom": 348,
+          "right": 1111.375
+        },
+        "svg": {
+          "x": 1077.0625,
+          "y": 310,
+          "width": 16,
+          "height": 16,
+          "bottom": 326,
+          "right": 1093.0625
+        },
+        "text": {
+          "x": 1068.5625,
+          "y": 328,
+          "width": 33,
+          "height": 13,
+          "bottom": 341,
+          "right": 1101.5625
+        },
+        "scrollHeight": 44
+      },
+      {
+        "label": "自定义",
+        "button": {
+          "x": 1113.375,
+          "y": 304,
+          "width": 52.625,
+          "height": 44,
+          "bottom": 348,
+          "right": 1166
+        },
+        "svg": {
+          "x": 1131.6875,
+          "y": 310,
+          "width": 16,
+          "height": 16,
+          "bottom": 326,
+          "right": 1147.6875
+        },
+        "text": {
+          "x": 1123.1875,
+          "y": 328,
+          "width": 33,
+          "height": 13,
+          "bottom": 341,
+          "right": 1156.1875
+        },
+        "scrollHeight": 44
+      }
+    ],
+    "clearance": 44
+  },
+  "shell-before": {
+    "engine": "chromium",
+    "version": "159.0.8154.110",
+    "details": [
+      {
+        "size": [
+          1438,
+          920
+        ],
+        "rows": "44px 840px",
+        "items": {
+          "header": {
+            "x": 0,
+            "y": 36,
+            "width": 1438,
+            "height": 40,
+            "right": 1438,
+            "bottom": 76,
+            "sw": 1438,
+            "cw": 1438
+          },
+          ".workspace": {
+            "x": 296,
+            "y": 80,
+            "width": 850,
+            "height": 840,
+            "right": 1146,
+            "bottom": 920,
+            "sw": 850,
+            "cw": 850
+          },
+          ".canvas-top": {
+            "x": 296,
+            "y": 80,
+            "width": 850,
+            "height": 28,
+            "right": 1146,
+            "bottom": 108,
+            "sw": 850,
+            "cw": 850
+          },
+          ".editor-canvas": {
+            "x": 296,
+            "y": 108,
+            "width": 850,
+            "height": 812,
+            "right": 1146,
+            "bottom": 920,
+            "sw": 1689,
+            "cw": 850
+          },
+          ".left-panel": {
+            "x": 0,
+            "y": 80,
+            "width": 296,
+            "height": 840,
+            "right": 296,
+            "bottom": 920,
+            "sw": 295,
+            "cw": 295
+          },
+          ".right-panel": {
+            "x": 1146,
+            "y": 80,
+            "width": 292,
+            "height": 840,
+            "right": 1438,
+            "bottom": 920,
+            "sw": 291,
+            "cw": 291
+          },
+          ".panel-divider.left": {
+            "x": 293,
+            "y": 80,
+            "width": 6,
+            "height": 840,
+            "right": 299,
+            "bottom": 920,
+            "sw": 6,
+            "cw": 6
+          },
+          ".panel-divider.right": {
+            "x": 1143,
+            "y": 80,
+            "width": 6,
+            "height": 840,
+            "right": 1149,
+            "bottom": 920,
+            "sw": 6,
+            "cw": 6
+          },
+          ".panel-tabs": {
+            "x": 0,
+            "y": 80,
+            "width": 48,
+            "height": 840,
+            "right": 48,
+            "bottom": 920,
+            "sw": 47,
+            "cw": 47
+          },
+          ".inspector-tabs": {
+            "x": 1147,
+            "y": 80,
+            "width": 291,
+            "height": 38,
+            "right": 1438,
+            "bottom": 118,
+            "sw": 291,
+            "cw": 291
+          },
+          ".header-actions": {
+            "x": 959.234375,
+            "y": 41.5,
+            "width": 470.765625,
+            "height": 28,
+            "right": 1430,
+            "bottom": 69.5,
+            "sw": 471,
+            "cw": 471
+          },
+          ".breadcrumb": {
+            "x": 168,
+            "y": 42.5,
+            "width": 785.234375,
+            "height": 26,
+            "right": 953.234375,
+            "bottom": 68.5,
+            "sw": 785,
+            "cw": 785
+          }
+        },
+        "excess": [],
+        "children": [
+          "file-menu",
+          "panel-switches",
+          "breadcrumb",
+          "header-actions"
+        ]
+      },
+      {
+        "size": [
+          1180,
+          520
+        ],
+        "rows": "44px 440px",
+        "items": {
+          "header": {
+            "x": 0,
+            "y": 36,
+            "width": 1180,
+            "height": 40,
+            "right": 1180,
+            "bottom": 76,
+            "sw": 1180,
+            "cw": 1180
+          },
+          ".workspace": {
+            "x": 296,
+            "y": 80,
+            "width": 592,
+            "height": 440,
+            "right": 888,
+            "bottom": 520,
+            "sw": 592,
+            "cw": 592
+          },
+          ".canvas-top": {
+            "x": 296,
+            "y": 80,
+            "width": 592,
+            "height": 28,
+            "right": 888,
+            "bottom": 108,
+            "sw": 592,
+            "cw": 592
+          },
+          ".editor-canvas": {
+            "x": 296,
+            "y": 108,
+            "width": 592,
+            "height": 412,
+            "right": 888,
+            "bottom": 520,
+            "sw": 1689,
+            "cw": 592
+          },
+          ".left-panel": {
+            "x": 0,
+            "y": 80,
+            "width": 296,
+            "height": 440,
+            "right": 296,
+            "bottom": 520,
+            "sw": 295,
+            "cw": 295
+          },
+          ".right-panel": {
+            "x": 888,
+            "y": 80,
+            "width": 292,
+            "height": 440,
+            "right": 1180,
+            "bottom": 520,
+            "sw": 291,
+            "cw": 291
+          },
+          ".panel-divider.left": {
+            "x": 293,
+            "y": 80,
+            "width": 6,
+            "height": 440,
+            "right": 299,
+            "bottom": 520,
+            "sw": 6,
+            "cw": 6
+          },
+          ".panel-divider.right": {
+            "x": 885,
+            "y": 80,
+            "width": 6,
+            "height": 440,
+            "right": 891,
+            "bottom": 520,
+            "sw": 6,
+            "cw": 6
+          },
+          ".panel-tabs": {
+            "x": 0,
+            "y": 80,
+            "width": 48,
+            "height": 440,
+            "right": 48,
+            "bottom": 520,
+            "sw": 47,
+            "cw": 47
+          },
+          ".inspector-tabs": {
+            "x": 889,
+            "y": 80,
+            "width": 291,
+            "height": 38,
+            "right": 1180,
+            "bottom": 118,
+            "sw": 291,
+            "cw": 291
+          },
+          ".header-actions": {
+            "x": 701.234375,
+            "y": 41.5,
+            "width": 470.765625,
+            "height": 28,
+            "right": 1172,
+            "bottom": 69.5,
+            "sw": 471,
+            "cw": 471
+          },
+          ".breadcrumb": {
+            "x": 168,
+            "y": 42.5,
+            "width": 527.234375,
+            "height": 26,
+            "right": 695.234375,
+            "bottom": 68.5,
+            "sw": 527,
+            "cw": 527
+          }
+        },
+        "excess": [],
+        "children": [
+          "file-menu",
+          "panel-switches",
+          "breadcrumb",
+          "header-actions"
+        ]
+      },
+      {
+        "size": [
+          1024,
+          768
+        ],
+        "rows": "44px 688px",
+        "items": {
+          "header": {
+            "x": 0,
+            "y": 36,
+            "width": 1024,
+            "height": 40,
+            "right": 1024,
+            "bottom": 76,
+            "sw": 1024,
+            "cw": 1024
+          },
+          ".workspace": {
+            "x": 224,
+            "y": 80,
+            "width": 528,
+            "height": 688,
+            "right": 752,
+            "bottom": 768,
+            "sw": 528,
+            "cw": 528
+          },
+          ".canvas-top": {
+            "x": 224,
+            "y": 80,
+            "width": 528,
+            "height": 28,
+            "right": 752,
+            "bottom": 108,
+            "sw": 528,
+            "cw": 528
+          },
+          ".editor-canvas": {
+            "x": 224,
+            "y": 108,
+            "width": 528,
+            "height": 660,
+            "right": 752,
+            "bottom": 768,
+            "sw": 1689,
+            "cw": 528
+          },
+          ".left-panel": {
+            "x": 0,
+            "y": 80,
+            "width": 224,
+            "height": 688,
+            "right": 224,
+            "bottom": 768,
+            "sw": 223,
+            "cw": 223
+          },
+          ".right-panel": {
+            "x": 752,
+            "y": 80,
+            "width": 272,
+            "height": 688,
+            "right": 1024,
+            "bottom": 768,
+            "sw": 271,
+            "cw": 271
+          },
+          ".panel-divider.left": {
+            "x": 221,
+            "y": 80,
+            "width": 6,
+            "height": 688,
+            "right": 227,
+            "bottom": 768,
+            "sw": 6,
+            "cw": 6
+          },
+          ".panel-divider.right": {
+            "x": 749,
+            "y": 80,
+            "width": 6,
+            "height": 688,
+            "right": 755,
+            "bottom": 768,
+            "sw": 6,
+            "cw": 6
+          },
+          ".panel-tabs": {
+            "x": 0,
+            "y": 80,
+            "width": 48,
+            "height": 688,
+            "right": 48,
+            "bottom": 768,
+            "sw": 47,
+            "cw": 47
+          },
+          ".inspector-tabs": {
+            "x": 753,
+            "y": 80,
+            "width": 271,
+            "height": 38,
+            "right": 1024,
+            "bottom": 118,
+            "sw": 271,
+            "cw": 271
+          },
+          ".header-actions": {
+            "x": 576.234375,
+            "y": 41.5,
+            "width": 439.765625,
+            "height": 28,
+            "right": 1016,
+            "bottom": 69.5,
+            "sw": 440,
+            "cw": 440
+          },
+          ".breadcrumb": {
+            "x": 168,
+            "y": 42.5,
+            "width": 402.234375,
+            "height": 26,
+            "right": 570.234375,
+            "bottom": 68.5,
+            "sw": 402,
+            "cw": 402
+          }
+        },
+        "excess": [],
+        "children": [
+          "file-menu",
+          "panel-switches",
+          "breadcrumb",
+          "header-actions"
+        ]
+      },
+      {
+        "size": [
+          950,
+          560
+        ],
+        "rows": "44px 480px",
+        "items": {
+          "header": {
+            "x": 0,
+            "y": 36,
+            "width": 950,
+            "height": 40,
+            "right": 950,
+            "bottom": 76,
+            "sw": 950,
+            "cw": 950
+          },
+          ".workspace": {
+            "x": 224,
+            "y": 80,
+            "width": 454,
+            "height": 480,
+            "right": 678,
+            "bottom": 560,
+            "sw": 454,
+            "cw": 454
+          },
+          ".canvas-top": {
+            "x": 224,
+            "y": 80,
+            "width": 454,
+            "height": 28,
+            "right": 678,
+            "bottom": 108,
+            "sw": 454,
+            "cw": 454
+          },
+          ".editor-canvas": {
+            "x": 224,
+            "y": 108,
+            "width": 454,
+            "height": 452,
+            "right": 678,
+            "bottom": 560,
+            "sw": 1689,
+            "cw": 454
+          },
+          ".left-panel": {
+            "x": 0,
+            "y": 80,
+            "width": 224,
+            "height": 480,
+            "right": 224,
+            "bottom": 560,
+            "sw": 223,
+            "cw": 223
+          },
+          ".right-panel": {
+            "x": 678,
+            "y": 80,
+            "width": 272,
+            "height": 480,
+            "right": 950,
+            "bottom": 560,
+            "sw": 271,
+            "cw": 271
+          },
+          ".panel-divider.left": {
+            "x": 221,
+            "y": 80,
+            "width": 6,
+            "height": 480,
+            "right": 227,
+            "bottom": 560,
+            "sw": 6,
+            "cw": 6
+          },
+          ".panel-divider.right": {
+            "x": 675,
+            "y": 80,
+            "width": 6,
+            "height": 480,
+            "right": 681,
+            "bottom": 560,
+            "sw": 6,
+            "cw": 6
+          },
+          ".panel-tabs": {
+            "x": 0,
+            "y": 80,
+            "width": 48,
+            "height": 480,
+            "right": 48,
+            "bottom": 560,
+            "sw": 47,
+            "cw": 47
+          },
+          ".inspector-tabs": {
+            "x": 679,
+            "y": 80,
+            "width": 271,
+            "height": 38,
+            "right": 950,
+            "bottom": 118,
+            "sw": 271,
+            "cw": 271
+          },
+          ".header-actions": {
+            "x": 502.234375,
+            "y": 41.5,
+            "width": 439.765625,
+            "height": 28,
+            "right": 942,
+            "bottom": 69.5,
+            "sw": 440,
+            "cw": 440
+          },
+          ".breadcrumb": {
+            "x": 168,
+            "y": 42.5,
+            "width": 328.234375,
+            "height": 26,
+            "right": 496.234375,
+            "bottom": 68.5,
+            "sw": 328,
+            "cw": 328
+          }
+        },
+        "excess": [],
+        "children": [
+          "file-menu",
+          "panel-switches",
+          "breadcrumb",
+          "header-actions"
+        ]
+      },
+      {
+        "size": [
+          900,
+          700
+        ],
+        "rows": "44px 620px",
+        "items": {
+          "header": {
+            "x": 0,
+            "y": 36,
+            "width": 900,
+            "height": 40,
+            "right": 900,
+            "bottom": 76,
+            "sw": 900,
+            "cw": 900
+          },
+          ".workspace": {
+            "x": 0,
+            "y": 80,
+            "width": 900,
+            "height": 620,
+            "right": 900,
+            "bottom": 700,
+            "sw": 900,
+            "cw": 900
+          },
+          ".canvas-top": {
+            "x": 0,
+            "y": 80,
+            "width": 900,
+            "height": 28,
+            "right": 900,
+            "bottom": 108,
+            "sw": 900,
+            "cw": 900
+          },
+          ".editor-canvas": {
+            "x": 0,
+            "y": 108,
+            "width": 900,
+            "height": 592,
+            "right": 900,
+            "bottom": 700,
+            "sw": 1689,
+            "cw": 900
+          },
+          ".left-panel": {
+            "x": 0,
+            "y": 0,
+            "width": 0,
+            "height": 0,
+            "right": 0,
+            "bottom": 0,
+            "sw": 0,
+            "cw": 0
+          },
+          ".right-panel": {
+            "x": 0,
+            "y": 0,
+            "width": 0,
+            "height": 0,
+            "right": 0,
+            "bottom": 0,
+            "sw": 0,
+            "cw": 0
+          },
+          ".panel-divider.left": {
+            "x": 0,
+            "y": 0,
+            "width": 0,
+            "height": 0,
+            "right": 0,
+            "bottom": 0,
+            "sw": 0,
+            "cw": 0
+          },
+          ".panel-divider.right": {
+            "x": 0,
+            "y": 0,
+            "width": 0,
+            "height": 0,
+            "right": 0,
+            "bottom": 0,
+            "sw": 0,
+            "cw": 0
+          },
+          ".panel-tabs": {
+            "x": 0,
+            "y": 0,
+            "width": 0,
+            "height": 0,
+            "right": 0,
+            "bottom": 0,
+            "sw": 0,
+            "cw": 0
+          },
+          ".inspector-tabs": {
+            "x": 0,
+            "y": 0,
+            "width": 0,
+            "height": 0,
+            "right": 0,
+            "bottom": 0,
+            "sw": 0,
+            "cw": 0
+          },
+          ".header-actions": {
+            "x": 414.234375,
+            "y": 41.5,
+            "width": 477.765625,
+            "height": 28,
+            "right": 892,
+            "bottom": 69.5,
+            "sw": 478,
+            "cw": 478
+          },
+          ".breadcrumb": {
+            "x": 168,
+            "y": 42.5,
+            "width": 240.234375,
+            "height": 26,
+            "right": 408.234375,
+            "bottom": 68.5,
+            "sw": 240,
+            "cw": 240
+          }
+        },
+        "excess": [],
+        "children": [
+          "file-menu",
+          "panel-switches",
+          "breadcrumb",
+          "header-actions"
+        ]
+      },
+      {
+        "size": [
+          720,
+          485
+        ],
+        "rows": "44px 405px",
+        "items": {
+          "header": {
+            "x": 0,
+            "y": 36,
+            "width": 720,
+            "height": 40,
+            "right": 720,
+            "bottom": 76,
+            "sw": 720,
+            "cw": 720
+          },
+          ".workspace": {
+            "x": 0,
+            "y": 80,
+            "width": 720,
+            "height": 405,
+            "right": 720,
+            "bottom": 485,
+            "sw": 720,
+            "cw": 720
+          },
+          ".canvas-top": {
+            "x": 0,
+            "y": 80,
+            "width": 720,
+            "height": 28,
+            "right": 720,
+            "bottom": 108,
+            "sw": 720,
+            "cw": 720
+          },
+          ".editor-canvas": {
+            "x": 0,
+            "y": 108,
+            "width": 720,
+            "height": 377,
+            "right": 720,
+            "bottom": 485,
+            "sw": 1689,
+            "cw": 720
+          },
+          ".left-panel": {
+            "x": 0,
+            "y": 0,
+            "width": 0,
+            "height": 0,
+            "right": 0,
+            "bottom": 0,
+            "sw": 0,
+            "cw": 0
+          },
+          ".right-panel": {
+            "x": 0,
+            "y": 0,
+            "width": 0,
+            "height": 0,
+            "right": 0,
+            "bottom": 0,
+            "sw": 0,
+            "cw": 0
+          },
+          ".panel-divider.left": {
+            "x": 0,
+            "y": 0,
+            "width": 0,
+            "height": 0,
+            "right": 0,
+            "bottom": 0,
+            "sw": 0,
+            "cw": 0
+          },
+          ".panel-divider.right": {
+            "x": 0,
+            "y": 0,
+            "width": 0,
+            "height": 0,
+            "right": 0,
+            "bottom": 0,
+            "sw": 0,
+            "cw": 0
+          },
+          ".panel-tabs": {
+            "x": 0,
+            "y": 0,
+            "width": 0,
+            "height": 0,
+            "right": 0,
+            "bottom": 0,
+            "sw": 0,
+            "cw": 0
+          },
+          ".inspector-tabs": {
+            "x": 0,
+            "y": 0,
+            "width": 0,
+            "height": 0,
+            "right": 0,
+            "bottom": 0,
+            "sw": 0,
+            "cw": 0
+          },
+          ".header-actions": {
+            "x": 234.234375,
+            "y": 41.5,
+            "width": 477.765625,
+            "height": 28,
+            "right": 712,
+            "bottom": 69.5,
+            "sw": 478,
+            "cw": 478
+          },
+          ".breadcrumb": {
+            "x": 168,
+            "y": 42.5,
+            "width": 60.234375,
+            "height": 26,
+            "right": 228.234375,
+            "bottom": 68.5,
+            "sw": 60,
+            "cw": 60
+          }
+        },
+        "excess": [],
+        "children": [
+          "file-menu",
+          "panel-switches",
+          "breadcrumb",
+          "header-actions"
+        ]
+      },
+      {
+        "size": [
+          620,
+          560
+        ],
+        "rows": "44px 480px",
+        "items": {
+          "header": {
+            "x": 0,
+            "y": 36,
+            "width": 620,
+            "height": 40,
+            "right": 620,
+            "bottom": 76,
+            "sw": 620,
+            "cw": 620
+          },
+          ".workspace": {
+            "x": 0,
+            "y": 80,
+            "width": 620,
+            "height": 480,
+            "right": 620,
+            "bottom": 560,
+            "sw": 620,
+            "cw": 620
+          },
+          ".canvas-top": {
+            "x": 0,
+            "y": 80,
+            "width": 620,
+            "height": 28,
+            "right": 620,
+            "bottom": 108,
+            "sw": 620,
+            "cw": 620
+          },
+          ".editor-canvas": {
+            "x": 0,
+            "y": 108,
+            "width": 620,
+            "height": 452,
+            "right": 620,
+            "bottom": 560,
+            "sw": 1689,
+            "cw": 620
+          },
+          ".left-panel": {
+            "x": 0,
+            "y": 0,
+            "width": 0,
+            "height": 0,
+            "right": 0,
+            "bottom": 0,
+            "sw": 0,
+            "cw": 0
+          },
+          ".right-panel": {
+            "x": 0,
+            "y": 0,
+            "width": 0,
+            "height": 0,
+            "right": 0,
+            "bottom": 0,
+            "sw": 0,
+            "cw": 0
+          },
+          ".panel-divider.left": {
+            "x": 0,
+            "y": 0,
+            "width": 0,
+            "height": 0,
+            "right": 0,
+            "bottom": 0,
+            "sw": 0,
+            "cw": 0
+          },
+          ".panel-divider.right": {
+            "x": 0,
+            "y": 0,
+            "width": 0,
+            "height": 0,
+            "right": 0,
+            "bottom": 0,
+            "sw": 0,
+            "cw": 0
+          },
+          ".panel-tabs": {
+            "x": 0,
+            "y": 0,
+            "width": 0,
+            "height": 0,
+            "right": 0,
+            "bottom": 0,
+            "sw": 0,
+            "cw": 0
+          },
+          ".inspector-tabs": {
+            "x": 0,
+            "y": 0,
+            "width": 0,
+            "height": 0,
+            "right": 0,
+            "bottom": 0,
+            "sw": 0,
+            "cw": 0
+          },
+          ".header-actions": {
+            "x": 258,
+            "y": 41.5,
+            "width": 354,
+            "height": 28,
+            "right": 612,
+            "bottom": 69.5,
+            "sw": 354,
+            "cw": 354
+          },
+          ".breadcrumb": {
+            "x": 122,
+            "y": 42.5,
+            "width": 133,
+            "height": 26,
+            "right": 255,
+            "bottom": 68.5,
+            "sw": 133,
+            "cw": 133
+          }
+        },
+        "excess": [],
+        "children": [
+          "file-menu",
+          "panel-switches",
+          "breadcrumb",
+          "header-actions"
+        ]
+      },
+      {
+        "size": [
+          390,
+          640
+        ],
+        "rows": "44px 560px",
+        "items": {
+          "header": {
+            "x": 0,
+            "y": 36,
+            "width": 390,
+            "height": 40,
+            "right": 390,
+            "bottom": 76,
+            "sw": 479,
+            "cw": 390
+          },
+          ".workspace": {
+            "x": 0,
+            "y": 80,
+            "width": 390,
+            "height": 560,
+            "right": 390,
+            "bottom": 640,
+            "sw": 418,
+            "cw": 390
+          },
+          ".canvas-top": {
+            "x": 0,
+            "y": 80,
+            "width": 390,
+            "height": 28,
+            "right": 390,
+            "bottom": 108,
+            "sw": 390,
+            "cw": 390
+          },
+          ".editor-canvas": {
+            "x": 0,
+            "y": 108,
+            "width": 390,
+            "height": 532,
+            "right": 390,
+            "bottom": 640,
+            "sw": 1689,
+            "cw": 390
+          },
+          ".left-panel": {
+            "x": 0,
+            "y": 0,
+            "width": 0,
+            "height": 0,
+            "right": 0,
+            "bottom": 0,
+            "sw": 0,
+            "cw": 0
+          },
+          ".right-panel": {
+            "x": 0,
+            "y": 0,
+            "width": 0,
+            "height": 0,
+            "right": 0,
+            "bottom": 0,
+            "sw": 0,
+            "cw": 0
+          },
+          ".panel-divider.left": {
+            "x": 0,
+            "y": 0,
+            "width": 0,
+            "height": 0,
+            "right": 0,
+            "bottom": 0,
+            "sw": 0,
+            "cw": 0
+          },
+          ".panel-divider.right": {
+            "x": 0,
+            "y": 0,
+            "width": 0,
+            "height": 0,
+            "right": 0,
+            "bottom": 0,
+            "sw": 0,
+            "cw": 0
+          },
+          ".panel-tabs": {
+            "x": 0,
+            "y": 0,
+            "width": 0,
+            "height": 0,
+            "right": 0,
+            "bottom": 0,
+            "sw": 0,
+            "cw": 0
+          },
+          ".inspector-tabs": {
+            "x": 0,
+            "y": 0,
+            "width": 0,
+            "height": 0,
+            "right": 0,
+            "bottom": 0,
+            "sw": 0,
+            "cw": 0
+          },
+          ".header-actions": {
+            "x": 125,
+            "y": 41.5,
+            "width": 354,
+            "height": 28,
+            "right": 479,
+            "bottom": 69.5,
+            "sw": 354,
+            "cw": 354
+          },
+          ".breadcrumb": {
+            "x": 122,
+            "y": 42.5,
+            "width": 0,
+            "height": 26,
+            "right": 122,
+            "bottom": 68.5,
+            "sw": 37,
+            "cw": 0
+          }
+        },
+        "excess": [
+          "代码",
+          "预览",
+          "导出 React 项目"
+        ],
+        "children": [
+          "file-menu",
+          "panel-switches",
+          "header-actions"
+        ]
+      }
+    ]
+  },
+  "shell-after": {
+    "engine": "chromium",
+    "version": "159.0.8154.110",
+    "details": [
+      {
+        "size": [
+          1438,
+          920
+        ],
+        "rows": "40px 844px",
+        "items": {
+          "header": {
+            "x": 0,
+            "y": 36,
+            "width": 1438,
+            "height": 40,
+            "right": 1438,
+            "bottom": 76,
+            "sw": 1438,
+            "cw": 1438
+          },
+          ".workspace": {
+            "x": 296,
+            "y": 76,
+            "width": 850,
+            "height": 844,
+            "right": 1146,
+            "bottom": 920,
+            "sw": 850,
+            "cw": 850
+          },
+          ".canvas-top": {
+            "x": 296,
+            "y": 76,
+            "width": 850,
+            "height": 28,
+            "right": 1146,
+            "bottom": 104,
+            "sw": 850,
+            "cw": 850
+          },
+          ".editor-canvas": {
+            "x": 296,
+            "y": 104,
+            "width": 850,
+            "height": 816,
+            "right": 1146,
+            "bottom": 920,
+            "sw": 1689,
+            "cw": 850
+          },
+          ".left-panel": {
+            "x": 0,
+            "y": 76,
+            "width": 296,
+            "height": 844,
+            "right": 296,
+            "bottom": 920,
+            "sw": 295,
+            "cw": 295
+          },
+          ".right-panel": {
+            "x": 1146,
+            "y": 76,
+            "width": 292,
+            "height": 844,
+            "right": 1438,
+            "bottom": 920,
+            "sw": 291,
+            "cw": 291
+          },
+          ".panel-divider.left": {
+            "x": 293,
+            "y": 76,
+            "width": 6,
+            "height": 844,
+            "right": 299,
+            "bottom": 920,
+            "sw": 6,
+            "cw": 6
+          },
+          ".panel-divider.right": {
+            "x": 1143,
+            "y": 76,
+            "width": 6,
+            "height": 844,
+            "right": 1149,
+            "bottom": 920,
+            "sw": 6,
+            "cw": 6
+          },
+          ".panel-tabs": {
+            "x": 0,
+            "y": 76,
+            "width": 48,
+            "height": 844,
+            "right": 48,
+            "bottom": 920,
+            "sw": 47,
+            "cw": 47
+          },
+          ".inspector-tabs": {
+            "x": 1147,
+            "y": 76,
+            "width": 291,
+            "height": 38,
+            "right": 1438,
+            "bottom": 114,
+            "sw": 291,
+            "cw": 291
+          },
+          ".header-actions": {
+            "x": 959.234375,
+            "y": 41.5,
+            "width": 470.765625,
+            "height": 28,
+            "right": 1430,
+            "bottom": 69.5,
+            "sw": 471,
+            "cw": 471
+          },
+          ".breadcrumb": {
+            "x": 168,
+            "y": 42.5,
+            "width": 785.234375,
+            "height": 26,
+            "right": 953.234375,
+            "bottom": 68.5,
+            "sw": 785,
+            "cw": 785
+          }
+        },
+        "excess": [],
+        "children": [
+          "file-menu",
+          "panel-switches",
+          "breadcrumb",
+          "header-actions"
+        ]
+      },
+      {
+        "size": [
+          1180,
+          520
+        ],
+        "rows": "40px 444px",
+        "items": {
+          "header": {
+            "x": 0,
+            "y": 36,
+            "width": 1180,
+            "height": 40,
+            "right": 1180,
+            "bottom": 76,
+            "sw": 1180,
+            "cw": 1180
+          },
+          ".workspace": {
+            "x": 296,
+            "y": 76,
+            "width": 592,
+            "height": 444,
+            "right": 888,
+            "bottom": 520,
+            "sw": 592,
+            "cw": 592
+          },
+          ".canvas-top": {
+            "x": 296,
+            "y": 76,
+            "width": 592,
+            "height": 28,
+            "right": 888,
+            "bottom": 104,
+            "sw": 592,
+            "cw": 592
+          },
+          ".editor-canvas": {
+            "x": 296,
+            "y": 104,
+            "width": 592,
+            "height": 416,
+            "right": 888,
+            "bottom": 520,
+            "sw": 1689,
+            "cw": 592
+          },
+          ".left-panel": {
+            "x": 0,
+            "y": 76,
+            "width": 296,
+            "height": 444,
+            "right": 296,
+            "bottom": 520,
+            "sw": 295,
+            "cw": 295
+          },
+          ".right-panel": {
+            "x": 888,
+            "y": 76,
+            "width": 292,
+            "height": 444,
+            "right": 1180,
+            "bottom": 520,
+            "sw": 291,
+            "cw": 291
+          },
+          ".panel-divider.left": {
+            "x": 293,
+            "y": 76,
+            "width": 6,
+            "height": 444,
+            "right": 299,
+            "bottom": 520,
+            "sw": 6,
+            "cw": 6
+          },
+          ".panel-divider.right": {
+            "x": 885,
+            "y": 76,
+            "width": 6,
+            "height": 444,
+            "right": 891,
+            "bottom": 520,
+            "sw": 6,
+            "cw": 6
+          },
+          ".panel-tabs": {
+            "x": 0,
+            "y": 76,
+            "width": 48,
+            "height": 444,
+            "right": 48,
+            "bottom": 520,
+            "sw": 47,
+            "cw": 47
+          },
+          ".inspector-tabs": {
+            "x": 889,
+            "y": 76,
+            "width": 291,
+            "height": 38,
+            "right": 1180,
+            "bottom": 114,
+            "sw": 291,
+            "cw": 291
+          },
+          ".header-actions": {
+            "x": 701.234375,
+            "y": 41.5,
+            "width": 470.765625,
+            "height": 28,
+            "right": 1172,
+            "bottom": 69.5,
+            "sw": 471,
+            "cw": 471
+          },
+          ".breadcrumb": {
+            "x": 168,
+            "y": 42.5,
+            "width": 527.234375,
+            "height": 26,
+            "right": 695.234375,
+            "bottom": 68.5,
+            "sw": 527,
+            "cw": 527
+          }
+        },
+        "excess": [],
+        "children": [
+          "file-menu",
+          "panel-switches",
+          "breadcrumb",
+          "header-actions"
+        ]
+      },
+      {
+        "size": [
+          1024,
+          768
+        ],
+        "rows": "40px 692px",
+        "items": {
+          "header": {
+            "x": 0,
+            "y": 36,
+            "width": 1024,
+            "height": 40,
+            "right": 1024,
+            "bottom": 76,
+            "sw": 1024,
+            "cw": 1024
+          },
+          ".workspace": {
+            "x": 224,
+            "y": 76,
+            "width": 528,
+            "height": 692,
+            "right": 752,
+            "bottom": 768,
+            "sw": 528,
+            "cw": 528
+          },
+          ".canvas-top": {
+            "x": 224,
+            "y": 76,
+            "width": 528,
+            "height": 28,
+            "right": 752,
+            "bottom": 104,
+            "sw": 528,
+            "cw": 528
+          },
+          ".editor-canvas": {
+            "x": 224,
+            "y": 104,
+            "width": 528,
+            "height": 664,
+            "right": 752,
+            "bottom": 768,
+            "sw": 1689,
+            "cw": 528
+          },
+          ".left-panel": {
+            "x": 0,
+            "y": 76,
+            "width": 224,
+            "height": 692,
+            "right": 224,
+            "bottom": 768,
+            "sw": 223,
+            "cw": 223
+          },
+          ".right-panel": {
+            "x": 752,
+            "y": 76,
+            "width": 272,
+            "height": 692,
+            "right": 1024,
+            "bottom": 768,
+            "sw": 271,
+            "cw": 271
+          },
+          ".panel-divider.left": {
+            "x": 221,
+            "y": 76,
+            "width": 6,
+            "height": 692,
+            "right": 227,
+            "bottom": 768,
+            "sw": 6,
+            "cw": 6
+          },
+          ".panel-divider.right": {
+            "x": 749,
+            "y": 76,
+            "width": 6,
+            "height": 692,
+            "right": 755,
+            "bottom": 768,
+            "sw": 6,
+            "cw": 6
+          },
+          ".panel-tabs": {
+            "x": 0,
+            "y": 76,
+            "width": 48,
+            "height": 692,
+            "right": 48,
+            "bottom": 768,
+            "sw": 47,
+            "cw": 47
+          },
+          ".inspector-tabs": {
+            "x": 753,
+            "y": 76,
+            "width": 271,
+            "height": 38,
+            "right": 1024,
+            "bottom": 114,
+            "sw": 271,
+            "cw": 271
+          },
+          ".header-actions": {
+            "x": 576.234375,
+            "y": 41.5,
+            "width": 439.765625,
+            "height": 28,
+            "right": 1016,
+            "bottom": 69.5,
+            "sw": 440,
+            "cw": 440
+          },
+          ".breadcrumb": {
+            "x": 168,
+            "y": 42.5,
+            "width": 402.234375,
+            "height": 26,
+            "right": 570.234375,
+            "bottom": 68.5,
+            "sw": 402,
+            "cw": 402
+          }
+        },
+        "excess": [],
+        "children": [
+          "file-menu",
+          "panel-switches",
+          "breadcrumb",
+          "header-actions"
+        ]
+      },
+      {
+        "size": [
+          950,
+          560
+        ],
+        "rows": "40px 484px",
+        "items": {
+          "header": {
+            "x": 0,
+            "y": 36,
+            "width": 950,
+            "height": 40,
+            "right": 950,
+            "bottom": 76,
+            "sw": 950,
+            "cw": 950
+          },
+          ".workspace": {
+            "x": 224,
+            "y": 76,
+            "width": 454,
+            "height": 484,
+            "right": 678,
+            "bottom": 560,
+            "sw": 454,
+            "cw": 454
+          },
+          ".canvas-top": {
+            "x": 224,
+            "y": 76,
+            "width": 454,
+            "height": 28,
+            "right": 678,
+            "bottom": 104,
+            "sw": 454,
+            "cw": 454
+          },
+          ".editor-canvas": {
+            "x": 224,
+            "y": 104,
+            "width": 454,
+            "height": 456,
+            "right": 678,
+            "bottom": 560,
+            "sw": 1689,
+            "cw": 454
+          },
+          ".left-panel": {
+            "x": 0,
+            "y": 76,
+            "width": 224,
+            "height": 484,
+            "right": 224,
+            "bottom": 560,
+            "sw": 223,
+            "cw": 223
+          },
+          ".right-panel": {
+            "x": 678,
+            "y": 76,
+            "width": 272,
+            "height": 484,
+            "right": 950,
+            "bottom": 560,
+            "sw": 271,
+            "cw": 271
+          },
+          ".panel-divider.left": {
+            "x": 221,
+            "y": 76,
+            "width": 6,
+            "height": 484,
+            "right": 227,
+            "bottom": 560,
+            "sw": 6,
+            "cw": 6
+          },
+          ".panel-divider.right": {
+            "x": 675,
+            "y": 76,
+            "width": 6,
+            "height": 484,
+            "right": 681,
+            "bottom": 560,
+            "sw": 6,
+            "cw": 6
+          },
+          ".panel-tabs": {
+            "x": 0,
+            "y": 76,
+            "width": 48,
+            "height": 484,
+            "right": 48,
+            "bottom": 560,
+            "sw": 47,
+            "cw": 47
+          },
+          ".inspector-tabs": {
+            "x": 679,
+            "y": 76,
+            "width": 271,
+            "height": 38,
+            "right": 950,
+            "bottom": 114,
+            "sw": 271,
+            "cw": 271
+          },
+          ".header-actions": {
+            "x": 502.234375,
+            "y": 41.5,
+            "width": 439.765625,
+            "height": 28,
+            "right": 942,
+            "bottom": 69.5,
+            "sw": 440,
+            "cw": 440
+          },
+          ".breadcrumb": {
+            "x": 168,
+            "y": 42.5,
+            "width": 328.234375,
+            "height": 26,
+            "right": 496.234375,
+            "bottom": 68.5,
+            "sw": 328,
+            "cw": 328
+          }
+        },
+        "excess": [],
+        "children": [
+          "file-menu",
+          "panel-switches",
+          "breadcrumb",
+          "header-actions"
+        ]
+      },
+      {
+        "size": [
+          900,
+          700
+        ],
+        "rows": "40px 624px",
+        "items": {
+          "header": {
+            "x": 0,
+            "y": 36,
+            "width": 900,
+            "height": 40,
+            "right": 900,
+            "bottom": 76,
+            "sw": 900,
+            "cw": 900
+          },
+          ".workspace": {
+            "x": 0,
+            "y": 76,
+            "width": 900,
+            "height": 624,
+            "right": 900,
+            "bottom": 700,
+            "sw": 900,
+            "cw": 900
+          },
+          ".canvas-top": {
+            "x": 0,
+            "y": 76,
+            "width": 900,
+            "height": 28,
+            "right": 900,
+            "bottom": 104,
+            "sw": 900,
+            "cw": 900
+          },
+          ".editor-canvas": {
+            "x": 0,
+            "y": 104,
+            "width": 900,
+            "height": 596,
+            "right": 900,
+            "bottom": 700,
+            "sw": 1689,
+            "cw": 900
+          },
+          ".left-panel": {
+            "x": 0,
+            "y": 0,
+            "width": 0,
+            "height": 0,
+            "right": 0,
+            "bottom": 0,
+            "sw": 0,
+            "cw": 0
+          },
+          ".right-panel": {
+            "x": 0,
+            "y": 0,
+            "width": 0,
+            "height": 0,
+            "right": 0,
+            "bottom": 0,
+            "sw": 0,
+            "cw": 0
+          },
+          ".panel-divider.left": {
+            "x": 0,
+            "y": 0,
+            "width": 0,
+            "height": 0,
+            "right": 0,
+            "bottom": 0,
+            "sw": 0,
+            "cw": 0
+          },
+          ".panel-divider.right": {
+            "x": 0,
+            "y": 0,
+            "width": 0,
+            "height": 0,
+            "right": 0,
+            "bottom": 0,
+            "sw": 0,
+            "cw": 0
+          },
+          ".panel-tabs": {
+            "x": 0,
+            "y": 0,
+            "width": 0,
+            "height": 0,
+            "right": 0,
+            "bottom": 0,
+            "sw": 0,
+            "cw": 0
+          },
+          ".inspector-tabs": {
+            "x": 0,
+            "y": 0,
+            "width": 0,
+            "height": 0,
+            "right": 0,
+            "bottom": 0,
+            "sw": 0,
+            "cw": 0
+          },
+          ".header-actions": {
+            "x": 414.234375,
+            "y": 41.5,
+            "width": 477.765625,
+            "height": 28,
+            "right": 892,
+            "bottom": 69.5,
+            "sw": 478,
+            "cw": 478
+          },
+          ".breadcrumb": {
+            "x": 168,
+            "y": 42.5,
+            "width": 240.234375,
+            "height": 26,
+            "right": 408.234375,
+            "bottom": 68.5,
+            "sw": 240,
+            "cw": 240
+          }
+        },
+        "excess": [],
+        "children": [
+          "file-menu",
+          "panel-switches",
+          "breadcrumb",
+          "header-actions"
+        ]
+      },
+      {
+        "size": [
+          720,
+          485
+        ],
+        "rows": "40px 409px",
+        "items": {
+          "header": {
+            "x": 0,
+            "y": 36,
+            "width": 720,
+            "height": 40,
+            "right": 720,
+            "bottom": 76,
+            "sw": 720,
+            "cw": 720
+          },
+          ".workspace": {
+            "x": 0,
+            "y": 76,
+            "width": 720,
+            "height": 409,
+            "right": 720,
+            "bottom": 485,
+            "sw": 720,
+            "cw": 720
+          },
+          ".canvas-top": {
+            "x": 0,
+            "y": 76,
+            "width": 720,
+            "height": 28,
+            "right": 720,
+            "bottom": 104,
+            "sw": 720,
+            "cw": 720
+          },
+          ".editor-canvas": {
+            "x": 0,
+            "y": 104,
+            "width": 720,
+            "height": 381,
+            "right": 720,
+            "bottom": 485,
+            "sw": 1689,
+            "cw": 720
+          },
+          ".left-panel": {
+            "x": 0,
+            "y": 0,
+            "width": 0,
+            "height": 0,
+            "right": 0,
+            "bottom": 0,
+            "sw": 0,
+            "cw": 0
+          },
+          ".right-panel": {
+            "x": 0,
+            "y": 0,
+            "width": 0,
+            "height": 0,
+            "right": 0,
+            "bottom": 0,
+            "sw": 0,
+            "cw": 0
+          },
+          ".panel-divider.left": {
+            "x": 0,
+            "y": 0,
+            "width": 0,
+            "height": 0,
+            "right": 0,
+            "bottom": 0,
+            "sw": 0,
+            "cw": 0
+          },
+          ".panel-divider.right": {
+            "x": 0,
+            "y": 0,
+            "width": 0,
+            "height": 0,
+            "right": 0,
+            "bottom": 0,
+            "sw": 0,
+            "cw": 0
+          },
+          ".panel-tabs": {
+            "x": 0,
+            "y": 0,
+            "width": 0,
+            "height": 0,
+            "right": 0,
+            "bottom": 0,
+            "sw": 0,
+            "cw": 0
+          },
+          ".inspector-tabs": {
+            "x": 0,
+            "y": 0,
+            "width": 0,
+            "height": 0,
+            "right": 0,
+            "bottom": 0,
+            "sw": 0,
+            "cw": 0
+          },
+          ".header-actions": {
+            "x": 370,
+            "y": 41.5,
+            "width": 342,
+            "height": 28,
+            "right": 712,
+            "bottom": 69.5,
+            "sw": 342,
+            "cw": 342
+          },
+          ".breadcrumb": {
+            "x": 168,
+            "y": 42.5,
+            "width": 196,
+            "height": 26,
+            "right": 364,
+            "bottom": 68.5,
+            "sw": 196,
+            "cw": 196
+          }
+        },
+        "excess": [],
+        "children": [
+          "file-menu",
+          "panel-switches",
+          "breadcrumb",
+          "header-actions"
+        ]
+      },
+      {
+        "size": [
+          620,
+          560
+        ],
+        "rows": "67px 457px",
+        "items": {
+          "header": {
+            "x": 0,
+            "y": 36,
+            "width": 620,
+            "height": 67,
+            "right": 620,
+            "bottom": 103,
+            "sw": 620,
+            "cw": 620
+          },
+          ".workspace": {
+            "x": 0,
+            "y": 103,
+            "width": 620,
+            "height": 457,
+            "right": 620,
+            "bottom": 560,
+            "sw": 620,
+            "cw": 620
+          },
+          ".canvas-top": {
+            "x": 0,
+            "y": 103,
+            "width": 620,
+            "height": 28,
+            "right": 620,
+            "bottom": 131,
+            "sw": 620,
+            "cw": 620
+          },
+          ".editor-canvas": {
+            "x": 0,
+            "y": 131,
+            "width": 620,
+            "height": 429,
+            "right": 620,
+            "bottom": 560,
+            "sw": 1689,
+            "cw": 620
+          },
+          ".left-panel": {
+            "x": 0,
+            "y": 0,
+            "width": 0,
+            "height": 0,
+            "right": 0,
+            "bottom": 0,
+            "sw": 0,
+            "cw": 0
+          },
+          ".right-panel": {
+            "x": 0,
+            "y": 0,
+            "width": 0,
+            "height": 0,
+            "right": 0,
+            "bottom": 0,
+            "sw": 0,
+            "cw": 0
+          },
+          ".panel-divider.left": {
+            "x": 0,
+            "y": 0,
+            "width": 0,
+            "height": 0,
+            "right": 0,
+            "bottom": 0,
+            "sw": 0,
+            "cw": 0
+          },
+          ".panel-divider.right": {
+            "x": 0,
+            "y": 0,
+            "width": 0,
+            "height": 0,
+            "right": 0,
+            "bottom": 0,
+            "sw": 0,
+            "cw": 0
+          },
+          ".panel-tabs": {
+            "x": 0,
+            "y": 0,
+            "width": 0,
+            "height": 0,
+            "right": 0,
+            "bottom": 0,
+            "sw": 0,
+            "cw": 0
+          },
+          ".inspector-tabs": {
+            "x": 0,
+            "y": 0,
+            "width": 0,
+            "height": 0,
+            "right": 0,
+            "bottom": 0,
+            "sw": 0,
+            "cw": 0
+          },
+          ".header-actions": {
+            "x": 4,
+            "y": 72,
+            "width": 612,
+            "height": 26,
+            "right": 616,
+            "bottom": 98,
+            "sw": 612,
+            "cw": 612
+          },
+          ".breadcrumb": {
+            "x": 120,
+            "y": 41,
+            "width": 496,
+            "height": 26,
+            "right": 616,
+            "bottom": 67,
+            "sw": 496,
+            "cw": 496
+          }
+        },
+        "excess": [],
+        "children": [
+          "file-menu",
+          "panel-switches",
+          "breadcrumb",
+          "header-actions"
+        ]
+      },
+      {
+        "size": [
+          390,
+          640
+        ],
+        "rows": "67px 537px",
+        "items": {
+          "header": {
+            "x": 0,
+            "y": 36,
+            "width": 390,
+            "height": 67,
+            "right": 390,
+            "bottom": 103,
+            "sw": 390,
+            "cw": 390
+          },
+          ".workspace": {
+            "x": 0,
+            "y": 103,
+            "width": 390,
+            "height": 537,
+            "right": 390,
+            "bottom": 640,
+            "sw": 390,
+            "cw": 390
+          },
+          ".canvas-top": {
+            "x": 0,
+            "y": 103,
+            "width": 390,
+            "height": 28,
+            "right": 390,
+            "bottom": 131,
+            "sw": 390,
+            "cw": 390
+          },
+          ".editor-canvas": {
+            "x": 0,
+            "y": 131,
+            "width": 390,
+            "height": 509,
+            "right": 390,
+            "bottom": 640,
+            "sw": 1689,
+            "cw": 390
+          },
+          ".left-panel": {
+            "x": 0,
+            "y": 0,
+            "width": 0,
+            "height": 0,
+            "right": 0,
+            "bottom": 0,
+            "sw": 0,
+            "cw": 0
+          },
+          ".right-panel": {
+            "x": 0,
+            "y": 0,
+            "width": 0,
+            "height": 0,
+            "right": 0,
+            "bottom": 0,
+            "sw": 0,
+            "cw": 0
+          },
+          ".panel-divider.left": {
+            "x": 0,
+            "y": 0,
+            "width": 0,
+            "height": 0,
+            "right": 0,
+            "bottom": 0,
+            "sw": 0,
+            "cw": 0
+          },
+          ".panel-divider.right": {
+            "x": 0,
+            "y": 0,
+            "width": 0,
+            "height": 0,
+            "right": 0,
+            "bottom": 0,
+            "sw": 0,
+            "cw": 0
+          },
+          ".panel-tabs": {
+            "x": 0,
+            "y": 0,
+            "width": 0,
+            "height": 0,
+            "right": 0,
+            "bottom": 0,
+            "sw": 0,
+            "cw": 0
+          },
+          ".inspector-tabs": {
+            "x": 0,
+            "y": 0,
+            "width": 0,
+            "height": 0,
+            "right": 0,
+            "bottom": 0,
+            "sw": 0,
+            "cw": 0
+          },
+          ".header-actions": {
+            "x": 4,
+            "y": 72,
+            "width": 382,
+            "height": 26,
+            "right": 386,
+            "bottom": 98,
+            "sw": 382,
+            "cw": 382
+          },
+          ".breadcrumb": {
+            "x": 120,
+            "y": 41,
+            "width": 266,
+            "height": 26,
+            "right": 386,
+            "bottom": 67,
+            "sw": 266,
+            "cw": 266
+          }
+        },
+        "excess": [],
+        "children": [
+          "file-menu",
+          "panel-switches",
+          "breadcrumb",
+          "header-actions"
+        ]
+      }
+    ]
+  },
+  "menus-before": [
+    {
+      "width": 1438,
+      "height": 920,
+      "items": {
+        "header": [
+          0,
+          36,
+          1438,
+          40,
+          1438,
+          76,
+          1438,
+          1438
+        ],
+        ".workspace": [
+          296,
+          80,
+          850,
+          840,
+          1146,
+          920,
+          850,
+          850
+        ],
+        ".canvas-top": [
+          296,
+          80,
+          850,
+          28,
+          1146,
+          108,
+          850,
+          850
+        ],
+        ".editor-canvas": [
+          296,
+          108,
+          850,
+          812,
+          1146,
+          920,
+          1689,
+          850
+        ],
+        ".toolbar": [
+          499,
+          866,
+          445,
+          40,
+          944,
+          906,
+          443,
+          443
+        ],
+        ".header-actions": [
+          959,
+          42,
+          471,
+          28,
+          1430,
+          70,
+          471,
+          471
+        ],
+        ".breadcrumb-workspace": [
+          168,
+          45,
+          56,
+          22,
+          224,
+          67,
+          56,
+          56
+        ],
+        ".breadcrumb input": [
+          235,
+          43,
+          170,
+          26,
+          405,
+          69,
+          156,
+          156
+        ]
+      },
+      "file": {
+        "x": 8,
+        "y": 77.5,
+        "width": 244,
+        "height": 751,
+        "right": 252,
+        "bottom": 828.5,
+        "visible": true,
+        "scroll": 0
+      },
+      "view": {
+        "x": 838,
+        "y": 110.5,
+        "width": 214,
+        "height": 437,
+        "right": 1052,
+        "bottom": 547.5,
+        "visible": true,
+        "scroll": 0
+      }
+    },
+    {
+      "width": 1024,
+      "height": 620,
+      "items": {
+        "header": [
+          0,
+          36,
+          1024,
+          40,
+          1024,
+          76,
+          1024,
+          1024
+        ],
+        ".workspace": [
+          224,
+          80,
+          528,
+          540,
+          752,
+          620,
+          528,
+          528
+        ],
+        ".canvas-top": [
+          224,
+          80,
+          528,
+          28,
+          752,
+          108,
+          528,
+          528
+        ],
+        ".editor-canvas": [
+          224,
+          108,
+          528,
+          512,
+          752,
+          620,
+          1689,
+          528
+        ],
+        ".toolbar": [
+          266,
+          566,
+          445,
+          40,
+          711,
+          606,
+          443,
+          443
+        ],
+        ".header-actions": [
+          576,
+          42,
+          440,
+          28,
+          1016,
+          70,
+          440,
+          440
+        ],
+        ".breadcrumb-workspace": [
+          168,
+          45,
+          56,
+          22,
+          224,
+          67,
+          56,
+          56
+        ],
+        ".breadcrumb input": [
+          235,
+          43,
+          170,
+          26,
+          405,
+          69,
+          156,
+          156
+        ]
+      },
+      "file": {
+        "x": 8,
+        "y": 77.5,
+        "width": 244,
+        "height": 572,
+        "right": 252,
+        "bottom": 649.5,
+        "visible": false,
+        "scroll": 151
+      },
+      "view": {
+        "x": 444,
+        "y": 110.5,
+        "width": 214,
+        "height": 437,
+        "right": 658,
+        "bottom": 547.5,
+        "visible": true,
+        "scroll": 0
+      }
+    },
+    {
+      "width": 950,
+      "height": 500,
+      "items": {
+        "header": [
+          0,
+          36,
+          950,
+          40,
+          950,
+          76,
+          950,
+          950
+        ],
+        ".workspace": [
+          224,
+          80,
+          454,
+          420,
+          678,
+          500,
+          454,
+          454
+        ],
+        ".canvas-top": [
+          224,
+          80,
+          454,
+          28,
+          678,
+          108,
+          454,
+          454
+        ],
+        ".editor-canvas": [
+          224,
+          108,
+          454,
+          392,
+          678,
+          500,
+          1689,
+          454
+        ],
+        ".toolbar": [
+          229,
+          446,
+          445,
+          40,
+          674,
+          486,
+          443,
+          443
+        ],
+        ".header-actions": [
+          502,
+          42,
+          440,
+          28,
+          942,
+          70,
+          440,
+          440
+        ],
+        ".breadcrumb-workspace": [
+          168,
+          45,
+          56,
+          22,
+          224,
+          67,
+          56,
+          56
+        ],
+        ".breadcrumb input": [
+          235,
+          43,
+          170,
+          26,
+          405,
+          69,
+          156,
+          156
+        ]
+      },
+      "file": {
+        "x": 8,
+        "y": 77.5,
+        "width": 244,
+        "height": 452,
+        "right": 252,
+        "bottom": 529.5,
+        "visible": false,
+        "scroll": 271
+      },
+      "view": {
+        "x": 370,
+        "y": 110.5,
+        "width": 214,
+        "height": 404,
+        "right": 584,
+        "bottom": 514.5,
+        "visible": true,
+        "scroll": 33
+      }
+    },
+    {
+      "width": 720,
+      "height": 485,
+      "items": {
+        "header": [
+          0,
+          36,
+          720,
+          40,
+          720,
+          76,
+          720,
+          720
+        ],
+        ".workspace": [
+          0,
+          80,
+          720,
+          405,
+          720,
+          485,
+          720,
+          720
+        ],
+        ".canvas-top": [
+          0,
+          80,
+          720,
+          28,
+          720,
+          108,
+          720,
+          720
+        ],
+        ".editor-canvas": [
+          0,
+          108,
+          720,
+          377,
+          720,
+          485,
+          1689,
+          720
+        ],
+        ".toolbar": [
+          138,
+          431,
+          445,
+          40,
+          583,
+          471,
+          443,
+          443
+        ],
+        ".header-actions": [
+          234,
+          42,
+          478,
+          28,
+          712,
+          70,
+          478,
+          478
+        ],
+        ".breadcrumb-workspace": [
+          168,
+          45,
+          14,
+          22,
+          182,
+          67,
+          56,
+          14
+        ],
+        ".breadcrumb input": [
+          193,
+          43,
+          19,
+          26,
+          212,
+          69,
+          137,
+          5
+        ]
+      },
+      "file": {
+        "x": 8,
+        "y": 77.5,
+        "width": 244,
+        "height": 437,
+        "right": 252,
+        "bottom": 514.5,
+        "visible": false,
+        "scroll": 314
+      },
+      "view": {
+        "x": 412,
+        "y": 110.5,
+        "width": 214,
+        "height": 389,
+        "right": 626,
+        "bottom": 499.5,
+        "visible": true,
+        "scroll": 48
+      }
+    },
+    {
+      "width": 639,
+      "height": 485,
+      "items": {
+        "header": [
+          0,
+          36,
+          639,
+          40,
+          639,
+          76,
+          639,
+          639
+        ],
+        ".workspace": [
+          0,
+          80,
+          639,
+          405,
+          639,
+          485,
+          639,
+          639
+        ],
+        ".canvas-top": [
+          0,
+          80,
+          639,
+          28,
+          639,
+          108,
+          639,
+          639
+        ],
+        ".editor-canvas": [
+          0,
+          108,
+          639,
+          377,
+          639,
+          485,
+          1689,
+          639
+        ],
+        ".toolbar": [
+          97,
+          431,
+          445,
+          40,
+          542,
+          471,
+          443,
+          443
+        ],
+        ".header-actions": [
+          174,
+          42,
+          457,
+          28,
+          631,
+          70,
+          457,
+          457
+        ],
+        ".breadcrumb-workspace": [
+          168,
+          45,
+          12,
+          22,
+          180,
+          67,
+          56,
+          12
+        ],
+        ".breadcrumb input": [
+          191,
+          43,
+          14,
+          26,
+          205,
+          69,
+          137,
+          0
+        ]
+      },
+      "file": {
+        "x": 8,
+        "y": 77.5,
+        "width": 244,
+        "height": 437,
+        "right": 252,
+        "bottom": 514.5,
+        "visible": false,
+        "scroll": 286
+      },
+      "view": {
+        "x": 331,
+        "y": 110.5,
+        "width": 214,
+        "height": 389,
+        "right": 545,
+        "bottom": 499.5,
+        "visible": true,
+        "scroll": 48
+      }
+    },
+    {
+      "width": 390,
+      "height": 640,
+      "items": {
+        "header": [
+          0,
+          36,
+          390,
+          40,
+          390,
+          76,
+          479,
+          390
+        ],
+        ".workspace": [
+          0,
+          80,
+          390,
+          560,
+          390,
+          640,
+          418,
+          390
+        ],
+        ".canvas-top": [
+          0,
+          80,
+          390,
+          28,
+          390,
+          108,
+          390,
+          390
+        ],
+        ".editor-canvas": [
+          0,
+          108,
+          390,
+          532,
+          390,
+          640,
+          1689,
+          390
+        ],
+        ".toolbar": [
+          -27,
+          586,
+          445,
+          40,
+          418,
+          626,
+          443,
+          443
+        ],
+        ".header-actions": [
+          125,
+          42,
+          354,
+          28,
+          479,
+          70,
+          354,
+          354
+        ],
+        ".breadcrumb-workspace": [
+          122,
+          45,
+          12,
+          22,
+          134,
+          67,
+          56,
+          12
+        ],
+        ".breadcrumb input": [
+          145,
+          43,
+          14,
+          26,
+          159,
+          69,
+          137,
+          0
+        ]
+      },
+      "file": {
+        "x": 8,
+        "y": 77.5,
+        "width": 244,
+        "height": 592,
+        "right": 252,
+        "bottom": 669.5,
+        "visible": false,
+        "scroll": 131
+      },
+      "view": {
+        "x": 82,
+        "y": 110.5,
+        "width": 214,
+        "height": 437,
+        "right": 296,
+        "bottom": 547.5,
+        "visible": true,
+        "scroll": 0
+      }
+    },
+    {
+      "width": 375,
+      "height": 620,
+      "items": {
+        "header": [
+          0,
+          36,
+          375,
+          40,
+          375,
+          76,
+          479,
+          375
+        ],
+        ".workspace": [
+          0,
+          80,
+          375,
+          540,
+          375,
+          620,
+          410,
+          375
+        ],
+        ".canvas-top": [
+          0,
+          80,
+          375,
+          28,
+          375,
+          108,
+          375,
+          375
+        ],
+        ".editor-canvas": [
+          0,
+          108,
+          375,
+          512,
+          375,
+          620,
+          1689,
+          375
+        ],
+        ".toolbar": [
+          -35,
+          566,
+          445,
+          40,
+          410,
+          606,
+          443,
+          443
+        ],
+        ".header-actions": [
+          125,
+          42,
+          354,
+          28,
+          479,
+          70,
+          354,
+          354
+        ],
+        ".breadcrumb-workspace": [
+          122,
+          45,
+          12,
+          22,
+          134,
+          67,
+          56,
+          12
+        ],
+        ".breadcrumb input": [
+          145,
+          43,
+          14,
+          26,
+          159,
+          69,
+          137,
+          0
+        ]
+      },
+      "file": {
+        "x": 8,
+        "y": 77.5,
+        "width": 244,
+        "height": 572,
+        "right": 252,
+        "bottom": 649.5,
+        "visible": false,
+        "scroll": 151
+      },
+      "view": {
+        "x": 67,
+        "y": 110.5,
+        "width": 214,
+        "height": 437,
+        "right": 281,
+        "bottom": 547.5,
+        "visible": true,
+        "scroll": 0
+      }
+    },
+    {
+      "width": 320,
+      "height": 560,
+      "items": {
+        "header": [
+          0,
+          36,
+          320,
+          40,
+          320,
+          76,
+          479,
+          320
+        ],
+        ".workspace": [
+          0,
+          80,
+          320,
+          480,
+          320,
+          560,
+          383,
+          320
+        ],
+        ".canvas-top": [
+          0,
+          80,
+          320,
+          28,
+          320,
+          108,
+          338,
+          320
+        ],
+        ".editor-canvas": [
+          0,
+          108,
+          320,
+          452,
+          320,
+          560,
+          1689,
+          320
+        ],
+        ".toolbar": [
+          -62,
+          506,
+          445,
+          40,
+          383,
+          546,
+          443,
+          443
+        ],
+        ".header-actions": [
+          125,
+          42,
+          354,
+          28,
+          479,
+          70,
+          354,
+          354
+        ],
+        ".breadcrumb-workspace": [
+          122,
+          45,
+          12,
+          22,
+          134,
+          67,
+          56,
+          12
+        ],
+        ".breadcrumb input": [
+          145,
+          43,
+          14,
+          26,
+          159,
+          69,
+          137,
+          0
+        ]
+      },
+      "file": {
+        "x": 8,
+        "y": 77.5,
+        "width": 244,
+        "height": 512,
+        "right": 252,
+        "bottom": 589.5,
+        "visible": false,
+        "scroll": 211
+      },
+      "view": {
+        "x": 40,
+        "y": 110.5,
+        "width": 214,
+        "height": 437,
+        "right": 254,
+        "bottom": 547.5,
+        "visible": false,
+        "scroll": 0
+      }
+    }
+  ],
+  "menus-after": [
+    {
+      "width": 1438,
+      "height": 920,
+      "items": {
+        "header": [
+          0,
+          36,
+          1438,
+          40,
+          1438,
+          76,
+          1438,
+          1438
+        ],
+        ".workspace": [
+          296,
+          76,
+          850,
+          844,
+          1146,
+          920,
+          850,
+          850
+        ],
+        ".canvas-top": [
+          296,
+          76,
+          850,
+          28,
+          1146,
+          104,
+          850,
+          850
+        ],
+        ".editor-canvas": [
+          296,
+          104,
+          850,
+          816,
+          1146,
+          920,
+          1689,
+          850
+        ],
+        ".toolbar": [
+          499,
+          866,
+          445,
+          40,
+          944,
+          906,
+          443,
+          443
+        ],
+        ".header-actions": [
+          959,
+          42,
+          471,
+          28,
+          1430,
+          70,
+          471,
+          471
+        ],
+        ".breadcrumb-workspace": [
+          168,
+          45,
+          56,
+          22,
+          224,
+          67,
+          56,
+          56
+        ],
+        ".breadcrumb input": [
+          235,
+          43,
+          170,
+          26,
+          405,
+          69,
+          156,
+          156
+        ]
+      },
+      "list": [
+        [
+          "切换深色主题",
+          [
+            959,
+            43,
+            26,
+            26,
+            985,
+            69,
+            26,
+            26
+          ]
+        ],
+        [
+          "动态视觉风格",
+          [
+            988,
+            43,
+            26,
+            26,
+            1014,
+            69,
+            26,
+            26
+          ]
+        ],
+        [
+          "截图或草图逆向重构",
+          [
+            1017,
+            43,
+            26,
+            26,
+            1043,
+            69,
+            26,
+            26
+          ]
+        ],
+        [
+          "设计规范校验",
+          [
+            1046,
+            43,
+            26,
+            26,
+            1072,
+            69,
+            26,
+            26
+          ]
+        ],
+        [
+          "画布评审评论",
+          [
+            1075,
+            43,
+            26,
+            26,
+            1101,
+            69,
+            26,
+            26
+          ]
+        ],
+        [
+          "快捷键 ?",
+          [
+            1104,
+            43,
+            26,
+            26,
+            1130,
+            69,
+            26,
+            26
+          ]
+        ],
+        [
+          "toolbar-sep",
+          [
+            1136,
+            48,
+            1,
+            16,
+            1137,
+            64,
+            1,
+            1
+          ]
+        ],
+        [
+          "新建空白文件",
+          [
+            1143,
+            43,
+            59,
+            26,
+            1202,
+            69,
+            57,
+            57
+          ]
+        ],
+        [
+          "设计文件",
+          [
+            1205,
+            43,
+            26,
+            26,
+            1231,
+            69,
+            26,
+            26
+          ]
+        ],
+        [
+          "toolbar-sep",
+          [
+            1237,
+            48,
+            1,
+            16,
+            1238,
+            64,
+            1,
+            1
+          ]
+        ],
+        [
+          "代码",
+          [
+            1244,
+            43,
+            26,
+            26,
+            1270,
+            69,
+            26,
+            26
+          ]
+        ],
+        [
+          "预览",
+          [
+            1273,
+            43,
+            26,
+            26,
+            1299,
+            69,
+            26,
+            26
+          ]
+        ],
+        [
+          "导出 React 项目",
+          [
+            1304,
+            42,
+            126,
+            28,
+            1430,
+            70,
+            126,
+            126
+          ]
+        ],
+        [
+          "shape-tools",
+          [
+            506,
+            870,
+            47,
+            32,
+            553,
+            902,
+            47,
+            47
+          ]
+        ],
+        [
+          "toolbar-sep",
+          [
+            559,
+            876,
+            1,
+            20,
+            560,
+            896,
+            1,
+            1
+          ]
+        ],
+        [
+          "shape-tools",
+          [
+            566,
+            870,
+            47,
+            32,
+            613,
+            902,
+            47,
+            47
+          ]
+        ],
+        [
+          "shape-tools",
+          [
+            615,
+            870,
+            47,
+            32,
+            662,
+            902,
+            47,
+            47
+          ]
+        ],
+        [
+          "shape-tools",
+          [
+            664,
+            870,
+            47,
+            32,
+            711,
+            902,
+            47,
+            47
+          ]
+        ],
+        [
+          "绘制文本 T",
+          [
+            713,
+            870,
+            32,
+            32,
+            745,
+            902,
+            32,
+            32
+          ]
+        ],
+        [
+          "评论工具 C",
+          [
+            747,
+            870,
+            32,
+            32,
+            779,
+            902,
+            32,
+            32
+          ]
+        ],
+        [
+          "toolbar-sep",
+          [
+            785,
+            876,
+            1,
+            20,
+            786,
+            896,
+            1,
+            1
+          ]
+        ],
+        [
+          "置入图像或 SVG",
+          [
+            792,
+            870,
+            32,
+            32,
+            824,
+            902,
+            32,
+            32
+          ]
+        ],
+        [
+          "AI 画布对话",
+          [
+            826,
+            870,
+            32,
+            32,
+            858,
+            902,
+            32,
+            32
+          ]
+        ],
+        [
+          "Touch Edit 图钉局改",
+          [
+            860,
+            870,
+            32,
+            32,
+            892,
+            902,
+            32,
+            32
+          ]
+        ],
+        [
+          "toolbar-sep",
+          [
+            898,
+            876,
+            1,
+            20,
+            899,
+            896,
+            1,
+            1
+          ]
+        ],
+        [
+          "切换开发模式",
+          [
+            905,
+            870,
+            32,
+            32,
+            937,
+            902,
+            32,
+            32
+          ]
+        ]
+      ],
+      "file": {
+        "x": 8,
+        "y": 77.5,
+        "width": 244,
+        "height": 751,
+        "right": 252,
+        "bottom": 828.5,
+        "visible": true,
+        "scroll": 0
+      },
+      "view": {
+        "x": 838,
+        "y": 106.5,
+        "width": 214,
+        "height": 437,
+        "right": 1052,
+        "bottom": 543.5,
+        "visible": true,
+        "scroll": 0
+      }
+    },
+    {
+      "width": 1024,
+      "height": 620,
+      "items": {
+        "header": [
+          0,
+          36,
+          1024,
+          40,
+          1024,
+          76,
+          1024,
+          1024
+        ],
+        ".workspace": [
+          224,
+          76,
+          528,
+          544,
+          752,
+          620,
+          528,
+          528
+        ],
+        ".canvas-top": [
+          224,
+          76,
+          528,
+          28,
+          752,
+          104,
+          528,
+          528
+        ],
+        ".editor-canvas": [
+          224,
+          104,
+          528,
+          516,
+          752,
+          620,
+          1689,
+          528
+        ],
+        ".toolbar": [
+          266,
+          566,
+          445,
+          40,
+          711,
+          606,
+          443,
+          443
+        ],
+        ".header-actions": [
+          576,
+          42,
+          440,
+          28,
+          1016,
+          70,
+          440,
+          440
+        ],
+        ".breadcrumb-workspace": [
+          168,
+          45,
+          56,
+          22,
+          224,
+          67,
+          56,
+          56
+        ],
+        ".breadcrumb input": [
+          235,
+          43,
+          170,
+          26,
+          405,
+          69,
+          156,
+          156
+        ]
+      },
+      "list": [
+        [
+          "切换深色主题",
+          [
+            576,
+            43,
+            26,
+            26,
+            602,
+            69,
+            26,
+            26
+          ]
+        ],
+        [
+          "动态视觉风格",
+          [
+            605,
+            43,
+            26,
+            26,
+            631,
+            69,
+            26,
+            26
+          ]
+        ],
+        [
+          "截图或草图逆向重构",
+          [
+            634,
+            43,
+            26,
+            26,
+            660,
+            69,
+            26,
+            26
+          ]
+        ],
+        [
+          "设计规范校验",
+          [
+            663,
+            43,
+            26,
+            26,
+            689,
+            69,
+            26,
+            26
+          ]
+        ],
+        [
+          "画布评审评论",
+          [
+            692,
+            43,
+            26,
+            26,
+            718,
+            69,
+            26,
+            26
+          ]
+        ],
+        [
+          "快捷键 ?",
+          [
+            721,
+            43,
+            26,
+            26,
+            747,
+            69,
+            26,
+            26
+          ]
+        ],
+        [
+          "toolbar-sep",
+          [
+            753,
+            48,
+            1,
+            16,
+            754,
+            64,
+            1,
+            1
+          ]
+        ],
+        [
+          "新建空白文件",
+          [
+            760,
+            43,
+            28,
+            26,
+            788,
+            69,
+            26,
+            26
+          ]
+        ],
+        [
+          "设计文件",
+          [
+            791,
+            43,
+            26,
+            26,
+            817,
+            69,
+            26,
+            26
+          ]
+        ],
+        [
+          "toolbar-sep",
+          [
+            823,
+            48,
+            1,
+            16,
+            824,
+            64,
+            1,
+            1
+          ]
+        ],
+        [
+          "代码",
+          [
+            830,
+            43,
+            26,
+            26,
+            856,
+            69,
+            26,
+            26
+          ]
+        ],
+        [
+          "预览",
+          [
+            859,
+            43,
+            26,
+            26,
+            885,
+            69,
+            26,
+            26
+          ]
+        ],
+        [
+          "导出 React 项目",
+          [
+            890,
+            42,
+            126,
+            28,
+            1016,
+            70,
+            126,
+            126
+          ]
+        ],
+        [
+          "shape-tools",
+          [
+            273,
+            570,
+            47,
+            32,
+            320,
+            602,
+            47,
+            47
+          ]
+        ],
+        [
+          "toolbar-sep",
+          [
+            326,
+            576,
+            1,
+            20,
+            327,
+            596,
+            1,
+            1
+          ]
+        ],
+        [
+          "shape-tools",
+          [
+            333,
+            570,
+            47,
+            32,
+            380,
+            602,
+            47,
+            47
+          ]
+        ],
+        [
+          "shape-tools",
+          [
+            382,
+            570,
+            47,
+            32,
+            429,
+            602,
+            47,
+            47
+          ]
+        ],
+        [
+          "shape-tools",
+          [
+            431,
+            570,
+            47,
+            32,
+            478,
+            602,
+            47,
+            47
+          ]
+        ],
+        [
+          "绘制文本 T",
+          [
+            480,
+            570,
+            32,
+            32,
+            512,
+            602,
+            32,
+            32
+          ]
+        ],
+        [
+          "评论工具 C",
+          [
+            514,
+            570,
+            32,
+            32,
+            546,
+            602,
+            32,
+            32
+          ]
+        ],
+        [
+          "toolbar-sep",
+          [
+            552,
+            576,
+            1,
+            20,
+            553,
+            596,
+            1,
+            1
+          ]
+        ],
+        [
+          "置入图像或 SVG",
+          [
+            559,
+            570,
+            32,
+            32,
+            591,
+            602,
+            32,
+            32
+          ]
+        ],
+        [
+          "AI 画布对话",
+          [
+            593,
+            570,
+            32,
+            32,
+            625,
+            602,
+            32,
+            32
+          ]
+        ],
+        [
+          "Touch Edit 图钉局改",
+          [
+            627,
+            570,
+            32,
+            32,
+            659,
+            602,
+            32,
+            32
+          ]
+        ],
+        [
+          "toolbar-sep",
+          [
+            665,
+            576,
+            1,
+            20,
+            666,
+            596,
+            1,
+            1
+          ]
+        ],
+        [
+          "切换开发模式",
+          [
+            672,
+            570,
+            32,
+            32,
+            704,
+            602,
+            32,
+            32
+          ]
+        ]
+      ],
+      "file": {
+        "x": 8,
+        "y": 77.5,
+        "width": 244,
+        "height": 536,
+        "right": 252,
+        "bottom": 613.5,
+        "visible": true,
+        "scroll": 187
+      },
+      "view": {
+        "x": 444,
+        "y": 106.5,
+        "width": 214,
+        "height": 437,
+        "right": 658,
+        "bottom": 543.5,
+        "visible": true,
+        "scroll": 0
+      }
+    },
+    {
+      "width": 950,
+      "height": 500,
+      "items": {
+        "header": [
+          0,
+          36,
+          950,
+          40,
+          950,
+          76,
+          950,
+          950
+        ],
+        ".workspace": [
+          224,
+          76,
+          454,
+          424,
+          678,
+          500,
+          454,
+          454
+        ],
+        ".canvas-top": [
+          224,
+          76,
+          454,
+          28,
+          678,
+          104,
+          454,
+          454
+        ],
+        ".editor-canvas": [
+          224,
+          104,
+          454,
+          396,
+          678,
+          500,
+          1689,
+          454
+        ],
+        ".toolbar": [
+          271,
+          446,
+          361,
+          40,
+          632,
+          486,
+          359,
+          359
+        ],
+        ".header-actions": [
+          502,
+          42,
+          440,
+          28,
+          942,
+          70,
+          440,
+          440
+        ],
+        ".breadcrumb-workspace": [
+          168,
+          45,
+          56,
+          22,
+          224,
+          67,
+          56,
+          56
+        ],
+        ".breadcrumb input": [
+          235,
+          43,
+          170,
+          26,
+          405,
+          69,
+          156,
+          156
+        ]
+      },
+      "list": [
+        [
+          "切换深色主题",
+          [
+            502,
+            43,
+            26,
+            26,
+            528,
+            69,
+            26,
+            26
+          ]
+        ],
+        [
+          "动态视觉风格",
+          [
+            531,
+            43,
+            26,
+            26,
+            557,
+            69,
+            26,
+            26
+          ]
+        ],
+        [
+          "截图或草图逆向重构",
+          [
+            560,
+            43,
+            26,
+            26,
+            586,
+            69,
+            26,
+            26
+          ]
+        ],
+        [
+          "设计规范校验",
+          [
+            589,
+            43,
+            26,
+            26,
+            615,
+            69,
+            26,
+            26
+          ]
+        ],
+        [
+          "画布评审评论",
+          [
+            618,
+            43,
+            26,
+            26,
+            644,
+            69,
+            26,
+            26
+          ]
+        ],
+        [
+          "快捷键 ?",
+          [
+            647,
+            43,
+            26,
+            26,
+            673,
+            69,
+            26,
+            26
+          ]
+        ],
+        [
+          "toolbar-sep",
+          [
+            679,
+            48,
+            1,
+            16,
+            680,
+            64,
+            1,
+            1
+          ]
+        ],
+        [
+          "新建空白文件",
+          [
+            686,
+            43,
+            28,
+            26,
+            714,
+            69,
+            26,
+            26
+          ]
+        ],
+        [
+          "设计文件",
+          [
+            717,
+            43,
+            26,
+            26,
+            743,
+            69,
+            26,
+            26
+          ]
+        ],
+        [
+          "toolbar-sep",
+          [
+            749,
+            48,
+            1,
+            16,
+            750,
+            64,
+            1,
+            1
+          ]
+        ],
+        [
+          "代码",
+          [
+            756,
+            43,
+            26,
+            26,
+            782,
+            69,
+            26,
+            26
+          ]
+        ],
+        [
+          "预览",
+          [
+            785,
+            43,
+            26,
+            26,
+            811,
+            69,
+            26,
+            26
+          ]
+        ],
+        [
+          "导出 React 项目",
+          [
+            816,
+            42,
+            126,
+            28,
+            942,
+            70,
+            126,
+            126
+          ]
+        ],
+        [
+          "shape-tools",
+          [
+            277,
+            450,
+            43,
+            32,
+            320,
+            482,
+            43,
+            43
+          ]
+        ],
+        [
+          "toolbar-sep",
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        [
+          "shape-tools",
+          [
+            321,
+            450,
+            43,
+            32,
+            364,
+            482,
+            43,
+            43
+          ]
+        ],
+        [
+          "shape-tools",
+          [
+            365,
+            450,
+            43,
+            32,
+            408,
+            482,
+            43,
+            43
+          ]
+        ],
+        [
+          "shape-tools",
+          [
+            409,
+            450,
+            43,
+            32,
+            452,
+            482,
+            43,
+            43
+          ]
+        ],
+        [
+          "绘制文本 T",
+          [
+            453,
+            450,
+            28,
+            32,
+            481,
+            482,
+            28,
+            28
+          ]
+        ],
+        [
+          "评论工具 C",
+          [
+            482,
+            450,
+            28,
+            32,
+            510,
+            482,
+            28,
+            28
+          ]
+        ],
+        [
+          "toolbar-sep",
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        [
+          "置入图像或 SVG",
+          [
+            511,
+            450,
+            28,
+            32,
+            539,
+            482,
+            28,
+            28
+          ]
+        ],
+        [
+          "AI 画布对话",
+          [
+            540,
+            450,
+            28,
+            32,
+            568,
+            482,
+            28,
+            28
+          ]
+        ],
+        [
+          "Touch Edit 图钉局改",
+          [
+            569,
+            450,
+            28,
+            32,
+            597,
+            482,
+            28,
+            28
+          ]
+        ],
+        [
+          "toolbar-sep",
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        [
+          "切换开发模式",
+          [
+            598,
+            450,
+            28,
+            32,
+            626,
+            482,
+            28,
+            28
+          ]
+        ]
+      ],
+      "file": {
+        "x": 8,
+        "y": 77.5,
+        "width": 244,
+        "height": 416,
+        "right": 252,
+        "bottom": 493.5,
+        "visible": true,
+        "scroll": 335
+      },
+      "view": {
+        "x": 380,
+        "y": 106.5,
+        "width": 214,
+        "height": 384,
+        "right": 594,
+        "bottom": 490.5,
+        "visible": true,
+        "scroll": 53
+      }
+    },
+    {
+      "width": 720,
+      "height": 485,
+      "items": {
+        "header": [
+          0,
+          36,
+          720,
+          40,
+          720,
+          76,
+          720,
+          720
+        ],
+        ".workspace": [
+          0,
+          76,
+          720,
+          409,
+          720,
+          485,
+          720,
+          720
+        ],
+        ".canvas-top": [
+          0,
+          76,
+          720,
+          28,
+          720,
+          104,
+          720,
+          720
+        ],
+        ".editor-canvas": [
+          0,
+          104,
+          720,
+          381,
+          720,
+          485,
+          1689,
+          720
+        ],
+        ".toolbar": [
+          138,
+          431,
+          445,
+          40,
+          583,
+          471,
+          443,
+          443
+        ],
+        ".header-actions": [
+          370,
+          42,
+          342,
+          28,
+          712,
+          70,
+          342,
+          342
+        ],
+        ".breadcrumb-workspace": [
+          168,
+          45,
+          56,
+          22,
+          224,
+          67,
+          56,
+          56
+        ],
+        ".breadcrumb input": [
+          235,
+          43,
+          113,
+          26,
+          348,
+          69,
+          137,
+          99
+        ]
+      },
+      "list": [
+        [
+          "切换深色主题",
+          [
+            370,
+            43,
+            26,
+            26,
+            396,
+            69,
+            26,
+            26
+          ]
+        ],
+        [
+          "变量与样式",
+          [
+            396,
+            43,
+            26,
+            26,
+            422,
+            69,
+            26,
+            26
+          ]
+        ],
+        [
+          "动态视觉风格",
+          [
+            422,
+            43,
+            26,
+            26,
+            448,
+            69,
+            26,
+            26
+          ]
+        ],
+        [
+          "截图或草图逆向重构",
+          [
+            448,
+            43,
+            26,
+            26,
+            474,
+            69,
+            26,
+            26
+          ]
+        ],
+        [
+          "设计规范校验",
+          [
+            474,
+            43,
+            26,
+            26,
+            500,
+            69,
+            26,
+            26
+          ]
+        ],
+        [
+          "画布评审评论",
+          [
+            500,
+            43,
+            26,
+            26,
+            526,
+            69,
+            26,
+            26
+          ]
+        ],
+        [
+          "快捷键 ?",
+          [
+            526,
+            43,
+            26,
+            26,
+            552,
+            69,
+            26,
+            26
+          ]
+        ],
+        [
+          "toolbar-sep",
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        [
+          "新建空白文件",
+          [
+            552,
+            43,
+            28,
+            26,
+            580,
+            69,
+            26,
+            26
+          ]
+        ],
+        [
+          "操作",
+          [
+            580,
+            43,
+            26,
+            26,
+            606,
+            69,
+            26,
+            26
+          ]
+        ],
+        [
+          "设计文件",
+          [
+            606,
+            43,
+            26,
+            26,
+            632,
+            69,
+            26,
+            26
+          ]
+        ],
+        [
+          "toolbar-sep",
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        [
+          "代码",
+          [
+            632,
+            43,
+            26,
+            26,
+            658,
+            69,
+            26,
+            26
+          ]
+        ],
+        [
+          "预览",
+          [
+            658,
+            43,
+            26,
+            26,
+            684,
+            69,
+            26,
+            26
+          ]
+        ],
+        [
+          "导出 React 项目",
+          [
+            684,
+            42,
+            28,
+            28,
+            712,
+            70,
+            28,
+            28
+          ]
+        ],
+        [
+          "shape-tools",
+          [
+            145,
+            435,
+            47,
+            32,
+            192,
+            467,
+            47,
+            47
+          ]
+        ],
+        [
+          "toolbar-sep",
+          [
+            198,
+            441,
+            1,
+            20,
+            199,
+            461,
+            1,
+            1
+          ]
+        ],
+        [
+          "shape-tools",
+          [
+            205,
+            435,
+            47,
+            32,
+            252,
+            467,
+            47,
+            47
+          ]
+        ],
+        [
+          "shape-tools",
+          [
+            254,
+            435,
+            47,
+            32,
+            301,
+            467,
+            47,
+            47
+          ]
+        ],
+        [
+          "shape-tools",
+          [
+            303,
+            435,
+            47,
+            32,
+            350,
+            467,
+            47,
+            47
+          ]
+        ],
+        [
+          "绘制文本 T",
+          [
+            352,
+            435,
+            32,
+            32,
+            384,
+            467,
+            32,
+            32
+          ]
+        ],
+        [
+          "评论工具 C",
+          [
+            386,
+            435,
+            32,
+            32,
+            418,
+            467,
+            32,
+            32
+          ]
+        ],
+        [
+          "toolbar-sep",
+          [
+            424,
+            441,
+            1,
+            20,
+            425,
+            461,
+            1,
+            1
+          ]
+        ],
+        [
+          "置入图像或 SVG",
+          [
+            431,
+            435,
+            32,
+            32,
+            463,
+            467,
+            32,
+            32
+          ]
+        ],
+        [
+          "AI 画布对话",
+          [
+            465,
+            435,
+            32,
+            32,
+            497,
+            467,
+            32,
+            32
+          ]
+        ],
+        [
+          "Touch Edit 图钉局改",
+          [
+            499,
+            435,
+            32,
+            32,
+            531,
+            467,
+            32,
+            32
+          ]
+        ],
+        [
+          "toolbar-sep",
+          [
+            537,
+            441,
+            1,
+            20,
+            538,
+            461,
+            1,
+            1
+          ]
+        ],
+        [
+          "切换开发模式",
+          [
+            544,
+            435,
+            32,
+            32,
+            576,
+            467,
+            32,
+            32
+          ]
+        ]
+      ],
+      "file": {
+        "x": 8,
+        "y": 77.5,
+        "width": 244,
+        "height": 401,
+        "right": 252,
+        "bottom": 478.5,
+        "visible": true,
+        "scroll": 322
+      },
+      "view": {
+        "x": 412,
+        "y": 106.5,
+        "width": 214,
+        "height": 369,
+        "right": 626,
+        "bottom": 475.5,
+        "visible": true,
+        "scroll": 68
+      }
+    },
+    {
+      "width": 639,
+      "height": 485,
+      "items": {
+        "header": [
+          0,
+          36,
+          639,
+          67,
+          639,
+          103,
+          639,
+          639
+        ],
+        ".workspace": [
+          0,
+          103,
+          639,
+          382,
+          639,
+          485,
+          639,
+          639
+        ],
+        ".canvas-top": [
+          0,
+          103,
+          639,
+          28,
+          639,
+          131,
+          639,
+          639
+        ],
+        ".editor-canvas": [
+          0,
+          131,
+          639,
+          354,
+          639,
+          485,
+          1689,
+          639
+        ],
+        ".toolbar": [
+          97,
+          431,
+          445,
+          40,
+          542,
+          471,
+          443,
+          443
+        ],
+        ".header-actions": [
+          4,
+          72,
+          631,
+          26,
+          635,
+          98,
+          631,
+          631
+        ],
+        ".breadcrumb-workspace": [
+          160,
+          43,
+          56,
+          22,
+          216,
+          65,
+          56,
+          56
+        ],
+        ".breadcrumb input": [
+          227,
+          41,
+          170,
+          26,
+          397,
+          67,
+          156,
+          156
+        ]
+      },
+      "list": [
+        [
+          "切换深色主题",
+          [
+            16,
+            72,
+            24,
+            26,
+            40,
+            98,
+            24,
+            24
+          ]
+        ],
+        [
+          "变量与样式",
+          [
+            65,
+            72,
+            24,
+            26,
+            89,
+            98,
+            24,
+            24
+          ]
+        ],
+        [
+          "动态视觉风格",
+          [
+            113,
+            72,
+            24,
+            26,
+            137,
+            98,
+            24,
+            24
+          ]
+        ],
+        [
+          "截图或草图逆向重构",
+          [
+            162,
+            72,
+            24,
+            26,
+            186,
+            98,
+            24,
+            24
+          ]
+        ],
+        [
+          "设计规范校验",
+          [
+            210,
+            72,
+            24,
+            26,
+            234,
+            98,
+            24,
+            24
+          ]
+        ],
+        [
+          "画布评审评论",
+          [
+            259,
+            72,
+            24,
+            26,
+            283,
+            98,
+            24,
+            24
+          ]
+        ],
+        [
+          "快捷键 ?",
+          [
+            308,
+            72,
+            24,
+            26,
+            332,
+            98,
+            24,
+            24
+          ]
+        ],
+        [
+          "toolbar-sep",
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        [
+          "新建空白文件",
+          [
+            356,
+            72,
+            24,
+            26,
+            380,
+            98,
+            22,
+            22
+          ]
+        ],
+        [
+          "操作",
+          [
+            405,
+            72,
+            24,
+            26,
+            429,
+            98,
+            24,
+            24
+          ]
+        ],
+        [
+          "设计文件",
+          [
+            453,
+            72,
+            24,
+            26,
+            477,
+            98,
+            24,
+            24
+          ]
+        ],
+        [
+          "toolbar-sep",
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        [
+          "代码",
+          [
+            502,
+            72,
+            24,
+            26,
+            526,
+            98,
+            24,
+            24
+          ]
+        ],
+        [
+          "预览",
+          [
+            550,
+            72,
+            24,
+            26,
+            574,
+            98,
+            24,
+            24
+          ]
+        ],
+        [
+          "导出 React 项目",
+          [
+            599,
+            72,
+            24,
+            26,
+            623,
+            98,
+            24,
+            24
+          ]
+        ],
+        [
+          "shape-tools",
+          [
+            104,
+            435,
+            47,
+            32,
+            151,
+            467,
+            47,
+            47
+          ]
+        ],
+        [
+          "toolbar-sep",
+          [
+            157,
+            441,
+            1,
+            20,
+            158,
+            461,
+            1,
+            1
+          ]
+        ],
+        [
+          "shape-tools",
+          [
+            164,
+            435,
+            47,
+            32,
+            211,
+            467,
+            47,
+            47
+          ]
+        ],
+        [
+          "shape-tools",
+          [
+            213,
+            435,
+            47,
+            32,
+            260,
+            467,
+            47,
+            47
+          ]
+        ],
+        [
+          "shape-tools",
+          [
+            262,
+            435,
+            47,
+            32,
+            309,
+            467,
+            47,
+            47
+          ]
+        ],
+        [
+          "绘制文本 T",
+          [
+            311,
+            435,
+            32,
+            32,
+            343,
+            467,
+            32,
+            32
+          ]
+        ],
+        [
+          "评论工具 C",
+          [
+            345,
+            435,
+            32,
+            32,
+            377,
+            467,
+            32,
+            32
+          ]
+        ],
+        [
+          "toolbar-sep",
+          [
+            383,
+            441,
+            1,
+            20,
+            384,
+            461,
+            1,
+            1
+          ]
+        ],
+        [
+          "置入图像或 SVG",
+          [
+            390,
+            435,
+            32,
+            32,
+            422,
+            467,
+            32,
+            32
+          ]
+        ],
+        [
+          "AI 画布对话",
+          [
+            424,
+            435,
+            32,
+            32,
+            456,
+            467,
+            32,
+            32
+          ]
+        ],
+        [
+          "Touch Edit 图钉局改",
+          [
+            458,
+            435,
+            32,
+            32,
+            490,
+            467,
+            32,
+            32
+          ]
+        ],
+        [
+          "toolbar-sep",
+          [
+            496,
+            441,
+            1,
+            20,
+            497,
+            461,
+            1,
+            1
+          ]
+        ],
+        [
+          "切换开发模式",
+          [
+            503,
+            435,
+            32,
+            32,
+            535,
+            467,
+            32,
+            32
+          ]
+        ]
+      ],
+      "file": {
+        "x": 4,
+        "y": 76,
+        "width": 244,
+        "height": 401,
+        "right": 248,
+        "bottom": 477,
+        "visible": true,
+        "scroll": 350
+      },
+      "view": {
+        "x": 331,
+        "y": 133.5,
+        "width": 214,
+        "height": 342,
+        "right": 545,
+        "bottom": 475.5,
+        "visible": true,
+        "scroll": 95
+      }
+    },
+    {
+      "width": 390,
+      "height": 640,
+      "items": {
+        "header": [
+          0,
+          36,
+          390,
+          67,
+          390,
+          103,
+          390,
+          390
+        ],
+        ".workspace": [
+          0,
+          103,
+          390,
+          537,
+          390,
+          640,
+          390,
+          390
+        ],
+        ".canvas-top": [
+          0,
+          103,
+          390,
+          28,
+          390,
+          131,
+          390,
+          390
+        ],
+        ".editor-canvas": [
+          0,
+          131,
+          390,
+          509,
+          390,
+          640,
+          1689,
+          390
+        ],
+        ".toolbar": [
+          15,
+          586,
+          361,
+          40,
+          376,
+          626,
+          359,
+          359
+        ],
+        ".header-actions": [
+          4,
+          72,
+          382,
+          26,
+          386,
+          98,
+          382,
+          382
+        ],
+        ".breadcrumb-workspace": [
+          120,
+          43,
+          56,
+          22,
+          176,
+          65,
+          56,
+          56
+        ],
+        ".breadcrumb input": [
+          187,
+          41,
+          170,
+          26,
+          357,
+          67,
+          156,
+          156
+        ]
+      },
+      "list": [
+        [
+          "切换深色主题",
+          [
+            7,
+            72,
+            24,
+            26,
+            31,
+            98,
+            24,
+            24
+          ]
+        ],
+        [
+          "变量与样式",
+          [
+            36,
+            72,
+            24,
+            26,
+            60,
+            98,
+            24,
+            24
+          ]
+        ],
+        [
+          "动态视觉风格",
+          [
+            65,
+            72,
+            24,
+            26,
+            89,
+            98,
+            24,
+            24
+          ]
+        ],
+        [
+          "截图或草图逆向重构",
+          [
+            95,
+            72,
+            24,
+            26,
+            119,
+            98,
+            24,
+            24
+          ]
+        ],
+        [
+          "设计规范校验",
+          [
+            124,
+            72,
+            24,
+            26,
+            148,
+            98,
+            24,
+            24
+          ]
+        ],
+        [
+          "画布评审评论",
+          [
+            154,
+            72,
+            24,
+            26,
+            178,
+            98,
+            24,
+            24
+          ]
+        ],
+        [
+          "快捷键 ?",
+          [
+            183,
+            72,
+            24,
+            26,
+            207,
+            98,
+            24,
+            24
+          ]
+        ],
+        [
+          "toolbar-sep",
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        [
+          "新建空白文件",
+          [
+            212,
+            72,
+            24,
+            26,
+            236,
+            98,
+            22,
+            22
+          ]
+        ],
+        [
+          "操作",
+          [
+            242,
+            72,
+            24,
+            26,
+            266,
+            98,
+            24,
+            24
+          ]
+        ],
+        [
+          "设计文件",
+          [
+            271,
+            72,
+            24,
+            26,
+            295,
+            98,
+            24,
+            24
+          ]
+        ],
+        [
+          "toolbar-sep",
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        [
+          "代码",
+          [
+            301,
+            72,
+            24,
+            26,
+            325,
+            98,
+            24,
+            24
+          ]
+        ],
+        [
+          "预览",
+          [
+            330,
+            72,
+            24,
+            26,
+            354,
+            98,
+            24,
+            24
+          ]
+        ],
+        [
+          "导出 React 项目",
+          [
+            359,
+            72,
+            24,
+            26,
+            383,
+            98,
+            24,
+            24
+          ]
+        ],
+        [
+          "shape-tools",
+          [
+            21,
+            590,
+            43,
+            32,
+            64,
+            622,
+            43,
+            43
+          ]
+        ],
+        [
+          "toolbar-sep",
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        [
+          "shape-tools",
+          [
+            65,
+            590,
+            43,
+            32,
+            108,
+            622,
+            43,
+            43
+          ]
+        ],
+        [
+          "shape-tools",
+          [
+            109,
+            590,
+            43,
+            32,
+            152,
+            622,
+            43,
+            43
+          ]
+        ],
+        [
+          "shape-tools",
+          [
+            153,
+            590,
+            43,
+            32,
+            196,
+            622,
+            43,
+            43
+          ]
+        ],
+        [
+          "绘制文本 T",
+          [
+            197,
+            590,
+            28,
+            32,
+            225,
+            622,
+            28,
+            28
+          ]
+        ],
+        [
+          "评论工具 C",
+          [
+            226,
+            590,
+            28,
+            32,
+            254,
+            622,
+            28,
+            28
+          ]
+        ],
+        [
+          "toolbar-sep",
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        [
+          "置入图像或 SVG",
+          [
+            255,
+            590,
+            28,
+            32,
+            283,
+            622,
+            28,
+            28
+          ]
+        ],
+        [
+          "AI 画布对话",
+          [
+            284,
+            590,
+            28,
+            32,
+            312,
+            622,
+            28,
+            28
+          ]
+        ],
+        [
+          "Touch Edit 图钉局改",
+          [
+            313,
+            590,
+            28,
+            32,
+            341,
+            622,
+            28,
+            28
+          ]
+        ],
+        [
+          "toolbar-sep",
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        [
+          "切换开发模式",
+          [
+            342,
+            590,
+            28,
+            32,
+            370,
+            622,
+            28,
+            28
+          ]
+        ]
+      ],
+      "file": {
+        "x": 4,
+        "y": 76,
+        "width": 244,
+        "height": 556,
+        "right": 248,
+        "bottom": 632,
+        "visible": true,
+        "scroll": 167
+      },
+      "view": {
+        "x": 92,
+        "y": 133.5,
+        "width": 214,
+        "height": 437,
+        "right": 306,
+        "bottom": 570.5,
+        "visible": true,
+        "scroll": 0
+      }
+    },
+    {
+      "width": 375,
+      "height": 620,
+      "items": {
+        "header": [
+          0,
+          36,
+          375,
+          67,
+          375,
+          103,
+          375,
+          375
+        ],
+        ".workspace": [
+          0,
+          103,
+          375,
+          517,
+          375,
+          620,
+          375,
+          375
+        ],
+        ".canvas-top": [
+          0,
+          103,
+          375,
+          28,
+          375,
+          131,
+          375,
+          375
+        ],
+        ".editor-canvas": [
+          0,
+          131,
+          375,
+          489,
+          375,
+          620,
+          1689,
+          375
+        ],
+        ".toolbar": [
+          7,
+          566,
+          361,
+          40,
+          368,
+          606,
+          359,
+          359
+        ],
+        ".header-actions": [
+          4,
+          72,
+          367,
+          26,
+          371,
+          98,
+          367,
+          367
+        ],
+        ".breadcrumb-workspace": [
+          120,
+          43,
+          56,
+          22,
+          176,
+          65,
+          56,
+          56
+        ],
+        ".breadcrumb input": [
+          187,
+          41,
+          170,
+          26,
+          357,
+          67,
+          156,
+          156
+        ]
+      },
+      "list": [
+        [
+          "切换深色主题",
+          [
+            6,
+            72,
+            24,
+            26,
+            30,
+            98,
+            24,
+            24
+          ]
+        ],
+        [
+          "变量与样式",
+          [
+            34,
+            72,
+            24,
+            26,
+            58,
+            98,
+            24,
+            24
+          ]
+        ],
+        [
+          "动态视觉风格",
+          [
+            63,
+            72,
+            24,
+            26,
+            87,
+            98,
+            24,
+            24
+          ]
+        ],
+        [
+          "截图或草图逆向重构",
+          [
+            91,
+            72,
+            24,
+            26,
+            115,
+            98,
+            24,
+            24
+          ]
+        ],
+        [
+          "设计规范校验",
+          [
+            119,
+            72,
+            24,
+            26,
+            143,
+            98,
+            24,
+            24
+          ]
+        ],
+        [
+          "画布评审评论",
+          [
+            147,
+            72,
+            24,
+            26,
+            171,
+            98,
+            24,
+            24
+          ]
+        ],
+        [
+          "快捷键 ?",
+          [
+            176,
+            72,
+            24,
+            26,
+            200,
+            98,
+            24,
+            24
+          ]
+        ],
+        [
+          "toolbar-sep",
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        [
+          "新建空白文件",
+          [
+            204,
+            72,
+            24,
+            26,
+            228,
+            98,
+            22,
+            22
+          ]
+        ],
+        [
+          "操作",
+          [
+            232,
+            72,
+            24,
+            26,
+            256,
+            98,
+            24,
+            24
+          ]
+        ],
+        [
+          "设计文件",
+          [
+            260,
+            72,
+            24,
+            26,
+            284,
+            98,
+            24,
+            24
+          ]
+        ],
+        [
+          "toolbar-sep",
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        [
+          "代码",
+          [
+            288,
+            72,
+            24,
+            26,
+            312,
+            98,
+            24,
+            24
+          ]
+        ],
+        [
+          "预览",
+          [
+            317,
+            72,
+            24,
+            26,
+            341,
+            98,
+            24,
+            24
+          ]
+        ],
+        [
+          "导出 React 项目",
+          [
+            345,
+            72,
+            24,
+            26,
+            369,
+            98,
+            24,
+            24
+          ]
+        ],
+        [
+          "shape-tools",
+          [
+            13,
+            570,
+            43,
+            32,
+            56,
+            602,
+            43,
+            43
+          ]
+        ],
+        [
+          "toolbar-sep",
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        [
+          "shape-tools",
+          [
+            57,
+            570,
+            43,
+            32,
+            100,
+            602,
+            43,
+            43
+          ]
+        ],
+        [
+          "shape-tools",
+          [
+            101,
+            570,
+            43,
+            32,
+            144,
+            602,
+            43,
+            43
+          ]
+        ],
+        [
+          "shape-tools",
+          [
+            145,
+            570,
+            43,
+            32,
+            188,
+            602,
+            43,
+            43
+          ]
+        ],
+        [
+          "绘制文本 T",
+          [
+            189,
+            570,
+            28,
+            32,
+            217,
+            602,
+            28,
+            28
+          ]
+        ],
+        [
+          "评论工具 C",
+          [
+            218,
+            570,
+            28,
+            32,
+            246,
+            602,
+            28,
+            28
+          ]
+        ],
+        [
+          "toolbar-sep",
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        [
+          "置入图像或 SVG",
+          [
+            247,
+            570,
+            28,
+            32,
+            275,
+            602,
+            28,
+            28
+          ]
+        ],
+        [
+          "AI 画布对话",
+          [
+            276,
+            570,
+            28,
+            32,
+            304,
+            602,
+            28,
+            28
+          ]
+        ],
+        [
+          "Touch Edit 图钉局改",
+          [
+            305,
+            570,
+            28,
+            32,
+            333,
+            602,
+            28,
+            28
+          ]
+        ],
+        [
+          "toolbar-sep",
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        [
+          "切换开发模式",
+          [
+            334,
+            570,
+            28,
+            32,
+            362,
+            602,
+            28,
+            28
+          ]
+        ]
+      ],
+      "file": {
+        "x": 4,
+        "y": 76,
+        "width": 244,
+        "height": 536,
+        "right": 248,
+        "bottom": 612,
+        "visible": true,
+        "scroll": 215
+      },
+      "view": {
+        "x": 156,
+        "y": 135,
+        "width": 214,
+        "height": 437,
+        "right": 370,
+        "bottom": 572,
+        "visible": true,
+        "scroll": 0
+      }
+    },
+    {
+      "width": 320,
+      "height": 560,
+      "items": {
+        "header": [
+          0,
+          36,
+          320,
+          67,
+          320,
+          103,
+          320,
+          320
+        ],
+        ".workspace": [
+          0,
+          103,
+          320,
+          457,
+          320,
+          560,
+          320,
+          320
+        ],
+        ".canvas-top": [
+          0,
+          103,
+          320,
+          28,
+          320,
+          131,
+          320,
+          320
+        ],
+        ".editor-canvas": [
+          0,
+          131,
+          320,
+          429,
+          320,
+          560,
+          1689,
+          320
+        ],
+        ".toolbar": [
+          56,
+          471,
+          208,
+          75,
+          264,
+          546,
+          206,
+          206
+        ],
+        ".header-actions": [
+          4,
+          72,
+          312,
+          26,
+          316,
+          98,
+          312,
+          312
+        ],
+        ".breadcrumb-workspace": [
+          120,
+          43,
+          56,
+          22,
+          176,
+          65,
+          56,
+          56
+        ],
+        ".breadcrumb input": [
+          187,
+          41,
+          129,
+          26,
+          316,
+          67,
+          137,
+          115
+        ]
+      },
+      "list": [
+        [
+          "切换深色主题",
+          [
+            4,
+            72,
+            24,
+            26,
+            28,
+            98,
+            24,
+            24
+          ]
+        ],
+        [
+          "变量与样式",
+          [
+            28,
+            72,
+            24,
+            26,
+            52,
+            98,
+            24,
+            24
+          ]
+        ],
+        [
+          "动态视觉风格",
+          [
+            52,
+            72,
+            24,
+            26,
+            76,
+            98,
+            24,
+            24
+          ]
+        ],
+        [
+          "截图或草图逆向重构",
+          [
+            76,
+            72,
+            24,
+            26,
+            100,
+            98,
+            24,
+            24
+          ]
+        ],
+        [
+          "设计规范校验",
+          [
+            100,
+            72,
+            24,
+            26,
+            124,
+            98,
+            24,
+            24
+          ]
+        ],
+        [
+          "画布评审评论",
+          [
+            124,
+            72,
+            24,
+            26,
+            148,
+            98,
+            24,
+            24
+          ]
+        ],
+        [
+          "快捷键 ?",
+          [
+            148,
+            72,
+            24,
+            26,
+            172,
+            98,
+            24,
+            24
+          ]
+        ],
+        [
+          "toolbar-sep",
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        [
+          "新建空白文件",
+          [
+            172,
+            72,
+            24,
+            26,
+            196,
+            98,
+            22,
+            22
+          ]
+        ],
+        [
+          "操作",
+          [
+            196,
+            72,
+            24,
+            26,
+            220,
+            98,
+            24,
+            24
+          ]
+        ],
+        [
+          "设计文件",
+          [
+            220,
+            72,
+            24,
+            26,
+            244,
+            98,
+            24,
+            24
+          ]
+        ],
+        [
+          "toolbar-sep",
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        [
+          "代码",
+          [
+            244,
+            72,
+            24,
+            26,
+            268,
+            98,
+            24,
+            24
+          ]
+        ],
+        [
+          "预览",
+          [
+            268,
+            72,
+            24,
+            26,
+            292,
+            98,
+            24,
+            24
+          ]
+        ],
+        [
+          "导出 React 项目",
+          [
+            292,
+            72,
+            24,
+            26,
+            316,
+            98,
+            24,
+            24
+          ]
+        ],
+        [
+          "shape-tools",
+          [
+            73,
+            476,
+            43,
+            32,
+            116,
+            508,
+            43,
+            43
+          ]
+        ],
+        [
+          "toolbar-sep",
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        [
+          "shape-tools",
+          [
+            117,
+            476,
+            43,
+            32,
+            160,
+            508,
+            43,
+            43
+          ]
+        ],
+        [
+          "shape-tools",
+          [
+            161,
+            476,
+            43,
+            32,
+            204,
+            508,
+            43,
+            43
+          ]
+        ],
+        [
+          "shape-tools",
+          [
+            205,
+            476,
+            43,
+            32,
+            248,
+            508,
+            43,
+            43
+          ]
+        ],
+        [
+          "绘制文本 T",
+          [
+            74,
+            509,
+            28,
+            32,
+            102,
+            541,
+            28,
+            28
+          ]
+        ],
+        [
+          "评论工具 C",
+          [
+            103,
+            509,
+            28,
+            32,
+            131,
+            541,
+            28,
+            28
+          ]
+        ],
+        [
+          "toolbar-sep",
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        [
+          "置入图像或 SVG",
+          [
+            132,
+            509,
+            28,
+            32,
+            160,
+            541,
+            28,
+            28
+          ]
+        ],
+        [
+          "AI 画布对话",
+          [
+            161,
+            509,
+            28,
+            32,
+            189,
+            541,
+            28,
+            28
+          ]
+        ],
+        [
+          "Touch Edit 图钉局改",
+          [
+            190,
+            509,
+            28,
+            32,
+            218,
+            541,
+            28,
+            28
+          ]
+        ],
+        [
+          "toolbar-sep",
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        [
+          "切换开发模式",
+          [
+            219,
+            509,
+            28,
+            32,
+            247,
+            541,
+            28,
+            28
+          ]
+        ]
+      ],
+      "file": {
+        "x": 4,
+        "y": 76,
+        "width": 244,
+        "height": 476,
+        "right": 248,
+        "bottom": 552,
+        "visible": true,
+        "scroll": 247
+      },
+      "view": {
+        "x": 101,
+        "y": 135,
+        "width": 214,
+        "height": 417,
+        "right": 315,
+        "bottom": 552,
+        "visible": true,
+        "scroll": 20
+      }
+    }
+  ]
+}

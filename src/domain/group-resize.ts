@@ -1,4 +1,4 @@
-import type { Operation } from "./commands";
+import type { Operation } from "./transaction-schema";
 import type { DesignDocument, DesignNode, NodeStyle } from "./document";
 import { union, type Rect } from "./geometry";
 import { childrenOf, findLayer } from "./scene-index";

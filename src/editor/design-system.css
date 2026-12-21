@@ -559,63 +559,6 @@
   .mode-row > span {
     color: var(--ui-muted);
   }
-  .liquid-controls {
-    display: grid;
-    gap: 5px;
-    margin: 7px 0;
-    font-size: 11px;
-  }
-  .liquid-mode,
-  .liquid-adjust {
-    display: grid;
-    grid-template-columns: 70px minmax(0, 1fr);
-    align-items: center;
-    gap: 8px;
-  }
-  .liquid-adjust {
-    grid-template-columns: 32px minmax(0, 1fr) 62px;
-  }
-  .liquid-adjust input[type="range"] {
-    width: 100%;
-    min-width: 0;
-    margin: 0;
-  }
-  .liquid-adjust .property-field {
-    padding: 0 5px;
-  }
-  .liquid-adjust .property-field input {
-    text-align: right;
-  }
-  .effect-detail {
-    background: var(--ui-field);
-    border-radius: 5px;
-    padding: 4px 8px;
-    margin: 8px 0;
-  }
-  .effect-detail summary {
-    display: flex;
-    align-items: center;
-    cursor: pointer;
-    gap: 7px;
-    font-size: 11px;
-  }
-  .effect-detail summary span {
-    flex: 1;
-  }
-  .effect-detail summary small {
-    color: var(--ui-muted);
-  }
-  .effect-detail summary button {
-    padding: 3px;
-  }
-  .effect-detail .property-field {
-    background: white;
-  }
-  .effect-detail .property-field > span {
-    max-width: 30px;
-    direction: rtl;
-    text-align: left;
-  }
   .remove-property {
     justify-content: flex-end;
   }
@@ -1139,27 +1082,6 @@
     width: 100%;
     font-size: 11px;
   }
-  .style-shadow {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
-    border-top: 1px solid var(--ui-border);
-    padding-top: 16px;
-  }
-  .style-shadow > strong {
-    width: 100%;
-    font-size: 11px;
-  }
-  .style-shadow > label {
-    width: 70px;
-    font-size: 10px;
-    color: var(--ui-muted);
-  }
-  .style-shadow > label > input {
-    width: 100%;
-    font-size: 11px;
-    margin-top: 5px;
-  }
   @media (max-width: 1150px) {
     .app {
       grid-template-columns: 224px minmax(320px, 1fr) 272px;
@@ -1389,24 +1311,8 @@
   .compact-context button:focus-visible {
     outline-offset: -2px;
   }
-  .paint-layer {
-    padding-bottom: 7px;
-    border-bottom: 1px solid #e7e7ec;
-    margin-bottom: 8px;
-  }
-  .paint-layer-actions {
-    display: flex;
-    justify-content: flex-end;
-    gap: 2px;
-  }
-  .paint-layer-actions button,
   .corner-toggle {
     padding: 4px;
-  }
-  .paint-layer summary {
-    font-size: 11px;
-    color: #626272;
-    cursor: pointer;
   }
   .corner-toggle[aria-pressed="true"] {
     color: #6153bf;

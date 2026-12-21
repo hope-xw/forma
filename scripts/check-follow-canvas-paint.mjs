@@ -29,6 +29,9 @@ export default (test) => {
       check(g.type, type);
       check(g.stops[0].offset, (i + 12) / 100);
       if ([0, 2].includes(i)) check(g.angle, 42 + i);
+      await click(
+        "填充 " + ["线性渐变", "径向渐变", "角度渐变", "菱形渐变"][i],
+      );
       check(await button("删除色标 1").isDisabled(), true);
     }
     const add = button("添加色标");
@@ -57,7 +60,7 @@ export default (test) => {
     await load();
     await select("B");
     await click("添加填充层");
-    await panel.locator(".stack-editor summary").first().click();
+    await click("填充层 1 设置");
     await label("填充层 1 混合模式").selectOption("multiply");
     const paints = async () =>
       (await native()).nodes.find((n) => n.id === "B").style.paints || [];

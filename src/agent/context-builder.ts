@@ -1,13 +1,31 @@
+import type { RecalledEpisodePayload } from "../domain/project-memory";
+export type {
+  EpisodeScreenSummary,
+  EpisodeComponentRef,
+  EpisodeDecisionRecord,
+  RecalledEpisodePayload,
+} from "../domain/project-memory";
+import type {
+  PinContextPayload,
+  DesignChatContext,
+} from "../contracts/agent-chat";
+export type {
+  AgentMention,
+  ChatHistoryTurn,
+  DesignMemoryScope,
+  ScopeScreenPlan,
+  ScopeDecisionOption,
+  ScopeProposal,
+  PinContextItem,
+  PinContextPayload,
+  DesignChatContext,
+} from "../contracts/agent-chat";
 import type { DesignDocument, DesignNode } from "../domain/document";
-import {
-  summarizeDesignDirectionForPrompt,
-  type DesignDirectionSpec,
-} from "../domain/design-direction";
-import type { AssetTier } from "../domain/library-schema";
+import { summarizeDesignDirectionForPrompt } from "../domain/design-direction";
 import { resolveVariable } from "../domain/design-system";
 import { instanceOwner, isLocked, subtreeIds } from "../domain/tree";
 import type { ModelCapabilities } from "./capabilities";
-import type { AdapterImageAttachment, AdapterJsonSchema } from "./adapters";
+import type { AdapterJsonSchema } from "./adapters";
 import { buildExplorationSystemDirective } from "./exploration";
 import {
   classifyComponentTier,
@@ -20,73 +38,6 @@ import {
   type ActivatedSkillPayload,
 } from "./skills";
 
-export interface AgentMention {
-  kind: "component" | "variable" | "style" | "node" | "episode";
-  id: string;
-  label: string;
-}
-
-export interface ChatHistoryTurn {
-  role: "user" | "assistant";
-  text: string;
-}
-
-export interface DesignMemoryScope {
-  projectId?: string;
-  projectName?: string;
-  fileKey?: string;
-  libraryId?: string;
-  userId?: string;
-}
-
-export interface EpisodeScreenSummary {
-  rootId: string;
-  name: string;
-  role: "primary" | "overlay" | "exception" | "detail";
-  width: number;
-  height: number;
-  nodeCount: number;
-  componentIds: string[];
-  sampleTexts: string[];
-}
-
-export interface EpisodeComponentRef {
-  libraryId: string;
-  componentId: string;
-  componentName: string;
-  assetTier?: AssetTier;
-  variantId?: string;
-  count: number;
-}
-
-export interface EpisodeDecisionRecord {
-  question: string;
-  choice: string;
-}
-
-export interface RecalledEpisodePayload {
-  id: string;
-  title: string;
-  sourceFileKey: string;
-  sourceFileName: string;
-  isCurrentFile: boolean;
-  libraryId?: string;
-  libraryName?: string;
-  prompt: string;
-  summary: string;
-  mode: "generate" | "edit";
-  screens: EpisodeScreenSummary[];
-  componentsUsed: EpisodeComponentRef[];
-  customModules: string[];
-  decisions: EpisodeDecisionRecord[];
-  tags: string[];
-  createdAt: string;
-  pinned?: boolean;
-  explicitlyMentioned?: boolean;
-  matchScore?: number;
-  matchReasons?: string[];
-}
-
 export function episodeReference(ep: RecalledEpisodePayload) {
   return {
     id: ep.id,
@@ -97,72 +48,6 @@ export function episodeReference(ep: RecalledEpisodePayload) {
     explicitlyMentioned: ep.explicitlyMentioned,
     matchReasons: ep.matchReasons,
   };
-}
-
-export interface ScopeScreenPlan {
-  refId: string;
-  name: string;
-  role: "primary" | "overlay" | "exception" | "detail";
-  parentRef?: string;
-  width: number;
-  height: number;
-  summary: string;
-  reusedComponents?: string[];
-  customModules?: string[];
-}
-
-export interface ScopeDecisionOption {
-  question: string;
-  defaultChoice: string;
-  alternatives?: string[];
-}
-
-export interface ScopeProposal {
-  summary: string;
-  targetLibraryId?: string;
-  targetLibraryName?: string;
-  screens: ScopeScreenPlan[];
-  reusedAssets: string[];
-  customModules: string[];
-  decisions?: ScopeDecisionOption[];
-}
-
-export interface PinContextItem {
-  id: string;
-  x: number;
-  y: number;
-  targetNodeId: string;
-  targetName: string;
-  note?: string;
-}
-
-export interface PinContextPayload {
-  pins: PinContextItem[];
-  regionBounds?: { x: number; y: number; width: number; height: number };
-  targetNodeIds?: string[];
-}
-
-export interface DesignChatContext {
-  prompt: string;
-  targetLibraryId?: string | null;
-  confirmedScope?: ScopeProposal;
-  memoryScope?: DesignMemoryScope;
-  recalledEpisodes?: RecalledEpisodePayload[];
-  generationMode?: "auto" | "html" | "blueprint";
-  explorationCount?: number;
-  designDirection?: DesignDirectionSpec;
-  routingPreference?: "auto" | "fast" | "flagship";
-  pinContext?: PinContextPayload;
-  document: DesignDocument;
-  selection: string | null;
-  selectionCount?: number;
-  selectionIds?: string[];
-  protectedEdits?: import("./edit-scope").ProtectedEdit[];
-  history?: ChatHistoryTurn[];
-  mentions?: AgentMention[];
-  activeSkills?: string[];
-  attachments?: AdapterImageAttachment[];
-  viewportCenter?: { x: number; y: number };
 }
 
 export interface ArtboardPlacement {

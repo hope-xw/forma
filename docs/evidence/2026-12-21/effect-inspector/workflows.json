@@ -1,0 +1,2050 @@
+{
+  "build": "production candidate before version stamp",
+  "engines": {
+    "chromium": {
+      "version": "159.0.8154.110",
+      "flows": {
+        "effect-inspector": {
+          "empty": 37,
+          "three": 143,
+          "menuBox": {
+            "x": 737,
+            "y": 514,
+            "width": 168,
+            "height": 164
+          },
+          "settingsBox": {
+            "x": 728,
+            "y": 675,
+            "width": 252,
+            "height": 95
+          },
+          "geometries": [
+            {
+              "theme": "light",
+              "heights": [
+                28,
+                28,
+                28,
+                28
+              ],
+              "width": 256
+            },
+            {
+              "theme": "dark",
+              "heights": [
+                28,
+                28,
+                28,
+                28
+              ],
+              "width": 256
+            }
+          ],
+          "shadowCapacity": 32,
+          "independentEdits": true,
+          "reopened": true,
+          "styleOverrideAndFile": true
+        },
+        "inspector-focus": {
+          "protectedKeys": [
+            "清透",
+            "隐藏液态玻璃",
+            "移除液态玻璃",
+            "移除阴影 1",
+            "移除阴影 1",
+            "删除填充层",
+            "删除填充层",
+            "删除描边层",
+            "删除描边层",
+            "移除描边",
+            "移除填充"
+          ],
+          "colorChecks": [
+            "light",
+            "dark"
+          ],
+          "canvasDeleteAndUndo": true
+        },
+        "paint-inspector": {
+          "empty": 37,
+          "widths": [
+            {
+              "width": 255,
+              "height": 75,
+              "bad": []
+            },
+            {
+              "width": 399,
+              "height": 75,
+              "bad": []
+            },
+            {
+              "width": 255,
+              "height": 75,
+              "bad": []
+            }
+          ],
+          "paintFit": {
+            "checked": 145,
+            "failed": []
+          },
+          "compact": 75,
+          "opacityAndBindings": true,
+          "fileReopened": true,
+          "preview": true,
+          "errors": []
+        },
+        "panel-data-safety": {
+          "topFirst": [
+            "txt1",
+            "txt0"
+          ],
+          "inspectorKeys": true,
+          "treeKeyboard": true,
+          "untouchedMixedLimits": [
+            40,
+            60
+          ],
+          "untouchedMixedText": [
+            "甲",
+            "乙"
+          ],
+          "inlineEscapeUndo": true,
+          "cornerOrder": [
+            "4px",
+            "8px",
+            "12px",
+            "16px"
+          ],
+          "penDraftUndoIsolated": true
+        },
+        "vector-network": {
+          "regions": 2,
+          "fills": [
+            "#1177cc",
+            "#ffaa22",
+            "none"
+          ],
+          "sharedVertex": true,
+          "reopened": true,
+          "undo": true,
+          "openBranches": 1
+        },
+        "workspace-layout": [
+          {
+            "viewport": [
+              1438,
+              920
+            ],
+            "theme": "light",
+            "canvas": 850,
+            "header": 40,
+            "maxGap": 0.5,
+            "name": 170,
+            "outside": []
+          },
+          {
+            "viewport": [
+              1438,
+              920
+            ],
+            "theme": "dark",
+            "canvas": 850,
+            "header": 40,
+            "maxGap": 0.5,
+            "name": 170,
+            "outside": []
+          },
+          {
+            "viewport": [
+              1024,
+              620
+            ],
+            "theme": "light",
+            "canvas": 528,
+            "header": 40,
+            "maxGap": 0.5,
+            "name": 170,
+            "outside": []
+          },
+          {
+            "viewport": [
+              1024,
+              620
+            ],
+            "theme": "dark",
+            "canvas": 528,
+            "header": 40,
+            "maxGap": 0.5,
+            "name": 170,
+            "outside": []
+          },
+          {
+            "viewport": [
+              950,
+              500
+            ],
+            "theme": "light",
+            "canvas": 454,
+            "header": 40,
+            "maxGap": 0.5,
+            "name": 170,
+            "outside": []
+          },
+          {
+            "viewport": [
+              950,
+              500
+            ],
+            "theme": "dark",
+            "canvas": 454,
+            "header": 40,
+            "maxGap": 0.5,
+            "name": 170,
+            "outside": []
+          },
+          {
+            "viewport": [
+              720,
+              485
+            ],
+            "theme": "light",
+            "canvas": 720,
+            "header": 40,
+            "maxGap": 0,
+            "name": 112.578125,
+            "outside": []
+          },
+          {
+            "viewport": [
+              720,
+              485
+            ],
+            "theme": "dark",
+            "canvas": 720,
+            "header": 40,
+            "maxGap": 0,
+            "name": 112.578125,
+            "outside": []
+          },
+          {
+            "viewport": [
+              720,
+              485
+            ],
+            "theme": "dark",
+            "canvas": 448,
+            "header": 40,
+            "maxGap": 0,
+            "name": 112.578125,
+            "outside": []
+          },
+          {
+            "viewport": [
+              640,
+              500
+            ],
+            "theme": "light",
+            "canvas": 640,
+            "header": 67,
+            "maxGap": 0,
+            "name": 170,
+            "outside": []
+          },
+          {
+            "viewport": [
+              640,
+              500
+            ],
+            "theme": "dark",
+            "canvas": 640,
+            "header": 67,
+            "maxGap": 0,
+            "name": 170,
+            "outside": []
+          },
+          {
+            "viewport": [
+              640,
+              500
+            ],
+            "theme": "dark",
+            "canvas": 368,
+            "header": 67,
+            "maxGap": 0,
+            "name": 170,
+            "outside": []
+          },
+          {
+            "viewport": [
+              390,
+              640
+            ],
+            "theme": "light",
+            "canvas": 390,
+            "header": 67,
+            "maxGap": 0,
+            "name": 170,
+            "outside": []
+          },
+          {
+            "viewport": [
+              390,
+              640
+            ],
+            "theme": "dark",
+            "canvas": 390,
+            "header": 67,
+            "maxGap": 0,
+            "name": 170,
+            "outside": []
+          },
+          {
+            "viewport": [
+              390,
+              640
+            ],
+            "theme": "dark",
+            "canvas": 390,
+            "header": 67,
+            "maxGap": 0,
+            "name": 170,
+            "outside": []
+          },
+          {
+            "viewport": [
+              320,
+              560
+            ],
+            "theme": "light",
+            "canvas": 320,
+            "header": 67,
+            "maxGap": 0,
+            "name": 128.578125,
+            "outside": []
+          },
+          {
+            "viewport": [
+              320,
+              560
+            ],
+            "theme": "dark",
+            "canvas": 320,
+            "header": 67,
+            "maxGap": 0,
+            "name": 128.578125,
+            "outside": []
+          },
+          {
+            "viewport": [
+              320,
+              560
+            ],
+            "theme": "dark",
+            "canvas": 320,
+            "header": 67,
+            "maxGap": 0,
+            "name": 128.578125,
+            "outside": []
+          },
+          {
+            "viewport": [
+              950,
+              500
+            ],
+            "theme": "dark",
+            "canvas": 190,
+            "header": 40,
+            "maxGap": 0.5,
+            "name": 170,
+            "outside": []
+          }
+        ],
+        "corner-layout": [
+          {
+            "theme": "light",
+            "width": 292,
+            "choice": "常规圆角",
+            "row": 48,
+            "gap": 9,
+            "labelGap": 18
+          },
+          {
+            "theme": "light",
+            "width": 292,
+            "choice": "自定义圆角",
+            "row": 48,
+            "gap": 6,
+            "labelGap": 15
+          },
+          {
+            "theme": "dark",
+            "width": 292,
+            "choice": "常规圆角",
+            "row": 48,
+            "gap": 9,
+            "labelGap": 18
+          },
+          {
+            "theme": "dark",
+            "width": 292,
+            "choice": "自定义圆角",
+            "row": 48,
+            "gap": 6,
+            "labelGap": 15
+          },
+          {
+            "theme": "light",
+            "width": 256,
+            "choice": "常规圆角",
+            "row": 48,
+            "gap": 9,
+            "labelGap": 18
+          },
+          {
+            "theme": "light",
+            "width": 256,
+            "choice": "自定义圆角",
+            "row": 48,
+            "gap": 6,
+            "labelGap": 15
+          },
+          {
+            "theme": "dark",
+            "width": 256,
+            "choice": "常规圆角",
+            "row": 48,
+            "gap": 9,
+            "labelGap": 18
+          },
+          {
+            "theme": "dark",
+            "width": 256,
+            "choice": "自定义圆角",
+            "row": 48,
+            "gap": 6,
+            "labelGap": 15
+          }
+        ],
+        "editor-panels": {
+          "checks": [
+            "滚轮只滚动图层树，页面、搜索和画布固定",
+            "画布底边右键菜单全部在屏内，空白处仅显示页面命令",
+            "图层菜单按组选取排列命令",
+            "键盘进入子菜单",
+            "右侧填充顺序可交换",
+            "选中画板实际呈现独立圆角、混合模式、描边和可见渐变",
+            "长属性面板单独滚动且标题保持可见",
+            "刷新保留属性",
+            "480px 高度菜单仍完整可见",
+            "没有浏览器运行异常"
+          ],
+          "before": {
+            "left": 0,
+            "tree": 0,
+            "pages": 76,
+            "search": 269,
+            "canvas": 273.9081115722656
+          },
+          "after": {
+            "left": 0,
+            "tree": 850,
+            "pages": 76,
+            "search": 269,
+            "canvas": 273.9081115722656
+          },
+          "css": [
+            "47px",
+            "multiply",
+            "dashed",
+            "radial-gradient(rgba(0, 0, 0, 0.16) 0%, rgba(147, 131, 255, 0.16) 100%), none"
+          ]
+        },
+        "panel-gestures": {
+          "styleGradientAndStack": true,
+          "lockedBindings": true,
+          "styleShadowAddRemove": true,
+          "reopenedAppearance": true,
+          "pageDropSides": true,
+          "activePage": "页面 3",
+          "insertedAssets": [
+            "查看 按钮 Button",
+            "查看 图标按钮 Icon Button"
+          ],
+          "preview": {
+            "active": "d09ece96-814e-4896-9aa0-9f55a2f4ac23",
+            "intrinsic": 760,
+            "filled": 1362,
+            "area": 1362
+          }
+        },
+        "inspector-controls": {
+          "headings": 8,
+          "checkbox": 14,
+          "invalidCancelled": true,
+          "ratioUndo": true,
+          "tokenKeyboard": true,
+          "branchUndoAndReopen": true,
+          "textCancelAndUndo": true
+        },
+        "mixed-materials": {
+          "gradientAlpha": [
+            0.25,
+            0.75
+          ],
+          "stroke": [
+            3,
+            1
+          ],
+          "independentShadows": true,
+          "gradientAndShadowBatchRecolor": true,
+          "reorderedBothStacks": true,
+          "undo": 5
+        },
+        "mobile-glass": {
+          "optics": {
+            "sampler": "backdrop",
+            "neutral": {
+              "dark": {
+                "top": 88.97,
+                "bottom": 88.61,
+                "center": 88.89
+              },
+              "light": {
+                "top": 201.11,
+                "bottom": 200.56,
+                "center": 201.02
+              }
+            },
+            "full": {
+              "width": 350,
+              "edge": 18.98,
+              "bottom": 18.75,
+              "center": 0,
+              "movement": 30.65
+            },
+            "scaled": {
+              "width": 218,
+              "edge": 15.83,
+              "bottom": 13.15,
+              "center": 0.31,
+              "movement": 28.28
+            }
+          },
+          "edited": 28,
+          "material": {
+            "visible": true,
+            "transmission": 83,
+            "refraction": 56,
+            "highlight": 84
+          }
+        },
+        "stroke-paints": {
+          "editor": [
+            51,
+            51,
+            166
+          ],
+          "preview": [
+            51,
+            51,
+            166
+          ],
+          "pngStroke": [
+            51,
+            51,
+            166
+          ]
+        },
+        "panel-dialogs": {
+          "shortcutHelp": true,
+          "preset": "iPhone 16 393×852",
+          "codeDownload": true,
+          "designSystemRoundTrip": true,
+          "layerBlur": 6,
+          "escapeReturnedFocus": true,
+          "variableDetails": "主按钮使用",
+          "selectionColor": "#2174ab",
+          "deleteUndo": true
+        },
+        "inspector-layout": {
+          "dimensions": [
+            {
+              "width": 292,
+              "height": 125,
+              "theme": "dark"
+            },
+            {
+              "width": 256,
+              "height": 125,
+              "theme": "dark"
+            },
+            {
+              "width": 400,
+              "height": 125,
+              "theme": "dark"
+            },
+            {
+              "width": 256,
+              "height": 125,
+              "theme": "light"
+            }
+          ],
+          "reloadedInsets": [
+            "24",
+            "24",
+            "24",
+            "28"
+          ],
+          "restoredBoundPadding": 12
+        },
+        "inspector-ux": {
+          "popupCases": 40,
+          "toastCases": 2,
+          "outlinedAndUndone": true,
+          "mixedControlsPreserved": true
+        },
+        "panel-parity": {
+          "fileThumbnail": true,
+          "activeRenameUndoable": true,
+          "duplicateDeleted": true,
+          "copiedFileReopenedAndDeletedIndependently": true,
+          "agentDraft": true,
+          "commandScroll": true,
+          "modelessCanvasShortcut": true,
+          "colorUndo": [
+            "eightDigitHex",
+            "cssRgba",
+            "drag"
+          ],
+          "svgWidth": [
+            2280,
+            760
+          ],
+          "keyboardCodeTabs": true
+        }
+      },
+      "standalone": [
+        "paint-inspector",
+        "mobile-glass",
+        "stroke-paints"
+      ]
+    },
+    "webkit": {
+      "version": "27.2",
+      "flows": {
+        "effect-inspector": {
+          "empty": 37,
+          "three": 143,
+          "menuBox": {
+            "x": 737,
+            "y": 514,
+            "width": 168,
+            "height": 164
+          },
+          "settingsBox": {
+            "x": 728,
+            "y": 675,
+            "width": 252,
+            "height": 95
+          },
+          "geometries": [
+            {
+              "theme": "light",
+              "heights": [
+                28,
+                28,
+                28,
+                28
+              ],
+              "width": 256
+            },
+            {
+              "theme": "dark",
+              "heights": [
+                28,
+                28,
+                28,
+                28
+              ],
+              "width": 256
+            }
+          ],
+          "shadowCapacity": 32,
+          "independentEdits": true,
+          "reopened": true,
+          "styleOverrideAndFile": true
+        },
+        "inspector-focus": {
+          "protectedKeys": [
+            "清透",
+            "隐藏液态玻璃",
+            "移除液态玻璃",
+            "移除阴影 1",
+            "移除阴影 1",
+            "删除填充层",
+            "删除填充层",
+            "删除描边层",
+            "删除描边层",
+            "移除描边",
+            "移除填充"
+          ],
+          "colorChecks": [
+            "light",
+            "dark"
+          ],
+          "canvasDeleteAndUndo": true
+        },
+        "paint-inspector": {
+          "empty": 37,
+          "widths": [
+            {
+              "width": 255,
+              "height": 75,
+              "bad": []
+            },
+            {
+              "width": 399,
+              "height": 75,
+              "bad": []
+            },
+            {
+              "width": 255,
+              "height": 75,
+              "bad": []
+            }
+          ],
+          "paintFit": {
+            "checked": 145,
+            "failed": []
+          },
+          "compact": 75,
+          "opacityAndBindings": true,
+          "fileReopened": true,
+          "preview": true,
+          "errors": []
+        },
+        "panel-data-safety": {
+          "topFirst": [
+            "txt1",
+            "txt0"
+          ],
+          "inspectorKeys": true,
+          "treeKeyboard": true,
+          "untouchedMixedLimits": [
+            40,
+            60
+          ],
+          "untouchedMixedText": [
+            "甲",
+            "乙"
+          ],
+          "inlineEscapeUndo": true,
+          "cornerOrder": [
+            "4px",
+            "8px",
+            "12px",
+            "16px"
+          ],
+          "penDraftUndoIsolated": true
+        },
+        "vector-network": {
+          "regions": 2,
+          "fills": [
+            "#1177cc",
+            "#ffaa22",
+            "none"
+          ],
+          "sharedVertex": true,
+          "reopened": true,
+          "undo": true,
+          "openBranches": 1
+        },
+        "workspace-layout": [
+          {
+            "viewport": [
+              1438,
+              920
+            ],
+            "theme": "light",
+            "canvas": 850,
+            "header": 40,
+            "maxGap": 0.5,
+            "name": 170,
+            "outside": []
+          },
+          {
+            "viewport": [
+              1438,
+              920
+            ],
+            "theme": "dark",
+            "canvas": 850,
+            "header": 40,
+            "maxGap": 0.5,
+            "name": 170,
+            "outside": []
+          },
+          {
+            "viewport": [
+              1024,
+              620
+            ],
+            "theme": "light",
+            "canvas": 528,
+            "header": 40,
+            "maxGap": 0.5,
+            "name": 170,
+            "outside": []
+          },
+          {
+            "viewport": [
+              1024,
+              620
+            ],
+            "theme": "dark",
+            "canvas": 528,
+            "header": 40,
+            "maxGap": 0.5,
+            "name": 170,
+            "outside": []
+          },
+          {
+            "viewport": [
+              950,
+              500
+            ],
+            "theme": "light",
+            "canvas": 454,
+            "header": 40,
+            "maxGap": 0.5,
+            "name": 170,
+            "outside": []
+          },
+          {
+            "viewport": [
+              950,
+              500
+            ],
+            "theme": "dark",
+            "canvas": 454,
+            "header": 40,
+            "maxGap": 0.5,
+            "name": 170,
+            "outside": []
+          },
+          {
+            "viewport": [
+              720,
+              485
+            ],
+            "theme": "light",
+            "canvas": 720,
+            "header": 40,
+            "maxGap": 0,
+            "name": 112.828125,
+            "outside": []
+          },
+          {
+            "viewport": [
+              720,
+              485
+            ],
+            "theme": "dark",
+            "canvas": 720,
+            "header": 40,
+            "maxGap": 0,
+            "name": 112.828125,
+            "outside": []
+          },
+          {
+            "viewport": [
+              720,
+              485
+            ],
+            "theme": "dark",
+            "canvas": 448,
+            "header": 40,
+            "maxGap": 0,
+            "name": 112.828125,
+            "outside": []
+          },
+          {
+            "viewport": [
+              640,
+              500
+            ],
+            "theme": "light",
+            "canvas": 640,
+            "header": 67,
+            "maxGap": 0,
+            "name": 170,
+            "outside": []
+          },
+          {
+            "viewport": [
+              640,
+              500
+            ],
+            "theme": "dark",
+            "canvas": 640,
+            "header": 67,
+            "maxGap": 0,
+            "name": 170,
+            "outside": []
+          },
+          {
+            "viewport": [
+              640,
+              500
+            ],
+            "theme": "dark",
+            "canvas": 368,
+            "header": 67,
+            "maxGap": 0,
+            "name": 170,
+            "outside": []
+          },
+          {
+            "viewport": [
+              390,
+              640
+            ],
+            "theme": "light",
+            "canvas": 390,
+            "header": 67,
+            "maxGap": 0,
+            "name": 170,
+            "outside": []
+          },
+          {
+            "viewport": [
+              390,
+              640
+            ],
+            "theme": "dark",
+            "canvas": 390,
+            "header": 67,
+            "maxGap": 0,
+            "name": 170,
+            "outside": []
+          },
+          {
+            "viewport": [
+              390,
+              640
+            ],
+            "theme": "dark",
+            "canvas": 390,
+            "header": 67,
+            "maxGap": 0,
+            "name": 170,
+            "outside": []
+          },
+          {
+            "viewport": [
+              320,
+              560
+            ],
+            "theme": "light",
+            "canvas": 320,
+            "header": 67,
+            "maxGap": 0,
+            "name": 128.828125,
+            "outside": []
+          },
+          {
+            "viewport": [
+              320,
+              560
+            ],
+            "theme": "dark",
+            "canvas": 320,
+            "header": 67,
+            "maxGap": 0,
+            "name": 128.828125,
+            "outside": []
+          },
+          {
+            "viewport": [
+              320,
+              560
+            ],
+            "theme": "dark",
+            "canvas": 320,
+            "header": 67,
+            "maxGap": 0,
+            "name": 128.828125,
+            "outside": []
+          },
+          {
+            "viewport": [
+              950,
+              500
+            ],
+            "theme": "dark",
+            "canvas": 190,
+            "header": 40,
+            "maxGap": 0.5,
+            "name": 170,
+            "outside": []
+          }
+        ],
+        "corner-layout": [
+          {
+            "theme": "light",
+            "width": 292,
+            "choice": "常规圆角",
+            "row": 48,
+            "gap": 9,
+            "labelGap": 17.5224609375
+          },
+          {
+            "theme": "light",
+            "width": 292,
+            "choice": "自定义圆角",
+            "row": 48,
+            "gap": 6,
+            "labelGap": 14.5224609375
+          },
+          {
+            "theme": "dark",
+            "width": 292,
+            "choice": "常规圆角",
+            "row": 48,
+            "gap": 9,
+            "labelGap": 17.5224609375
+          },
+          {
+            "theme": "dark",
+            "width": 292,
+            "choice": "自定义圆角",
+            "row": 48,
+            "gap": 6,
+            "labelGap": 14.5224609375
+          },
+          {
+            "theme": "light",
+            "width": 256,
+            "choice": "常规圆角",
+            "row": 48,
+            "gap": 9,
+            "labelGap": 17.5224609375
+          },
+          {
+            "theme": "light",
+            "width": 256,
+            "choice": "自定义圆角",
+            "row": 48,
+            "gap": 6,
+            "labelGap": 14.5224609375
+          },
+          {
+            "theme": "dark",
+            "width": 256,
+            "choice": "常规圆角",
+            "row": 48,
+            "gap": 9,
+            "labelGap": 17.5224609375
+          },
+          {
+            "theme": "dark",
+            "width": 256,
+            "choice": "自定义圆角",
+            "row": 48,
+            "gap": 6,
+            "labelGap": 14.5224609375
+          }
+        ],
+        "editor-panels": {
+          "checks": [
+            "滚轮只滚动图层树，页面、搜索和画布固定",
+            "画布底边右键菜单全部在屏内，空白处仅显示页面命令",
+            "图层菜单按组选取排列命令",
+            "键盘进入子菜单",
+            "右侧填充顺序可交换",
+            "选中画板实际呈现独立圆角、混合模式、描边和可见渐变",
+            "长属性面板单独滚动且标题保持可见",
+            "刷新保留属性",
+            "480px 高度菜单仍完整可见",
+            "没有浏览器运行异常"
+          ],
+          "before": {
+            "left": 0,
+            "tree": 0,
+            "pages": 76,
+            "search": 269,
+            "canvas": 273.9081115722656
+          },
+          "after": {
+            "left": 0,
+            "tree": 850,
+            "pages": 76,
+            "search": 269,
+            "canvas": 273.9081115722656
+          },
+          "css": [
+            "47px",
+            "multiply",
+            "dashed",
+            "radial-gradient(rgba(0, 0, 0, 0.16) 0%, rgba(147, 131, 255, 0.16) 100%), none"
+          ]
+        },
+        "panel-gestures": {
+          "styleGradientAndStack": true,
+          "lockedBindings": true,
+          "styleShadowAddRemove": true,
+          "reopenedAppearance": true,
+          "pageDropSides": true,
+          "activePage": "页面 3",
+          "insertedAssets": [
+            "查看 按钮 Button",
+            "查看 图标按钮 Icon Button"
+          ],
+          "preview": {
+            "active": "f63b8ee4-2d1b-4ad2-9052-5def0368cc72",
+            "intrinsic": 760,
+            "filled": 1362,
+            "area": 1362
+          }
+        },
+        "inspector-controls": {
+          "headings": 8,
+          "checkbox": 14,
+          "invalidCancelled": true,
+          "ratioUndo": true,
+          "tokenKeyboard": true,
+          "branchUndoAndReopen": true,
+          "textCancelAndUndo": true
+        },
+        "mixed-materials": {
+          "gradientAlpha": [
+            0.25,
+            0.75
+          ],
+          "stroke": [
+            3,
+            1
+          ],
+          "independentShadows": true,
+          "gradientAndShadowBatchRecolor": true,
+          "reorderedBothStacks": true,
+          "undo": 5
+        },
+        "mobile-glass": {
+          "optics": {
+            "sampler": "artwork",
+            "neutral": {
+              "dark": {
+                "top": 89.28,
+                "bottom": 89.1,
+                "center": 89.17
+              },
+              "light": {
+                "top": 201.41,
+                "bottom": 201.14,
+                "center": 201.3
+              }
+            },
+            "full": {
+              "width": 350,
+              "edge": 16.14,
+              "bottom": 15.32,
+              "center": 0,
+              "movement": 41.93
+            },
+            "scaled": {
+              "width": 218,
+              "edge": 15.01,
+              "bottom": 14.78,
+              "center": 0,
+              "movement": 46.82
+            }
+          },
+          "edited": 27,
+          "material": {
+            "visible": true,
+            "transmission": 83,
+            "refraction": 56,
+            "highlight": 84
+          }
+        },
+        "stroke-paints": {
+          "editor": [
+            51,
+            51,
+            166
+          ],
+          "preview": [
+            51,
+            51,
+            166
+          ],
+          "pngStroke": [
+            51,
+            51,
+            166
+          ]
+        },
+        "panel-dialogs": {
+          "shortcutHelp": true,
+          "preset": "iPhone 16 393×852",
+          "codeDownload": true,
+          "designSystemRoundTrip": true,
+          "layerBlur": 6,
+          "escapeReturnedFocus": true,
+          "variableDetails": "主按钮使用",
+          "selectionColor": "#2174ab",
+          "deleteUndo": true
+        },
+        "inspector-layout": {
+          "dimensions": [
+            {
+              "width": 292,
+              "height": 125,
+              "theme": "dark"
+            },
+            {
+              "width": 256,
+              "height": 125,
+              "theme": "dark"
+            },
+            {
+              "width": 400,
+              "height": 125,
+              "theme": "dark"
+            },
+            {
+              "width": 256,
+              "height": 125,
+              "theme": "light"
+            }
+          ],
+          "reloadedInsets": [
+            "24",
+            "24",
+            "24",
+            "28"
+          ],
+          "restoredBoundPadding": 12
+        },
+        "inspector-ux": {
+          "popupCases": 40,
+          "toastCases": 2,
+          "outlinedAndUndone": true,
+          "mixedControlsPreserved": true
+        },
+        "panel-parity": {
+          "fileThumbnail": true,
+          "activeRenameUndoable": true,
+          "duplicateDeleted": true,
+          "copiedFileReopenedAndDeletedIndependently": true,
+          "agentDraft": true,
+          "commandScroll": true,
+          "modelessCanvasShortcut": true,
+          "colorUndo": [
+            "eightDigitHex",
+            "cssRgba",
+            "drag"
+          ],
+          "svgWidth": [
+            2280,
+            760
+          ],
+          "keyboardCodeTabs": true
+        }
+      },
+      "standalone": [
+        "paint-inspector",
+        "mobile-glass",
+        "stroke-paints"
+      ]
+    },
+    "firefox": {
+      "version": "159.0",
+      "flows": {
+        "effect-inspector": {
+          "empty": 37,
+          "three": 143,
+          "menuBox": {
+            "x": 737,
+            "y": 514,
+            "width": 168,
+            "height": 164
+          },
+          "settingsBox": {
+            "x": 728,
+            "y": 675,
+            "width": 252,
+            "height": 95
+          },
+          "geometries": [
+            {
+              "theme": "light",
+              "heights": [
+                28,
+                28,
+                28,
+                28
+              ],
+              "width": 256
+            },
+            {
+              "theme": "dark",
+              "heights": [
+                28,
+                28,
+                28,
+                28
+              ],
+              "width": 256
+            }
+          ],
+          "shadowCapacity": 32,
+          "independentEdits": true,
+          "reopened": true,
+          "styleOverrideAndFile": true
+        },
+        "inspector-focus": {
+          "protectedKeys": [
+            "清透",
+            "隐藏液态玻璃",
+            "移除液态玻璃",
+            "移除阴影 1",
+            "移除阴影 1",
+            "删除填充层",
+            "删除填充层",
+            "删除描边层",
+            "删除描边层",
+            "移除描边",
+            "移除填充"
+          ],
+          "colorChecks": [
+            "light",
+            "dark"
+          ],
+          "canvasDeleteAndUndo": true
+        },
+        "paint-inspector": {
+          "empty": 37,
+          "widths": [
+            {
+              "width": 255,
+              "height": 75,
+              "bad": []
+            },
+            {
+              "width": 399,
+              "height": 75,
+              "bad": []
+            },
+            {
+              "width": 255,
+              "height": 75,
+              "bad": []
+            }
+          ],
+          "paintFit": {
+            "checked": 145,
+            "failed": []
+          },
+          "compact": 75,
+          "opacityAndBindings": true,
+          "fileReopened": true,
+          "preview": true,
+          "errors": []
+        },
+        "panel-data-safety": {
+          "topFirst": [
+            "txt1",
+            "txt0"
+          ],
+          "inspectorKeys": true,
+          "treeKeyboard": true,
+          "untouchedMixedLimits": [
+            40,
+            60
+          ],
+          "untouchedMixedText": [
+            "甲",
+            "乙"
+          ],
+          "inlineEscapeUndo": true,
+          "cornerOrder": [
+            "4px",
+            "8px",
+            "12px",
+            "16px"
+          ],
+          "penDraftUndoIsolated": true
+        },
+        "vector-network": {
+          "regions": 2,
+          "fills": [
+            "#1177cc",
+            "#ffaa22",
+            "none"
+          ],
+          "sharedVertex": true,
+          "reopened": true,
+          "undo": true,
+          "openBranches": 1
+        },
+        "workspace-layout": [
+          {
+            "viewport": [
+              1438,
+              920
+            ],
+            "theme": "light",
+            "canvas": 850,
+            "header": 40,
+            "maxGap": 0.5,
+            "name": 170,
+            "outside": []
+          },
+          {
+            "viewport": [
+              1438,
+              920
+            ],
+            "theme": "dark",
+            "canvas": 850,
+            "header": 40,
+            "maxGap": 0.5,
+            "name": 170,
+            "outside": []
+          },
+          {
+            "viewport": [
+              1024,
+              620
+            ],
+            "theme": "light",
+            "canvas": 528,
+            "header": 40,
+            "maxGap": 0.5,
+            "name": 170,
+            "outside": []
+          },
+          {
+            "viewport": [
+              1024,
+              620
+            ],
+            "theme": "dark",
+            "canvas": 528,
+            "header": 40,
+            "maxGap": 0.5,
+            "name": 170,
+            "outside": []
+          },
+          {
+            "viewport": [
+              950,
+              500
+            ],
+            "theme": "light",
+            "canvas": 454,
+            "header": 40,
+            "maxGap": 0.5,
+            "name": 170,
+            "outside": []
+          },
+          {
+            "viewport": [
+              950,
+              500
+            ],
+            "theme": "dark",
+            "canvas": 454,
+            "header": 40,
+            "maxGap": 0.5,
+            "name": 170,
+            "outside": []
+          },
+          {
+            "viewport": [
+              720,
+              485
+            ],
+            "theme": "light",
+            "canvas": 720,
+            "header": 40,
+            "maxGap": 0,
+            "name": 112.58332824707031,
+            "outside": []
+          },
+          {
+            "viewport": [
+              720,
+              485
+            ],
+            "theme": "dark",
+            "canvas": 720,
+            "header": 40,
+            "maxGap": 0,
+            "name": 112.58332824707031,
+            "outside": []
+          },
+          {
+            "viewport": [
+              720,
+              485
+            ],
+            "theme": "dark",
+            "canvas": 448,
+            "header": 40,
+            "maxGap": 0,
+            "name": 112.58332824707031,
+            "outside": []
+          },
+          {
+            "viewport": [
+              640,
+              500
+            ],
+            "theme": "light",
+            "canvas": 640,
+            "header": 67,
+            "maxGap": 0,
+            "name": 170,
+            "outside": []
+          },
+          {
+            "viewport": [
+              640,
+              500
+            ],
+            "theme": "dark",
+            "canvas": 640,
+            "header": 67,
+            "maxGap": 0,
+            "name": 170,
+            "outside": []
+          },
+          {
+            "viewport": [
+              640,
+              500
+            ],
+            "theme": "dark",
+            "canvas": 368,
+            "header": 67,
+            "maxGap": 0,
+            "name": 170,
+            "outside": []
+          },
+          {
+            "viewport": [
+              390,
+              640
+            ],
+            "theme": "light",
+            "canvas": 390,
+            "header": 67,
+            "maxGap": 0,
+            "name": 170,
+            "outside": []
+          },
+          {
+            "viewport": [
+              390,
+              640
+            ],
+            "theme": "dark",
+            "canvas": 390,
+            "header": 67,
+            "maxGap": 0,
+            "name": 170,
+            "outside": []
+          },
+          {
+            "viewport": [
+              390,
+              640
+            ],
+            "theme": "dark",
+            "canvas": 390,
+            "header": 67,
+            "maxGap": 0,
+            "name": 170,
+            "outside": []
+          },
+          {
+            "viewport": [
+              320,
+              560
+            ],
+            "theme": "light",
+            "canvas": 320,
+            "header": 67,
+            "maxGap": 0,
+            "name": 128.5833282470703,
+            "outside": []
+          },
+          {
+            "viewport": [
+              320,
+              560
+            ],
+            "theme": "dark",
+            "canvas": 320,
+            "header": 67,
+            "maxGap": 0,
+            "name": 128.5833282470703,
+            "outside": []
+          },
+          {
+            "viewport": [
+              320,
+              560
+            ],
+            "theme": "dark",
+            "canvas": 320,
+            "header": 67,
+            "maxGap": 0,
+            "name": 128.5833282470703,
+            "outside": []
+          },
+          {
+            "viewport": [
+              950,
+              500
+            ],
+            "theme": "dark",
+            "canvas": 190,
+            "header": 40,
+            "maxGap": 0.5,
+            "name": 170,
+            "outside": []
+          }
+        ],
+        "corner-layout": [
+          {
+            "theme": "light",
+            "width": 292,
+            "choice": "常规圆角",
+            "row": 48,
+            "gap": 9,
+            "labelGap": 16
+          },
+          {
+            "theme": "light",
+            "width": 292,
+            "choice": "自定义圆角",
+            "row": 48,
+            "gap": 6,
+            "labelGap": 13
+          },
+          {
+            "theme": "dark",
+            "width": 292,
+            "choice": "常规圆角",
+            "row": 48,
+            "gap": 9,
+            "labelGap": 16
+          },
+          {
+            "theme": "dark",
+            "width": 292,
+            "choice": "自定义圆角",
+            "row": 48,
+            "gap": 6,
+            "labelGap": 13
+          },
+          {
+            "theme": "light",
+            "width": 256,
+            "choice": "常规圆角",
+            "row": 48,
+            "gap": 9,
+            "labelGap": 16
+          },
+          {
+            "theme": "light",
+            "width": 256,
+            "choice": "自定义圆角",
+            "row": 48,
+            "gap": 6,
+            "labelGap": 13
+          },
+          {
+            "theme": "dark",
+            "width": 256,
+            "choice": "常规圆角",
+            "row": 48,
+            "gap": 9,
+            "labelGap": 16
+          },
+          {
+            "theme": "dark",
+            "width": 256,
+            "choice": "自定义圆角",
+            "row": 48,
+            "gap": 6,
+            "labelGap": 13
+          }
+        ],
+        "editor-panels": {
+          "checks": [
+            "滚轮只滚动图层树，页面、搜索和画布固定",
+            "画布底边右键菜单全部在屏内，空白处仅显示页面命令",
+            "图层菜单按组选取排列命令",
+            "键盘进入子菜单",
+            "右侧填充顺序可交换",
+            "选中画板实际呈现独立圆角、混合模式、描边和可见渐变",
+            "长属性面板单独滚动且标题保持可见",
+            "刷新保留属性",
+            "480px 高度菜单仍完整可见",
+            "没有浏览器运行异常"
+          ],
+          "before": {
+            "left": 0,
+            "tree": 0,
+            "pages": 76,
+            "search": 269,
+            "canvas": 273.8999938964844
+          },
+          "after": {
+            "left": 0,
+            "tree": 850,
+            "pages": 76,
+            "search": 269,
+            "canvas": 273.8999938964844
+          },
+          "css": [
+            "47px",
+            "multiply",
+            "dashed",
+            "radial-gradient(rgba(0, 0, 0, 0.16) 0%, rgba(147, 131, 255, 0.16) 100%), none"
+          ]
+        },
+        "panel-gestures": {
+          "styleGradientAndStack": true,
+          "lockedBindings": true,
+          "styleShadowAddRemove": true,
+          "reopenedAppearance": true,
+          "pageDropSides": true,
+          "activePage": "页面 3",
+          "insertedAssets": [
+            "查看 按钮 Button",
+            "查看 图标按钮 Icon Button"
+          ],
+          "preview": {
+            "active": "83ec884f-2036-490b-8cae-252f400b7467",
+            "intrinsic": 760,
+            "filled": 1362,
+            "area": 1362
+          }
+        },
+        "inspector-controls": {
+          "headings": 8,
+          "checkbox": 14,
+          "invalidCancelled": true,
+          "ratioUndo": true,
+          "tokenKeyboard": true,
+          "branchUndoAndReopen": true,
+          "textCancelAndUndo": true
+        },
+        "mixed-materials": {
+          "gradientAlpha": [
+            0.25,
+            0.75
+          ],
+          "stroke": [
+            3,
+            1
+          ],
+          "independentShadows": true,
+          "gradientAndShadowBatchRecolor": true,
+          "reorderedBothStacks": true,
+          "undo": 5
+        },
+        "mobile-glass": {
+          "optics": {
+            "sampler": "artwork",
+            "neutral": {
+              "dark": {
+                "top": 89.11,
+                "bottom": 89.11,
+                "center": 89.17
+              },
+              "light": {
+                "top": 201.25,
+                "bottom": 201.25,
+                "center": 201.3
+              }
+            },
+            "full": {
+              "width": 350,
+              "edge": 16.63,
+              "bottom": 16.97,
+              "center": 0,
+              "movement": 44.08
+            },
+            "scaled": {
+              "width": 218,
+              "edge": 14.18,
+              "bottom": 13.45,
+              "center": 0,
+              "movement": 49.5
+            }
+          },
+          "edited": 26,
+          "material": {
+            "visible": true,
+            "transmission": 83,
+            "refraction": 56,
+            "highlight": 84
+          }
+        },
+        "stroke-paints": {
+          "editor": [
+            51,
+            51,
+            166
+          ],
+          "preview": [
+            51,
+            51,
+            166
+          ],
+          "pngStroke": [
+            51,
+            50,
+            165
+          ]
+        },
+        "panel-dialogs": {
+          "shortcutHelp": true,
+          "preset": "iPhone 16 393×852",
+          "codeDownload": true,
+          "designSystemRoundTrip": true,
+          "layerBlur": 6,
+          "escapeReturnedFocus": true,
+          "variableDetails": "主按钮使用",
+          "selectionColor": "#2174ab",
+          "deleteUndo": true
+        },
+        "inspector-layout": {
+          "dimensions": [
+            {
+              "width": 292,
+              "height": 125,
+              "theme": "dark"
+            },
+            {
+              "width": 256,
+              "height": 125,
+              "theme": "dark"
+            },
+            {
+              "width": 400,
+              "height": 125,
+              "theme": "dark"
+            },
+            {
+              "width": 256,
+              "height": 125,
+              "theme": "light"
+            }
+          ],
+          "reloadedInsets": [
+            "24",
+            "24",
+            "24",
+            "28"
+          ],
+          "restoredBoundPadding": 12
+        },
+        "inspector-ux": {
+          "popupCases": 40,
+          "toastCases": 2,
+          "outlinedAndUndone": true,
+          "mixedControlsPreserved": true
+        },
+        "panel-parity": {
+          "fileThumbnail": true,
+          "activeRenameUndoable": true,
+          "duplicateDeleted": true,
+          "copiedFileReopenedAndDeletedIndependently": true,
+          "agentDraft": true,
+          "commandScroll": true,
+          "modelessCanvasShortcut": true,
+          "colorUndo": [
+            "eightDigitHex",
+            "cssRgba",
+            "drag"
+          ],
+          "svgWidth": [
+            2280,
+            760
+          ],
+          "keyboardCodeTabs": true
+        }
+      },
+      "standalone": [
+        "paint-inspector",
+        "mobile-glass",
+        "stroke-paints"
+      ]
+    }
+  },
+  "firstChromiumPass": {
+    "flows": [
+      "workspace-home",
+      "workspace-layout",
+      "multi-tab",
+      "editor-input",
+      "canvas-pro-feel",
+      "canvas-phase2",
+      "mcp-agent-runtime",
+      "local-codex",
+      "color-profile",
+      "professional-editor",
+      "container-rules",
+      "mixed-materials",
+      "effect-inspector",
+      "paint-inspector",
+      "mixed-instances",
+      "keyboard-authoring",
+      "designer-delivery",
+      "aura",
+      "editing-workflow",
+      "atlas",
+      "menu-commands",
+      "local-plugins",
+      "cross-page",
+      "responsive-player",
+      "shapes",
+      "smart-selection",
+      "wires",
+      "optional-gateway",
+      "library-tokens",
+      "token-apply",
+      "assets-libraries",
+      "mobile-pages",
+      "mobile-glass",
+      "mobile-reference",
+      "corner-styles",
+      "corner-layout",
+      "mobile-ink",
+      "mobile-sample",
+      "library-subscription",
+      "library-publish",
+      "component-properties",
+      "variant-authoring",
+      "canvas-component-set",
+      "nested-instances",
+      "size-limits",
+      "strokes",
+      "stroke-paints",
+      "figma-capsule",
+      "files",
+      "storage",
+      "studio",
+      "editor-panels",
+      "inspector-controls",
+      "inspector-layout",
+      "inspector-ux",
+      "panel-dialogs",
+      "release-notes",
+      "panel-parity",
+      "panel-gestures",
+      "panel-data-safety",
+      "sizing",
+      "wrap",
+      "responsive",
+      "prototype",
+      "prototype-input",
+      "images",
+      "image-paint",
+      "group-tint",
+      "source-layout",
+      "vector",
+      "vector-network",
+      "booleans",
+      "rich-text",
+      "text-position",
+      "mask",
+      "guides",
+      "asset-import",
+      "figma-new-panels",
+      "agent-workspace",
+      "agent-selection",
+      "agent-messages",
+      "agent-canvas-chat",
+      "dev-readonly",
+      "agent-scope",
+      "agent-wave-ab",
+      "agent-harness",
+      "agent-live-stream",
+      "agent-incomplete",
+      "agent-pair",
+      "agent-delivery",
+      "agent-reload"
+    ],
+    "standalone": [
+      "paint-inspector",
+      "corner-styles",
+      "assets-libraries",
+      "mobile-sample",
+      "mobile-gallery",
+      "mobile-reference",
+      "mobile-glass",
+      "mobile-phone",
+      "mobile-pages",
+      "canvas-phase2",
+      "canvas-pro-feel",
+      "agent-canvas-chat",
+      "agent-wave-ab",
+      "agent-delivery",
+      "agent-harness",
+      "color-profile",
+      "color-profile-srgb",
+      "vector-network",
+      "variant-authoring",
+      "forwarded-instances",
+      "nested-instances",
+      "component-properties",
+      "container-rules",
+      "image-paint",
+      "text-position",
+      "professional-editor",
+      "designer-delivery",
+      "span",
+      "local-plugins",
+      "atlas",
+      "studio-file",
+      "renamed-library",
+      "route-upgrade",
+      "file",
+      "shapes",
+      "limits",
+      "sizing",
+      "wrap",
+      "rich",
+      "image",
+      "stroke-paints",
+      "stroke",
+      "mask",
+      "vector",
+      "boolean",
+      "responsive",
+      "responsive-player",
+      "prototype",
+      "prototype-input",
+      "cross",
+      "aura"
+    ]
+  },
+  "webkitBefore": {
+    "width": 350,
+    "edge": 8.83,
+    "bottom": 40.93,
+    "center": 38.7,
+    "movement": 51.96
+  }
+}

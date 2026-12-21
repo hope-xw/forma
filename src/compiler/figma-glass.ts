@@ -1,3 +1,4 @@
+import { visibleBaseFill } from "../domain/symbol-background";
 import {
   compositeSurface,
   glassEnvironmentFields,
@@ -23,7 +24,7 @@ export function sectionGlassBackdrop(doc: DesignDocument, sectionId: string) {
   const surfaces: DesignNode[] = [];
   let section = findLayer(doc, sectionId);
   while (section?.type === "section") {
-    surfaces.push(resolveNode(doc, section));
+    surfaces.push(visibleBaseFill(resolveNode(doc, section)));
     section = findLayer(doc, section.parentId);
   }
   return glassEnvironmentFields(surfaces.reverse().map(surfacePaint));
@@ -66,7 +67,7 @@ function glassFloor(node: DesignNode, doc: DesignDocument) {
         !current.style.gradient &&
         !current.style.paints?.some((p) => p.visible)
       ) {
-        paints.push(resolveNode(doc, current));
+        paints.push(visibleBaseFill(resolveNode(doc, current)));
         anchor = inner;
         paintedAncestor = current.id;
       }
@@ -153,7 +154,7 @@ export function sampleGlass(
     y += current.style.y;
     const raw = findLayer(doc, current.parentId);
     if (!raw) break;
-    current = resolveNode(doc, raw);
+    current = visibleBaseFill(resolveNode(doc, raw));
 
     if (current.style.fillOpacity === 0 || current.type === "group") continue;
     if (!flatSurface(current)) return fallback;

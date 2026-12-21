@@ -20,7 +20,7 @@ async (
     "scripts",
   );
   const posterTools = pair
-    ? await import(path.join(scripts, "browser-checks/agent/posters.mjs"))
+    ? await import("./browser-checks/agent/posters.mjs")
     : undefined;
   const posters = pair
     ? JSON.parse(

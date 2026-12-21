@@ -1,35 +1,23 @@
+import type {
+  AdapterImageAttachment,
+  AdapterToolCall,
+  AdapterMessage,
+  GeminiPart,
+} from "../contracts/agent-chat";
+export type {
+  AdapterImageAttachment,
+  AdapterToolCall,
+  AdapterMessage,
+} from "../contracts/agent-chat";
 import type { ModelCapabilities, StructuredOutputMode } from "./capabilities";
 import { normalizeBaseUrl } from "./provider-registry";
-
-export interface AdapterImageAttachment {
-  name?: string;
-  mimeType: string;
-  dataUrl: string;
-}
 
 export interface AdapterToolDefinition {
   name: string;
   description: string;
   parameters: Record<string, unknown>;
 }
-export interface AdapterToolCall {
-  id: string;
-  name: string;
-  arguments: string;
-}
-
 type ToolDeltaListener = (index: number, call: AdapterToolCall) => void;
-
-export interface AdapterMessage {
-  role: "system" | "user" | "assistant" | "tool";
-  toolCalls?: AdapterToolCall[];
-  toolCallId?: string;
-  toolName?: string;
-  reasoningContent?: string;
-  geminiParts?: GeminiPart[];
-  text: string;
-  images?: AdapterImageAttachment[];
-}
 
 export interface AdapterJsonSchema {
   name: string;
@@ -1041,12 +1029,6 @@ export class AnthropicAdapter extends HttpModelAdapter {
   }
 }
 
-interface GeminiPart {
-  text?: string;
-  thought?: boolean;
-  thoughtSignature?: string;
-  functionCall?: { id?: string; name: string; args?: Record<string, unknown> };
-}
 interface GeminiPayload {
   candidates?: Array<{
     content?: { parts?: GeminiPart[] };

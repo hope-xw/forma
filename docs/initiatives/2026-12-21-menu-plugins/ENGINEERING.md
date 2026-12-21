@@ -12,7 +12,7 @@
 
 0.36.0 的 [DesktopCommands](../../../src/application/ports/desktop.ts) 把 5 个文件动作和 7 个编辑／视图动作送到渲染端；剪切、复制、粘贴另走系统角色。0.36.0 的 [⌘K](../../../src/editor/useActionMenu.ts) 只读 54 个编辑动作。直接在主进程复制全部处理函数会绕过选区和多标签页状态。
 
-[静态菜单树](../../../src/application/menu-catalog.json)保留已有动作 ID，登记 id、name、key 与分组。[检索层](../../../src/editor/command-catalog.ts)生成 label、path、alternate 和 keywords。工作台、[编辑器](../../../src/editor/useEditorCommands.ts)与系统角色分别持有执行前置条件。子菜单为分组，别名、镜像入口与最近记录指向同一 ID。参数编辑类命令只负责定位面板。原生菜单、应用内菜单、⌘K、相关右键项和快捷键均向同一个控制器查询状态。
+[静态菜单树](../../../shared/menu-catalog.json)保留已有动作 ID，登记 id、name、key 与分组。[检索层](../../../src/editor/command-catalog.ts)生成 label、path、alternate 和 keywords。工作台、[编辑器](../../../src/editor/useEditorCommands.ts)与系统角色分别持有执行前置条件。子菜单为分组，别名、镜像入口与最近记录指向同一 ID。参数编辑类命令只负责定位面板。原生菜单、应用内菜单、⌘K、相关右键项和快捷键均向同一个控制器查询状态。
 
 | 谁处理 | 允许承担的操作 | 现有接入点 |
 | --- | --- | --- |

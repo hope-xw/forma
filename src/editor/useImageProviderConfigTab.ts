@@ -2,8 +2,8 @@ import { useState, type FormEvent } from "react";
 import {
   IMAGE_PROVIDER_PRESETS as providerCatalog,
   type ImageProviderId,
-} from "../agent/image-providers";
-export type { ImageProviderId } from "../agent/image-providers";
+} from "../contracts/image-providers";
+export type { ImageProviderId } from "../contracts/image-providers";
 
 export interface ImageProviderPreset {
   id: ImageProviderId;

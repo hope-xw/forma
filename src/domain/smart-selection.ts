@@ -1,5 +1,5 @@
 import type { DesignDocument, DesignNode } from "./document";
-import type { Operation } from "./commands";
+import type { Operation } from "./transaction-schema";
 import { layoutBounds, type Rect } from "./geometry";
 import { findLayer } from "./scene-index";
 import { isVisible, isLocked, instanceAncestor, selectionRoots } from "./tree";

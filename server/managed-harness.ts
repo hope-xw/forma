@@ -1,3 +1,5 @@
+import type { ManagedCliId, ManagedCliParsedEvent } from "./managed-cli-events";
+export type { ManagedCliId, ManagedCliParsedEvent } from "./managed-cli-events";
 import { cliEnvironment } from "./cli-environment";
 import {
   execFile,
@@ -37,7 +39,6 @@ import type {
   HarnessMcpSessionRegistry,
 } from "./mcp-harness-tools";
 
-export type ManagedCliId = "claude" | "codex" | "opencode" | "dsh";
 export interface DetectedManagedCli {
   id: ManagedCliId;
   name: string;
@@ -359,20 +360,6 @@ export function buildManagedCliInvocation(
 ): Promise<Invocation> {
   return invocation(input, process.env[input.tokenEnvVar]);
 }
-
-export type ManagedCliParsedEvent =
-  | { kind: "thought_delta"; text: string }
-  | { kind: "text_delta"; text: string }
-  | { kind: "tool_start"; callId: string; name: string; targetSummary?: string }
-  | {
-      kind: "tool_result";
-      callId: string;
-      name: string;
-      ok: boolean;
-      summary: string;
-    }
-  | { kind: "error"; message: string }
-  | { kind: "done"; finalText?: string };
 
 function record(value: unknown): Record<string, unknown> {
   return value && typeof value === "object" && !Array.isArray(value)

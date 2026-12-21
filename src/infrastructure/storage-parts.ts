@@ -9,25 +9,22 @@ import { query } from "./indexed-db";
 
 export { query, transactionDone } from "./indexed-db";
 
-export const partStore = "document-parts",
-  assetStore = "document-assets";
-export interface LocalSnapshot {
-  format: "parts-v1";
-  generation: number;
-  chunks: number;
-  assets: string[];
-}
-export type StoredSnapshot = LocalSnapshot | DesignDocument;
-export function isPartitioned(
-  s: StoredSnapshot | undefined,
-): s is LocalSnapshot {
-  return (
-    !!s && typeof s === "object" && "format" in s && s.format === "parts-v1"
-  );
-}
-export function isValidGeneration(value: unknown): value is number {
-  return typeof value === "number" && Number.isSafeInteger(value) && value >= 0;
-}
+import {
+  assetStore,
+  partStore,
+  isPartitioned,
+  isValidGeneration,
+  type StoredSnapshot,
+  type LocalSnapshot,
+} from "./storage-records";
+export {
+  assetStore,
+  partStore,
+  isPartitioned,
+  isValidGeneration,
+  type StoredSnapshot,
+  type LocalSnapshot,
+};
 export function partitionRange(key: string, generation?: number) {
   if (generation !== undefined && !isValidGeneration(generation))
     throw new Error("本机文档分片代次无效");

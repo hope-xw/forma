@@ -1,6 +1,6 @@
 import { appIcon, applications, miniApps } from "./mobile-apps";
 import { component } from "./mobile-detail";
-import type { MobileLayout, MobilePage } from "./mobile-page";
+import type { MobileLayout, MobileDrawing } from "./mobile-layout";
 import { screenGlass, systemFont } from "./mobile-screen";
 import { skyWallpaper } from "./mobile-sky";
 
@@ -160,7 +160,7 @@ const tiles: [string, string, string?][] = [
   ["Routes", "Routes"],
 ];
 
-export function placeApps(b: MobilePage, tablet = false) {
+export function placeApps(b: MobileDrawing, tablet = false) {
   tiles.forEach(([name, kind, badge], i) => {
     const row = i < 6 ? Math.floor(i / 3) : Math.floor(i / 6) + 1;
     const col = i < 6 ? (i % 3) + 3 : i % 6;

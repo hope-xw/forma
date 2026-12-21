@@ -1,5 +1,5 @@
 import type { DesignDocument, DesignNode, NodeStyle } from "./document";
-import type { Operation } from "./commands";
+import type { Operation } from "./transaction-schema";
 import { layoutBounds, union } from "./geometry";
 import { instanceAncestor, isLocked, selectionRoots } from "./tree";
 

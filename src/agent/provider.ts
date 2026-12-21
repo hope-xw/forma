@@ -1,39 +1,15 @@
-import { assertAgentWrite, type AgentEditScope } from "./edit-scope";
 import { z } from "zod";
-import { parseDocument, type DesignDocument } from "../domain/document";
-import { transactionSchema, transact } from "../domain/commands";
+import { transactionSchema } from "../domain/transaction-schema";
+import type { GenerationContext } from "../domain/proposal";
+export * from "../domain/proposal";
 import { extractJsonPayload } from "./adapters";
 export const generationSchema = z.object({
   prompt: z.string().trim().min(1).max(8000),
   document: z.unknown(),
   selection: z.string().nullable(),
 });
-export type Transaction = z.infer<typeof transactionSchema>;
-export interface GenerationContext extends AgentEditScope {
-  prompt: string;
-  document: DesignDocument;
-  selection: string | null;
-}
 export interface ModelProvider {
   generate(context: GenerationContext, signal: AbortSignal): Promise<unknown>;
-}
-
-export function validateProposal(
-  context: GenerationContext,
-  input: unknown,
-): Transaction {
-  return validateProposalSnapshot(context, input).transaction;
-}
-
-export function validateProposalSnapshot(
-  context: GenerationContext,
-  input: unknown,
-) {
-  const proposal = transactionSchema.parse(input);
-  const before = parseDocument(context.document);
-  const after = transact(before, proposal);
-  assertAgentWrite(context, before, after);
-  return { transaction: proposal, document: after };
 }
 
 export class CompatibleProvider implements ModelProvider {

@@ -7,6 +7,7 @@ import {
   runtimeFiles,
   runtimeModules,
   playerModules,
+  sourcePath,
 } from "../src/compiler/runtime-sources";
 import {
   inspectProjectRevision,
@@ -35,6 +36,20 @@ test("the embedded runtime source set matches the standalone renderer, with opti
   const { player, runtime } = readReactSources();
   assert.deepEqual(Object.keys(runtime), [...runtimeModules]);
   assert.deepEqual(Object.keys(player), [...playerModules]);
+  const rawImports = Array.from(
+    readFileSync("src/infrastructure/export-project.ts", "utf8").matchAll(
+      /from ["'](\.\.\/[^"']+)\?raw["']/g,
+    ),
+    (m) => m[1].replace(/^\.\.\//, "src/"),
+  );
+  // Browser exports can add a file-level router alongside the page renderer.
+  assert.deepEqual(
+    rawImports.sort(),
+    [
+      ...[...runtimeModules, ...playerModules].map(sourcePath),
+      "src/runtime/FileRouter.tsx",
+    ].sort(),
+  );
   const files = generated();
   assert.equal(Object.keys(files).length, 16);
   for (const [path, body] of Object.entries(files)) {

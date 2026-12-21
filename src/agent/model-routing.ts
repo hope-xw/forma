@@ -1,7 +1,6 @@
+import type { RoutingPreference, RouteTier } from "../contracts/agent-chat";
+export type { RoutingPreference, RouteTier } from "../contracts/agent-chat";
 import type { DiscoveredModel, ModelCapabilities } from "./capabilities";
-
-export type RoutingPreference = "auto" | "fast" | "flagship";
-export type RouteTier = "fast" | "balanced" | "flagship";
 
 export interface TaskComplexityAssessment {
   tier: RouteTier;

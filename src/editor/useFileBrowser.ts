@@ -1,7 +1,7 @@
 import { useEditorPort } from "./useEditorPort";
 import { useEffect, useRef, useState, type MouseEvent } from "react";
 import { BUILTIN_LIBRARIES } from "../design-system/catalog";
-import type { ProjectSpace } from "../agent/project-memory";
+import type { ProjectSpace } from "../domain/project-memory";
 import { WorkspaceLibraryConflictError } from "../application/ports/libraries";
 import {
   editorFileUrl,

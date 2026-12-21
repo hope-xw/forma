@@ -14,7 +14,7 @@ import {
   type ComponentVariant,
   type LibraryComponent,
 } from "./library-schema";
-import type { Operation } from "./commands";
+import type { Operation } from "./transaction-schema";
 import { ancestors, isLocked, subtreeIds } from "./tree";
 import { layoutBounds, type Point } from "./geometry";
 

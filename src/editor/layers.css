@@ -20,7 +20,43 @@
 
   .workspace-shell .app {
     height: 100%;
-    grid-template-rows: 44px minmax(0, 1fr);
+  }
+
+  /* Let the grid size the first row from the header, including compact windows. */
+  .app > header .breadcrumb-workspace {
+    flex: none;
+    max-width: min(42%, 180px);
+  }
+  @media (max-width: 860px) {
+    .app > header .header-actions {
+      gap: 0;
+    }
+    .app > header .header-export-btn {
+      font-size: 0;
+      gap: 0;
+      width: 28px;
+      margin-left: 0;
+      padding: 0;
+    }
+  }
+  @media (max-width: 685px) {
+    .app > header {
+      height: auto;
+      flex-wrap: wrap;
+      gap: 4px;
+      padding: 4px;
+    }
+    .app > header .header-actions {
+      flex: 0 0 100%;
+      flex-wrap: wrap;
+      justify-content: space-around;
+    }
+    .app > header .header-actions > button {
+      width: 24px;
+      height: 26px;
+      padding-inline: 0;
+      justify-content: center;
+    }
   }
 
   .file-menu .file-menu-submenu {

@@ -4,7 +4,7 @@ import { homeLayout } from "./mobile-home";
 import { monthLayout } from "./mobile-month";
 import { tidalWallpaper } from "./mobile-wallpaper";
 import { landscape } from "./mobile-detail";
-import type { MobileLayout } from "./mobile-page";
+import type { MobileLayout } from "./mobile-layout";
 
 function phone(
   id: string,

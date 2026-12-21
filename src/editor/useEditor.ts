@@ -2,7 +2,7 @@ import { hasActiveModal } from "./modal-stack";
 import { isLayoutGuidesKey } from "../application/editor-shortcuts";
 import { listenAll } from "./events";
 import { useEditorPort } from "./useEditorPort";
-import { isInspectorEditKey } from "./inspector-keys";
+import { isInspectorEditKey, keepsNativeBackspace } from "./inspector-keys";
 import {
   outlineStrokeOperations,
   outlineTextFromShapeOperations,
@@ -844,13 +844,13 @@ export function useEditor(options?: import("./useDocument").EditorFileOptions) {
   useEffect(() => {
     if (!tabActive) return;
     const key = (e: KeyboardEvent) => {
-      if (
-        e.defaultPrevented ||
-        e.isComposing ||
-        isInput(e.target) ||
-        isInspectorEditKey(e)
-      )
+      if (e.defaultPrevented || e.isComposing) return;
+      if (isInspectorEditKey(e)) {
+        if (e.key === "Backspace" && !keepsNativeBackspace(e.target))
+          e.preventDefault();
         return;
+      }
+      if (isInput(e.target)) return;
       if (
         e.key === "Enter" &&
         e.target instanceof HTMLElement &&

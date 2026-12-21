@@ -1,5 +1,6 @@
 import { resolveSystemFonts } from "./electron/system-fonts.mjs";
 import pkg from "./package.json";
+import { productionChunks } from "./scripts/production-chunks";
 import {
   defineConfig,
   type Connect,
@@ -347,7 +348,11 @@ function browserWoff2(): Plugin {
 }
 
 export default defineConfig({
-  worker: { format: "es", plugins: () => [browserWoff2()] },
+  worker: {
+    format: "es",
+    plugins: () => [browserWoff2()],
+    rollupOptions: { output: productionChunks(true) },
+  },
   optimizeDeps: {
     exclude: ["harfbuzzjs"],
     include: ["wawoff2/decompress.js"],
@@ -365,31 +370,7 @@ export default defineConfig({
       ],
     },
   },
-  build: {
-    rollupOptions: {
-      output: {
-        manualChunks(id) {
-          if (id.includes("/node_modules/")) {
-            if (/\/node_modules\/(react|react-dom|scheduler)\//.test(id)) {
-              return "vendor-react";
-            }
-            if (id.includes("/node_modules/lucide-react/")) {
-              return "vendor-lucide";
-            }
-            if (id.includes("/node_modules/zod/")) {
-              return "vendor-zod";
-            }
-            if (id.includes("/node_modules/paper/")) {
-              return "vendor-paper";
-            }
-            if (id.includes("/node_modules/fflate/")) {
-              return "vendor-fflate";
-            }
-          }
-        },
-      },
-    },
-  },
+  build: { rollupOptions: { output: productionChunks() } },
   plugins: [
     react(),
     {
@@ -398,9 +379,7 @@ export default defineConfig({
         this.emitFile({
           type: "asset",
           fileName: "menu-catalog.json",
-          source: await readFile(
-            path.resolve("src/application/menu-catalog.json"),
-          ),
+          source: await readFile(path.resolve("shared/menu-catalog.json")),
         });
       },
     },

@@ -6,7 +6,7 @@ import {
   useState,
   type FormEvent,
 } from "react";
-import type { ProjectSpace } from "../agent/project-memory";
+import type { ProjectSpace } from "../domain/project-memory";
 import { BUILTIN_LIBRARY_IDS } from "../design-system/catalog";
 import {
   NEW_PROJECT_LIBRARY_TARGET,

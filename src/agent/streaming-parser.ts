@@ -1,16 +1,7 @@
+import type { PartialDesignSnapshot } from "../contracts/agent-chat";
+export type { PartialDesignSnapshot } from "../contracts/agent-chat";
 import { DOMParser } from "@xmldom/xmldom";
-import type { HtmlDesignDraftProposal } from "./forma-tools";
 import type { HtmlArtboardSpec } from "./html-to-forma";
-
-export interface PartialDesignSnapshot {
-  sequence: number;
-  kind: "artboard" | "html-chunk" | "blueprint-edits";
-  boardIndex?: number;
-  boardName?: string;
-  directionTitle?: string;
-  partialDraft?: HtmlDesignDraftProposal;
-  partialEdits?: unknown[];
-}
 
 const blockTag = /^(section|header|nav|main|article|footer|div)$/;
 const voidTag =

@@ -10,11 +10,11 @@
   "scripts": {
     "mcp": "node --import tsx server/mcp.ts",
     "dev": "vite --host 127.0.0.1",
-    "build": "tsc --noEmit && vite build",
+    "build": "tsc --noEmit && vite build && node scripts/check-built-dependencies.mjs",
     "test": "tsx --test --test-concurrency=3 tests/*.test.ts",
     "dev:agent": "node --env-file-if-exists=.env --import tsx server/index.ts",
-    "format": "prettier --write src server tests electron \"scripts/**/*.{ts,js,mjs}\" *.json *.ts",
-    "format:check": "prettier --check src server tests electron \"scripts/**/*.{ts,js,mjs}\" *.json *.ts",
+    "format": "prettier --write src server tests electron shared \"scripts/**/*.{ts,js,mjs}\" *.json *.ts",
+    "format:check": "prettier --check src server tests electron shared \"scripts/**/*.{ts,js,mjs}\" *.json *.ts",
     "lint:arch": "node scripts/check-architecture.mjs",
     "test:browser": "node scripts/run-browser-checks.mjs",
     "test:exports": "node scripts/verify-exports.mjs",
@@ -39,6 +39,8 @@
     "files": [
       "dist/**/*",
       "electron/**/*",
+      "shared/**/*.mjs",
+      "shared/**/*.json",
       "out-electron/library-service.mjs",
       "out-electron/agent-service.mjs",
       "!node_modules/**/*"

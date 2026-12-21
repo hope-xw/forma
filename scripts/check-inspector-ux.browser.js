@@ -14,11 +14,12 @@ async (page) => {
     { createNode, parseDocument },
     { instantiateComponent },
     { transact },
-  ] = await Promise.all(
-    ["seed", "document", "library", "commands"].map((name) =>
-      tsImport("../src/domain/" + name + ".ts", owner),
-    ),
-  );
+  ] = await Promise.all([
+    tsImport("../src/domain/seed.ts", owner),
+    tsImport("../src/domain/document.ts", owner),
+    tsImport("../src/domain/library.ts", owner),
+    tsImport("../src/domain/commands.ts", owner),
+  ]);
   const button = (name) => page.getByRole("button", { name, exact: true });
   const panel = page.locator(".app:visible .right-panel");
   const stage = page.locator(".app:visible .canvas-stage");
@@ -222,7 +223,7 @@ async (page) => {
       "final control is visible and hit-testable",
     );
   }
-  async function dragEdges(popup) {
+  async function dragEdges(popup, outside = false) {
     const header = popup.locator(".panel-heading");
     const h = await box(header);
     const { width, height } = page.viewportSize();
@@ -241,11 +242,25 @@ async (page) => {
         (axis === "x" ? width - initial.width : height - initial.height) <= 25
       )
         continue;
-      if (axis === "x") x = direction * (width * 3);
-      else y = direction * (height * 3);
+      // A point one pixel inside the viewport still overshoots the drag
+      // limit because we grabbed the heading away from the popup edge.
+      const span = axis === "x" ? width : height;
+      const edge = outside
+        ? direction * span * 3
+        : direction < 0
+          ? 1
+          : span - 1;
+      if (axis === "x") x = edge;
+      else y = edge;
       await page.mouse.move(x, y);
       await bounded(popup, "drag limit");
       const atEdge = await box(popup);
+      const size = axis === "x" ? atEdge.width : atEdge.height;
+      const limit = direction < 0 ? 12 : span - size - 12;
+      assert.ok(
+        Math.abs(atEdge[axis] - limit) < 0.6,
+        "drag reaches " + axis + direction,
+      );
       if (axis === "x") x -= direction * 2;
       else y -= direction * 2;
       await page.mouse.move(x, y);
@@ -354,6 +369,11 @@ async (page) => {
             toasts++;
           }
           await dragEdges(popup);
+          // Gecko reports the same clamped pointer position for both
+          // off-window coordinates. Exercise the far overshoot where the
+          // browser can deliver two distinct events outside the viewport.
+          if (page.context().browser()?.browserType().name() !== "firefox")
+            await dragEdges(popup, true);
         }
         await popup.locator("button:visible:enabled").first().focus();
         await page.keyboard.press("Escape");

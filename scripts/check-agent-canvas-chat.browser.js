@@ -2,17 +2,7 @@ async (page) => {
   const { strict: assert } = await import("node:assert");
   const { readFile } = await import("node:fs/promises");
   const path = await import("node:path");
-  const { createRequire } = await import("node:module");
-  const { pathToFileURL } = await import("node:url");
-  // Node's VM default loader resolves relative to the working directory.
-  // The runner supplies the repository root even when QA output goes elsewhere.
-  const runnerUrl = pathToFileURL(
-    path.resolve(
-      process.env.FORMA_REPO_ROOT ?? process.cwd(),
-      "scripts/run-browser-checks.mjs",
-    ),
-  );
-  const { strFromU8, unzipSync } = createRequire(runnerUrl)("fflate");
+  const { strFromU8, unzipSync } = await import("fflate");
   const {
     createMockProvider,
     shoppingLibrary,
@@ -35,7 +25,7 @@ async (page) => {
     screens,
     scopePlan,
     photo,
-  } = await import(new URL("./browser-checks/agent/fixtures.mjs", runnerUrl));
+  } = await import("./browser-checks/agent/fixtures.mjs");
 
   const button = (name) => page.getByRole("button", { name, exact: true });
   const app = page.locator(".app:visible");

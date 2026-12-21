@@ -1,4 +1,4 @@
-import catalog from "../application/menu-catalog.json";
+import catalog from "../../shared/menu-catalog.json";
 import { editActions, type EditAction } from "./actions";
 
 interface Leaf {

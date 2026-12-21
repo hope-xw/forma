@@ -1,3 +1,4 @@
+import { storageTab } from "./support/storage-tab";
 import assert from "node:assert/strict";
 import { registerHooks } from "node:module";
 import { DOMParser } from "@xmldom/xmldom";
@@ -1298,14 +1299,7 @@ test("overlapping file and project changes keep publication fenced until both fi
 });
 
 async function catalogFixture(fromV1 = true) {
-  const url = new URL(
-    "../src/infrastructure/library-catalog-store.ts",
-    import.meta.url,
-  );
-  url.searchParams.set("upgrade", crypto.randomUUID());
-  const api = (await import(
-    url.href
-  )) as typeof import("../src/infrastructure/library-catalog-store");
+  const api = await storageTab("library-catalog-store");
   const id = "__forma_fence__:custom-kit";
   const source = firstPromotion().first.library;
   const library = { ...source, id };

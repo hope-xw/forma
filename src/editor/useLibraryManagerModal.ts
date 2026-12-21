@@ -3,7 +3,7 @@ import { useLibraryChecks } from "./useLibraryChecks";
 import {
   buildLibraryManifest,
   generateLibraryPlaybook,
-} from "../agent/library-intelligence";
+} from "../domain/library-intelligence";
 import { useEditorPort } from "./useEditorPort";
 import type {
   Subscription,

@@ -1,4 +1,4 @@
-import type { PersistedAgentTurn } from "../../agent/harness/types";
+import type { PersistedAgentTurn } from "../../contracts/agent-session";
 
 type TurnOutcome = Pick<
   PersistedAgentTurn,

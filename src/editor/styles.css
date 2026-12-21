@@ -113,7 +113,7 @@
   .app {
     display: grid;
     grid-template-columns: 256px minmax(320px, 1fr) 292px;
-    grid-template-rows: 44px calc(100dvh - 44px);
+    grid-template-rows: auto minmax(0, 1fr);
     height: 100dvh;
     min-width: 950px;
     overflow: hidden;
@@ -150,6 +150,7 @@
   }
   .header-actions {
     display: flex;
+    align-items: center;
     gap: 8px;
   }
   .save-state {

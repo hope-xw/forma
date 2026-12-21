@@ -1,13 +1,13 @@
 import type { DesignDocument } from "../../domain/document";
-import type { DesignEpisode } from "../../agent/project-memory";
+import type { DesignEpisode } from "../../domain/project-memory";
 import {
   detectProviderFromKey,
   listPublicProviderPresets,
-} from "../../agent/provider-registry";
+} from "../../contracts/provider-registry";
 import type {
   CapabilitySource,
   ModelCapabilities,
-} from "../../agent/capabilities";
+} from "../../contracts/model-capabilities";
 import type {
   ProviderProtocol,
   AgentMention,

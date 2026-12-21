@@ -12,7 +12,7 @@ import type {
 } from "../application/ports/agent";
 import { useEditorPort } from "./useEditorPort";
 import { useEffect, useRef, useState } from "react";
-import { inferModelCapabilities } from "../agent/capabilities";
+import { inferModelCapabilities } from "../application/model-capabilities";
 import { useModalDialog } from "./useModalDialog";
 import { FALLBACK_PROVIDERS, guessProviderFromKey } from "./agent/presentation";
 

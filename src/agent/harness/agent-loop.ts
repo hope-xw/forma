@@ -6,8 +6,6 @@ import {
   type AdapterImageAttachment,
   type AdapterMessage,
   type AdapterResponse,
-  type AdapterToolCall,
-  type AdapterToolDefinition,
   type UnifiedModelAdapter,
 } from "../adapters";
 import type { ModelCapabilities } from "../capabilities";
@@ -18,48 +16,19 @@ import { ToolSectionPreviews } from "./section-preview";
 import { LoopGuard } from "./loop-guard";
 import type {
   HarnessChatResult,
-  HarnessNodeLedgerEntry,
   HarnessStreamEvent,
   HarnessTimelineItem,
 } from "./types";
 
-export interface HarnessToolExecutionOutcome {
-  result: Record<string, unknown>;
-  ok: boolean;
-  status: "ok" | "warning" | "error";
-  summary: string;
-  mutatedCanvas: boolean;
-  error?: string;
-  imageAttachment?: AdapterImageAttachment;
-  stopWithClarify?: boolean;
-}
-
-interface HarnessLoopControls {
-  getMaxSteps?: () => number;
-  evaluateCompletionGate?: (response?: AdapterResponse) => {
-    allowStop: boolean;
-    reminderMessage?: string;
-  };
-  onArtboardCompleted?: (artboardId: string) => void;
-}
-
-export interface HarnessToolExecutorInterface extends HarnessLoopControls {
-  listTools(): AdapterToolDefinition[];
-  labelForTool(
-    name: string,
-    rawArgs: string,
-  ): { label: string; targetSummary?: string };
-  executeTool(
-    call: AdapterToolCall,
-    step: number,
-    signal: AbortSignal,
-  ): Promise<HarnessToolExecutionOutcome>;
-  hasCanvasProgress(): boolean;
-  getNodeLedger(): HarnessNodeLedgerEntry[];
-  getActiveArtboardIds(): string[];
-  canPreviewSection?(artboardId: string, replaceNodeId?: string): boolean;
-  finishRemainingArtboards?(step: number): void;
-}
+import type {
+  HarnessLoopControls,
+  HarnessToolExecutionOutcome,
+  HarnessToolExecutorInterface,
+} from "./tool-executor";
+export type {
+  HarnessToolExecutionOutcome,
+  HarnessToolExecutorInterface,
+} from "./tool-executor";
 
 export interface HarnessLoopInput extends HarnessLoopControls {
   adapter: UnifiedModelAdapter;

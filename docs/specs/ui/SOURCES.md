@@ -2,7 +2,7 @@
 
 最近更新日期 2026-12-21 · 状态 草案 · 关联源码 [src/](../../../src/) · [返回总索引](README.md)
 
-逐个查找 src 下的 122 个 TSX 文件。仅收录模块正文中的精确源码链接。同一文件可以服务多个模块，公共组件、应用入口和兼容转出也列入，不能据文件数推断功能数。
+逐个查找 src 下的 124 个 TSX 文件。仅收录模块正文中的精确源码链接。同一文件可以服务多个模块，公共组件、应用入口和兼容转出也列入，不能据文件数推断功能数。
 
 验收方式　在项目根目录运行 `python3 scripts/check-ui-coverage.py` 校验三份反查表。更新分册与映射后加 `--write` 重建。验收状态以链接中的逐项记录为准。
 
@@ -12,7 +12,7 @@
 | --- | --- |
 | [main.tsx](../../../src/main.tsx) | [01.07 工作台与快速开始](01-WORKSPACE.md#m-01-07) |
 
-## src/editor（104 个）
+## src/editor（106 个）
 
 | 源文件 | 关联模块 |
 | --- | --- |
@@ -51,6 +51,7 @@
 | [DesignLintPanel.tsx](../../../src/editor/DesignLintPanel.tsx) | [04.22 设计规范校验（Check Designs）](04-DELIVERY.md#m-04-22) |
 | [DesignSystemDialog.tsx](../../../src/editor/DesignSystemDialog.tsx) | [05.01](05-SYSTEM.md#m-05-01) · [05.03](05-SYSTEM.md#m-05-03) · [05.04](05-SYSTEM.md#m-05-04) · [05.06](05-EXCHANGE.md#m-05-06) · [05.07](05-EXCHANGE.md#m-05-07) · [05.08](05-EXCHANGE.md#m-05-08) |
 | [DevModePanel.tsx](../../../src/editor/DevModePanel.tsx) | [07.04 开发检查模式（Dev Mode）](07-DELIVERY.md#m-07-04) · [07.07 Code Connect 代码同步与检视](07-DELIVERY.md#m-07-07) |
+| [EffectInspector.tsx](../../../src/editor/EffectInspector.tsx) | [04.12 效果列表](04-PAINT.md#m-04-12) |
 | [ErrorBoundary.tsx](../../../src/editor/ErrorBoundary.tsx) | [01.17 异常面板与恢复备份](01-FEEDBACK.md#m-01-17) |
 | [ExplorationBar.tsx](../../../src/editor/ExplorationBar.tsx) | [08.12 三方案并排探索](08-CREATION.md#m-08-12) |
 | [ExportPanel.tsx](../../../src/editor/ExportPanel.tsx) | [03.10 导出切片（Slice）与批量导出](03-NAVIGATION.md#m-03-10) · [04.21 导出设置面板（Layer Export）](04-DELIVERY.md#m-04-21) |
@@ -70,6 +71,7 @@
 | [ImageStudioSection.tsx](../../../src/editor/ImageStudioSection.tsx) | [08.14 生图服务与 AI 图像工作室](08-CREATION.md#m-08-14) |
 | [InlineText.tsx](../../../src/editor/InlineText.tsx) | [03.05 文字就地编辑与浮动格式栏](03-TOOLS.md#m-03-05) · [04.13 文字属性、高级字体与文件字体](04-CONTENT.md#m-04-13) |
 | [Inspector.tsx](../../../src/editor/Inspector.tsx) | [03.06](03-TOOLS.md#m-03-06) · [04.01](04-LAYOUT.md#m-04-01) · [04.02](04-LAYOUT.md#m-04-02) · [04.03](04-LAYOUT.md#m-04-03) · [04.04](04-LAYOUT.md#m-04-04) · [04.05](04-LAYOUT.md#m-04-05) · [04.06](04-LAYOUT.md#m-04-06) · [04.07](04-PAINT.md#m-04-07) · [04.11](04-PAINT.md#m-04-11) · [04.12](04-PAINT.md#m-04-12) · [04.13](04-CONTENT.md#m-04-13) · [04.15](04-CONTENT.md#m-04-15) · [04.16](04-CONTENT.md#m-04-16) · [04.17](04-COMPONENTS.md#m-04-17) · [04.19](04-COMPONENTS.md#m-04-19) · [04.21](04-DELIVERY.md#m-04-21) · [04.23](04-LAYOUT.md#m-04-23) · [04.24](04-CONTENT.md#m-04-24) · [04.25](04-PAINT.md#m-04-25) · [04.26](04-COMPONENTS.md#m-04-26) · [04.27](04-COMPONENTS.md#m-04-27) · [05.02](05-SYSTEM.md#m-05-02) |
+| [InspectorField.tsx](../../../src/editor/InspectorField.tsx) | [04.12 效果列表](04-PAINT.md#m-04-12) |
 | [InstanceInspector.tsx](../../../src/editor/InstanceInspector.tsx) | [04.18 公开属性、实例覆盖与嵌套替换](04-COMPONENTS.md#m-04-18) |
 | [IntegrationsModal.tsx](../../../src/editor/IntegrationsModal.tsx) | [08.02 外部会话与提案审阅](08-ASSISTANT.md#m-08-02) |
 | [LayersPanel.tsx](../../../src/editor/LayersPanel.tsx) | [02.02 图层树与搜索](02-LAYERS.md#m-02-02) · [02.08 图层移动、匹配与编辑保护](02-LAYERS.md#m-02-08) |

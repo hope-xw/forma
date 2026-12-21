@@ -666,6 +666,7 @@ export function findBaselineDmg(root: string, version: string) {
 }
 const roots = [
   "src",
+  "shared",
   "server",
   "electron",
   "build",

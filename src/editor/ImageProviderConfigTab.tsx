@@ -8,7 +8,7 @@ import {
   Trash2,
 } from "./icons";
 import "./agent-wave-a.css";
-import { IMAGE_PROVIDER_PRESETS as providerCatalog } from "../agent/image-providers";
+import { IMAGE_PROVIDER_PRESETS as providerCatalog } from "../contracts/image-providers";
 
 import {
   useImageProviderConfigTab,

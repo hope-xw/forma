@@ -1,4 +1,4 @@
-import type { ManagedCliParsedEvent } from "./managed-harness";
+import type { ManagedCliParsedEvent } from "./managed-cli-events";
 
 type Row = Record<string, unknown>;
 function obj(v: unknown): Row {

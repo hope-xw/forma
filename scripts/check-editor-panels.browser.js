@@ -94,11 +94,12 @@ async (page) => {
   await page.getByLabel("混合模式", { exact: true }).selectOption("multiply");
   await button("添加填充层").click();
   await button("添加填充层").click();
-  const layers = page.locator(".paint-layer");
+  const layers = page.locator(".stack-editor .paint-layer");
   const hex = layers.first().getByRole("textbox").first();
   await hex.fill("FF0000");
   await hex.press("Enter");
-  await layers.first().getByTitle("下移填充").click();
+  await button("填充层 1 设置").click();
+  await button("下移填充").click();
   assert(
     (
       await layers.nth(1).getByRole("textbox").first().inputValue()
@@ -106,8 +107,11 @@ async (page) => {
     "右侧填充顺序可交换",
   );
   await layers.nth(1).getByTitle("切换填充可见性").click();
-  await layers.first().locator("summary").click();
-  await layers.first().getByLabel("填充类型").selectOption("radial");
+  await button("填充层 1 设置").click();
+  await page
+    .getByRole("dialog", { name: "填充层 1 设置" })
+    .getByLabel("填充类型")
+    .selectOption("radial");
   await button("添加描边").click();
   await page.getByLabel("描边线型").selectOption("dashed");
   const css = await board.evaluate((el) => {

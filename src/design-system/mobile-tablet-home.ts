@@ -1,7 +1,7 @@
 import { appIcon } from "./mobile-apps";
 import { component } from "./mobile-detail";
 import { placeApps } from "./mobile-home";
-import type { MobileLayout } from "./mobile-page";
+import type { MobileLayout } from "./mobile-layout";
 import { screenGlass, systemFont } from "./mobile-screen";
 import { skyWallpaper } from "./mobile-sky";
 

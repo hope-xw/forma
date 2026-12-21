@@ -1,5 +1,5 @@
 import svgpath from "svgpath";
-import type { MobilePage } from "./mobile-page";
+import type { MobileDrawing } from "./mobile-layout";
 import { mediaGradient } from "./mobile-media";
 import type { NodeStyle } from "../domain/document";
 
@@ -7,7 +7,7 @@ type Gradient = NonNullable<NodeStyle["gradient"]>;
 
 // The same continuous seam crosses the search control and the dock. There
 // is no baked-in distortion. Moving either control changes the sampled arc.
-export function skyWallpaper(b: MobilePage) {
+export function skyWallpaper(b: MobileDrawing) {
   const { width, height } = b.root.style;
   const dark = b.appearance === "Dark";
   const pick = (day: string, night: string) => (dark ? night : day);

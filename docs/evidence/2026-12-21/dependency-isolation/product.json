@@ -1,0 +1,207 @@
+{
+  "fileCount": 647,
+  "layers": {
+    "electron": 5,
+    "server": 30,
+    "shared": 2,
+    "agent": 49,
+    "application": 40,
+    "compiler": 26,
+    "contracts": 9,
+    "design-system": 35,
+    "domain": 87,
+    "editor": 269,
+    "infrastructure": 78,
+    "src": 2,
+    "runtime": 15
+  },
+  "imports": {
+    "electron -> electron": {
+      "static": 2
+    },
+    "electron -> server": {
+      "host": 2
+    },
+    "electron -> shared": {
+      "static": 2
+    },
+    "server -> server": {
+      "static": 41,
+      "type": 7
+    },
+    "server -> domain": {
+      "static": 30,
+      "type": 2
+    },
+    "server -> agent": {
+      "type": 8,
+      "static": 33
+    },
+    "server -> compiler": {
+      "static": 7
+    },
+    "agent -> contracts": {
+      "type": 24,
+      "static": 3
+    },
+    "agent -> agent": {
+      "type": 44,
+      "static": 80
+    },
+    "agent -> domain": {
+      "type": 14,
+      "static": 51
+    },
+    "agent -> application": {
+      "static": 8
+    },
+    "agent -> compiler": {
+      "static": 4
+    },
+    "agent -> design-system": {
+      "static": 2
+    },
+    "application -> contracts": {
+      "type": 26,
+      "static": 1
+    },
+    "application -> domain": {
+      "type": 47,
+      "static": 62
+    },
+    "application -> application": {
+      "static": 6,
+      "type": 15
+    },
+    "compiler -> domain": {
+      "static": 126,
+      "type": 33
+    },
+    "compiler -> runtime": {
+      "type": 10,
+      "static": 3
+    },
+    "compiler -> contracts": {
+      "type": 4
+    },
+    "compiler -> compiler": {
+      "static": 51,
+      "type": 1
+    },
+    "contracts -> domain": {
+      "type": 18,
+      "static": 1
+    },
+    "contracts -> contracts": {
+      "type": 9
+    },
+    "design-system -> domain": {
+      "static": 30,
+      "type": 26
+    },
+    "design-system -> design-system": {
+      "static": 71,
+      "type": 17
+    },
+    "domain -> domain": {
+      "type": 87,
+      "static": 238
+    },
+    "editor -> editor": {
+      "static": 711,
+      "type": 150,
+      "dynamic": 22
+    },
+    "editor -> application": {
+      "static": 77,
+      "type": 59
+    },
+    "editor -> domain": {
+      "static": 284,
+      "type": 152,
+      "dynamic": 2
+    },
+    "editor -> design-system": {
+      "static": 9,
+      "dynamic": 2,
+      "type": 2
+    },
+    "editor -> compiler": {
+      "static": 30,
+      "type": 1
+    },
+    "editor -> runtime": {
+      "static": 7
+    },
+    "editor -> contracts": {
+      "static": 3,
+      "type": 17
+    },
+    "infrastructure -> application": {
+      "static": 22,
+      "type": 28
+    },
+    "infrastructure -> domain": {
+      "type": 43,
+      "static": 106,
+      "raw": 2
+    },
+    "infrastructure -> compiler": {
+      "static": 15
+    },
+    "infrastructure -> contracts": {
+      "type": 6,
+      "static": 2
+    },
+    "infrastructure -> infrastructure": {
+      "static": 168,
+      "dynamic": 10,
+      "type": 6,
+      "raw": 1,
+      "worker": 2
+    },
+    "infrastructure -> runtime": {
+      "raw": 15
+    },
+    "infrastructure -> shared": {
+      "static": 1
+    },
+    "src -> infrastructure": {
+      "static": 2,
+      "dynamic": 1
+    },
+    "src -> editor": {
+      "static": 2,
+      "dynamic": 1
+    },
+    "src -> domain": {
+      "static": 1
+    },
+    "runtime -> runtime": {
+      "type": 11,
+      "static": 29
+    },
+    "runtime -> domain": {
+      "static": 2
+    },
+    "src -> application": {
+      "type": 4
+    },
+    "src -> shared": {
+      "type": 1
+    }
+  },
+  "cycles": [],
+  "runtimeCycles": [],
+  "allCycles": [],
+  "layerCycles": [],
+  "unresolved": [],
+  "opaque": [],
+  "computedResources": [
+    {
+      "file": "server/react-sources.ts",
+      "line": 6
+    }
+  ],
+  "resourceCount": 60
+}

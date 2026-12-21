@@ -46,7 +46,7 @@
 
 入口　点「操作」或左上角 Forma → 全部命令与工具…，也可按 ⌘K（非 Mac 用 Ctrl+K）。在[命令面板](../../../src/editor/ActionMenu.tsx)按分类浏览，输入中文、英文关键词、命令 ID 或快捷键可跨分类查找。↑↓ 跳过禁用项，Enter 执行，Esc 关闭。
 
-[菜单目录](../../../src/application/menu-catalog.json)与[命令分发](../../../src/editor/useEditorCommands.ts)覆盖文件、资源、原型、交付及插件等入口。[54 个底层编辑动作](COMMANDS.md)只覆盖其中一部分，条件见[编辑动作表](../../../src/editor/actions.ts)。复验时分别搜索「预览」「变量与样式」「导出 React 项目」，核对命令和禁用原因。
+[菜单目录](../../../shared/menu-catalog.json)与[命令分发](../../../src/editor/useEditorCommands.ts)覆盖文件、资源、原型、交付及插件等入口。[54 个底层编辑动作](COMMANDS.md)只覆盖其中一部分，条件见[编辑动作表](../../../src/editor/actions.ts)。复验时分别搜索「预览」「变量与样式」「导出 React 项目」，核对命令和禁用原因。
 
 **本机规则插件**　打开 macOS「插件」菜单、Forma → 插件… 或选区右键 → 插件…，也可直接搜索命令名。通过「从本机安装规则…」选择 JSON，核对作者自报信息和各命令权限后授权。「管理插件…」可启停规则、卸载本机安装的规则。
 

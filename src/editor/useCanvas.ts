@@ -16,7 +16,7 @@ import {
 import { buildSpatialIndex } from "../domain/spatial-index";
 import type { SectionPreviewStore } from "./agent/section-preview-store";
 import { selectionActionPosition } from "./agent/selection-action";
-import type { CanvasWorkingState } from "../agent/harness/types";
+import type { CanvasWorkingState } from "../contracts/agent-session";
 import type { CanvasTouchPin } from "../application/canvas-pins";
 import type { ExplorationBarProps } from "./exploration";
 import { displayColor } from "../domain/color-profile";
@@ -275,6 +275,7 @@ function selectionBounds(
 }
 
 export function summaryFill(doc: DesignDocument, resolved: DesignNode) {
+  if (resolved.style.fillState) return "transparent";
   const token = resolved.fillToken && doc.tokens[resolved.fillToken];
   return displayColor(
     token ? token.value : resolved.style.fill,
