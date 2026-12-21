@@ -1,0 +1,148 @@
+{
+  "independentParser": "@babel/parser 7.29.14",
+  "version": "0.38.0",
+  "files": 647,
+  "babelMatches": 3255,
+  "manifestReads": 16,
+  "editorToAdapterAndReverse": 87156,
+  "stats": [
+    {
+      "references": 2365,
+      "direct": 2293,
+      "indirect": 16255,
+      "longest": 24,
+      "sorted": 647
+    },
+    {
+      "references": 3237,
+      "direct": 3031,
+      "indirect": 33067,
+      "longest": 36,
+      "sorted": 647
+    },
+    {
+      "references": 3270,
+      "direct": 3064,
+      "indirect": 33185,
+      "longest": 36,
+      "sorted": 647
+    }
+  ],
+  "viewer": [
+    {
+      "engine": "chromium",
+      "version": "159.0.8154.110",
+      "screens": [
+        [
+          1440,
+          0
+        ],
+        [
+          1180,
+          0
+        ],
+        [
+          1101,
+          0
+        ],
+        [
+          1024,
+          0
+        ],
+        [
+          768,
+          0
+        ],
+        [
+          390,
+          320
+        ],
+        [
+          320,
+          390
+        ]
+      ],
+      "cells": 1014,
+      "presets": 6,
+      "errors": []
+    },
+    {
+      "engine": "webkit",
+      "version": "27.2",
+      "screens": [
+        [
+          1440,
+          0
+        ],
+        [
+          1180,
+          0
+        ],
+        [
+          1101,
+          0
+        ],
+        [
+          1024,
+          0
+        ],
+        [
+          768,
+          0
+        ],
+        [
+          390,
+          320
+        ],
+        [
+          320,
+          390
+        ]
+      ],
+      "cells": 1014,
+      "presets": 6,
+      "errors": []
+    },
+    {
+      "engine": "firefox",
+      "version": "159.0",
+      "screens": [
+        [
+          1440,
+          0
+        ],
+        [
+          1180,
+          0
+        ],
+        [
+          1101,
+          0
+        ],
+        [
+          1024,
+          0
+        ],
+        [
+          768,
+          0
+        ],
+        [
+          390,
+          320
+        ],
+        [
+          320,
+          390
+        ]
+      ],
+      "cells": 1014,
+      "presets": 6,
+      "errors": []
+    }
+  ],
+  "screenColumns": [
+    "viewportCSSpx",
+    "scrollableTableOverflowCSSpx"
+  ]
+}

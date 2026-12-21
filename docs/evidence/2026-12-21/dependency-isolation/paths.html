@@ -1,0 +1,985 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Forma · 模块依赖核查</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      :root {
+        color-scheme: light;
+        --fg: #1b2032;
+        --soft: #5c647b;
+        --border: #dce0ea;
+        --page: #f7f8fb;
+        --card: #fff;
+        --accent: #3041db;
+        --weak: #edf0ff;
+        --null: #f6f7fa;
+        --ok: #12684d;
+      }
+      body {
+        margin: 0;
+        color: var(--fg);
+        background: var(--page);
+        font:
+          14px/1.55 -apple-system,
+          BlinkMacSystemFont,
+          "PingFang SC",
+          "Microsoft YaHei",
+          sans-serif;
+      }
+      main {
+        width: min(1340px, 100%);
+        margin: auto;
+        padding: 28px clamp(14px, 3vw, 42px);
+      }
+      a {
+        color: var(--accent);
+        text-decoration: none;
+      }
+      a:hover {
+        text-decoration: underline;
+      }
+      h1,
+      h2,
+      p {
+        margin: 0;
+      }
+      h1 {
+        font-size: clamp(23px, 3vw, 30px);
+        letter-spacing: -0.6px;
+        line-height: 1.3;
+      }
+      h2 {
+        font-size: 17px;
+        letter-spacing: -0.15px;
+      }
+      header,
+      .title,
+      .line,
+      .tools,
+      .modes,
+      nav,
+      .pair {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+      header,
+      .line,
+      .tools {
+        justify-content: space-between;
+      }
+      header {
+        margin-bottom: 16px;
+      }
+      nav {
+        gap: 18px;
+        font-size: 13px;
+      }
+      small,
+      summary,
+      footer,
+      .soft,
+      label {
+        color: var(--soft);
+        font-size: 13px;
+      }
+      .tag {
+        font-weight: 650;
+        font-size: 13px;
+        color: var(--accent);
+        background: var(--weak);
+        padding: 3px 9px;
+        border-radius: 6px;
+      }
+      .card {
+        min-width: 0;
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        padding: 19px;
+        box-shadow: 0 2px 5px #161d3c04;
+      }
+      button,
+      select {
+        font: inherit;
+        color: inherit;
+        cursor: pointer;
+        border: 1px solid var(--border);
+        border-radius: 7px;
+        background: var(--card);
+        padding: 6px 10px;
+        line-height: 1.45;
+        max-width: 100%;
+        min-width: 0;
+      }
+      button:hover,
+      select:hover {
+        border-color: var(--accent);
+      }
+      button:focus-visible,
+      select:focus-visible,
+      a:focus-visible,
+      summary:focus-visible {
+        outline: 3px solid #6a87ff;
+        outline-offset: 2px;
+      }
+      select {
+        color: var(--fg);
+        width: 100%;
+        height: 36px;
+        text-overflow: ellipsis;
+        padding: 4px 8px;
+        font-size: 13px;
+      }
+      .modes {
+        gap: 2px;
+        border-radius: 9px;
+        padding: 3px;
+        background: var(--null);
+      }
+      .modes button {
+        border: 1px solid transparent;
+        background: transparent;
+        font-size: 13px;
+        color: var(--soft);
+        flex: 1 0 auto;
+      }
+      .modes button[aria-pressed="true"] {
+        border-color: var(--border);
+        color: var(--accent);
+        background: var(--card);
+        font-weight: 600;
+        box-shadow: 0 1px 3px #213b7c0f;
+      }
+      .modes button:hover {
+        color: var(--accent);
+      }
+      .stats {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px 22px;
+        font-size: 13px;
+        color: var(--soft);
+      }
+      .stats b {
+        font-size: 18px;
+        font-weight: 630;
+        letter-spacing: -0.3px;
+        margin-right: 5px;
+        color: var(--fg);
+        font-variant-numeric: tabular-nums;
+      }
+      .stats span:last-child b {
+        color: var(--ok);
+      }
+      .layout {
+        display: grid;
+        grid-template-columns: minmax(0, 1.8fr) minmax(345px, 1fr);
+        gap: 14px;
+        align-items: start;
+        margin: 16px 0;
+      }
+      .hint {
+        margin: 7px 0 12px;
+      }
+      .scroll {
+        overflow: auto;
+        margin: 0 -4px;
+        padding: 3px;
+        scrollbar-width: thin;
+      }
+      table {
+        width: 100%;
+        min-width: 655px;
+        border-spacing: 3px;
+        table-layout: fixed;
+        font-size: 12px;
+        font-variant-numeric: tabular-nums;
+      }
+      th,
+      td {
+        padding: 0;
+        text-align: center;
+        border: 0;
+      }
+      th {
+        font-weight: 540;
+        color: var(--soft);
+        height: 32px;
+      }
+      th:first-child {
+        width: 105px;
+        text-align: left;
+        position: sticky;
+        left: 0;
+        background: var(--card);
+        z-index: 1;
+        padding-right: 7px;
+      }
+      th span {
+        font-size: 11px;
+        color: var(--soft);
+        float: right;
+        font-weight: 400;
+        padding-top: 1px;
+      }
+      th.active {
+        color: var(--accent);
+        font-weight: 700;
+      }
+      td button {
+        font-family: inherit;
+        display: block;
+        border: 0;
+        width: 100%;
+        line-height: 34px;
+        padding: 0;
+        border-radius: 5px;
+        background: var(--null);
+        color: #949bad;
+      }
+      td button.lv1,
+      .key i.lv1 {
+        background: #e2e7ff;
+        color: #2438b8;
+      }
+      td button.lv2,
+      .key i.lv2 {
+        background: #bbc7ff;
+        color: #14257e;
+      }
+      td button.lv3,
+      .key i.lv3 {
+        background: #5061cf;
+        color: white;
+      }
+      td button.lv4,
+      .key i.lv4 {
+        background: #3545bd;
+        color: white;
+      }
+      td button.lv5,
+      .key i.lv5 {
+        background: #1a245f;
+        color: white;
+      }
+      td button[aria-pressed="true"] {
+        box-shadow:
+          inset 0 0 0 2px var(--accent),
+          inset 0 0 0 3px var(--card);
+        font-weight: 750;
+      }
+      td button:hover {
+        outline: 2px solid var(--accent);
+        outline-offset: -1px;
+      }
+      td button:focus-visible {
+        outline-offset: 0;
+        position: relative;
+        z-index: 2;
+      }
+      .key {
+        display: flex;
+        gap: 6px 13px;
+        flex-wrap: wrap;
+        font-size: 12px;
+        color: var(--soft);
+        margin-top: 12px;
+      }
+      .key i {
+        width: 11px;
+        height: 11px;
+        display: inline-block;
+        border-radius: 3px;
+        margin-right: 5px;
+        vertical-align: -1px;
+        background: var(--null);
+        border: 1px solid #6873a219;
+      }
+      .presets {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 6px;
+        margin: 12px 0 18px;
+      }
+      .presets button,
+      #reverse {
+        font-size: 12px;
+        padding: 6px 9px;
+      }
+      .pair {
+        flex-wrap: nowrap;
+        gap: 7px;
+      }
+      .pair label {
+        flex: 1;
+        min-width: 0;
+      }
+      .pair span {
+        padding: 0 2px;
+        display: block;
+        margin-bottom: 4px;
+      }
+      .pair select {
+        display: block;
+      }
+      .pair label:first-child {
+        flex: 0 0 112px;
+      }
+      .pair + .pair {
+        margin-top: 10px;
+      }
+      .summary {
+        font-size: 13px;
+        padding: 12px;
+        border-radius: 9px;
+        background: var(--null);
+        margin: 18px 0 14px;
+      }
+      .summary strong {
+        display: block;
+        font-size: 14px;
+        margin-bottom: 5px;
+      }
+      .summary p {
+        color: var(--soft);
+      }
+      #status h2 {
+        font-size: 15px;
+      }
+      #status p {
+        color: var(--soft);
+        font-size: 13px;
+        margin-top: 6px;
+      }
+      .trace {
+        list-style: none;
+        padding: 0;
+        margin: 14px 0 0;
+      }
+      .trace li {
+        display: grid;
+        grid-template-columns: 22px minmax(0, 1fr);
+        gap: 9px;
+        position: relative;
+        padding-bottom: 12px;
+        align-items: start;
+      }
+      .trace li:last-child {
+        padding-bottom: 0;
+      }
+      .trace li:not(:last-child):before {
+        content: "";
+        width: 1px;
+        background: var(--border);
+        position: absolute;
+        left: 10px;
+        top: 22px;
+        bottom: -2px;
+      }
+      .trace b {
+        background: var(--weak);
+        color: var(--accent);
+        border-radius: 100%;
+        width: 22px;
+        height: 22px;
+        line-height: 22px;
+        text-align: center;
+        font-size: 11px;
+      }
+      .trace a {
+        display: inline-block;
+        max-width: 100%;
+        font:
+          12px/1.6 ui-monospace,
+          SFMono-Regular,
+          Consolas,
+          monospace;
+        overflow-wrap: anywhere;
+      }
+      .trace small {
+        display: block;
+        margin-top: 4px;
+        font-size: 12px;
+      }
+      footer {
+        padding: 4px 1px;
+      }
+      summary {
+        cursor: pointer;
+        font-weight: 610;
+        color: var(--fg);
+        margin-bottom: 6px;
+      }
+      footer p {
+        margin-top: 4px;
+      }
+      #intro {
+        margin: 7px 0 0;
+        font-size: 13px;
+        color: var(--soft);
+      }
+      @media (max-width: 1180px) {
+        .layout {
+          grid-template-columns: minmax(0, 1fr);
+        }
+        aside {
+          grid-row: 1;
+        }
+        .card {
+          padding: 16px;
+        }
+        .pair label:first-child {
+          flex-basis: 125px;
+        }
+        .stats {
+          gap: 4px 16px;
+        }
+      }
+      @media (min-width: 730px) and (max-width: 1180px) {
+        .presets {
+          grid-template-columns: repeat(6, minmax(0, 1fr));
+        }
+      }
+      @media (max-width: 360px) {
+        .pair select {
+          font-size: 12px;
+          padding-left: 5px;
+        }
+      }
+      @media (max-width: 540px) {
+        main {
+          padding: 18px 11px;
+        }
+        .card {
+          padding: 13px;
+        }
+        header,
+        nav {
+          gap: 9px 14px;
+        }
+        .modes {
+          width: 100%;
+        }
+        .modes button {
+          padding: 6px;
+          font-size: 12px;
+        }
+        .stats {
+          display: grid;
+          grid-template-columns: 1fr 1fr;
+          gap: 4px 14px;
+        }
+        .stats b {
+          font-size: 16px;
+        }
+        .stats span {
+          white-space: nowrap;
+        }
+        .pair {
+          flex-wrap: wrap;
+        }
+        .pair label:first-child {
+          flex-basis: 108px;
+        }
+        table {
+          min-width: 662px;
+        }
+        th:first-child {
+          width: 89px;
+        }
+        .summary {
+          padding: 10px;
+        }
+        .presets button {
+          padding: 6px 7px;
+        }
+        .scroll {
+          max-height: 60vh;
+        }
+        thead th {
+          position: sticky;
+          top: 0;
+          background: var(--card);
+          z-index: 2;
+        }
+        thead th:first-child {
+          z-index: 3;
+        }
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          color-scheme: dark;
+          --fg: #f0f1fc;
+          --soft: #b1b9cc;
+          --border: #383f57;
+          --page: #12141e;
+          --card: #1d2130;
+          --accent: #a4b4ff;
+          --weak: #2d3660;
+          --null: #272d3e;
+          --ok: #70dfb4;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header>
+        <div class="title">
+          <h1>模块依赖核查</h1>
+          <span class="tag">Forma 0.38.0</span>
+        </div>
+        <nav>
+          <a href="../effect-inspector/index.html">界面对照</a
+          ><a href="README.md">版本与检查范围</a
+          ><a href="https://github.com/hope-xw/forma/tree/v0.38.0">源码 ↗</a>
+        </nav>
+      </header>
+      <section aria-label="核查范围">
+        <div class="tools">
+          <div class="modes" id="scope" role="group" aria-label="包含的引用">
+            <button>运行时</button><button>含类型</button
+            ><button>含源码读取</button>
+          </div>
+          <div class="stats" id="stats"></div>
+        </div>
+        <p id="intro"></p>
+      </section>
+      <div class="layout">
+        <section class="card">
+          <div class="line">
+            <h2>模块之间的引用</h2>
+            <div class="modes" id="distance" role="group" aria-label="引用距离">
+              <button>直接</button><button>仅间接</button>
+            </div>
+          </div>
+          <p class="soft hint">
+            从左侧的行指向顶部的列。数值为去重的文件对数。点格子查路径，方向键可移动。
+          </p>
+          <div class="scroll">
+            <table aria-label="文件对数量" id="matrix"></table>
+          </div>
+          <div class="key" id="key"></div>
+        </section>
+        <aside class="card">
+          <div class="line">
+            <h2>查两份文件</h2>
+            <button id="reverse" aria-label="交换来源与目标">⇄ 反向</button>
+          </div>
+          <div class="presets" id="presets"></div>
+          <div class="pair">
+            <label
+              ><span>来源模块</span
+              ><select id="fromLayer"></select></label
+            ><label
+              ><span>来源文件</span
+              ><select id="fromFile"></select
+            ></label>
+          </div>
+          <div class="pair">
+            <label
+              ><span>目标模块</span
+              ><select id="toLayer"></select></label
+            ><label
+              ><span>目标文件</span
+              ><select id="toFile"></select
+            ></label>
+          </div>
+          <div id="status" aria-live="polite"></div>
+        </aside>
+      </div>
+      <footer>
+        <details open>
+          <summary>怎样读这张表</summary>
+          <p>
+            编辑器包含 React
+            视图和交互控制器。存储列涵盖全部基础设施适配器。两个文件之间可能有多条路径，表中以最短路径分类。只有经过中间文件才能到达时才计入「仅间接」。同一文件不会指向自己，对角格统计的是同模块不同文件。
+          </p>
+          <p>
+            数据来自 0.38.0 正式源码。Babel 与 TypeScript
+            对照引用位置，按实际文件路径计算可达关系。零表示在所选范围内找不到引用路径。接口回调、数据库共享、宿主通信等行为需另查运行记录。第三方库内部依赖和样式图片不计入。
+          </p>
+        </details>
+      </footer>
+      <noscript>需开启 JavaScript 才能离线查询。</noscript>
+    </main>
+    <script src="./paths-data.js"></script>
+    <script>
+      "use strict";
+      const { files, rows, stats } = graphSnapshot;
+      const groups = [
+        ["src", "入口", "Web 入口"],
+        ["editor", "编辑", "编辑器"],
+        ["application", "应用", "应用逻辑"],
+        ["domain", "领域", "领域规则"],
+        ["contracts", "契约", "接口契约"],
+        ["design-system", "组件", "设计系统"],
+        ["runtime", "预览", "预览运行时"],
+        ["compiler", "导出", "工程生成"],
+        ["infrastructure", "存储", "存储与适配"],
+        ["agent", "助手", "设计助手"],
+        ["server", "服务", "服务端"],
+        ["electron", "桌面", "桌面宿主"],
+        ["shared", "共享", "共享定义"],
+      ];
+      const names = [
+        "静态引用",
+        "按需加载",
+        "宿主入口",
+        "工作线程",
+        "类型引用",
+        "按文本读取",
+      ];
+      const $ = (id) => document.getElementById(id);
+      const el = (tag, text) => {
+        const n = document.createElement(tag);
+        if (text !== undefined) n.textContent = text;
+        return n;
+      };
+      const count = (n) => n.toLocaleString("en-US");
+      const layer = files.map((file) => {
+        const p = file.split("/");
+        return groups.findIndex(
+          (g) => g[0] === (p[0] === "src" && p.length > 2 ? p[1] : p[0]),
+        );
+      });
+      if (layer.some((k) => k < 0)) throw Error("Unknown layer");
+      const members = groups.map((_, k) =>
+        files.flatMap((_, i) => (layer[i] === k ? [i] : [])),
+      );
+      const example = [
+        [
+          "面板与存储",
+          "src/editor/EffectInspector.tsx",
+          "src/infrastructure/storage.ts",
+        ],
+        ["效果规则", "src/editor/EffectInspector.tsx", "src/domain/effects.ts"],
+        [
+          "文件与记忆",
+          "src/infrastructure/storage.ts",
+          "src/infrastructure/project-memory-store.ts",
+        ],
+        [
+          "库目录",
+          "src/infrastructure/library-catalog-store.ts",
+          "src/infrastructure/storage.ts",
+        ],
+        [
+          "恢复文件",
+          "src/infrastructure/storage.ts",
+          "src/infrastructure/file-recovery.ts",
+        ],
+        ["导出源码", "server/react-sources.ts", "src/runtime/FormaRuntime.tsx"],
+      ];
+      let mode = 1,
+        dist = 0,
+        source,
+        target,
+        matrix,
+        parents,
+        edges;
+      function prepare() {
+        const n = files.length;
+        const opts = stats[mode];
+        edges = rows.map((row) =>
+          row
+            .filter((e) => e[1] < 4 + mode)
+            .sort((a, b) => a[1] - b[1] || a[2] - b[2]),
+        );
+        matrix = groups.map(() =>
+          groups.map(() => ({ counts: [0, 0], first: [null, null] })),
+        );
+        parents = files.map((_, i) => {
+          const tree = new Int16Array(n).fill(-1),
+            queue = [i];
+          tree[i] = i;
+          for (let pos = 0; pos < queue.length; pos++) {
+            const u = queue[pos];
+            for (const [v] of edges[u]) {
+              if (tree[v] !== -1) continue;
+              tree[v] = u;
+              queue.push(v);
+              const cell = matrix[layer[i]][layer[v]],
+                bucket = Number(i !== u);
+              cell.counts[bucket]++;
+              cell.first[bucket] ??= [i, v];
+            }
+          }
+          return tree;
+        });
+        const sums = [0, 1].map((i) =>
+          matrix.flat().reduce((sum, cell) => sum + cell.counts[i], 0),
+        );
+        if (sums[0] !== opts.direct || sums[1] !== opts.indirect)
+          throw Error("Reachability mismatch");
+        const numbers = [
+          [files.length, "份文件"],
+          [opts.direct, "对直接引用"],
+          [opts.indirect, "对仅间接引用"],
+          [files.length - opts.sorted, "份未完成拓扑排序"],
+        ];
+        if (opts.sorted === files.length) numbers[3] = [0, "组循环"];
+        $("stats").replaceChildren(
+          ...numbers.map(([value, label]) => {
+            const span = el("span");
+            span.append(el("b", count(value)), label);
+            return span;
+          }),
+        );
+        $("intro").textContent = [
+          "包含静态引用、按需加载、工作线程和桌面服务入口。未计类型与文本读取。",
+          "运行时引用加上类型和再导出。编辑器中的事件处理、领域规则和存储实现可分别追溯。",
+          "在类型与运行时之上，另加 17 份浏览器和 16 份服务端源码读取记录。读取文本不会执行模块。",
+        ][mode];
+      }
+      function mark(id, selected) {
+        [...$(id).children].forEach((button, i) =>
+          button.setAttribute("aria-pressed", String(i === selected)),
+        );
+      }
+      function level(n) {
+        return n === 0
+          ? 0
+          : n < 10
+            ? 1
+            : n < 50
+              ? 2
+              : n < 200
+                ? 3
+                : n < 500
+                  ? 4
+                  : 5;
+      }
+      function grid() {
+        mark("distance", dist);
+        mark("scope", mode);
+        const table = $("matrix");
+        table.replaceChildren();
+        const head = table.createTHead().insertRow();
+        head.append(el("th", "引用方 ↓"));
+        groups.forEach((group, j) => {
+          const th = el("th", group[1]);
+          th.scope = "col";
+          th.title = group[2];
+          if (j === layer[target]) th.className = "active";
+          head.append(th);
+        });
+        const body = table.createTBody();
+        groups.forEach((g, i) => {
+          const tr = body.insertRow(),
+            th = el("th", g[2]);
+          th.scope = "row";
+          th.append(el("span", String(members[i].length)));
+          if (i === layer[source]) th.className = "active";
+          tr.append(th);
+          groups.forEach((other, j) => {
+            const value = matrix[i][j].counts[dist],
+              b = el("button", value ? count(value) : "·");
+            b.className = "lv" + level(value);
+            b.id = "cell-" + i + "-" + j;
+            b.title =
+              g[2] +
+              " → " +
+              other[2] +
+              "，" +
+              (dist ? "仅间接" : "直接") +
+              "引用 " +
+              count(value) +
+              " 对";
+            b.setAttribute("aria-label", b.title);
+            const hot = i === layer[source] && j === layer[target];
+            b.setAttribute("aria-pressed", String(hot));
+            b.tabIndex = hot ? 0 : -1;
+            b.onclick = () => {
+              const keyboard = b.matches(":focus-visible");
+              pair(i, j);
+              if (keyboard) $(b.id).focus({ preventScroll: true });
+              if (matchMedia("(max-width:1180px)").matches && !keyboard)
+                $("status").scrollIntoView({ block: "nearest" });
+            };
+            b.onkeydown = (e) => {
+              const [dy, dx] =
+                {
+                  ArrowUp: [-1, 0],
+                  ArrowDown: [1, 0],
+                  ArrowLeft: [0, -1],
+                  ArrowRight: [0, 1],
+                  Home: [0, -j],
+                  End: [0, groups.length - j - 1],
+                }[e.key] || [];
+              if (dx === undefined) return;
+              e.preventDefault();
+              const next = $("cell-" + (i + dy) + "-" + (j + dx));
+              if (!next) return;
+              next.focus({ preventScroll: true });
+              next.scrollIntoView({ block: "nearest", inline: "nearest" });
+            };
+            tr.insertCell().append(b);
+          });
+        });
+      }
+      function fileSelect(id, k, file) {
+        const folder =
+          groups[k][0] === "src"
+            ? "src/"
+            : files[members[k][0]].startsWith("src/")
+              ? "src/" + groups[k][0] + "/"
+              : groups[k][0] + "/";
+        const sel = $(id + "File");
+        sel.replaceChildren(
+          ...members[k].map(
+            (i) => new Option(files[i].slice(folder.length), i),
+          ),
+        );
+        sel.value = String(file);
+        sel.title = files[file];
+        $(id + "Layer").value = String(k);
+      }
+      function show() {
+        const i = layer[source],
+          j = layer[target],
+          cell = matrix[i][j];
+        const status = $("status"),
+          intro = el("div");
+        intro.className = "summary";
+        intro.append(
+          el("strong", groups[i][2] + " → " + groups[j][2]),
+          el(
+            "p",
+            "直接引用 " +
+              count(cell.counts[0]) +
+              " 对，仅间接 " +
+              count(cell.counts[1]) +
+              " 对。",
+          ),
+        );
+        status.replaceChildren(intro);
+        const trace = [target];
+        const parent = parents[source];
+        if (source !== target && parent[target] !== -1) {
+          while (trace[0] !== source) trace.unshift(parent[trace[0]]);
+          status.append(
+            el(
+              "h2",
+              trace.length === 2
+                ? "两份文件有直接引用"
+                : "经 " + (trace.length - 2) + " 份中间文件到达",
+            ),
+          );
+        } else if (source === target) {
+          status.append(
+            el("h2", "选中了同一份文件"),
+            el("p", "改选另一份文件即可查看两者之间的路径。"),
+          );
+        } else {
+          trace.unshift(source);
+          status.append(
+            el("h2", "这两份文件之间没有引用路径"),
+            el(
+              "p",
+              "从所选来源出发，沿本次范围的直接和间接引用均无法到达目标。可点「反向」复查。",
+            ),
+          );
+        }
+        const list = el("ol");
+        list.className = "trace";
+        trace.forEach((file, t) => {
+          const li = el("li"),
+            box = el("div"),
+            node = el("a", files[file]);
+          const next = trace[t + 1];
+          const step = edges[file].find((e) => e[0] === next);
+          node.href =
+            "https://github.com/hope-xw/forma/blob/v0.38.0/" +
+            files[file] +
+            (step ? "#L" + step[2] : "");
+          node.target = "_blank";
+          node.rel = "noopener noreferrer";
+          box.append(node);
+          if (step)
+            box.append(
+              el("small", "第 " + step[2] + " 行 · " + names[step[1]] + " ↓"),
+            );
+          else if (next !== undefined)
+            box.append(el("small", "没有路径通往目标文件"));
+          li.append(el("b", t + 1), box);
+          list.append(li);
+        });
+        status.append(list);
+      }
+      function choose(a, b) {
+        if (a < 0 || b < 0) throw Error("Missing file");
+        source = a;
+        target = b;
+        fileSelect("from", layer[a], a);
+        fileSelect("to", layer[b], b);
+        show();
+        grid();
+      }
+      function pair(i, j) {
+        const match = matrix[i][j].first[dist];
+        if (match) choose(...match);
+        else {
+          const a = members[i][0],
+            b =
+              members[j].find((k) => k !== a && parents[a][k] < 0) ??
+              members[j].find((k) => k !== a) ??
+              a;
+          choose(a, b);
+        }
+      }
+      for (const id of ["fromLayer", "toLayer"]) {
+        $(id).replaceChildren(...groups.map((g, k) => new Option(g[2], k)));
+        $(id).onchange = () =>
+          pair(Number($("fromLayer").value), Number($("toLayer").value));
+      }
+      for (const id of ["fromFile", "toFile"])
+        $(id).onchange = () =>
+          choose(Number($("fromFile").value), Number($("toFile").value));
+      $("reverse").onclick = () => choose(target, source);
+      [...$("scope").children].forEach(
+        (b, i) =>
+          (b.onclick = () => {
+            mode = i;
+            prepare();
+            show();
+            grid();
+          }),
+      );
+      [...$("distance").children].forEach(
+        (b, i) =>
+          (b.onclick = () => {
+            dist = i;
+            grid();
+          }),
+      );
+      for (const [name, a, b] of example) {
+        const button = el("button", name);
+        button.onclick = () => {
+          if (name === "导出源码" && mode !== 2) {
+            mode = 2;
+            prepare();
+          }
+          choose(files.indexOf(a), files.indexOf(b));
+        };
+        $("presets").append(button);
+      }
+      ["0", "1–9", "10–49", "50–199", "200–499", "≥ 500"].forEach((name, i) => {
+        const label = el("span"),
+          chip = el("i");
+        chip.className = "lv" + i;
+        label.append(chip, name);
+        $("key").append(label);
+      });
+      prepare();
+      $("presets").firstElementChild.click();
+    </script>
+  </body>
+</html>

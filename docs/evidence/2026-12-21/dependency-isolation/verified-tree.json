@@ -1,0 +1,17 @@
+{
+  "tag": "v0.38.0",
+  "commit": "aa2504557e24343d24300639004175a8661908b0",
+  "builtFrom": "924dd93eb553a7cb4652bb8434dfdb85a0d33931",
+  "stampedFiles": {
+    "docs/CHANGELOG.md": "6a75038c0046048dcc966e0439f78bd62192189a029436844658172844be6c88",
+    "package-lock.json": "d409d599f52b07e125398e6c71a94e3e6f574e098effd338400de47b74f715e7",
+    "package.json": "4e8d2840586b2f2bae62b9640f57dbf7c6c7e388de6b7cf4049f0c91f8dabe2c",
+    "src/editor/release-notes.ts": "c629f4a8ad92bed65db0d1f9209a61e48fce85fa1f62ba3290dad20643efd1fb"
+  },
+  "verifiedSourceFiles": 4455,
+  "excludedAfterBuild": [
+    "docs/evidence/2026-12-21/desktop-0.38.0.json",
+    "docs/evidence/release-manifest.json"
+  ],
+  "different": []
+}

@@ -1,0 +1,732 @@
+{
+  "version": "0.38.0",
+  "tag": "v0.38.0",
+  "commit": "aa2504557e24343d24300639004175a8661908b0",
+  "source": "924dd93eb553a7cb4652bb8434dfdb85a0d33931",
+  "platform": "macOS 27.3 (26C62) arm64",
+  "nodeVersion": "25.8.0",
+  "agent": "Isolated profiles, deterministic test services, no live model",
+  "gates": {
+    "releaseNotes": {
+      "tests": 2,
+      "pass": 2,
+      "skipped": 0,
+      "fail": 0
+    },
+    "node": {
+      "tests": 2142,
+      "pass": 2140,
+      "skipped": 2,
+      "fail": 0
+    },
+    "skipped": [
+      "installed Codex live client",
+      "IndexedDB in Node (run separately across three browser engines)"
+    ],
+    "format": true,
+    "architecture": true,
+    "productionBuild": true,
+    "productionChunks": 59,
+    "UI": {
+      "modules": 123,
+      "controls": 69,
+      "commands": 54,
+      "tsx": 124
+    }
+  },
+  "browser": {
+    "engine": "chromium",
+    "version": "159.0.8154.110",
+    "flows": [
+      "workspace-home",
+      "workspace-layout",
+      "multi-tab",
+      "editor-input",
+      "canvas-pro-feel",
+      "canvas-phase2",
+      "mcp-agent-runtime",
+      "local-codex",
+      "color-profile",
+      "professional-editor",
+      "container-rules",
+      "mixed-materials",
+      "effect-inspector",
+      "paint-inspector",
+      "mixed-instances",
+      "keyboard-authoring",
+      "designer-delivery",
+      "aura",
+      "editing-workflow",
+      "atlas",
+      "menu-commands",
+      "local-plugins",
+      "cross-page",
+      "responsive-player",
+      "shapes",
+      "smart-selection",
+      "wires",
+      "optional-gateway",
+      "library-tokens",
+      "token-apply",
+      "assets-libraries",
+      "mobile-pages",
+      "mobile-glass",
+      "mobile-reference",
+      "corner-styles",
+      "corner-layout",
+      "mobile-ink",
+      "mobile-sample",
+      "library-subscription",
+      "library-publish",
+      "component-properties",
+      "variant-authoring",
+      "canvas-component-set",
+      "nested-instances",
+      "size-limits",
+      "strokes",
+      "stroke-paints",
+      "figma-capsule",
+      "files",
+      "storage",
+      "studio",
+      "editor-panels",
+      "inspector-controls",
+      "inspector-focus",
+      "inspector-layout",
+      "inspector-ux",
+      "panel-dialogs",
+      "release-notes",
+      "panel-parity",
+      "panel-gestures",
+      "panel-data-safety",
+      "sizing",
+      "wrap",
+      "responsive",
+      "prototype",
+      "prototype-input",
+      "images",
+      "image-paint",
+      "group-tint",
+      "source-layout",
+      "vector",
+      "vector-network",
+      "booleans",
+      "rich-text",
+      "text-position",
+      "mask",
+      "guides",
+      "asset-import",
+      "figma-new-panels",
+      "agent-workspace",
+      "agent-selection",
+      "agent-messages",
+      "agent-canvas-chat",
+      "dev-readonly",
+      "agent-scope",
+      "agent-wave-ab",
+      "agent-harness",
+      "agent-live-stream",
+      "agent-incomplete",
+      "agent-pair",
+      "agent-delivery",
+      "agent-reload"
+    ],
+    "independentInstallBuildAndBrowser": [
+      "paint-inspector",
+      "corner-styles",
+      "assets-libraries",
+      "mobile-sample",
+      "mobile-gallery",
+      "mobile-reference",
+      "mobile-glass",
+      "mobile-phone",
+      "mobile-pages",
+      "canvas-phase2",
+      "canvas-pro-feel",
+      "agent-canvas-chat",
+      "agent-wave-ab",
+      "agent-delivery",
+      "agent-harness",
+      "color-profile",
+      "color-profile-srgb",
+      "vector-network",
+      "variant-authoring",
+      "forwarded-instances",
+      "nested-instances",
+      "component-properties",
+      "container-rules",
+      "image-paint",
+      "text-position",
+      "professional-editor",
+      "designer-delivery",
+      "span",
+      "local-plugins",
+      "atlas",
+      "studio-file",
+      "renamed-library",
+      "route-upgrade",
+      "file",
+      "shapes",
+      "limits",
+      "sizing",
+      "wrap",
+      "rich",
+      "image",
+      "stroke-paints",
+      "stroke",
+      "mask",
+      "vector",
+      "boolean",
+      "responsive",
+      "responsive-player",
+      "prototype",
+      "prototype-input",
+      "cross",
+      "aura"
+    ],
+    "additionalOriginalDocument": "atlas-0.38.0.json",
+    "threeEngineSubset": "workflows.json",
+    "geometry": "matrix.json",
+    "controls": "positions.json"
+  },
+  "mac": {
+    "electron": "45.4.1",
+    "version": "0.38.0",
+    "dmg": "Read-only mount, codesign --verify --deep --strict, disposable LSBackgroundOnly copy for offscreen Electron automation, separate test profiles",
+    "asarSha256": "30b8ea0733ccf1323cf6e309866e9dfb1f5bca80fa3e56b650e908cbb536d410",
+    "signed": "ad-hoc, not notarized",
+    "nativeMenuReport": "mac-menu.json",
+    "flows": [
+      "workspace-layout",
+      "corner-layout",
+      "effect-inspector",
+      "inspector-focus",
+      "paint-inspector",
+      "editor-panels",
+      "editor-input",
+      "multi-tab",
+      "inspector-controls",
+      "prototype-input",
+      "keyboard-authoring",
+      "mixed-materials",
+      "professional-editor",
+      "variant-authoring",
+      "publish-reopen",
+      "open-files",
+      "open-tabs",
+      "atlas-effects"
+    ],
+    "independentInstallBuildAndBrowser": [
+      "professional-editor",
+      "variant-authoring"
+    ],
+    "results": {
+      "workspace-layout": [
+        {
+          "viewport": [
+            1438,
+            920
+          ],
+          "theme": "light",
+          "canvas": 850,
+          "header": 40,
+          "maxGap": 0.5,
+          "name": 170,
+          "outside": []
+        },
+        {
+          "viewport": [
+            1438,
+            920
+          ],
+          "theme": "dark",
+          "canvas": 850,
+          "header": 40,
+          "maxGap": 0.5,
+          "name": 170,
+          "outside": []
+        },
+        {
+          "viewport": [
+            1024,
+            620
+          ],
+          "theme": "light",
+          "canvas": 528,
+          "header": 40,
+          "maxGap": 0.5,
+          "name": 170,
+          "outside": []
+        },
+        {
+          "viewport": [
+            1024,
+            620
+          ],
+          "theme": "dark",
+          "canvas": 528,
+          "header": 40,
+          "maxGap": 0.5,
+          "name": 170,
+          "outside": []
+        },
+        {
+          "viewport": [
+            950,
+            500
+          ],
+          "theme": "light",
+          "canvas": 454,
+          "header": 40,
+          "maxGap": 0.5,
+          "name": 170,
+          "outside": []
+        },
+        {
+          "viewport": [
+            950,
+            500
+          ],
+          "theme": "dark",
+          "canvas": 454,
+          "header": 40,
+          "maxGap": 0.5,
+          "name": 170,
+          "outside": []
+        },
+        {
+          "viewport": [
+            720,
+            485
+          ],
+          "theme": "light",
+          "canvas": 720,
+          "header": 40,
+          "maxGap": 0,
+          "name": 112.578125,
+          "outside": []
+        },
+        {
+          "viewport": [
+            720,
+            485
+          ],
+          "theme": "dark",
+          "canvas": 720,
+          "header": 40,
+          "maxGap": 0,
+          "name": 112.578125,
+          "outside": []
+        },
+        {
+          "viewport": [
+            720,
+            485
+          ],
+          "theme": "dark",
+          "canvas": 448,
+          "header": 40,
+          "maxGap": 0,
+          "name": 112.578125,
+          "outside": []
+        },
+        {
+          "viewport": [
+            640,
+            500
+          ],
+          "theme": "light",
+          "canvas": 640,
+          "header": 67,
+          "maxGap": 0,
+          "name": 170,
+          "outside": []
+        },
+        {
+          "viewport": [
+            640,
+            500
+          ],
+          "theme": "dark",
+          "canvas": 640,
+          "header": 67,
+          "maxGap": 0,
+          "name": 170,
+          "outside": []
+        },
+        {
+          "viewport": [
+            640,
+            500
+          ],
+          "theme": "dark",
+          "canvas": 368,
+          "header": 67,
+          "maxGap": 0,
+          "name": 170,
+          "outside": []
+        },
+        {
+          "viewport": [
+            390,
+            640
+          ],
+          "theme": "light",
+          "canvas": 390,
+          "header": 67,
+          "maxGap": 0,
+          "name": 170,
+          "outside": []
+        },
+        {
+          "viewport": [
+            390,
+            640
+          ],
+          "theme": "dark",
+          "canvas": 390,
+          "header": 67,
+          "maxGap": 0,
+          "name": 170,
+          "outside": []
+        },
+        {
+          "viewport": [
+            390,
+            640
+          ],
+          "theme": "dark",
+          "canvas": 390,
+          "header": 67,
+          "maxGap": 0,
+          "name": 170,
+          "outside": []
+        },
+        {
+          "viewport": [
+            320,
+            560
+          ],
+          "theme": "light",
+          "canvas": 320,
+          "header": 67,
+          "maxGap": 0,
+          "name": 128.578125,
+          "outside": []
+        },
+        {
+          "viewport": [
+            320,
+            560
+          ],
+          "theme": "dark",
+          "canvas": 320,
+          "header": 67,
+          "maxGap": 0,
+          "name": 128.578125,
+          "outside": []
+        },
+        {
+          "viewport": [
+            320,
+            560
+          ],
+          "theme": "dark",
+          "canvas": 320,
+          "header": 67,
+          "maxGap": 0,
+          "name": 128.578125,
+          "outside": []
+        },
+        {
+          "viewport": [
+            950,
+            500
+          ],
+          "theme": "dark",
+          "canvas": 190,
+          "header": 40,
+          "maxGap": 0.5,
+          "name": 170,
+          "outside": []
+        }
+      ],
+      "corner-layout": [
+        {
+          "theme": "light",
+          "width": 292,
+          "choice": "常规圆角",
+          "row": 48,
+          "gap": 9,
+          "labelGap": 18
+        },
+        {
+          "theme": "light",
+          "width": 292,
+          "choice": "自定义圆角",
+          "row": 48,
+          "gap": 6,
+          "labelGap": 15
+        },
+        {
+          "theme": "dark",
+          "width": 292,
+          "choice": "常规圆角",
+          "row": 48,
+          "gap": 9,
+          "labelGap": 18
+        },
+        {
+          "theme": "dark",
+          "width": 292,
+          "choice": "自定义圆角",
+          "row": 48,
+          "gap": 6,
+          "labelGap": 15
+        },
+        {
+          "theme": "light",
+          "width": 256,
+          "choice": "常规圆角",
+          "row": 48,
+          "gap": 9,
+          "labelGap": 18
+        },
+        {
+          "theme": "light",
+          "width": 256,
+          "choice": "自定义圆角",
+          "row": 48,
+          "gap": 6,
+          "labelGap": 15
+        },
+        {
+          "theme": "dark",
+          "width": 256,
+          "choice": "常规圆角",
+          "row": 48,
+          "gap": 9,
+          "labelGap": 18
+        },
+        {
+          "theme": "dark",
+          "width": 256,
+          "choice": "自定义圆角",
+          "row": 48,
+          "gap": 6,
+          "labelGap": 15
+        }
+      ],
+      "effect-inspector": {
+        "empty": 37,
+        "three": 143,
+        "menuBox": {
+          "x": 737,
+          "y": 514,
+          "width": 168,
+          "height": 164
+        },
+        "settingsBox": {
+          "x": 728,
+          "y": 675,
+          "width": 252,
+          "height": 95
+        },
+        "geometries": [
+          {
+            "theme": "light",
+            "heights": [
+              28,
+              28,
+              28,
+              28
+            ],
+            "width": 256
+          },
+          {
+            "theme": "dark",
+            "heights": [
+              28,
+              28,
+              28,
+              28
+            ],
+            "width": 256
+          }
+        ],
+        "shadowCapacity": 32,
+        "independentEdits": true,
+        "reopened": true,
+        "styleOverrideAndFile": true
+      },
+      "inspector-focus": {
+        "protectedKeys": [
+          "清透",
+          "隐藏液态玻璃",
+          "移除液态玻璃",
+          "移除阴影 1",
+          "移除阴影 1",
+          "删除填充层",
+          "删除填充层",
+          "删除描边层",
+          "删除描边层",
+          "移除描边",
+          "移除填充"
+        ],
+        "colorChecks": [
+          "light",
+          "dark"
+        ],
+        "canvasDeleteAndUndo": true
+      },
+      "paint-inspector": {
+        "empty": 37,
+        "widths": [
+          {
+            "width": 255,
+            "height": 75,
+            "bad": []
+          },
+          {
+            "width": 399,
+            "height": 75,
+            "bad": []
+          },
+          {
+            "width": 255,
+            "height": 75,
+            "bad": []
+          }
+        ],
+        "paintFit": {
+          "checked": 145,
+          "failed": []
+        },
+        "compact": 75,
+        "opacityAndBindings": true,
+        "fileReopened": true,
+        "preview": true,
+        "errors": []
+      },
+      "editor-panels": {
+        "checks": [
+          "滚轮只滚动图层树，页面、搜索和画布固定",
+          "页面菜单分隔线未撑出横向滚动条",
+          "画布底边右键菜单全部在屏内，空白处仅显示页面命令",
+          "图层菜单按组选取排列命令",
+          "键盘进入子菜单",
+          "右侧填充顺序可交换",
+          "选中画板实际呈现独立圆角、混合模式、描边和可见渐变",
+          "长属性面板单独滚动且标题保持可见",
+          "刷新保留属性",
+          "480px 高度菜单仍完整可见",
+          "没有浏览器运行异常"
+        ],
+        "before": {
+          "left": 0,
+          "tree": 0,
+          "pages": 76,
+          "search": 269,
+          "canvas": 273.9081115722656
+        },
+        "after": {
+          "left": 0,
+          "tree": 850,
+          "pages": 76,
+          "search": 269,
+          "canvas": 273.9081115722656
+        },
+        "css": [
+          "47px",
+          "multiply",
+          "dashed",
+          "radial-gradient(rgba(0, 0, 0, 0.16) 0%, rgba(147, 131, 255, 0.16) 100%), none"
+        ]
+      },
+      "editor-input": {
+        "apple": true,
+        "guideKeptSelection": "passed",
+        "groupAndUndo": true,
+        "previousCanvas": "unmounted",
+        "backgroundWheelReleased": true,
+        "activeWheelHandled": true
+      },
+      "multi-tab": {
+        "tabCountAfterReload": 4,
+        "recentSubmenuDeduped": true,
+        "shortcutsVerified": true,
+        "reopenClosedTabVerified": true,
+        "mcpKeepaliveAcrossTabs": true,
+        "backgroundInputReleased": true,
+        "activeShortcutFocus": [
+          "r",
+          "Shift+s"
+        ],
+        "activeToolFocus": [
+          "shape",
+          "frame"
+        ],
+        "startupAgentRequests": 0
+      },
+      "publish-reopen": {
+        "version": "0.38.0",
+        "revision": 1,
+        "persistedAcrossRestart": true,
+        "subscriberInserted": true
+      },
+      "open-files": {
+        "version": "0.38.0",
+        "docs": [
+          "Aura Studio · SaaS 产品与营销界面",
+          "Forma Mobile · 界面研究室"
+        ],
+        "windows": 3,
+        "tabs": 1,
+        "homeRestored": true
+      },
+      "open-tabs": {
+        "version": "0.38.0",
+        "docs": [
+          "Aura Studio · SaaS 产品与营销界面",
+          "Forma Mobile · 界面研究室"
+        ],
+        "windows": 1,
+        "tabs": 3,
+        "homeRestored": true
+      },
+      "atlas-effects": {
+        "layer": "iPad · 雾岭路线规划",
+        "page": 4,
+        "types": [
+          "内阴影",
+          "投影",
+          "图层模糊",
+          "背景模糊",
+          "液态玻璃"
+        ],
+        "heights": [
+          37,
+          75,
+          75
+        ],
+        "restoredAfterUndo": true,
+        "tabBefore": 3,
+        "tabAfter": 4,
+        "originalRemoved": true,
+        "reopenedCopy": true,
+        "previewHasMaterial": true,
+        "previewRoundtrip": true,
+        "glass": {
+          "visible": true,
+          "transmission": 83,
+          "refraction": 56,
+          "highlight": 84
+        },
+        "radius": 24,
+        "projectPreservesMaterial": true,
+        "projectSha256": "ae4cf6119e547cb522aecb7d9389cc8cc0d46fc21178b37132e532df88b36671",
+        "errors": []
+      }
+    }
+  }
+}

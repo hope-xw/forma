@@ -1,0 +1,166 @@
+{
+  "before": "1a000f99817c6958128d81a06bc51c31d77223d5",
+  "after": "924dd93eb553a7cb4652bb8434dfdb85a0d33931",
+  "screen": "04 Field Atlas · 野径图志 / iPad · 雾岭路线规划",
+  "unit": "CSS px",
+  "method": "Measure scrollWidth minus clientWidth of .fp-view-menu. Scroll to the final button, click it and verify panel visibility.",
+  "measurements": [
+    {
+      "engine": "chromium",
+      "version": "159.0.8154.110",
+      "viewport": [
+        320,
+        560
+      ],
+      "horizontalOverflowBefore": 8,
+      "horizontalOverflowAfter": 0,
+      "verticalScrollRange": 20,
+      "initiallyHidden": true,
+      "clickedAndObservedPanelChange": true
+    },
+    {
+      "engine": "chromium",
+      "version": "159.0.8154.110",
+      "viewport": [
+        950,
+        500
+      ],
+      "horizontalOverflowBefore": 8,
+      "horizontalOverflowAfter": 0,
+      "verticalScrollRange": 53,
+      "initiallyHidden": false,
+      "clickedAndObservedPanelChange": true
+    },
+    {
+      "engine": "chromium",
+      "version": "159.0.8154.110",
+      "viewport": [
+        1438,
+        920
+      ],
+      "horizontalOverflowBefore": 8,
+      "horizontalOverflowAfter": 0,
+      "verticalScrollRange": 0,
+      "initiallyHidden": false,
+      "clickedAndObservedPanelChange": true
+    },
+    {
+      "engine": "webkit",
+      "version": "27.2",
+      "viewport": [
+        320,
+        560
+      ],
+      "horizontalOverflowBefore": 8,
+      "horizontalOverflowAfter": 0,
+      "verticalScrollRange": 20,
+      "initiallyHidden": true,
+      "clickedAndObservedPanelChange": true
+    },
+    {
+      "engine": "webkit",
+      "version": "27.2",
+      "viewport": [
+        950,
+        500
+      ],
+      "horizontalOverflowBefore": 8,
+      "horizontalOverflowAfter": 0,
+      "verticalScrollRange": 53,
+      "initiallyHidden": false,
+      "clickedAndObservedPanelChange": true
+    },
+    {
+      "engine": "webkit",
+      "version": "27.2",
+      "viewport": [
+        1438,
+        920
+      ],
+      "horizontalOverflowBefore": 8,
+      "horizontalOverflowAfter": 0,
+      "verticalScrollRange": 0,
+      "initiallyHidden": false,
+      "clickedAndObservedPanelChange": true
+    },
+    {
+      "engine": "firefox",
+      "version": "159.0",
+      "viewport": [
+        320,
+        560
+      ],
+      "horizontalOverflowBefore": 8,
+      "horizontalOverflowAfter": 0,
+      "verticalScrollRange": 20,
+      "initiallyHidden": true,
+      "clickedAndObservedPanelChange": true
+    },
+    {
+      "engine": "firefox",
+      "version": "159.0",
+      "viewport": [
+        950,
+        500
+      ],
+      "horizontalOverflowBefore": 8,
+      "horizontalOverflowAfter": 0,
+      "verticalScrollRange": 53,
+      "initiallyHidden": false,
+      "clickedAndObservedPanelChange": true
+    },
+    {
+      "engine": "firefox",
+      "version": "159.0",
+      "viewport": [
+        1438,
+        920
+      ],
+      "horizontalOverflowBefore": 8,
+      "horizontalOverflowAfter": 0,
+      "verticalScrollRange": 0,
+      "initiallyHidden": false,
+      "clickedAndObservedPanelChange": true
+    }
+  ],
+  "macZipOffscreen": {
+    "draft": {
+      "asarSha256": "40f7a4ac3446a7ad9716bfbc301f16149ddf331d549420bd4e5a4c2fdf59bfb0",
+      "viewport": [
+        320,
+        560
+      ],
+      "deviceScaleFactor": 1,
+      "buttonRect": [
+        107,
+        523,
+        309,
+        551
+      ],
+      "hit": "fp-view-menu action-menu compact-context",
+      "hitWithinButton": false,
+      "scrollTop": 15,
+      "clientWidth": 212,
+      "scrollWidth": 220
+    },
+    "release": {
+      "asarSha256": "30b8ea0733ccf1323cf6e309866e9dfb1f5bca80fa3e56b650e908cbb536d410",
+      "viewport": [
+        320,
+        560
+      ],
+      "deviceScaleFactor": 1,
+      "buttonRect": [
+        107,
+        523,
+        309,
+        551
+      ],
+      "hit": "fp-menu-label",
+      "hitWithinButton": true,
+      "scrollTop": 15,
+      "clientWidth": 212,
+      "scrollWidth": 212
+    }
+  }
+}

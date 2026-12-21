@@ -1,0 +1,223 @@
+{
+  "version": "0.38.0",
+  "sample": "Forma Mobile · 界面研究室",
+  "page": "04 Field Atlas · 野径图志",
+  "web": {
+    "chromium": {
+      "fromEditor": {
+        "layer": "iPad · 雾岭路线规划",
+        "page": 4,
+        "types": [
+          "内阴影",
+          "投影",
+          "图层模糊",
+          "背景模糊",
+          "液态玻璃"
+        ],
+        "heights": [
+          37,
+          75,
+          75
+        ],
+        "restoredAfterUndo": true,
+        "tabBefore": 3,
+        "tabAfter": 4,
+        "originalRemoved": true,
+        "reopenedCopy": true,
+        "previewHasMaterial": true,
+        "previewRoundtrip": true,
+        "glass": {
+          "visible": true,
+          "transmission": 83,
+          "refraction": 56,
+          "highlight": 84
+        },
+        "radius": 24,
+        "projectPreservesMaterial": true,
+        "projectSha256": "648852be8f50fdd77abbcc5441ec98683800884450a45c21ea5799a13b13929a",
+        "errors": []
+      },
+      "project": {
+        "engine": "chromium",
+        "version": "159.0.8154.110",
+        "runtime": {
+          "previousLayers": 1,
+          "independentRoot": true,
+          "firstPaintLayer": true,
+          "hasStage": false,
+          "sampledChildren": 0,
+          "lens": [
+            1180,
+            820
+          ],
+          "sampling": "backdrop",
+          "refraction": "live",
+          "pointerEvents": "none",
+          "ariaHidden": "true",
+          "selectorsInSampler": 0
+        },
+        "binding": "atlas-paper",
+        "visible": true,
+        "transmission": 83,
+        "refraction": 56,
+        "highlight": 84
+      },
+      "installBuildAndBrowser": true
+    },
+    "webkit": {
+      "fromEditor": {
+        "layer": "iPad · 雾岭路线规划",
+        "page": 4,
+        "types": [
+          "内阴影",
+          "投影",
+          "图层模糊",
+          "背景模糊",
+          "液态玻璃"
+        ],
+        "heights": [
+          37,
+          75,
+          75
+        ],
+        "restoredAfterUndo": true,
+        "tabBefore": 3,
+        "tabAfter": 4,
+        "originalRemoved": true,
+        "reopenedCopy": true,
+        "previewHasMaterial": true,
+        "previewRoundtrip": true,
+        "glass": {
+          "visible": true,
+          "transmission": 83,
+          "refraction": 56,
+          "highlight": 84
+        },
+        "radius": 24,
+        "projectPreservesMaterial": true,
+        "projectSha256": "8f086aba370693971de4e165b7b0526c91ec40eae0e0b6956aa710dfca0557c0",
+        "errors": []
+      },
+      "project": {
+        "engine": "webkit",
+        "version": "27.2",
+        "runtime": {
+          "previousLayers": 1,
+          "independentRoot": true,
+          "firstPaintLayer": true,
+          "hasStage": false,
+          "sampledChildren": 0,
+          "lens": [
+            1180,
+            820
+          ],
+          "sampling": "none",
+          "refraction": "fallback",
+          "pointerEvents": "none",
+          "ariaHidden": "true",
+          "selectorsInSampler": 0
+        },
+        "binding": "atlas-paper",
+        "visible": true,
+        "transmission": 83,
+        "refraction": 56,
+        "highlight": 84
+      },
+      "installBuildAndBrowser": true
+    },
+    "firefox": {
+      "fromEditor": {
+        "layer": "iPad · 雾岭路线规划",
+        "page": 4,
+        "types": [
+          "内阴影",
+          "投影",
+          "图层模糊",
+          "背景模糊",
+          "液态玻璃"
+        ],
+        "heights": [
+          37,
+          75,
+          75
+        ],
+        "restoredAfterUndo": true,
+        "tabBefore": 3,
+        "tabAfter": 4,
+        "originalRemoved": true,
+        "reopenedCopy": true,
+        "previewHasMaterial": true,
+        "previewRoundtrip": true,
+        "glass": {
+          "visible": true,
+          "transmission": 83,
+          "refraction": 56,
+          "highlight": 84
+        },
+        "radius": 24,
+        "projectPreservesMaterial": true,
+        "projectSha256": "65bd4e765cc89af9eddcfa2ef9a9fd8c09e646fb42de6b68fb7bbc8076db53b4",
+        "errors": []
+      },
+      "project": {
+        "engine": "firefox",
+        "version": "159.0",
+        "runtime": {
+          "previousLayers": 1,
+          "independentRoot": true,
+          "firstPaintLayer": true,
+          "hasStage": false,
+          "sampledChildren": 0,
+          "lens": [
+            1180,
+            820
+          ],
+          "sampling": "none",
+          "refraction": "fallback",
+          "pointerEvents": "none",
+          "ariaHidden": "true",
+          "selectorsInSampler": 0
+        },
+        "binding": "atlas-paper",
+        "visible": true,
+        "transmission": 83,
+        "refraction": 56,
+        "highlight": 84
+      },
+      "installBuildAndBrowser": true
+    }
+  },
+  "macFromDMG": {
+    "layer": "iPad · 雾岭路线规划",
+    "page": 4,
+    "types": [
+      "内阴影",
+      "投影",
+      "图层模糊",
+      "背景模糊",
+      "液态玻璃"
+    ],
+    "heights": [
+      37,
+      75,
+      75
+    ],
+    "restoredAfterUndo": true,
+    "tabBefore": 3,
+    "tabAfter": 4,
+    "originalRemoved": true,
+    "reopenedCopy": true,
+    "previewHasMaterial": true,
+    "previewRoundtrip": true,
+    "glass": {
+      "visible": true,
+      "transmission": 83,
+      "refraction": 56,
+      "highlight": 84
+    },
+    "radius": 24,
+    "projectPreservesMaterial": true,
+    "projectSha256": "ae4cf6119e547cb522aecb7d9389cc8cc0d46fc21178b37132e532df88b36671",
+    "errors": []
+  }
+}

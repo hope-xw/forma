@@ -1,5 +1,5 @@
 {
-  "build": "production candidate before version stamp",
+  "build": "0.38.0 production",
   "engines": {
     "chromium": {
       "version": "159.0.8154.110",
@@ -430,6 +430,7 @@
         "editor-panels": {
           "checks": [
             "滚轮只滚动图层树，页面、搜索和画布固定",
+            "页面菜单分隔线未撑出横向滚动条",
             "画布底边右键菜单全部在屏内，空白处仅显示页面命令",
             "图层菜单按组选取排列命令",
             "键盘进入子菜单",
@@ -473,7 +474,7 @@
             "查看 图标按钮 Icon Button"
           ],
           "preview": {
-            "active": "d09ece96-814e-4896-9aa0-9f55a2f4ac23",
+            "active": "17c22fdd-c20a-42b9-a154-6476c52d8870",
             "intrinsic": 760,
             "filled": 1362,
             "area": 1362
@@ -1060,6 +1061,7 @@
         "editor-panels": {
           "checks": [
             "滚轮只滚动图层树，页面、搜索和画布固定",
+            "页面菜单分隔线未撑出横向滚动条",
             "画布底边右键菜单全部在屏内，空白处仅显示页面命令",
             "图层菜单按组选取排列命令",
             "键盘进入子菜单",
@@ -1103,7 +1105,7 @@
             "查看 图标按钮 Icon Button"
           ],
           "preview": {
-            "active": "f63b8ee4-2d1b-4ad2-9052-5def0368cc72",
+            "active": "71931c48-c950-48e8-b9dc-c356137b4d07",
             "intrinsic": 760,
             "filled": 1362,
             "area": 1362
@@ -1690,6 +1692,7 @@
         "editor-panels": {
           "checks": [
             "滚轮只滚动图层树，页面、搜索和画布固定",
+            "页面菜单分隔线未撑出横向滚动条",
             "画布底边右键菜单全部在屏内，空白处仅显示页面命令",
             "图层菜单按组选取排列命令",
             "键盘进入子菜单",
@@ -1733,7 +1736,7 @@
             "查看 图标按钮 Icon Button"
           ],
           "preview": {
-            "active": "83ec884f-2036-490b-8cae-252f400b7467",
+            "active": "4d162e59-45a4-453d-825e-8bc942ca9261",
             "intrinsic": 760,
             "filled": 1362,
             "area": 1362

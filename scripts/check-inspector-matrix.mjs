@@ -567,6 +567,9 @@ try {
               await summary.click();
           }
           if (id === "guides") await button("展开网格参数").first().click();
+          // The native details element opens before React mounts the fields
+          // from its toggle event. Wait for the contents before counting them.
+          await panel.getByLabel("父容器", { exact: true }).waitFor();
         }
         const observation = await panel.evaluate(measure);
         if (id === "bound" && tab === "design" && theme === "light") {

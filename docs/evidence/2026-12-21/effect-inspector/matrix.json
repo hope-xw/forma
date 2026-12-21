@@ -1,6 +1,6 @@
 {
   "chromium": {
-    "measuredText": 3632,
+    "measuredText": 3644,
     "abbreviatedWithTooltip": [
       "PrimaryButtonWithVeryLongUnbrokenName",
       "PrimaryButtonWithVeryLongUnbrokenName",
@@ -73,7 +73,7 @@
         "heights": [
           836
         ],
-        "controls": 3665,
+        "controls": 3671,
         "issues": []
       },
       "light-prototype": {
@@ -93,7 +93,7 @@
         "heights": [
           544
         ],
-        "controls": 3665,
+        "controls": 3671,
         "issues": []
       },
       "dark-prototype": {

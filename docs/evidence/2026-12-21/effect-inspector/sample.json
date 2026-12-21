@@ -1,0 +1,201 @@
+{
+  "version": "0.38.0",
+  "sample": "field-atlas-glass.forma",
+  "bytes": 182202,
+  "exportedIn": "Chrome 159, macOS 27.3 arm64",
+  "test": "verify-atlas.browser.js",
+  "result": {
+    "layer": "iPad · 雾岭路线规划",
+    "designSha256": "e4e9edcad0b75dc000203f725f244ef6a75871863dfa06696bb4c2a02e57789a",
+    "page": 4,
+    "types": [
+      "内阴影",
+      "投影",
+      "图层模糊",
+      "背景模糊",
+      "液态玻璃"
+    ],
+    "heights": [
+      37,
+      75,
+      75
+    ],
+    "restoredAfterUndo": true,
+    "tabBefore": 3,
+    "tabAfter": 4,
+    "originalRemoved": true,
+    "reopenedCopy": true,
+    "previewHasMaterial": true,
+    "previewRoundtrip": true,
+    "glass": {
+      "visible": true,
+      "transmission": 83,
+      "refraction": 56,
+      "highlight": 84
+    },
+    "radius": 24,
+    "projectPreservesMaterial": true,
+    "projectSha256": "85f3ca5231b1613361f5bb22a835597855fcc0def990583f5a158df8fae624d6",
+    "errors": []
+  },
+  "reactInstallBuildBrowser": true,
+  "localGallery": {
+    "chromium": {
+      "testedWidths": [
+        1440,
+        1024,
+        650,
+        390,
+        320
+      ],
+      "comparisonsPerWidth": 15,
+      "noHorizontalOverflow": true,
+      "imagesDecoded": true,
+      "keyboardWrap": true,
+      "pageErrors": [],
+      "offlineDownloadIdentical": true,
+      "version": "159.0.8154.110",
+      "fromDownload": {
+        "events": [
+          "click",
+          "change"
+        ],
+        "previousTabsPreserved": true,
+        "sameFileAfterReload": true,
+        "retainedHiddenGlass": true,
+        "restored": [
+          83,
+          56,
+          84
+        ],
+        "reloadedBlur": 18,
+        "emptyAfterRemoval": true,
+        "reloads": 3,
+        "errors": []
+      },
+      "fromDisk": {
+        "events": [
+          "click",
+          "change"
+        ],
+        "previousTabsPreserved": true,
+        "sameFileAfterReload": true,
+        "retainedHiddenGlass": true,
+        "restored": [
+          83,
+          56,
+          84
+        ],
+        "reloadedBlur": 18,
+        "emptyAfterRemoval": true,
+        "reloads": 3,
+        "errors": []
+      }
+    },
+    "webkit": {
+      "testedWidths": [
+        1440,
+        1024,
+        650,
+        390,
+        320
+      ],
+      "comparisonsPerWidth": 15,
+      "noHorizontalOverflow": true,
+      "imagesDecoded": true,
+      "keyboardWrap": true,
+      "pageErrors": [],
+      "offlineDownloadIdentical": true,
+      "version": "27.2",
+      "fromDownload": {
+        "events": [
+          "click",
+          "change"
+        ],
+        "previousTabsPreserved": true,
+        "sameFileAfterReload": true,
+        "retainedHiddenGlass": true,
+        "restored": [
+          83,
+          56,
+          84
+        ],
+        "reloadedBlur": 18,
+        "emptyAfterRemoval": true,
+        "reloads": 3,
+        "errors": []
+      },
+      "fromDisk": {
+        "events": [
+          "click",
+          "change"
+        ],
+        "previousTabsPreserved": true,
+        "sameFileAfterReload": true,
+        "retainedHiddenGlass": true,
+        "restored": [
+          83,
+          56,
+          84
+        ],
+        "reloadedBlur": 18,
+        "emptyAfterRemoval": true,
+        "reloads": 3,
+        "errors": []
+      }
+    },
+    "firefox": {
+      "testedWidths": [
+        1440,
+        1024,
+        650,
+        390,
+        320
+      ],
+      "comparisonsPerWidth": 15,
+      "noHorizontalOverflow": true,
+      "imagesDecoded": true,
+      "keyboardWrap": true,
+      "pageErrors": [],
+      "offlineDownloadIdentical": true,
+      "version": "159.0",
+      "fromDownload": {
+        "events": [
+          "click",
+          "change"
+        ],
+        "previousTabsPreserved": true,
+        "sameFileAfterReload": true,
+        "retainedHiddenGlass": true,
+        "restored": [
+          83,
+          56,
+          84
+        ],
+        "reloadedBlur": 18,
+        "emptyAfterRemoval": true,
+        "reloads": 3,
+        "errors": []
+      },
+      "fromDisk": {
+        "events": [
+          "click",
+          "change"
+        ],
+        "previousTabsPreserved": true,
+        "sameFileAfterReload": true,
+        "retainedHiddenGlass": true,
+        "restored": [
+          83,
+          56,
+          84
+        ],
+        "reloadedBlur": 18,
+        "emptyAfterRemoval": true,
+        "reloads": 3,
+        "errors": []
+      }
+    }
+  },
+  "verification": "verify-sample.mjs"
+}

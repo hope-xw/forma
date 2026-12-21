@@ -1,0 +1,147 @@
+{
+  "method": "git diff --no-renames --name-only FROM TO -- src electron server shared",
+  "tags": {
+    "v0.32.0": {
+      "fromTag": "v0.31.1",
+      "head": "8a5ed045ba24b795a9f1547a672a44f3ee167924",
+      "paths": 110,
+      "directories": {
+        "src/editor": 98,
+        "src/domain": 7,
+        "src/runtime": 3,
+        "src/compiler": 1,
+        "src/infrastructure": 1
+      },
+      "examples": [
+        "src/editor/AgentPanel.tsx",
+        "src/editor/App.tsx",
+        "src/editor/Canvas.tsx",
+        "src/editor/Inspector.tsx"
+      ]
+    },
+    "v0.33.0": {
+      "fromTag": "v0.32.0",
+      "head": "9c18db6ccd733da042f5db0cef4b5fd8c3fb7ca0",
+      "paths": 58,
+      "directories": {
+        "src/editor": 48,
+        "src/domain": 8,
+        "src/runtime": 2
+      },
+      "examples": [
+        "src/editor/Canvas.tsx",
+        "src/editor/Inspector.tsx"
+      ]
+    },
+    "v0.34.0": {
+      "fromTag": "v0.33.0",
+      "head": "4e1b15d8735900aa7ebe178dfd6892af53e24f24",
+      "paths": 24,
+      "directories": {
+        "src/editor": 24
+      },
+      "examples": [
+        "src/editor/AgentPanel.tsx",
+        "src/editor/App.tsx",
+        "src/editor/Canvas.tsx"
+      ]
+    },
+    "v0.35.0": {
+      "fromTag": "v0.34.0",
+      "head": "992db3b6d0b198fe873955e2d11934ff61ab0456",
+      "paths": 83,
+      "directories": {
+        "src/design-system": 26,
+        "src/editor": 21,
+        "src/compiler": 11,
+        "src/domain": 10,
+        "src/infrastructure": 5,
+        "src/runtime": 4,
+        "src/agent": 3,
+        "server": 2,
+        "src/application": 1
+      },
+      "examples": [
+        "src/editor/App.tsx",
+        "src/editor/Canvas.tsx",
+        "src/editor/Inspector.tsx",
+        "src/infrastructure/storage.ts",
+        "src/runtime/LiquidGlass.tsx"
+      ]
+    },
+    "v0.36.0": {
+      "fromTag": "v0.35.0",
+      "head": "fcdca03c52954e19e4aa92a94efb2323318db0b3",
+      "paths": 320,
+      "directories": {
+        "src/editor": 241,
+        "src/infrastructure": 28,
+        "src/application": 20,
+        "src/runtime": 14,
+        "src/compiler": 12,
+        "server": 2,
+        "src": 2,
+        "src/agent": 1
+      },
+      "examples": [
+        "src/editor/AgentPanel.tsx",
+        "src/editor/App.tsx",
+        "src/editor/Canvas.tsx",
+        "src/editor/Inspector.tsx",
+        "src/editor/useCanvas.ts",
+        "src/editor/useInspector.ts",
+        "src/infrastructure/storage.ts",
+        "src/runtime/LiquidGlass.tsx"
+      ]
+    },
+    "v0.37.0": {
+      "fromTag": "v0.36.0",
+      "head": "c9c3cc8121255308d98921781c192f6d057ff956",
+      "paths": 44,
+      "directories": {
+        "src/editor": 35,
+        "src/application": 4,
+        "electron": 3,
+        "src/domain": 1,
+        "src/infrastructure": 1
+      },
+      "examples": [
+        "electron/menu.mjs",
+        "src/editor/App.tsx",
+        "src/editor/Canvas.tsx",
+        "src/editor/Inspector.tsx",
+        "src/editor/useInspector.ts"
+      ]
+    },
+    "v0.38.0": {
+      "fromTag": "v0.37.0",
+      "head": "aa2504557e24343d24300639004175a8661908b0",
+      "paths": 225,
+      "directories": {
+        "src/editor": 70,
+        "src/domain": 48,
+        "src/agent": 30,
+        "src/infrastructure": 22,
+        "src/application": 17,
+        "src/design-system": 11,
+        "src/contracts": 9,
+        "src/compiler": 7,
+        "server": 4,
+        "shared": 3,
+        "electron": 2,
+        "src/runtime": 1,
+        "src": 1
+      },
+      "examples": [
+        "electron/menu.mjs",
+        "src/editor/App.tsx",
+        "src/editor/EffectInspector.tsx",
+        "src/editor/Inspector.tsx",
+        "src/editor/useCanvas.ts",
+        "src/editor/useInspector.ts",
+        "src/infrastructure/storage.ts",
+        "src/runtime/LiquidGlass.tsx"
+      ]
+    }
+  }
+}

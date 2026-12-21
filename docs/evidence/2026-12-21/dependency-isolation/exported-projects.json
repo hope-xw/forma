@@ -1,0 +1,737 @@
+{
+  "projects": 51,
+  "sharedSources": {
+    "src/FormaRuntime.tsx": "2b7201acc5ec8ae93a024f827f95d20d94b4272d4d4c7e0ddda444e3335913ec",
+    "src/LiquidGlass.tsx": "f792a40ce211e6bacaa4517ad6bb8309dbcd1afeb91ac949a2ff491376b84636",
+    "src/CornerSurface.tsx": "96ff987b161938d98063843099a4c40aa6f05e32c8ea8c32a69b4755ad5a1dc1",
+    "domain/smooth-corners.ts": "863f80acc9f05555b7b615efbe27404e9b6ac9439e5261463375c088e3ae4788",
+    "domain/stroke-geometry.ts": "4333a0042b95c4236bd36bf2bd62137969bb0971e2bbce42b9d8fc2888963590",
+    "src/glass-artwork.ts": "a3fb94ee76a97d88d3e1f67e3ffd77e9b5559c10cdf50e40be41337bd8d39939",
+    "src/runtime-model.ts": "a111a0205bfd43a293c8e9259bf713389a7266633d1e846408775078dbcdffa5",
+    "src/runtime-controls.ts": "c1c070f6776e0dcf63ae9111de057377088c438367b3f1bfd1ef67b7464f5140",
+    "src/runtime-host.ts": "dbe640b322bbef35e4e5d818c53c87e10911409e0f490a450ec4085cd97b34a7",
+    "src/runtime-layout.ts": "88c76f6b59cc24dd3e22ade63bfe20262ad726ca29a23630e09c73bd160e8b6e",
+    "src/corner-surface.ts": "73401af9de8cc0e19d77818dd6fe567c0cd5cd0eb7dece29ab7f78ea373204cd",
+    "src/glass-lens.ts": "7089ca9819e2c7def532125e5dc660845440aa919ce84d60e07e4f0ec60ab4c4",
+    "src/useLiquidGlass.ts": "884088947e1c859540de4a8d8c8f2f0065b1dc3efbab233774583fb7076ffec9",
+    "src/PrototypePlayer.tsx": "a030e0afd89ab84a9826f00a4f420f3ef5ffbc016eb00a2a0589124e6e96b237",
+    "src/usePrototypePlayer.ts": "dada386c51979a0ccdd97931c9ed3d3d018733c25aa0685f48dbe8cc528020e8",
+    "src/prototype-machine.ts": "47b1944eaa7ddeb66db801cbacd3ce55513d7b62fd4d397c89afe702bdc21538"
+  },
+  "results": [
+    {
+      "name": "agent-canvas-chat",
+      "sha256": "93ba346262c160d6298b06f7070f1e32b9fc664e1d1727018789a30e17d9c786",
+      "modules": 25,
+      "localImports": 57,
+      "typeImports": 14,
+      "external": [
+        "react",
+        "react-dom/client"
+      ],
+      "runtime": 16,
+      "hasPlayer": true,
+      "cycles": []
+    },
+    {
+      "name": "agent-delivery",
+      "sha256": "3d7b5f3187d0ecb2eace1a0c6f013fcea4828130451b9cad80692e5f94f90a50",
+      "modules": 22,
+      "localImports": 54,
+      "typeImports": 15,
+      "external": [
+        "react",
+        "react-dom/client"
+      ],
+      "runtime": 16,
+      "hasPlayer": true,
+      "cycles": []
+    },
+    {
+      "name": "agent-harness",
+      "sha256": "092ca2abbc6ecbf0e3053a087fa404cc6755c853f1228853333ec41c82ca0011",
+      "modules": 16,
+      "localImports": 39,
+      "typeImports": 10,
+      "external": [
+        "react",
+        "react-dom/client"
+      ],
+      "runtime": 13,
+      "hasPlayer": false,
+      "cycles": []
+    },
+    {
+      "name": "agent-wave-ab",
+      "sha256": "6f466ca08be6acb59859f03e9e7adcc61fffa19dbd33748d95bc788d459fba4d",
+      "modules": 26,
+      "localImports": 61,
+      "typeImports": 15,
+      "external": [
+        "react",
+        "react-dom/client"
+      ],
+      "runtime": 16,
+      "hasPlayer": true,
+      "cycles": []
+    },
+    {
+      "name": "assets-libraries",
+      "sha256": "bda0d3f971829db3316aeac7a4a3c35a88f68e707abb583ecf03c3ba2cf8dd0d",
+      "modules": 26,
+      "localImports": 59,
+      "typeImports": 14,
+      "external": [
+        "react",
+        "react-dom/client"
+      ],
+      "runtime": 16,
+      "hasPlayer": true,
+      "cycles": []
+    },
+    {
+      "name": "atlas",
+      "sha256": "1c083cedd7966495bfe311d9ae5dccf05ba85945d10cbff9d83511cb6d472f42",
+      "modules": 21,
+      "localImports": 50,
+      "typeImports": 12,
+      "external": [
+        "react",
+        "react-dom/client"
+      ],
+      "runtime": 16,
+      "hasPlayer": true,
+      "cycles": []
+    },
+    {
+      "name": "aura",
+      "sha256": "21fe9c42b22c8daa372a13964cba1e50e893ed242300d51d5ed5c0d0b15eca0b",
+      "modules": 20,
+      "localImports": 47,
+      "typeImports": 12,
+      "external": [
+        "react",
+        "react-dom/client"
+      ],
+      "runtime": 16,
+      "hasPlayer": true,
+      "cycles": []
+    },
+    {
+      "name": "boolean",
+      "sha256": "322b0f66c096a775824fb9b7c13e08520167a213bb5a34adee4ed0ae3e9097e1",
+      "modules": 16,
+      "localImports": 39,
+      "typeImports": 10,
+      "external": [
+        "react",
+        "react-dom/client"
+      ],
+      "runtime": 13,
+      "hasPlayer": false,
+      "cycles": []
+    },
+    {
+      "name": "canvas-phase2",
+      "sha256": "c8de1b31ab400d4e2856dd3b71b1a42d30587526755ea0ea058719f81a49fc6f",
+      "modules": 16,
+      "localImports": 39,
+      "typeImports": 10,
+      "external": [
+        "react",
+        "react-dom/client"
+      ],
+      "runtime": 13,
+      "hasPlayer": false,
+      "cycles": []
+    },
+    {
+      "name": "canvas-pro-feel",
+      "sha256": "2171541ff44f728bc9b7229a1531beb9b7389db3eea8f1141dec56bfcd091dd0",
+      "modules": 16,
+      "localImports": 39,
+      "typeImports": 10,
+      "external": [
+        "react",
+        "react-dom/client"
+      ],
+      "runtime": 13,
+      "hasPlayer": false,
+      "cycles": []
+    },
+    {
+      "name": "color-profile",
+      "sha256": "038a1291cdea9fcfddb613ea62d8b77797f7455f7f9e10c131deb9b54c07d929",
+      "modules": 17,
+      "localImports": 41,
+      "typeImports": 10,
+      "external": [
+        "react",
+        "react-dom/client"
+      ],
+      "runtime": 13,
+      "hasPlayer": false,
+      "cycles": []
+    },
+    {
+      "name": "color-profile-srgb",
+      "sha256": "da30c137b52a839dee0a888f4beeb28eee728b8b80971399a2439eb2300b5055",
+      "modules": 17,
+      "localImports": 41,
+      "typeImports": 10,
+      "external": [
+        "react",
+        "react-dom/client"
+      ],
+      "runtime": 13,
+      "hasPlayer": false,
+      "cycles": []
+    },
+    {
+      "name": "component-properties",
+      "sha256": "5b4985dc3948577843083278182279b6bddc86ea7ac358e50e1b201224124e82",
+      "modules": 18,
+      "localImports": 44,
+      "typeImports": 10,
+      "external": [
+        "react",
+        "react-dom/client"
+      ],
+      "runtime": 13,
+      "hasPlayer": false,
+      "cycles": []
+    },
+    {
+      "name": "container-rules",
+      "sha256": "375c81b55cc93c8325a782ed86e8cdff8577b97ab267ecfec2927792c8779798",
+      "modules": 19,
+      "localImports": 47,
+      "typeImports": 12,
+      "external": [
+        "react",
+        "react-dom/client"
+      ],
+      "runtime": 16,
+      "hasPlayer": true,
+      "cycles": []
+    },
+    {
+      "name": "corner-styles",
+      "sha256": "af5dca178f3ee83732c7cbd462efa1e90fb9aa2eebbbd094e4429bedbf8abff3",
+      "modules": 23,
+      "localImports": 52,
+      "typeImports": 14,
+      "external": [
+        "react",
+        "react-dom/client"
+      ],
+      "runtime": 16,
+      "hasPlayer": true,
+      "cycles": []
+    },
+    {
+      "name": "cross",
+      "sha256": "039dc27c93a753d5a51653393a291bdcc6cfc2d94932b70a4639cefeb196134f",
+      "modules": 19,
+      "localImports": 47,
+      "typeImports": 12,
+      "external": [
+        "react",
+        "react-dom/client"
+      ],
+      "runtime": 16,
+      "hasPlayer": true,
+      "cycles": []
+    },
+    {
+      "name": "designer-delivery",
+      "sha256": "13c6d911ba404689204d1022ef6f3bfd7800a2620831eb0a7a95026853c4acf0",
+      "modules": 24,
+      "localImports": 53,
+      "typeImports": 14,
+      "external": [
+        "react",
+        "react-dom/client"
+      ],
+      "runtime": 16,
+      "hasPlayer": true,
+      "cycles": []
+    },
+    {
+      "name": "file",
+      "sha256": "7b35d2690d66930f6565294d43f8e9d263f3a16a11f656384594262846837334",
+      "modules": 25,
+      "localImports": 64,
+      "typeImports": 17,
+      "external": [
+        "react",
+        "react-dom/client"
+      ],
+      "runtime": 16,
+      "hasPlayer": true,
+      "cycles": []
+    },
+    {
+      "name": "forwarded-instances",
+      "sha256": "01483332b043ee03ed5e093cef9efc10c99a4c8334e083593c2edf86766de418",
+      "modules": 19,
+      "localImports": 46,
+      "typeImports": 10,
+      "external": [
+        "react",
+        "react-dom/client"
+      ],
+      "runtime": 13,
+      "hasPlayer": false,
+      "cycles": []
+    },
+    {
+      "name": "image",
+      "sha256": "899eded90747d930c0e823fe482e2ce33d8e3cc61614472713b6287a44bd6f73",
+      "modules": 17,
+      "localImports": 41,
+      "typeImports": 10,
+      "external": [
+        "react",
+        "react-dom/client"
+      ],
+      "runtime": 13,
+      "hasPlayer": false,
+      "cycles": []
+    },
+    {
+      "name": "image-paint",
+      "sha256": "983b579c15cda32eddaad4c14cfcdb60f0ba719fe8654815bd6aedf4a959916c",
+      "modules": 17,
+      "localImports": 41,
+      "typeImports": 10,
+      "external": [
+        "react",
+        "react-dom/client"
+      ],
+      "runtime": 13,
+      "hasPlayer": false,
+      "cycles": []
+    },
+    {
+      "name": "limits",
+      "sha256": "12f71516b1ea6dfecba3cdff2ccd4c7d55033def17fdf5ae2cba19e6253a1879",
+      "modules": 16,
+      "localImports": 39,
+      "typeImports": 10,
+      "external": [
+        "react",
+        "react-dom/client"
+      ],
+      "runtime": 13,
+      "hasPlayer": false,
+      "cycles": []
+    },
+    {
+      "name": "local-plugins",
+      "sha256": "116ad14edb758decbf796071f5e32d9e4b498f117ed7c40c64b2fb3e74227d2e",
+      "modules": 21,
+      "localImports": 50,
+      "typeImports": 12,
+      "external": [
+        "react",
+        "react-dom/client"
+      ],
+      "runtime": 16,
+      "hasPlayer": true,
+      "cycles": []
+    },
+    {
+      "name": "mask",
+      "sha256": "8004ad4bbbce70c0a1625eccc84a97984fb4c9a5cec7fdd0c581e6c704d63905",
+      "modules": 16,
+      "localImports": 39,
+      "typeImports": 10,
+      "external": [
+        "react",
+        "react-dom/client"
+      ],
+      "runtime": 13,
+      "hasPlayer": false,
+      "cycles": []
+    },
+    {
+      "name": "mobile-gallery",
+      "sha256": "7c675d019d1b4dcb8a17be6dc362bb1d964ff1a9e0d05fed37274ef2a90d32de",
+      "modules": 153,
+      "localImports": 448,
+      "typeImports": 19,
+      "external": [
+        "react",
+        "react-dom/client"
+      ],
+      "runtime": 16,
+      "hasPlayer": true,
+      "cycles": []
+    },
+    {
+      "name": "mobile-glass",
+      "sha256": "11385f851f30e81ae63ef10a8e314f0a2ab0a5ad388b3149cdd6266a9d2c1bad",
+      "modules": 30,
+      "localImports": 67,
+      "typeImports": 14,
+      "external": [
+        "react",
+        "react-dom/client"
+      ],
+      "runtime": 16,
+      "hasPlayer": true,
+      "cycles": []
+    },
+    {
+      "name": "mobile-pages",
+      "sha256": "c50189bdadc438522eb6f17c07d47affec78185ddc62518b696b6cb1c759a639",
+      "modules": 28,
+      "localImports": 63,
+      "typeImports": 14,
+      "external": [
+        "react",
+        "react-dom/client"
+      ],
+      "runtime": 16,
+      "hasPlayer": true,
+      "cycles": []
+    },
+    {
+      "name": "mobile-phone",
+      "sha256": "e112564053ba438799ad05e5a2f4db5c1642352871e5b93d506447b9853c2718",
+      "modules": 30,
+      "localImports": 67,
+      "typeImports": 14,
+      "external": [
+        "react",
+        "react-dom/client"
+      ],
+      "runtime": 16,
+      "hasPlayer": true,
+      "cycles": []
+    },
+    {
+      "name": "mobile-reference",
+      "sha256": "14ecebce3dddb0fb951395bb030f15536fe12a6fee796b19c910225319551cd6",
+      "modules": 35,
+      "localImports": 77,
+      "typeImports": 14,
+      "external": [
+        "react",
+        "react-dom/client"
+      ],
+      "runtime": 16,
+      "hasPlayer": true,
+      "cycles": []
+    },
+    {
+      "name": "mobile-sample",
+      "sha256": "d76b394b9b1ed59835c52abb0bd63eeb266fee9fe5b744d29cf4f9b21370a5c3",
+      "modules": 38,
+      "localImports": 84,
+      "typeImports": 12,
+      "external": [
+        "react",
+        "react-dom/client"
+      ],
+      "runtime": 16,
+      "hasPlayer": true,
+      "cycles": []
+    },
+    {
+      "name": "nested-instances",
+      "sha256": "e7524da4173b267fa48733212401130032690f0cd2594e134d629367f413fe2c",
+      "modules": 18,
+      "localImports": 44,
+      "typeImports": 10,
+      "external": [
+        "react",
+        "react-dom/client"
+      ],
+      "runtime": 13,
+      "hasPlayer": false,
+      "cycles": []
+    },
+    {
+      "name": "paint-inspector",
+      "sha256": "342d92a05ffd9d07351cf28f067556fd1a63b8e49cde5d8910d4b2a002b1080d",
+      "modules": 17,
+      "localImports": 39,
+      "typeImports": 10,
+      "external": [
+        "react",
+        "react-dom/client"
+      ],
+      "runtime": 13,
+      "hasPlayer": false,
+      "cycles": []
+    },
+    {
+      "name": "professional-editor",
+      "sha256": "a2c500b6ecb57aeba0140042489e4c54932363e33ba62715e370052ef66b49dc",
+      "modules": 17,
+      "localImports": 41,
+      "typeImports": 10,
+      "external": [
+        "react",
+        "react-dom/client"
+      ],
+      "runtime": 13,
+      "hasPlayer": false,
+      "cycles": []
+    },
+    {
+      "name": "prototype",
+      "sha256": "ac568b4952bd5819ea367659c86409d7a425d831fd840611ff996437b3bb778f",
+      "modules": 20,
+      "localImports": 47,
+      "typeImports": 12,
+      "external": [
+        "react",
+        "react-dom/client"
+      ],
+      "runtime": 16,
+      "hasPlayer": true,
+      "cycles": []
+    },
+    {
+      "name": "prototype-input",
+      "sha256": "584467dfac5a7ff072328f0b21cc5af18de4a4743fbf5716e838f3a74968dcdb",
+      "modules": 19,
+      "localImports": 47,
+      "typeImports": 12,
+      "external": [
+        "react",
+        "react-dom/client"
+      ],
+      "runtime": 16,
+      "hasPlayer": true,
+      "cycles": []
+    },
+    {
+      "name": "renamed-library",
+      "sha256": "86a952147a5f0cf9d314c0582b0e3761f7bf3ddac8ad9d21aa7555a7944841d6",
+      "modules": 23,
+      "localImports": 54,
+      "typeImports": 14,
+      "external": [
+        "react",
+        "react-dom/client"
+      ],
+      "runtime": 16,
+      "hasPlayer": true,
+      "cycles": []
+    },
+    {
+      "name": "responsive",
+      "sha256": "b23dd1f2f8d9e0419286cf57e9ccc8cb4cede432728eb462de46dc555214edfa",
+      "modules": 16,
+      "localImports": 39,
+      "typeImports": 10,
+      "external": [
+        "react",
+        "react-dom/client"
+      ],
+      "runtime": 13,
+      "hasPlayer": false,
+      "cycles": []
+    },
+    {
+      "name": "responsive-player",
+      "sha256": "a42550ec4841d6983a69749b461e1306aa8e96a5e3f048406a8b0b06e4a16abb",
+      "modules": 19,
+      "localImports": 47,
+      "typeImports": 12,
+      "external": [
+        "react",
+        "react-dom/client"
+      ],
+      "runtime": 16,
+      "hasPlayer": true,
+      "cycles": []
+    },
+    {
+      "name": "rich",
+      "sha256": "107347efd75acbc11e4dbb5de7244567053b2b9a127fe5d6ac2567c262c22177",
+      "modules": 16,
+      "localImports": 39,
+      "typeImports": 10,
+      "external": [
+        "react",
+        "react-dom/client"
+      ],
+      "runtime": 13,
+      "hasPlayer": false,
+      "cycles": []
+    },
+    {
+      "name": "route-upgrade",
+      "sha256": "f142bb3706259771b0cc98bf91cf4942a99a1792182249459b261b1bfc91ae25",
+      "modules": 25,
+      "localImports": 63,
+      "typeImports": 17,
+      "external": [
+        "react",
+        "react-dom/client"
+      ],
+      "runtime": 16,
+      "hasPlayer": true,
+      "cycles": []
+    },
+    {
+      "name": "shapes",
+      "sha256": "f5b5026c74bb00bd9b84c3f75d90d5411e733585f930618c7f5dc21b429d2217",
+      "modules": 16,
+      "localImports": 39,
+      "typeImports": 10,
+      "external": [
+        "react",
+        "react-dom/client"
+      ],
+      "runtime": 13,
+      "hasPlayer": false,
+      "cycles": []
+    },
+    {
+      "name": "sizing",
+      "sha256": "d2acc856f71a0a7444b6db20d389699124c02784fe34e9dd7555e8e0c60d7734",
+      "modules": 16,
+      "localImports": 39,
+      "typeImports": 10,
+      "external": [
+        "react",
+        "react-dom/client"
+      ],
+      "runtime": 13,
+      "hasPlayer": false,
+      "cycles": []
+    },
+    {
+      "name": "span",
+      "sha256": "3c9eb79ac2d01e68a240f28b35f6fdd7df29393d5c7668e5460dd90297cc2221",
+      "modules": 16,
+      "localImports": 39,
+      "typeImports": 10,
+      "external": [
+        "react",
+        "react-dom/client"
+      ],
+      "runtime": 13,
+      "hasPlayer": false,
+      "cycles": []
+    },
+    {
+      "name": "stroke",
+      "sha256": "4ca736487c4bf80bea15bd8bc30733ab1819b12061d6b277ef6c17202ff1ca75",
+      "modules": 16,
+      "localImports": 39,
+      "typeImports": 10,
+      "external": [
+        "react",
+        "react-dom/client"
+      ],
+      "runtime": 13,
+      "hasPlayer": false,
+      "cycles": []
+    },
+    {
+      "name": "stroke-paints",
+      "sha256": "28814eb4cbf1da767d005525b04b3f038dbeb59c2e384ca45d297e74d3a52f83",
+      "modules": 16,
+      "localImports": 39,
+      "typeImports": 10,
+      "external": [
+        "react",
+        "react-dom/client"
+      ],
+      "runtime": 13,
+      "hasPlayer": false,
+      "cycles": []
+    },
+    {
+      "name": "studio-file",
+      "sha256": "9e73248b3ba800a2485c05e7daa7057d4646a251d92c33cef2343903ed6a1797",
+      "modules": 45,
+      "localImports": 104,
+      "typeImports": 16,
+      "external": [
+        "react",
+        "react-dom/client"
+      ],
+      "runtime": 16,
+      "hasPlayer": true,
+      "cycles": []
+    },
+    {
+      "name": "text-position",
+      "sha256": "d74d5a268b6b290bd5dc37c070ea6ad1c080ce8714a15f1bd686c877c69612a4",
+      "modules": 16,
+      "localImports": 39,
+      "typeImports": 10,
+      "external": [
+        "react",
+        "react-dom/client"
+      ],
+      "runtime": 13,
+      "hasPlayer": false,
+      "cycles": []
+    },
+    {
+      "name": "variant-authoring",
+      "sha256": "215265afebd93dc412a8d0c9513a02cfe8bc435e2f4bead32fb2f1e0f75cd1fa",
+      "modules": 18,
+      "localImports": 44,
+      "typeImports": 10,
+      "external": [
+        "react",
+        "react-dom/client"
+      ],
+      "runtime": 13,
+      "hasPlayer": false,
+      "cycles": []
+    },
+    {
+      "name": "vector",
+      "sha256": "a70cfb076548766a97ce28592f914d0488b501574f8d43b93d966e80ea438c71",
+      "modules": 16,
+      "localImports": 39,
+      "typeImports": 10,
+      "external": [
+        "react",
+        "react-dom/client"
+      ],
+      "runtime": 13,
+      "hasPlayer": false,
+      "cycles": []
+    },
+    {
+      "name": "vector-network",
+      "sha256": "988c2bdf1ef9d3d31a07d6f9854ba7225f8434a7693741e57885a20b24f541c0",
+      "modules": 16,
+      "localImports": 39,
+      "typeImports": 10,
+      "external": [
+        "react",
+        "react-dom/client"
+      ],
+      "runtime": 13,
+      "hasPlayer": false,
+      "cycles": []
+    },
+    {
+      "name": "wrap",
+      "sha256": "ce7d872c5b9071fddfa797809f6997d4954c5ac4429953e276235a686bc013c0",
+      "modules": 16,
+      "localImports": 39,
+      "typeImports": 10,
+      "external": [
+        "react",
+        "react-dom/client"
+      ],
+      "runtime": 13,
+      "hasPlayer": false,
+      "cycles": []
+    }
+  ]
+}

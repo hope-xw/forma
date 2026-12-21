@@ -1,0 +1,54 @@
+{
+  "tag": "v0.38.0",
+  "tagCommit": "aa2504557e24343d24300639004175a8661908b0",
+  "release": "https://github.com/hope-xw/forma/releases/tag/v0.38.0",
+  "publishedAt": "2026-12-21T04:18:53Z",
+  "latest": "v0.38.0",
+  "verifiedAt": "2026-12-21T04:19:56+00:00",
+  "verifiedFullDownloads": 4,
+  "verification": "Public HTTPS without credentials. Compare all bytes by SHA-256 against the tagged desktop receipt, GitHub asset digest and local file.",
+  "files": [
+    {
+      "filename": "Forma-0.38.0-arm64.dmg",
+      "bytes": 127464443,
+      "sha256": "84d6b3024a739be6e1e11ca58f0414c5dd7a5821b6031a7bd6bb7b54eae60474",
+      "url": "https://github.com/hope-xw/forma/releases/download/v0.38.0/Forma-0.38.0-arm64.dmg",
+      "remoteSha256": "84d6b3024a739be6e1e11ca58f0414c5dd7a5821b6031a7bd6bb7b54eae60474",
+      "localMatch": true,
+      "downloadMatch": true
+    },
+    {
+      "filename": "Forma-0.38.0-arm64.zip",
+      "bytes": 123146044,
+      "sha256": "d63390160462d5ee32fefcece5a63e9e7d7081f2ad5e8e16052f7324c05a2c42",
+      "url": "https://github.com/hope-xw/forma/releases/download/v0.38.0/Forma-0.38.0-arm64.zip",
+      "remoteSha256": "d63390160462d5ee32fefcece5a63e9e7d7081f2ad5e8e16052f7324c05a2c42",
+      "localMatch": true,
+      "downloadMatch": true
+    },
+    {
+      "filename": "Forma-0.38.0-arm64.dmg.blockmap",
+      "bytes": 134925,
+      "sha256": "c70980b7e6739f9fb791b2bdac3bd38bc80700824f19a45cd31ccd91b66c4b89",
+      "url": "https://github.com/hope-xw/forma/releases/download/v0.38.0/Forma-0.38.0-arm64.dmg.blockmap",
+      "remoteSha256": "c70980b7e6739f9fb791b2bdac3bd38bc80700824f19a45cd31ccd91b66c4b89",
+      "localMatch": true,
+      "downloadMatch": true
+    },
+    {
+      "filename": "Forma-0.38.0-arm64.zip.blockmap",
+      "bytes": 130200,
+      "sha256": "764a3a81a92389d7f751deca82305f6b67fa4c62880551f701b509bf4bbff19e",
+      "url": "https://github.com/hope-xw/forma/releases/download/v0.38.0/Forma-0.38.0-arm64.zip.blockmap",
+      "remoteSha256": "764a3a81a92389d7f751deca82305f6b67fa4c62880551f701b509bf4bbff19e",
+      "localMatch": true,
+      "downloadMatch": true
+    }
+  ],
+  "retained": [
+    "Forma-0.38.0-arm64.dmg",
+    "Forma-0.38.0-arm64.dmg.blockmap",
+    "Forma-0.38.0-arm64.zip",
+    "Forma-0.38.0-arm64.zip.blockmap"
+  ]
+}

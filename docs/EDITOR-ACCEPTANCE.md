@@ -1,10 +1,14 @@
 # Forma 手动设计与交付验收
 
-**2026-12-21 · 效果与属性栏**　[界面前后对照](evidence/2026-12-21/effect-inspector/index.html) · [入口、复测与当前边界](evidence/2026-12-21/effect-inspector/README.md) · [存储与模块检查](evidence/2026-12-21/dependency-isolation/README.md)
+**2026-12-21 · 0.38.0 效果与属性栏**　[界面前后对照](evidence/2026-12-21/effect-inspector/index.html) · [入口、复测与当前边界](evidence/2026-12-21/effect-inspector/README.md) · [存储与模块检查](evidence/2026-12-21/dependency-isolation/README.md) · [交互依赖表](evidence/2026-12-21/dependency-isolation/paths.html)
 
 从「野径图志 → iPad · 雾岭路线规划」点「效果」右侧加号，直接选液态玻璃、阴影或模糊。点已有行打开设置，点标题换类型，眼睛保留参数，减号只移除当前项。空效果区从 107 px 收至 37 px，三条投影打开设置仍为 143 px。圆角图文完整，画布和两栏紧接顶栏。三种浏览器引擎各量取 52 种选区、208 种界面状态。当前支持五种效果和均匀模糊。
 
 文件、项目记忆、库目录按代次核实写入，不依赖加载先后。改造前含类型引用有九组互引，生产分包另有两组动态回路。现有 647 个产品文件、自有职责层和 59 份产物 JS 均无循环。架构检查覆盖直接及间接越层，正式构建追加分包检查。第三方 Zod 内部引用和按契约保留的单向调用见实测记录。
+
+**[0.38.0 已发布](https://github.com/hope-xw/forma/releases/tag/v0.38.0)**　北京时间 2026-12-21 12:18 · [源码标签](https://github.com/hope-xw/forma/tree/v0.38.0) · [可编辑的野径图志](evidence/2026-12-21/effect-inspector/field-atlas-glass.forma) · [正式版实测](evidence/2026-12-21/effect-inspector/release-0.38.0.json) · [发布回执](evidence/2026-12-21/effect-inspector/publication.json) · [匿名完整下载](evidence/2026-12-21/effect-inspector/downloads.json)
+
+macOS 27.3 arm64 上，Chrome 159 跑通 92 条浏览器流程和 51 个独立 React 工程。三种引擎均从[交付样例](evidence/2026-12-21/effect-inspector/sample.json)验证显隐、换类型、移除后的刷新和原标签保护。只读 DMG 的独立后台副本完成 18 条离屏流程与 10 组原生菜单检查。源码标签 `aa2504557e24` 独立重建的 88 份运行文件与 ZIP 一致。GitHub 最新版四个附件的大小与 SHA-256 均匹配，本地仅留此版安装包。Mac 包为本地临时签名，未公证。未测试物理移动设备或真实模型。
 
 **0.37.0 已发布**　[下载 Mac 版](https://github.com/hope-xw/forma/releases/tag/v0.37.0) · [源码标签](https://github.com/hope-xw/forma/tree/v0.37.0) · [公开附件核验](evidence/2026-12-21/menu-plugins/publication.json)
 

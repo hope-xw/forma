@@ -1,0 +1,58 @@
+{
+  "css": 29,
+  "cssImports": {},
+  "svg": 6,
+  "svgScriptOrExternalHref": {},
+  "swift": {
+    "scripts/macos-test-keys.swift": [
+      "CoreGraphics",
+      "Foundation"
+    ]
+  },
+  "python": 9,
+  "pythonOther": [
+    "PIL",
+    "pymupdf"
+  ],
+  "pythonStdlib": [
+    "argparse",
+    "collections",
+    "concurrent",
+    "copy",
+    "functools",
+    "hashlib",
+    "io",
+    "json",
+    "os",
+    "pathlib",
+    "re",
+    "shutil",
+    "subprocess",
+    "sys",
+    "tempfile",
+    "time",
+    "urllib",
+    "uuid",
+    "xml",
+    "zipfile"
+  ],
+  "npmCommands": 20,
+  "npmLiteralRun": {
+    "electron:start": [
+      "build",
+      "desktop:service",
+      "desktop:agent"
+    ],
+    "desktop:pack": [
+      "build",
+      "desktop:service",
+      "desktop:agent"
+    ],
+    "desktop:build": [
+      "build",
+      "desktop:service",
+      "desktop:agent"
+    ]
+  },
+  "npmCycles": []
+}
