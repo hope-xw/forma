@@ -129,6 +129,12 @@ async (page) => {
       await page.getByRole("button", { name: "关闭版本日志" }).click();
     } else await page.keyboard.press("Escape");
     await button("缩放与视图选项").click();
+    // A separator with width:100% plus margins creates a horizontal scrollbar.
+    // On macOS the overlay scrollbar can intercept the last item's centre.
+    const horizontalOverflow = await app
+      .locator(".fp-view-menu")
+      .evaluate((el) => el.scrollWidth - el.clientWidth);
+    assert.equal(horizontalOverflow, 0, "缩放菜单不应横向滚动");
     const toggle = app.locator(".fp-view-menu > button").last();
     await reachable(toggle);
     if (width === 950) {
@@ -137,6 +143,11 @@ async (page) => {
       await button("缩放与视图选项").click();
       await toggle.click();
       await app.locator(".left-panel").waitFor();
+    } else if (width === 320) {
+      await toggle.click();
+      await app.locator(".left-panel").waitFor();
+      await button("图层与资源面板").click();
+      await app.locator(".left-panel").waitFor({ state: "hidden" });
     } else await page.keyboard.press("Escape");
     if (width < 950) {
       await button("属性面板").click();

@@ -1290,6 +1290,7 @@
     width: min(228px, calc(100vw - 12px));
     max-height: calc(100dvh - 12px);
     overflow: auto;
+    scrollbar-width: thin;
     overscroll-behavior: contain;
   }
   .compact-context button {
@@ -1304,7 +1305,9 @@
     height: 1px;
     border: 0;
     background: #e6e6ec;
-    width: 100%;
+    /* Stretch between the menu insets, including each theme's inline margins. */
+    align-self: stretch;
+    width: auto;
     margin: 3px 0;
     flex: none;
   }

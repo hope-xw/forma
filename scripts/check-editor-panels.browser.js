@@ -42,7 +42,16 @@ async (page) => {
       after.canvas === before.canvas,
     "滚轮只滚动图层树，页面、搜索和画布固定",
   );
-  await page.getByRole("button", { name: /01 iPad/ }).click();
+  const firstPage = page.getByRole("button", { name: /01 iPad/ });
+  await firstPage.click({ button: "right" });
+  const pageMenu = page.getByRole("menu", { name: "页面操作" });
+  assert(
+    await pageMenu.evaluate((el) => el.scrollWidth === el.clientWidth),
+    "页面菜单分隔线未撑出横向滚动条",
+  );
+  await page.keyboard.press("Escape");
+  await pageMenu.waitFor({ state: "hidden" });
+  await firstPage.click();
   await selectBoard("分栏导航 · Light");
   const canvas = page.locator(".editor-canvas");
   const bounds = await canvas.boundingBox();
@@ -58,6 +67,7 @@ async (page) => {
         box.top >= 0 &&
         box.right <= innerWidth &&
         box.bottom <= innerHeight &&
+        el.scrollWidth === el.clientWidth &&
         el.scrollHeight <= el.clientHeight + 1
       );
     });
